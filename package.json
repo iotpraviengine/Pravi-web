@@ -24,7 +24,7 @@
     "doi-soat-uploads": "tsx scripts/doi-soat-uploads/index.ts",
     "nhap:wp": "tsx scripts/nhap-wordpress/index.ts",
     "nhap:wp:so-sanh": "tsx scripts/nhap-wordpress/index.ts --so-sanh",
-    "fixture:cong": "tsx scripts/fixture-cong/index.ts"
+    "fixture:cong": "payload run scripts/fixture-cong/index.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.0",

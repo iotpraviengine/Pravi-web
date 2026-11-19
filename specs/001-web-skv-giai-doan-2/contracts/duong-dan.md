@@ -21,14 +21,17 @@ Giao kèo giữa web mới và mọi đường dẫn khách/Google/AI đang dùn
 2. **Tuyến hệ thống** bỏ qua proxy: `/admin/**`, `/api/**`, `/_next/**`, `/favicon.ico`, `/robots.txt`,
    `/sitemap.xml`, `/llms.txt`, tệp có đuôi.
 3. **Tính khóa tra**: giải mã `%xx` (lỗi giải mã → 404), chữ thường, bỏ `/` đầu/cuối, bỏ `utm_*`, `fbclid`, `gclid`.
-4. **Tra chuyển hướng** theo khóa → có: **301 tới `den`** (đã là URL chuẩn cuối, xem quy tắc một bước), giữ nguyên tham
+4. **Tra bảng Đã gỡ hẳn** theo khóa → có: **410 Gone** (trang báo "Nội dung này đã gỡ", có hotline và ô tìm kiếm). Dùng cho
+   mục người dùng duyệt **xóa hẳn, không có trang thay thế** — hiện là 6 bài khử khuẩn/PRAVI, đã trả 410 trên web thật từ
+   đợt dọn 1 (17/11). Dừng.
+5. **Tra chuyển hướng** theo khóa → có: **301 tới `den`** (đã là URL chuẩn cuối, xem quy tắc một bước), giữ nguyên tham
    số theo dõi gốc. Dừng.
-5. **Tra bảng Đường dẫn** theo khóa → có:
+6. **Tra bảng Đường dẫn** theo khóa → có:
    - nếu đường dẫn nhận vào khác URL chuẩn (chữ hoa, thiếu "/", `%xx` khác dạng) → **301 tới URL chuẩn**, giữ nguyên
      query; dừng;
    - nếu đúng URL chuẩn → để trang `[...duongdan]` dựng theo `loai` → **200**.
-6. **Tuyến cố định** của web mới (bảng dưới): như bước 5 (301 về dạng chuẩn nếu cần, rồi 200).
-7. Không khớp → **404 thật** (mã HTTP 404, không phải trang 200 có chữ "không tìm thấy").
+7. **Tuyến cố định** của web mới (bảng dưới): như bước 6 (301 về dạng chuẩn nếu cần, rồi 200).
+8. Không khớp → **404 thật** (mã HTTP 404, không phải trang 200 có chữ "không tìm thấy").
 
 Bảng chuyển hướng và bảng Đường dẫn được proxy đọc từ một **bản chụp trong bộ nhớ** (xem research 4): mỗi tiến trình
 tự làm mới theo số phiên bản (kiểm mỗi 30 giây) và nạp lại một lần khi nhiều yêu cầu đến cùng lúc; lúc khởi động
@@ -74,6 +77,7 @@ riêng). Danh sách quyết định cho từng slug trùng được người dù
   chính URL chuẩn; trên tên miền chính không có `noindex` (trên môi trường thử thì `noindex` là bắt buộc — công cụ quét
   có cờ `--moi-truong thu|chinh` để đổi tiêu chí này).
 - Mọi URL Gỡ/Gộp → đúng một 301 tới đúng đích, đích trả 200.
+- Mọi URL "xóa hẳn" (6 bài khử khuẩn) → 410.
 - Biến thể (chữ hoa, thiếu "/") của 50 URL ngẫu nhiên → đúng một 301 tới URL trả 200; biến thể có `utm_*` → 200,
   canonical không có tham số; URL Gỡ/Gộp có `utm_*` → một 301 tới đích (giữ tham số), đích trả 200.
 - 53 PDF → 200, đúng `Content-Type`, đúng checksum so với tệp gốc.

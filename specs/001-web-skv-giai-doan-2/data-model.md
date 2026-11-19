@@ -128,7 +128,7 @@ khi sửa; nhãn hiển thị trong trang quản trị viết tiếng Việt có
 ### chuyen-huong (Chuyển hướng 301)
 
 - `tu` (đường dẫn cũ, chuẩn hóa), `den` (**URL chuẩn dạng chuỗi**, có `/` cuối; không dùng tham chiếu tài liệu),
-  `lyDo`: go | gop | doi-slug | rank-math
+  `lyDo`: go | gop | doi-slug | rank-math | **xoa-han** (khi `lyDo = xoa-han` thì không có `den`; proxy trả **410**)
 - `nguoiTao`, `ghiChu`
 - Quy tắc: `den` không được là một `tu` khác (cấm chuỗi); `tu` không được trùng một slug đang có trong `duong-dan`
   **sau khi giao dịch hoàn tất** (kiểm ở cuối giao dịch, không kiểm từng bước).

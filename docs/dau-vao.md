@@ -17,7 +17,7 @@ Kiểm ngày 19/11/2026. Bản chụp chỉ đọc nằm ở `du-lieu/nguon/` (t
 
 ## Phát hiện cần bạn quyết (◆)
 
-1. **Mã 410 cho bài khử khuẩn.** Đợt dọn 1 trên web thật đã trả **410 (đã gỡ hẳn)** cho 6 bài khử khuẩn/PRAVI, không phải
+1. ✅ **Đã chốt 19/11** (người dùng: "bảo xóa bài khử khuẩn") — giữ **410**, loại `xoa-han`. **Mã 410 cho bài khử khuẩn.** Đợt dọn 1 trên web thật đã trả **410 (đã gỡ hẳn)** cho 6 bài khử khuẩn/PRAVI, không phải
    301. Hợp đồng đường dẫn hiện chỉ có 200 / 301 / 404. Đề xuất: web mới giữ đúng **410** cho các URL đó (Google đã thấy
    410; đổi sang 404 hay 301 là thay đổi không cần thiết) — thêm loại `go-410` vào bảng Chuyển hướng và danh mục URL.
 2. **Dump mới sau đợt dọn.** Lần nhập thật (và ngày chuyển) cần dump sau 17/11; lấy từ bản sao lưu đêm trên VPS.

@@ -6,6 +6,7 @@ import { vi } from "@payloadcms/translations/languages/vi";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
+import { CongThu } from "./collections/_CongThu";
 import { NguoiDung } from "./collections/NguoiDung";
 
 const filename = fileURLToPath(import.meta.url);
@@ -27,7 +28,7 @@ export default buildConfig({
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
   },
-  collections: [NguoiDung],
+  collections: [NguoiDung, CongThu],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL ?? "" },

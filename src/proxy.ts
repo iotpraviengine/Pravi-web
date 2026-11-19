@@ -1,36 +1,88 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { maNoiBo } from "@/lib/maNoiBo";
+
 /**
- * Proxy TẠM (T008) — chỉ chuẩn hóa đường dẫn: chữ thường và dấu "/" cuối, trả đúng một 301.
- * T021 thay bằng bản đầy đủ: tra chuyển hướng và bảng Đường dẫn theo contracts/duong-dan.md.
+ * Proxy cho cổng kỹ thuật T009 (T021 viết lại bản đầy đủ theo contracts/duong-dan.md).
+ * Một lần phân giải → một phản hồi: 410 | 301 | cho qua (200) | 404 thật.
  *
- * next.config.ts bật skipProxyUrlNormalize nên proxy thấy URL gốc; yêu cầu điều hướng nội bộ (RSC) được cho qua.
+ * Với cacheComponents, notFound() trong trang chạy sau khi đã gửi phần khung nên vẫn ra 200
+ * (docs/ghi-chu-next16.md) → mã 404 phải quyết ở đây, trước khi trang dựng.
+ *
+ * Thử nghiệm: biến cấp module `banChup` có giữ giữa các yêu cầu không (header x-skv-proxy báo số lần nạp).
  */
-export function proxy(request: NextRequest) {
+type Bang = { taoLuc: number; duongDan: string[]; chuyenHuong: Record<string, string>; xoaHan: string[] };
+type BanChup = { bang: Bang; duongDan: Set<string>; xoaHan: Set<string>; layLuc: number };
+
+const maTienTrinh = Math.random().toString(36).slice(2, 8);
+let banChup: BanChup | null = null;
+let dangNap: Promise<BanChup> | null = null;
+let soLanNap = 0;
+
+// Tuyến cố định của web mới (contracts/duong-dan.md). T013 đưa danh sách này về src/lib/tuyenDanhRieng.ts.
+const TUYEN_CO_DINH = new Set(["", "san-pham", "tin-tuc", "cong-trinh", "lien-he", "tim-kiem", "khong-tim-thay"]);
+
+async function layBang(): Promise<BanChup> {
+  if (banChup && Date.now() - banChup.layLuc < 30_000) return banChup;
+  // Nạp một lần cho nhiều yêu cầu đồng thời.
+  dangNap ??= (async () => {
+    const goc = `http://127.0.0.1:${process.env.PORT ?? 3000}`;
+    const res = await fetch(`${goc}/api/noi-bo/bang-url`, { headers: { "x-noi-bo": maNoiBo() }, cache: "no-store" });
+    if (!res.ok) throw new Error(`bang-url ${res.status}`);
+    const bang = (await res.json()) as Bang;
+    soLanNap++;
+    return { bang, duongDan: new Set(bang.duongDan), xoaHan: new Set(bang.xoaHan), layLuc: Date.now() };
+  })().finally(() => {
+    dangNap = null;
+  });
+  try {
+    banChup = await dangNap;
+  } catch (e) {
+    if (!banChup) throw e; // chưa có bản nào → để lỗi (503 ở dưới)
+  }
+  return banChup!;
+}
+
+function voiDauVet(res: NextResponse) {
+  res.headers.set("x-skv-proxy", `tt=${maTienTrinh};nap=${soLanNap}`);
+  return res;
+}
+
+export async function proxy(request: NextRequest) {
+  // Điều hướng nội bộ (RSC) — URL đã đúng dạng, cho qua.
   if (request.headers.has("rsc") || request.headers.has("next-router-prefetch")) return NextResponse.next();
 
   const url = request.nextUrl;
-  let pathname: string;
+  let duongDan: string;
   try {
-    pathname = decodeURIComponent(url.pathname);
+    duongDan = decodeURIComponent(url.pathname);
   } catch {
-    return NextResponse.next(); // %xx hỏng: để trang 404 xử lý
+    return voiDauVet(NextResponse.rewrite(new URL("/khong-tim-thay/", url), { status: 404 }));
+  }
+  const khoa = duongDan.toLowerCase().replace(/^\/+|\/+$/g, "");
+  const chuan = khoa === "" ? "/" : `/${khoa}/`;
+
+  let ban: BanChup;
+  try {
+    ban = await layBang();
+  } catch {
+    return new NextResponse("Hệ thống đang khởi động, vui lòng thử lại sau ít giây.", { status: 503 });
   }
 
-  const lastSegment = pathname.split("/").pop() ?? "";
-  const isFile = lastSegment.includes(".");
-  let canonical = pathname.toLowerCase();
-  if (!isFile && !canonical.endsWith("/")) canonical += "/";
+  if (ban.xoaHan.has(khoa)) return voiDauVet(NextResponse.rewrite(new URL("/khong-tim-thay/", url), { status: 410 }));
 
-  if (canonical === pathname) return NextResponse.next();
+  const den = ban.bang.chuyenHuong[khoa];
+  if (den) return voiDauVet(NextResponse.redirect(new URL(den + url.search, url), 301));
 
-  const target = new URL(url.toString());
-  target.pathname = canonical;
-  return NextResponse.redirect(target, 301);
+  if (ban.duongDan.has(khoa) || TUYEN_CO_DINH.has(khoa.split("/")[0]) && !khoa.includes("/")) {
+    if (duongDan !== chuan) return voiDauVet(NextResponse.redirect(new URL(chuan + url.search, url), 301));
+    return voiDauVet(NextResponse.next());
+  }
+
+  return voiDauVet(NextResponse.rewrite(new URL("/khong-tim-thay/", url), { status: 404 }));
 }
 
 export const config = {
-  // Bỏ qua tài nguyên nội bộ, trang quản trị, API và tệp có đuôi (contracts/duong-dan.md bước 2).
-  // Tệp có đuôi (favicon.ico, icon.png, robots.txt, sitemap.xml, llms.txt…) đã bị loại bởi mẫu cuối.
+  // Bỏ qua tài nguyên nội bộ, trang quản trị, API, tệp gốc WordPress và tệp có đuôi (contracts/duong-dan.md bước 2).
   matcher: ["/((?!_next/|api/|admin(?:/|$)|wp-content/|media/|.*\\.[a-z0-9]+$).*)"],
 };

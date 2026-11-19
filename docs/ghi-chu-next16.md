@@ -64,3 +64,13 @@ trong `specs/001-web-skv-giai-doan-2`. Bản sẽ nâng (≥ 16.4.5) phải đ�
 ## Cảnh báo khi build (T008)
 
 - Next 16.4.6 cảnh báo: bật `cacheComponents` mà chưa khai `partialPrefetching`. Tài liệu khuyên dự án mới bật cả hai. Chưa bật vì chưa biết Payload admin có chạy ổn với Partial Prefetching không → thử ở T009 (bật `partialPrefetching: true`, kiểm `/admin` và điều hướng trang công khai).
+
+## 404 thật phải quyết ở Proxy (đọc thêm khi chuẩn bị T009)
+
+- `loading.md` mục Status codes: với Cache Components, phần khung trang được gửi trước nên phản hồi bắt đầu bằng **200**;
+  kiểm tra trong trang lúc chạy (kể cả `instant = false`) vẫn giữ 200, Next chỉ thêm `noindex`. Tài liệu gợi ý kiểm slug
+  **trong Proxy** rồi viết lại sang trang không tìm thấy hoặc trả 404 ngay.
+- → Proxy phải có bảng URL cho cả 301 lẫn 404/410. Bản thử ở T009: proxy lấy bảng từ route nội bộ `/api/noi-bo/bang-url`
+  (route handler giữ bản chụp 30 giây), proxy giữ bản sao trong biến module và báo số lần nạp ở header `x-skv-proxy`
+  để đo xem biến module có còn giữa các yêu cầu không.
+- Phương án dự phòng nếu không đạt: tắt `cacheComponents` (khi đó `notFound()` trước khi stream ra 404 như thường).
