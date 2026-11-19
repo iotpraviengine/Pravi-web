@@ -47,3 +47,8 @@ next-env.d.ts
 
 # dữ liệu nhập (dump WordPress, uploads, báo cáo) — không đưa vào git
 /du-lieu/
+
+# kết quả kiểm thử
+/test-results/
+/playwright-report/
+/.lighthouseci/
