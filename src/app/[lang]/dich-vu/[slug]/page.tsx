@@ -3,9 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CircleCheck } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { CtaBand, Emphasis, LinkedHeading, LocalNav, ProjectCard, SectionHead } from "@/components/ui";
-import { alternates, getI18n } from "@/i18n/server";
-import { getContent } from "@/lib/content";
+import { fmt } from "@/i18n/config";
+import { getI18n } from "@/i18n/server";
+import { formatDate, getContent } from "@/lib/content";
+import { breadcrumbs, pageMetadata, service } from "@/lib/seo";
+import { pageUpdated } from "@/lib/site";
 
 // Slugs are the same in every language.
 export function generateStaticParams() {
@@ -17,26 +21,33 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/dich-vu/[s
   const { locale, c } = await getI18n();
   const s = c.getService(slug);
   if (!s) return {};
-  return {
-    title: s.name,
-    description: s.subhead,
-    alternates: alternates(locale, `/dich-vu/${s.slug}`),
-    openGraph: { images: [s.hero] },
-  };
+  return pageMetadata({ locale, path: `/dich-vu/${s.slug}`, title: s.name, description: s.subhead, image: s.hero });
 }
 
 export default async function ServicePage({ params }: PageProps<"/[lang]/dich-vu/[slug]">) {
   const { slug } = await params;
-  const { t, c, href } = await getI18n();
+  const { locale, ui, t, c, href } = await getI18n();
   const s = c.getService(slug);
   if (!s) notFound();
   const l = t.service;
+  const path = `/dich-vu/${s.slug}`;
+  const updated = pageUpdated(path);
 
   const relatedSolutions = s.solutions.map(c.getSolution).filter((x) => x !== undefined);
   const projects = c.projects.filter((p) => s.solutions.includes(p.solution)).slice(0, 3);
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          service(locale, { path, name: s.name, description: s.subhead, image: s.hero }),
+          breadcrumbs(locale, [
+            { name: ui.common.home, path: "/" },
+            { name: t.services.title, path: "/dich-vu" },
+            { name: s.name, path },
+          ]),
+        ]}
+      />
       <LocalNav
         title={s.name}
         links={[
@@ -116,6 +127,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/dich-vu
               </Link>
             ))}
           </div>
+          {updated && <p className="small muted page-updated">{fmt(ui.common.updated, { date: formatDate(updated, locale) })}</p>}
         </div>
       </section>
 

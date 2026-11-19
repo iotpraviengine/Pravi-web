@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProjectGrid, type ProjectItem } from "@/components/ProjectGrid";
 import { CtaBand, ProjectCard } from "@/components/ui";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.projects.title, description: t.projects.description, alternates: alternates(locale, "/du-an") };
+  return pageMetadata({ locale, path: "/du-an", title: t.projects.title, description: t.projects.description });
 }
 
 export default async function ProjectsPage() {

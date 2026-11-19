@@ -580,8 +580,23 @@ html:lang(zh) * {
   display: block;
 }
 @media (min-width: 1000px) {
+  /* three columns: the links sit on the page's centre line, not halfway between a short logo and a wide button group */
+  .globalnav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .brand {
+    justify-self: start;
+  }
   .nav-actions {
+    justify-self: end;
     margin-left: 0;
+    /* icon buttons carry ~10px of empty padding each side; this gap plus that padding (and the CTA's margin,
+       since the button's label starts at its edge) makes the visible space even: icon · label · icon · button */
+    gap: 6px;
+  }
+  .nav-cta {
+    margin-left: 10px;
   }
   .nav-links,
   .nav-cta {
@@ -1308,6 +1323,20 @@ a.card:hover {
 .prose a {
   text-decoration: underline;
 }
+/* legal pages: many short numbered sections, so their headings sit one step lower than an article's */
+.prose-legal h2 {
+  margin-top: 1.8em;
+  font-size: var(--step-lead);
+  line-height: 1.25;
+}
+.legal-updated {
+  margin-top: 16px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+/* "last updated" line at the foot of solution and service pages */
+.page-updated {
+  margin-top: clamp(24px, 3vw, 32px);
+}
 
 .breadcrumb {
   display: flex;
@@ -2029,9 +2058,65 @@ a.tile-link:hover .title {
 :root[data-theme="light"] .marquee-item .logo-on-light {
   display: block;
 }
-/* rests only while off screen (hovering does not stop it) */
-.marquee:not([data-playing="true"]) .marquee-track {
+/* rests while off screen and once the visitor pauses it (hovering does not stop it) */
+.marquee:not([data-playing="true"]) .marquee-track,
+.marquee[data-paused] .marquee-track {
   animation-play-state: paused;
+}
+
+/* small round pause/play for motion that runs on its own (hero video, logo strip). Out of sight for
+   pointer and touch visitors, so the picture stays clean; it shows up when reached with the keyboard,
+   and screen readers always find it. Reduced-motion visitors get no motion to stop. */
+.media-toggle {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--control);
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-press), background-color 0.2s var(--ease-press);
+}
+.media-toggle:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.media-toggle:hover {
+  background: var(--control-hover);
+}
+.marquee {
+  position: relative;
+}
+.marquee-toggle {
+  left: 50%;
+  bottom: 4px;
+  translate: -50% 0;
+}
+/* over the video it is always light-on-dark, whatever the theme */
+.hero-video-toggle {
+  right: max(var(--gutter), calc((100% - var(--container)) / 2));
+  bottom: clamp(36px, 8vh, 88px);
+  background: rgba(0, 0, 0, 0.45); /* taste-skill-ignore: neutral scrim behind the control on the video */
+  color: #fff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.hero-video-toggle:hover {
+  background: rgba(0, 0, 0, 0.65); /* taste-skill-ignore: neutral scrim behind the control on the video */
+}
+/* phones: the copy spans the full width at the bottom and the quick-contact button sits in the corner */
+@media (max-width: 733px) {
+  .hero-video-toggle {
+    top: calc(var(--nav-h) + 12px);
+    bottom: auto;
+  }
 }
 @keyframes marquee {
   to {
@@ -2050,7 +2135,8 @@ a.tile-link:hover .title {
     justify-content: center;
     row-gap: 32px;
   }
-  .marquee-item[aria-hidden] {
+  .marquee-item[aria-hidden],
+  .marquee-toggle {
     display: none;
   }
 }

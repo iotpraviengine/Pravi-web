@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { CtaBand, Emphasis, Faq, LinkedHeading, LocalNav, ProductCard, ProjectCard, SectionHead } from "@/components/ui";
 import { fmt } from "@/i18n/config";
-import { alternates, getI18n } from "@/i18n/server";
-import { getContent } from "@/lib/content";
+import { getI18n } from "@/i18n/server";
+import { formatDate, getContent } from "@/lib/content";
+import { breadcrumbs, faqPage, pageMetadata, service } from "@/lib/seo";
+import { pageUpdated } from "@/lib/site";
 
 // Slugs are the same in every language.
 export function generateStaticParams() {
@@ -17,20 +20,23 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/giai-phap/
   const { locale, t, c } = await getI18n();
   const s = c.getSolution(slug);
   if (!s) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/giai-phap/${s.slug}`,
     title: fmt(t.solution.metaTitle, { name: s.name }),
     description: s.subhead,
-    alternates: alternates(locale, `/giai-phap/${s.slug}`),
-    openGraph: { images: [s.hero] },
-  };
+    image: s.hero,
+  });
 }
 
 export default async function SolutionPage({ params }: PageProps<"/[lang]/giai-phap/[slug]">) {
   const { slug } = await params;
-  const { t, c, href } = await getI18n();
+  const { locale, ui, t, c, href } = await getI18n();
   const s = c.getSolution(slug);
   if (!s) notFound();
   const l = t.solution;
+  const path = `/giai-phap/${s.slug}`;
+  const updated = pageUpdated(path);
 
   const dark = s.theme === "dark";
   const projects = c.getProjectsBySolution(s.slug).slice(0, 3);
@@ -41,6 +47,17 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/giai-p
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          service(locale, { path, name: s.name, description: s.subhead, image: s.hero }),
+          breadcrumbs(locale, [
+            { name: ui.common.home, path: "/" },
+            { name: t.solutions.title, path: "/giai-phap" },
+            { name: s.name, path },
+          ]),
+          faqPage(s.faq),
+        ]}
+      />
       <LocalNav
         title={s.short}
         dark={dark}
@@ -200,6 +217,7 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/giai-p
           <SectionHead title={l.faq} />
           <div className="reveal">
             <Faq items={s.faq} />
+            {updated && <p className="small muted page-updated">{fmt(ui.common.updated, { date: formatDate(updated, locale) })}</p>}
           </div>
         </div>
       </section>

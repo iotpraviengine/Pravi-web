@@ -44,3 +44,6 @@ next-env.d.ts
 
 # design inspector output
 .taste-skill/
+
+# dữ liệu nhập (dump WordPress, uploads, báo cáo) — không đưa vào git
+/du-lieu/

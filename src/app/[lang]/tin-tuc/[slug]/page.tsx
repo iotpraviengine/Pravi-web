@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CalendarDays } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumb, CtaBand, NewsCard } from "@/components/ui";
 import { VietnameseBody } from "@/components/VietnameseBody";
 import { fmt } from "@/i18n/config";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
 import { formatDate, getContent } from "@/lib/content";
+import { article, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 // Slugs are the same in every language.
 export function generateStaticParams() {
@@ -18,12 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/tin-tuc/[s
   const { locale, c } = await getI18n();
   const p = c.getNewsPost(slug);
   if (!p) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/tin-tuc/${p.slug}`,
     title: p.title,
     description: p.summary,
-    alternates: alternates(locale, `/tin-tuc/${p.slug}`),
-    openGraph: { type: "article", images: [p.cover], publishedTime: p.date },
-  };
+    image: p.cover,
+    type: "article",
+    publishedTime: p.date,
+  });
 }
 
 export default async function NewsPostPage({ params }: PageProps<"/[lang]/tin-tuc/[slug]">) {
@@ -34,9 +39,20 @@ export default async function NewsPostPage({ params }: PageProps<"/[lang]/tin-tu
 
   const more = c.news.filter((x) => x.slug !== p.slug).slice(0, 3);
   const gallery = p.gallery.filter((src) => src !== p.cover);
+  const path = `/tin-tuc/${p.slug}`;
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          article(locale, { type: "NewsArticle", path, headline: p.title, description: p.summary, image: p.cover, date: p.date }),
+          breadcrumbs(locale, [
+            { name: ui.common.home, path: "/" },
+            { name: t.newsPost.crumb, path: "/tin-tuc" },
+            { name: p.title, path },
+          ]),
+        ]}
+      />
       <article>
         <header className="article-head">
           <div className="container-narrow">

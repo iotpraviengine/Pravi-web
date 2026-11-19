@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/ui";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.solutions.title, description: t.solutions.description, alternates: alternates(locale, "/giai-phap") };
+  return pageMetadata({ locale, path: "/giai-phap", title: t.solutions.title, description: t.solutions.description });
 }
 
 export default async function SolutionsPage() {

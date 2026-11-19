@@ -1,13 +1,15 @@
 import Image from "next/image";
 import type { Brand } from "@/lib/content";
+import { MarqueeToggle } from "./MarqueeToggle";
 
 type WithLogo = Brand & { logo: NonNullable<Brand["logo"]> };
 
 /**
  * Partner logos, in their own colours, gliding sideways in an endless loop (pure CSS: the list is rendered twice and the
  * track slides by exactly one copy). Wide wordmarks are drawn shorter than compact marks so every
- * logo carries about the same visual weight. It keeps moving under the pointer; it rests off screen
- * (via AmbientPlay) and, for visitors who prefer reduced motion, becomes a still, wrapped row.
+ * logo carries about the same visual weight. It keeps moving under the pointer; a pause/play button
+ * (shown only on keyboard focus) stops it, it rests off screen (via AmbientPlay) and, for visitors who prefer reduced motion,
+ * becomes a still, wrapped row.
  */
 export function LogoMarquee({ brands, label }: { brands: Brand[]; label: string }) {
   const items = brands.filter((b): b is WithLogo => Boolean(b.logo));
@@ -46,6 +48,7 @@ export function LogoMarquee({ brands, label }: { brands: Brand[]; label: string 
         {copy(false)}
         {copy(true)}
       </ul>
+      <MarqueeToggle />
     </div>
   );
 }

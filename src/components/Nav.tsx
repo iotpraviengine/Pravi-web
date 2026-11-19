@@ -79,14 +79,33 @@ export function Nav({ hotline, hotlineTel }: { hotline: string; hotlineTel: stri
     setOpen(false);
   }
 
+  // While the menu is open it behaves like a dialog: the page under it is inert (Tab stays in the bar and
+  // the menu), focus starts on the first link and goes back to the toggle when it closes, and it closes
+  // by itself if the window grows past the width where the toggle disappears.
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
+    const toggle = toggleRef.current;
+    const menu = menuRef.current;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const wide = window.matchMedia("(min-width: 1000px)");
+    const onWide = () => wide.matches && setOpen(false);
     document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
     document.body.style.overflow = "hidden";
+    const behind = [...document.querySelectorAll<HTMLElement>("body > main, body > footer, body > .float-contact")];
+    behind.forEach((el) => (el.inert = true));
+    menu?.querySelector<HTMLElement>("a")?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
       document.body.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
+      // back to the toggle, unless the visitor already moved on (a link click navigates; focus is then the new page's)
+      if (!document.activeElement || document.activeElement === document.body || menu?.contains(document.activeElement)) {
+        toggle?.focus();
+      }
     };
   }, [open]);
 
@@ -108,7 +127,7 @@ export function Nav({ hotline, hotlineTel }: { hotline: string; hotlineTel: stri
       <header className={`globalnav${overlay ? " is-overlay" : ""}`} data-solid={overlay && (scrolled || open) ? "true" : undefined}>
         <nav className="container globalnav-inner" aria-label={ui.nav.main}>
           <Link href={href("/")} className="brand" aria-label={ui.nav.home}>
-            <Image src="/images/brand/skv-logo.png" alt="" width={30} height={30} priority />
+            <Image src="/images/brand/skv-logo.png" alt="" width={30} height={30} loading="eager" />
             <span>SKV Lighting</span>
           </Link>
 
@@ -131,6 +150,7 @@ export function Nav({ hotline, hotlineTel }: { hotline: string; hotlineTel: stri
           </div>
 
           <button
+            ref={toggleRef}
             type="button"
             className="nav-toggle"
             aria-expanded={open}
@@ -145,7 +165,7 @@ export function Nav({ hotline, hotlineTel }: { hotline: string; hotlineTel: stri
 
       {/* Outside <header>: its backdrop-filter would otherwise become the containing block of this fixed panel. */}
       {open && (
-        <div id="mobile-menu" className="mobile-menu">
+        <div ref={menuRef} id="mobile-menu" className="mobile-menu" role="dialog" aria-label={ui.nav.main}>
           <ul>
             {navPaths.map((item, i) => (
               <li key={item.path} style={{ "--i": i } as React.CSSProperties}>

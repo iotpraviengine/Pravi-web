@@ -3,16 +3,18 @@ import { Suspense } from "react";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { fmt } from "@/i18n/config";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t, c } = await getI18n();
   const { contact } = c.siteInfo;
-  return {
+  return pageMetadata({
+    locale,
+    path: "/lien-he",
     title: t.contact.title,
     description: fmt(t.contact.description, { hotline: contact.hotline, email: contact.email }),
-    alternates: alternates(locale, "/lien-he"),
-  };
+  });
 }
 
 export default async function ContactPage() {

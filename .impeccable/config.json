@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/[lang]/page.tsx"
+        ],
+        "createdAt": "2026-10-24T08:22:54.464Z",
+        "reason": "Claude: <img {...rest}> in LedPoster gets src from next/image getImageProps via spread; not a placeholder"
+      }
+    ]
+  }
+}

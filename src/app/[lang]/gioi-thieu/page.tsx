@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand, Emphasis, SectionHead } from "@/components/ui";
 import { fmt } from "@/i18n/config";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.about.title, description: t.about.description, alternates: alternates(locale, "/gioi-thieu") };
+  return pageMetadata({ locale, path: "/gioi-thieu", title: t.about.title, description: t.about.description });
 }
 
 export default async function AboutPage() {

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { NewsCard } from "@/components/ui";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.news.title, description: t.news.description, alternates: alternates(locale, "/tin-tuc") };
+  return pageMetadata({ locale, path: "/tin-tuc", title: t.news.title, description: t.news.description });
 }
 
 export default async function NewsPage() {

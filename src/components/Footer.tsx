@@ -66,7 +66,9 @@ export async function Footer() {
         </div>
 
         <div className="footer-legal">
-          <span>{fmt(f.rights, { year, name: siteInfo.name })}</span>
+          <span>
+            {fmt(f.rights, { year, name: siteInfo.name })} · <Link href={href("/chinh-sach-bao-mat")}>{f.privacy}</Link>
+          </span>
           <ul aria-label={f.social}>
             {social.map((s) => (
               <li key={s.name}>

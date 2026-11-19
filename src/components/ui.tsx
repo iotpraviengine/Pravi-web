@@ -127,7 +127,8 @@ export async function ProductCard({ product }: { product: Product }) {
       aria-label={fmt(ui.common.productQuote, { name: product.name })}
     >
       <div className="media">
-        <Image src={product.image} alt="" fill sizes="(min-width: 1000px) 280px, (min-width: 640px) 45vw, 90vw" />
+        {/* named for image search; screen readers hear the link's own label instead */}
+        <Image src={product.image} alt={product.name.toLowerCase().includes(product.brand.toLowerCase()) ? product.name : `${product.brand} ${product.name}`} fill sizes="(min-width: 1000px) 280px, (min-width: 640px) 45vw, 90vw" />
       </div>
       <div className="body">
         <span className="brand-name">{product.brand}</span>

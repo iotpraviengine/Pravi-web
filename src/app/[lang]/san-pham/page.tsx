@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand, ProductCard } from "@/components/ui";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.products.title, description: t.products.description, alternates: alternates(locale, "/san-pham") };
+  return pageMetadata({ locale, path: "/san-pham", title: t.products.title, description: t.products.description });
 }
 
 // Banner photos for the three main product lines (same images as the home page showcase).
@@ -51,7 +52,7 @@ export default async function ProductsPage() {
                 className={`group-banner reveal${banners[g.id].contain ? " contain" : ""}`}
                 style={banners[g.id].ratio ? { aspectRatio: banners[g.id].ratio } : undefined}
               >
-                <Image src={banners[g.id].src} alt="" fill sizes="(min-width: 1260px) 1180px, 94vw" />
+                <Image src={banners[g.id].src} alt={g.name} fill sizes="(min-width: 1260px) 1180px, 94vw" />
               </div>
             )}
             <div className="grid grid-4 products">

@@ -33,6 +33,7 @@ export function LedNumber({ text, href, label }: { text: string; href: string; l
     function layout() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = wrap!.clientWidth;
+      if (w < 40 || box!.clientWidth < 40) return; // not laid out yet (hidden, or mid-reload): keep the last panel
       pitch = w < 640 ? 6 : w < 1000 ? 8 : 10;
       cols = Math.ceil(w / pitch);
 

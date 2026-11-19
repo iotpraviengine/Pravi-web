@@ -38,6 +38,12 @@ const vi = {
     play: "Tiếp tục tự trượt",
     pause: "Tạm dừng tự trượt",
   },
+  motion: {
+    pauseVideo: "Tạm dừng video",
+    playVideo: "Phát video",
+    pauseLogos: "Tạm dừng dải logo",
+    playLogos: "Cho dải logo chạy tiếp",
+  },
   projectFilter: { label: "Lọc dự án theo giải pháp", all: "Tất cả", showing: "Đang hiển thị {n} dự án" },
   form: {
     name: "Họ và tên",
@@ -55,7 +61,8 @@ const vi = {
     productPrefill: "Tôi cần báo giá sản phẩm: {product}.",
     submit: "Gửi yêu cầu tư vấn",
     sending: "Đang gửi…",
-    privacy: "Thông tin của bạn chỉ được dùng để SKV liên hệ tư vấn, không chia sẻ cho bên thứ ba.",
+    privacy: "Thông tin của bạn chỉ dùng để liên hệ tư vấn, không bán hay dùng cho mục đích khác.",
+    privacyLink: "Chính sách bảo mật",
     ok: "Cảm ơn bạn! SKV đã nhận được yêu cầu và sẽ liên hệ lại sớm.",
     failed: "Chưa gửi được yêu cầu.",
     retry: "Vui lòng thử lại hoặc gọi hotline {hotline}.",
@@ -77,6 +84,7 @@ const vi = {
     regions: "Hà Nội · Hưng Yên · Toàn quốc",
     call: "Gọi {phone}",
     viewMap: "Xem bản đồ",
+    updated: "Cập nhật lần cuối: {date}",
   },
   footer: {
     solutions: "Giải pháp",
@@ -94,6 +102,7 @@ const vi = {
     taxCode: "Mã số thuế",
     rights: "Bản quyền © {year} {name}. Bảo lưu mọi quyền.",
     social: "Mạng xã hội",
+    privacy: "Chính sách bảo mật",
   },
   skip: "Chuyển đến nội dung chính",
 };
@@ -135,6 +144,12 @@ const en: Ui = {
     play: "Resume autoplay",
     pause: "Pause autoplay",
   },
+  motion: {
+    pauseVideo: "Pause video",
+    playVideo: "Play video",
+    pauseLogos: "Pause logo strip",
+    playLogos: "Resume logo strip",
+  },
   projectFilter: { label: "Filter projects by solution", all: "All", showing: "Showing {n} projects" },
   form: {
     name: "Full name",
@@ -152,7 +167,8 @@ const en: Ui = {
     productPrefill: "I would like a quotation for: {product}.",
     submit: "Send request",
     sending: "Sending…",
-    privacy: "Your details are only used by SKV to get back to you and are never shared with third parties.",
+    privacy: "Your details are only used to get back to you, never sold or used for anything else.",
+    privacyLink: "Privacy policy",
     ok: "Thank you! SKV has received your request and will get back to you shortly.",
     failed: "Your request could not be sent.",
     retry: "Please try again or call our hotline {hotline}.",
@@ -174,6 +190,7 @@ const en: Ui = {
     regions: "Hanoi · Hung Yen · Nationwide",
     call: "Call {phone}",
     viewMap: "View map",
+    updated: "Last updated: {date}",
   },
   footer: {
     solutions: "Solutions",
@@ -191,6 +208,7 @@ const en: Ui = {
     taxCode: "Tax code",
     rights: "Copyright © {year} {name}. All rights reserved.",
     social: "Social media",
+    privacy: "Privacy policy",
   },
   skip: "Skip to main content",
 };
@@ -230,6 +248,12 @@ const zh: Ui = {
     play: "继续自动播放",
     pause: "暂停自动播放",
   },
+  motion: {
+    pauseVideo: "暂停视频",
+    playVideo: "播放视频",
+    pauseLogos: "暂停标志滚动",
+    playLogos: "继续标志滚动",
+  },
   projectFilter: { label: "按解决方案筛选项目", all: "全部", showing: "共显示 {n} 个项目" },
   form: {
     name: "姓名",
@@ -247,7 +271,8 @@ const zh: Ui = {
     productPrefill: "我需要以下产品的报价：{product}。",
     submit: "提交咨询",
     sending: "正在提交…",
-    privacy: "您的信息仅用于 SKV 与您联系，不会提供给任何第三方。",
+    privacy: "您的信息仅用于与您联系咨询，绝不出售或另作他用。",
+    privacyLink: "隐私政策",
     ok: "感谢您！SKV 已收到您的需求，将尽快与您联系。",
     failed: "提交未成功。",
     retry: "请重试，或拨打热线 {hotline}。",
@@ -269,6 +294,7 @@ const zh: Ui = {
     regions: "河内 · 兴安 · 越南全国",
     call: "致电 {phone}",
     viewMap: "查看地图",
+    updated: "最后更新：{date}",
   },
   footer: {
     solutions: "解决方案",
@@ -286,6 +312,7 @@ const zh: Ui = {
     taxCode: "税号",
     rights: "版权所有 © {year} {name}。保留所有权利。",
     social: "社交媒体",
+    privacy: "隐私政策",
   },
   skip: "跳到主要内容",
 };

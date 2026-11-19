@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { LoaderCircle, Send } from "lucide-react";
 import { validateContact, type ContactErrors, type ContactPayload } from "@/lib/contact";
-import { fmt } from "@/i18n/config";
+import { fmt, localize } from "@/i18n/config";
 import { useLocalePath } from "@/i18n/client";
 import { ui as dictionaries } from "@/i18n/ui";
 
@@ -182,7 +182,7 @@ export function ContactForm({ topics, hotline }: { topics: Option[]; hotline: st
           )}
         </button>
         <p className="help small muted" style={{ marginTop: 12 }}>
-          {t.privacy}
+          {t.privacy} <a href={localize(locale, "/chinh-sach-bao-mat")}>{t.privacyLink}</a>
         </p>
       </div>
     </form>

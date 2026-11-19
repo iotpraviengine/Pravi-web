@@ -6,6 +6,35 @@ import { isLocale, localize, type Locale } from "@/i18n/config";
 // Required env: RESEND_API_KEY. Optional: CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL.
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+// for the subject line: no line breaks or control characters (header injection)
+const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+// a form field that is a file (or missing) becomes ""
+const text = (v: unknown) => (typeof v === "string" ? v : "");
+
+const MAX_BODY = 20_000;
+
+/**
+ * At most LIMIT requests per IP per WINDOW. Kept in memory, so it is per server instance: it stops a
+ * script hammering the form, not a distributed attack (put Vercel Firewall rate limiting in front for that).
+ */
+const LIMIT = 5;
+const WINDOW_MS = 10 * 60_000;
+const hits = new Map<string, number[]>();
+function tooMany(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] >= WINDOW_MS) hits.delete(k);
+  return recent.length > LIMIT;
+}
+
+/** Only this site's own pages may post here; another site's hidden form gets refused. */
+function crossSite(request: Request): boolean {
+  if (request.headers.get("sec-fetch-site") === "cross-site") return true;
+  const origin = request.headers.get("origin");
+  return !!origin && origin !== new URL(request.url).origin;
+}
 
 export async function POST(request: Request) {
   // A plain HTML form post (JS not loaded yet) gets a redirect back to the contact page instead of JSON.
@@ -16,22 +45,32 @@ export async function POST(request: Request) {
       ? Response.redirect(new URL(localize(locale, `/lien-he?gui=${status < 300 ? "ok" : "loi"}`), request.url), 303)
       : Response.json({ message, ...extra }, { status });
 
-  let body: Partial<ContactPayload> & { lang?: string };
+  if (crossSite(request)) return reply("Yêu cầu không hợp lệ.", 403);
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (tooMany(ip)) return reply("Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.", 429);
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return reply("Dữ liệu gửi lên quá lớn.", 413);
+
+  let body: Record<string, unknown>;
   try {
-    body = isForm ? (Object.fromEntries(await request.formData()) as Partial<ContactPayload>) : await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return reply("Dữ liệu gửi lên quá lớn.", 413);
+    const parsed: unknown = isForm ? Object.fromEntries(new URLSearchParams(raw)) : JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return reply("Dữ liệu gửi lên không hợp lệ.", 400);
   }
-  if (body.lang && isLocale(body.lang)) locale = body.lang;
+  const lang = text(body.lang);
+  if (isLocale(lang)) locale = lang;
 
   const data: ContactPayload = {
-    name: String(body.name ?? "").slice(0, 120),
-    phone: String(body.phone ?? "").slice(0, 30),
-    email: String(body.email ?? "").slice(0, 160),
-    company: String(body.company ?? "").slice(0, 160),
-    topic: String(body.topic ?? "").slice(0, 80),
-    message: String(body.message ?? "").slice(0, 4000),
-    website: String(body.website ?? ""),
+    name: text(body.name).slice(0, 120),
+    phone: text(body.phone).slice(0, 30),
+    email: text(body.email).slice(0, 160),
+    company: text(body.company).slice(0, 160),
+    topic: text(body.topic).slice(0, 80),
+    message: text(body.message).slice(0, 4000),
+    website: text(body.website),
   };
 
   // Bots fill the hidden field; pretend success so they don't retry.
@@ -68,20 +107,28 @@ export async function POST(request: Request) {
     </table>
     <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px">${escape(data.message)}</p>`;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL || "SKV Website <onboarding@resend.dev>",
-      to: (process.env.CONTACT_TO_EMAIL || "ceo@skv.lighting").split(",").map((s) => s.trim()),
-      reply_to: data.email || undefined,
-      subject: `[Website] ${topicLabel} – ${data.name} – ${data.phone}`,
-      html,
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || "SKV Website <onboarding@resend.dev>",
+        to: (process.env.CONTACT_TO_EMAIL || "ceo@skv.lighting").split(",").map((s) => s.trim()),
+        reply_to: data.email || undefined,
+        subject: oneLine(`[Website] ${topicLabel} – ${data.name} – ${data.phone}`),
+        html,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (err) {
+    console.error("[contact] Resend unreachable", err instanceof Error ? err.name : "");
+    return reply("Không gửi được yêu cầu.", 502);
+  }
 
   if (!res.ok) {
-    console.error("[contact] Resend error", res.status, await res.text());
+    // status only: the response body can echo the visitor's details
+    console.error("[contact] Resend error", res.status);
     return reply("Không gửi được yêu cầu.", 502);
   }
 

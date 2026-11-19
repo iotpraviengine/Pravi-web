@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/ui";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.services.title, description: t.services.description, alternates: alternates(locale, "/dich-vu") };
+  return pageMetadata({ locale, path: "/dich-vu", title: t.services.title, description: t.services.description });
 }
 
 export default async function ServicesPage() {

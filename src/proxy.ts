@@ -2,10 +2,19 @@ import { NextResponse, type NextRequest } from "next/server";
 import legacy from "../content/legacy-redirects.json";
 import { defaultLocale, isLocale } from "@/i18n/config";
 
-// Old WordPress URLs (skv.lighting/<slug>/) → their new home.
-const map = legacy as Record<string, string>;
+// Old WordPress URLs (skv.lighting/<slug>/) → their new home. A Map, so /constructor or /__proto__ never hit Object's own keys.
+const map = new Map(Object.entries(legacy as Record<string, string>));
 // First path segments that are pages of the new site.
-const routes = new Set(["", "giai-phap", "dich-vu", "san-pham", "du-an", "tin-tuc", "doi-tac", "gioi-thieu", "lien-he"]);
+const routes = new Set(["", "giai-phap", "dich-vu", "san-pham", "du-an", "tin-tuc", "doi-tac", "gioi-thieu", "lien-he", "chinh-sach-bao-mat"]);
+
+/** The last segment of a path, decoded; "" when the path is malformed (a bad %-escape would otherwise throw). */
+function lastSegment(pathname: string): string {
+  try {
+    return decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "").split("/").pop() ?? "";
+  } catch {
+    return "";
+  }
+}
 
 /**
  * Languages live in app/[lang]. Vietnamese keeps the plain URLs: /du-an is served by /vi/du-an behind
@@ -23,8 +32,7 @@ export function proxy(request: NextRequest) {
   if (isLocale(first)) return NextResponse.next();
 
   if (!routes.has(first)) {
-    const slug = decodeURIComponent(pathname).replace(/^\/+|\/+$/g, "").split("/").pop() ?? "";
-    const target = map[slug];
+    const target = map.get(lastSegment(pathname));
     if (target) return NextResponse.redirect(new URL(target, request.url), 308);
   }
 

@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, Layers, MapPin } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumb, CtaBand, ProjectCard } from "@/components/ui";
 import { VietnameseBody } from "@/components/VietnameseBody";
 import { fmt } from "@/i18n/config";
-import { alternates, getI18n } from "@/i18n/server";
+import { getI18n } from "@/i18n/server";
 import { formatDate, getContent } from "@/lib/content";
+import { article, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 // Slugs are the same in every language.
 export function generateStaticParams() {
@@ -19,12 +21,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/du-an/[slu
   const { locale, c } = await getI18n();
   const p = c.getProject(slug);
   if (!p) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/du-an/${p.slug}`,
     title: p.title,
     description: p.summary,
-    alternates: alternates(locale, `/du-an/${p.slug}`),
-    openGraph: { type: "article", images: [p.cover] },
-  };
+    image: p.cover,
+    type: "article",
+    publishedTime: p.date,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[lang]/du-an/[slug]">) {
@@ -40,8 +45,20 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/du-an/[
     .slice(0, 3);
   const gallery = p.gallery.filter((src) => src !== p.cover);
 
+  const path = `/du-an/${p.slug}`;
+
   return (
     <>
+      <JsonLd
+        nodes={[
+          article(locale, { type: "Article", path, headline: p.title, description: p.summary, image: p.cover, date: p.date }),
+          breadcrumbs(locale, [
+            { name: ui.common.home, path: "/" },
+            { name: t.project.crumb, path: "/du-an" },
+            { name: p.title, path },
+          ]),
+        ]}
+      />
       <article>
         <header className="article-head">
           <div className="container-narrow">
