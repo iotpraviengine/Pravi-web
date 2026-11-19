@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { khoaTra } from "../../src/lib/chuanHoaUrl";
+import { duongDanChuan, khoaTra } from "../../src/lib/chuanHoaUrl";
 import { laTuyenDanhRieng } from "../../src/lib/tuyenDanhRieng";
 import { docBaoCao, type DongBaoCao } from "../nhap-wordpress/danhSachBo";
 import { chupRankMath, chupSitemap, docRankMath, docSitemap } from "./nguonPhu";
@@ -204,7 +204,7 @@ for (const q of rankMath?.quyTac ?? []) {
   for (let i = 0; i < 5 && rmTheoNguon.has(dich) && !conSongKhoa(dich); i++) dich = rmTheoNguon.get(dich)!; // chuỗi → đích cuối
   if (conSongKhoa(dich)) {
     d.phanLoai = "go";
-    d.den = `/${dich}/`;
+    d.den = duongDanChuan(dich); // trang chủ → "/" (không phải "//")
     d.vanDe = d.vanDe.filter((v) => !v.startsWith("Chưa phân loại"));
     d.ghiChu.push(`Rank Math #${q.id} đang chạy trên web thật`);
   } else d.vanDe.push(`Rank Math #${q.id}: đích "/${dich}/" không phải trang được giữ (đích chết hoặc chuỗi)`);
@@ -247,6 +247,22 @@ for (const c of qd.chuyenHuong) {
   d.den = c.den;
   d.vanDe = [];
   d.ghiChu.push("Chuyển hướng đã duyệt (quyet-dinh.json)");
+}
+
+// Rút chuỗi về một bước (hiến pháp I): khi đích của một 301 lại là nguồn của 301 khác (thường do quyết định mới duyệt), trỏ
+// thẳng tới đích cuối — đúng như web thật và như vòng đời URL làm khi đổi slug. Tối đa 5 bước, gặp vòng thì để kiểm bên dưới báo.
+for (const d of bang.values()) {
+  if ((d.phanLoai !== "go" && d.phanLoai !== "gop") || !d.den) continue;
+  let den = d.den;
+  for (let i = 0; i < 5; i++) {
+    const x = bang.get(khoaTra(new URL(den, "https://x").pathname) ?? "");
+    if (!x || (x.phanLoai !== "go" && x.phanLoai !== "gop") || !x.den || x.khoa === d.khoa) break;
+    den = x.den;
+  }
+  if (den !== d.den) {
+    d.ghiChu.push(`Rút chuỗi: ${d.den} → ${den}`);
+    d.den = den;
+  }
 }
 
 // Kiểm lại MỌI 301 trên danh mục cuối cùng (Codex lượt 3, mục 5): đích phải là trang được giữ, không phải nguồn của 301 khác.

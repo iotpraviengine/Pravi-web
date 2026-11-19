@@ -24,3 +24,4 @@ Kiểm ngày 19/11/2026. Bản chụp chỉ đọc nằm ở `du-lieu/nguon/` (t
 3. **Thư mục ảnh ~5 GB.** Cần tải từ VPS hoặc Drive về máy trước T042.
 4. ✅ **Đã chốt 19/11** — bài Gộp / Gỡ + 301 chưa có đích hoặc chưa duyệt (371 URL): **tạm giữ nguyên trang**. Danh mục URL (`npm run danh-muc-url`) ghi chúng là `giu` kèm ghi chú "Tạm giữ".
 5. ✅ **Đã duyệt 19/11** (người dùng: "Duyệt cả 4") — 2 slug trùng và 2 trang từ khóa sản phẩm, đề xuất trong `scripts/danh-muc-url/quyet-dinh.json`. Trên web thật hiện nay WordPress trả trang sản phẩm ở `/man-hinh-led-dan-kinh/` và trang danh mục ở `/may-phun-kim-tuyen/` (đã kiểm 19/11), nên hai bài viết trùng slug chưa từng mở được ở địa chỉ đó → đổi slug, không cần 301.
+6. ✅ **Đã duyệt 19/11** (người dùng: "Duyệt cả 17") — 13 URL theo đúng web thật (Rank Math đang 301), trang tác giả → tin tức, tuyến mới kế nhiệm 3 trang cũ cùng mục đích. Danh mục URL: **1.684 URL, 0 mục chặn**; 2 chuyển hướng được rút về một bước, khớp web thật.
