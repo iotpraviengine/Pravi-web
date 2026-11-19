@@ -6,6 +6,8 @@ import type { LoaiTrang } from "./vongDoiUrl";
 /** Bộ sưu tập ứng với từng loại trang trong bảng Đường dẫn. Bộ chưa dựng thì chưa có ở đây. */
 export const BO_THEO_LOAI: Partial<Record<LoaiTrang, CollectionSlug>> = {
   "cong-thu": "cong-thu",
+  "san-pham": "san-pham",
+  "nhom-san-pham": "nhom-san-pham",
 };
 
 /** Header proxy gắn cho trang sau khi xác thực (không nhận từ trình duyệt — proxy luôn ghi đè). */

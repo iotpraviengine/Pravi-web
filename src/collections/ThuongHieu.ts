@@ -1,0 +1,46 @@
+import type { CollectionConfig } from "payload";
+
+import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
+
+/**
+ * Thương hiệu (T031) — trên giao diện gọi là "đối tác". data-model.md: ThuongHieu.vaiTro, ThuongHieu.trongTam,
+ * ThuongHieu.dangBan, ThuongHieu.tenMienHang, ThuongHieu.hienTrangChu. Không có trang công khai riêng ở giai đoạn 2.
+ */
+export const ThuongHieu: CollectionConfig = {
+  slug: "thuong-hieu",
+  labels: { singular: "Thương hiệu", plural: "Thương hiệu (đối tác)" },
+  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "vaiTro", "trongTam", "dangBan"] },
+  access: { read: congKhaiTruThungRac, create: nhanVien, update: nhanVien, delete: quanTri },
+  trash: true,
+  fields: [
+    { name: "ten", label: "Tên", type: "text", required: true },
+    { name: "slug", label: "Mã (không dấu)", type: "text", required: true, unique: true, index: true },
+    {
+      name: "vaiTro",
+      label: "Vai trò của SKV",
+      type: "select",
+      defaultValue: "doi-tac",
+      options: [
+        { label: "Nhà phân phối chính thức", value: "nha-phan-phoi-chinh-thuc" },
+        { label: "Đại lý", value: "dai-ly" },
+        { label: "Đối tác", value: "doi-tac" },
+      ],
+    },
+    { name: "huyHieu", label: "Dòng mô tả ngắn (huy hiệu)", type: "text" },
+    { name: "gioiThieu", label: "Giới thiệu", type: "textarea" },
+    { name: "logoNenToi", label: "Logo nền tối", type: "upload", relationTo: "media" },
+    { name: "logoNenSang", label: "Logo nền sáng", type: "upload", relationTo: "media" },
+    { name: "trongTam", label: "Hãng trọng tâm", type: "checkbox", defaultValue: false },
+    { name: "dangBan", label: "Đang bán", type: "checkbox", defaultValue: true },
+    {
+      name: "tenMienHang",
+      label: "Tên miền tài liệu chính thức của hãng",
+      type: "array",
+      admin: { description: "Dùng để kiểm nguồn thông số dạng đường dẫn (ví dụ novastar.tech)." },
+      fields: [{ name: "tenMien", type: "text", required: true }],
+    },
+    { name: "hienTrangChu", label: "Hiện ở khối đối tác trang chủ", type: "checkbox", defaultValue: false },
+    { name: "thuTu", label: "Thứ tự", type: "number", defaultValue: 100 },
+    { name: "wpTermId", label: "Mã WordPress (thuộc tính thương hiệu)", type: "number", index: true, admin: { readOnly: true } },
+  ],
+};

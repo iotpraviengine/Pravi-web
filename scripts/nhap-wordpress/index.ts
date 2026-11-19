@@ -3,6 +3,7 @@
  *   docker compose -f docker/dev.yml --profile nhap up -d mariadb-nhap
  *   npm run nhap:wp -- --dump du-lieu/nguon/skv-wp-2026-11-16.sql.gz            # nạp dump vào MariaDB tạm (1 lần)
  *   npm run nhap:wp -- --chi-dem                                                # đếm theo loại, so với báo cáo v2
+ *   npm run nhap:wp -- --nhap thuong-hieu,nhom,san-pham[,da-soat,tai-lieu,chuyen-huong] [--gioi-han 20]   # nhập vào Payload
  *   npm run nhap:wp:so-sanh                                                     # (T070) hai lượt nhập có ghi trên bản sao DB
  *
  * Đọc từ bản sao DB WordPress (không gọi vào web đang chạy). Định danh khi nhập lại: wpId. Phần nhập từng loại
@@ -18,11 +19,13 @@ import mysql from "mysql2/promise";
 import { docBaoCao } from "./danhSachBo";
 
 const GOC = process.cwd();
+// `payload run` bỏ tham số → chay.mjs chuyển qua NHAP_ARGS.
+const ARGV: string[] = process.env.NHAP_ARGS ? JSON.parse(process.env.NHAP_ARGS) : process.argv.slice(2);
 const thamSo = (ten: string) => {
-  const i = process.argv.indexOf(ten);
-  return i > -1 ? process.argv[i + 1] : undefined;
+  const i = ARGV.indexOf(ten);
+  return i > -1 ? ARGV[i + 1] : undefined;
 };
-const co = (ten: string) => process.argv.includes(ten);
+const co = (ten: string) => ARGV.includes(ten);
 
 export const KET_NOI = { host: "127.0.0.1", port: 3307, user: "wp", password: "wp-dev-only", database: "wp" };
 
@@ -72,6 +75,29 @@ async function dem() {
   console.log(`PDF giữ lại: ${demBc((r) => r.loai === "pdf")}`);
 }
 
+const nhap = thamSo("--nhap");
+if (nhap) {
+  const { default: config } = await import("@payload-config");
+  const { getPayload } = await import("payload");
+  const { moWp } = await import("./wp");
+  const sp = await import("./sanPham");
+  const payload = await getPayload({ config });
+  const wp = await moWp();
+  const tk: Record<string, number> = {};
+  const buoc = nhap.split(",");
+  const batDau = Date.now();
+  if (buoc.includes("thuong-hieu")) await sp.nhapThuongHieu(payload, wp, tk);
+  if (buoc.includes("nhom")) await sp.nhapNhom(payload, wp, tk);
+  if (buoc.includes("san-pham")) await sp.nhapSanPham(payload, wp, tk, thamSo("--gioi-han") ? Number(thamSo("--gioi-han")) : undefined);
+  if (buoc.includes("da-soat")) await (await import("./thongSoDaSoat")).nhapThongSoDaSoat(payload, tk);
+  if (buoc.includes("tai-lieu")) await (await import("./taiLieu")).nhapTaiLieu(payload, wp, tk);
+  if (buoc.includes("chuyen-huong")) await (await import("./chuyenHuongSanPham")).nhapChuyenHuongSanPham(payload, tk);
+  await wp.db.end();
+  console.log(`\nĐã nhập trong ${Math.round((Date.now() - batDau) / 1000)} giây:`);
+  console.table(tk);
+  process.exit(0);
+}
+
 const dump = thamSo("--dump");
 if (dump) await napDump(path.resolve(GOC, dump));
 if (co("--chi-dem") || dump) await dem();
@@ -80,7 +106,7 @@ if (co("--so-sanh") || thamSo("--uploads")) {
   console.error("CHƯA HỖ TRỢ: --so-sanh (T070) và --uploads (T042) làm ở Phase 3–5.");
   process.exit(2);
 }
-if (!dump && !co("--chi-dem") && !co("--so-sanh")) {
+if (!dump && !co("--chi-dem") && !co("--so-sanh") && !nhap) {
   console.log("Dùng: --dump <file.sql.gz> | --chi-dem | --so-sanh");
 }
 void execFileSync;

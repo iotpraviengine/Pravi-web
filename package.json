@@ -22,8 +22,8 @@
     "quet:url": "tsx scripts/quet-url/index.ts",
     "danh-muc-url": "tsx scripts/danh-muc-url/index.ts",
     "doi-soat-uploads": "tsx scripts/doi-soat-uploads/index.ts",
-    "nhap:wp": "tsx scripts/nhap-wordpress/index.ts",
-    "nhap:wp:so-sanh": "tsx scripts/nhap-wordpress/index.ts --so-sanh",
+    "nhap:wp": "node scripts/nhap-wordpress/chay.mjs",
+    "nhap:wp:so-sanh": "node scripts/nhap-wordpress/chay.mjs --so-sanh",
     "fixture:cong": "payload run scripts/fixture-cong/index.ts"
   },
   "dependencies": {
@@ -56,6 +56,7 @@
     "eslint-config-next": "16.4.6",
     "exceljs": "4.4.0",
     "mysql2": "3.24.6",
+    "node-html-parser": "9.0.7",
     "sharp": "^0.35.5",
     "tsx": "4.23.15",
     "typescript": "^5",

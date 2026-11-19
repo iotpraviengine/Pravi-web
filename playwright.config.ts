@@ -8,6 +8,9 @@ export default defineConfig({
   testDir: "tests/e2e",
   timeout: 60_000,
   retries: 0,
+  // Tuần tự: các test dùng chung một DB và một tài khoản quản trị thử; đăng nhập song song làm phiên (sessions) của
+  // Payload ghi đè nhau → token trước bị từ chối 403.
+  workers: 1,
   reporter: [["list"]],
   use: { baseURL, channel: "chrome", locale: "vi-VN" },
   projects: [

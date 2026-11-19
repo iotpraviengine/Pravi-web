@@ -13,6 +13,10 @@ import { Media } from "./collections/Media";
 import { NguoiDung } from "./collections/NguoiDung";
 import { NhatKy } from "./collections/NhatKy";
 import { PhienBanUrl } from "./collections/PhienBanUrl";
+import { NhomSanPham } from "./collections/NhomSanPham";
+import { SanPham } from "./collections/SanPham";
+import { TaiLieu } from "./collections/TaiLieu";
+import { ThuongHieu } from "./collections/ThuongHieu";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -33,7 +37,7 @@ export default buildConfig({
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
   },
-  collections: [NguoiDung, NhatKy, Media, DuongDan, ChuyenHuong, CongThu],
+  collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
   globals: [PhienBanUrl],
   editor: lexicalEditor(),
   db: postgresAdapter({

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk } from "next/font/google";
 import type React from "react";
 
+import { HOTLINE, HOTLINE_TEL, ZALO } from "@/lib/lienHe";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -19,8 +20,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
-const HOTLINE = "0968 240 789";
-const HOTLINE_TEL = "tel:0968240789";
 
 /**
  * Khung dùng chung cho web công khai (T024). Đầu trang và chân trang ở dạng tối giản, chạy được khi chặn JavaScript;
@@ -45,7 +44,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <div id="noi-dung">{children}</div>
         <footer style={{ padding: "24px 16px", borderTop: "1px solid var(--line, #333)", fontSize: 14 }}>
           <p>
-            Công ty SKV Lighting · Hotline <a href={HOTLINE_TEL}>{HOTLINE}</a> · Zalo <a href="https://zalo.me/0968240789">{HOTLINE}</a>
+            Công ty SKV Lighting · Hotline <a href={HOTLINE_TEL}>{HOTLINE}</a> · Zalo <a href={ZALO}>{HOTLINE}</a>
           </p>
         </footer>
       </body>

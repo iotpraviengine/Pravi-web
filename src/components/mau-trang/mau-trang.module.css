@@ -1,0 +1,227 @@
+/* Mẫu trang sản phẩm và nhóm sản phẩm (T043, T044). Dùng token của globals.css; giao diện đầy đủ thay ở T054. */
+
+.dau {
+  padding-top: clamp(32px, 5vw, 64px);
+}
+
+.boCuc {
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .boCuc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.anhChinh {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  padding: clamp(16px, 3vw, 32px);
+  min-height: 240px;
+}
+/* Không phóng ảnh quá cỡ gốc: chỉ thu nhỏ khi rộng hơn khung. */
+.anhChinh img,
+.dayAnh img {
+  max-width: 100%;
+  height: auto;
+}
+.dayAnh {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.dayAnh a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  aspect-ratio: 1;
+  padding: 6px;
+}
+.dayAnh img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.tenSp {
+  font-size: var(--step-head);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.thongTin {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin-top: 20px;
+  font-size: var(--step-small);
+}
+.thongTin dt {
+  color: var(--text-2);
+}
+.thongTin dd {
+  margin: 0;
+}
+
+.nhanNgung {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 16px;
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+
+.khoiThongSo {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.khoiThongSo h2,
+.khoi h2 {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.bangThongSo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step-small);
+}
+.bangThongSo caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 20px 0 8px;
+  color: var(--text);
+}
+.bangThongSo th,
+.bangThongSo td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.bangThongSo th {
+  width: 38%;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.chuaCo {
+  color: var(--text-2);
+  font-size: var(--step-small);
+}
+.nguon {
+  margin-top: 16px;
+  color: var(--text-2);
+  font-size: var(--step-small);
+}
+
+.khoi {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.dsTaiLieu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.dsTaiLieu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  color: var(--link);
+}
+
+.luoi {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .luoi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .luoi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.the {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-alt);
+  color: var(--text);
+  min-width: 0;
+}
+.the:hover h3,
+.the:focus-visible h3 {
+  text-decoration: underline;
+}
+.theAnh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: #fff;
+  padding: 8%;
+}
+.theAnh img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.theThan {
+  padding: 12px 14px 16px;
+}
+.theThan h3 {
+  font-size: var(--step-small);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.theHang {
+  margin-top: 4px;
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+
+.nhomCon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.nhomCon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--step-small);
+}
+.nhomCon a:hover {
+  border-color: var(--text-2);
+}
+
+.moTaNhom {
+  margin-top: 16px;
+  max-width: 780px;
+  font-size: var(--step-body);
+  line-height: 1.55;
+  color: var(--text-2);
+}
