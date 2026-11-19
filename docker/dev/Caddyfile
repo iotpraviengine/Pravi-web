@@ -1,0 +1,28 @@
+# Caddy cho máy tính — cùng quy tắc với docker/vps/Caddyfile (T088), khác ở chỗ không có TLS và Next chạy ngoài container.
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	# Tệp gốc WordPress giữ nguyên đường dẫn (hiến pháp I). Không có tệp → 404, không chuyển cho Next.
+	handle /wp-content/uploads/* {
+		uri strip_prefix /wp-content/uploads
+		root * /srv/uploads
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Ảnh tải lên mới từ trang quản trị.
+	handle /media/* {
+		uri strip_prefix /media
+		root * /srv/media
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Còn lại: Next (proxy.ts là nơi duy nhất quyết định chuyển hướng trang).
+	handle {
+		reverse_proxy host.docker.internal:3000
+	}
+}

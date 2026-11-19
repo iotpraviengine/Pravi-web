@@ -1,0 +1,51 @@
+# Môi trường máy tính cho web SKV giai đoạn 2 (T004).
+# Chạy:  docker compose -f docker/dev.yml up -d
+# - Postgres 17 chỉ mở trên 127.0.0.1:5432 (không ra mạng ngoài).
+# - Caddy :8080 giống production: /wp-content/uploads và /media trả tệp tĩnh, còn lại chuyển về Next ở cổng 3000 trên máy.
+#   Mọi phép quét URL/PDF (quickstart) chạy qua http://localhost:8080.
+
+name: skv-web-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: skv
+      POSTGRES_USER: skv
+      # Mật khẩu chỉ dùng cho máy tính; production đặt trong .env trên VPS, không vào git.
+      POSTGRES_PASSWORD: ${DEV_POSTGRES_PASSWORD:-skv-dev-only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # DB tạm để script nhập đọc dump WordPress (T025). Chỉ bật khi cần:  docker compose -f docker/dev.yml --profile nhap up -d
+  mariadb-nhap:
+    image: mariadb:11
+    profiles: ["nhap"]
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-dev-only
+      MARIADB_ROOT_PASSWORD: wp-dev-only
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - wpdata:/var/lib/mysql
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dev/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../du-lieu/uploads:/srv/uploads:ro
+      - ../media:/srv/media:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pgdata:
+  wpdata:

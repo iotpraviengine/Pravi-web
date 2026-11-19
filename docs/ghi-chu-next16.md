@@ -60,3 +60,7 @@ trong `specs/001-web-skv-giai-doan-2`. Bản sẽ nâng (≥ 16.4.5) phải đ�
 1. Biến module trong Proxy có giữ giữa các yêu cầu trên `next start` không → chọn phương án A/B/C cho bảng URL.
 2. `/Slug-Hoa` (không "/") → đúng **một** 301 tới `/slug-hoa/` với ba cờ ở trên; điều hướng `<Link>` trong trang vẫn chạy.
 3. URL bịa → mã 404 thật.
+
+## Cảnh báo khi build (T008)
+
+- Next 16.4.6 cảnh báo: bật `cacheComponents` mà chưa khai `partialPrefetching`. Tài liệu khuyên dự án mới bật cả hai. Chưa bật vì chưa biết Payload admin có chạy ổn với Partial Prefetching không → thử ở T009 (bật `partialPrefetching: true`, kiểm `/admin` và điều hướng trang công khai).
