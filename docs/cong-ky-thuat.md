@@ -42,3 +42,7 @@ Bài kiểm lặp lại được: `npx playwright test tests/e2e/cong-ky-thuat.s
 
 - `partialPrefetching: true` (Next khuyên bật cùng `cacheComponents`) — để lại khi dựng trang công khai thật (US2).
 - Chạy lại toàn bộ trên Node ≥ 24.22.3 sau khi cập nhật.
+
+## Chạy lại trên Node 24.22.3 (19/11, chiều)
+
+Sau khi người dùng cập nhật Node lên **24.22.3** (đúng yêu cầu Payload 3.94.0): không còn cảnh báo EBADENGINE; dựng lại DB thử từ trống, áp 3 migration (khởi tạo + 2 gia tăng), nạp dữ liệu thử; `next build` + `next start`. Kết quả: **42/42 bài đơn vị, 19/19 bài đầu-cuối đạt** (gồm cổng kỹ thuật, vòng đời URL, ghi đồng thời, 13 ca hồi quy rà soát Codex), log máy chủ không lỗi. Cổng kỹ thuật **ĐẠT trên Node được hỗ trợ**.

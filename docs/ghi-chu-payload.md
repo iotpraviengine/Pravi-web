@@ -14,7 +14,7 @@ Cài ngày 19/11/2026, ghim phiên bản chính xác (`--save-exact`).
 
 Không cài plugin redirects (chuyển hướng tự làm, xem research 4).
 
-## ⚠ Node trên máy chưa đạt
+## ✅ Node trên máy (đã cập nhật 19/11 lên 24.22.3)
 
 Payload 3.94.0 yêu cầu Node `^22.23.5 || ^24.22.3 || >=26.13.1`. Máy đang có **Node 24.22.1** (thiếu 2 bản vá). npm cài
 được (chỉ cảnh báo EBADENGINE) nhưng không được hãng hỗ trợ. → **Bạn cập nhật Node lên bản 24 mới nhất** (bộ cài chính
