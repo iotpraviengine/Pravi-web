@@ -2,9 +2,10 @@
  * Catalog PDF giữ đường dẫn cũ (T042). Danh sách: các dòng `tep` *.pdf trong du-lieu/url-cu.csv (53 tệp, báo cáo
  * "Catalog PDF giữ lại"). Mỗi tệp → Media (duongDanCu, không tải tệp) + TaiLieu (hãng suy từ tên tệp, chỉ khi khớp
  * đúng slug thương hiệu; không khớp thì để trống cho nhân viên điền). Gắn vào sản phẩm có HTML gốc nhắc tới tệp đó.
- * Checksum để trống tới khi có thư mục uploads (tải ~5 GB cần người dùng đồng ý).
+ * Checksum SHA-256 tính từ tệp trong UPLOADS_DIR (mặc định du-lieu/uploads) nếu đã có; chưa có tệp thì để trống.
  */
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { Payload } from "payload";
@@ -58,7 +59,10 @@ export async function nhapTaiLieu(payload: Payload, _wp: Wp, tk: ThongKe) {
       (await payload.create({ collection: "media", data: { duongDanCu: duong, alt: tenTuTep(tenTep), altTuDong: true, filename: tenTep, mimeType: "application/pdf" } as never, depth: 0 }));
 
     const lienQuan = sps.filter((s) => (s.noiDungGoc ?? "").toLowerCase().includes(thap)).map((s) => s.id);
-    const data = { ten: tenTuTep(tenTep), loai: loaiTuTen(thap) as "catalog" | "datasheet" | "huong-dan", hang: hang?.id, file: media.id, sanPham: lienQuan };
+    const tepMay = path.join(path.resolve(process.env.UPLOADS_DIR ?? "du-lieu/uploads"), decodeURIComponent(duong).replace(/^\/wp-content\/uploads\//, ""));
+    const checksum = existsSync(tepMay) ? createHash("sha256").update(readFileSync(tepMay)).digest("hex") : undefined;
+    if (!checksum) tk["pdf-chua-co-tep"] = (tk["pdf-chua-co-tep"] ?? 0) + 1;
+    const data = { ten: tenTuTep(tenTep), loai: loaiTuTen(thap) as "catalog" | "datasheet" | "huong-dan", hang: hang?.id, file: media.id, sanPham: lienQuan, checksum };
     const coTl = await payload.find({ collection: "tai-lieu", where: { file: { equals: media.id } }, limit: 1, depth: 0 });
     const tl = coTl.docs[0]
       ? await payload.update({ collection: "tai-lieu", id: coTl.docs[0].id, data, depth: 0 })

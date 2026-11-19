@@ -30,3 +30,4 @@ Kiểm ngày 19/11/2026. Bản chụp chỉ đọc nằm ở `du-lieu/nguon/` (t
 
 - `du-lieu/nguon/doi-chieu-H-series/`: bản chụp chỉ đọc của `Dựng mô phỏng\don-dep-web\doi-chieu-H-series\` (đối chiếu NovaStar H2/H5/H9/H15 ngày 17/11). Bước nhập `da-soat` (T041) đọc `ban-moi-4-trang.json` và kiểm phiên bản tài liệu trong `H*.md`.
 - `du-lieu/bao-cao/thong-so-trong-van.csv`: do bước nhập `san-pham` sinh ra (số liệu còn trong câu văn, cho người duyệt văn và test T046).
+- `du-lieu/nguon/pdf-web-2026-11-19/`: 53 PDF tải từ skv.lighting ngày 19/11 (52,9 MB, người dùng đồng ý), giữ cấu trúc thư mục uploads; đã chép vào `du-lieu/uploads` bằng `doi-soat-uploads --chep`. Ảnh (~5 GB) chưa tải.
