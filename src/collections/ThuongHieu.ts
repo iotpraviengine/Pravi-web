@@ -1,5 +1,7 @@
 import type { CollectionConfig } from "payload";
 
+import { baoVeThuongHieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
+
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
 
 /**
@@ -12,6 +14,9 @@ export const ThuongHieu: CollectionConfig = {
   admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "vaiTro", "trongTam", "dangBan"] },
   access: { read: congKhaiTruThungRac, create: nhanVien, update: nhanVien, delete: quanTri },
   trash: true,
+  // Hợp đồng quyền-quan-tri: mọi thay đổi nội dung có lịch sử phiên bản (Codex P3-05 lượt 2).
+  versions: { maxPerDoc: 50 },
+  hooks: { beforeChange: [baoVeThuongHieu], beforeDelete: [khoaXoaVinhVien] },
   fields: [
     { name: "ten", label: "Tên", type: "text", required: true },
     { name: "slug", label: "Mã (không dấu)", type: "text", required: true, unique: true, index: true },

@@ -41,7 +41,7 @@ const seoSach = (s?: string) => (s && !s.includes("%") ? s.trim() : undefined);
 
 export type ThongKe = Record<string, number>;
 
-export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe) {
+export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = false) {
   const terms = await truyVan<{ term_id: number; name: string; slug: string }>(
     wp,
     "SELECT t.term_id, t.name, t.slug FROM {p}terms t JOIN {p}term_taxonomy tt ON tt.term_id=t.term_id WHERE tt.taxonomy='pa_thuong-hieu'",
@@ -49,7 +49,8 @@ export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe) {
   const brands = JSON.parse(readFileSync(path.resolve("content/brands.json"), "utf8")) as { name: string; badge?: string; text?: string; featured?: boolean }[];
   const TRONG_TAM = ["ledman", "novastar", "boe", "pixelhue", "djpower", "muxwave"];
   // Tên miền tài liệu chính thức: chỉ ghi khi chắc chắn; còn lại để nhân viên bổ sung (không đoán).
-  const TEN_MIEN: Record<string, string[]> = { novastar: ["novastar.tech"], pixelhue: ["pixelhue.com"] };
+  // en-website001.oss-us-east-1.aliyuncs.com: kho tài liệu của trang NovaStar (đúng host bucket, không phải cả aliyuncs.com).
+  const TEN_MIEN: Record<string, string[]> = { novastar: ["novastar.tech", "en-website001.oss-us-east-1.aliyuncs.com"], pixelhue: ["pixelhue.com"] };
   const ds = [...terms.map((t) => ({ ten: t.name, slug: t.slug, wpTermId: t.term_id })), { ten: "Chưa rõ hãng", slug: "chua-ro-hang", wpTermId: 0 }];
   for (const b of brands) if (!ds.some((d) => d.slug === b.name.toLowerCase().replace(/[^a-z0-9]+/g, ""))) ds.push({ ten: b.name, slug: b.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), wpTermId: 0 });
   for (const d of ds) {
@@ -67,13 +68,17 @@ export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe) {
       tenMienHang: (TEN_MIEN[d.slug] ?? []).map((tenMien) => ({ tenMien })),
     };
     const co = await payload.find({ collection: "thuong-hieu", where: { slug: { equals: d.slug } }, limit: 1, depth: 0 });
-    if (co.docs[0]) await payload.update({ collection: "thuong-hieu", id: co.docs[0].id, data, depth: 0 });
-    else await payload.create({ collection: "thuong-hieu", data, depth: 0 });
+    // Đã có: thông tin hãng (tên miền chính thức, giới thiệu…) là dữ liệu biên tập — giữ nguyên, trừ khi --ghi-de (Codex P3-07).
+    if (!co.docs[0]) await payload.create({ collection: "thuong-hieu", data, depth: 0 });
+    else if (ghiDe) {
+      const tenMienCu = ((co.docs[0] as { tenMienHang?: { tenMien?: string }[] }).tenMienHang ?? []).map((x) => ({ tenMien: x.tenMien }));
+      await payload.update({ collection: "thuong-hieu", id: co.docs[0].id, data: { ...data, tenMienHang: tenMienCu.length ? tenMienCu : data.tenMienHang }, depth: 0 });
+    } else tk["thuong-hieu-giu-nguyen"] = (tk["thuong-hieu-giu-nguyen"] ?? 0) + 1;
     tk["thuong-hieu"] = (tk["thuong-hieu"] ?? 0) + 1;
   }
 }
 
-export async function nhapNhom(payload: Payload, wp: Wp, tk: ThongKe) {
+export async function nhapNhom(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = false) {
   const giu = docDanhMucUrl();
   const terms = await truyVan<{ term_id: number; name: string; slug: string; parent: number; description: string }>(
     wp,
@@ -98,53 +103,88 @@ export async function nhapNhom(payload: Payload, wp: Wp, tk: ThongKe) {
         slug,
         wpId: t.term_id,
         slugCu: coKyTuNgoaiAscii(slug) ? slug : undefined,
+        canDuyetVan: true, // mô tả/SEO nhóm nhập từ WordPress chờ duyệt (Codex P3-18)
         _status: "published",
       };
       if (lan === 2) {
         if (!t.parent || !idTheoTerm.has(t.parent)) continue;
         data.cha = idTheoTerm.get(t.parent);
       }
-      const id = await luuCoUrl(payload, "nhom-san-pham", t.term_id, data);
+      // Đã có: chỉ gắn nhóm cha khi còn trống; nội dung nhóm là của biên tập (Codex P3-07).
+      const id = await luuCoUrl(payload, "nhom-san-pham", t.term_id, data, { ghiDe, tk, capNhat: (cu) => (lan === 2 && !cu.cha ? { cha: data.cha } : null) });
       idTheoTerm.set(t.term_id, id);
       if (lan === 1) tk["nhom-san-pham"] = (tk["nhom-san-pham"] ?? 0) + 1;
     }
   }
 }
 
-/** Tạo/cập nhật theo wpId trong giao dịch có khóa URL. */
-export async function luuCoUrl(payload: Payload, collection: "san-pham" | "nhom-san-pham", wpId: number, data: Record<string, unknown>) {
+/**
+ * Tạo theo wpId, hoặc cập nhật CÓ GIỚI HẠN khi đã có (Codex P3-07) — trong giao dịch có khóa URL.
+ * - Chưa có: tạo đủ trường, xuất bản.
+ * - Đã có, mặc định: chỉ ghi các trường bộ nhập quản lý (`capNhat(cu)`; null = để nguyên). Không bao giờ ghi slug,
+ *   slugCu, trạng thái xuất bản, tình trạng kinh doanh khi cập nhật — đó là quyết định biên tập.
+ * - Đã có, `--ghi-de`: ghi lại nội dung từ WordPress nhưng vẫn giữ slug, xuất bản, tình trạng kinh doanh.
+ * - Bản mới nhất là bản nháp (nhân viên đang sửa) → bỏ qua, không đụng tới (cập nhật có thể xuất bản luôn bản nháp).
+ * - Không bao giờ thay thông số đã đối chiếu bằng bảng cũ chưa đối chiếu.
+ */
+export type TuyChonLuu = { ghiDe?: boolean; capNhat?: (cu: Record<string, unknown>) => Record<string, unknown> | null; tk?: ThongKe };
+const KHONG_GHI_KHI_CAP_NHAT = ["slug", "slugCu", "_status", "trangThai", "wpId"];
+
+export async function luuCoUrl(payload: Payload, collection: "san-pham" | "nhom-san-pham", wpId: number, data: Record<string, unknown>, tc: TuyChonLuu = {}) {
   return trongGiaoDichUrl(payload, async (req) => {
     req.context.nhapWordPress = true;
     const co = await payload.find({ collection, where: { wpId: { equals: wpId } }, limit: 1, depth: 0, trash: true, req, draft: true });
-    // Nhập lại không được ghi đè thông số đã đối chiếu (bước da-soat hoặc nhân viên đã soát) bằng bảng cũ chưa đối chiếu.
-    const cu = co.docs[0] as { thongSo?: { trangThai?: string }[] } | undefined;
-    if (data.thongSo && cu?.thongSo?.some((h) => h.trangThai === "da-doi-chieu") && !(data.thongSo as { trangThai?: string }[]).some((h) => h.trangThai === "da-doi-chieu")) {
-      delete data.thongSo;
+    const cu = co.docs[0] as unknown as (Record<string, unknown> & { id: number | string; _status?: string; thongSo?: { trangThai?: string }[] }) | undefined;
+    if (!cu) return (await payload.create({ collection, data: data as never, depth: 0, req, context: { nhapWordPress: true } })).id;
+
+    const dem = (k: string) => {
+      if (tc.tk) tc.tk[k] = (tc.tk[k] ?? 0) + 1;
+    };
+    if (cu._status === "draft") {
+      dem(`${collection}-bo-qua-ban-nhap`);
+      return cu.id;
     }
-    const doc = co.docs[0]
-      ? await payload.update({ collection, id: co.docs[0].id, data: data as never, depth: 0, req, context: { nhapWordPress: true } })
-      : await payload.create({ collection, data: data as never, depth: 0, req, context: { nhapWordPress: true } });
+    let moi: Record<string, unknown> | null = tc.ghiDe ? { ...data } : (tc.capNhat?.(cu) ?? null);
+    if (!moi) {
+      dem(`${collection}-giu-nguyen`);
+      return cu.id;
+    }
+    moi = Object.fromEntries(Object.entries(moi).filter(([k]) => !KHONG_GHI_KHI_CAP_NHAT.includes(k)));
+    const thongSoMoi = moi.thongSo as { trangThai?: string }[] | undefined;
+    if (thongSoMoi && cu.thongSo?.some((h) => h.trangThai === "da-doi-chieu") && !thongSoMoi.some((h) => h.trangThai === "da-doi-chieu")) delete moi.thongSo;
+    const doc = await payload.update({ collection, id: cu.id, data: { ...moi, _status: cu._status } as never, depth: 0, req, context: { nhapWordPress: true } });
+    dem(`${collection}-cap-nhat`);
     return doc.id;
   });
 }
 
+/** Alt nhập từ WordPress chỉ giữ khi không mang số liệu ngoài tên sản phẩm; không thì dùng tên sản phẩm (Codex P3-02). */
+export function altAnToan(alt: string, tenSp: string): string {
+  const a = (alt ?? "").trim();
+  return a && !/\d/.test(a.split(tenSp).join(" ")) ? a : tenSp;
+}
+
 /** Bản ghi Media cho một tệp WordPress (không tải lại tệp — trỏ đường dẫn gốc). */
-async function layMedia(payload: Payload, cache: Map<number, number | string>, att: { id: number; file: string; alt: string; tieuDe: string }) {
+async function layMedia(payload: Payload, cache: Map<number, number | string>, att: { id: number; file: string; alt: string; tieuDe: string; tenSp: string }) {
   if (cache.has(att.id)) return cache.get(att.id)!;
   const duong = duongDanTep(att.file);
+  const alt = altAnToan(att.alt || att.tieuDe, att.tenSp);
   const co = await payload.find({ collection: "media", where: { duongDanCu: { equals: duong } }, limit: 1, depth: 0 });
+  const cu = co.docs[0] as { id: number | string; alt?: string } | undefined;
+  // Bản ghi cũ còn alt mang số liệu (nhập trước khi có quy tắc) → thay bằng alt an toàn.
+  if (cu && cu.alt && altAnToan(cu.alt, att.tenSp) !== cu.alt) await payload.update({ collection: "media", id: cu.id, data: { alt, altTuDong: true } as never, depth: 0 });
   const doc =
-    co.docs[0] ??
+    cu ??
     (await payload.create({
       collection: "media",
-      data: { duongDanCu: duong, alt: att.alt || att.tieuDe, altTuDong: !att.alt, filename: path.posix.basename(att.file), mimeType: mimeTuTen(att.file) } as never,
+      data: { duongDanCu: duong, alt, altTuDong: alt !== att.alt, filename: path.posix.basename(att.file), mimeType: mimeTuTen(att.file) } as never,
       depth: 0,
     }));
   cache.set(att.id, doc.id);
   return doc.id;
 }
 
-export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan?: number) {
+export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan?: number, ghiDe = false) {
   const giu = docDanhMucUrl();
   const sp = await truyVan<{ ID: number; post_title: string; post_name: string; post_content: string; post_excerpt: string }>(
     wp,
@@ -176,7 +216,10 @@ export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
   const attMeta = await layMeta(wp, [...attIds], ["_wp_attached_file", "_wp_attachment_image_alt"]);
   const attTieuDe = new Map((await truyVan<{ ID: number; post_title: string }>(wp, `SELECT ID, post_title FROM {p}posts WHERE ID IN (${[...attIds].join(",") || 0})`)).map((r) => [r.ID, r.post_title]));
   const cacheMedia = new Map<number, number | string>();
-  const trongVan: string[][] = [["wp_id", "slug", "gia_tri"]];
+  const trongVan: string[][] = [["wp_id", "slug", "noi", "gia_tri"]];
+  // Quyết định của người dùng 19/11 (Codex P3-17): tên sản phẩm WordPress GIỮ NGUYÊN làm dữ liệu nhận diện (khách và Google
+  // đang gọi theo tên này); tên có cụm "số + đơn vị" được liệt kê để nhân viên đối chiếu tài liệu hãng rồi sửa dần trong CMS.
+  const tenCoThongSo: string[][] = [["wp_id", "slug", "ten", "cum_so_lieu"]];
 
   let i = 0;
   for (const s of chon) {
@@ -202,11 +245,13 @@ export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
     for (const a of [m?.get("_thumbnail_id"), ...(m?.get("_product_image_gallery") ?? "").split(",")].filter(Boolean).map(Number)) {
       const am = attMeta.get(a);
       if (!am?.get("_wp_attached_file")) continue;
-      anh.push(await layMedia(payload, cacheMedia, { id: a, file: am.get("_wp_attached_file")!, alt: am.get("_wp_attachment_image_alt") ?? "", tieuDe: attTieuDe.get(a) ?? s.post_title }));
+      anh.push(await layMedia(payload, cacheMedia, { id: a, file: am.get("_wp_attached_file")!, alt: am.get("_wp_attachment_image_alt") ?? "", tieuDe: attTieuDe.get(a) ?? s.post_title, tenSp: s.post_title.trim() }));
     }
     const slug = giu.get(`san-pham:${s.ID}`)!.khoa;
     const mt = lamSachHtml(tach.moTaNgan).html;
     const nd = lamSachHtml(tach.noiDung).html;
+    const seo = { tieuDe: seoSach(m?.get("rank_math_title")), moTa: seoSach(m?.get("rank_math_description")) };
+    const noiDungGoc = [s.post_excerpt, s.post_content, ...tabs.map((t) => `<!-- tab: ${t.title} -->${t.content}`)].join("\n<!-- ---- -->\n");
     await luuCoUrl(payload, "san-pham", s.ID, {
       ten: s.post_title.trim(),
       thuongHieu: hang,
@@ -215,17 +260,23 @@ export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
       anh,
       moTaNgan: mt,
       noiDung: nd,
-      canDuyetVan: tach.canDuyetVan,
-      noiDungGoc: [s.post_excerpt, s.post_content, ...tabs.map((t) => `<!-- tab: ${t.title} -->${t.content}`)].join("\n<!-- ---- -->\n"),
+      // Văn và SEO nhập từ WordPress LUÔN chờ duyệt — bộ dò chỉ liệt kê chỗ cần xem (CSV), không tự công khai (Codex
+      // P3-04 lượt 3). Biên tập viên bỏ cờ là thao tác duyệt (bị từ chối nếu còn số liệu).
+      canDuyetVan: true,
+      noiDungGoc,
       thongSo: tach.thongSo,
-      seo: { tieuDe: seoSach(m?.get("rank_math_title")), moTa: seoSach(m?.get("rank_math_description")) },
+      seo,
       slug,
       wpId: s.ID,
       slugCu: coKyTuNgoaiAscii(slug) ? slug : undefined,
       _status: "published",
-    });
+    }, { ghiDe, tk, capNhat: () => ({ noiDungGoc, thongSo: tach.thongSo }) }); // mặc định chỉ làm mới HTML gốc + bảng chưa đối chiếu
     tk["san-pham"] = (tk["san-pham"] ?? 0) + 1;
-    if (tach.canDuyetVan) for (const g of soLieuTrongVan(`${mt}\n${nd}`)) trongVan.push([String(s.ID), slug, g]);
+    const cumTen = soLieuTrongVan(`<p>${s.post_title.trim()}</p>`).filter((g) => !/[:：]/.test(g));
+    if (cumTen.length) tenCoThongSo.push([String(s.ID), slug, s.post_title.trim(), cumTen.join(" | ")]);
+    for (const g of soLieuTrongVan(`${mt}\n${nd}`, tach.thongSo)) trongVan.push([String(s.ID), slug, "van", g]);
+    const seoVan = `<p>${seo.tieuDe ?? ""}</p><p>${seo.moTa ?? ""}</p>`.split(s.post_title.trim()).join(" ");
+    for (const g of soLieuTrongVan(seoVan, tach.thongSo)) trongVan.push([String(s.ID), slug, "seo", g]);
     if (tach.canDuyetVan) tk["can-duyet-van"] = (tk["can-duyet-van"] ?? 0) + 1;
     tk["hang-thong-so"] = (tk["hang-thong-so"] ?? 0) + tach.thongSo.length;
   }
@@ -236,6 +287,9 @@ export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
     const csv = trongVan.map((d) => d.map((o) => `"${o.replace(/"/g, '""')}"`).join(",")).join("\n");
     writeFileSync(path.resolve("du-lieu/bao-cao/thong-so-trong-van.csv"), `﻿${csv}\n`, "utf8");
     tk["so-lieu-trong-van"] = trongVan.length - 1;
+    const csvTen = tenCoThongSo.map((d) => d.map((o) => `"${o.replace(/"/g, '""')}"`).join(",")).join("\n");
+    writeFileSync(path.resolve("du-lieu/bao-cao/ten-co-thong-so.csv"), `\ufeff${csvTen}\n`, "utf8");
+    tk["ten-co-thong-so"] = tenCoThongSo.length - 1;
   }
   void giaiMa;
 }

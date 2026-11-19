@@ -1,0 +1,17 @@
+/**
+ * Phân trang danh sách (?trang=N) — một quy tắc cho proxy (quyết mã 404) và mẫu trang (Codex P3-13, P3-14).
+ * Proxy là nơi duy nhất quyết mã trạng thái: với cacheComponents, notFound() trong trang vẫn trả 200.
+ */
+export const MOI_TRANG = 60;
+
+/** Số trang từ tham số: vắng → 1; chỉ chữ số (tối đa 6), ≥ 1 → số đó; còn lại → null (không hợp lệ). */
+export function docSoTrang(giaTri: string | string[] | null | undefined): number | null {
+  if (giaTri === null || giaTri === undefined) return 1;
+  const s = Array.isArray(giaTri) ? giaTri[0] : giaTri;
+  if (Array.isArray(giaTri) && giaTri.length > 1) return null;
+  if (!/^\d{1,6}$/.test(s)) return null;
+  const n = Number(s);
+  return n >= 1 ? n : null;
+}
+
+export const tongSoTrang = (tong: number) => Math.max(1, Math.ceil(tong / MOI_TRANG));

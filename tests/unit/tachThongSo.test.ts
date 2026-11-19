@@ -11,6 +11,9 @@ describe("hangTuBang", () => {
       ["Model", "H5", "chua-doi-chieu"],
     ]);
   });
+  it("giải mã ký tự HTML trong ô (&lt; &amp;)", () => {
+    expect(hangTuBang("<table><tr><td>Độ ồn</td><td>&lt;45 dB(A) &amp; êm</td></tr></table>")[0].giaTri).toBe("<45 dB(A) & êm");
+  });
   it("bảng 3 cột có nhóm rowspan và dòng tiêu đề", () => {
     const r = hangTuBang(
       '<table><tr><td colspan="3">Tổng thể</td></tr><tr><td rowspan="2">Điện</td><td>Đầu nối</td><td>AC 100-240V</td></tr><tr><td>Công suất</td><td>60 W</td></tr></table>',

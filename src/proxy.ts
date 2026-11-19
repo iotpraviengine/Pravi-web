@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { BanChupUrl, type BangUrl } from "@/lib/bangUrl";
 import { duongDanChuan, khoaTra, laDangChuan } from "@/lib/chuanHoaUrl";
 import { HEADER_TRANG } from "@/lib/layTrang";
+import { docSoTrang } from "@/lib/phanTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
@@ -61,6 +62,28 @@ function trangLoi(status: 404 | 410 | 503) {
   });
 }
 
+/**
+ * Trước khi 301 kèm query: nếu có ?trang và đích là danh sách phân trang, kiểm số trang ngay (một bước, không 301 tới 404).
+ * Không có ?trang → 200 (không cần gọi). Lỗi gọi nội bộ → 503.
+ */
+async function kiemTrangDich(khoaDich: string | null, url: URL): Promise<200 | 404 | 503> {
+  if (!url.searchParams.has("trang") || khoaDich === null) return 200;
+  try {
+    const r = await goiNoiBo(`/api/noi-bo/trang?khoa=${encodeURIComponent(khoaDich)}`);
+    if (!r.ok) return 503;
+    const xt = (await r.json()) as { loai: string; soTrang?: number };
+    // Đích vừa đổi (thêm một bước) → 503 cho thử lại; đích không còn → 404 (không 301 tới trang chết) — Codex P3-24.
+    if (xt.loai === "chuyen") return 503;
+    if (xt.loai !== "song") return 404;
+    if (xt.soTrang === undefined) return 200;
+    const ds = url.searchParams.getAll("trang");
+    const n = docSoTrang(ds.length === 1 ? ds[0] : ds);
+    return n === null || n > xt.soTrang ? 404 : 200;
+  } catch {
+    return 503;
+  }
+}
+
 /** Ghép query của URL nhận vào vào đích (đích không có query — SKV-13). */
 function dichVoiQuery(den: string, url: URL) {
   const d = new URL(den, url);
@@ -83,7 +106,12 @@ export async function proxy(request: NextRequest) {
 
   const kq = banChup.phanGiai(khoa);
   if (kq.loai === "xoa-han") return trangLoi(410);
-  if (kq.loai === "chuyen") return NextResponse.redirect(dichVoiQuery(kq.den, url), 301);
+  if (kq.loai === "chuyen") {
+    // Đích cuối kèm ?trang phải hợp lệ — không 301 tới một trang sẽ trả 404 (Codex P3-20).
+    const kt = await kiemTrangDich(khoaTra(new URL(kq.den, url).pathname), url);
+    if (kt !== 200) return trangLoi(kt);
+    return NextResponse.redirect(dichVoiQuery(kq.den, url), 301);
+  }
 
   if (laTuyenCoDinhDaDung(khoa)) {
     if (!laDangChuan(url.pathname)) return NextResponse.redirect(dichVoiQuery(duongDanChuan(khoa), url), 301);
@@ -91,9 +119,13 @@ export async function proxy(request: NextRequest) {
   }
 
   if (kq.loai === "song") {
-    if (!laDangChuan(url.pathname)) return NextResponse.redirect(dichVoiQuery(duongDanChuan(khoa), url), 301);
+    if (!laDangChuan(url.pathname)) {
+      const kt = await kiemTrangDich(khoa, url);
+      if (kt !== 200) return trangLoi(kt);
+      return NextResponse.redirect(dichVoiQuery(duongDanChuan(khoa), url), 301);
+    }
     // Xác thực lại ngay trước khi cho qua và lấy mã phiên bản bất biến cho trang (Codex lượt 4, mục 1).
-    let xt: { loai: string; den?: string; trang?: unknown };
+    let xt: { loai: string; den?: string; trang?: unknown; soTrang?: number };
     try {
       const r = await goiNoiBo(`/api/noi-bo/trang?khoa=${encodeURIComponent(khoa)}`);
       if (!r.ok) throw new Error(`trang ${r.status}`);
@@ -102,8 +134,18 @@ export async function proxy(request: NextRequest) {
       return trangLoi(503);
     }
     if (xt.loai === "xoa-han") return trangLoi(410);
-    if (xt.loai === "chuyen" && xt.den) return NextResponse.redirect(dichVoiQuery(xt.den, url), 301);
+    if (xt.loai === "chuyen" && xt.den) {
+      const kt = await kiemTrangDich(khoaTra(new URL(xt.den, url).pathname), url);
+      if (kt !== 200) return trangLoi(kt);
+      return NextResponse.redirect(dichVoiQuery(xt.den, url), 301);
+    }
     if (xt.loai !== "song") return trangLoi(404);
+    // Danh sách phân trang: ?trang sai dạng hoặc vượt số trang → 404 thật (Codex P3-14). Không phải danh sách → bỏ qua.
+    if (xt.soTrang !== undefined) {
+      const ds = url.searchParams.getAll("trang");
+      const n = docSoTrang(ds.length ? (ds.length === 1 ? ds[0] : ds) : null);
+      if (n === null || n > xt.soTrang) return trangLoi(404);
+    }
     const h = boHeaderTrang(request);
     h.set(HEADER_TRANG, Buffer.from(JSON.stringify(xt.trang)).toString("base64url"));
     return NextResponse.next({ request: { headers: h } });

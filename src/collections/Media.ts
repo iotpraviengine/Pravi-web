@@ -2,6 +2,7 @@ import path from "node:path";
 import type { CollectionConfig } from "payload";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
+import { chanMediaNguon, chanXoaMediaNguon } from "../hooks/baoVeMedia";
 
 /**
  * Ảnh và tệp (T012). data-model.md: Media.duongDanCu, Media.alt, Media.altTuDong.
@@ -48,6 +49,8 @@ export const Media: CollectionConfig = {
     },
   ],
   hooks: {
+    beforeOperation: [chanMediaNguon],
+    beforeDelete: [chanXoaMediaNguon],
     afterRead: [
       ({ doc }) => {
         // Tệp cũ: URL công khai chính là đường dẫn gốc (hiến pháp I).

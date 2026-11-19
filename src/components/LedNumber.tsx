@@ -25,7 +25,7 @@ export function LedNumber({ text, href, label }: { text: string; href: string; l
     let rows = 0;
     let mask = new Uint8Array(0);
     let scan = reduce ? Number.POSITIVE_INFINITY : -1; // column the reveal has reached; -1 = not started
-    let lamp = { x: -1e4, y: -1e4, on: 0, target: 0 };
+    const lamp = { x: -1e4, y: -1e4, on: 0, target: 0 };
     let frame = 0;
     let last = 0;
     let disposed = false;

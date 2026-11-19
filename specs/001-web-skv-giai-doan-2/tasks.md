@@ -96,7 +96,7 @@ các bước chuyển và quay lui.
 - [X] T044 [P] [US1] Viết mẫu `src/components/mau-trang/TrangNhomSanPham.tsx` (thẻ sản phẩm, nhóm con)
 - [X] T045 [US1] Nối hai mẫu vào `src/app/(site)/[...duongdan]/page.tsx`
 - [X] T046 [US1] Viết `tests/e2e/thong-so-khong-lot.spec.ts` dùng fixture chứa **chính các giá trị chưa đối chiếu** của từng sản phẩm, lấy từ **cả** `thongSo` `chua-doi-chieu` **và** `du-lieu/bao-cao/thong-so-trong-van.csv` (bỏ các giá trị trùng tên model): HTML trang, `moTaNgan`, thẻ mô tả SEO, JSON-LD, kết quả lọc và kết quả tìm kiếm không chứa giá trị nào trong đó; sản phẩm `canDuyetVan` chưa duyệt không hiện `noiDung` — *ĐẠT 19/11: 537 trang, 14.631 giá trị; thêm kiểm API REST công khai (hook afterRead lọc hàng chưa đối chiếu, văn chưa duyệt). Bộ lọc và tìm kiếm kiểm khi dựng xong.*
-- [X] T047 [US1] Chạy T028 rồi T029 với `--moi-truong thu --kiem-tuyen-co-dinh` trên phần sản phẩm + nhóm + PDF catalog của `url-cu.csv` qua Caddy; sửa tới khi 100 % đạt — *ĐẠT 19/11: 838/838 URL (sản phẩm, nhóm, 53 PDF, 24 chuyển hướng gỡ, biến thể).*
+- [X] T047 [US1] Chạy T028 rồi T029 với `--moi-truong thu --kiem-tuyen-co-dinh` trên phần sản phẩm + nhóm + PDF catalog của `url-cu.csv` qua Caddy; sửa tới khi 100 % đạt — *ĐẠT 19/11: 838/838 URL (sản phẩm, nhóm, 53 PDF, 24 chuyển hướng gỡ, biến thể).* *Rà soát Codex Phase 3 (6 lượt, 25 phát hiện) đạt cổng 19/11 — docs/ra-soat-code-codex-p3.md.*
 
 **Checkpoint**: US1 chạy và kiểm được riêng — bản MVP
 

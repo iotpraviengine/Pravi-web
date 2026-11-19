@@ -46,26 +46,50 @@ export function suyBoLoc(thongSo: HangThongSo[] | null | undefined): BoLoc {
   return { trongNhaNgoaiTroi: moiTruong, buocDiemAnh: buoc };
 }
 
-export type TaiLieuNguon = { hang?: string | number | null; loai?: string | null };
+/** `tepDung`: tài liệu có tệp PDF dùng được (Media còn, là PDF, tài liệu có checksum) — người gọi tính, xem nguonHopLe. */
+export type TaiLieuNguon = { hang?: string | number | null; loai?: string | null; tepDung?: boolean; urlHang?: string | null };
+
+/** Đường dẫn https thuộc tên miền chính thức của hãng (kể cả tên miền con) — Codex P3-22. */
+export const urlThuocHang = (u: string | null | undefined, tenMienHang: string[]) => {
+  try {
+    const x = new URL(String(u ?? ""));
+    const host = x.hostname.toLowerCase();
+    return x.protocol === "https:" && tenMienHang.some((t) => host === t.toLowerCase() || host.endsWith(`.${t.toLowerCase()}`));
+  } catch {
+    return false;
+  }
+};
+
+const idNguonTaiLieu = (h: HangThongSo) => (typeof h.nguonTaiLieu === "object" && h.nguonTaiLieu ? h.nguonTaiLieu.id : h.nguonTaiLieu);
 
 /**
- * Kiểm nguồn một hàng đã đối chiếu theo LOẠI nguồn: tài liệu → đúng hãng của sản phẩm và là datasheet/catalog/hướng dẫn;
- * đường dẫn → tên miền thuộc danh sách tên miền chính thức của hãng. Trả thông báo lỗi hoặc null nếu hợp lệ.
+ * Kiểm nguồn một hàng đã đối chiếu theo LOẠI nguồn (Codex P3-05, P3-16): mỗi hàng chọn ĐÚNG MỘT loại.
+ * - Tài liệu: còn tồn tại (truyền null nếu đã xóa/vào thùng rác), đúng hãng, loại datasheet/catalog/hướng dẫn, và truy
+ *   nguyên được (có tệp hoặc đường dẫn trên trang hãng).
+ * - Đường dẫn: https, tên miền thuộc danh sách tên miền chính thức của hãng.
+ * Trả thông báo lỗi hoặc null nếu hợp lệ. Dùng chung khi lưu, khi dựng trang và khi trả API.
  */
 export function kiemNguon(h: HangThongSo, hangSanPham: string | number | null, taiLieu: TaiLieuNguon | null, tenMienHang: string[]): string | null {
   if (h.trangThai !== "da-doi-chieu") return null;
-  if (taiLieu) {
+  const idTl = idNguonTaiLieu(h);
+  if (idTl && h.nguonUrl) return `"${h.ten}": chỉ chọn một loại nguồn (tài liệu hãng hoặc đường dẫn), không cả hai.`;
+  if (idTl) {
+    if (!taiLieu) return `"${h.ten}": tài liệu nguồn không còn (đã xóa hoặc trong thùng rác).`;
     if (String(taiLieu.hang ?? "") !== String(hangSanPham ?? "-")) return `"${h.ten}": tài liệu nguồn không phải của hãng sản phẩm.`;
     if (!["datasheet", "catalog", "huong-dan"].includes(String(taiLieu.loai))) return `"${h.ten}": loại tài liệu nguồn không hợp lệ.`;
+    if (!taiLieu.tepDung && !urlThuocHang(taiLieu.urlHang, tenMienHang))
+      return `"${h.ten}": tài liệu nguồn chưa có tệp PDF đã đối soát hay đường dẫn https trên tên miền chính thức của hãng — không truy nguyên được.`;
     return null;
   }
   if (h.nguonUrl) {
-    let host = "";
+    let u: URL;
     try {
-      host = new URL(h.nguonUrl).hostname.toLowerCase();
+      u = new URL(h.nguonUrl);
     } catch {
       return `"${h.ten}": đường dẫn nguồn không hợp lệ.`;
     }
+    if (u.protocol !== "https:") return `"${h.ten}": đường dẫn nguồn phải là https.`;
+    const host = u.hostname.toLowerCase();
     const hopLe = tenMienHang.some((t) => host === t.toLowerCase() || host.endsWith(`.${t.toLowerCase()}`));
     return hopLe ? null : `"${h.ten}": nguồn ${host} không phải tên miền chính thức của hãng.`;
   }

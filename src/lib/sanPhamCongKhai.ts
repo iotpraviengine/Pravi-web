@@ -10,6 +10,30 @@ export const CHUA_CO_TAI_LIEU = "Chưa có tài liệu hãng";
 type CoTen = { ten?: string | null } | number | string | null | undefined;
 const tenCua = (x: CoTen) => (x && typeof x === "object" ? (x.ten ?? "") : "");
 
+/** Chuỗi SEO cũ chỉ được dùng công khai khi không còn chữ số nào ngoài tên sản phẩm (Codex P3-01). */
+const khongSoNgoaiTen = (s: string, ten: string) => !/\d/.test(ten ? s.split(ten).join(" ") : s);
+
+/** Tiêu đề trang sản phẩm: tiêu đề Rank Math cũ nếu không mang số liệu, không thì tên sản phẩm. */
+export function tieuDeSeoSanPham(doc: { ten?: unknown; seo?: { tieuDe?: string | null } | null }): string {
+  const ten = String(doc.ten ?? "").trim();
+  const cu = doc.seo?.tieuDe?.trim();
+  return cu && khongSoNgoaiTen(cu, ten) ? cu : ten;
+}
+
+/**
+ * Bản SEO công khai (trang, JSON-LD, REST/GraphQL cho khách) — một phép chiếu duy nhất. SEO nhập từ WordPress là văn
+ * CHƯA DUYỆT: chỉ dùng khi cờ `canDuyetVan` được đọc và bằng false; không thì tự sinh từ tên, hãng, nhóm (T040, Codex P3-01).
+ */
+export function seoCongKhaiSanPham(
+  doc: Parameters<typeof moTaSeoSanPham>[0] & { seo?: { tieuDe?: string | null; moTa?: string | null } | null; canDuyetVan?: unknown },
+) {
+  const ten = String(doc.ten ?? "").trim();
+  const daDuyet = doc.canDuyetVan === false;
+  const seo = daDuyet ? doc.seo : null;
+  const coTieuDe = Boolean(seo?.tieuDe && khongSoNgoaiTen(seo.tieuDe, ten));
+  return { tieuDe: coTieuDe ? tieuDeSeoSanPham({ ten, seo }) : null, moTa: moTaSeoSanPham({ ...doc, seo }) };
+}
+
 /**
  * Mô tả SEO của sản phẩm. Dùng mô tả Rank Math cũ chỉ khi nó không còn chữ số nào ngoài tên sản phẩm (tránh lọt số liệu
  * chưa đối chiếu); nếu không, sinh một câu không có số từ tên, nhóm và hãng.
@@ -17,7 +41,7 @@ const tenCua = (x: CoTen) => (x && typeof x === "object" ? (x.ten ?? "") : "");
 export function moTaSeoSanPham(doc: { ten?: unknown; seo?: { moTa?: string | null } | null; thuongHieu?: CoTen; nhom?: CoTen[] | null }): string {
   const ten = String(doc.ten ?? "").trim();
   const cu = doc.seo?.moTa?.trim();
-  if (cu && !/\d/.test(cu.split(ten).join(" "))) return cu;
+  if (cu && khongSoNgoaiTen(cu, ten)) return cu;
   const hang = tenCua(doc.thuongHieu);
   const nhom = tenCua(doc.nhom?.[0]);
   const loai = nhom ? nhom.toLowerCase() : "thiết bị";

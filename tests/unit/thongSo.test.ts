@@ -23,12 +23,22 @@ describe("suyBoLoc", () => {
 
 describe("kiemNguon", () => {
   it("tài liệu đúng hãng, đúng loại", () => {
-    expect(kiemNguon(h("A", "1"), 7, { hang: 7, loai: "datasheet" }, [])).toBeNull();
-    expect(kiemNguon(h("A", "1"), 7, { hang: 8, loai: "datasheet" }, [])).toMatch(/hãng/);
+    const tl = (them: object = {}) => ({ hang: 7, loai: "datasheet", urlHang: "https://x/a.pdf", ...them });
+    const coTl = h("A", "1", "da-doi-chieu", { nguonTaiLieu: 3 });
+    const tm = ["x"];
+    expect(kiemNguon(coTl, 7, tl(), tm)).toBeNull();
+    expect(kiemNguon(coTl, 7, tl({ hang: 8 }), tm)).toMatch(/hãng/);
+    expect(kiemNguon(coTl, 7, tl({ urlHang: null }), tm)).toMatch(/truy nguyên/);
+    expect(kiemNguon(coTl, 7, tl({ urlHang: "not-a-url" }), tm)).toMatch(/truy nguyên/);
+    expect(kiemNguon(coTl, 7, tl({ urlHang: "https://example.com/document.pdf" }), tm)).toMatch(/truy nguyên/);
+    expect(kiemNguon(coTl, 7, tl({ urlHang: null, tepDung: true }), [])).toBeNull();
+    expect(kiemNguon(coTl, 7, null, [])).toMatch(/không còn/);
+    expect(kiemNguon({ ...coTl, nguonUrl: "rác" }, 7, tl(), [])).toMatch(/một loại nguồn/);
   });
   it("đường dẫn phải thuộc tên miền hãng", () => {
     expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "https://www.novastar.tech/x.pdf" }), 7, null, ["novastar.tech"])).toBeNull();
     expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "https://skv.lighting/x" }), 7, null, ["novastar.tech"])).toMatch(/tên miền/);
+    expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "http://www.novastar.tech/x.pdf" }), 7, null, ["novastar.tech"])).toMatch(/https/);
   });
   it("thiếu nguồn bị chặn; chưa đối chiếu thì không kiểm", () => {
     expect(kiemNguon(h("A", "1"), 7, null, [])).toMatch(/phải có nguồn/);

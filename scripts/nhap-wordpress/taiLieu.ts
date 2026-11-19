@@ -2,7 +2,9 @@
  * Catalog PDF giữ đường dẫn cũ (T042). Danh sách: các dòng `tep` *.pdf trong du-lieu/url-cu.csv (53 tệp, báo cáo
  * "Catalog PDF giữ lại"). Mỗi tệp → Media (duongDanCu, không tải tệp) + TaiLieu (hãng suy từ tên tệp, chỉ khi khớp
  * đúng slug thương hiệu; không khớp thì để trống cho nhân viên điền). Gắn vào sản phẩm có HTML gốc nhắc tới tệp đó.
- * Checksum SHA-256 tính từ tệp trong UPLOADS_DIR (mặc định du-lieu/uploads) nếu đã có; chưa có tệp thì để trống.
+ * Checksum SHA-256 lấy từ BẢN NGUỒN (NGUON_PDF, mặc định bản tải 19/11 trong du-lieu/nguon), không lấy từ bản đang phục vụ;
+ * bản phục vụ (UPLOADS_DIR) khác hash nguồn → báo lỗi (Codex P3-09). Không có bản nguồn → để trống.
+ * Gắn catalog chỉ đổi trường catalog, giữ trạng thái xuất bản; sản phẩm đang có bản nháp thì bỏ qua (Codex P3-07).
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -10,6 +12,7 @@ import path from "node:path";
 
 import type { Payload } from "payload";
 
+import { trongGiaoDichUrl } from "../../src/hooks/giaoDichUrl";
 import type { ThongKe } from "./sanPham";
 import type { Wp } from "./wp";
 
@@ -39,12 +42,35 @@ export async function nhapTaiLieu(payload: Payload, _wp: Wp, tk: ThongKe) {
   const ds = docPdf();
   const hangs = (await payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 0 })).docs.filter((h) => h.slug !== "chua-ro-hang");
   // Sản phẩm + HTML gốc (trường chỉ người đăng nhập đọc được → overrideAccess mặc định của Local API)
-  const sps = (await payload.find({ collection: "san-pham", limit: 0, pagination: false, depth: 0, draft: true, select: { noiDungGoc: true, catalog: true } as never })).docs as unknown as {
+  const sps = (await payload.find({ collection: "san-pham", limit: 0, pagination: false, depth: 0, draft: true, select: { noiDungGoc: true, catalog: true, _status: true } as never }))
+    .docs as unknown as {
     id: number;
     noiDungGoc?: string;
     catalog?: (number | { id: number })[];
+    _status?: string;
   }[];
   const themCatalog = new Map<number, Set<number>>();
+
+  // P3-09: kiểm ĐỦ cả bản nguồn lẫn bản phục vụ và đối chiếu hash cho TOÀN BỘ danh sách TRƯỚC khi ghi gì. Thiếu tệp
+  // hoặc sai hash → dừng (mã thoát 1). Chỉ bỏ qua khi chủ động đặt CHO_PHEP_THIEU_PDF=1 (máy chưa có PDF).
+  const bam = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : undefined);
+  const thuMucNguon = path.resolve(process.env.NGUON_PDF ?? "du-lieu/nguon/pdf-web-2026-11-19");
+  const thuMucPhucVu = path.resolve(process.env.UPLOADS_DIR ?? "du-lieu/uploads");
+  const hashNguon = new Map<string, string | undefined>();
+  const loiTep: string[] = [];
+  for (const d of ds) {
+    const tuongDoi = decodeURIComponent(new URL(d.url).pathname).replace(/^\/wp-content\/uploads\//, "");
+    const nguon = bam(path.join(thuMucNguon, tuongDoi));
+    const phucVu = bam(path.join(thuMucPhucVu, tuongDoi));
+    hashNguon.set(d.url, nguon);
+    if (!nguon) loiTep.push(`thiếu bản nguồn: ${tuongDoi}`);
+    else if (!phucVu) loiTep.push(`thiếu bản phục vụ: ${tuongDoi}`);
+    else if (nguon !== phucVu) loiTep.push(`sai hash bản phục vụ: ${tuongDoi}`);
+  }
+  if (loiTep.length && process.env.CHO_PHEP_THIEU_PDF !== "1") {
+    throw new Error(`Nghiệm thu PDF không đạt (${loiTep.length}): ${loiTep.slice(0, 5).join("; ")}. Không ghi gì.`);
+  }
+  tk["pdf-thieu-hoac-sai"] = loiTep.length;
 
   for (const d of ds) {
     const duong = new URL(d.url).pathname; // giữ đúng chữ hoa/thường như trên web cũ
@@ -59,13 +85,36 @@ export async function nhapTaiLieu(payload: Payload, _wp: Wp, tk: ThongKe) {
       (await payload.create({ collection: "media", data: { duongDanCu: duong, alt: tenTuTep(tenTep), altTuDong: true, filename: tenTep, mimeType: "application/pdf" } as never, depth: 0 }));
 
     const lienQuan = sps.filter((s) => (s.noiDungGoc ?? "").toLowerCase().includes(thap)).map((s) => s.id);
-    const tepMay = path.join(path.resolve(process.env.UPLOADS_DIR ?? "du-lieu/uploads"), decodeURIComponent(duong).replace(/^\/wp-content\/uploads\//, ""));
-    const checksum = existsSync(tepMay) ? createHash("sha256").update(readFileSync(tepMay)).digest("hex") : undefined;
-    if (!checksum) tk["pdf-chua-co-tep"] = (tk["pdf-chua-co-tep"] ?? 0) + 1;
+    const checksum = hashNguon.get(d.url);
     const data = { ten: tenTuTep(tenTep), loai: loaiTuTen(thap) as "catalog" | "datasheet" | "huong-dan", hang: hang?.id, file: media.id, sanPham: lienQuan, checksum };
-    const coTl = await payload.find({ collection: "tai-lieu", where: { file: { equals: media.id } }, limit: 1, depth: 0 });
-    const tl = coTl.docs[0]
-      ? await payload.update({ collection: "tai-lieu", id: coTl.docs[0].id, data, depth: 0 })
+    // Tìm theo tệp; nếu Media từng bị xóa (tài liệu còn mà mất tệp) thì nhận lại tài liệu cùng tên đang thiếu tệp,
+    // không tạo bản trùng.
+    const coTl = await payload.find({
+      collection: "tai-lieu",
+      where: { or: [{ file: { equals: media.id } }, { and: [{ file: { exists: false } }, { ten: { equals: tenTuTep(tenTep) } }] }] },
+      limit: 1,
+      depth: 0,
+    });
+    const cuTl = coTl.docs[0] as unknown as { id: number; sanPham?: (number | { id: number })[]; checksum?: string | null } | undefined;
+    // Đã có: tên, hãng, loại, liên kết do biên tập quản lý — chỉ HỢP NHẤT sản phẩm (không bỏ liên kết biên tập thêm) và
+    // điền checksum khi còn trống (Codex P3-07 lượt 3).
+    // Hợp nhất trên bản đọc lại NGAY TRƯỚC khi ghi, trong cùng giao dịch (Codex P3-23). Bộ nhập chạy khi đóng băng biên
+    // tập (docs/nhap-wordpress.md) — Payload không có khóa lạc quan cho ghi đồng thời từ CMS.
+    const tl = cuTl
+      ? await trongGiaoDichUrl(payload, async (req) => {
+          const moi = (await payload.find({ collection: "tai-lieu", where: { id: { equals: cuTl.id } }, limit: 1, depth: 0, req })).docs[0] as unknown as typeof cuTl;
+          return payload.update({
+            collection: "tai-lieu",
+            id: cuTl.id,
+            data: {
+              sanPham: [...new Set([...(moi?.sanPham ?? []).map((x) => (typeof x === "object" ? x.id : x)), ...lienQuan])],
+              ...(moi?.checksum ? {} : { checksum }),
+              ...((moi as { file?: unknown } | undefined)?.file ? {} : { file: media.id }),
+            },
+            depth: 0,
+            req,
+          });
+        })
       : await payload.create({ collection: "tai-lieu", data, depth: 0 });
     for (const id of lienQuan) {
       if (!themCatalog.has(id)) themCatalog.set(id, new Set());
@@ -76,15 +125,24 @@ export async function nhapTaiLieu(payload: Payload, _wp: Wp, tk: ThongKe) {
   }
 
   // Gắn catalog vào sản phẩm (chỉ trường catalog — không đụng URL, không đổi trạng thái xuất bản)
-  const { trongGiaoDichUrl } = await import("../../src/hooks/giaoDichUrl");
   for (const [id, tls] of themCatalog) {
-    const sp = sps.find((s) => s.id === id)!;
-    const cu = (sp.catalog ?? []).map((c) => (typeof c === "object" ? c.id : c));
-    const moi = [...new Set([...cu, ...tls])];
-    await trongGiaoDichUrl(payload, async (req) => {
+    // Đọc lại bản mới nhất TRONG giao dịch có khóa (không dùng danh sách chụp trước) rồi mới hợp nhất (Codex P3-07).
+    const daGhi = await trongGiaoDichUrl(payload, async (req) => {
       req.context.nhapWordPress = true;
-      await payload.update({ collection: "san-pham", id, data: { catalog: moi, _status: "published" } as never, depth: 0, req, context: { nhapWordPress: true } });
+      const sp = (await payload.find({ collection: "san-pham", where: { id: { equals: id } }, limit: 1, depth: 0, draft: true, req })).docs[0] as unknown as
+        | { _status?: string; catalog?: (number | { id: number })[] }
+        | undefined;
+      if (!sp || sp._status === "draft") return false;
+      const cu = (sp.catalog ?? []).map((c) => (typeof c === "object" ? c.id : c));
+      const moi = [...new Set([...cu, ...tls])];
+      if (moi.length === cu.length) return true;
+      await payload.update({ collection: "san-pham", id, data: { catalog: moi, _status: sp._status } as never, depth: 0, req, context: { nhapWordPress: true } });
+      return true;
     });
+    if (!daGhi) {
+      tk["catalog-bo-qua-ban-nhap"] = (tk["catalog-bo-qua-ban-nhap"] ?? 0) + 1;
+      continue;
+    }
     tk["san-pham-co-catalog"] = (tk["san-pham-co-catalog"] ?? 0) + 1;
   }
 }

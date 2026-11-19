@@ -1,6 +1,7 @@
 /**
  * Quét danh mục URL cũ (T029) — contracts/duong-dan.md "Bảo đảm".
  *   npm run quet:url -- --danh-sach du-lieu/url-cu.csv --goc http://localhost:8080 --moi-truong thu [--kiem-tuyen-co-dinh] [--chi giu,go]
+ *     [--pham-vi san-pham]   (chỉ phần sản phẩm + nhóm + PDF + đường dẫn trỏ về chúng — T047)
  * Không theo chuyển hướng. Kiểm: mã, Location, đúng một bước (đích trả 200), thực thể (skv:id), canonical, noindex
  * (thu: phải có; chinh: không được có), biến thể chữ hoa/thiếu "/"/utm cho 50 URL ngẫu nhiên.
  * Xuất du-lieu/bao-cao/quet-url.csv; mã thoát 1 nếu có dòng lỗi.
@@ -51,7 +52,18 @@ const thuocTinh = (html: string, ten: string) => html.match(new RegExp(`<meta[^>
 const canonical = (html: string) => html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i)?.[1] ?? null;
 const duongDan = (u: string | null) => (u ? new URL(u, GOC).pathname + new URL(u, GOC).search : "");
 
-const ds = docCsv(path.resolve(DS)).filter((d) => !CHI || CHI.includes(d.phan_loai));
+// --pham-vi san-pham (T047): dòng có thực thể sản phẩm/nhóm, PDF, và alias KHÔNG thực thể có đích là trang sản phẩm/nhóm
+// (Codex P3-06). Bài viết gộp vào trang nhóm thuộc bước nhập bài (T065), quét ở phạm vi đó.
+const PHAM_VI = thamSo("--pham-vi");
+const tatCa = docCsv(path.resolve(DS));
+const thucTheTheoKhoa = new Map(tatCa.map((d) => [d.khoa, d.thuc_the]));
+const laSanPham = (tt?: string) => /^(san-pham|nhom-san-pham):/.test(tt ?? "");
+const trongPhamVi = (d: Record<string, string>) =>
+  PHAM_VI !== "san-pham" ||
+  laSanPham(d.thuc_the) ||
+  (d.phan_loai === "tep" && /\.pdf$/i.test(d.khoa)) ||
+  (!d.thuc_the && Boolean(d.den) && laSanPham(thucTheTheoKhoa.get(d.den.replace(/^https?:\/\/[^/]+/, "").replace(/^\/+|\/+$/g, ""))));
+const ds = tatCa.filter((d) => (!CHI || CHI.includes(d.phan_loai)) && trongPhamVi(d));
 const kq: KetQua[] = [];
 let i = 0;
 for (const d of ds) {

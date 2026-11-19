@@ -25,6 +25,8 @@ const api = (token: string) => async (method: string, path: string, body?: unkno
     headers: { "content-type": "application/json", Authorization: `JWT ${token}` },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  // JSON của REST trong test: đọc trường tùy ý, không gõ kiểu cho từng bộ sưu tập.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return { status: r.status, json: (await r.json().catch(() => null)) as Record<string, any> };
 };
 

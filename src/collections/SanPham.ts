@@ -3,7 +3,12 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
 import { vongDoiUrl } from "../hooks/vongDoiUrl";
-import { kiemNguon, suyBoLoc, thongSoCongKhai, type HangThongSo } from "../lib/thongSoCongKhai";
+import { lamSachHtml } from "../lib/lamSachHtml";
+import { soLieuTrongVan } from "../lib/phatHienSoLieu";
+import { thongSoHopLe } from "../lib/nguonHopLe";
+import { docTaiLieuNguon } from "../lib/taiLieuNguon";
+import { seoCongKhaiSanPham } from "../lib/sanPhamCongKhai";
+import { kiemNguon, suyBoLoc, type HangThongSo } from "../lib/thongSoCongKhai";
 
 /**
  * Sản phẩm (T034, T035). data-model.md: SanPham.ten, SanPham.slug, SanPham.wpId, SanPham.dichKhiGo, SanPham.deNghiGo,
@@ -15,13 +20,33 @@ import { kiemNguon, suyBoLoc, thongSoCongKhai, type HangThongSo } from "../lib/t
 const vd = vongDoiUrl("san-pham", "san-pham");
 
 /**
- * Lọc khi KHÁCH đọc qua REST/GraphQL (không đăng nhập, không overrideAccess): API công khai không được trả thông số chưa
- * đối chiếu, cũng như văn còn số liệu chưa duyệt (hiến pháp II). Local API (overrideAccess) và nhân viên thấy đủ — nhờ
- * vậy cập nhật một phần trong script nhập không làm mất hàng chưa đối chiếu.
+ * Ranh giới công khai (hiến pháp II; Codex P3-01, P3-03):
+ * - Quyền ĐỌC TRƯỜNG là ranh giới — Payload dùng chính quyền này cho cả lọc (where, kể cả qua quan hệ) và sắp xếp. Quyền
+ *   phụ thuộc dữ liệu tài liệu trả false khi không có tài liệu (lúc kiểm đường truy vấn), nên khách không lọc/sắp xếp
+ *   được theo văn, thông số, SEO; vẫn đọc được phần đã duyệt.
+ * - Văn: khách chỉ đọc khi cờ `canDuyetVan` được đọc và bằng false.
+ * - Thông số, SEO: hook afterRead chiếu phần công khai (hàng có nguồn hợp lệ; SEO tự sinh khi văn chưa duyệt).
+ * Local API (overrideAccess) và nhân viên thấy đủ.
  */
+type DocAccess = { req: { user?: unknown }; doc?: Record<string, unknown> };
+const docVanDaDuyet = ({ req, doc }: DocAccess) => Boolean(req.user) || doc?.canDuyetVan === false;
+const docKhiCoTaiLieu = ({ req, doc }: DocAccess) => Boolean(req.user) || Boolean(doc);
+
 const laKhach = (a: { req: { user?: unknown }; overrideAccess?: boolean }) => !a.req.user && !a.overrideAccess;
-const chiThongSoCongKhai: FieldHook = (a) => (laKhach(a) ? thongSoCongKhai(a.value as HangThongSo[]) : a.value);
-const anKhiCanDuyetVan: FieldHook = (a) => (laKhach(a) && a.siblingData?.canDuyetVan ? null : a.value);
+const chiThongSoHopLe: FieldHook = async (a) => {
+  if (!laKhach(a)) return a.value;
+  // Chọn trường (select) có thể bỏ `thuongHieu` — đọc nội bộ để vẫn kiểm được nguồn (Codex P3-19).
+  let hang = a.siblingData?.thuongHieu;
+  const id = a.siblingData?.id ?? (a.data as { id?: unknown } | undefined)?.id ?? (a.originalDoc as { id?: unknown } | undefined)?.id;
+  if (hang === undefined && id !== undefined) {
+    const r = await a.req.payload.find({ collection: "san-pham", where: { id: { equals: id } }, limit: 1, depth: 0, overrideAccess: true, select: { thuongHieu: true }, req: a.req });
+    hang = (r.docs[0] as { thuongHieu?: unknown } | undefined)?.thuongHieu;
+  }
+  return (await thongSoHopLe(a.req.payload, a.value as HangThongSo[], hang as never, a.req)).hang;
+};
+const seoChoKhach: FieldHook = (a) => (laKhach(a) ? seoCongKhaiSanPham({ ...(a.siblingData ?? {}), seo: a.value }) : a.value);
+// HTML lưu từ CMS qua cùng bộ làm sạch với bộ nhập (Codex P3-04).
+const lamSach: FieldHook = ({ value }) => (typeof value === "string" ? lamSachHtml(value).html : value);
 
 export const SanPham: CollectionConfig = {
   slug: "san-pham",
@@ -49,14 +74,15 @@ export const SanPham: CollectionConfig = {
     },
     { name: "thayThe", label: "Sản phẩm thay thế (khi ngừng bán)", type: "relationship", relationTo: "san-pham" },
     { name: "anh", label: "Ảnh (ảnh đầu là ảnh chính)", type: "upload", relationTo: "media", hasMany: true },
-    { name: "moTaNgan", label: "Mô tả ngắn (không ghi thông số)", type: "textarea", hooks: { afterRead: [anKhiCanDuyetVan] } },
+    { name: "moTaNgan", label: "Mô tả ngắn (không ghi thông số)", type: "textarea", access: { read: docVanDaDuyet }, hooks: { beforeChange: [lamSach] } },
     // Bài sản phẩm WordPress có thể dài hơn giới hạn mặc định 40.000 ký tự của Payload (chỉ là kiểm hợp lệ, cột không giới hạn).
-    { name: "noiDung", label: "Nội dung (HTML, không ghi thông số)", type: "textarea", maxLength: 500_000, admin: { rows: 14 }, hooks: { afterRead: [anKhiCanDuyetVan] } },
+    { name: "noiDung", label: "Nội dung (HTML, không ghi thông số)", type: "textarea", maxLength: 500_000, admin: { rows: 14 }, access: { read: docVanDaDuyet }, hooks: { beforeChange: [lamSach] } },
     {
       name: "canDuyetVan",
-      label: "Còn số liệu kỹ thuật trong câu văn — cần duyệt trước khi hiện nội dung",
+      label: "Văn chưa duyệt — chưa hiện mô tả, nội dung, SEO cũ cho khách",
       type: "checkbox",
-      defaultValue: false,
+      // Văn mới mặc định CHƯA duyệt; bỏ cờ là thao tác duyệt, bị từ chối nếu văn còn số liệu (Codex P3-04 lượt 2).
+      defaultValue: true,
       admin: { position: "sidebar" },
     },
     {
@@ -72,7 +98,8 @@ export const SanPham: CollectionConfig = {
       label: "Bảng thông số",
       type: "array",
       admin: { description: "Chỉ hàng ĐÃ ĐỐI CHIẾU (có nguồn tài liệu hãng) mới hiện cho khách." },
-      hooks: { afterRead: [chiThongSoCongKhai] },
+      access: { read: docKhiCoTaiLieu },
+      hooks: { afterRead: [chiThongSoHopLe] },
       fields: [
         { name: "nhom", label: "Nhóm", type: "text" },
         { name: "ten", label: "Thông số", type: "text", required: true },
@@ -109,6 +136,8 @@ export const SanPham: CollectionConfig = {
       name: "seo",
       label: "SEO",
       type: "group",
+      access: { read: docKhiCoTaiLieu },
+      hooks: { afterRead: [seoChoKhach] },
       fields: [
         { name: "tieuDe", label: "Tiêu đề SEO", type: "text" },
         { name: "moTa", label: "Mô tả SEO (không ghi thông số)", type: "textarea" },
@@ -120,6 +149,22 @@ export const SanPham: CollectionConfig = {
     ...vd,
     beforeChange: [
       ...vd.beforeChange,
+      ({ data, originalDoc, req }) => {
+        // Văn (mô tả, nội dung, SEO) còn số liệu thì KHÔNG được công khai: tự bật cờ khi văn đổi; từ chối bỏ cờ khi văn
+        // (sau làm sạch) vẫn còn số liệu — số liệu phải chuyển sang bảng thông số có nguồn (Codex P3-04). Bộ nhập tự tính.
+        if (req.context?.nhapWordPress) return data;
+        const lay = (k: string) => (data[k] !== undefined ? data[k] : originalDoc?.[k]);
+        const seo = (lay("seo") ?? {}) as { tieuDe?: string | null; moTa?: string | null };
+        const ten = String(lay("ten") ?? "");
+        const seoVan = `<p>${[seo.tieuDe, seo.moTa].filter(Boolean).join(" ").split(ten).join(" ")}</p>`;
+        const van = [lay("moTaNgan"), lay("noiDung"), seoVan].map((x) => String(x ?? "")).join("\n");
+        const soLieu = soLieuTrongVan(van, (lay("thongSo") ?? []) as HangThongSo[]);
+        if (data.canDuyetVan === false && soLieu.length)
+          throw new APIError(`Chưa thể duyệt văn: còn số liệu ${soLieu.slice(0, 5).map((s) => `"${s}"`).join(", ")}. Chuyển số liệu sang bảng thông số có nguồn rồi duyệt lại.`, 400, null, true);
+        const doi = ["moTaNgan", "noiDung", "seo"].some((k) => data[k] !== undefined && JSON.stringify(data[k]) !== JSON.stringify(originalDoc?.[k]));
+        if (doi && soLieu.length) data.canDuyetVan = true;
+        return data;
+      },
       async ({ data, req }) => {
         // Hiến pháp II: kiểm nguồn từng hàng đã đối chiếu theo loại nguồn; suy giá trị lọc.
         const thongSo = (data?.thongSo ?? []) as HangThongSo[];
@@ -128,10 +173,11 @@ export const SanPham: CollectionConfig = {
           const hang = hangId ? await req.payload.findByID({ collection: "thuong-hieu", id: hangId, depth: 0, overrideAccess: true, req }) : null;
           const tenMien = ((hang?.tenMienHang ?? []) as { tenMien: string }[]).map((t) => t.tenMien);
           const loi: string[] = [];
+          const idTl = (h: HangThongSo) => (typeof h.nguonTaiLieu === "object" && h.nguonTaiLieu ? h.nguonTaiLieu.id : h.nguonTaiLieu);
+          const tlMap = await docTaiLieuNguon(req.payload, [...new Set(thongSo.map(idTl).filter((x): x is number | string => x !== null && x !== undefined))], req);
           for (const h of thongSo) {
-            const idTl = typeof h.nguonTaiLieu === "object" && h.nguonTaiLieu ? h.nguonTaiLieu.id : h.nguonTaiLieu;
-            const tl = idTl ? await req.payload.findByID({ collection: "tai-lieu", id: idTl, depth: 0, overrideAccess: true, req }) : null;
-            const l = kiemNguon(h, hangId ?? null, tl ? { hang: typeof tl.hang === "object" ? tl.hang?.id : tl.hang, loai: tl.loai } : null, tenMien);
+            const id = idTl(h);
+            const l = kiemNguon(h, hangId ?? null, id ? (tlMap.get(String(id))?.nguon ?? null) : null, tenMien);
             if (l) loi.push(l);
           }
           if (loi.length) throw new APIError(`Thông số chưa có nguồn hợp lệ: ${loi.slice(0, 5).join(" ")}`, 400, null, true);

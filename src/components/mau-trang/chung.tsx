@@ -22,13 +22,14 @@ export const layPayload = () => getPayload({ config });
 export type TheSp = { id: number | string; ten: string; slug: string; anh?: unknown; thuongHieu?: unknown };
 
 /** Sản phẩm đã xuất bản (quyền khách) để dựng thẻ. */
-export async function laySanPhamCongKhai(where: Record<string, unknown>, limit: number): Promise<{ docs: TheSp[]; tong: number }> {
+export async function laySanPhamCongKhai(where: Record<string, unknown>, limit: number, page = 1): Promise<{ docs: TheSp[]; tong: number }> {
   const payload = await layPayload();
   const r = await payload.find({
     collection: "san-pham",
     where: where as never,
     limit,
-    sort: "ten",
+    page,
+    sort: ["ten", "id"], // thứ tự ổn định giữa các trang
     depth: 1,
     overrideAccess: false,
     select: { ten: true, slug: true, anh: true, thuongHieu: true },

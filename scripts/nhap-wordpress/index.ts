@@ -86,16 +86,19 @@ if (nhap) {
   const tk: Record<string, number> = {};
   const buoc = nhap.split(",");
   const batDau = Date.now();
-  if (buoc.includes("thuong-hieu")) await sp.nhapThuongHieu(payload, wp, tk);
-  if (buoc.includes("nhom")) await sp.nhapNhom(payload, wp, tk);
-  if (buoc.includes("san-pham")) await sp.nhapSanPham(payload, wp, tk, thamSo("--gioi-han") ? Number(thamSo("--gioi-han")) : undefined);
-  if (buoc.includes("da-soat")) await (await import("./thongSoDaSoat")).nhapThongSoDaSoat(payload, tk);
+  if (buoc.includes("thuong-hieu")) await sp.nhapThuongHieu(payload, wp, tk, co("--ghi-de"));
+  const ghiDe = co("--ghi-de"); // ghi lại nội dung đã có từ WordPress (vẫn giữ slug, xuất bản, tình trạng) — Codex P3-07
+  if (buoc.includes("nhom")) await sp.nhapNhom(payload, wp, tk, ghiDe);
+  if (buoc.includes("san-pham")) await sp.nhapSanPham(payload, wp, tk, thamSo("--gioi-han") ? Number(thamSo("--gioi-han")) : undefined, ghiDe);
+  if (buoc.includes("da-soat")) await (await import("./thongSoDaSoat")).nhapThongSoDaSoat(payload, tk, ghiDe);
   if (buoc.includes("tai-lieu")) await (await import("./taiLieu")).nhapTaiLieu(payload, wp, tk);
   if (buoc.includes("chuyen-huong")) await (await import("./chuyenHuongSanPham")).nhapChuyenHuongSanPham(payload, tk);
   await wp.db.end();
   console.log(`\nĐã nhập trong ${Math.round((Date.now() - batDau) / 1000)} giây:`);
   console.table(tk);
-  process.exit(0);
+  // Có lỗi hoặc xung đột → mã thoát 1 (Codex P3-06).
+  const loi = Object.entries(tk).filter(([k, v]) => /loi|xung-dot/.test(k) && v > 0);
+  process.exit(loi.length ? 1 : 0);
 }
 
 const dump = thamSo("--dump");

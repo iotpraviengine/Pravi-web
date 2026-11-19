@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk } from "next/font/google";
+import Link from "next/link";
 import type React from "react";
 
 import { HOTLINE, HOTLINE_TEL, ZALO } from "@/lib/lienHe";
@@ -34,9 +35,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           Bỏ qua tới nội dung chính
         </a>
         <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, padding: "12px 16px", borderBottom: "1px solid var(--line, #333)" }}>
-          <a href="/" style={{ fontWeight: 700, fontSize: 18 }}>
+          <Link href="/" style={{ fontWeight: 700, fontSize: 18 }}>
             SKV Lighting
-          </a>
+          </Link>
           <a href={HOTLINE_TEL} style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>
             Gọi {HOTLINE}
           </a>

@@ -1,11 +1,13 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { lamSachHtml } from "@/lib/lamSachHtml";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { HOTLINE, HOTLINE_TEL, ZALO } from "@/lib/lienHe";
-import { CHUA_CO_TAI_LIEU, giaTriHienThi, moTaSeoSanPham, thongSoTheoNhom } from "@/lib/sanPhamCongKhai";
+import { thongSoHopLe } from "@/lib/nguonHopLe";
+import { CHUA_CO_TAI_LIEU, giaTriHienThi, seoCongKhaiSanPham, thongSoTheoNhom } from "@/lib/sanPhamCongKhai";
 import { absolute } from "@/lib/site";
-import { thongSoCongKhai, type HangThongSo } from "@/lib/thongSoCongKhai";
+import type { HangThongSo } from "@/lib/thongSoCongKhai";
 
 import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import s from "./mau-trang.module.css";
@@ -41,16 +43,16 @@ type TaiLieuCk = { id: number | string; ten: string; tenBan?: string | null; url
 export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const sp = doc as unknown as DocSp;
   const payload = await layPayload();
-  const congKhai = thongSoCongKhai(sp.thongSo);
-  const idNguon = [...new Set(idsCua(congKhai.map((h) => h.nguonTaiLieu as Ref)))];
+  // Hàng công khai = đã đối chiếu VÀ nguồn còn hợp lệ — cùng quy tắc với API (src/lib/nguonHopLe.ts).
+  const nguonKiem = await thongSoHopLe(payload, sp.thongSo, sp.thuongHieu);
+  const congKhai = nguonKiem.hang;
   const idNhom = idsCua(sp.nhom);
   const idLienQuan = idsCua(sp.lienQuan).filter((x) => String(x) !== String(sp.id));
 
-  const [hangR, nhomR, nguonR, catalogR, thayTheR, lienQuanR] = await Promise.all([
+  const [hangR, nhomR, catalogR, thayTheR, lienQuanR] = await Promise.all([
     idCua(sp.thuongHieu) ? payload.find({ collection: "thuong-hieu", where: { id: { equals: idCua(sp.thuongHieu) } }, limit: 1, depth: 0, overrideAccess: false }) : null,
     idNhom.length ? payload.find({ collection: "nhom-san-pham", where: { id: { in: idNhom } }, limit: 10, depth: 0, overrideAccess: false, select: { ten: true, slug: true } }) : null,
-    idNguon.length ? payload.find({ collection: "tai-lieu", where: { id: { in: idNguon } }, limit: 20, depth: 0, overrideAccess: false }) : null,
-    idsCua(sp.catalog).length ? payload.find({ collection: "tai-lieu", where: { id: { in: idsCua(sp.catalog) } }, limit: 20, depth: 1, overrideAccess: false }) : null,
+    idsCua(sp.catalog).length ? payload.find({ collection: "tai-lieu", where: { id: { in: idsCua(sp.catalog) } }, limit: idsCua(sp.catalog).length, depth: 1, overrideAccess: false }) : null,
     sp.trangThai === "ngung-ban" && idCua(sp.thayThe) ? laySanPhamCongKhai({ id: { equals: idCua(sp.thayThe) } }, 1) : null,
     idLienQuan.length
       ? laySanPhamCongKhai({ id: { in: idLienQuan } }, 8)
@@ -62,12 +64,16 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const hang = hangR?.docs[0] as { ten: string; slug: string } | undefined;
   const coHang = hang && hang.slug !== "chua-ro-hang";
   const nhom = (nhomR?.docs ?? []) as unknown as { ten: string; slug: string }[];
-  const nguon = (nguonR?.docs ?? []) as unknown as TaiLieuCk[];
+  const nguon = [...new Set(congKhai.map((h) => idCua(h.nguonTaiLieu as Ref)).filter(Boolean).map(String))].map((id) => nguonKiem.taiLieu.get(id)!).filter(Boolean);
+  const nguonUrl = [...new Set(congKhai.map((h) => h.nguonUrl).filter((u): u is string => Boolean(u)))];
   const catalog = ((catalogR?.docs ?? []) as unknown as TaiLieuCk[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const anh = (sp.anh ?? []).filter((a): a is AnhCongKhai => Boolean(a && typeof a === "object" && (a as AnhCongKhai).url));
   const chinh = anhDau(anh);
   const hienNoiDung = !sp.canDuyetVan;
-  const moTa = moTaSeoSanPham({ ten: sp.ten, seo: sp.seo, thuongHieu: hang ?? null, nhom });
+  const moTa = seoCongKhaiSanPham({ ten: sp.ten, seo: sp.seo, canDuyetVan: sp.canDuyetVan, thuongHieu: hang ?? null, nhom }).moTa;
+  // Alt/nhãn ảnh dùng tên sản phẩm: alt cũ của WordPress có thể mang thông số chưa đối chiếu (Codex P3-02).
+  const moTaNganSach = hienNoiDung && sp.moTaNgan ? lamSachHtml(sp.moTaNgan).html : "";
+  const noiDungSach = hienNoiDung && sp.noiDung ? lamSachHtml(sp.noiDung).html : "";
   const url = absolute(duongDanChuan(sp.slug));
 
   return (
@@ -113,11 +119,11 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
         <div className={s.boCuc}>
           <div>
-            <div className={s.anhChinh}>{chinh ? <img src={chinh.url!} alt={chinh.alt || sp.ten} fetchPriority="high" decoding="async" /> : <span className={s.chuaCo}>Chưa có ảnh</span>}</div>
+            <div className={s.anhChinh}>{chinh ? <img src={chinh.url!} alt={sp.ten} fetchPriority="high" decoding="async" /> : <span className={s.chuaCo}>Chưa có ảnh</span>}</div>
             {anh.length > 1 ? (
               <div className={s.dayAnh}>
                 {anh.slice(1, 9).map((a, i) => (
-                  <a key={i} href={a.url!} aria-label={`Ảnh ${i + 2}: ${a.alt || sp.ten}`}>
+                  <a key={i} href={a.url!} aria-label={`Ảnh ${i + 2}: ${sp.ten}`}>
                     <img src={a.url!} alt="" loading="lazy" decoding="async" />
                   </a>
                 ))}
@@ -155,7 +161,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </>
               ) : null}
             </dl>
-            {hienNoiDung && sp.moTaNgan ? <div className="prose" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: sp.moTaNgan }} /> : null}
+            {moTaNganSach ? <div className="prose" data-van="mo-ta-ngan" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
             <div className="actions" style={{ marginTop: 28 }}>
               <a className="btn btn-primary" href={HOTLINE_TEL}>
                 Gọi {HOTLINE} để nhận báo giá
@@ -181,7 +187,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         <h2 id="thong-so">Thông số kỹ thuật</h2>
         {congKhai.length ? (
           <>
-            {thongSoTheoNhom(sp.thongSo).map((g, i) => (
+            {thongSoTheoNhom(congKhai).map((g, i) => (
               <table key={i} className={s.bangThongSo}>
                 {g.nhom ? <caption>{g.nhom}</caption> : null}
                 <tbody>
@@ -194,14 +200,20 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </tbody>
               </table>
             ))}
-            {nguon.length ? (
-              <p className={s.nguon}>
+            {nguon.length || nguonUrl.length ? (
+              <p className={s.nguon} data-nguon="">
                 Theo tài liệu hãng:{" "}
                 {nguon.map((t, i) => (
-                  <span key={t.id}>
-                    {i ? "; " : ""}
-                    {t.urlHang ? <a href={t.urlHang}>{t.ten}</a> : t.ten}
-                    {t.tenBan ? ` (${t.tenBan})` : ""}
+                    <span key={t.id}>
+                      {i ? "; " : ""}
+                      {t.urlHang ? <a href={t.urlHang}>{t.ten}</a> : t.ten}
+                      {t.tenBan ? ` (${t.tenBan})` : ""}
+                    </span>
+                  ))}
+                {nguonUrl.map((u, i) => (
+                  <span key={u}>
+                    {i || nguon.length ? "; " : ""}
+                    <a href={u}>{new URL(u).hostname}</a>
                   </span>
                 ))}
                 .
@@ -213,9 +225,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         )}
       </section>
 
-      {hienNoiDung && sp.noiDung ? (
+      {noiDungSach ? (
         <section className={s.khoi} aria-label="Giới thiệu sản phẩm">
-          <div className="prose container-narrow" style={{ paddingInline: 0 }} dangerouslySetInnerHTML={{ __html: sp.noiDung }} />
+          <div className="prose container-narrow" data-van="noi-dung" style={{ paddingInline: 0 }} dangerouslySetInnerHTML={{ __html: noiDungSach }} />
         </section>
       ) : null}
 

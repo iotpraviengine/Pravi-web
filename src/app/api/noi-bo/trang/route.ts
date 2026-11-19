@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 
 import { BO_THEO_LOAI } from "@/lib/layTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
+import { tongSoTrang } from "@/lib/phanTrang";
 import type { LoaiTrang } from "@/lib/vongDoiUrl";
 
 /**
@@ -11,7 +12,9 @@ import type { LoaiTrang } from "@/lib/vongDoiUrl";
  * đọc chuyển hướng, bảng Đường dẫn và phiên bản đã xuất bản mới nhất trong CÙNG MỘT snapshot DB (REPEATABLE READ, chỉ
  * đọc) — không thể có commit xen giữa biến 301 thành 404 hay ghép slug cũ với nội dung mới. Phiên bản là bản ghi bất biến,
  * trang đọc đúng mã phiên bản đó nên nội dung khớp snapshot này.
- *   GET ?khoa=<slug>  → { loai: "song", trang: { loai, bo, tro, phienBan } } | { loai: "chuyen", den } | { loai: "xoa-han" } | { loai: "khong-co" }
+ *   GET ?khoa=<slug>  → { loai: "song", trang: { loai, bo, tro, phienBan }, soTrang? } | { loai: "chuyen", den } | { loai: "xoa-han" } | { loai: "khong-co" }
+ * Nhóm sản phẩm: kèm `soTrang` (đếm sản phẩm đã xuất bản, chưa vào thùng rác, cùng snapshot) để proxy trả 404 cho ?trang
+ * vượt phạm vi (Codex P3-14).
  * Chỉ gọi nội bộ qua loopback (header x-noi-bo; Caddy chặn /api/noi-bo/*).
  */
 type Drizzle = {
@@ -41,7 +44,14 @@ export async function GET(request: Request) {
         )
       ).rows[0];
       if (!v) return { loai: "khong-co" };
-      return { loai: "song", trang: { loai: dd.loai, bo, tro: String(dd.tro), phienBan: v.id } };
+      const trang = { loai: dd.loai, bo, tro: String(dd.tro), phienBan: v.id };
+      if (dd.loai !== "nhom-san-pham") return { loai: "song", trang };
+      const dem = (
+        await tx.execute(
+          sql`SELECT count(DISTINCT p.id)::int AS n FROM san_pham p JOIN san_pham_rels r ON r.parent_id = p.id AND r.path = 'nhom' AND r.nhom_san_pham_id = ${Number(dd.tro)} WHERE p._status = 'published' AND p.deleted_at IS NULL`,
+        )
+      ).rows[0];
+      return { loai: "song", trang, soTrang: tongSoTrang(Number(dem?.n ?? 0)) };
     },
     { isolationLevel: "repeatable read", accessMode: "read only" },
   );

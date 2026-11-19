@@ -24,6 +24,8 @@ const api = (token?: string) => async (method: string, p: string, body?: unknown
     headers: { "content-type": "application/json", ...(token ? { Authorization: `JWT ${token}` } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  // JSON của REST trong test: đọc trường tùy ý, không gõ kiểu cho từng bộ sưu tập.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return { status: r.status, json: (await r.json().catch(() => null)) as Record<string, any> };
 };
 /** Làm mới bản chụp của proxy bằng một yêu cầu thẳng vào Next (không qua Caddy), rồi gọi URL qua Caddy. */

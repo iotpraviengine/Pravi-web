@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { TrangNhomSanPham } from "@/components/mau-trang/TrangNhomSanPham";
 import { TrangSanPham } from "@/components/mau-trang/TrangSanPham";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from "@/lib/layTrang";
-import { moTaSeoSanPham } from "@/lib/sanPhamCongKhai";
+import { docSoTrang } from "@/lib/phanTrang";
+import { seoCongKhaiSanPham } from "@/lib/sanPhamCongKhai";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -16,7 +16,12 @@ import { siteUrl } from "@/lib/site";
  * xảy ra giữa chừng không thể biến thành "không tìm thấy" với mã 200 (Codex lượt 4, mục 1).
  * Mẫu trang: sản phẩm (T043), nhóm sản phẩm (T044); bài viết và trang tĩnh thêm ở Phase 4–5 (T068).
  */
-type Props = { params: Promise<{ duongdan: string[] }> };
+type Props = { params: Promise<{ duongdan: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+/** Số trang danh sách (?trang=N) — cùng quy tắc với proxy (proxy đã trả 404 cho giá trị sai/vượt phạm vi). */
+async function soTrang(searchParams: Props["searchParams"]): Promise<number> {
+  return docSoTrang((await searchParams).trang) ?? 1;
+}
 
 async function layTrang(params: Props["params"]): Promise<TrangDaTra | null> {
   const { duongdan } = await params;
@@ -26,22 +31,26 @@ async function layTrang(params: Props["params"]): Promise<TrangDaTra | null> {
   return xt ? layTrangDaXacThuc(xt, slug) : null;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const trang = await layTrang(params);
   if (!trang) return { robots: { index: false } };
   const d = trang.doc as Record<string, unknown> & { seo?: { tieuDe?: string | null; moTa?: string | null } | null };
-  const tieuDe = String(d.seo?.tieuDe || d.tieuDe || d.ten || trang.slug);
-  // Sản phẩm: mô tả không mang số liệu chưa đối chiếu (hiến pháp II). Nhóm: mô tả SEO hoặc mô tả nhóm.
-  const moTa =
+  // Sản phẩm: tiêu đề và mô tả qua phép chiếu công khai (không mang số liệu chưa đối chiếu — hiến pháp II, Codex P3-01).
+  const seo =
     trang.loai === "san-pham"
-      ? moTaSeoSanPham(d as Parameters<typeof moTaSeoSanPham>[0])
+      ? seoCongKhaiSanPham(d as Parameters<typeof seoCongKhaiSanPham>[0])
       : trang.loai === "nhom-san-pham"
-        ? String(d.seo?.moTa || d.moTa || "") || undefined
-        : undefined;
+        ? d.canDuyetVan === false
+          ? { tieuDe: d.seo?.tieuDe || null, moTa: String(d.seo?.moTa || d.moTa || "") || null }
+          : { tieuDe: null, moTa: `${String(d.ten ?? "")} do SKV Lighting phân phối, tư vấn và lắp đặt. Xem các sản phẩm trong nhóm và liên hệ để nhận báo giá.` }
+        : { tieuDe: d.seo?.tieuDe || null, moTa: null };
+  const ten = String(d.tieuDe || d.ten || trang.slug);
+  const n = trang.loai === "nhom-san-pham" ? await soTrang(searchParams) : 1;
+  const hauTo = n > 1 ? ` – trang ${n}` : "";
   return {
-    title: { absolute: d.seo?.tieuDe ? tieuDe : `${tieuDe} – SKV Lighting` },
-    description: moTa,
-    alternates: { canonical: siteUrl + duongDanChuan(trang.slug) },
+    title: { absolute: seo.tieuDe ? `${seo.tieuDe}${hauTo}` : `${ten}${hauTo} – SKV Lighting` },
+    description: seo.moTa ?? undefined,
+    alternates: { canonical: siteUrl + duongDanChuan(trang.slug) + (n > 1 ? `?trang=${n}` : "") },
     // Định danh cho trình quét: loai:wpId với tài liệu nhập từ WordPress, loai:payload-<id> với tài liệu tạo mới (SKV-21).
     other: { "skv:id": trang.doc.wpId ? `${trang.loai}:${trang.doc.wpId}` : `${trang.loai}:payload-${trang.doc.id}` },
   };
@@ -58,23 +67,26 @@ function MauTam({ trang }: { trang: TrangDaTra }) {
   );
 }
 
-async function NoiDung({ params }: Props) {
+async function NoiDung({ params, searchParams }: Props) {
   const trang = await layTrang(params);
   if (!trang) notFound(); // chỉ khi thiếu header (không qua proxy) — proxy luôn gắn header cho trang sống
   switch (trang.loai) {
     case "san-pham":
       return <TrangSanPham doc={trang.doc} />;
     case "nhom-san-pham":
-      return <TrangNhomSanPham doc={trang.doc} />;
+      return <TrangNhomSanPham doc={trang.doc} trang={await soTrang(searchParams)} />;
     default:
       return <MauTam trang={trang} />;
   }
 }
 
-export default function Trang(props: Props) {
-  return (
-    <Suspense fallback={null}>
-      <NoiDung {...props} />
-    </Suspense>
-  );
+/**
+ * Không bọc <Suspense>: nội dung chính phải nằm sẵn trong HTML trả về, đọc được khi tắt JavaScript (hiến pháp — Codex
+ * P3-12). Với cacheComponents, Suspense làm nội dung về sau trong khối `hidden` và chỉ hiện nhờ script. `instant = false`
+ * cho phép tuyến này chờ dữ liệu trên máy chủ rồi mới gửi.
+ */
+export const instant = false;
+
+export default async function Trang(props: Props) {
+  return <NoiDung {...props} />;
 }

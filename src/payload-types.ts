@@ -278,6 +278,7 @@ export interface NhomSanPham {
   id: number;
   ten: string;
   moTa?: string | null;
+  canDuyetVan?: boolean | null;
   cha?: (number | null) | NhomSanPham;
   anh?: (number | null) | Media;
   thuTu?: number | null;
@@ -636,6 +637,7 @@ export interface SanPhamSelect<T extends boolean = true> {
 export interface NhomSanPhamSelect<T extends boolean = true> {
   ten?: T;
   moTa?: T;
+  canDuyetVan?: T;
   cha?: T;
   anh?: T;
   thuTu?: T;
