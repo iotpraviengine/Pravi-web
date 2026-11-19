@@ -75,8 +75,10 @@ async function dem() {
 const dump = thamSo("--dump");
 if (dump) await napDump(path.resolve(GOC, dump));
 if (co("--chi-dem") || dump) await dem();
-if (co("--so-sanh")) {
-  console.log("Chế độ so sánh hai lượt nhập có ghi — làm ở T070 khi đã có phần nhập từng loại.");
+if (co("--so-sanh") || thamSo("--uploads")) {
+  // Rà soát Codex SKV-23: chế độ chưa làm phải báo lỗi, không được thoát 0 như đã xong.
+  console.error("CHƯA HỖ TRỢ: --so-sanh (T070) và --uploads (T042) làm ở Phase 3–5.");
+  process.exit(2);
 }
 if (!dump && !co("--chi-dem") && !co("--so-sanh")) {
   console.log("Dùng: --dump <file.sql.gz> | --chi-dem | --so-sanh");

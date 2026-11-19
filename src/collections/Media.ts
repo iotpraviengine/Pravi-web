@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { CollectionConfig } from "payload";
 
-import { congKhai, nhanVien, quanTri } from "../access/quyen";
+import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
 
 /**
  * Ảnh và tệp (T012). data-model.md: Media.duongDanCu, Media.alt, Media.altTuDong.
@@ -13,7 +13,7 @@ export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Ảnh / tệp", plural: "Ảnh và tệp" },
   admin: { useAsTitle: "alt", group: "Nội dung", defaultColumns: ["filename", "alt", "duongDanCu"] },
-  access: { read: congKhai, create: nhanVien, update: nhanVien, delete: quanTri },
+  access: { read: congKhaiTruThungRac, create: nhanVien, update: nhanVien, delete: quanTri },
   trash: true,
   upload: {
     staticDir: path.resolve(process.cwd(), process.env.MEDIA_DIR ?? "media"),

@@ -1,16 +1,18 @@
 /**
  * Danh mục URL cũ hợp nhất (T028) → du-lieu/url-cu.csv + du-lieu/bao-cao/danh-muc-url-tom-tat.md
- *   npm run danh-muc-url [-- --sitemap]    (--sitemap: tải thêm sitemap công khai của skv.lighting)
+ *   npm run danh-muc-url [-- --sitemap]    (--sitemap: chụp lại sitemap công khai; mặc định dùng bản chụp có ngày gần nhất)
  *
  * Nguồn: du-lieu.json (permalink WordPress), báo cáo dọn dẹp v2, gsc.json (Search Console), dot1.json (đợt dọn 1 đã áp
- * trên web thật: 301 + 410), danh sách PDF. Mỗi URL một dòng: phân loại + đích/thực thể mong đợi + nguồn.
+ * trên web thật: 301 + 410), danh sách PDF, và BẮT BUỘC (rà soát Codex SKV-20): bản chụp sitemap + quy tắc Rank Math có ngày. Mỗi URL một dòng: phân loại + đích/thực thể mong đợi + nguồn.
  * DỪNG với mã lỗi 2 nếu còn dòng chưa phân loại hoặc chuyển hướng chưa có đích đã duyệt (hiến pháp I).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { khoaTra } from "../../src/lib/chuanHoaUrl";
+import { laTuyenDanhRieng } from "../../src/lib/tuyenDanhRieng";
 import { docBaoCao, type DongBaoCao } from "../nhap-wordpress/danhSachBo";
+import { chupRankMath, chupSitemap, docRankMath, docSitemap } from "./nguonPhu";
 
 type PhanLoai = "giu" | "cap-nhat" | "go" | "gop" | "xoa-han" | "tep" | "chua-phan-loai";
 type Dong = {
@@ -41,6 +43,14 @@ const wp = docJson<Record<string, MucWp[]>>("du-lieu.json");
 const gsc = docJson<Record<string, [number, number]>>("gsc.json");
 const dot1 = docJson<{ items: { loai: string; url: string; code: number; to: string }[] }>("dot1.json");
 const baoCao: DongBaoCao[] = await docBaoCao(path.join(NGUON, "Bao-cao-don-dep-web-SKV-dep-v2.xlsx"));
+if (process.argv.includes("--sitemap")) console.log(`Đã chụp ${await chupSitemap()}`);
+const fRm = await chupRankMath(); // có MariaDB tạm → chụp lại; không có → dùng bản chụp cũ
+if (fRm) console.log(`Đã chụp ${fRm}`);
+const sitemap = docSitemap();
+const rankMath = docRankMath();
+const thieuNguon: string[] = [];
+if (!sitemap) thieuNguon.push("Chưa có bản chụp sitemap (chạy với --sitemap)");
+if (!rankMath) thieuNguon.push("Chưa có bản chụp quy tắc Rank Math (bật MariaDB tạm và nạp dump)");
 
 const bang = new Map<string, Dong>();
 function lay(khoa: string, url: string): Dong {
@@ -130,28 +140,13 @@ for (const [url, [nhap]] of Object.entries(gsc)) {
   if (d.nguon.size === 1) d.ghiChu.push("Chỉ có trong Search Console");
 }
 
-// 5. (tùy chọn) sitemap công khai
-if (process.argv.includes("--sitemap")) {
-  const xmls = [new URL("https://skv.lighting/sitemap_index.xml")];
-  const daXem = new Set<string>();
-  while (xmls.length) {
-    const u = xmls.shift()!;
-    if (daXem.has(u.href)) continue;
-    daXem.add(u.href);
-    const t = await (await fetch(u, { headers: { "user-agent": "skv-kiem-ke-url/1.0" } })).text();
-    for (const m of t.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      const loc = m[1].trim();
-      if (loc.endsWith(".xml")) xmls.push(new URL(loc));
-      else {
-        const k = khoaUrl(loc);
-        if (k === null) continue;
-        const d = lay(k, loc);
-        d.nguon.add("sitemap");
-      }
-    }
-  }
+// 5. Bản chụp sitemap (bắt buộc): URL có trong sitemap mà chưa có trong các nguồn trên
+for (const loc of sitemap?.urls ?? []) {
+  const k = khoaUrl(loc);
+  if (k === null) continue;
+  const d = lay(k, loc);
+  d.nguon.add(`sitemap:${sitemap!.file}`);
 }
-
 // Đường dẫn kiểu cũ của WooCommerce (chỉ thấy trong Search Console)
 const conSong = (k: string) => { const x = bang.get(k); return x && (x.phanLoai === "giu" || x.phanLoai === "cap-nhat"); };
 for (const d of bang.values()) {
@@ -176,8 +171,48 @@ for (const d of bang.values()) {
   }
 }
 
+// 3b. Quy tắc Rank Math đang bật (nguồn đối soát — Codex SKV-20): kiểm xung đột, đích chết, chuỗi, quy tắc theo mẫu
+const khoaDich = (den: string) => {
+  const k = khoaUrl(den.startsWith("http") ? den : `https://skv.lighting/${den.replace(/^\//, "")}`) ?? "";
+  const m = k.match(/^danh-muc-san-pham\/(?:.*\/)?([^/]+)$/); // đường dẫn danh mục kiểu cũ → danh mục hiện tại
+  return m ? m[1] : k;
+};
+const conSongKhoa = (k: string) => {
+  if (k === "") return true; // trang chủ
+  const x = bang.get(k);
+  return Boolean(x && x.thucThe && (x.phanLoai === "giu" || x.phanLoai === "cap-nhat" || x.phanLoai === "chua-phan-loai"));
+};
+const rmTheoNguon = new Map<string, string>();
+for (const q of rankMath?.quyTac ?? []) if (q.soSanh === "exact" && q.ma === 301) rmTheoNguon.set(khoaTra(`/${q.mau}`) ?? "", khoaDich(q.den));
+for (const q of rankMath?.quyTac ?? []) {
+  if (q.soSanh !== "exact" || q.ma !== 301) {
+    const d = lay(`rank-math-quy-tac-${q.id}`, `rank-math:${q.id}`);
+    d.nguon.add(`rank-math:${q.id}`);
+    d.vanDe.push(`Quy tắc Rank Math theo mẫu (${q.soSanh} "${q.mau}", mã ${q.ma}) — cần xem tay`);
+    continue;
+  }
+  const tu = khoaTra(`/${q.mau}`);
+  if (!tu) continue;
+  const d = lay(tu, `https://skv.lighting/${tu}/`);
+  d.nguon.add(`rank-math:${q.id}`);
+  if (d.nguon.has("dot1")) continue; // đợt dọn 1 (mới hơn) đã quyết
+  if (conSongKhoa(tu)) {
+    d.vanDe.push(`Xung đột: Rank Math chuyển hướng "/${tu}/" nhưng WordPress còn trang sống ${d.thucThe}`);
+    continue;
+  }
+  let dich = rmTheoNguon.get(tu) ?? "";
+  for (let i = 0; i < 5 && rmTheoNguon.has(dich) && !conSongKhoa(dich); i++) dich = rmTheoNguon.get(dich)!; // chuỗi → đích cuối
+  if (conSongKhoa(dich)) {
+    d.phanLoai = "go";
+    d.den = `/${dich}/`;
+    d.vanDe = d.vanDe.filter((v) => !v.startsWith("Chưa phân loại"));
+    d.ghiChu.push(`Rank Math #${q.id} đang chạy trên web thật`);
+  } else d.vanDe.push(`Rank Math #${q.id}: đích "/${dich}/" không phải trang được giữ (đích chết hoặc chuỗi)`);
+}
+
 // Quyết định đã duyệt (scripts/danh-muc-url/quyet-dinh.json)
 type QuyetDinh = {
+  keNhiem?: { khoa: string; thucTheCu: string; tuyen: string; trangThai: string }[];
   slugTrung: { khoa: string; giuUrl: string; doiSlug: { thucThe: string; slugMoi: string }; trangThai: string }[];
   chuyenHuong: { tu: string; den: string; lyDo: string; trangThai: string }[];
 };
@@ -191,9 +226,23 @@ for (const s of qd.slugTrung) {
     d.ghiChu.push(`Slug trùng đã duyệt: giữ ${s.giuUrl}; ${s.doiSlug.thucThe} nhận slug mới /${s.doiSlug.slugMoi}/ (không 301)`);
   } else d.ghiChu.push(`Đề xuất: giữ ${s.giuUrl}, ${s.doiSlug.thucThe} → /${s.doiSlug.slugMoi}/ (chờ duyệt)`);
 }
+for (const k of qd.keNhiem ?? []) {
+  const d = bang.get(k.khoa);
+  if (!d) continue;
+  if (k.trangThai === "da-duyet") {
+    d.thucThe = `tuyen-co-dinh:${k.tuyen}`;
+    d.ghiChu.push(`Tuyến cố định mới kế nhiệm ${k.thucTheCu} ở đúng URL này (đã duyệt)`);
+    d.ghiChu.push("ke-nhiem-da-duyet");
+  } else d.ghiChu.push(`Đề xuất: tuyến cố định mới kế nhiệm ${k.thucTheCu} (chờ duyệt)`);
+}
 for (const c of qd.chuyenHuong) {
   const d = bang.get(c.tu);
   if (!d || c.trangThai !== "da-duyet") continue;
+  const kd = khoaTra(new URL(c.den, "https://x").pathname) ?? "";
+  if (!conSongKhoa(kd)) {
+    d.vanDe.push(`Quyết định đã duyệt trỏ tới "${c.den}" nhưng trang đó không được giữ`);
+    continue;
+  }
   d.phanLoai = "go";
   d.den = c.den;
   d.vanDe = [];
@@ -205,6 +254,9 @@ for (const d of bang.values()) {
   if (d.phanLoai === "chua-phan-loai" && d.thucThe) d.phanLoai = "giu"; // permalink WordPress không có trong báo cáo (trang tĩnh…) → giữ
   if ((d.phanLoai === "go" || d.phanLoai === "gop") && !d.den && !d.vanDe.length) d.vanDe.push("Chưa có đích 301");
   if (d.phanLoai === "chua-phan-loai") d.vanDe.push("Chưa phân loại");
+  if ((d.phanLoai === "giu" || d.phanLoai === "cap-nhat") && !d.thucThe) d.vanDe.push("Giữ nhưng không có thực thể WordPress để dựng trang — cần chọn đích 301");
+  if ((d.phanLoai === "giu" || d.phanLoai === "cap-nhat") && d.khoa && laTuyenDanhRieng(d.khoa) && !d.ghiChu.includes("ke-nhiem-da-duyet"))
+    d.vanDe.push("Trùng tuyến cố định của web mới — cần duyệt kế nhiệm (contracts/duong-dan.md)");
 }
 
 // Xuất
@@ -218,7 +270,8 @@ writeFileSync(
 );
 
 const dem = (f: (d: Dong) => boolean) => dong.filter(f).length;
-const coVanDe = dong.filter((d) => d.vanDe.length);
+for (const n of thieuNguon) lay(`thieu-nguon-${n.length}`, "").vanDe.push(n);
+const coVanDe = [...bang.values()].filter((d) => d.vanDe.length);
 const nhomVanDe = new Map<string, Dong[]>();
 for (const d of coVanDe) for (const v of d.vanDe) nhomVanDe.set(v.replace(/:.*$/, ""), [...(nhomVanDe.get(v.replace(/:.*$/, "")) ?? []), d]);
 const md = [

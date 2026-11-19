@@ -19,9 +19,15 @@ function nguonGia(bang: BangUrl) {
   };
 }
 
-const B1: BangUrl = { so: 1, duongDan: ["a", "ve/tuyen-dung"], chuyenHuong: { x: "/a/" }, xoaHan: ["khu-khuan"] };
+const B1: BangUrl = { so: 1, duongDan: ["a", "ve/tuyen-dung"], chuyenHuong: [["x", "/a/"]], xoaHan: ["khu-khuan"] };
 
 describe("BanChupUrl", () => {
+  it("SKV-14: khóa trùng thuộc tính Object.prototype không bị coi là chuyển hướng", async () => {
+    const b = new BanChupUrl(nguonGia(B1).nguon);
+    await b.damBao();
+    for (const k of ["constructor", "__proto__", "tostring", "hasownproperty"]) expect(b.phanGiai(k), k).toEqual({ loai: "khong-co" });
+  });
+
   it("phân giải sống / chuyển / xóa hẳn / không có", async () => {
     const n = nguonGia(B1);
     const b = new BanChupUrl(n.nguon);
@@ -40,21 +46,18 @@ describe("BanChupUrl", () => {
     expect(n.dem.layBang).toBe(1);
   });
 
-  it("trong chu kỳ không hỏi lại; hết chu kỳ chỉ hỏi số, đổi số mới tải bảng", async () => {
+  it("mỗi yêu cầu hỏi số phiên bản; chỉ tải bảng khi số đổi", async () => {
     let t = 0;
     const n = nguonGia(B1);
     const b = new BanChupUrl(n.nguon, 30_000, () => t);
     await b.damBao();
     t = 10_000;
-    await b.damBao();
-    expect(n.dem.laySo).toBe(0);
-    t = 31_000;
-    await b.damBao(); // số chưa đổi
+    await b.damBao(); // SKV-15: hỏi số ở mỗi yêu cầu, số chưa đổi → không tải bảng
     expect(n.dem.laySo).toBe(1);
     expect(n.dem.layBang).toBe(1);
     n.doi({ ...B1, so: 2, duongDan: ["a", "b"] });
-    t = 62_000;
-    await b.damBao();
+    t = 11_000;
+    await b.damBao(); // số đổi → tải ngay, không chờ chu kỳ
     expect(n.dem.layBang).toBe(2);
     expect(b.phanGiai("b")).toEqual({ loai: "song" });
   });
@@ -65,9 +68,11 @@ describe("BanChupUrl", () => {
     const b = new BanChupUrl(n.nguon, 30_000, () => t);
     await b.damBao();
     n.hong(true);
-    t = 40_000;
-    await expect(b.damBao()).resolves.toBe(1);
+    t = 20_000;
+    await expect(b.damBao()).resolves.toBe(1); // trong 30 giây từ lần kiểm thành công: dùng bản cũ
     expect(b.phanGiai("a")).toEqual({ loai: "song" });
+    t = 40_000;
+    await expect(b.damBao()).rejects.toThrow(); // quá 30 giây: báo lỗi → proxy trả 503
 
     const n2 = nguonGia(B1);
     n2.hong(true);
@@ -80,7 +85,7 @@ describe("BanChupUrl", () => {
     const p1 = new BanChupUrl(n.nguon, 30_000, () => t);
     const p2 = new BanChupUrl(n.nguon, 30_000, () => t);
     await Promise.all([p1.damBao(), p2.damBao()]);
-    n.doi({ ...B1, so: 2, chuyenHuong: { x: "/b/" } });
+    n.doi({ ...B1, so: 2, chuyenHuong: [["x", "/b/"]] });
     t = 31_000;
     await Promise.all([p1.damBao(), p2.damBao()]);
     expect(p1.phanGiai("x")).toEqual({ loai: "chuyen", den: "/b/" });

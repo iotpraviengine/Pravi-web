@@ -1,6 +1,15 @@
 import type { CollectionConfig, Payload, PayloadRequest } from "payload";
 
-import { chiHeThong, nhanVien } from "../access/quyen";
+import type { Access } from "payload";
+
+import { chiHeThong, laBienTap, laQuanTri } from "../access/quyen";
+
+/** Quản trị đọc tất cả; biên tập chỉ đọc nhật ký nội dung (SKV-05). */
+const docNhatKy: Access = ({ req }) => {
+  if (laQuanTri(req)) return true;
+  if (laBienTap(req)) return { hanhDong: { in: ["doi-slug", "de-nghi-go", "duyet-go", "tu-choi-go"] } };
+  return false;
+};
 
 /** Nhật ký thao tác — chỉ thêm, không sửa/xóa (data-model.md NhatKy.hanhDong). */
 export const HANH_DONG = [
@@ -19,7 +28,7 @@ export const NhatKy: CollectionConfig = {
   slug: "nhat-ky",
   labels: { singular: "Nhật ký", plural: "Nhật ký thao tác" },
   admin: { useAsTitle: "hanhDong", group: "Hệ thống", defaultColumns: ["thoiDiem", "hanhDong", "doiTuong", "nguoi"] },
-  access: { read: nhanVien, create: chiHeThong, update: chiHeThong, delete: chiHeThong },
+  access: { read: docNhatKy, create: chiHeThong, update: chiHeThong, delete: chiHeThong },
   fields: [
     { name: "thoiDiem", label: "Thời điểm", type: "date", required: true, admin: { date: { pickerAppearance: "dayAndTime" } } },
     { name: "nguoi", label: "Người làm", type: "relationship", relationTo: "nguoi-dung" },

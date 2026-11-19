@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+import { APIError, type CollectionConfig } from "payload";
 
 import { daDangNhap, laQuanTri, quanTri, truongQuanTri } from "../access/quyen";
 
@@ -20,6 +20,18 @@ export const NguoiDung: CollectionConfig = {
     update: ({ req }) => (laQuanTri(req) ? true : daDangNhap(req) ? { id: { equals: req.user!.id } } : false),
     delete: quanTri,
     admin: ({ req }) => daDangNhap(req),
+  },
+  hooks: {
+    beforeChange: [
+      ({ operation, req, data }) => {
+        // SKV-01: Payload cho đăng ký tài khoản ĐẦU TIÊN qua REST/admin với overrideAccess khi bảng rỗng — ai mở được web
+        // trước khi có quản trị viên có thể chiếm quyền. Chỉ quản trị viên hoặc script khởi tạo tin cậy (context) được tạo
+        // tài khoản. Production: thêm chặn first-register ở Caddy (T088) và tạo quản trị viên trước khi mở cổng.
+        if (operation === "create" && !laQuanTri(req) && !req.context?.taoTaiKhoanHeThong)
+          throw new APIError("Chỉ quản trị viên được tạo tài khoản.", 403, null, true);
+        return data;
+      },
+    ],
   },
   fields: [
     { name: "ten", label: "Họ tên", type: "text" },

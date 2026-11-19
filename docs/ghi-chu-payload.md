@@ -31,3 +31,10 @@ thức nodejs.org, bản LTS 24.x) trước cổng kỹ thuật T009. Container 
 - **Script cài đặt bị npm 11 chặn**: esbuild, unrs-resolver có postinstall chưa được duyệt (`allowScripts`). Bản nhị phân
   esbuild cho Windows đã có qua gói phụ `@esbuild/win32-x64`, nên chưa cần duyệt; nếu build báo lỗi esbuild thì chạy
   `npm install-scripts approve esbuild`.
+
+## Mốc migration (rà soát Codex SKV-19, 19/11)
+
+- Lịch sử migration được **làm lại một lần** ngày 19/11 (`20261119_034459_khoi_tao`) trước mọi triển khai. Chỉ DB thử trên máy
+  từng áp migration cũ `20261119_032638_cong_ky_thuat`; DB đó đã dựng lại. DB thử nào còn bản cũ thì xóa và dựng lại
+  (`docker volume rm skv-web-dev_pgdata`).
+- Từ mốc này **chỉ thêm migration gia tăng** (ví dụ `20261119_043709_sua_sau_ra_soat_codex`), không sửa/xóa migration đã có.

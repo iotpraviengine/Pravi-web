@@ -5,6 +5,18 @@
 }
 
 :8080 {
+	# Lưu ý: chỉ thị respond đứng một mình chạy SAU các khối handle (thứ tự mặc định của Caddy) → phải đặt trong handle.
+	# Route nội bộ chỉ dùng qua loopback 127.0.0.1:3000 — không mở qua cổng công khai (rà soát Codex SKV-17).
+	handle /api/noi-bo/* {
+		respond 404
+	}
+
+	# Tài khoản chỉ do quản trị viên / script khởi tạo tạo — chặn đăng ký tài khoản đầu tiên qua cổng công khai (SKV-01).
+	@dangKyDau path /api/nguoi-dung/first-register /admin/create-first-user /admin/create-first-user/*
+	handle @dangKyDau {
+		respond 404
+	}
+
 	# Tệp gốc WordPress giữ nguyên đường dẫn (hiến pháp I). Không có tệp → 404, không chuyển cho Next.
 	handle /wp-content/uploads/* {
 		uri strip_prefix /wp-content/uploads
@@ -23,6 +35,7 @@
 
 	# Còn lại: Next (proxy.ts là nơi duy nhất quyết định chuyển hướng trang).
 	handle {
+		request_header -x-noi-bo
 		reverse_proxy host.docker.internal:3000
 	}
 }

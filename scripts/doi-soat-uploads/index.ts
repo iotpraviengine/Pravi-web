@@ -6,6 +6,8 @@
  * 3. Gọi qua Caddy: 53 PDF trong báo cáo v2 + mọi ảnh được nội dung tham chiếu (từ du-lieu.json media) phải 200,
  *    đúng Content-Type, và với PDF đúng sha256 so với tệp gốc.
  * Xuất du-lieu/bao-cao/uploads.csv; mã thoát 1 nếu thiếu/sai.
+ * Còn thiếu (SKV-22, làm khi có nội dung nhập ở Phase 3): trích tham chiếu ảnh từ HTML bài/sản phẩm (cả srcset) và băm
+ * mọi tệp trong phạm vi qua Caddy, không chỉ PDF.
  */
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -44,7 +46,8 @@ if (process.argv.includes("--chep")) {
   let chep = 0;
   for (const t of kiemKe) {
     const a = path.join(NGUON, t.rel), b = path.join(DICH, t.rel);
-    if (existsSync(b) && statSync(b).size === t.kichThuoc) continue;
+    // SKV-22: so cả sha256, không chỉ kích thước (tệp hỏng cùng kích thước vẫn bị chép lại).
+    if (existsSync(b) && statSync(b).size === t.kichThuoc && sha(readFileSync(b)) === sha(readFileSync(a))) continue;
     mkdirSync(path.dirname(b), { recursive: true });
     copyFileSync(a, b);
     chep++;
@@ -71,7 +74,11 @@ for (const duong of canKiem) {
       const goc = path.join(NGUON, decodeURIComponent(duong.replace(/^\/wp-content\/uploads\//, "")));
       if (existsSync(goc) && sha(tai) !== sha(readFileSync(goc))) loi.push("sai sha256");
     }
-  } else if (r.status === 200 && !ct.startsWith("image/")) loi.push(`Content-Type ${ct}`);
+  } else if (r.status === 200) {
+    const duoi = duong.split(".").pop()?.toLowerCase() ?? "";
+    const mong = /^(jpe?g|png|gif|webp|svg|avif|ico)$/.test(duoi) ? "image/" : /^(mp4|webm|mov)$/.test(duoi) ? "video/" : "";
+    if (mong && !ct.startsWith(mong)) loi.push(`Content-Type ${ct} (mong ${mong}*)`);
+  }
   kq.push({ duong, ma: r.status, loai: ct, loi: loi.join("; ") });
 }
 mkdirSync("du-lieu/bao-cao", { recursive: true });

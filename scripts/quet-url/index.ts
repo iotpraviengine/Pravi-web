@@ -64,10 +64,16 @@ for (const d of ds) {
     mong = `200 ${d.thuc_the}`;
     if (r.ma !== 200) loi.push(`mã ${r.ma}`);
     else {
+      // Rà soát Codex SKV-21: định danh phải KHỚP CHÍNH XÁC (loai:wpId), canonical bắt buộc, cùng origin, so sau NFC.
       const id = thuocTinh(r.html, "skv:id");
-      if (d.thuc_the && id && !id.endsWith(`:${d.thuc_the.split(":")[1]}`) && !d.thuc_the.startsWith("trang")) loi.push(`sai thực thể (${id})`);
+      if (!d.thuc_the.startsWith("tuyen-co-dinh:") && id !== d.thuc_the) loi.push(`thực thể ${id ?? "(thiếu skv:id)"} ≠ ${d.thuc_the}`);
       const can = canonical(r.html);
-      if (can && new URL(can).pathname !== duong) loi.push(`canonical ${can}`);
+      if (!can) loi.push("thiếu canonical");
+      else {
+        const cu = new URL(can);
+        if (cu.origin !== new URL(GOC).origin && MOI_TRUONG === "chinh") loi.push(`canonical khác origin ${cu.origin}`);
+        if (decodeURIComponent(cu.pathname).normalize("NFC") !== decodeURIComponent(duong).normalize("NFC") || cu.search) loi.push(`canonical ${can}`);
+      }
       const noindex = /noindex/i.test(thuocTinh(r.html, "robots") ?? "") || /noindex/i.test(r.robots);
       if (MOI_TRUONG === "thu" && !noindex) loi.push("thiếu noindex ở môi trường thử");
       if (MOI_TRUONG === "chinh" && noindex) loi.push("còn noindex");

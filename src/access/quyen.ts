@@ -1,4 +1,4 @@
-import type { Access, FieldAccess, PayloadRequest } from "payload";
+import type { Access, FieldAccess, PayloadRequest, Where } from "payload";
 
 /**
  * Hàm quyền dùng chung — theo ma trận duy nhất ở specs/001-web-skv-giai-doan-2/contracts/quyen-quan-tri.md (T011).
@@ -17,15 +17,22 @@ export const quanTri: Access = ({ req }) => laQuanTri(req);
 export const nhanVien: Access = ({ req }) => laQuanTri(req) || laBienTap(req);
 
 /**
- * Đọc nội dung: nhân viên đọc cả bản nháp; khách chỉ đọc bản đã xuất bản (và không đọc thứ trong thùng rác).
- * Dùng cho các bộ có bản nháp (versions.drafts).
+ * Đọc nội dung có bản nháp: nhân viên đọc cả nháp và thùng rác; khách chỉ đọc bản ĐÃ XUẤT BẢN và KHÔNG nằm trong thùng
+ * rác (sửa SKV-02: Payload bỏ bộ lọc thùng rác khi có ?trash=true, nên ACL phải tự lọc deletedAt).
  */
 export const docDaXuatBan: Access = ({ req }) => {
   if (daDangNhap(req)) return true;
-  return { _status: { equals: "published" } };
+  const dieuKien: Where = { and: [{ _status: { equals: "published" } }, { deletedAt: { exists: false } }] };
+  return dieuKien;
 };
 
-/** Ai cũng đọc được (bộ không có bản nháp, ví dụ thương hiệu, tài liệu, media). */
+/** Đọc công khai cho bộ có thùng rác nhưng không có bản nháp (media, tài liệu…): khách không thấy thùng rác. */
+export const congKhaiTruThungRac: Access = ({ req }) => {
+  if (daDangNhap(req)) return true;
+  return { deletedAt: { exists: false } };
+};
+
+/** Ai cũng đọc được (bộ không có thùng rác). */
 export const congKhai: Access = () => true;
 
 /** Không ai qua API (chỉ hệ thống ghi bằng Local API với overrideAccess). */

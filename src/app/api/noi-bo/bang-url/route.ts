@@ -1,42 +1,54 @@
 import config from "@payload-config";
+import { sql } from "@payloadcms/db-postgres";
 import { getPayload } from "payload";
 
 import type { BangUrl } from "@/lib/bangUrl";
 import { maNoiBo } from "@/lib/maNoiBo";
 
 /**
- * Bảng URL cho proxy (T020). Chỉ gọi nội bộ (header x-noi-bo).
- *   GET ?chi=so  → { so }            (rẻ — proxy hỏi mỗi 30 giây)
+ * Bảng URL cho proxy (T020). Chỉ gọi nội bộ qua loopback (header x-noi-bo; Caddy chặn /api/noi-bo/* từ ngoài — SKV-17).
+ *   GET ?chi=so  → { so }            (proxy hỏi ở mỗi yêu cầu)
  *   GET          → BangUrl đầy đủ    (chỉ khi số phiên bản đổi)
- * Giữ bản dựng sẵn theo số phiên bản trong bộ nhớ tiến trình server.
+ * SKV-08: số phiên bản và hai bảng được đọc trong MỘT giao dịch REPEATABLE READ → bản chụp nhất quán.
  */
+type Drizzle = {
+  execute: (q: unknown) => Promise<{ rows: Record<string, unknown>[] }>;
+  transaction: <T>(fn: (tx: Drizzle) => Promise<T>, o?: { isolationLevel?: string; accessMode?: string }) => Promise<T>;
+};
+
 let daDung: BangUrl | null = null;
 
-async function laySo(): Promise<number> {
+async function db(): Promise<Drizzle> {
   const payload = await getPayload({ config });
-  const g = await payload.findGlobal({ slug: "phien-ban-url", depth: 0, overrideAccess: true });
-  return Number(g.so ?? 0);
+  return (payload.db as unknown as { drizzle: Drizzle }).drizzle;
 }
 
-async function dungBang(so: number): Promise<BangUrl> {
-  const payload = await getPayload({ config });
-  const [dd, ch] = await Promise.all([
-    payload.find({ collection: "duong-dan", limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { slug: true } }),
-    payload.find({ collection: "chuyen-huong", limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tu: true, den: true, lyDo: true } }),
-  ]);
-  const bang: BangUrl = { so, duongDan: [], chuyenHuong: {}, xoaHan: [] };
-  for (const d of dd.docs) bang.duongDan.push(String(d.slug));
-  for (const c of ch.docs) {
-    if (c.lyDo === "xoa-han") bang.xoaHan.push(String(c.tu));
-    else if (c.den) bang.chuyenHuong[String(c.tu)] = String(c.den);
-  }
-  return bang;
+async function laySo(): Promise<number> {
+  const r = await (await db()).execute(sql`SELECT so FROM phien_ban_url LIMIT 1`);
+  return Number(r.rows[0]?.so ?? 0);
+}
+
+async function dungBang(): Promise<BangUrl> {
+  return (await db()).transaction(
+    async (tx) => {
+      const so = Number((await tx.execute(sql`SELECT so FROM phien_ban_url LIMIT 1`)).rows[0]?.so ?? 0);
+      const dd = await tx.execute(sql`SELECT slug FROM duong_dan`);
+      const ch = await tx.execute(sql`SELECT tu, den, ly_do FROM chuyen_huong`);
+      const bang: BangUrl = { so, duongDan: dd.rows.map((r) => String(r.slug)), chuyenHuong: [], xoaHan: [] };
+      for (const c of ch.rows) {
+        if (c.ly_do === "xoa-han") bang.xoaHan.push(String(c.tu));
+        else if (c.den) bang.chuyenHuong.push([String(c.tu), String(c.den)]);
+      }
+      return bang;
+    },
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
 }
 
 export async function GET(request: Request) {
-  if (request.headers.get("x-noi-bo") !== maNoiBo()) return new Response("Không có quyền", { status: 403 });
+  if (request.headers.get("x-noi-bo") !== maNoiBo()) return new Response("Không tìm thấy", { status: 404 });
   const so = await laySo();
   if (new URL(request.url).searchParams.get("chi") === "so") return Response.json({ so }, { headers: { "Cache-Control": "no-store" } });
-  if (!daDung || daDung.so !== so) daDung = await dungBang(so);
+  if (!daDung || daDung.so !== so) daDung = await dungBang();
   return Response.json(daDung, { headers: { "Cache-Control": "no-store" } });
 }

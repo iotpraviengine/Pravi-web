@@ -1,12 +1,15 @@
-import type { Field } from "payload";
+import type { Field, FieldAccess } from "payload";
 
-import { truongQuanTri } from "../access/quyen";
+import { daDangNhap, truongQuanTri } from "../access/quyen";
 
 /**
  * Trường dùng chung cho mọi bộ có đường dẫn công khai (T015) — data-model.md mục "Trường dùng chung":
- * slug, wpId, dichKhiGo, deNghiGo. Thùng rác dùng `trash: true` có sẵn của Payload (không cần daXoa).
- * Kiểm slug dành riêng / trùng nằm ở lõi vòng đời URL khi xuất bản (src/lib/vongDoiUrl.ts).
+ * slug, wpId, dichKhiGo, deNghiGo (+ tungXuatBan, nguoiDuaVaoThungRac cho quyền khôi phục). Thùng rác dùng `trash: true`.
+ * Quyền cấp trường (sửa sau rà soát Codex, SKV-05): khách không đọc được trường nội bộ; wpId chỉ hệ thống/script nhập ghi.
  */
+const chiNhanVienDoc: FieldAccess = ({ req }) => daDangNhap(req);
+const chiHeThongGhi: FieldAccess = ({ req }) => Boolean(req.context?.heThong || req.context?.nhapWordPress);
+
 export const truongDungChung: Field[] = [
   {
     name: "slug",
@@ -16,7 +19,7 @@ export const truongDungChung: Field[] = [
     index: true,
     admin: {
       position: "sidebar",
-      description: "Ví dụ: novastar-h5 (không dấu, nối bằng gạch ngang). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.",
+      description: "Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.",
     },
   },
   {
@@ -24,12 +27,14 @@ export const truongDungChung: Field[] = [
     label: "Mã WordPress",
     type: "number",
     index: true,
+    access: { read: chiNhanVienDoc, create: chiHeThongGhi, update: chiHeThongGhi },
     admin: { readOnly: true, position: "sidebar", description: "Dùng khi nhập lại dữ liệu từ WordPress." },
   },
   {
     name: "deNghiGo",
     label: "Đề nghị gỡ trang",
     type: "group",
+    access: { read: chiNhanVienDoc },
     admin: { description: "Biên tập viên điền khi muốn gỡ trang đã xuất bản; trang vẫn mở cho tới khi quản trị viên duyệt." },
     fields: [
       { name: "lyDo", label: "Lý do", type: "textarea" },
@@ -42,10 +47,24 @@ export const truongDungChung: Field[] = [
     name: "dichKhiGo",
     label: "Trang đích khi gỡ (quản trị viên)",
     type: "text",
-    access: { update: truongQuanTri, create: truongQuanTri },
+    access: { read: chiNhanVienDoc, update: truongQuanTri, create: truongQuanTri },
     admin: {
       position: "sidebar",
-      description: "Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Ví dụ /man-hinh-led-trong-nha/",
+      description: "Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/",
     },
+  },
+  {
+    name: "tungXuatBan",
+    type: "checkbox",
+    defaultValue: false,
+    access: { read: chiNhanVienDoc },
+    admin: { hidden: true },
+  },
+  {
+    name: "nguoiDuaVaoThungRac",
+    type: "relationship",
+    relationTo: "nguoi-dung",
+    access: { read: chiNhanVienDoc },
+    admin: { hidden: true },
   },
 ];

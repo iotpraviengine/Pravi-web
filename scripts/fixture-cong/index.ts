@@ -12,7 +12,7 @@ const password = process.env.FIXTURE_ADMIN_PASSWORD;
 let admin: { id: number | string } | undefined;
 if (email && password) {
   const co = await payload.find({ collection: "nguoi-dung", where: { email: { equals: email } }, limit: 1 });
-  admin = co.docs[0] ?? (await payload.create({ collection: "nguoi-dung", data: { email, password, ten: "Quản trị thử", vaiTro: "quan-tri" } }));
+  admin = co.docs[0] ?? (await payload.create({ collection: "nguoi-dung", data: { email, password, ten: "Quản trị thử", vaiTro: "quan-tri" }, context: { taoTaiKhoanHeThong: true } }));
   console.log(co.totalDocs ? "Tài khoản quản trị thử đã có." : `Đã tạo tài khoản quản trị thử: ${email}`);
 } else console.log("Bỏ qua tạo tài khoản: chưa đặt FIXTURE_ADMIN_EMAIL / FIXTURE_ADMIN_PASSWORD trong .env.local");
 
@@ -22,7 +22,7 @@ const passBT = process.env.FIXTURE_BIEN_TAP_PASSWORD;
 if (emailBT && passBT) {
   const co = await payload.find({ collection: "nguoi-dung", where: { email: { equals: emailBT } }, limit: 1 });
   if (co.totalDocs === 0) {
-    await payload.create({ collection: "nguoi-dung", data: { email: emailBT, password: passBT, ten: "Biên tập thử", vaiTro: "bien-tap" } });
+    await payload.create({ collection: "nguoi-dung", data: { email: emailBT, password: passBT, ten: "Biên tập thử", vaiTro: "bien-tap" }, context: { taoTaiKhoanHeThong: true } });
     console.log(`Đã tạo tài khoản biên tập thử: ${emailBT}`);
   }
 }

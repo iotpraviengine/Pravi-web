@@ -1,12 +1,31 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { doiSlug, duyetGo, khoiPhuc, LoiUrl, themChuyenHuongThuCong, xuatBan } from "@/lib/vongDoiUrl";
+import { doiSlug, duyetGo, LoiUrl, slugHopLe, themChuyenHuongThuCong, xuatBan } from "@/lib/vongDoiUrl";
 
 import { KhoBoNho } from "./khoBoNho";
 
 let kho: KhoBoNho;
 beforeEach(() => {
   kho = new KhoBoNho();
+});
+const lay = async (tro: number) => (await kho.timDuongDanTheoTro("trang", tro))!;
+
+describe("quy tắc slug (SKV-11)", () => {
+  it("slug mới: chữ thường không dấu, số, gạch ngang, nhiều tầng", () => {
+    expect(slugHopLe("Novastar-H5")).toBe("novastar-h5");
+    expect(slugHopLe("ve-skv/tuyen-dung")).toBe("ve-skv/tuyen-dung");
+    expect(slugHopLe("ve-skv//tuyen-dung/")).toBe("ve-skv/tuyen-dung"); // "//" được chuẩn hóa thành "/"
+    for (const s of ["a?b", "a#b", "100%25", "a.b", "a b", "màn-hình", "a_b"]) expect(() => slugHopLe(s), s).toThrow(LoiUrl);
+  });
+  it("slug cũ WordPress (đã duyệt giữ) giữ được ký tự đặc biệt, vẫn cấm ? # % .", () => {
+    expect(slugHopLe("trien-lam-boe-你好-boe-2025", true)).toBe("trien-lam-boe-你好-boe-2025");
+    expect(slugHopLe("show-2-000㎡", true)).toBe("show-2-000㎡");
+    expect(slugHopLe("tong_ket_su_kien", true)).toBe("tong_ket_su_kien");
+    for (const s of ["a?b", "a#b", "a%b", "a.b"]) expect(() => slugHopLe(s, true), s).toThrow(LoiUrl);
+  });
+  it("tuyến dành riêng", () => {
+    for (const s of ["admin", "api/x", "san-pham", "khong-tim-thay"]) expect(() => slugHopLe(s), s).toThrow(LoiUrl);
+  });
 });
 
 describe("xuất bản", () => {
@@ -15,18 +34,23 @@ describe("xuất bản", () => {
     expect(kho.phanGiai("novastar-h5")).toEqual({ ma: 200 });
     expect(kho.phienBan).toBe(1);
   });
-  it("chặn slug dành riêng và slug đang dùng", async () => {
-    await expect(xuatBan(kho, "admin", "trang", 1)).rejects.toBeInstanceOf(LoiUrl);
-    await expect(xuatBan(kho, "san-pham", "trang", 1)).rejects.toBeInstanceOf(LoiUrl);
+  it("chặn slug đang dùng", async () => {
     await xuatBan(kho, "a", "trang", 1);
     await expect(xuatBan(kho, "a", "bai-viet", 2)).rejects.toBeInstanceOf(LoiUrl);
   });
-  it("trang mới lấy slug đang là chuyển hướng → bỏ chuyển hướng đó", async () => {
+  it("SKV-09: không xuất bản đè lên chuyển hướng thủ công hay 410", async () => {
     await xuatBan(kho, "dich", "trang", 9);
     await themChuyenHuongThuCong(kho, "cu", "/dich/", "gop");
-    await xuatBan(kho, "cu", "bai-viet", 2);
-    expect(kho.phanGiai("cu")).toEqual({ ma: 200 });
-    kho.kiemBatBien();
+    await themChuyenHuongThuCong(kho, "da-go", null, "xoa-han");
+    await expect(xuatBan(kho, "cu", "bai-viet", 2)).rejects.toBeInstanceOf(LoiUrl);
+    await expect(xuatBan(kho, "da-go", "bai-viet", 3)).rejects.toBeInstanceOf(LoiUrl);
+    expect(kho.phanGiai("cu")).toEqual({ ma: 301, den: "/dich/" });
+    expect(kho.phanGiai("da-go")).toEqual({ ma: 410 });
+  });
+  it("SKV-09: không lấy URL đổi-slug của thực thể khác", async () => {
+    await xuatBan(kho, "a", "trang", 1);
+    await doiSlug(kho, await lay(1), "b"); // a → b (của trang 1)
+    await expect(xuatBan(kho, "a", "trang", 2)).rejects.toBeInstanceOf(LoiUrl);
   });
 });
 
@@ -34,7 +58,7 @@ describe("đổi slug — một bước, không vòng", () => {
   it("X→A rồi đổi A→B cho ra X→B và A→B", async () => {
     await xuatBan(kho, "a", "trang", 1);
     await themChuyenHuongThuCong(kho, "x", "/a/", "gop");
-    await doiSlug(kho, (await kho.timDuongDanTheoTro("trang", 1))!, "b");
+    await doiSlug(kho, await lay(1), "b");
     expect(kho.phanGiai("b")).toEqual({ ma: 200 });
     expect(kho.phanGiai("a")).toEqual({ ma: 301, den: "/b/" });
     expect(kho.phanGiai("x")).toEqual({ ma: 301, den: "/b/" });
@@ -43,8 +67,8 @@ describe("đổi slug — một bước, không vòng", () => {
   it("A→B rồi đổi về A: A 200, B→A, X→A", async () => {
     await xuatBan(kho, "a", "trang", 1);
     await themChuyenHuongThuCong(kho, "x", "/a/", "gop");
-    await doiSlug(kho, (await kho.timDuongDanTheoTro("trang", 1))!, "b");
-    await doiSlug(kho, (await kho.timDuongDanTheoTro("trang", 1))!, "a");
+    await doiSlug(kho, await lay(1), "b");
+    await doiSlug(kho, await lay(1), "a");
     expect(kho.phanGiai("a")).toEqual({ ma: 200 });
     expect(kho.phanGiai("b")).toEqual({ ma: 301, den: "/a/" });
     expect(kho.phanGiai("x")).toEqual({ ma: 301, den: "/a/" });
@@ -52,22 +76,26 @@ describe("đổi slug — một bước, không vòng", () => {
   });
   it("đổi ba lần liên tiếp vẫn một bước", async () => {
     await xuatBan(kho, "a", "trang", 1);
-    for (const s of ["b", "c", "d"]) await doiSlug(kho, (await kho.timDuongDanTheoTro("trang", 1))!, s);
+    for (const s of ["b", "c", "d"]) await doiSlug(kho, await lay(1), s);
     for (const s of ["a", "b", "c"]) expect(kho.phanGiai(s)).toEqual({ ma: 301, den: "/d/" });
     kho.kiemBatBien();
   });
-  it("chặn đổi sang slug của trang khác", async () => {
-    await xuatBan(kho, "a", "trang", 1);
-    await xuatBan(kho, "b", "trang", 2);
-    await expect(doiSlug(kho, (await kho.timDuongDanTheoTro("trang", 1))!, "b")).rejects.toBeInstanceOf(LoiUrl);
+  it("giữ slug cũ có ký tự đặc biệt khi không đổi", async () => {
+    await xuatBan(kho, "show-2-000㎡", "bai-viet", 5, true);
+    await expect(doiSlug(kho, (await kho.timDuongDanTheoTro("bai-viet", 5))!, "show-2-000㎡")).resolves.toBeUndefined();
   });
 });
 
-describe("gỡ và khôi phục", () => {
+describe("gỡ và khôi phục (khôi phục đi qua xuatBan như hook thật)", () => {
   it("duyệt gỡ thiếu đích bị chặn", async () => {
     await xuatBan(kho, "a", "trang", 1);
     await expect(duyetGo(kho, "trang", 1, "")).rejects.toBeInstanceOf(LoiUrl);
     expect(kho.phanGiai("a")).toEqual({ ma: 200 });
+  });
+  it("SKV-06: duyệt gỡ sang đích không tồn tại bị chặn", async () => {
+    await xuatBan(kho, "a", "trang", 1);
+    await expect(duyetGo(kho, "trang", 1, "/chua-co/")).rejects.toBeInstanceOf(LoiUrl);
+    await expect(duyetGo(kho, "trang", 1, "/d/?x=1")).rejects.toBeInstanceOf(LoiUrl);
   });
   it("duyệt gỡ: URL 301 tới đích; chuyển hướng cũ trỏ vào nó được viết lại", async () => {
     await xuatBan(kho, "a", "trang", 1);
@@ -86,11 +114,11 @@ describe("gỡ và khôi phục", () => {
     expect(kho.phanGiai("a")).toEqual({ ma: 301, den: "/d/" });
     kho.kiemBatBien();
   });
-  it("khôi phục: bỏ chuyển hướng gỡ, trang sống lại", async () => {
+  it("khôi phục (xuất bản lại chính thực thể đó): thu hồi chuyển hướng gỡ của nó", async () => {
     await xuatBan(kho, "a", "trang", 1);
     await xuatBan(kho, "d", "trang", 2);
     await duyetGo(kho, "trang", 1, "/d/");
-    await khoiPhuc(kho, "a", "trang", 1);
+    await xuatBan(kho, "a", "trang", 1);
     expect(kho.phanGiai("a")).toEqual({ ma: 200 });
     kho.kiemBatBien();
   });
@@ -104,19 +132,20 @@ describe("chuyển hướng thủ công và 410", () => {
     await themChuyenHuongThuCong(kho, "khu-khuan", null, "xoa-han");
     expect(kho.phanGiai("khu-khuan")).toEqual({ ma: 410 });
   });
-  it("không cho trỏ tới trang đã gỡ hẳn", async () => {
+  it("không trỏ tới trang đã gỡ hẳn hay trang không tồn tại", async () => {
     await themChuyenHuongThuCong(kho, "khu-khuan", null, "xoa-han");
     await expect(themChuyenHuongThuCong(kho, "y", "/khu-khuan/", "gop")).rejects.toBeInstanceOf(LoiUrl);
+    await expect(themChuyenHuongThuCong(kho, "y", "/chua-co/", "gop")).rejects.toBeInstanceOf(LoiUrl);
   });
-  it("chuyển hướng mới làm đích của chuyển hướng cũ → viết lại cái cũ (một bước)", async () => {
-    await xuatBan(kho, "d", "trang", 2);
-    await themChuyenHuongThuCong(kho, "x", "/y/", "gop"); // y chưa tồn tại
-    await themChuyenHuongThuCong(kho, "y", "/d/", "gop");
-    expect(kho.phanGiai("x")).toEqual({ ma: 301, den: "/d/" });
-    kho.kiemBatBien();
+  it("SKV-06: không đặt 410 cho nguồn đang có chuyển hướng trỏ vào (dữ liệu cũ)", async () => {
+    await kho.themChuyenHuong({ tu: "x", den: "/q/", lyDo: "rank-math", thucThe: null }); // bản ghi cũ trỏ vào q
+    await expect(themChuyenHuongThuCong(kho, "q", null, "xoa-han")).rejects.toBeInstanceOf(LoiUrl);
+  });  it("SKV-10: không chuyển hướng tuyến hệ thống", async () => {
+    for (const s of ["khong-tim-thay", "admin", "san-pham"]) await expect(themChuyenHuongThuCong(kho, s, null, "xoa-han"), s).rejects.toBeInstanceOf(LoiUrl);
   });
   it("không chuyển hướng từ trang sống", async () => {
     await xuatBan(kho, "a", "trang", 1);
+    await xuatBan(kho, "b", "trang", 2);
     await expect(themChuyenHuongThuCong(kho, "a", "/b/", "gop")).rejects.toBeInstanceOf(LoiUrl);
   });
 });

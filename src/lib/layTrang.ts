@@ -19,7 +19,10 @@ export async function layTrangTheoSlug(slug: string): Promise<TrangDaTra | null>
   const loai = ban.loai as LoaiTrang;
   const bo = BO_THEO_LOAI[loai];
   if (!bo) return null;
-  const kq = await payload.find({ collection: bo, where: { id: { equals: ban.tro } }, limit: 1, depth: 1, draft: false, overrideAccess: false });
+  const kq = await payload.find({ collection: bo, where: { id: { equals: ban.tro } }, limit: 1, depth: 1, draft: false, overrideAccess: false, showHiddenFields: false });
   const doc = kq.docs[0] as unknown as Record<string, unknown> | undefined;
-  return doc ? { loai, slug, doc } : null;
+  if (!doc) return null;
+  // wpId là trường nội bộ (khách không đọc được) — lấy riêng chỉ để dựng định danh skv:id cho trình quét.
+  const ma = await payload.findByID({ collection: bo, id: doc.id as string | number, depth: 0, overrideAccess: true });
+  return { loai, slug, doc: { ...doc, wpId: (ma as unknown as { wpId?: number | null }).wpId ?? null } };
 }

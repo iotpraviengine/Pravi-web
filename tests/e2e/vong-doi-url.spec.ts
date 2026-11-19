@@ -66,7 +66,7 @@ test("đổi slug, đề nghị gỡ, duyệt gỡ, khôi phục — đúng mộ
 
   // 5. Biên tập viên đưa trang đã xuất bản vào thùng rác → bị chặn, trang vẫn sống
   const thungRacBT = await bt("PATCH", `/cong-thu/${id}`, { deletedAt: new Date().toISOString() });
-  expect(thungRacBT.status, "biên tập viên không được gỡ trang đã xuất bản").toBeGreaterThanOrEqual(400);
+  expect(thungRacBT.status, "biên tập viên không được gỡ trang đã xuất bản").toBe(403);
   expect(await goi(`/${a}/`)).toEqual({ ma: 200, den: undefined });
 
   // 6. Biên tập viên đề nghị gỡ → trang vẫn sống. (Xuất bản sẽ áp cả bản nháp ở bước 4, nên gửi lại slug a.)
@@ -74,7 +74,7 @@ test("đổi slug, đề nghị gỡ, duyệt gỡ, khôi phục — đúng mộ
   expect(await goi(`/${a}/`)).toEqual({ ma: 200, den: undefined });
 
   // 7. Quản trị viên duyệt gỡ thiếu đích → bị chặn
-  expect((await qt("PATCH", `/cong-thu/${id}`, { deletedAt: new Date().toISOString() })).status).toBeGreaterThanOrEqual(400);
+  expect((await qt("PATCH", `/cong-thu/${id}`, { deletedAt: new Date().toISOString() })).status).toBe(400);
 
   // 8. Quản trị viên duyệt gỡ có đích → a và b đều 301 một bước tới đích
   expect((await qt("PATCH", `/cong-thu/${id}`, { dichKhiGo: "/trang-thu/", _status: "published" })).status).toBe(200);
@@ -83,7 +83,7 @@ test("đổi slug, đề nghị gỡ, duyệt gỡ, khôi phục — đúng mộ
   expect(await goi(`/${b}/`)).toEqual({ ma: 301, den: "/trang-thu/" });
 
   // 9. Biên tập viên không xóa vĩnh viễn được
-  expect((await bt("DELETE", `/cong-thu/${id}?trash=true`)).status).toBeGreaterThanOrEqual(400);
+  expect((await bt("DELETE", `/cong-thu/${id}?trash=true`)).status).toBe(403);
 
   // 10. Khôi phục → a sống lại
   expect((await qt("PATCH", `/cong-thu/${id}?trash=true`, { deletedAt: null })).status).toBe(200);
@@ -97,7 +97,7 @@ test("đổi slug, đề nghị gỡ, duyệt gỡ, khôi phục — đúng mộ
 
 test("biên tập viên không sửa được chuyển hướng; khách không đọc được nhật ký", async () => {
   const bt = api(await dangNhap(process.env.FIXTURE_BIEN_TAP_EMAIL, process.env.FIXTURE_BIEN_TAP_PASSWORD));
-  expect((await bt("POST", "/chuyen-huong", { tu: "thu-quyen", den: "/trang-thu/", lyDo: "gop" })).status).toBeGreaterThanOrEqual(400);
-  expect((await fetch(`${GOC}/api/nhat-ky`)).status).toBeGreaterThanOrEqual(400);
-  expect((await fetch(`${GOC}/api/duong-dan`)).status).toBeGreaterThanOrEqual(400);
+  expect((await bt("POST", "/chuyen-huong", { tu: "thu-quyen", den: "/trang-thu/", lyDo: "gop" })).status).toBe(403);
+  expect((await fetch(`${GOC}/api/nhat-ky`)).status).toBe(403);
+  expect((await fetch(`${GOC}/api/duong-dan`)).status).toBe(403);
 });

@@ -15,7 +15,8 @@ type Props = { params: Promise<{ duongdan: string[] }> };
 
 async function slugTu(params: Props["params"]) {
   const { duongdan } = await params;
-  return duongdan.map((s) => decodeURIComponent(s)).join("/").normalize("NFC").toLowerCase();
+  // Next đã giải mã params; không giải mã lần hai (SKV-11: slug chứa % sẽ ném URIError).
+  return duongdan.join("/").normalize("NFC").toLowerCase();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: tieuDe,
     alternates: { canonical: siteUrl + duongDanChuan(slug) },
-    other: { "skv:id": `${trang.loai}:${trang.doc.id}` },
+    // Định danh cho trình quét: loai:wpId với tài liệu nhập từ WordPress, loai:payload-<id> với tài liệu tạo mới (SKV-21).
+    other: { "skv:id": trang.doc.wpId ? `${trang.loai}:${trang.doc.wpId}` : `${trang.loai}:payload-${trang.doc.id}` },
   };
 }
 
