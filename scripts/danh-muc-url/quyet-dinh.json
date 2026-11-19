@@ -1,0 +1,23 @@
+{
+  "_ghiChu": "Quyết định về URL do người dùng duyệt (contracts/duong-dan.md). trangThai: de-xuat (chưa duyệt, vẫn chặn) | da-duyet. Script danh-muc-url áp các mục da-duyet; script nhập (T039/T040) đọc phần slugTrung.",
+  "slugTrung": [
+    {
+      "khoa": "man-hinh-led-dan-kinh",
+      "giuUrl": "san-pham:18636",
+      "giuTen": "Màn hình Led dán kính (sản phẩm — WordPress đang trả trang này)",
+      "doiSlug": { "thucThe": "bai-viet:15395", "ten": "Màn Hình LED Dán Kính Là Gì? Đặc Điểm – Tính Năng – Ứng Dụng", "slugMoi": "man-hinh-led-dan-kinh-la-gi" },
+      "trangThai": "de-xuat"
+    },
+    {
+      "khoa": "may-phun-kim-tuyen",
+      "giuUrl": "nhom-san-pham:120",
+      "giuTen": "Máy Bắn Kim Tuyến (danh mục — WordPress đang trả trang này)",
+      "doiSlug": { "thucThe": "bai-viet:3994", "ten": "Những Sự Kiện Nào Nhất Định Phải Dùng Máy Phun Kim Tuyến?", "slugMoi": "su-kien-nen-dung-may-phun-kim-tuyen" },
+      "trangThai": "de-xuat"
+    }
+  ],
+  "chuyenHuong": [
+    { "tu": "tu-khoa-san-pham/card-thu-novastar-dh7508", "den": "/novastar-dh7508/", "lyDo": "gop", "ten": "Trang từ khóa → sản phẩm Novastar DH7508", "trangThai": "de-xuat" },
+    { "tu": "tu-khoa-san-pham/man-hinh-led-leyard", "den": "/leyard/", "lyDo": "gop", "ten": "Trang từ khóa → danh mục Leyard", "trangThai": "de-xuat" }
+  ]
+}

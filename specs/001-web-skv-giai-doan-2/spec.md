@@ -209,6 +209,7 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
 - Q: Có làm tiếng Anh, tiếng Trung không? → A: Chỉ tiếng Việt trong giai đoạn 2.
 - Q: Sau khi web mới chạy, biên tập viên có được tự đổi slug không? → A: Được, hệ thống tự sinh 301 (hiến pháp 1.1.0).
 - Q: Kiểm khả năng truy cập "100% trang" thế nào? → A: Quét toàn bộ trang, ở cả điện thoại và máy tính.
+- Q: Bài "Gộp" / "Gỡ + 301" trong báo cáo v2 chưa có trang đích hoặc chưa được sếp duyệt (306 + 59 URL, đếm 19/11) xử lý thế nào? → A: Tạm giữ nguyên trang (nhập như bài Giữ, URL trả 200). Khi được duyệt, quản trị viên gỡ trong trang quản trị và chọn trang đích (tự sinh 301 một bước).
 
 ## Assumptions
 

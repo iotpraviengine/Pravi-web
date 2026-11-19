@@ -22,3 +22,5 @@ Kiểm ngày 19/11/2026. Bản chụp chỉ đọc nằm ở `du-lieu/nguon/` (t
    410; đổi sang 404 hay 301 là thay đổi không cần thiết) — thêm loại `go-410` vào bảng Chuyển hướng và danh mục URL.
 2. **Dump mới sau đợt dọn.** Lần nhập thật (và ngày chuyển) cần dump sau 17/11; lấy từ bản sao lưu đêm trên VPS.
 3. **Thư mục ảnh ~5 GB.** Cần tải từ VPS hoặc Drive về máy trước T042.
+4. ✅ **Đã chốt 19/11** — bài Gộp / Gỡ + 301 chưa có đích hoặc chưa duyệt (371 URL): **tạm giữ nguyên trang**. Danh mục URL (`npm run danh-muc-url`) ghi chúng là `giu` kèm ghi chú "Tạm giữ".
+5. ◆ **Chờ duyệt** — 2 slug trùng và 2 trang từ khóa sản phẩm, đề xuất trong `scripts/danh-muc-url/quyet-dinh.json`. Trên web thật hiện nay WordPress trả trang sản phẩm ở `/man-hinh-led-dan-kinh/` và trang danh mục ở `/may-phun-kim-tuyen/` (đã kiểm 19/11), nên hai bài viết trùng slug chưa từng mở được ở địa chỉ đó → đổi slug, không cần 301.
