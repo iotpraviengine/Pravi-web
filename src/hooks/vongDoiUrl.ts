@@ -106,6 +106,10 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
 
   const beforeDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
     if (!laQuanTri(req)) throw new Forbidden(req.t);
+    // Codex lượt 4, mục 2: TẠM KHÓA xóa vĩnh viễn ở tầng ghi cho tới T073 (giao diện xác nhận hai bước + kiểm tham chiếu).
+    // Chỉ script tin cậy có context.choPhepXoaVinhVien mới xóa được (ví dụ dọn dữ liệu thử).
+    if (!req.context?.choPhepXoaVinhVien)
+      throw new APIError("Xóa vĩnh viễn đang tạm khóa cho tới khi có bước xác nhận hai lần (T073). Trang trong thùng rác vẫn an toàn.", 403, null, true);
     await khoaUrl(req);
     const ban = (await req.payload.findByID({ collection, id, trash: true, depth: 0, overrideAccess: true, req })) as unknown as Record<string, unknown>;
     if (!ban?.deletedAt) throw new APIError("Chỉ xóa vĩnh viễn được bản đã nằm trong thùng rác.", 400, null, true);

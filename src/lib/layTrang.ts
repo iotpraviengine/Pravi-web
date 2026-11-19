@@ -8,21 +8,36 @@ export const BO_THEO_LOAI: Partial<Record<LoaiTrang, CollectionSlug>> = {
   "cong-thu": "cong-thu",
 };
 
+/** Header proxy gắn cho trang sau khi xác thực (không nhận từ trình duyệt — proxy luôn ghi đè). */
+export const HEADER_TRANG = "x-skv-trang";
+export type TrangXacThuc = { loai: LoaiTrang; bo: CollectionSlug; tro: string; phienBan: string | number };
+
 export type TrangDaTra = { loai: LoaiTrang; slug: string; doc: Record<string, unknown> };
 
-/** Tra bảng Đường dẫn theo slug rồi lấy bản ĐÃ XUẤT BẢN của tài liệu (quyền của khách — không overrideAccess). */
-export async function layTrangTheoSlug(slug: string): Promise<TrangDaTra | null> {
+/** Các trường nội bộ không bao giờ đưa ra trang công khai. */
+const TRUONG_NOI_BO = ["deNghiGo", "dichKhiGo", "tungXuatBan", "nguoiDuaVaoThungRac", "slugCu"] as const;
+
+/**
+ * Lấy nội dung từ PHIÊN BẢN đã xuất bản mà proxy vừa xác thực (bất biến). Không tra lại theo slug.
+ * overrideAccess vì bản phiên bản không mở cho khách qua API; trường nội bộ bị lọc bỏ trước khi trả.
+ */
+export async function layTrangDaXacThuc(xt: TrangXacThuc, slug: string): Promise<TrangDaTra | null> {
   const payload = await getPayload({ config });
-  const dd = await payload.find({ collection: "duong-dan", where: { slug: { equals: slug } }, limit: 1, depth: 0, overrideAccess: true });
-  const ban = dd.docs[0];
-  if (!ban) return null;
-  const loai = ban.loai as LoaiTrang;
-  const bo = BO_THEO_LOAI[loai];
-  if (!bo) return null;
-  const kq = await payload.find({ collection: bo, where: { id: { equals: ban.tro } }, limit: 1, depth: 1, draft: false, overrideAccess: false, showHiddenFields: false });
-  const doc = kq.docs[0] as unknown as Record<string, unknown> | undefined;
-  if (!doc) return null;
-  // wpId là trường nội bộ (khách không đọc được) — lấy riêng chỉ để dựng định danh skv:id cho trình quét.
-  const ma = await payload.findByID({ collection: bo, id: doc.id as string | number, depth: 0, overrideAccess: true });
-  return { loai, slug, doc: { ...doc, wpId: (ma as unknown as { wpId?: number | null }).wpId ?? null } };
+  const v = await payload.findVersionByID({ collection: xt.bo, id: String(xt.phienBan), depth: 1, overrideAccess: true }).catch(() => null);
+  const ban = v?.version as Record<string, unknown> | undefined;
+  if (!ban || ban._status !== "published" || String(v?.parent) !== String(xt.tro)) return null;
+  const doc: Record<string, unknown> = { ...ban, id: xt.tro };
+  for (const t of TRUONG_NOI_BO) delete doc[t];
+  return { loai: xt.loai, slug, doc };
+}
+
+/** Đọc header xác thực do proxy gắn; null nếu thiếu hoặc hỏng. */
+export function docHeaderTrang(giaTri: string | null): TrangXacThuc | null {
+  if (!giaTri) return null;
+  try {
+    const x = JSON.parse(Buffer.from(giaTri, "base64url").toString("utf8")) as TrangXacThuc;
+    return x && x.bo && x.tro && x.phienBan ? x : null;
+  } catch {
+    return null;
+  }
 }

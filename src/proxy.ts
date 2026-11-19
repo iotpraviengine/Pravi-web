@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { BanChupUrl, type BangUrl } from "@/lib/bangUrl";
 import { duongDanChuan, khoaTra, laDangChuan } from "@/lib/chuanHoaUrl";
+import { HEADER_TRANG } from "@/lib/layTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
@@ -84,11 +85,37 @@ export async function proxy(request: NextRequest) {
   if (kq.loai === "xoa-han") return trangLoi(410);
   if (kq.loai === "chuyen") return NextResponse.redirect(dichVoiQuery(kq.den, url), 301);
 
-  if (kq.loai === "song" || laTuyenCoDinhDaDung(khoa)) {
+  if (laTuyenCoDinhDaDung(khoa)) {
     if (!laDangChuan(url.pathname)) return NextResponse.redirect(dichVoiQuery(duongDanChuan(khoa), url), 301);
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: boHeaderTrang(request) } });
+  }
+
+  if (kq.loai === "song") {
+    if (!laDangChuan(url.pathname)) return NextResponse.redirect(dichVoiQuery(duongDanChuan(khoa), url), 301);
+    // Xác thực lại ngay trước khi cho qua và lấy mã phiên bản bất biến cho trang (Codex lượt 4, mục 1).
+    let xt: { loai: string; den?: string; trang?: unknown };
+    try {
+      const r = await goiNoiBo(`/api/noi-bo/trang?khoa=${encodeURIComponent(khoa)}`);
+      if (!r.ok) throw new Error(`trang ${r.status}`);
+      xt = (await r.json()) as typeof xt;
+    } catch {
+      return trangLoi(503);
+    }
+    if (xt.loai === "xoa-han") return trangLoi(410);
+    if (xt.loai === "chuyen" && xt.den) return NextResponse.redirect(dichVoiQuery(xt.den, url), 301);
+    if (xt.loai !== "song") return trangLoi(404);
+    const h = boHeaderTrang(request);
+    h.set(HEADER_TRANG, Buffer.from(JSON.stringify(xt.trang)).toString("base64url"));
+    return NextResponse.next({ request: { headers: h } });
   }
   return trangLoi(404);
+}
+
+/** Bản sao header yêu cầu đã bỏ header xác thực trang — trình duyệt không thể tự gắn. */
+function boHeaderTrang(request: NextRequest) {
+  const h = new Headers(request.headers);
+  h.delete(HEADER_TRANG);
+  return h;
 }
 
 export const config = {

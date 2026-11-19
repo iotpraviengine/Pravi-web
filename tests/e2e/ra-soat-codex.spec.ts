@@ -71,7 +71,7 @@ test("SKV-04: không xóa vĩnh viễn bản chưa vào thùng rác", async () =
   const r0 = await qt("POST", "/cong-thu", { tieuDe: "nháp", slug: `rs-xoa-${duoi}` });
   const id = r0.json.doc.id;
   const r = await qt("DELETE", `/cong-thu/${id}`);
-  expect(r.status, "xóa thẳng bản chưa vào thùng rác").toBe(400);
+  expect(r.status, "xóa vĩnh viễn đang tạm khóa tới T073").toBe(403);
 });
 
 test("SKV-05: khách không đọc được trường đề nghị gỡ", async () => {
@@ -124,4 +124,17 @@ test("SKV-01: không đăng ký được tài khoản đầu tiên qua REST côn
   // Đi thẳng vào Next (bỏ qua Caddy) vẫn bị hook chặn: khách không tạo được tài khoản
   const r2 = await fetch(`${NEXT}/api/nguoi-dung`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: `y-${duoi}@skv.test`, password: "Abcdef123456!", vaiTro: "quan-tri" }) });
   expect(r2.status).toBe(403);
+});
+
+test("Codex lượt 4: trình duyệt không tự gắn được header xác thực trang", async () => {
+  const gia = Buffer.from(JSON.stringify({ loai: "cong-thu", bo: "cong-thu", tro: "1", phienBan: "1" })).toString("base64url");
+  const r = await fetch(`${GOC}/trang-khong-ton-tai-${duoi}/`, { redirect: "manual", headers: { "x-skv-trang": gia } });
+  expect(r.status).toBe(404);
+});
+
+test("Codex lượt 4: quản trị viên cũng chưa xóa vĩnh viễn được (tạm khóa tới T073)", async () => {
+  const id = await taoTrang(`rs-xvv-${duoi}`);
+  await qt("PATCH", `/cong-thu/${id}`, { dichKhiGo: "/trang-thu/", _status: "published" });
+  expect((await qt("PATCH", `/cong-thu/${id}`, { deletedAt: new Date().toISOString() })).status).toBe(200);
+  expect((await qt("DELETE", `/cong-thu/${id}?trash=true`)).status).toBe(403);
 });
