@@ -19,11 +19,36 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
-/** Khung dùng chung cho web công khai (T008). Đầu trang, chân trang, token màu đầy đủ làm ở T024. */
+const HOTLINE = "0968 240 789";
+const HOTLINE_TEL = "tel:0968240789";
+
+/**
+ * Khung dùng chung cho web công khai (T024). Đầu trang và chân trang ở dạng tối giản, chạy được khi chặn JavaScript;
+ * giao diện đầy đủ theo bản "từng cảnh" thay ở T054 (trang chủ) và các mẫu trang Phase 3–5. Thông tin liên hệ chuyển
+ * sang global LienHe ở T048.
+ */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className={face.variable}>
-      <body>{children}</body>
+      <body>
+        <a href="#noi-dung" className="sr-only">
+          Bỏ qua tới nội dung chính
+        </a>
+        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, padding: "12px 16px", borderBottom: "1px solid var(--line, #333)" }}>
+          <a href="/" style={{ fontWeight: 700, fontSize: 18 }}>
+            SKV Lighting
+          </a>
+          <a href={HOTLINE_TEL} style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>
+            Gọi {HOTLINE}
+          </a>
+        </header>
+        <div id="noi-dung">{children}</div>
+        <footer style={{ padding: "24px 16px", borderTop: "1px solid var(--line, #333)", fontSize: 14 }}>
+          <p>
+            Công ty SKV Lighting · Hotline <a href={HOTLINE_TEL}>{HOTLINE}</a> · Zalo <a href="https://zalo.me/0968240789">{HOTLINE}</a>
+          </p>
+        </footer>
+      </body>
     </html>
   );
 }

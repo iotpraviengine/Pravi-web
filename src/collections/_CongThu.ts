@@ -1,20 +1,20 @@
 import type { CollectionConfig } from "payload";
 
+import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { truongDungChung } from "../fields/truongDungChung";
+import { vongDoiUrl } from "../hooks/vongDoiUrl";
+
 /**
- * Bộ sưu tập THỬ cho cổng kỹ thuật T009 — gỡ sau khi các bộ thật (Phase 2–3) thay thế.
- * Một tài liệu = một trang ở `/<slug>/` (slug có thể nhiều tầng, ví dụ `ve-skv/tuyen-dung`).
- * Nếu có `chuyenToi` thì tài liệu là một chuyển hướng 301 thử từ `/<slug>/` tới `chuyenToi`.
- * Nếu `xoaHan` thì là URL đã gỡ hẳn (410).
+ * Bộ sưu tập THỬ (cổng kỹ thuật T009, kiểm vòng đời URL ở Phase 2) — gỡ khi các bộ thật (Phase 3) có bài kiểm riêng.
+ * Dùng đúng trường dùng chung, bản nháp, thùng rác và hook vòng đời URL như bộ thật.
  */
 export const CongThu: CollectionConfig = {
   slug: "cong-thu",
   labels: { singular: "Trang thử", plural: "Trang thử (cổng kỹ thuật)" },
-  admin: { useAsTitle: "tieuDe", group: "Hệ thống" },
-  access: { read: () => true },
-  fields: [
-    { name: "tieuDe", label: "Tiêu đề", type: "text", required: true },
-    { name: "slug", label: "Đường dẫn", type: "text", required: true, unique: true, index: true },
-    { name: "chuyenToi", label: "Chuyển 301 tới (URL chuẩn)", type: "text" },
-    { name: "xoaHan", label: "Đã gỡ hẳn (410)", type: "checkbox", defaultValue: false },
-  ],
+  admin: { useAsTitle: "tieuDe", group: "Hệ thống", defaultColumns: ["tieuDe", "slug", "_status"] },
+  access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
+  versions: { drafts: true },
+  trash: true,
+  fields: [{ name: "tieuDe", label: "Tiêu đề", type: "text", required: true }, ...truongDungChung],
+  hooks: vongDoiUrl("cong-thu", "cong-thu"),
 };

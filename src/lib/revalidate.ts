@@ -1,0 +1,35 @@
+import { after } from "next/server";
+import { revalidateTag } from "next/cache";
+
+/**
+ * Tag bộ nhớ đệm cho từng đầu ra (T023) — research 8, quickstart 6 ("lên trang ≤ 1 phút sau khi cache đã nóng").
+ * Hàm đọc dữ liệu công khai dùng `"use cache"` + `cacheTag(...)` với các tag này (gắn khi dựng mẫu trang ở Phase 3–5).
+ */
+export const tag = {
+  taiLieu: (loai: string, id: string | number) => `tl:${loai}:${id}`,
+  slug: (slug: string) => `slug:${slug}`,
+  danhSach: (loai: string) => `ds:${loai}`,
+  global: (slug: string) => `gl:${slug}`,
+  sitemap: "sitemap",
+  timKiem: "tim-kiem",
+  bangUrl: "bang-url",
+} as const;
+
+/**
+ * Làm mới các tag SAU KHI giao dịch đã commit: dùng `after()` của Next (chạy sau khi phản hồi gửi đi — lúc đó Payload đã
+ * commit). Ngoài ngữ cảnh yêu cầu (script nhập chạy bằng Local API) thì `after()` ném lỗi → làm mới ngay.
+ */
+export function lamMoi(...tags: string[]) {
+  const chay = () => {
+    for (const t of tags) revalidateTag(t, "max");
+  };
+  try {
+    after(chay);
+  } catch {
+    try {
+      chay();
+    } catch {
+      /* ngoài Next (script) — không có bộ nhớ đệm để làm mới */
+    }
+  }
+}

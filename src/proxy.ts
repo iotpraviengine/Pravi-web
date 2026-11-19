@@ -1,105 +1,81 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { BanChupUrl, type BangUrl } from "@/lib/bangUrl";
+import { duongDanChuan, khoaTra, laDangChuan } from "@/lib/chuanHoaUrl";
 import { maNoiBo } from "@/lib/maNoiBo";
+import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 /**
- * Proxy cho cổng kỹ thuật T009 (T021 viết lại bản đầy đủ theo contracts/duong-dan.md).
- * Một lần phân giải → một phản hồi: 410 | 301 | cho qua (200) | 404 thật.
+ * Proxy (T021) — nơi duy nhất quyết chuyển hướng và mã lỗi cho trang công khai, theo contracts/duong-dan.md:
+ * một lần phân giải → một phản hồi: 410 | 301 | cho qua (200) | 404 thật.
  *
- * Với cacheComponents, notFound() trong trang chạy sau khi đã gửi phần khung nên vẫn ra 200
- * (docs/ghi-chu-next16.md) → mã 404 phải quyết ở đây, trước khi trang dựng.
- *
- * Thử nghiệm: biến cấp module `banChup` có giữ giữa các yêu cầu không (header x-skv-proxy báo số lần nạp).
+ * - Với cacheComponents, notFound() trong trang ra 200 → mã 404/410 quyết ở đây (docs/cong-ky-thuat.md).
+ * - NextResponse.rewrite(..., { status }) không giữ mã → trả HTML trang lỗi kèm mã.
+ * - Bảng URL: bản chụp trong bộ nhớ tiến trình (src/lib/bangUrl.ts), lấy từ route nội bộ /api/noi-bo/bang-url.
  */
-type Bang = { taoLuc: number; duongDan: string[]; chuyenHuong: Record<string, string>; xoaHan: string[] };
-type BanChup = { bang: Bang; duongDan: Set<string>; xoaHan: Set<string>; layLuc: number };
+const goc = () => `http://127.0.0.1:${process.env.PORT ?? 3000}`;
+const tieuDeNoiBo = () => ({ "x-noi-bo": maNoiBo() });
 
-const maTienTrinh = Math.random().toString(36).slice(2, 8);
-let banChup: BanChup | null = null;
-let dangNap: Promise<BanChup> | null = null;
-let soLanNap = 0;
+const banChup = new BanChupUrl({
+  async laySo() {
+    const r = await fetch(`${goc()}/api/noi-bo/bang-url?chi=so`, { headers: tieuDeNoiBo(), cache: "no-store" });
+    if (!r.ok) throw new Error(`bang-url so ${r.status}`);
+    return ((await r.json()) as { so: number }).so;
+  },
+  async layBang() {
+    const r = await fetch(`${goc()}/api/noi-bo/bang-url`, { headers: tieuDeNoiBo(), cache: "no-store" });
+    if (!r.ok) throw new Error(`bang-url ${r.status}`);
+    return (await r.json()) as BangUrl;
+  },
+});
 
-// Tuyến cố định của web mới (contracts/duong-dan.md). T013 đưa danh sách này về src/lib/tuyenDanhRieng.ts.
-const TUYEN_CO_DINH = new Set(["", "san-pham", "tin-tuc", "cong-trinh", "lien-he", "tim-kiem", "khong-tim-thay"]);
-
-async function layBang(): Promise<BanChup> {
-  if (banChup && Date.now() - banChup.layLuc < 30_000) return banChup;
-  // Nạp một lần cho nhiều yêu cầu đồng thời.
-  dangNap ??= (async () => {
-    const goc = `http://127.0.0.1:${process.env.PORT ?? 3000}`;
-    const res = await fetch(`${goc}/api/noi-bo/bang-url`, { headers: { "x-noi-bo": maNoiBo() }, cache: "no-store" });
-    if (!res.ok) throw new Error(`bang-url ${res.status}`);
-    const bang = (await res.json()) as Bang;
-    soLanNap++;
-    return { bang, duongDan: new Set(bang.duongDan), xoaHan: new Set(bang.xoaHan), layLuc: Date.now() };
-  })().finally(() => {
-    dangNap = null;
-  });
-  try {
-    banChup = await dangNap;
-  } catch (e) {
-    if (!banChup) throw e; // chưa có bản nào → để lỗi (503 ở dưới)
-  }
-  return banChup!;
-}
-
-// NextResponse.rewrite(..., { status }) KHÔNG giữ mã trạng thái (đo ở T009: ra 200), nên proxy tự trả HTML trang
-// "không tìm thấy" kèm mã 404/410. HTML lấy một lần từ trang tĩnh /khong-tim-thay/ rồi giữ trong bộ nhớ.
 let htmlLoi: string | null = null;
 async function trangLoi(status: 404 | 410) {
   if (!htmlLoi) {
-    const goc = `http://127.0.0.1:${process.env.PORT ?? 3000}`;
-    const res = await fetch(`${goc}/khong-tim-thay/`, { cache: "no-store" }).catch(() => null);
-    htmlLoi = res?.ok ? await res.text() : "<!doctype html><meta charset=utf-8><title>Không tìm thấy trang</title><h1>Không tìm thấy trang này</h1><p>Gọi 0968 240 789</p>";
+    const res = await fetch(`${goc()}/khong-tim-thay/`, { cache: "no-store" }).catch(() => null);
+    htmlLoi = res?.ok
+      ? await res.text()
+      : '<!doctype html><meta charset="utf-8"><title>Không tìm thấy trang</title><h1>Không tìm thấy trang này</h1><p>Gọi <a href="tel:0968240789">0968 240 789</a></p>';
   }
-  return voiDauVet(
-    new NextResponse(htmlLoi, {
-      status,
-      headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" },
-    }),
-  );
-}
-
-function voiDauVet(res: NextResponse) {
-  res.headers.set("x-skv-proxy", `tt=${maTienTrinh};nap=${soLanNap}`);
-  return res;
+  return new NextResponse(htmlLoi, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" },
+  });
 }
 
 export async function proxy(request: NextRequest) {
-  // Điều hướng nội bộ (RSC) — URL đã đúng dạng, cho qua.
+  // Điều hướng nội bộ (RSC/prefetch) — URL do chính trang tạo ra, cho qua.
   if (request.headers.has("rsc") || request.headers.has("next-router-prefetch")) return NextResponse.next();
+  if (request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
 
   const url = request.nextUrl;
-  let duongDan: string;
+  const khoa = khoaTra(url.pathname);
+  if (khoa === null) return trangLoi(404);
+
+  // Yêu cầu nội bộ có mã được buộc làm mới bản chụp ngay (bài kiểm, công cụ quét sau khi nhập).
+  if (request.headers.get("x-noi-bo-lam-moi") === maNoiBo()) banChup.lamMoiNgay();
+
   try {
-    duongDan = decodeURIComponent(url.pathname);
+    await banChup.damBao();
   } catch {
-    return trangLoi(404);
-  }
-  const khoa = duongDan.toLowerCase().replace(/^\/+|\/+$/g, "");
-  const chuan = khoa === "" ? "/" : `/${khoa}/`;
-
-  let ban: BanChup;
-  try {
-    ban = await layBang();
-  } catch {
-    return new NextResponse("Hệ thống đang khởi động, vui lòng thử lại sau ít giây.", { status: 503 });
+    return new NextResponse("Hệ thống đang khởi động, vui lòng thử lại sau ít giây.", {
+      status: 503,
+      headers: { "retry-after": "5", "cache-control": "no-store" },
+    });
   }
 
-  if (ban.xoaHan.has(khoa)) return trangLoi(410);
+  const kq = banChup.phanGiai(khoa);
+  if (kq.loai === "xoa-han") return trangLoi(410);
+  if (kq.loai === "chuyen") return NextResponse.redirect(new URL(kq.den + url.search, url), 301);
 
-  const den = ban.bang.chuyenHuong[khoa];
-  if (den) return voiDauVet(NextResponse.redirect(new URL(den + url.search, url), 301));
-
-  if (ban.duongDan.has(khoa) || TUYEN_CO_DINH.has(khoa.split("/")[0]) && !khoa.includes("/")) {
-    if (duongDan !== chuan) return voiDauVet(NextResponse.redirect(new URL(chuan + url.search, url), 301));
-    return voiDauVet(NextResponse.next());
+  if (kq.loai === "song" || laTuyenCoDinhDaDung(khoa)) {
+    if (!laDangChuan(url.pathname)) return NextResponse.redirect(new URL(duongDanChuan(khoa) + url.search, url), 301);
+    return NextResponse.next();
   }
-
   return trangLoi(404);
 }
 
 export const config = {
-  // Bỏ qua tài nguyên nội bộ, trang quản trị, API, tệp gốc WordPress và tệp có đuôi (contracts/duong-dan.md bước 2).
+  // Bỏ qua tài nguyên nội bộ, trang quản trị, API, tệp gốc WordPress, ảnh mới và tệp có đuôi (contracts/duong-dan.md bước 2).
   matcher: ["/((?!_next/|api/|admin(?:/|$)|wp-content/|media/|.*\\.[a-z0-9]+$).*)"],
 };

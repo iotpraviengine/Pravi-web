@@ -1,28 +1,54 @@
-import config from "@payload-config";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPayload } from "payload";
 import { Suspense } from "react";
 
+import { duongDanChuan } from "@/lib/chuanHoaUrl";
+import { layTrangTheoSlug, type TrangDaTra } from "@/lib/layTrang";
+import { siteUrl } from "@/lib/site";
+
 /**
- * Tuyến bắt tất cả — bản THỬ cho cổng kỹ thuật T009 (đọc bộ `cong-thu`). T022 thay bằng bản tra bảng Đường dẫn.
- * Proxy đã quyết 404/410/301 trước khi tới đây (với cacheComponents, notFound() ở đây chỉ ra 200 + noindex).
+ * Tuyến bắt tất cả (T022): tra bảng Đường dẫn rồi dựng mẫu theo `loai`.
+ * Proxy đã quyết 404/410/301 trước khi tới đây; notFound() ở đây chỉ là chốt an toàn (với cacheComponents nó ra 200
+ * + noindex — docs/cong-ky-thuat.md). Mẫu trang từng loại thêm ở Phase 3–5 (T043, T044, T068).
  */
 type Props = { params: Promise<{ duongdan: string[] }> };
 
-async function NoiDung({ params }: Props) {
+async function slugTu(params: Props["params"]) {
   const { duongdan } = await params;
-  const slug = duongdan.map((s) => decodeURIComponent(s)).join("/").toLowerCase();
-  const payload = await getPayload({ config });
-  const kq = await payload.find({ collection: "cong-thu", where: { slug: { equals: slug } }, limit: 1, depth: 0 });
-  const doc = kq.docs[0];
-  if (!doc || doc.chuyenToi || doc.xoaHan) notFound();
+  return duongdan.map((s) => decodeURIComponent(s)).join("/").normalize("NFC").toLowerCase();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const slug = await slugTu(params);
+  const trang = await layTrangTheoSlug(slug);
+  if (!trang) return { robots: { index: false } };
+  const tieuDe = String(trang.doc.tieuDe ?? trang.doc.ten ?? slug);
+  return {
+    title: tieuDe,
+    alternates: { canonical: siteUrl + duongDanChuan(slug) },
+    other: { "skv:id": `${trang.loai}:${trang.doc.id}` },
+  };
+}
+
+function MauTam({ trang }: { trang: TrangDaTra }) {
   return (
     <main style={{ padding: "4rem 1rem", maxWidth: 720, margin: "0 auto" }}>
-      <meta name="skv:id" content={`cong-thu:${doc.id}`} />
-      <h1>{doc.tieuDe}</h1>
-      <p>Trang thử cổng kỹ thuật — đường dẫn: /{slug}/</p>
+      <h1>{String(trang.doc.tieuDe ?? trang.doc.ten ?? trang.slug)}</h1>
+      <p>
+        Trang {trang.loai} — đường dẫn {duongDanChuan(trang.slug)}
+      </p>
     </main>
   );
+}
+
+async function NoiDung({ params }: Props) {
+  const slug = await slugTu(params);
+  const trang = await layTrangTheoSlug(slug);
+  if (!trang) notFound();
+  switch (trang.loai) {
+    default:
+      return <MauTam trang={trang} />;
+  }
 }
 
 export default function Trang(props: Props) {

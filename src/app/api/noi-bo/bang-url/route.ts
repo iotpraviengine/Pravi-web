@@ -1,31 +1,42 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
+import type { BangUrl } from "@/lib/bangUrl";
 import { maNoiBo } from "@/lib/maNoiBo";
 
 /**
- * Bảng URL cho proxy (phương án B ở docs/ghi-chu-next16.md) — bản THỬ của T009 đọc bộ `cong-thu`.
- * T020 thay bằng bảng Đường dẫn + Chuyển hướng thật và số phiên bản.
- * Route handler chạy trong tiến trình server nên có thể giữ bản chụp trong bộ nhớ 30 giây.
+ * Bảng URL cho proxy (T020). Chỉ gọi nội bộ (header x-noi-bo).
+ *   GET ?chi=so  → { so }            (rẻ — proxy hỏi mỗi 30 giây)
+ *   GET          → BangUrl đầy đủ    (chỉ khi số phiên bản đổi)
+ * Giữ bản dựng sẵn theo số phiên bản trong bộ nhớ tiến trình server.
  */
-type Bang = { taoLuc: number; duongDan: string[]; chuyenHuong: Record<string, string>; xoaHan: string[] };
-let banChup: Bang | null = null;
+let daDung: BangUrl | null = null;
 
-async function nap(): Promise<Bang> {
+async function laySo(): Promise<number> {
   const payload = await getPayload({ config });
-  const kq = await payload.find({ collection: "cong-thu", limit: 10000, depth: 0, pagination: false });
-  const bang: Bang = { taoLuc: Date.now(), duongDan: [], chuyenHuong: {}, xoaHan: [] };
-  for (const d of kq.docs) {
-    const slug = String(d.slug).toLowerCase().replace(/^\/+|\/+$/g, "");
-    if (d.xoaHan) bang.xoaHan.push(slug);
-    else if (d.chuyenToi) bang.chuyenHuong[slug] = String(d.chuyenToi);
-    else bang.duongDan.push(slug);
+  const g = await payload.findGlobal({ slug: "phien-ban-url", depth: 0, overrideAccess: true });
+  return Number(g.so ?? 0);
+}
+
+async function dungBang(so: number): Promise<BangUrl> {
+  const payload = await getPayload({ config });
+  const [dd, ch] = await Promise.all([
+    payload.find({ collection: "duong-dan", limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { slug: true } }),
+    payload.find({ collection: "chuyen-huong", limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tu: true, den: true, lyDo: true } }),
+  ]);
+  const bang: BangUrl = { so, duongDan: [], chuyenHuong: {}, xoaHan: [] };
+  for (const d of dd.docs) bang.duongDan.push(String(d.slug));
+  for (const c of ch.docs) {
+    if (c.lyDo === "xoa-han") bang.xoaHan.push(String(c.tu));
+    else if (c.den) bang.chuyenHuong[String(c.tu)] = String(c.den);
   }
   return bang;
 }
 
 export async function GET(request: Request) {
   if (request.headers.get("x-noi-bo") !== maNoiBo()) return new Response("Không có quyền", { status: 403 });
-  if (!banChup || Date.now() - banChup.taoLuc > 30_000) banChup = await nap();
-  return Response.json(banChup, { headers: { "Cache-Control": "no-store" } });
+  const so = await laySo();
+  if (new URL(request.url).searchParams.get("chi") === "so") return Response.json({ so }, { headers: { "Cache-Control": "no-store" } });
+  if (!daDung || daDung.so !== so) daDung = await dungBang(so);
+  return Response.json(daDung, { headers: { "Cache-Control": "no-store" } });
 }

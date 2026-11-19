@@ -7,13 +7,18 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { CongThu } from "./collections/_CongThu";
+import { ChuyenHuong } from "./collections/ChuyenHuong";
+import { DuongDan } from "./collections/DuongDan";
+import { Media } from "./collections/Media";
 import { NguoiDung } from "./collections/NguoiDung";
+import { NhatKy } from "./collections/NhatKy";
+import { PhienBanUrl } from "./collections/PhienBanUrl";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 /**
- * Cấu hình Payload (T007). Các bộ sưu tập nội dung được thêm ở Phase 2–7.
+ * Cấu hình Payload. Các bộ sưu tập nội dung được thêm ở Phase 3–7.
  * Production dùng migration (src/migrations), không tự đẩy schema — research 9.
  */
 export default buildConfig({
@@ -28,7 +33,8 @@ export default buildConfig({
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
   },
-  collections: [NguoiDung, CongThu],
+  collections: [NguoiDung, NhatKy, Media, DuongDan, ChuyenHuong, CongThu],
+  globals: [PhienBanUrl],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL ?? "" },
