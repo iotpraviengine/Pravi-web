@@ -23,9 +23,11 @@ const TRUONG_NOI_BO = ["deNghiGo", "dichKhiGo", "tungXuatBan", "nguoiDuaVaoThung
  */
 export async function layTrangDaXacThuc(xt: TrangXacThuc, slug: string): Promise<TrangDaTra | null> {
   const payload = await getPayload({ config });
-  const v = await payload.findVersionByID({ collection: xt.bo, id: String(xt.phienBan), depth: 1, overrideAccess: true }).catch(() => null);
-  const ban = v?.version as Record<string, unknown> | undefined;
-  if (!ban || ban._status !== "published" || String(v?.parent) !== String(xt.tro)) return null;
+  // Lỗi đọc (DB gián đoạn) KHÔNG được biến thành "không tìm thấy": để lỗi nổi lên trang lỗi (Codex lượt 5).
+  const v = await payload.findVersionByID({ collection: xt.bo, id: String(xt.phienBan), depth: 1, overrideAccess: true });
+  const ban = v?.version as unknown as Record<string, unknown> | undefined;
+  if (!ban || ban._status !== "published" || String(v?.parent) !== String(xt.tro))
+    throw new Error(`Phiên bản ${xt.phienBan} không khớp tài liệu ${xt.bo}:${xt.tro}`);
   const doc: Record<string, unknown> = { ...ban, id: xt.tro };
   for (const t of TRUONG_NOI_BO) delete doc[t];
   return { loai: xt.loai, slug, doc };
