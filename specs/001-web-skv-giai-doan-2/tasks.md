@@ -61,12 +61,12 @@ các bước chuyển và quay lui.
 - [X] T022 Viết `src/app/(site)/[...duongdan]/page.tsx`: tra DuongDan, gọi `notFound()` **trước** mọi Suspense, dựng mẫu theo `loai`; `generateMetadata` đặt canonical = URL chuẩn và `<meta name="skv:id">`; không đặt `loading.tsx` phía trên tuyến này (depends T016)
 - [X] T023 [P] (Đã có hàm + tag; gắn vào mẫu trang khi bật "use cache" ở Phase 3) Viết `src/lib/revalidate.ts`: tag cho từng đầu ra (tài liệu theo loại + id, tra slug, kết quả không tìm thấy, danh sách, global, sitemap, tìm kiếm), gọi sau khi giao dịch commit
 - [X] T024 [P] Dựng khung giao diện dùng chung `src/app/(site)/layout.tsx`: đầu trang, chân trang, font Familjen Grotesk, token màu từ bản "từng cảnh"; thêm `src/lib/dinhDangSo.ts` (`Intl.NumberFormat('vi-VN')`: 2,5; 1.600) cho mọi số hiển thị (hiến pháp III)
-- [ ] T025 Viết khung script nhập `scripts/nhap-wordpress/index.ts`: đọc dump MariaDB (DB tạm trong Docker), tìm bản ghi theo `wpId` để cập nhật thay vì tạo mới, in bảng đếm; tham số `--dump`, `--uploads`, `--chi-dem`; lệnh `nhap:wp:so-sanh` chạy hai lượt có ghi trên bản sao DB rồi so từng bản ghi
-- [ ] T026 [P] Viết `scripts/nhap-wordpress/danhSachBo.ts` đọc báo cáo dọn dẹp v2 (chỉ đọc): Giữ/Cập nhật/Gộp/Gỡ, đích đã duyệt, cột "Còn bán?" (trống = còn bán)
-- [ ] T027 [P] Viết `scripts/nhap-wordpress/lamSachHtml.ts`: xử lý shortcode WordPress (thay hoặc bỏ có log), bỏ script/iframe lạ/thuộc tính sự kiện, liên kết nội bộ tuyệt đối → tương đối, xuất báo cáo shortcode và liên kết hỏng `du-lieu/bao-cao/html.csv`
-- [ ] T028 Viết `scripts/danh-muc-url/index.ts` → `du-lieu/url-cu.csv`: gộp URL từ permalink trong dump, báo cáo v2, sitemap 18/11, Search Console, Rank Math, 53 PDF; mỗi dòng có `url`, nguồn, phân loại (giu | cap-nhat | go | gop | xoa-han | tep), thực thể mong đợi (`loai:wpId`) hoặc đích; **dừng với mã lỗi** nếu còn dòng chưa phân loại hoặc nguồn chưa đối soát (depends T026)
-- [ ] T029 Viết `scripts/quet-url/index.ts`: đọc `url-cu.csv`, gọi từng URL không theo chuyển hướng qua `--goc` (mặc định Caddy :8080); kiểm mã, `Location`, đúng một bước, đích trả 200, thực thể (`skv:id`), canonical, `noindex` (meta + header) theo cờ `--moi-truong thu|chinh` (thử: bắt buộc có; chính: bắt buộc không); thử biến thể cho 50 URL ngẫu nhiên (chữ hoa/thiếu "/" → một 301; `utm_*` → 200 với canonical sạch); `--kiem-tuyen-co-dinh` đối chiếu URL Giữ/Cập nhật với danh sách `tuyenDanhRieng` (T013 — theo danh sách, không cần tuyến đã dựng); xuất `du-lieu/bao-cao/quet-url.csv`
-- [ ] T030 Viết `scripts/doi-soat-uploads/index.ts`: kiểm kê `wp-content/uploads` (đường dẫn, kích thước, sha256), chép sang `du-lieu/uploads`, rồi gọi qua Caddy kiểm đủ 53 PDF và mọi ảnh được nội dung tham chiếu: 200, đúng `Content-Type`, đúng sha256; xuất `du-lieu/bao-cao/uploads.csv`
+- [X] T025 Viết khung script nhập `scripts/nhap-wordpress/index.ts`: đọc dump MariaDB (DB tạm trong Docker), tìm bản ghi theo `wpId` để cập nhật thay vì tạo mới, in bảng đếm; tham số `--dump`, `--uploads`, `--chi-dem`; lệnh `nhap:wp:so-sanh` chạy hai lượt có ghi trên bản sao DB rồi so từng bản ghi
+- [X] T026 [P] Viết `scripts/nhap-wordpress/danhSachBo.ts` đọc báo cáo dọn dẹp v2 (chỉ đọc): Giữ/Cập nhật/Gộp/Gỡ, đích đã duyệt, cột "Còn bán?" (trống = còn bán)
+- [X] T027 [P] Viết `scripts/nhap-wordpress/lamSachHtml.ts`: xử lý shortcode WordPress (thay hoặc bỏ có log), bỏ script/iframe lạ/thuộc tính sự kiện, liên kết nội bộ tuyệt đối → tương đối, xuất báo cáo shortcode và liên kết hỏng `du-lieu/bao-cao/html.csv`
+- [X] T028 (Script xong 19/11; lần chạy đầu DỪNG đúng thiết kế: 370 URL cần người dùng quyết — xem du-lieu/bao-cao/danh-muc-url-tom-tat.md) Viết `scripts/danh-muc-url/index.ts` → `du-lieu/url-cu.csv`: gộp URL từ permalink trong dump, báo cáo v2, sitemap 18/11, Search Console, Rank Math, 53 PDF; mỗi dòng có `url`, nguồn, phân loại (giu | cap-nhat | go | gop | xoa-han | tep), thực thể mong đợi (`loai:wpId`) hoặc đích; **dừng với mã lỗi** nếu còn dòng chưa phân loại hoặc nguồn chưa đối soát (depends T026)
+- [X] T029 Viết `scripts/quet-url/index.ts`: đọc `url-cu.csv`, gọi từng URL không theo chuyển hướng qua `--goc` (mặc định Caddy :8080); kiểm mã, `Location`, đúng một bước, đích trả 200, thực thể (`skv:id`), canonical, `noindex` (meta + header) theo cờ `--moi-truong thu|chinh` (thử: bắt buộc có; chính: bắt buộc không); thử biến thể cho 50 URL ngẫu nhiên (chữ hoa/thiếu "/" → một 301; `utm_*` → 200 với canonical sạch); `--kiem-tuyen-co-dinh` đối chiếu URL Giữ/Cập nhật với danh sách `tuyenDanhRieng` (T013 — theo danh sách, không cần tuyến đã dựng); xuất `du-lieu/bao-cao/quet-url.csv`
+- [X] T030 (Script xong; chạy thật khi có thư mục ảnh ~5 GB) Viết `scripts/doi-soat-uploads/index.ts`: kiểm kê `wp-content/uploads` (đường dẫn, kích thước, sha256), chép sang `du-lieu/uploads`, rồi gọi qua Caddy kiểm đủ 53 PDF và mọi ảnh được nội dung tham chiếu: 200, đúng `Content-Type`, đúng sha256; xuất `du-lieu/bao-cao/uploads.csv`
 
 **Checkpoint**: đăng nhập `/admin` được; đổi slug/gỡ thử trên dữ liệu giả cho ra đúng một 301; quét URL và đối soát uploads chạy được
 
@@ -129,7 +129,7 @@ các bước chuyển và quay lui.
 
 ## Phase 5: User Story 3 - Khách đọc bài viết và công trình ở địa chỉ cũ (Priority: P2)
 
-**Goal**: 523 bài, ~25 trang, 43 công trình, PDF đính kèm bài ở đúng đường dẫn cũ; bài gộp chuyển 301
+**Goal**: 522 bài, ~25 trang, 43 công trình, PDF đính kèm bài ở đúng đường dẫn cũ; bài gộp chuyển 301
 
 **Independent Test**: quickstart 3 (phần bài, trang, chuyên mục, công trình), 4 (PDF đính kèm bài)
 

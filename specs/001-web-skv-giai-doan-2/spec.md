@@ -65,7 +65,7 @@ hoặc gửi yêu cầu báo giá.
 Khách vào một bài hướng dẫn hoặc bài dự án cũ từ Google hoặc từ một AI trả lời câu hỏi; bài hiện ở đúng địa chỉ cũ,
 giữ nguyên nội dung, ảnh, tệp đính kèm, và có liên kết sang sản phẩm liên quan.
 
-**Why this priority**: 523 bài được giữ sau dọn dẹp (519 "Giữ" + 4 "Cập nhật"); bài dự án là bằng chứng năng lực, được cả Google và các AI đọc.
+**Why this priority**: 522 bài được giữ sau dọn dẹp (518 "Giữ" + 4 "Cập nhật"); bài dự án là bằng chứng năng lực, được cả Google và các AI đọc.
 
 **Independent Test**: mở danh sách bài "Giữ" và "Cập nhật" trong báo cáo dọn dẹp v2 trên site mới; mọi bài mở đúng
 địa chỉ, mọi catalog PDF tải được.
@@ -155,7 +155,7 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
   trị viên xóa vĩnh viễn, có xác nhận hai bước và ghi nhật ký. Quy tắc áp như nhau ở giao diện quản trị và API.
 - **FR-011**: Hệ thống MUST chuyển toàn bộ dữ liệu được giữ từ WordPress (bài, sản phẩm, danh mục, ảnh, PDF,
   ngày đăng, tiêu đề và mô tả SEO) sang site mới và báo cáo số lượng đã chuyển so với báo cáo dọn dẹp v2.
-  Phạm vi: chuyển hết một lần (523 bài: 519 "Giữ" + 4 "Cập nhật", và toàn bộ sản phẩm còn bán), sau đó tắt WordPress; không phục vụ
+  Phạm vi: chuyển hết một lần (522 bài: 518 "Giữ" + 4 "Cập nhật", và toàn bộ sản phẩm còn bán), sau đó tắt WordPress; không phục vụ
   khách từ hai hệ thống cùng lúc. Được phép có môi trường thử chặn index chạy cạnh WordPress trước ngày chuyển, và
   giữ WordPress ở chế độ chỉ đọc (không công khai) vài tuần sau ngày chuyển để quay lại nếu cần.
 - **FR-012**: Hệ thống MUST tạo sơ đồ trang (sitemap) và dữ liệu cấu trúc cho sản phẩm, bài viết, doanh nghiệp.

@@ -30,7 +30,7 @@ npm run nhap:wp -- --dump ... --chi-dem
 npm run nhap:wp:so-sanh            # chạy hai lượt nhập CÓ GHI trên bản sao DB, so dữ liệu từng bản ghi
 ```
 
-Mong đợi: bảng đếm khớp báo cáo dọn dẹp v2 — sản phẩm còn bán 537, bài 523 (Giữ 519 + Cập nhật 4), chuyên mục 5;
+Mong đợi: bảng đếm khớp báo cáo dọn dẹp v2 — sản phẩm còn bán 537, bài 522 (Giữ 518 + Cập nhật 4), chuyên mục 5;
 lượt hai không đổi bản ghi nào; 4 bài Cập nhật là bản đã sửa; báo cáo shortcode/liên kết hỏng không còn mục chưa xử lý.
 
 ## 3. Danh mục URL hợp nhất và quét (hiến pháp I, FR-001, FR-002, SC-001)

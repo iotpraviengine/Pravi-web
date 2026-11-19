@@ -100,7 +100,7 @@ Mỗi mục ghi Quyết định / Lý do / Phương án đã cân nhắc. Hai qu
   lạ/thuộc tính sự kiện, giữ ảnh và liên kết; liên kết nội bộ tuyệt đối → tương đối; báo cáo liên kết hỏng.
 - **Nhập lại thật sự không trùng**: định danh bằng `wpId`; nghiệm thu bằng hai lượt nhập **có ghi** trên bản sao cơ sở
   dữ liệu rồi so dữ liệu (không chỉ đếm); đối chiếu riêng 4 bài "Cập nhật" lấy bản đã sửa.
-- **Kiểm đếm**: sau mỗi lần nhập in bảng so với báo cáo dọn dẹp v2 (Giữ 519 / Cập nhật 4 / Gộp 301 / Gỡ 57 bài; sản phẩm
+- **Kiểm đếm**: sau mỗi lần nhập in bảng so với báo cáo dọn dẹp v2 (Giữ 518 / Cập nhật 4 / Gộp 298 / Gỡ 61 bài — đếm lại 19/11; sản phẩm
   còn bán = 560 − 23).
 
 ## 7. Form báo giá

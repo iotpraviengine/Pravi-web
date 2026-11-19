@@ -40,7 +40,7 @@ lên (điều kiện dừng ở research 9), không dựa vào ước lượng; 
 bộ nhớ); mọi chuyển hướng 301 một bước, giữ "/" cuối; mọi URL cũ giữ nguyên (hiến pháp I); thông số chỉ từ tài liệu hãng (II); nội dung đọc được khi chặn JS (V);
 mọi bước DNS/Caddy/xóa dữ liệu trên VPS chờ người dùng xác nhận
 
-**Scale/Scope**: 537 sản phẩm, ~523 bài, ~67 nhóm, 5 chuyên mục, ~25 trang, 43 công trình, 53 PDF, ~10.100 ảnh;
+**Scale/Scope**: 537 sản phẩm, ~522 bài, ~67 nhóm, 5 chuyên mục, ~25 trang, 43 công trình, 53 PDF, ~10.100 ảnh;
 ~1.430 đường dẫn + chuyển hướng; 2 vai quản trị; chỉ tiếng Việt
 
 ## Constitution Check

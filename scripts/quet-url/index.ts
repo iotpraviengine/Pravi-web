@@ -1,0 +1,120 @@
+/**
+ * Quét danh mục URL cũ (T029) — contracts/duong-dan.md "Bảo đảm".
+ *   npm run quet:url -- --danh-sach du-lieu/url-cu.csv --goc http://localhost:8080 --moi-truong thu [--kiem-tuyen-co-dinh] [--chi giu,go]
+ * Không theo chuyển hướng. Kiểm: mã, Location, đúng một bước (đích trả 200), thực thể (skv:id), canonical, noindex
+ * (thu: phải có; chinh: không được có), biến thể chữ hoa/thiếu "/"/utm cho 50 URL ngẫu nhiên.
+ * Xuất du-lieu/bao-cao/quet-url.csv; mã thoát 1 nếu có dòng lỗi.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import path from "node:path";
+
+import { laTuyenDanhRieng } from "../../src/lib/tuyenDanhRieng";
+
+const thamSo = (ten: string, macDinh?: string) => {
+  const i = process.argv.indexOf(ten);
+  return i > -1 ? process.argv[i + 1] : macDinh;
+};
+const DS = thamSo("--danh-sach", "du-lieu/url-cu.csv")!;
+const GOC = thamSo("--goc", "http://localhost:8080")!.replace(/\/$/, "");
+const MOI_TRUONG = thamSo("--moi-truong", "thu") as "thu" | "chinh";
+const CHI = thamSo("--chi")?.split(",");
+const KIEM_TUYEN = process.argv.includes("--kiem-tuyen-co-dinh");
+
+function docCsv(file: string): Record<string, string>[] {
+  const t = readFileSync(file, "utf8").replace(/^﻿/, "");
+  const dong: string[][] = [];
+  let o = "", hang: string[] = [], trongNgoac = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (trongNgoac) {
+      if (c === '"' && t[i + 1] === '"') { o += '"'; i++; }
+      else if (c === '"') trongNgoac = false;
+      else o += c;
+    } else if (c === '"') trongNgoac = true;
+    else if (c === ",") { hang.push(o); o = ""; }
+    else if (c === "\n") { hang.push(o); dong.push(hang); hang = []; o = ""; }
+    else if (c !== "\r") o += c;
+  }
+  if (o || hang.length) { hang.push(o); dong.push(hang); }
+  const [dau, ...con] = dong;
+  return con.filter((h) => h.length > 1).map((h) => Object.fromEntries(dau.map((k, j) => [k, h[j] ?? ""])));
+}
+
+type KetQua = { url: string; mong: string; ma: number; den: string; loi: string };
+
+async function goi(u: string) {
+  const r = await fetch(u, { redirect: "manual", headers: { "user-agent": "skv-quet-url/1.0" } });
+  const html = r.status === 200 && (r.headers.get("content-type") ?? "").includes("html") ? await r.text() : "";
+  return { ma: r.status, location: r.headers.get("location"), html, robots: r.headers.get("x-robots-tag") ?? "" };
+}
+const thuocTinh = (html: string, ten: string) => html.match(new RegExp(`<meta[^>]+name="${ten}"[^>]+content="([^"]*)"`, "i"))?.[1] ?? null;
+const canonical = (html: string) => html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i)?.[1] ?? null;
+const duongDan = (u: string | null) => (u ? new URL(u, GOC).pathname + new URL(u, GOC).search : "");
+
+const ds = docCsv(path.resolve(DS)).filter((d) => !CHI || CHI.includes(d.phan_loai));
+const kq: KetQua[] = [];
+let i = 0;
+for (const d of ds) {
+  if (++i % 100 === 0) console.log(`… ${i}/${ds.length}`);
+  const duong = d.phan_loai === "tep" ? new URL(d.url).pathname : d.khoa === "" ? "/" : `/${d.khoa}/`;
+  const r = await goi(GOC + duong);
+  const loi: string[] = [];
+  let mong = "";
+  if (d.phan_loai === "giu" || d.phan_loai === "cap-nhat") {
+    mong = `200 ${d.thuc_the}`;
+    if (r.ma !== 200) loi.push(`mã ${r.ma}`);
+    else {
+      const id = thuocTinh(r.html, "skv:id");
+      if (d.thuc_the && id && !id.endsWith(`:${d.thuc_the.split(":")[1]}`) && !d.thuc_the.startsWith("trang")) loi.push(`sai thực thể (${id})`);
+      const can = canonical(r.html);
+      if (can && new URL(can).pathname !== duong) loi.push(`canonical ${can}`);
+      const noindex = /noindex/i.test(thuocTinh(r.html, "robots") ?? "") || /noindex/i.test(r.robots);
+      if (MOI_TRUONG === "thu" && !noindex) loi.push("thiếu noindex ở môi trường thử");
+      if (MOI_TRUONG === "chinh" && noindex) loi.push("còn noindex");
+    }
+  } else if (d.phan_loai === "go" || d.phan_loai === "gop") {
+    mong = `301 ${d.den}`;
+    if (r.ma !== 301) loi.push(`mã ${r.ma}`);
+    else if (duongDan(r.location) !== d.den) loi.push(`đích ${duongDan(r.location)}`);
+    else {
+      const r2 = await goi(new URL(r.location!, GOC).href);
+      if (r2.ma !== 200) loi.push(`đích trả ${r2.ma} (chuỗi hoặc lỗi)`);
+    }
+  } else if (d.phan_loai === "xoa-han") {
+    mong = "410";
+    if (r.ma !== 410) loi.push(`mã ${r.ma}`);
+  } else if (d.phan_loai === "tep") {
+    mong = "200 tệp";
+    if (r.ma !== 200) loi.push(`mã ${r.ma}`);
+  } else {
+    mong = "?";
+    loi.push("chưa phân loại");
+  }
+  if (KIEM_TUYEN && (d.phan_loai === "giu" || d.phan_loai === "cap-nhat") && laTuyenDanhRieng(d.khoa)) loi.push("trùng tuyến dành riêng");
+  kq.push({ url: duong, mong, ma: r.ma, den: duongDan(r.location), loi: loi.join("; ") });
+}
+
+// Biến thể của 50 URL giữ ngẫu nhiên
+const giu = ds.filter((d) => d.phan_loai === "giu" && d.khoa).sort(() => Math.random() - 0.5).slice(0, 50);
+for (const d of giu) {
+  const chuan = `/${d.khoa}/`;
+  for (const [ten, bienThe, mongMa] of [
+    ["chữ hoa", `/${d.khoa.toUpperCase()}/`, 301],
+    ["thiếu /", `/${d.khoa}`, 301],
+    ["utm", `${chuan}?utm_source=quet`, 200],
+  ] as const) {
+    const r = await goi(GOC + encodeURI(bienThe));
+    const loi: string[] = [];
+    if (r.ma !== mongMa) loi.push(`mã ${r.ma}`);
+    if (mongMa === 301 && new URL(r.location ?? "/", GOC).pathname !== chuan) loi.push(`đích ${duongDan(r.location)}`);
+    kq.push({ url: bienThe, mong: `${mongMa} (${ten})`, ma: r.ma, den: duongDan(r.location), loi: loi.join("; ") });
+  }
+}
+
+mkdirSync("du-lieu/bao-cao", { recursive: true });
+const csv = (s: string | number) => `"${String(s).replace(/"/g, '""')}"`;
+writeFileSync("du-lieu/bao-cao/quet-url.csv", "﻿" + ["url,mong,ma,den,loi", ...kq.map((k) => [k.url, k.mong, k.ma, k.den, k.loi].map(csv).join(","))].join("\n"));
+const hong = kq.filter((k) => k.loi);
+console.log(`\nĐã quét ${kq.length} URL (${MOI_TRUONG}). Đạt ${kq.length - hong.length} · Lỗi ${hong.length}. Chi tiết: du-lieu/bao-cao/quet-url.csv`);
+for (const h of hong.slice(0, 15)) console.log(`  ✗ ${h.url} — mong ${h.mong}: ${h.loi}`);
+process.exit(hong.length ? 1 : 0);

@@ -10,7 +10,7 @@ khi sửa; nhãn hiển thị trong trang quản trị viết tiếng Việt có
 | `san-pham` | 537 (560 − 23 ngừng bán) | WooCommerce `product` |
 | `nhom-san-pham` | ~67 (75 − danh mục rỗng gộp/gỡ) | `product_cat` |
 | `thuong-hieu` | 12 | `content/brands.json` + thuộc tính hãng |
-| `bai-viet` | 523 (519 Giữ + 4 Cập nhật) | `post` |
+| `bai-viet` | 522 (518 Giữ + 4 Cập nhật — đếm lại từ báo cáo v2 ngày 19/11) | `post` |
 | `chuyen-muc` | 5 | `category` |
 | `trang` | ~25 | `page` (bỏ trang LAMVT) |
 | `cong-trinh` | 43 + bài dự án | `content/projects` + chuyên mục 135 |
