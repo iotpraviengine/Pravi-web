@@ -1,5 +1,6 @@
 import { APIError, Forbidden } from "payload";
 import type {
+  CollectionBeforeOperationHook,
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
   CollectionBeforeChangeHook,
@@ -28,8 +29,28 @@ const boiLoi = (e: unknown): never => {
   throw e;
 };
 
+/** Thao tác ghi: lấy khóa URL ngay đầu (sau khi Payload mở giao dịch, trước mọi lần đọc/ghi hàng) — Codex lượt 3, mục 1. */
+const THAO_TAC_GHI = new Set(["create", "update", "updateByID", "delete", "deleteByID", "restoreVersion"]);
+export const khoaSomKhiGhi: CollectionBeforeOperationHook = async ({ operation, req, args }) => {
+  if (THAO_TAC_GHI.has(operation)) await khoaUrl(req);
+  return args;
+};
+
+/** Trang này từng được xuất bản chưa — đọc từ lịch sử phiên bản (dữ liệu bền), không tin cờ (Codex lượt 3, mục 2). */
+async function tungXuatBanThat(req: Parameters<CollectionBeforeChangeHook>[0]["req"], collection: CollectionSlug, id: string | number) {
+  const v = await req.payload.findVersions({
+    collection,
+    where: { and: [{ parent: { equals: id } }, { "version._status": { equals: "published" } }] },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+    req,
+  });
+  return v.totalDocs > 0;
+}
+
 export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
-  const beforeChange: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
+  const beforeChange: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
     const quanTri = laQuanTri(req);
     const vaoThungRac = Boolean(data?.deletedAt) && !originalDoc?.deletedAt;
     const raKhoiThungRac = data?.deletedAt === null && Boolean(originalDoc?.deletedAt);
@@ -40,7 +61,8 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
     if (vaoThungRac) data.nguoiDuaVaoThungRac = req.user?.id ?? null;
     if (raKhoiThungRac && !quanTri) {
       const cuaMinh = String(originalDoc?.nguoiDuaVaoThungRac ?? "") === String(req.user?.id ?? "-");
-      if (!cuaMinh || originalDoc?.tungXuatBan) throw new APIError("Chỉ quản trị viên được khôi phục trang này.", 403, null, true);
+      const tungXuatBan = Boolean(originalDoc?.tungXuatBan) || (originalDoc?.id ? await tungXuatBanThat(req, collection, originalDoc.id) : false);
+      if (!cuaMinh || tungXuatBan) throw new APIError("Chỉ quản trị viên được khôi phục trang này.", 403, null, true);
     }
     if (data?._status === "published" && !data?.deletedAt) data.tungXuatBan = true;
 
@@ -61,7 +83,8 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
       const chinh = (await payload.findByID({ collection, id: doc.id, draft: false, trash: true, depth: 0, overrideAccess: true, req })) as unknown as Record<string, unknown>;
       const dangSong = chinh?._status !== "draft" && !chinh?.deletedAt;
       const banGhi = await kho.timDuongDanTheoTro(loai, doc.id);
-      const kyTuCu = Boolean(req.context?.nhapWordPress);
+      // Slug cũ có ký tự đặc biệt được giữ khi đúng là slug WordPress đã lưu của chính tài liệu (slugCu, dữ liệu bền).
+      const kyTuCu = Boolean(req.context?.nhapWordPress) || (Boolean(chinh.slugCu) && String(chinh.slug) === String(chinh.slugCu));
 
       if (dangSong && !banGhi) {
         await xuatBan(kho, String(chinh.slug), loai, doc.id, kyTuCu);
@@ -89,11 +112,18 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
     const banGhi = await khoPayload(req.payload, req).timDuongDanTheoTro(loai, id);
     if (banGhi) throw new APIError(`Trang đang có đường dẫn /${banGhi.slug}/. Hãy gỡ (chọn trang đích 301) trước khi xóa vĩnh viễn.`, 400, null, true);
     // Kiểm tài liệu khác còn tham chiếu: bật khi bộ sưu tập có quan hệ đầu tiên (Phase 3) — điều kiện trước khi cho xóa vĩnh viễn ở bộ đó.
+    // Xác nhận hai bước (gõ lại tên) làm ở giao diện T073; tầng ghi sẽ đòi tham số xác nhận khi có giao diện đó.
   };
 
   const afterDelete: CollectionAfterDeleteHook = async ({ id, doc, req }) => {
     await ghiNhatKy(req.payload, req, "xoa-vinh-vien", `${loai}:${id}`, { slug: doc?.slug });
   };
 
-  return { beforeChange: [beforeChange], afterChange: [afterChange], beforeDelete: [beforeDelete], afterDelete: [afterDelete] };
+  return {
+    beforeOperation: [khoaSomKhiGhi],
+    beforeChange: [beforeChange],
+    afterChange: [afterChange],
+    beforeDelete: [beforeDelete],
+    afterDelete: [afterDelete],
+  };
 }

@@ -24,13 +24,16 @@ async function db(): Promise<Drizzle> {
 }
 
 async function laySo(): Promise<number> {
-  const r = await (await db()).execute(sql`SELECT so FROM phien_ban_url LIMIT 1`);
-  return Number(r.rows[0]?.so ?? 0);
+  return (await db()).transaction(async (tx) => {
+    await tx.execute(sql`SET LOCAL statement_timeout = 2000`);
+    return Number((await tx.execute(sql`SELECT so FROM phien_ban_url LIMIT 1`)).rows[0]?.so ?? 0);
+  });
 }
 
 async function dungBang(): Promise<BangUrl> {
   return (await db()).transaction(
     async (tx) => {
+      await tx.execute(sql`SET LOCAL statement_timeout = 5000`); // giới hạn ở Postgres, không chỉ ở phía proxy
       const so = Number((await tx.execute(sql`SELECT so FROM phien_ban_url LIMIT 1`)).rows[0]?.so ?? 0);
       const dd = await tx.execute(sql`SELECT slug FROM duong_dan`);
       const ch = await tx.execute(sql`SELECT tu, den, ly_do FROM chuyen_huong`);

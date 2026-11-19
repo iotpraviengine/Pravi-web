@@ -31,6 +31,13 @@ export const truongDungChung: Field[] = [
     admin: { readOnly: true, position: "sidebar", description: "Dùng khi nhập lại dữ liệu từ WordPress." },
   },
   {
+    name: "slugCu",
+    label: "Đường dẫn WordPress gốc",
+    type: "text",
+    access: { read: chiNhanVienDoc, create: chiHeThongGhi, update: chiHeThongGhi },
+    admin: { readOnly: true, position: "sidebar", description: "Slug cũ có ký tự đặc biệt chỉ được giữ khi trùng đúng giá trị này." },
+  },
+  {
     name: "deNghiGo",
     label: "Đề nghị gỡ trang",
     type: "group",

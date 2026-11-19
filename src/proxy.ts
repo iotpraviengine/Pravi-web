@@ -10,7 +10,10 @@ import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
  * một lần phân giải → một phản hồi: 410 | 301 | cho qua (200) | 404 thật.
  *
  * - Với cacheComponents, notFound() trong trang ra 200 → mã 404/410 quyết ở đây (docs/cong-ky-thuat.md).
- * - Bảng URL: bản chụp trong bộ nhớ, hỏi số phiên bản ở mỗi yêu cầu qua loopback (src/lib/bangUrl.ts).
+ * - Bảng URL: bản chụp trong bộ nhớ, hỏi số phiên bản ở mỗi yêu cầu qua loopback (src/lib/bangUrl.ts); không hỏi được → 503.
+ * - Rủi ro còn lại đã ghi nhận: một thay đổi URL commit đúng trong vài mili giây giữa lúc proxy kiểm và lúc trang đọc DB có thể
+ *   cho trang dựng "không tìm thấy" kèm noindex (mã 200) một lần; lần tải lại kế tiếp đúng mã. Chỉ đóng hẳn được nếu dựng
+ *   trang trong cùng giao dịch với bước kiểm — không làm được với cacheComponents.
  * Sửa sau rà soát Codex 19/11: trang lỗi viết sẵn trong code, không tự gọi HTTP (SKV-10); fetch nội bộ có hạn 3 giây
  * (SKV-15); không còn header làm mới từ ngoài (SKV-17); điều hướng RSC cũng đi qua cùng quyết định URL (SKV-16).
  */
@@ -18,6 +21,7 @@ const goc = () => `http://127.0.0.1:${process.env.PORT ?? 3000}`;
 const goiNoiBo = (duong: string) =>
   fetch(`${goc()}${duong}`, { headers: { "x-noi-bo": maNoiBo() }, cache: "no-store", signal: AbortSignal.timeout(3000) });
 
+// Codex lượt 3, mục 3: không xác định được trạng thái hiện tại → 503 ngay (không dùng bản chụp cũ, dungCuToiDaMs = 0).
 const banChup = new BanChupUrl({
   async laySo() {
     const r = await goiNoiBo("/api/noi-bo/bang-url?chi=so");
@@ -29,7 +33,7 @@ const banChup = new BanChupUrl({
     if (!r.ok) throw new Error(`bang-url ${r.status}`);
     return (await r.json()) as BangUrl;
   },
-});
+}, 0);
 
 const HTML_LOI = (tieuDe: string, loiNhan: string) => `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -249,6 +249,16 @@ for (const c of qd.chuyenHuong) {
   d.ghiChu.push("Chuyển hướng đã duyệt (quyet-dinh.json)");
 }
 
+// Kiểm lại MỌI 301 trên danh mục cuối cùng (Codex lượt 3, mục 5): đích phải là trang được giữ, không phải nguồn của 301 khác.
+for (const d of bang.values()) {
+  if ((d.phanLoai !== "go" && d.phanLoai !== "gop") || !d.den) continue;
+  const kd = khoaTra(new URL(d.den, "https://x").pathname) ?? "";
+  const dich = bang.get(kd);
+  if (dich && (dich.phanLoai === "go" || dich.phanLoai === "gop" || dich.phanLoai === "xoa-han"))
+    d.vanDe.push(`Chuỗi: /${d.khoa}/ → ${d.den} → ${dich.phanLoai === "xoa-han" ? "410" : dich.den}`);
+  else if (!conSongKhoa(kd)) d.vanDe.push(`Đích ${d.den} không phải trang được giữ`);
+}
+
 // Kiểm cuối: mục chưa phân loại / chuyển hướng thiếu đích
 for (const d of bang.values()) {
   if (d.phanLoai === "chua-phan-loai" && d.thucThe) d.phanLoai = "giu"; // permalink WordPress không có trong báo cáo (trang tĩnh…) → giữ

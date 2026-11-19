@@ -95,6 +95,28 @@ test("đổi slug, đề nghị gỡ, duyệt gỡ, khôi phục — đúng mộ
   for (const h of ["doi-slug", "de-nghi-go", "duyet-go"]) expect(hd.has(h), h).toBe(true);
 });
 
+test("ghi đồng thời: nhiều người đổi slug cùng lúc vẫn đúng một bước, không mất URL", async () => {
+  const qt = api(await dangNhap(process.env.FIXTURE_ADMIN_EMAIL, process.env.FIXTURE_ADMIN_PASSWORD));
+  const bt = api(await dangNhap(process.env.FIXTURE_BIEN_TAP_EMAIL, process.env.FIXTURE_BIEN_TAP_PASSWORD));
+  const duoi = Date.now().toString(36);
+  const ids: number[] = [];
+  for (let i = 0; i < 4; i++) ids.push((await qt("POST", "/cong-thu", { tieuDe: `Đồng thời ${i}`, slug: `dt-${i}-${duoi}`, _status: "published" })).json.doc.id);
+  // Đổi slug song song: 4 trang khác nhau (hai vai) + 2 lần sửa cùng một trang
+  const kq = await Promise.all([
+    ...ids.map((id, i) => (i % 2 ? bt : qt)("PATCH", `/cong-thu/${id}`, { slug: `dt-moi-${i}-${duoi}`, _status: "published" })),
+    qt("PATCH", `/cong-thu/${ids[0]}`, { slug: `dt-khac-${duoi}`, _status: "published" }),
+  ]);
+  for (const r of kq) expect([200, 400]).toContain(r.status); // không có 500 (khóa/đua)
+  for (let i = 1; i < 4; i++) {
+    expect(await goi(`/dt-${i}-${duoi}/`)).toEqual({ ma: 301, den: `/dt-moi-${i}-${duoi}/` });
+    expect(await goi(`/dt-moi-${i}-${duoi}/`)).toEqual({ ma: 200, den: undefined });
+  }
+  // Trang 0: slug cuối cùng là một trong hai giá trị, URL đầu luôn 301 một bước tới slug cuối
+  const t0 = (await qt("GET", `/cong-thu/${ids[0]}?draft=false`)).json;
+  expect(await goi(`/${t0.slug}/`)).toEqual({ ma: 200, den: undefined });
+  expect(await goi(`/dt-0-${duoi}/`)).toEqual({ ma: 301, den: `/${t0.slug}/` });
+});
+
 test("biên tập viên không sửa được chuyển hướng; khách không đọc được nhật ký", async () => {
   const bt = api(await dangNhap(process.env.FIXTURE_BIEN_TAP_EMAIL, process.env.FIXTURE_BIEN_TAP_PASSWORD));
   expect((await bt("POST", "/chuyen-huong", { tu: "thu-quyen", den: "/trang-thu/", lyDo: "gop" })).status).toBe(403);

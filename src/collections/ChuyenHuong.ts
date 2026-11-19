@@ -2,6 +2,7 @@ import { APIError, type CollectionConfig } from "payload";
 
 import { nhanVien, quanTri } from "../access/quyen";
 import { khoaUrl } from "../hooks/giaoDichUrl";
+import { khoaSomKhiGhi } from "../hooks/vongDoiUrl";
 import { khoPayload } from "../hooks/khoPayload";
 import { chuanBiChuyenHuong, LoiUrl, type LyDo } from "../lib/vongDoiUrl";
 import { ghiNhatKy } from "./NhatKy";
@@ -60,6 +61,7 @@ export const ChuyenHuong: CollectionConfig = {
     { name: "ghiChu", label: "Ghi chú", type: "textarea" },
   ],
   hooks: {
+    beforeOperation: [khoaSomKhiGhi],
     beforeChange: [
       async ({ data, originalDoc, operation, req }) => {
         if (req.context?.heThong) return data;

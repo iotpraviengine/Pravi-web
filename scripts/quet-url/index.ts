@@ -66,7 +66,7 @@ for (const d of ds) {
     else {
       // Rà soát Codex SKV-21: định danh phải KHỚP CHÍNH XÁC (loai:wpId), canonical bắt buộc, cùng origin, so sau NFC.
       const id = thuocTinh(r.html, "skv:id");
-      if (!d.thuc_the.startsWith("tuyen-co-dinh:") && id !== d.thuc_the) loi.push(`thực thể ${id ?? "(thiếu skv:id)"} ≠ ${d.thuc_the}`);
+      if (id !== d.thuc_the) loi.push(`thực thể ${id ?? "(thiếu skv:id)"} ≠ ${d.thuc_the}`);
       const can = canonical(r.html);
       if (!can) loi.push("thiếu canonical");
       else {

@@ -63,25 +63,19 @@ const canKiem = [...new Set([...pdf, ...media])];
 type Dong = { duong: string; ma: number; loai: string; loi: string };
 const kq: Dong[] = [];
 for (const duong of canKiem) {
-  const r = await fetch(GOC + duong, { method: pdf.includes(duong) ? "GET" : "HEAD" });
+  // Codex lượt 3, mục 6: GET trực tiếp (không theo chuyển hướng), băm byte nhận qua Caddy so với tệp gốc; thiếu tệp gốc là lỗi.
+  const r = await fetch(GOC + duong, { redirect: "manual" });
   const loi: string[] = [];
   const ct = r.headers.get("content-type") ?? "";
   if (r.status !== 200) loi.push(`mã ${r.status}`);
-  if (duong.toLowerCase().endsWith(".pdf")) {
-    if (!ct.includes("pdf")) loi.push(`Content-Type ${ct}`);
-    if (r.status === 200) {
-      const tai = Buffer.from(await r.arrayBuffer());
-      const goc = path.join(NGUON, decodeURIComponent(duong.replace(/^\/wp-content\/uploads\//, "")));
-      if (existsSync(goc) && sha(tai) !== sha(readFileSync(goc))) loi.push("sai sha256");
-    }
-  } else if (r.status === 200) {
-    const duoi = duong.split(".").pop()?.toLowerCase() ?? "";
-    const mong = /^(jpe?g|png|gif|webp|svg|avif|ico)$/.test(duoi) ? "image/" : /^(mp4|webm|mov)$/.test(duoi) ? "video/" : "";
-    if (mong && !ct.startsWith(mong)) loi.push(`Content-Type ${ct} (mong ${mong}*)`);
-  }
+  const duoi = duong.split(".").pop()?.toLowerCase() ?? "";
+  const mong = duoi === "pdf" ? "application/pdf" : /^(jpe?g|png|gif|webp|svg|avif|ico)$/.test(duoi) ? "image/" : /^(mp4|webm|mov)$/.test(duoi) ? "video/" : "";
+  if (r.status === 200 && mong && !ct.startsWith(mong)) loi.push(`Content-Type ${ct} (mong ${mong})`);
+  const goc = path.join(NGUON, decodeURIComponent(duong.replace(/^\/wp-content\/uploads\//, "")));
+  if (!existsSync(goc)) loi.push("thiếu tệp gốc trong thư mục nguồn");
+  else if (r.status === 200 && sha(Buffer.from(await r.arrayBuffer())) !== sha(readFileSync(goc))) loi.push("sai sha256");
   kq.push({ duong, ma: r.status, loai: ct, loi: loi.join("; ") });
-}
-mkdirSync("du-lieu/bao-cao", { recursive: true });
+}mkdirSync("du-lieu/bao-cao", { recursive: true });
 const csv = (s: string | number) => `"${String(s).replace(/"/g, '""')}"`;
 writeFileSync("du-lieu/bao-cao/uploads.csv", "﻿" + ["duong_dan,ma,content_type,loi", ...kq.map((k) => [k.duong, k.ma, k.loai, k.loi].map(csv).join(","))].join("\n"));
 const hong = kq.filter((k) => k.loi);
