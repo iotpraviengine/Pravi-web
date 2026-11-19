@@ -24,3 +24,12 @@ npm run nhap:wp -- --nhap thuong-hieu,nhom,san-pham,da-soat,tai-lieu,chuyen-huon
 Payload không có khóa lạc quan cho ghi đồng thời từ CMS. Bộ nhập đọc lại bản ghi ngay trước khi ghi trong giao dịch, nhưng
 một lần lưu từ CMS xen giữa vẫn có thể ghi đè (Codex P3-23). **Chỉ chạy bộ nhập có ghi khi đã tạm dừng biên tập** (trước
 ngày chuyển, hoặc báo nhân viên ngừng sửa trong lúc chạy).
+
+## Đối chiếu khi nhập từ bản sao WordPress mới (sau 17/11)
+
+- **Đèn Skylight**: trên web thật, `/den-skylight/` đã 301 về `/den-san-khau/` (Rank Math id 426, từ đợt dọn trước). Ngày
+  19/11 id 426 được thêm các nguồn `den-san-khau/den-skylight(/)` và `danh-muc-san-pham/den-san-khau/den-skylight(/)` (người
+  dùng đồng ý; nhật ký ở `vps-skv/KHOA-CLAUDE.md`). Trong khi đó `du-lieu/url-cu.csv` (bản 16/11) vẫn ghi `den-skylight` là
+  "giu" (tạm giữ) và alias `danh-muc-san-pham/den-san-khau/den-skylight` trỏ về `/den-skylight/`. Khi chạy lại
+  `npm run danh-muc-url` trên dump mới, danh mục phải ra: `den-skylight` → 301 `/den-san-khau/` và alias → 301 thẳng
+  `/den-san-khau/` (một bước), rồi nhập lại chuyển hướng và quét `--pham-vi san-pham`.
