@@ -32,7 +32,7 @@ khi sửa; nhãn hiển thị trong trang quản trị viết tiếng Việt có
 - `dichKhiGo` (đường dẫn chuẩn của trang thay thế; bắt buộc khi quản trị viên duyệt gỡ bản đã xuất bản)
 - `deNghiGo` (`{ nguoiDeNghi, lyDo, dichGoiY, thoiDiem }`; biên tập viên điền khi đề nghị gỡ; trang vẫn mở cho tới khi
   quản trị viên duyệt hoặc từ chối)
-- `daXoa` (boolean thùng rác) — **chỉ khi** bản Payload dùng không có xóa mềm sẵn (kết luận ở T003)
+- Thùng rác: dùng tùy chọn có sẵn `trash: true` của Payload (trường `deletedAt`) — kết luận T003, không cần `daXoa` tự làm
 - Trạng thái xuất bản: nháp → đã xuất bản (Payload versions + drafts); mọi thay đổi lưu phiên bản
 
 ## Chi tiết

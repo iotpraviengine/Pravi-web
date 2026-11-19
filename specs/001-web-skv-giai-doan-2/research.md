@@ -56,7 +56,8 @@ Mỗi mục ghi Quyết định / Lý do / Phương án đã cân nhắc. Hai qu
   ngược WordPress. Quyết định: `trailingSlash: true` + `skipTrailingSlashRedirect: true`, để proxy là nơi duy nhất tính
   đích cuối (tra chuyển hướng bằng khóa đã chuẩn hóa **trước**, rồi mới 301 về dạng chuẩn) — không bao giờ hai bước.
   Chi tiết ở [contracts/duong-dan.md](contracts/duong-dan.md).
-- **Bảng tra trong proxy**: không truy vấn Postgres ở mỗi yêu cầu. Proxy giữ bản chụp bảng chuyển hướng + bảng Đường
+- **Bảng tra trong proxy** (cần kiểm ở T009 — tài liệu Next khuyên Proxy không dựa vào biến toàn cục; phương án dự
+  phòng B/C trong `docs/ghi-chu-next16.md`): không truy vấn Postgres ở mỗi yêu cầu. Proxy giữ bản chụp bảng chuyển hướng + bảng Đường
   dẫn trong bộ nhớ, mỗi tiến trình tự kiểm số phiên bản (một hàng trong Postgres, tăng sau mỗi giao dịch đổi URL) mỗi
   30 giây; nạp một lần cho nhiều yêu cầu đồng thời; khởi động lạnh chờ nạp xong; Postgres lỗi thì dùng bản cuối còn tốt,
   chưa có bản nào thì 503. Endpoint nội bộ `/api/noi-bo/lam-moi-url` chỉ giúp làm mới sớm. Kiểm với hai tiến trình.

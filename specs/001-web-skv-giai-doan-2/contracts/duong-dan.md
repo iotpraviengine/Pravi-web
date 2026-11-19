@@ -10,7 +10,8 @@ Giao kèo giữa web mới và mọi đường dẫn khách/Google/AI đang dùn
   "/". Tham số theo dõi (`utm_*`, `fbclid`, `gclid`) **không** gây chuyển hướng: trang trả 200 kèm canonical không có tham
   số (như WordPress đang làm), nên một `Location` có tham số theo dõi vẫn trả 200 ngay.
 - **Một nơi sở hữu chuyển hướng**: `src/proxy.ts`. Tắt tự chuyển slash của Next (`skipTrailingSlashRedirect: true`,
-  `trailingSlash: true`) để Next không 308 trước khi proxy tính đích cuối. Caddy và Cloudflare không có quy tắc
+  `trailingSlash: true`) để Next không 308 trước khi proxy tính đích cuối, và bật `skipProxyUrlNormalize: true` để proxy
+  thấy URL gốc (nếu không, Next thêm "/" trước khi proxy chạy); proxy cho qua yêu cầu RSC. Xem `docs/ghi-chu-next16.md`. Caddy và Cloudflare không có quy tắc
   chuyển hướng riêng cho trang (trừ http → https ở Cloudflare).
 
 ## Thứ tự xử lý `GET /<path>`
