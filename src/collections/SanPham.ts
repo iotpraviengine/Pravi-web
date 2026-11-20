@@ -61,6 +61,15 @@ export const SanPham: CollectionConfig = {
     { name: "thuongHieu", label: "Hãng", type: "relationship", relationTo: "thuong-hieu", required: true },
     { name: "nhom", label: "Nhóm sản phẩm", type: "relationship", relationTo: "nhom-san-pham", hasMany: true, required: true, minRows: 1 },
     {
+      // Sườn FR-018: mỗi model đúng một nhóm chính (dùng cho breadcrumb, menu); hãng, ứng dụng, đặc tính là thuộc tính.
+      name: "nhomChinh",
+      label: "Nhóm chính",
+      type: "relationship",
+      relationTo: "nhom-san-pham",
+      filterOptions: { loaiNhom: { equals: "loai-thiet-bi" } },
+      admin: { position: "sidebar", description: "Nhóm loại thiết bị nhỏ nhất của sản phẩm (ví dụ Module LED). Dùng cho đường dẫn vị trí." },
+    },
+    {
       name: "trangThai",
       label: "Tình trạng kinh doanh",
       type: "select",

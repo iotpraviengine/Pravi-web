@@ -81,14 +81,79 @@
   }
 }
 
-/* Menu chính (FR-017): trên 1100 px menu nằm giữa; nhỏ hơn: logo · gọi/Zalo · nút Menu. */
+/* Đầu trang theo sườn (FR-018). < 1100 px: logo · gọi/Zalo · nút Menu (ô tìm kiếm trong bảng menu).
+   ≥ 1100 px: lưới 3 cột — hàng 1 logo · ô tìm kiếm · liên hệ, hàng 2 menu (MenuChinh.module.css đặt grid-column). */
 .dau {
   flex-wrap: nowrap;
+}
+.timMayTinh {
+  display: none;
 }
 @media (max-width: 1099px) {
   .lienHe {
     margin-left: auto;
   }
+}
+@media (min-width: 1100px) {
+  .dau {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 24px;
+    row-gap: 6px;
+    padding-bottom: 0;
+  }
+  .timMayTinh {
+    display: block;
+    justify-self: center;
+    width: min(100%, 480px);
+  }
+  .lienHe {
+    order: 0; /* hàng 1: logo · tìm kiếm · liên hệ; menu (order 5) xuống hàng 2 */
+  }
+}
+.cotChan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.cotChan ul,
+.chinhSach ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cotChan li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.cotChan li a:hover {
+  color: var(--text);
+}
+.tieuDeCot {
+  margin: 0 0 6px;
+  font-size: var(--step-small);
+}
+.tieuDeCot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.chinhSach ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-bottom: 12px;
+}
+.chinhSach a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-2);
 }
 @media (max-width: 420px) {
   .tenThuongHieu {

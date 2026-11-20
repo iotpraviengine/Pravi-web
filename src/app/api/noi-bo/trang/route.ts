@@ -59,9 +59,15 @@ export async function GET(request: Request) {
         return { loai: "song", trang, soTrang: tongSoTrang(Number(demBai?.n ?? 0)) };
       }
       if (dd.loai !== "nhom-san-pham") return { loai: "song", trang };
+      // FR-018: trang nhóm liệt kê sản phẩm của nhóm và mọi nhóm con đang xuất bản (cùng định nghĩa với TrangNhomSanPham).
       const dem = (
         await tx.execute(
-          sql`SELECT count(DISTINCT p.id)::int AS n FROM san_pham p JOIN san_pham_rels r ON r.parent_id = p.id AND r.path = 'nhom' AND r.nhom_san_pham_id = ${Number(dd.tro)} WHERE p._status = 'published' AND p.deleted_at IS NULL`,
+          sql`WITH RECURSIVE cay AS (
+                SELECT id FROM nhom_san_pham WHERE id = ${Number(dd.tro)}
+                UNION SELECT n.id FROM nhom_san_pham n JOIN cay ON n.cha_id = cay.id WHERE n._status = 'published' AND n.deleted_at IS NULL
+              )
+              SELECT count(DISTINCT p.id)::int AS n FROM san_pham p JOIN san_pham_rels r ON r.parent_id = p.id AND r.path = 'nhom' AND r.nhom_san_pham_id IN (SELECT id FROM cay)
+              WHERE p._status = 'published' AND p.deleted_at IS NULL`,
         )
       ).rows[0];
       return { loai: "song", trang, soTrang: tongSoTrang(Number(dem?.n ?? 0)) };

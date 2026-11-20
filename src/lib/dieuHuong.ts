@@ -1,40 +1,84 @@
 /**
- * Menu công khai (T098, FR-017): đọc global Điều hướng (rỗng → MENU_MAC_DINH), chỉ giữ liên kết đang sống.
- * Bộ nhớ đệm theo tag `gl:dieu-huong` (sửa menu → làm mới ngay); đích bị gỡ sau đó tự ẩn trong ≤ 1 phút (cacheLife).
+ * Menu công khai (T098, T104 — FR-017, FR-018): đọc global Điều hướng (rỗng → mặc định theo sườn), mục con tự động lấy từ
+ * cây nhóm sản phẩm, chỉ giữ liên kết đang sống. Bộ nhớ đệm theo tag `gl:dieu-huong` (sửa menu → làm mới ngay); nhóm hoặc
+ * trang đổi trạng thái thì menu theo trong ≤ 1 phút (cacheLife "minutes").
  */
 import config from "@payload-config";
 import { cacheLife, cacheTag } from "next/cache";
 import { getPayload } from "payload";
 
-import { MENU_MAC_DINH, type MucMenu } from "@/globals/DieuHuong";
+import { CHAN_TRANG_MAC_DINH, MENU_MAC_DINH, type LienKet, type MucMenu } from "@/globals/DieuHuong";
 
+import { docCayNhom, type CayNhom, type NutNhom } from "./cayNhom";
+import { duongDanChuan } from "./chuanHoaUrl";
 import { dichDangSong, hrefSong } from "./dichSong";
 import { tag } from "./revalidate";
 
-export type MucHienThi = { nhan: string; href: string | null; con: { nhan: string; href: string }[] };
+export type LkHienThi = { nhan: string; href: string };
+export type MucCon = LkHienThi & { con: LkHienThi[] };
+export type MucHienThi = { nhan: string; href: string | null; con: MucCon[] };
+export type DieuHuongHienThi = { muc: MucHienThi[]; chanTrang: LkHienThi[] };
 
-export function locMenu(muc: MucMenu[], song: Set<string>): MucHienThi[] {
+/** Nhóm có sản phẩm đang xuất bản (đếm cả nhóm con) — nhóm rỗng không lên menu. */
+async function nhomCoHang(payload: Awaited<ReturnType<typeof getPayload>>, cay: CayNhom): Promise<Set<number>> {
+  const r = await payload.find({ collection: "san-pham", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { nhom: true } });
+  const co = new Set<number>();
+  for (const sp of r.docs as unknown as { nhom?: (number | { id: number })[] }[])
+    for (const x of sp.nhom ?? []) for (const n of cay.chuoiCha(typeof x === "object" ? x.id : x)) co.add(n.id);
+  return co;
+}
+
+function conTuDong(m: MucMenu, cay: CayNhom, co: Set<number>): { nhan: string; url: string; con: { nhan: string; url: string }[] }[] {
+  const lk = (n: NutNhom) => ({ nhan: n.ten, url: duongDanChuan(n.slug) });
+  const goc = cay.con(null).filter((n) => co.has(n.id));
+  if (m.tuDong === "san-pham")
+    return goc
+      .filter((n) => n.loaiNhom === "loai-thiet-bi")
+      .map((n) => ({ ...lk(n), con: cay.con(n.id).filter((c) => c.loaiNhom === "loai-thiet-bi" && co.has(c.id)).map(lk) }));
+  if (m.tuDong === "giai-phap") return goc.filter((n) => n.loaiNhom === "ung-dung").map((n) => ({ ...lk(n), con: [] }));
+  if (m.tuDong === "thuong-hieu") return goc.filter((n) => n.loaiNhom === "hang").map((n) => ({ ...lk(n), con: [] }));
+  return (m.con ?? []).map((c) => ({ ...c, con: [] }));
+}
+
+export function locMenu(muc: (MucMenu & { conDung: { nhan: string; url: string; con: { nhan: string; url: string }[] }[] })[], song: Set<string>): MucHienThi[] {
+  const lk = (x: { nhan: string; url: string }) => ({ nhan: x.nhan, href: hrefSong(x.url, song) });
+  const coHref = <T extends { href: string | null }>(x: T): x is T & { href: string } => x.href !== null;
   return muc
     .map((m) => ({
       nhan: m.nhan,
       href: hrefSong(m.url, song),
-      con: (m.con ?? []).map((c) => ({ nhan: c.nhan, href: hrefSong(c.url, song) })).filter((c): c is { nhan: string; href: string } => c.href !== null),
+      con: m.conDung.map((c) => ({ ...lk(c), con: c.con.map(lk).filter(coHref) })).filter(coHref),
     }))
     .filter((m) => m.href !== null || m.con.length > 0);
 }
 
-export async function docDieuHuong(): Promise<MucHienThi[]> {
+export async function docDieuHuong(): Promise<DieuHuongHienThi> {
   "use cache";
   cacheTag(tag.global("dieu-huong"));
   cacheLife("minutes");
   try {
     const payload = await getPayload({ config });
-    const g = (await payload.findGlobal({ slug: "dieu-huong", depth: 0 })) as unknown as { muc?: MucMenu[] | null };
+    const g = (await payload.findGlobal({ slug: "dieu-huong", depth: 0 })) as unknown as { muc?: MucMenu[] | null; chanTrang?: LienKet[] | null };
     const muc = g.muc?.length ? g.muc : MENU_MAC_DINH;
-    const song = await dichDangSong(payload, muc.flatMap((m) => [m.url, ...(m.con ?? []).map((c) => c.url)]));
-    return locMenu(muc, song);
-  } catch {
-    // DB tạm lỗi: không có menu còn hơn menu trỏ 404 (trang vẫn có logo, gọi, Zalo, báo giá).
-    return [];
+    const chan = g.chanTrang?.length ? g.chanTrang : CHAN_TRANG_MAC_DINH;
+    const cay = await docCayNhom(payload);
+    const co = await nhomCoHang(payload, cay);
+    const day = muc.map((m) => ({ ...m, conDung: conTuDong(m, cay, co) }));
+    const tatCa = [...day.flatMap((m) => [m.url, ...m.conDung.flatMap((c) => [c.url, ...c.con.map((x) => x.url)])]), ...chan.map((c) => c.url)];
+    const song = await dichDangSong(payload, tatCa);
+    return {
+      muc: locMenu(day, song),
+      chanTrang: chan.map((c) => ({ nhan: c.nhan, href: hrefSong(c.url, song) })).filter((c): c is LkHienThi => c.href !== null),
+    };
+  } catch (e) {
+    // DB tạm lỗi: không có menu còn hơn menu trỏ 404 (trang vẫn có logo, gọi, Zalo, báo giá). Ghi log để lỗi không bị nuốt
+    // im lặng (20/11: thiếu migration làm menu biến mất mà không có dòng lỗi nào).
+    console.error("docDieuHuong: không đọc được menu —", (e as Error).message?.slice(0, 300));
+    return { muc: [], chanTrang: [] };
   }
+}
+
+/** Mục menu ứng với một trang tổng mục (Dịch vụ, Về SKV, Tài nguyên…) — trang đó liệt kê đúng các mục con này. */
+export function mucCuaTrang(dh: DieuHuongHienThi, href: string): MucHienThi | undefined {
+  return dh.muc.find((m) => m.href === href && m.con.length > 0);
 }

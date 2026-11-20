@@ -220,6 +220,11 @@
 .nhomCon a:hover {
   border-color: var(--text-2);
 }
+.demNhom {
+  margin-left: 8px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
 
 .moTaNhom {
   margin-top: 16px;
@@ -260,4 +265,34 @@
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
+}
+
+/* Trang tổng mục: danh sách trang con (FR-018). */
+.trongMuc {
+  margin: 32px 0 48px;
+}
+.trongMuc h2 {
+  margin: 0 0 12px;
+  font-size: var(--step-lead);
+}
+.trongMuc ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trongMuc a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.trongMuc a:hover {
+  background: var(--bg-alt);
 }

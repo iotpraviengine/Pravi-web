@@ -4,6 +4,7 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 
 import { layPayload } from "./chung";
+import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
 import s from "./mau-trang.module.css";
 
 /**
@@ -40,6 +41,8 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
         </nav>
         <h1 className={s.tenSp}>{t.tieuDe}</h1>
         {noiDung ? <div className="prose" data-van="noi-dung-trang" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+        {/* Trang tổng mục (Dịch vụ, Về SKV, Thương hiệu…): liệt kê trang con theo menu (sườn FR-018). */}
+        <DanhSachTrongMuc href={duongDanChuan(t.slug)} tieuDe={t.slug === "thuong-hieu" ? "Các thương hiệu" : "Trong mục này"} />
       </article>
     </main>
   );

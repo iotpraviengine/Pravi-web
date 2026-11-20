@@ -173,6 +173,21 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
   Menu sửa được trong trang quản trị, và chỉ nhận đường dẫn đang sống. `/san-pham/` có danh sách nhóm sản phẩm
   ngay từ bây giờ; bộ lọc (FR-013) làm sau.
 
+- **FR-018** (bổ sung 20/11): Cấu trúc web MUST khớp sườn web SKV mới bản 5 (`Thiết kế web SKV/hop-dinh-huong-20-11/
+  Suon-web-SKV-moi-v5.xlsx`, trình sếp 21/11). Câu còn để ngỏ trong sườn đi theo phương án A (khung bấm thử cũng theo A);
+  sếp chốt khác thì sửa lại. Gồm:
+  - Đầu trang: logo, menu cấp 1 (Sản phẩm · Giải pháp · Dịch vụ · Dự án · Thương hiệu · Tài nguyên · Tin tức · Về SKV ·
+    Liên hệ), ô tìm kiếm, hotline, nút Nhận báo giá. Chân trang: thông tin công ty, cột Sản phẩm, Giải pháp, Tài nguyên,
+    Về SKV, chính sách. Menu Sản phẩm xổ nhóm lớn → nhóm nhỏ (hub), lấy từ dữ liệu nhóm.
+  - Sản phẩm chia theo loại thiết bị: 6 nhóm lớn (Màn hình LED, Bộ xử lý hình ảnh & điều khiển, Linh kiện màn LED, Đèn sân
+    khấu, Thiết bị hiệu ứng, Vật tư tiêu hao) → hub. Mỗi sản phẩm có một nhóm chính (breadcrumb), ban đầu lấy theo cột máy
+    tự xếp ở tab Bảng 560 SP, sales/kỹ thuật sửa trong CMS. Danh mục ứng dụng cũ (LED phòng họp, hội trường…, đèn KTV)
+    chuyển sang Giải pháp, giữ URL 200. Danh mục hãng thành trang thương hiệu, dòng (series) là con của hãng.
+  - Trang tổng mục Giải pháp, Thương hiệu, Tài nguyên, Dịch vụ, Về SKV liệt kê trang con lấy từ dữ liệu.
+  - Trang Báo giá riêng `/bao-gia/` (một form, điền sẵn theo trang nguồn); mọi nút "Nhận báo giá" trỏ về đây.
+  - Tìm kiếm `/tim-kiem/` (noindex): sản phẩm trước, bài sau; không phân biệt dấu, khoảng trắng ("h 2" = "H2").
+  - Khối thiếu dữ liệu thì ẩn; không đoán nội dung, thông số, tình trạng phân phối. Trang mới chưa có nội dung để ở bản nháp.
+
 ### Key Entities
 
 - **Sản phẩm**: tên, mã, hãng, nhóm, trạng thái (còn bán / ngừng bán), ảnh, thông số (mỗi thông số có nguồn),
@@ -218,6 +233,7 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
 - Q: Kiểm khả năng truy cập "100% trang" thế nào? → A: Quét toàn bộ trang, ở cả điện thoại và máy tính.
 - Q: Bài "Gộp" / "Gỡ + 301" trong báo cáo v2 chưa có trang đích hoặc chưa được sếp duyệt (306 + 59 URL, đếm 19/11) xử lý thế nào? → A: Tạm giữ nguyên trang (nhập như bài Giữ, URL trả 200). Khi được duyệt, quản trị viên gỡ trong trang quản trị và chọn trang đích (tự sinh 301 một bước).
 - Q (20/11, sau Phase 5): Web mới thiếu menu tới trang con — làm thế nào? → A: Làm menu theo menu web cũ trước Phase 6 (FR-017).
+- Q (20/11): Có khớp web theo sườn trước khi sếp chốt không? → A: Khớp hết theo sườn bản 5, câu để ngỏ theo phương án A; sếp chốt khác thì chỉnh sau (FR-018).
 
 ## Assumptions
 

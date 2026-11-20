@@ -170,6 +170,10 @@ export interface SanPham {
   ma?: string | null;
   thuongHieu: number | ThuongHieu;
   nhom: (number | NhomSanPham)[];
+  /**
+   * Nhóm loại thiết bị nhỏ nhất của sản phẩm (ví dụ Module LED). Dùng cho đường dẫn vị trí.
+   */
+  nhomChinh?: (number | null) | NhomSanPham;
   trangThai: 'con-ban' | 'ngung-ban' | 'chua-ban';
   thayThe?: (number | null) | SanPham;
   anh?: (number | Media)[] | null;
@@ -300,6 +304,10 @@ export interface NhomSanPham {
   moTa?: string | null;
   canDuyetVan?: boolean | null;
   cha?: (number | null) | NhomSanPham;
+  /**
+   * Loại thiết bị hiện ở menu Sản phẩm; Ứng dụng hiện ở Giải pháp; Hãng ở Thương hiệu.
+   */
+  loaiNhom: 'loai-thiet-bi' | 'ung-dung' | 'hang' | 'dong' | 'khac';
   anh?: (number | null) | Media;
   thuTu?: number | null;
   seo?: {
@@ -906,6 +914,7 @@ export interface SanPhamSelect<T extends boolean = true> {
   ma?: T;
   thuongHieu?: T;
   nhom?: T;
+  nhomChinh?: T;
   trangThai?: T;
   thayThe?: T;
   anh?: T;
@@ -967,6 +976,7 @@ export interface NhomSanPhamSelect<T extends boolean = true> {
   moTa?: T;
   canDuyetVan?: T;
   cha?: T;
+  loaiNhom?: T;
   anh?: T;
   thuTu?: T;
   seo?:
@@ -1487,12 +1497,16 @@ export interface DieuHuong {
    */
   nguoiSua?: (number | null) | NguoiDung;
   /**
-   * Thứ tự trên web theo thứ tự ở đây. Mục có menu con: bấm vào mở danh sách con.
+   * Thứ tự trên web theo thứ tự ở đây. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó.
    */
   muc?:
     | {
         nhan: string;
         url: string;
+        /**
+         * Chọn nguồn tự động thì menu con nhập tay bên dưới bị bỏ qua.
+         */
+        tuDong?: ('khong' | 'san-pham' | 'giai-phap' | 'thuong-hieu') | null;
         con?:
           | {
               nhan: string;
@@ -1500,6 +1514,13 @@ export interface DieuHuong {
               id?: string | null;
             }[]
           | null;
+        id?: string | null;
+      }[]
+    | null;
+  chanTrang?:
+    | {
+        nhan: string;
+        url: string;
         id?: string | null;
       }[]
     | null;
@@ -1635,6 +1656,7 @@ export interface DieuHuongSelect<T extends boolean = true> {
     | {
         nhan?: T;
         url?: T;
+        tuDong?: T;
         con?:
           | T
           | {
@@ -1642,6 +1664,13 @@ export interface DieuHuongSelect<T extends boolean = true> {
               url?: T;
               id?: T;
             };
+        id?: T;
+      };
+  chanTrang?:
+    | T
+    | {
+        nhan?: T;
+        url?: T;
         id?: T;
       };
   updatedAt?: T;

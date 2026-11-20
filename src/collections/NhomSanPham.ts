@@ -26,6 +26,15 @@ const seoNhomChoKhach: FieldHook = (a) => {
  */
 const vd = vongDoiUrl("nhom-san-pham", "nhom-san-pham");
 
+/** Giá trị ASCII (Payload select có dấu làm hỏng schema GraphQL — ghi chú Phase 4). */
+export const LOAI_NHOM = [
+  { giaTri: "loai-thiet-bi", nhan: "Loại thiết bị (menu Sản phẩm)" },
+  { giaTri: "ung-dung", nhan: "Ứng dụng (mục Giải pháp)" },
+  { giaTri: "hang", nhan: "Hãng (mục Thương hiệu)" },
+  { giaTri: "dong", nhan: "Dòng sản phẩm của hãng" },
+  { giaTri: "khac", nhan: "Khác (không hiện ở menu)" },
+] as const;
+
 export const NhomSanPham: CollectionConfig = {
   slug: "nhom-san-pham",
   labels: { singular: "Nhóm sản phẩm", plural: "Nhóm sản phẩm" },
@@ -44,6 +53,17 @@ export const NhomSanPham: CollectionConfig = {
       admin: { position: "sidebar" },
     },
     { name: "cha", label: "Nhóm cha", type: "relationship", relationTo: "nhom-san-pham" },
+    {
+      // Sườn web SKV mới (FR-018): Sản phẩm chia theo LOẠI THIẾT BỊ; danh mục ứng dụng cũ thuộc Giải pháp; danh mục hãng là
+      // trang thương hiệu, dòng (series) là con của hãng.
+      name: "loaiNhom",
+      label: "Loại nhóm",
+      type: "select",
+      required: true,
+      defaultValue: "loai-thiet-bi",
+      options: LOAI_NHOM.map((x) => ({ label: x.nhan, value: x.giaTri })),
+      admin: { position: "sidebar", description: "Loại thiết bị hiện ở menu Sản phẩm; Ứng dụng hiện ở Giải pháp; Hãng ở Thương hiệu." },
+    },
     { name: "anh", label: "Ảnh", type: "upload", relationTo: "media" },
     { name: "thuTu", label: "Thứ tự", type: "number", defaultValue: 100 },
     {

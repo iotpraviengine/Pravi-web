@@ -1,0 +1,54 @@
+{
+ "ghiChu": "Cây nhóm sản phẩm theo sườn web SKV mới v5 (tab Sơ đồ trang, 20/11). Khóa = slug (URL giữ nguyên). ten = tên hiển thị mới; cha = slug nhóm cha (null = cấp 1); loai = loai-thiet-bi | ung-dung | hang | dong | khac. Nhóm có 'moi': true chưa có trên web cũ, bước suon tạo mới. Nhóm không có trong tệp giữ nguyên. Sếp chốt khác thì sửa tệp này rồi chạy lại bước suon.",
+ "nhom": {
+  "man-hinh-led": { "ten": "Màn hình LED", "cha": null, "loai": "loai-thiet-bi", "thuTu": 1 },
+  "man-hinh-led-trong-nha": { "ten": "Màn hình LED trong nhà", "cha": "man-hinh-led", "loai": "loai-thiet-bi", "thuTu": 1 },
+  "man-hinh-led-ngoai-troi": { "ten": "Màn hình LED ngoài trời", "cha": "man-hinh-led", "loai": "loai-thiet-bi", "thuTu": 2 },
+  "man-hinh-led-trong-suot": { "ten": "Màn hình LED trong suốt", "cha": "man-hinh-led", "loai": "loai-thiet-bi", "thuTu": 3 },
+  "man-hinh-led-cu": { "ten": "Màn hình LED cũ / thanh lý", "cha": "man-hinh-led", "loai": "loai-thiet-bi", "thuTu": 4 },
+
+  "bo-xu-ly-hinh-anh-va-dieu-khien": { "ten": "Bộ xử lý hình ảnh & điều khiển", "cha": null, "loai": "loai-thiet-bi", "thuTu": 2, "moi": true },
+  "bo-xu-ly-hinh-anh": { "ten": "Bộ xử lý hình ảnh", "cha": "bo-xu-ly-hinh-anh-va-dieu-khien", "loai": "loai-thiet-bi", "thuTu": 1 },
+  "switcher": { "ten": "Switcher", "cha": "bo-xu-ly-hinh-anh-va-dieu-khien", "loai": "loai-thiet-bi", "thuTu": 2, "moi": true },
+  "card-led": { "ten": "Card nhận", "cha": "bo-xu-ly-hinh-anh-va-dieu-khien", "loai": "loai-thiet-bi", "thuTu": 3 },
+
+  "phu-kien-man-led": { "ten": "Linh kiện màn LED", "cha": null, "loai": "loai-thiet-bi", "thuTu": 3 },
+  "module-led": { "ten": "Module LED", "cha": "phu-kien-man-led", "loai": "loai-thiet-bi", "thuTu": 1 },
+  "cabin-led": { "ten": "Cabin LED", "cha": "phu-kien-man-led", "loai": "loai-thiet-bi", "thuTu": 2 },
+  "nguon-led": { "ten": "Nguồn LED", "cha": "phu-kien-man-led", "loai": "loai-thiet-bi", "thuTu": 3 },
+
+  "den-san-khau": { "ten": "Đèn sân khấu", "cha": null, "loai": "loai-thiet-bi", "thuTu": 4 },
+  "den-par-led": { "ten": "Đèn Par LED", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 1 },
+  "den-moving-head": { "ten": "Đèn moving head beam", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 2 },
+  "den-chieu-logo": { "ten": "Đèn chiếu logo", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 3 },
+  "den-follow": { "ten": "Đèn follow", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 4 },
+  "den-laser": { "ten": "Đèn laser", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 5 },
+  "thiet-bi-dieu-khien": { "ten": "Bàn điều khiển & phụ kiện sân khấu", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 6 },
+  "phu-kien-san-khau": { "ten": "Phụ kiện sân khấu", "cha": "thiet-bi-dieu-khien", "loai": "loai-thiet-bi", "thuTu": 1 },
+
+  "thiet-bi-hieu-ung-san-khau": { "ten": "Thiết bị hiệu ứng", "cha": null, "loai": "loai-thiet-bi", "thuTu": 5 },
+  "may-tao-khoi": { "ten": "Máy tạo khói", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 1 },
+  "may-phun-tuyet": { "ten": "Máy phun tuyết", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 2 },
+  "may-phun-kim-tuyen": { "ten": "Máy bắn kim tuyến", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 3 },
+  "may-phun-lua": { "ten": "Máy phun lửa", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 4 },
+  "may-phun-co2": { "ten": "Máy phun CO2", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 5 },
+  "may-phun-phao-dien": { "ten": "Máy phun pháo điện", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 6 },
+  "may-phun-bong-bong": { "ten": "Máy phun bong bóng", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 7 },
+
+  "thiet-bi-phu-tro": { "ten": "Vật tư tiêu hao", "cha": null, "loai": "loai-thiet-bi", "thuTu": 6 },
+
+  "man-hinh-led-phong-hop": { "ten": "Màn hình LED phòng họp", "cha": null, "loai": "ung-dung", "thuTu": 1 },
+  "man-hinh-led-hoi-truong": { "ten": "Màn hình LED hội trường", "cha": null, "loai": "ung-dung", "thuTu": 2 },
+  "man-hinh-led-san-khau": { "ten": "Màn hình LED sân khấu", "cha": null, "loai": "ung-dung", "thuTu": 3 },
+  "man-hinh-led-su-kien": { "ten": "Màn hình LED sự kiện", "cha": null, "loai": "ung-dung", "thuTu": 4 },
+  "man-hinh-led-quang-cao": { "ten": "Màn hình LED quảng cáo", "cha": null, "loai": "ung-dung", "thuTu": 5 },
+  "man-hinh-led-karaoke-bar": { "ten": "Màn hình LED karaoke, bar", "cha": null, "loai": "ung-dung", "thuTu": 6 },
+  "den-karaoke-ktv": { "ten": "Đèn karaoke - KTV", "cha": null, "loai": "ung-dung", "thuTu": 7 },
+
+  "san-pham-khac": { "ten": "Sản phẩm khác", "cha": null, "loai": "khac", "thuTu": 99 },
+  "den-hieu-ung": { "ten": "Đèn tạo hiệu ứng", "cha": "den-san-khau", "loai": "khac", "thuTu": 90 },
+  "den-skylight": { "ten": "Đèn Skylight", "cha": "den-san-khau", "loai": "khac", "thuTu": 91 },
+  "den-chop-led": { "ten": "Đèn chớp LED", "cha": "den-san-khau", "loai": "khac", "thuTu": 92 }
+ },
+ "hang": ["skv", "leyard", "czcl", "uad", "g-energy", "ledman", "yellow-river", "glux", "lemass", "novastar", "pixelhue", "djpower", "magnimage", "boe-mled", "filmbase", "gloshine", "muxwave"]
+}

@@ -47,7 +47,7 @@ function NutDung({ className, chu = false }: { className: string; chu?: boolean 
 export default async function TrangChu() {
   await connection();
   const payload = await getPayload({ config });
-  const [tc, lh, hangR, menu] = await Promise.all([
+  const [tc, lh, hangR, { muc: menu }] = await Promise.all([
     payload.findGlobal({ slug: "trang-chu", depth: 0 }) as Promise<unknown> as Promise<TrangChuDuLieu>,
     payload.findGlobal({ slug: "lien-he", depth: 0 }) as Promise<unknown> as Promise<LienHeDuLieu>,
     payload.find({ collection: "thuong-hieu", where: { hienTrangChu: { equals: true } }, sort: ["thuTu", "ten"], limit: 24, depth: 1, overrideAccess: false }),
@@ -82,7 +82,7 @@ export default async function TrangChu() {
     { nhan: "Màn hình LED", url: dichManLed, phan: "man-led" },
     { nhan: "Đèn sân khấu", url: dichDen, phan: "den-san-khau" },
     { nhan: "Sản phẩm", url: "/san-pham/", phan: "san-pham" },
-    { nhan: "Công trình", url: "/cong-trinh/", phan: "cong-trinh" },
+    { nhan: "Dự án", url: "/cong-trinh/", phan: "cong-trinh" }, // sườn FR-018 gọi là "Dự án"
     { nhan: "Liên hệ", url: "/lien-he/", phan: "bao-gia" },
   ];
   const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen,...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]

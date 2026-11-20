@@ -74,20 +74,72 @@ test("trang chủ: mục thanh trên cùng trỏ tới trang thật và trả 20
   expect(href).toEqual(["/man-hinh-led/", "/den-san-khau/", "/san-pham/", "/cong-trinh/", "/lien-he/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
   // Chân trang trang chủ có danh sách trang chính.
-  await expect(page.locator("footer nav[aria-label='Các trang chính'] a")).toHaveCount(7);
+  await expect(page.locator("footer nav[aria-label='Các trang chính'] a")).toHaveCount(9);
 });
 
-test("/san-pham/: nhóm theo loại và theo hãng, đúng định danh tuyến cố định", async ({ page }) => {
+test("/san-pham/: 6 nhóm lớn theo loại thiết bị (sườn FR-018), đúng định danh tuyến cố định", async ({ page }) => {
   const r = await page.goto("/san-pham/");
   expect(r?.status()).toBe(200);
   await expect(page.locator("meta[name='skv:id']")).toHaveAttribute("content", "tuyen-co-dinh:san-pham");
   await expect(page.locator("h1")).toHaveText("Sản phẩm");
-  await expect(page.getByRole("heading", { name: "Theo loại" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Màn Hình LED", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Novastar", exact: true })).toBeVisible();
-  // Thứ tự đề mục không nhảy cấp (h1 → h2 → h3).
+  await expect(page.locator("main h2")).toHaveText([
+    "Màn hình LED",
+    "Bộ xử lý hình ảnh & điều khiển",
+    "Linh kiện màn LED",
+    "Đèn sân khấu",
+    "Thiết bị hiệu ứng",
+    "Vật tư tiêu hao",
+  ]);
+  await expect(page.getByRole("link", { name: /^Switcher/ })).toHaveAttribute("href", "/switcher/");
+  // Thứ tự đề mục không nhảy cấp (h1 → h2).
   const cap = await page.locator("main h1, main h2, main h3").evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
   for (let i = 1; i < cap.length; i++) expect(cap[i] - cap[i - 1]).toBeLessThanOrEqual(1);
+});
+
+test("breadcrumb theo cây sườn: sản phẩm theo nhóm chính, nhóm ứng dụng dưới Giải pháp, hãng dưới Thương hiệu", async ({ page }) => {
+  const bc = async (u: string) => {
+    await page.goto(u);
+    return page.locator("nav[aria-label='Vị trí trang'] li").allInnerTexts();
+  };
+  expect(await bc("/novastar-h5/")).toEqual(["Trang chủ", "Sản phẩm", "Bộ xử lý hình ảnh & điều khiển", "Bộ xử lý hình ảnh", "Novastar H5"]);
+  expect(await bc("/man-hinh-led-phong-hop/")).toEqual(["Trang chủ", "Giải pháp", "Màn hình LED phòng họp"]);
+  expect(await bc("/ds-series/")).toEqual(["Trang chủ", "Thương hiệu", "Ledman", "DS Series"]);
+  // Nhóm lớn liệt kê sản phẩm của cả nhóm con (Switcher mới tạo có sản phẩm qua nhóm chính).
+  await page.goto("/bo-xu-ly-hinh-anh-va-dieu-khien/");
+  await expect(page.locator("main").getByText(/\d+ sản phẩm/).first()).toBeVisible();
+});
+
+test("trang tổng mục liệt kê trang con: Giải pháp, Thương hiệu, Dịch vụ, Tài nguyên", async ({ page, request }) => {
+  const con = async (u: string) => {
+    await page.goto(u);
+    return page.locator("section[aria-labelledby='trong-muc'] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  };
+  expect(await con("/giai-phap/")).toContain("/man-hinh-led-phong-hop/");
+  expect(await con("/thuong-hieu/")).toContain("/novastar/");
+  expect(await con("/dich-vu/")).toEqual(["/lap-dat-man-hinh-led/", "/lap-dat-den-san-khau/", "/sua-chua-man-hinh-led/", "/cho-thue-man-hinh-led/"]);
+  expect(await con("/tai-nguyen/")).toContain("/download-3/");
+  // Catalogue PDF trên /tai-nguyen/ giữ đường dẫn cũ và tải được.
+  const pdf = await page.locator("a[href$='.pdf']").first().getAttribute("href");
+  expect((await request.get(pdf!, { maxRedirects: 0 })).status()).toBe(200);
+});
+
+test("tìm kiếm: ô ở đầu trang, 'h 2' ra NovaStar H2 trước, trang kết quả noindex", async ({ page }) => {
+  await page.goto("/tim-kiem/?q=h%202");
+  await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
+  await expect(page.locator("#kq-san-pham + ul a").first()).toHaveText(/H2$/i);
+  await page.goto("/tim-kiem/?q=khongcogi123");
+  await expect(page.getByRole("status")).toContainText("Không tìm thấy");
+});
+
+test("báo giá: nút trên trang sản phẩm mở /bao-gia/ điền sẵn model", async ({ page }) => {
+  await page.goto("/novastar-h5/");
+  await page.getByRole("link", { name: "Nhận báo giá" }).last().click();
+  await expect(page).toHaveURL(/\/bao-gia\/\?sp=novastar-h5$/);
+  await expect(page.getByRole("link", { name: "Novastar H5" })).toHaveAttribute("href", "/novastar-h5/");
+  await expect(page.locator("input[name='trangGui']")).toHaveValue("/novastar-h5/");
+  // Tham số lạ không lọt vào form.
+  await page.goto("/bao-gia/?sp=../../x&nguon=https://example.com");
+  await expect(page.locator("input[name='trangGui']")).toHaveValue("/bao-gia/");
 });
 
 test("CMS từ chối menu có đường dẫn chết hoặc ngoài web", async ({}, ti) => {

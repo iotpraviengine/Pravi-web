@@ -168,6 +168,20 @@ các bước chuyển và quay lui.
 
 ---
 
+## Phase 5c: Khớp sườn web SKV mới bản 5 (FR-018, bổ sung 20/11)
+
+**Goal**: cấu trúc, menu, loại trang khớp sườn trình sếp 21/11 (phương án A cho câu còn mở). Thứ tự theo sườn: đầu/chân trang → nhóm sản phẩm → các trang tổng mục → báo giá, tìm kiếm.
+
+- [X] T103 `NhomSanPham.loaiNhom` (loại thiết bị · ứng dụng · hãng · dòng · khác) + cây nhóm theo sườn trong `du-lieu/nguon/suon-nhom.json` (đổi tên hiển thị, nhóm cha, nhóm mới "Bộ xử lý hình ảnh & điều khiển", "Switcher"); `SanPham.nhomChinh` từ `du-lieu/nguon/nhom-chinh-sp.json` (tab Bảng 560 SP); bước nhập `suon` chạy sau `nhom,san-pham`; breadcrumb sản phẩm theo nhóm chính; trang nhóm liệt kê sản phẩm của cả nhóm con — *ĐẠT 20/11: `loaiNhom`, `nhomChinh` (migration 20261120_082927), bước `suon` (`scripts/nhap-wordpress/suon.ts`, `suon-nhom.json`, `nhom-chinh-sp.json`): 2 nhóm mới, 69 nhóm sửa, 537 sản phẩm có nhóm chính; chạy lại không ghi gì.*
+- [X] T104 Đầu trang theo sườn: menu cấp 1 phương án A, mục có `tuDong` lấy trang con từ dữ liệu (nhóm lớn → hub, giải pháp, thương hiệu); ô tìm kiếm; hotline; nút Nhận báo giá → `/bao-gia/`. Chân trang: công ty, cột Sản phẩm, Giải pháp, Tài nguyên, Về SKV, chính sách — *ĐẠT 20/11: menu 9 mục PA A (`tuDong` cho Sản phẩm/Giải pháp/Thương hiệu, migration 20261120_084503), đầu trang 2 hàng, chân trang cột + chính sách.*
+- [X] T105 `/san-pham/` = 6 nhóm lớn → hub; trang nhóm lớn hiện hub con; trang `/giai-phap/` liệt kê nhóm ứng dụng + bài giải pháp; `/thuong-hieu/` liệt kê trang hãng; `/dich-vu/`, `/ve-skv-lighting/` liệt kê trang con — *ĐẠT 20/11: `DanhSachTrongMuc` trên trang thường và chuyên mục; `/san-pham/` 6 nhóm lớn; breadcrumb theo cây.*
+- [X] T106 `/tai-nguyen/` (tuyến cố định): catalogue PDF, phần mềm và dữ liệu tải về, video, hỏi đáp; mục chưa có nội dung không hiện — *ĐẠT 20/11: `/tai-nguyen/` (phần mềm, video, hỏi đáp, catalogue PDF theo hãng). Kiến thức, so sánh, thuật ngữ chờ nội dung.*
+- [X] T107 `/bao-gia/` (tuyến cố định): form báo giá dùng chung, điền sẵn theo `?sp=` (model) hoặc `?nguon=`; nút "Nhận báo giá" mọi trang trỏ về đây; `/lien-he/` giữ cho việc chung — *ĐẠT 20/11 (một phần): `/bao-gia/` dùng form hiện có + ngữ cảnh `?sp=`/`?nguon=`; thêm ô theo sườn cần sửa hợp đồng API (docs/khop-suon.md).*
+- [X] T108 `/tim-kiem/` (đưa từ T080 lên): sản phẩm trước rồi bài; không phân biệt dấu, khoảng trắng, hoa thường; noindex — *ĐẠT 20/11: `/tim-kiem/` + `src/lib/timKiem.ts` (unit test), noindex.*
+- [X] T109 Test e2e + quét URL + xem trên trình duyệt 1440/390 px; ghi `docs/khop-suon.md` (đã khớp gì, còn chờ dữ liệu gì) — *ĐẠT 20/11: dieu-huong.spec.ts 9 ca × 3 cỡ màn; quét 884 + 1.099; docs/khop-suon.md.*
+
+---
+
 ## Phase 6: User Story 4 - Nhân viên SKV tự cập nhật nội dung (Priority: P2)
 
 **Goal**: biên tập viên tự thêm/sửa; đổi slug tự 301; gỡ trang đã xuất bản qua đề nghị/duyệt; quyền đúng ma trận ở cả API

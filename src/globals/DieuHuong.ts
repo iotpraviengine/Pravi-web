@@ -5,25 +5,25 @@ import { danhDauKhoiPhuc, ghiNguoiKhoiPhuc, ghiNguoiSua, truongNguoiSua } from "
 import { dichDangSong, khoaNoiBo } from "../lib/dichSong";
 import { lamMoi, tag } from "../lib/revalidate";
 
-export type MucMenu = { nhan: string; url: string; con?: { nhan: string; url: string }[] | null };
+/** Nguồn tự động cho mục con (FR-018): lấy từ cây nhóm sản phẩm thay vì nhập tay. */
+export const TU_DONG = [
+  { giaTri: "khong", nhan: "Không — dùng menu con nhập tay" },
+  { giaTri: "san-pham", nhan: "Nhóm lớn → nhóm nhỏ (loại thiết bị)" },
+  { giaTri: "giai-phap", nhan: "Nhóm ứng dụng (giải pháp)" },
+  { giaTri: "thuong-hieu", nhan: "Nhóm hãng (thương hiệu)" },
+] as const;
+export type TuDong = (typeof TU_DONG)[number]["giaTri"];
+
+export type MucMenu = { nhan: string; url: string; tuDong?: TuDong | null; con?: { nhan: string; url: string }[] | null };
+export type LienKet = { nhan: string; url: string };
 
 /**
- * Menu mặc định (FR-017) — theo menu chính WordPress `Main-Menu` (vị trí primary), chỉ giữ đường dẫn có trên web mới.
- * Dùng khi global chưa được lưu lần nào và làm giá trị mặc định cho form quản trị.
+ * Menu mặc định (FR-018) — theo sườn web SKV mới v5, phương án A cho câu "menu cấp 1" (khung bấm thử cũng theo A).
+ * Mục chưa có trang (Kiến thức, Thuật ngữ, Tin đối ngoại…) không đưa vào: menu chỉ nhận trang đang sống.
  */
 export const MENU_MAC_DINH: MucMenu[] = [
-  {
-    nhan: "Sản phẩm",
-    url: "/san-pham/",
-    con: [
-      { nhan: "Màn hình LED", url: "/man-hinh-led/" },
-      { nhan: "Phụ kiện màn LED", url: "/phu-kien-man-led/" },
-      { nhan: "Đèn sân khấu", url: "/den-san-khau/" },
-      { nhan: "Thiết bị hiệu ứng", url: "/thiet-bi-hieu-ung-san-khau/" },
-      { nhan: "Thiết bị điều khiển", url: "/thiet-bi-dieu-khien/" },
-      { nhan: "Thương hiệu", url: "/thuong-hieu/" },
-    ],
-  },
+  { nhan: "Sản phẩm", url: "/san-pham/", tuDong: "san-pham" },
+  { nhan: "Giải pháp", url: "/giai-phap/", tuDong: "giai-phap" },
   {
     nhan: "Dịch vụ",
     url: "/dich-vu/",
@@ -34,27 +34,49 @@ export const MENU_MAC_DINH: MucMenu[] = [
       { nhan: "Cho thuê màn hình LED", url: "/cho-thue-man-hinh-led/" },
     ],
   },
-  { nhan: "Giải pháp", url: "/giai-phap/" },
-  { nhan: "Công trình", url: "/cong-trinh/" },
-  { nhan: "Tin tức", url: "/tin-tuc/" },
+  { nhan: "Dự án", url: "/cong-trinh/" },
+  { nhan: "Thương hiệu", url: "/thuong-hieu/", tuDong: "thuong-hieu" },
+  {
+    nhan: "Tài nguyên",
+    url: "/tai-nguyen/",
+    con: [
+      { nhan: "Phần mềm, dữ liệu tải về", url: "/download-3/" },
+      { nhan: "Video", url: "/video/" },
+      { nhan: "Hỏi đáp", url: "/faq/" },
+    ],
+  },
+  {
+    nhan: "Tin tức",
+    url: "/tin-tuc/",
+    con: [{ nhan: "Hoạt động nội bộ", url: "/hoat-dong-doanh-nghiep/" }],
+  },
   {
     nhan: "Về SKV",
     url: "/ve-skv-lighting/",
     con: [
       { nhan: "Lời giới thiệu", url: "/ve-skv-lighting/loi-gioi-thieu/" },
-      { nhan: "Tin nội bộ", url: "/hoat-dong-doanh-nghiep/" },
+      { nhan: "Đội ngũ", url: "/doi-ngu-nhan-su/" },
       { nhan: "Tuyển dụng", url: "/ve-skv-lighting/tuyen-dung/" },
-      { nhan: "Tải tài liệu", url: "/download-3/" },
     ],
   },
   { nhan: "Liên hệ", url: "/lien-he/" },
 ];
 
+/** Chân trang: chính sách (sườn: "Chính sách … đưa xuống chân trang"). */
+export const CHAN_TRANG_MAC_DINH: LienKet[] = [
+  { nhan: "Bảo hành, đổi trả", url: "/chinh-sach-bao-hanh-doi-tra/" },
+  { nhan: "Giao hàng", url: "/chinh-sach-giao-hang/" },
+  { nhan: "Thanh toán", url: "/hinh-thuc-thanh-toan/" },
+  { nhan: "Bảo mật thông tin", url: "/chinh-sach-bao-mat-thong-tin/" },
+  { nhan: "Hướng dẫn mua hàng", url: "/huong-dan-mua-hang/" },
+];
+
 const truongUrl = { name: "url", label: "Đường dẫn trên web (ví dụ /den-san-khau/)", type: "text", required: true } as const;
+const truongNhan = { name: "nhan", label: "Chữ hiển thị", type: "text", required: true } as const;
 
 /**
- * Điều hướng (T098, FR-017) — menu trên cùng của trang con và danh sách ở chân trang chủ. Lưu chỉ nhận đường dẫn nội bộ
- * ĐANG SỐNG (tuyến cố định đã dựng hoặc có trong bảng Đường dẫn); khi hiển thị, mục nào hết sống sẽ tự ẩn.
+ * Điều hướng (T098, T104 — FR-017, FR-018): menu đầu trang, cột chân trang, danh sách con trên trang tổng mục. Lưu chỉ nhận
+ * đường dẫn nội bộ ĐANG SỐNG (tuyến cố định đã dựng hoặc có trong bảng Đường dẫn); khi hiển thị, mục nào hết sống tự ẩn.
  */
 export const DieuHuong: GlobalConfig = {
   slug: "dieu-huong",
@@ -68,7 +90,7 @@ export const DieuHuong: GlobalConfig = {
       ghiNguoiSua,
       async ({ data, req }) => {
         const muc = (data.muc ?? []) as MucMenu[];
-        const tatCa = muc.flatMap((m) => [m, ...(m.con ?? [])]);
+        const tatCa: LienKet[] = [...muc.flatMap((m) => [m, ...(m.con ?? [])]), ...((data.chanTrang ?? []) as LienKet[])];
         const sai = tatCa.filter((m) => khoaNoiBo(m.url) === null).map((m) => `"${m.nhan}": ${m.url}`);
         if (sai.length) throw new APIError(`Chỉ nhận đường dẫn trong web, bắt đầu bằng "/": ${sai.join("; ")}`, 400, null, true);
         const song = await dichDangSong(req.payload, tatCa.map((m) => m.url));
@@ -83,16 +105,25 @@ export const DieuHuong: GlobalConfig = {
     truongNguoiSua,
     {
       name: "muc",
-      label: "Mục menu",
+      label: "Menu đầu trang",
       type: "array",
-      maxRows: 9,
+      maxRows: 10,
       defaultValue: MENU_MAC_DINH,
-      admin: { description: "Thứ tự trên web theo thứ tự ở đây. Mục có menu con: bấm vào mở danh sách con." },
+      admin: { description: "Thứ tự trên web theo thứ tự ở đây. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó." },
       fields: [
-        { name: "nhan", label: "Chữ hiển thị", type: "text", required: true },
+        truongNhan,
         truongUrl,
-        { name: "con", label: "Menu con", type: "array", maxRows: 12, fields: [{ name: "nhan", label: "Chữ hiển thị", type: "text", required: true }, truongUrl] },
+        {
+          name: "tuDong",
+          label: "Menu con tự động",
+          type: "select",
+          defaultValue: "khong",
+          options: TU_DONG.map((x) => ({ label: x.nhan, value: x.giaTri })),
+          admin: { description: "Chọn nguồn tự động thì menu con nhập tay bên dưới bị bỏ qua." },
+        },
+        { name: "con", label: "Menu con", type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
       ],
     },
+    { name: "chanTrang", label: "Chân trang: chính sách", type: "array", maxRows: 10, defaultValue: CHAN_TRANG_MAC_DINH, fields: [truongNhan, truongUrl] },
   ],
 };

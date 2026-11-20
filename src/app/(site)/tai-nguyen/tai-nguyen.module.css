@@ -1,0 +1,48 @@
+/* /tai-nguyen/ (T106). */
+.thuVien {
+  padding-bottom: 64px;
+}
+.thuVien h2 {
+  margin: 0 0 16px;
+  font-size: var(--step-lead);
+}
+.nhom {
+  margin-bottom: 24px;
+}
+.nhom h3 {
+  margin: 0 0 8px;
+  font-size: var(--step-small);
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nhom ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nhom a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.nhom a:hover {
+  background: var(--bg-alt);
+}
+.ban {
+  color: var(--text-2);
+}
+.loai {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: var(--step-small);
+}

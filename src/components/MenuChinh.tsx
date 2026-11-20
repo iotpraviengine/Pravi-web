@@ -3,10 +3,29 @@ import type { MucHienThi } from "@/lib/dieuHuong";
 import { MenuDong } from "./MenuDong";
 import s from "./MenuChinh.module.css";
 
+/** Ô tìm kiếm đầu trang (FR-018): form GET tới /tim-kiem/, chạy khi tắt JavaScript. */
+export function OTimKiem({ id }: { id: string }) {
+  return (
+    <form className={s.tim} action="/tim-kiem/" method="get" role="search">
+      <label className="sr-only" htmlFor={id}>
+        Tìm sản phẩm, bài viết
+      </label>
+      <input className={s.oTim} id={id} name="q" type="search" placeholder="Tìm sản phẩm, bài viết… (ví dụ: H2)" autoComplete="off" />
+      <button className={s.nutTim} type="submit" aria-label="Tìm">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" />
+          <path d="m13 13 4 4" />
+        </svg>
+      </button>
+    </form>
+  );
+}
+
 /**
- * Menu chính của trang con (T099, FR-017). Không cần JavaScript: menu con và menu điện thoại là `<details>`.
- * Máy tính (≥ 1100 px): hàng ngang, mục có menu con mở danh sách thả xuống. Nhỏ hơn: nút "Menu" mở bảng đầy đủ.
- * MenuDong (client) chỉ thêm: đóng khi bấm ra ngoài / Esc, mở một menu con mỗi lúc, đánh dấu trang hiện tại.
+ * Menu chính trang con (T099, T104 — FR-017, FR-018). Không cần JavaScript: menu con và menu điện thoại là `<details>`.
+ * Máy tính (≥ 1100 px): hàng menu riêng dưới hàng logo/tìm kiếm; mục có cấp 3 (Sản phẩm: nhóm lớn → nhóm nhỏ) mở bảng
+ * nhiều cột. Nhỏ hơn: nút "Menu" mở bảng đầy đủ kèm ô tìm kiếm. MenuDong (client) chỉ thêm: đóng khi bấm ra ngoài / Esc,
+ * mở một menu con mỗi lúc, đánh dấu trang hiện tại.
  */
 export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
   if (!muc.length) return null;
@@ -14,8 +33,17 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
     <>
       <nav className={s.ngang} aria-label="Menu chính" data-menu>
         <ul className={s.hang}>
-          {muc.map((m) =>
-            m.con.length ? (
+          {muc.map((m) => {
+            if (!m.con.length)
+              return (
+                <li key={m.nhan}>
+                  <a href={m.href!} className={s.muc}>
+                    {m.nhan}
+                  </a>
+                </li>
+              );
+            const nhieuCot = m.con.some((c) => c.con.length);
+            return (
               <li key={m.nhan} className={s.coCon}>
                 <details className={s.tha}>
                   <summary className={s.muc}>
@@ -24,32 +52,37 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
                       <path d="M2.5 4.5 6 8l3.5-3.5" />
                     </svg>
                   </summary>
-                  <ul className={s.bang}>
+                  <div className={`${s.bang} ${nhieuCot ? s.bangRong : ""}`}>
                     {m.href ? (
-                      <li>
-                        <a href={m.href} className={s.lkCon}>
-                          Tất cả {m.nhan.toLowerCase()}
-                        </a>
-                      </li>
+                      <a href={m.href} className={s.tatCa}>
+                        Tất cả {m.nhan.toLowerCase()} →
+                      </a>
                     ) : null}
-                    {m.con.map((c) => (
-                      <li key={c.href}>
-                        <a href={c.href} className={s.lkCon}>
-                          {c.nhan}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className={nhieuCot ? s.cot : s.danhSach}>
+                      {m.con.map((c) => (
+                        <li key={c.href}>
+                          <a href={c.href} className={nhieuCot ? s.lkNhom : s.lkCon}>
+                            {c.nhan}
+                          </a>
+                          {c.con.length ? (
+                            <ul className={s.cap3}>
+                              {c.con.map((x) => (
+                                <li key={x.href}>
+                                  <a href={x.href} className={s.lkCap3}>
+                                    {x.nhan}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </details>
               </li>
-            ) : (
-              <li key={m.nhan}>
-                <a href={m.href!} className={s.muc}>
-                  {m.nhan}
-                </a>
-              </li>
-            ),
-          )}
+            );
+          })}
         </ul>
       </nav>
 
@@ -60,32 +93,35 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
           </svg>
           Menu
         </summary>
-        <nav className={s.tamDiDong} aria-label="Menu chính">
-          <ul>
-            {muc.map((m) => (
-              <li key={m.nhan}>
-                {m.href ? (
-                  <a href={m.href} className={s.lkDiDong}>
-                    {m.nhan}
-                  </a>
-                ) : (
-                  <span className={s.nhanDiDong}>{m.nhan}</span>
-                )}
-                {m.con.length ? (
-                  <ul className={s.conDiDong}>
-                    {m.con.map((c) => (
-                      <li key={c.href}>
-                        <a href={c.href} className={s.lkConDiDong}>
-                          {c.nhan}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={s.tamDiDong}>
+          <OTimKiem id="tim-di-dong" />
+          <nav aria-label="Menu chính">
+            <ul>
+              {muc.map((m) => (
+                <li key={m.nhan}>
+                  {m.href ? (
+                    <a href={m.href} className={s.lkDiDong}>
+                      {m.nhan}
+                    </a>
+                  ) : (
+                    <span className={s.nhanDiDong}>{m.nhan}</span>
+                  )}
+                  {m.con.length ? (
+                    <ul className={s.conDiDong}>
+                      {m.con.map((c) => (
+                        <li key={c.href}>
+                          <a href={c.href} className={s.lkConDiDong}>
+                            {c.nhan}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </details>
       <MenuDong />
     </>

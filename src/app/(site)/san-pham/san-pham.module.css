@@ -63,3 +63,20 @@
 .hang:hover {
   background: var(--bg-alt);
 }
+.cuoi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 32px 0 64px;
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.cuoi p {
+  margin: 0;
+  color: var(--text-2);
+}
+.luoiLoai {
+  margin-top: 32px !important;
+}

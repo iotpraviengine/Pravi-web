@@ -7,7 +7,10 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { absolute } from "@/lib/site";
 
+import { docDieuHuong } from "@/lib/dieuHuong";
+
 import { layBaiCongKhai, PhanTrang, TheBaiViet } from "./chung";
+import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
 import s from "./mau-trang.module.css";
 
 /**
@@ -15,7 +18,9 @@ import s from "./mau-trang.module.css";
  * Mã 404 cho ?trang vượt phạm vi do proxy quyết; notFound() ở đây chỉ là lớp phòng thủ khi gọi thẳng.
  */
 export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tieuDe: string; moTa?: string | null; goc: string; trang: number; chuyenMuc?: number | string }) {
-  const r = await layBaiCongKhai(chuyenMuc !== undefined ? { chuyenMuc: { in: [chuyenMuc] } } : {}, MOI_TRANG, trang);
+  const [r, dh] = await Promise.all([layBaiCongKhai(chuyenMuc !== undefined ? { chuyenMuc: { in: [chuyenMuc] } } : {}, MOI_TRANG, trang), docDieuHuong()]);
+  // Chuyên mục là mục menu cấp 1 (Giải pháp) thì không nằm dưới "Tin tức" trong breadcrumb (sườn FR-018).
+  const laCap1 = dh.muc.some((m) => m.href === goc);
   const soTrang = tongSoTrang(r.tong);
   if (trang < 1 || trang > soTrang) notFound();
   // URL của CHÍNH trang danh sách này (kể cả ?trang=N) — cùng quy tắc với canonical và liên kết phân trang (Codex P5-09).
@@ -43,7 +48,7 @@ export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tie
             <li>
               <Link href="/">Trang chủ</Link>
             </li>
-            {chuyenMuc !== undefined ? (
+            {chuyenMuc !== undefined && !laCap1 ? (
               <li>
                 <Link href="/tin-tuc/">Tin tức</Link>
               </li>
@@ -53,6 +58,7 @@ export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tie
         </nav>
         <h1 className={s.tenSp}>{tieuDe}</h1>
         {moTa ? <p className={s.moTaNhom}>{moTa}</p> : null}
+        {trang === 1 ? <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} /> : null}
       </div>
       <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Bài viết: ${tieuDe}`}>
         <p className="muted small" style={{ marginBottom: 16 }}>

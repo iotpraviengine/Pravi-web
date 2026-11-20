@@ -95,7 +95,8 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
   test("/tin-tuc/: mọi bài, mới nhất trước, phân trang tới trang cuối; ?trang sai → 404", async ({ page, request }) => {
     await page.goto("/tin-tuc/");
     await expect(page.locator('meta[name="skv:id"]')).toHaveAttribute("content", "tuyen-co-dinh:tin-tuc");
-    const tong = Number((await page.getByText(/bài viết/).first().textContent())!.match(/([\d.]+)\s*bài viết/)![1].replace(/\./g, ""));
+    // Trong <main>: ô tìm kiếm ở đầu trang (FR-018) cũng có chữ "bài viết".
+    const tong = Number((await page.locator("main").getByText(/[\d.]+\s*bài viết/).first().textContent())!.match(/([\d.]+)\s*bài viết/)![1].replace(/\./g, ""));
     expect(tong).toBeGreaterThan(800);
     const cuoi = Math.ceil(tong / 60);
     expect((await request.get(`/tin-tuc/?trang=${cuoi}`)).status()).toBe(200);

@@ -487,7 +487,7 @@ test.describe("form báo giá", () => {
     await page.fill("#o-soDienThoai", "abc");
     await page.fill("#o-dienTich", "1,2,3");
     await page.selectOption("#o-loaiCongTrinh", "Hội trường");
-    const [r] = await Promise.all([page.waitForResponse((x) => x.url().endsWith("/api/bao-gia")), page.click("button[type=submit]")]);
+    const [r] = await Promise.all([page.waitForResponse((x) => x.url().endsWith("/api/bao-gia")), page.click('form[action="/api/bao-gia"] button[type=submit]')]);
     expect(r.status()).toBe(422);
     await expect(page.getByRole("alert").first()).toContainText("Còn 2 chỗ cần sửa");
     await expect(page.locator("#soDienThoai-loi")).toContainText("Số chưa đúng");
@@ -495,7 +495,7 @@ test.describe("form báo giá", () => {
     await expect(page.locator("#loaiCongTrinh")).toHaveValue("Hội trường"); // giữ lựa chọn hợp lệ
     await page.fill("#soDienThoai", so());
     await page.fill("#dienTich", "12");
-    await page.click("button[type=submit]");
+    await page.click('form[action="/api/bao-gia"] button[type=submit]');
     await expect(page).toHaveURL(/\/lien-he\/da-nhan\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Đã nhận");
     await ctx.close();

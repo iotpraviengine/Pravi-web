@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docLienHe } from "@/lib/lienHe";
@@ -26,6 +27,7 @@ type DocSp = {
   slug: string;
   thuongHieu?: Ref;
   nhom?: Ref[];
+  nhomChinh?: Ref;
   trangThai?: "con-ban" | "ngung-ban" | string | null;
   thayThe?: Ref;
   anh?: unknown[];
@@ -65,6 +67,14 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const hang = hangR?.docs[0] as { ten: string; slug: string } | undefined;
   const coHang = hang && hang.slug !== "chua-ro-hang";
   const nhom = (nhomR?.docs ?? []) as unknown as { ten: string; slug: string }[];
+  // FR-018: breadcrumb theo nhóm chính (Sản phẩm → nhóm lớn → hub); chưa có nhóm chính thì theo nhóm đầu như trước.
+  const cay = await docCayNhom(payload);
+  const idChinh = Number(idCua(sp.nhomChinh));
+  const viTri: { ten: string; href: string }[] = cay.theoId.has(idChinh)
+    ? [...viTriNhom(cay, idChinh), { ten: cay.theoId.get(idChinh)!.ten, href: duongDanChuan(cay.theoId.get(idChinh)!.slug) }]
+    : nhom[0]
+      ? [{ ten: nhom[0].ten, href: duongDanChuan(nhom[0].slug) }]
+      : [];
   const nguon = [...new Set(congKhai.map((h) => idCua(h.nguonTaiLieu as Ref)).filter(Boolean).map(String))].map((id) => nguonKiem.taiLieu.get(id)!).filter(Boolean);
   const nguonUrl = [...new Set(congKhai.map((h) => h.nguonUrl).filter((u): u is string => Boolean(u)))];
   const catalog = ((catalogR?.docs ?? []) as unknown as TaiLieuCk[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
@@ -96,8 +106,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Trang chủ", item: absolute("/") },
-              ...(nhom[0] ? [{ "@type": "ListItem", position: 2, name: nhom[0].ten, item: absolute(duongDanChuan(nhom[0].slug)) }] : []),
-              { "@type": "ListItem", position: nhom[0] ? 3 : 2, name: sp.ten, item: url },
+              ...viTri.map((v, i) => ({ "@type": "ListItem", position: i + 2, name: v.ten, item: absolute(v.href) })),
+              { "@type": "ListItem", position: viTri.length + 2, name: sp.ten, item: url },
             ],
           },
         ]}
@@ -109,11 +119,11 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             <li>
               <Link href="/">Trang chủ</Link>
             </li>
-            {nhom[0] ? (
-              <li>
-                <a href={duongDanChuan(nhom[0].slug)}>{nhom[0].ten}</a>
+            {viTri.map((v) => (
+              <li key={v.href}>
+                <a href={v.href}>{v.ten}</a>
               </li>
-            ) : null}
+            ))}
             <li aria-current="page">{sp.ten}</li>
           </ol>
         </nav>
@@ -164,8 +174,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             </dl>
             {moTaNganSach ? <div className="prose" data-van="mo-ta-ngan" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
             <div className="actions" style={{ marginTop: 28 }}>
-              <a className="btn btn-primary" href={lh.tel}>
-                Gọi {lh.hotline} để nhận báo giá
+              {/* Sườn FR-018: nút báo giá mở /bao-gia/ điền sẵn model; gọi, Zalo vẫn ngay cạnh. */}
+              <a className="btn btn-primary" href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>
+                Nhận báo giá
+              </a>
+              <a className="btn btn-secondary" href={lh.tel}>
+                Gọi {lh.hotline}
               </a>
               <a className="btn btn-secondary" href={lh.zaloUrl}>
                 Nhắn Zalo

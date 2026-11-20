@@ -5,6 +5,7 @@
  *   npm run nhap:wp -- --chi-dem                                                # đếm theo loại, so với báo cáo v2
  *   npm run nhap:wp -- --nhap thuong-hieu,nhom,san-pham[,da-soat,tai-lieu,chuyen-huong] [--gioi-han 20]   # nhập vào Payload
  *   npm run nhap:wp -- --nhap chuyen-muc,trang,bai-viet,cong-trinh,chuyen-huong-bai,tai-lieu-bai           # Phase 5 (T064–T067)
+ *   npm run nhap:wp -- --nhap suon                                              # FR-018: cây nhóm theo sườn (sau nhom,san-pham)
  *   npm run nhap:wp:so-sanh -- --nhap <các bước>                                # (T070) chạy các bước HAI lượt, so từng bản ghi
  *
  * Đọc từ bản sao DB WordPress (không gọi vào web đang chạy). Định danh khi nhập lại: wpId. Phần nhập từng loại
@@ -97,6 +98,7 @@ if (nhap) {
   if (buoc.includes("da-soat")) await (await import("./thongSoDaSoat")).nhapThongSoDaSoat(payload, tk, ghiDe);
   if (buoc.includes("tai-lieu")) await (await import("./taiLieu")).nhapTaiLieu(payload, wp, tk);
   if (buoc.includes("chuyen-huong")) await (await import("./chuyenHuongSanPham")).nhapChuyenHuongSanPham(payload, tk);
+  if (buoc.includes("suon")) await (await import("./suon")).apSuon(payload, tk); // FR-018: cây nhóm + nhóm chính theo sườn (sau nhom, san-pham)
   // Phase 5 (T064–T067): chuyên mục, trang, bài, công trình, chuyển hướng phạm vi bài, PDF gắn bài.
   const chayPhase5 = async (t: Record<string, number>) => {
     if (buoc.includes("chuyen-muc")) await (await import("./trang")).nhapChuyenMuc(payload, wp, t, ghiDe);

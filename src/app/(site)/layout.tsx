@@ -3,7 +3,7 @@ import { Familjen_Grotesk } from "next/font/google";
 import Link from "next/link";
 import type React from "react";
 
-import { MenuChinh } from "@/components/MenuChinh";
+import { MenuChinh, OTimKiem } from "@/components/MenuChinh";
 import { ThanhGoiNhanh } from "@/components/ThanhGoiNhanh";
 import { docDieuHuong } from "@/lib/dieuHuong";
 import { docLienHe } from "@/lib/lienHe";
@@ -34,7 +34,9 @@ export const viewport: Viewport = { themeColor: "#000000" };
  * Trang chủ dùng root layout riêng (bản duyệt "từng cảnh").
  */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [lh, menu] = await Promise.all([docLienHe(), docDieuHuong()]);
+  const [lh, dh] = await Promise.all([docLienHe(), docDieuHuong()]);
+  // Chân trang theo sườn: cột Sản phẩm, Giải pháp, Tài nguyên, Về SKV (mục menu có con) + hàng trang chính + chính sách.
+  const cotChan = dh.muc.filter((m) => m.href && m.con.length && ["/san-pham/", "/giai-phap/", "/tai-nguyen/", "/ve-skv-lighting/"].includes(m.href));
   return (
     <html lang="vi" className={face.variable}>
       <body>
@@ -46,7 +48,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <img src="/trang-chu/skv-logo.png" width={256} height={212} alt="" />
             <span className={s.tenThuongHieu}>SKV Lighting</span>
           </Link>
-          <MenuChinh muc={menu} />
+          <div className={s.timMayTinh}>
+            <OTimKiem id="tim-dau-trang" />
+          </div>
           <nav className={s.lienHe} aria-label="Liên hệ nhanh">
             <a href={lh.tel} className={s.nutDau}>
               <span className={s.anNho}>Gọi </span>
@@ -55,20 +59,56 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <a href={lh.zaloUrl} className={s.nutDau}>
               Zalo
             </a>
-            <Link href="/lien-he/" className={`${s.nutDau} ${s.nutChinh}`}>
+            <a href="/bao-gia/" className={`${s.nutDau} ${s.nutChinh}`}>
               Nhận báo giá
-            </Link>
+            </a>
           </nav>
+          <MenuChinh muc={dh.muc} />
         </header>
         <div id="noi-dung">{children}</div>
         <footer className={s.chan}>
-        {menu.length ? (
-          <nav aria-label="Các trang chính" className={s.menuChan}>
-            <ul>
-              {menu.map((m) => (m.href ? <li key={m.href}><a href={m.href}>{m.nhan}</a></li> : null))}
-            </ul>
-          </nav>
-        ) : null}
+          {cotChan.length ? (
+            <div className={s.cotChan}>
+              {cotChan.map((m) => (
+                <nav key={m.href} aria-label={m.nhan}>
+                  <h2 className={s.tieuDeCot}>
+                    <a href={m.href!}>{m.nhan}</a>
+                  </h2>
+                  <ul>
+                    {m.con.slice(0, 8).map((c) => (
+                      <li key={c.href}>
+                        <a href={c.href}>{c.nhan}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
+          ) : null}
+          {dh.muc.length ? (
+            <nav aria-label="Các trang chính" className={s.menuChan}>
+              <ul>
+                {dh.muc.map((m) =>
+                  m.href ? (
+                    <li key={m.href}>
+                      <a href={m.href}>{m.nhan}</a>
+                    </li>
+                  ) : null,
+                )}
+              </ul>
+            </nav>
+          ) : null}
+          {dh.chanTrang.length ? (
+            <nav aria-label="Chính sách" className={s.chinhSach}>
+              <ul>
+                {dh.chanTrang.map((c) => (
+                  <li key={c.href}>
+                    <a href={c.href}>{c.nhan}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
           {lh.congTy ? (
             <p>
               SKV Lighting là thương hiệu của {lh.congTy}
