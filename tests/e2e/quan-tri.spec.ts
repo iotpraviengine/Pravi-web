@@ -135,6 +135,17 @@ test.describe("đường đi của biên tập viên", () => {
     expect((await qt("PATCH", `/cong-trinh/${ct.json.doc.id}`, { dichKhiGo: "/cong-trinh/", deletedAt: new Date().toISOString() })).status).toBe(200);
   });
 
+  test("Bài đo Fable V1 + V2: bỏ trống Đường dẫn → tự tạo từ tên; văn mới không số liệu hiện ngay sau xuất bản", async () => {
+    const tao = await bt("POST", "/san-pham?draft=true", { ten: `Bộ điều khiển thử Fable ${duoi}`, ma: `FV-${duoi}`, thuongHieu: idHang, nhom: [idHub], nhomChinh: idHub, moTaNgan: "<p>Bộ điều khiển cho phòng họp nhỏ.</p>", _status: "draft" });
+    expect(tao.status, JSON.stringify(tao.json)).toBe(201);
+    const doc = tao.json.doc;
+    expect(doc.slug).toBe(`bo-dieu-khien-thu-fable-${duoi}`);
+    expect(doc.canDuyetVan).toBe(false);
+    expect((await bt("PATCH", `/san-pham/${doc.id}`, { _status: "published" })).status).toBe(200);
+    expect((await trang(`/${doc.slug}/`)).html).toContain("Bộ điều khiển cho phòng họp nhỏ.");
+    expect((await qt("PATCH", `/san-pham/${doc.id}`, { cachGo: "gop", dichKhiGo: "/bo-xu-ly-hinh-anh/", deletedAt: new Date().toISOString() })).status).toBe(200);
+  });
+
   test("Codex P6-01: khách đọc API hãng không thấy hồ sơ phân phối nội bộ", async () => {
     const khach = (await (await fetch(`${GOC}/api/thuong-hieu/${idHang}?depth=0`)).json()) as Record<string, unknown>;
     expect(khach.ten).toBeTruthy();

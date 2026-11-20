@@ -58,9 +58,12 @@ test.describe("rà soát Codex Phase 3", () => {
     const doc = r.json.doc;
     expect(doc.moTaNgan).not.toMatch(/onclick|onerror|<script/);
     expect(doc.canDuyetVan).toBe(true);
-    // Tạo mới mà tự khai "đã duyệt" trong khi văn còn số liệu → từ chối.
+    // Tạo mới gửi cờ tắt (giao diện quản trị luôn gửi giá trị mặc định false — bài đo Fable V2) mà văn còn số liệu → không
+    // từ chối, nhưng hệ thống tự bật cờ: văn vẫn ẩn với khách.
     const taoSai = await qt("POST", "/san-pham", { ten: `Thử P3-04b ${duoi}`, slug: `thu-p3-04b-${duoi}`, thuongHieu: novastar, nhom: [nhom], moTaNgan: "<p>60 W</p>", canDuyetVan: false, _status: "draft" });
-    expect(taoSai.status).toBe(400);
+    expect(taoSai.status, JSON.stringify(taoSai.json)).toBe(201);
+    expect(taoSai.json.doc.canDuyetVan).toBe(true);
+    expect((await qt("PATCH", `/san-pham/${taoSai.json.doc.id}`, { deletedAt: new Date().toISOString() })).status).toBe(200);
     // Không duyệt được văn còn số liệu (lượt 2) — kể cả gửi văn mới cùng lúc bỏ cờ.
     const duyetSai = await qt("PATCH", `/san-pham/${doc.id}?draft=true`, { moTaNgan: "<p>Bộ xử lý công suất 60 W</p>", canDuyetVan: false });
     expect(duyetSai.status).toBe(400);

@@ -51,7 +51,8 @@ export const NhomSanPham: CollectionConfig = {
       name: "canDuyetVan",
       label: "Văn chưa duyệt — chưa hiện mô tả, SEO cũ cho khách",
       type: "checkbox",
-      defaultValue: true,
+      // Như SanPham (bài đo Fable V2): tạo mới không bật cờ; hook tự bật khi văn có số liệu; bộ nhập/suon ghi true tường minh.
+      defaultValue: false,
       admin: { position: "sidebar" },
     },
     { name: "cha", label: "Nhóm cha", type: "relationship", relationTo: "nhom-san-pham" },
@@ -88,16 +89,17 @@ export const NhomSanPham: CollectionConfig = {
     ...vd,
     beforeChange: [
       ...vd.beforeChange,
-      ({ data, originalDoc, req }) => {
+      ({ data, originalDoc, req, operation }) => {
         // Cùng quy tắc với sản phẩm: không duyệt được văn còn số liệu; văn đổi mà có số liệu → tự bật cờ.
         if (req.context?.nhapWordPress) return data;
         const lay = (k: string) => (data[k] !== undefined ? data[k] : originalDoc?.[k]);
         const seo = (lay("seo") ?? {}) as { tieuDe?: string | null; moTa?: string | null };
         const soLieu = soLieuTrongVan(`<p>${lay("moTa") ?? ""}</p><p>${seo.tieuDe ?? ""}</p><p>${seo.moTa ?? ""}</p>`);
-        if (data.canDuyetVan === false && soLieu.length)
+        const duyet = operation === "update" && data.canDuyetVan === false;
+        if (duyet && soLieu.length)
           throw new APIError(`Chưa thể duyệt văn nhóm: còn số liệu ${soLieu.slice(0, 5).map((s) => `"${s}"`).join(", ")}.`, 400, null, true);
-        const doi = ["moTa", "seo"].some((k) => data[k] !== undefined && JSON.stringify(data[k]) !== JSON.stringify(originalDoc?.[k]));
-        if (doi && soLieu.length) data.canDuyetVan = true;
+        // Còn số liệu không nguồn (văn mới, văn sửa, hay hàng thông số bị bỏ) → luôn ẩn văn chờ duyệt, không để lọt ra khách.
+        if (soLieu.length) data.canDuyetVan = true;
         return data;
       },
     ],

@@ -54,6 +54,7 @@ export default async function XemTruoc({ searchParams }: Props) {
   if (!bo || id === null) return <Nhac chu="Đường dẫn xem trước thiếu loại nội dung hoặc mã." />;
   const ban = (await payload.findByID({ collection: bo, id, draft: true, depth: 1, overrideAccess: false, user, disableErrors: true })) as Record<string, unknown> | null;
   if (!ban) return <Nhac chu="Không tìm thấy bản nháp (đã xóa, hoặc bạn không có quyền xem)." />;
+  if (!ban.slug) return <Nhac chu="Bản nháp chưa có Đường dẫn. Điền ô Đường dẫn (hoặc để hệ thống tự tạo từ tên) rồi bấm Lưu bản nháp, sau đó xem trước lại." />;
   const doc: Record<string, unknown> = { ...ban };
   for (const t of TRUONG_NOI_BO) delete doc[t];
 

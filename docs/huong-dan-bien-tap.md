@@ -19,14 +19,22 @@ Ba quy tắc chung:
 
 ![Thêm sản phẩm](anh-huong-dan/02-them-san-pham.jpg)
 
-1. **Nội dung → Sản phẩm → Tạo mới.** Trước tiên tìm theo hãng + mã model xem đã có chưa (tránh trùng).
+1. **Nội dung → Sản phẩm.** Trước tiên gõ **mã model** (hoặc tên) vào ô tìm ở đầu danh sách xem đã có chưa (tránh trùng),
+   rồi bấm **Tạo mới**.
 2. Điền **Tên sản phẩm** (tên đầy đủ theo hãng), **Mã model**, **Hãng**, **Nhóm sản phẩm** (có thể nhiều nhóm) và **Nhóm
-   chính** ở thanh bên (nhóm loại thiết bị nhỏ nhất, ví dụ "Module LED" — dùng cho đường dẫn vị trí).
+   chính** ở thanh bên phải — màn hình nhỏ thì ở cuối trang (nhóm loại thiết bị nhỏ nhất, ví dụ "Module LED" — dùng cho
+   đường dẫn vị trí). **Ảnh** → *Chọn từ thư viện* (hoặc kéo thả tệp).
+   **Đường dẫn** (thanh bên): để trống thì hệ thống tự tạo từ tên khi lưu (ví dụ "Bộ xử lý H5" → `bo-xu-ly-h5`); muốn khác
+   thì gõ chữ thường không dấu, gạch ngang.
 3. **Mô tả, nội dung không ghi thông số.** Số liệu (công suất, độ phân giải…) đưa vào **Bảng thông số**, mỗi dòng chọn
    **nguồn**: tài liệu hãng (PDF đã đối soát) hoặc đường dẫn trên trang hãng. Dòng chưa đối chiếu không hiện cho khách,
    trang ghi "chưa có tài liệu hãng".
-4. Bấm **Lưu bản nháp**, rồi **Xem trước** (nút mở trang `/xem-truoc/…`, chỉ nhân viên xem được).
-5. **Xuất bản tài liệu.** Trang có ngay một đường dẫn, hiện ở nhóm, menu, tìm kiếm (tìm kiếm cập nhật trong ≤ 1 phút).
+   Mô tả không có số liệu thì hiện ngay khi xuất bản. Có số liệu: lúc tạo mới, hệ thống tự tick **Văn chưa duyệt** (thanh
+   bên) và giấu mô tả cho tới khi bạn bỏ số liệu (xem mục 8); lúc sửa, hệ thống báo con số còn sót và chưa cho lưu.
+4. Bấm **Lưu bản nháp**, rồi **Xem trước**: biểu tượng **↗** cạnh nút *Lưu bản nháp*, mở trang `/xem-truoc/…` (chỉ nhân viên
+   xem được).
+5. **Xuất bản tài liệu.** Trang có ngay địa chỉ `https://<tên miền>/<Đường dẫn>/`, hiện ở nhóm, menu, tìm kiếm (tìm kiếm
+   cập nhật trong ≤ 1 phút). Mở nhanh: thanh bên, khối **Trang công khai → Mở trang /…/ ↗**.
 
 **Tình trạng kinh doanh (chờ chốt):** mặc định "Chưa xác minh" — trang không hiện nhãn bán. Khi sales xác nhận: chọn "Còn
 bán" hoặc "Ngừng bán" (kèm **Sản phẩm thay thế**), rồi ghi nhóm **Xác minh** ở thanh bên (người, vai trò, ngày, căn cứ).
@@ -99,8 +107,10 @@ gửi lại). **Khách hàng → Yêu cầu báo giá:** đổi **Trạng thái*
 ## 10. Đổi đường dẫn, gỡ trang
 
 - **Đổi đường dẫn** trang đã xuất bản: sửa ô **Đường dẫn** → địa chỉ cũ tự chuyển thẳng (301 một bước) tới địa chỉ mới.
-- **Đề nghị gỡ** (biên tập viên): nhóm **Đề nghị gỡ trang** → lý do + trang thay thế gợi ý. Trang vẫn mở. Đề nghị hiện ở khối
-  "Đề nghị gỡ đang chờ" trên bảng điều khiển.
+- **Đề nghị gỡ** (biên tập viên): nhóm **Đề nghị gỡ trang** → lý do + trang thay thế gợi ý → bấm **Xuất bản tài liệu** để
+  gửi. Trang vẫn mở. Đề nghị hiện ở khối "Đề nghị gỡ đang chờ" trên bảng điều khiển. Biên tập viên không tự đưa trang đã
+  xuất bản vào thùng rác được (hệ thống báo lỗi) — kể cả khi **xuất bản nhầm hay sản phẩm thử**: gửi đề nghị gỡ, ghi rõ lý
+  do, quản trị viên gỡ. Bản nháp chưa từng xuất bản thì tự xóa được (⋮ → Xóa).
 - **Duyệt gỡ** (quản trị viên): mở trang → **Cách gỡ**: "Gộp vào trang tương đương" (điền **Trang đích**, chuyển 301) hoặc
   "Gỡ hẳn" (trả 410 khi không có trang thay thế — chờ chốt; bị chặn nếu còn chuyển hướng trỏ vào) → đưa vào thùng rác.
   **Từ chối:** xóa trống ô Lý do.

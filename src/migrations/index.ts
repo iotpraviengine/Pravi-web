@@ -20,6 +20,7 @@ import * as migration_20261120_143252_xac_minh_hoi_dap from './20261120_143252_x
 import * as migration_20261120_143400_trang_thai_chua_xac_minh from './20261120_143400_trang_thai_chua_xac_minh';
 import * as migration_20261120_144840_bao_gia_ngu_canh from './20261120_144840_bao_gia_ngu_canh';
 import * as migration_20261120_145035_loai_bai from './20261120_145035_loai_bai';
+import * as migration_20261120_153557_mac_dinh_van_moi from './20261120_153557_mac_dinh_van_moi';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261120_145035_loai_bai.up,
     down: migration_20261120_145035_loai_bai.down,
-    name: '20261120_145035_loai_bai'
+    name: '20261120_145035_loai_bai',
+  },
+  {
+    up: migration_20261120_153557_mac_dinh_van_moi.up,
+    down: migration_20261120_153557_mac_dinh_van_moi.down,
+    name: '20261120_153557_mac_dinh_van_moi'
   },
 ];

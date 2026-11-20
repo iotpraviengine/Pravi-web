@@ -25,5 +25,7 @@ Mục tiêu: một người **chưa từng dùng** trang quản trị thêm đư
 |---|---|---|---|---|
 |  |  |  |  |  |
 
+Lần tập dượt với AI (Fable, 20/11): `docs/ket-qua-bai-do-fable.md` — 5:12, ước người mới 11–14 phút; V1–V5 đã sửa.
+
 Đạt khi tổng thời gian < 10 phút và trang công khai đúng ở bước 6. Bước bị vướng → sửa nhãn, mô tả trường hoặc hướng dẫn,
 rồi đo lại với người khác.

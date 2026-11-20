@@ -53,7 +53,7 @@ const lamSach: FieldHook = ({ value }) => (typeof value === "string" ? lamSachHt
 export const SanPham: CollectionConfig = {
   slug: "san-pham",
   labels: { singular: "Sản phẩm", plural: "Sản phẩm" },
-  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "thuongHieu", "trangThai", "_status"], preview: xemTruoc("san-pham") },
+  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "ma", "thuongHieu", "trangThai", "_status"], listSearchableFields: ["ten", "ma"], preview: xemTruoc("san-pham") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,
@@ -95,8 +95,9 @@ export const SanPham: CollectionConfig = {
       name: "canDuyetVan",
       label: "Văn chưa duyệt — chưa hiện mô tả, nội dung, SEO cũ cho khách",
       type: "checkbox",
-      // Văn mới mặc định CHƯA duyệt; bỏ cờ là thao tác duyệt, bị từ chối nếu văn còn số liệu (Codex P3-04 lượt 2).
-      defaultValue: true,
+      // Bài đo Fable V2: sản phẩm tạo mới mặc định KHÔNG bật cờ — hook beforeChange tự bật khi văn có số liệu; bộ nhập
+      // WordPress luôn ghi true tường minh. Bỏ cờ là thao tác duyệt, bị từ chối nếu văn còn số liệu (Codex P3-04).
+      defaultValue: false,
       admin: { position: "sidebar" },
     },
     {
@@ -167,7 +168,7 @@ export const SanPham: CollectionConfig = {
     beforeChange: [
       ...vd.beforeChange,
       xacMinhLaiKhiSua(["ma", "trangThai", "thayThe"]),
-      ({ data, originalDoc, req }) => {
+      ({ data, originalDoc, req, operation }) => {
         // Văn (mô tả, nội dung, SEO) còn số liệu thì KHÔNG được công khai: tự bật cờ khi văn đổi; từ chối bỏ cờ khi văn
         // (sau làm sạch) vẫn còn số liệu — số liệu phải chuyển sang bảng thông số có nguồn (Codex P3-04). Bộ nhập tự tính.
         if (req.context?.nhapWordPress) return data;
@@ -177,10 +178,13 @@ export const SanPham: CollectionConfig = {
         const seoVan = `<p>${[seo.tieuDe, seo.moTa].filter(Boolean).join(" ").split(ten).join(" ")}</p>`;
         const van = [lay("moTaNgan"), lay("noiDung"), seoVan].map((x) => String(x ?? "")).join("\n");
         const soLieu = soLieuTrongVan(van, (lay("thongSo") ?? []) as HangThongSo[]);
-        if (data.canDuyetVan === false && soLieu.length)
+        // Sửa mà để cờ tắt (giao diện luôn gửi giá trị ô) trong khi văn còn số liệu → từ chối, báo con số. Tạo mới (mặc định cờ tắt,
+        // bài đo Fable V2) thì không từ chối: có số liệu là tự bật cờ, văn ẩn với khách.
+        const duyet = operation === "update" && data.canDuyetVan === false;
+        if (duyet && soLieu.length)
           throw new APIError(`Chưa thể duyệt văn: còn số liệu ${soLieu.slice(0, 5).map((s) => `"${s}"`).join(", ")}. Chuyển số liệu sang bảng thông số có nguồn rồi duyệt lại.`, 400, null, true);
-        const doi = ["moTaNgan", "noiDung", "seo"].some((k) => data[k] !== undefined && JSON.stringify(data[k]) !== JSON.stringify(originalDoc?.[k]));
-        if (doi && soLieu.length) data.canDuyetVan = true;
+        // Còn số liệu không nguồn (văn mới, văn sửa, hay hàng thông số bị bỏ) → luôn ẩn văn chờ duyệt, không để lọt ra khách.
+        if (soLieu.length) data.canDuyetVan = true;
         return data;
       },
       async ({ data, req }) => {

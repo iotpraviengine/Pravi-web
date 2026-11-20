@@ -2,6 +2,7 @@ import type { Field, FieldAccess } from "payload";
 
 import { daDangNhap, truongQuanTri } from "../access/quyen";
 
+import { taoSlug } from "../lib/taoSlug";
 import { truongXoaVinhVien } from "./truongSuon";
 
 /**
@@ -19,10 +20,23 @@ export const truongDungChung: Field[] = [
     type: "text",
     required: true,
     index: true,
+    hooks: {
+      // Bài đo Fable V1: để trống thì tự tạo từ tên khi lưu (kể cả bản nháp), không để bản nháp thiếu đường dẫn.
+      beforeValidate: [({ value, data, originalDoc }) => {
+        if (typeof value === "string" && value.trim()) return value.trim();
+        const ten = data?.ten ?? data?.tieuDe ?? originalDoc?.ten ?? originalDoc?.tieuDe;
+        return typeof ten === "string" && ten.trim() ? taoSlug(ten) : value;
+      }],
+    },
     admin: {
       position: "sidebar",
-      description: "Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.",
+      description: "Để trống: tự tạo từ tên khi lưu. Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.",
     },
+  },
+  {
+    name: "lienKetCongKhaiUi",
+    type: "ui",
+    admin: { position: "sidebar", components: { Field: "/components/admin/LienKetCongKhai#LienKetCongKhai" } },
   },
   {
     name: "wpId",
