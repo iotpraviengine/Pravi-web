@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { nhanVien } from "../access/quyen";
+import { danhDauKhoiPhuc, ghiNguoiKhoiPhuc, ghiNguoiSua, truongNguoiSua } from "../fields/nguoiSua";
 import { lamMoi, tag } from "../lib/revalidate";
 
 /**
@@ -11,9 +12,16 @@ export const LienHe: GlobalConfig = {
   slug: "lien-he",
   label: "Liên hệ",
   admin: { group: "Cấu hình trang" },
-  access: { read: () => true, update: nhanVien },
-  hooks: { afterChange: [() => lamMoi(tag.global("lien-he"))] },
+  access: { read: () => true, update: nhanVien, readVersions: nhanVien },
+  // Hợp đồng quyền: mọi thay đổi nội dung có lịch sử phiên bản (người sửa, thời điểm, khôi phục) — Codex P4-08.
+  versions: { max: 50 },
+  hooks: {
+    beforeOperation: [danhDauKhoiPhuc],
+    beforeChange: [ghiNguoiSua],
+    afterChange: [ghiNguoiKhoiPhuc("lien_he", "_lien_he_v"), () => lamMoi(tag.global("lien-he"))],
+  },
   fields: [
+    truongNguoiSua,
     { name: "hotline", label: "Hotline (hiển thị)", type: "text", required: true, defaultValue: "0968 240 789" },
     { name: "dienThoai", label: "Điện thoại bàn (hiển thị)", type: "text", defaultValue: "024 6686 3633" },
     { name: "zalo", label: "Số Zalo", type: "text", required: true, defaultValue: "0968240789" },

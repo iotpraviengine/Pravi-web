@@ -2,6 +2,11 @@
 {
 	auto_https off
 	admin off
+	# CHỈ máy tính: tin X-Forwarded-For từ mạng riêng để test giả nhiều IP qua đúng đường Caddy (giới hạn tần suất báo giá).
+	# Caddy VPS (T088) chỉ tin dải IP Cloudflare.
+	servers {
+		trusted_proxies static private_ranges
+	}
 }
 
 :8080 {

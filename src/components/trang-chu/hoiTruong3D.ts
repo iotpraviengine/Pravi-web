@@ -13,7 +13,7 @@ const SMALL = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 const sec = document.querySelector('.sc--pitch'), cvs = document.querySelector('.m--3d');
 
 function webglOk() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch (e) { return false; }   // three r170 cần WebGL2 (Codex P4-11)
 }
 /** T055: tải lười three (r170, từ npm) chỉ khi có WebGL và không bật giảm chuyển động; không thì giữ bản 2D (canh.ts). */
 let daChay3D = false;
@@ -22,13 +22,25 @@ export async function khoiDongHoiTruong3D() {
   daChay3D = true;
   S = (window as any).skvSoi;
   if (!(S && cvs && sec && !RM && webglOk())) return;
-  THREE = await import("three");
-  start();
+  try {
+    THREE = await import("three");
+    start();
+  } catch (e) {
+    quayVe2D(e);
+  }
+}
+
+/** Lỗi khởi tạo hoặc vẽ 3D → giữ/trả lại bản 2D của canh.ts (không để mất cả hai). */
+function quayVe2D(e) {
+  console.warn('[hoi-truong-3d] dùng bản 2D:', e && e.message);
+  document.documentElement.classList.remove('co-3d');
+  window.skv3d = false;
+  dispatchEvent(new Event('resize'));
 }
 
 function start() {
-  document.documentElement.classList.add('co-3d');
-  window.skv3d = true;
+  // Chỉ chuyển 2D → 3D sau khung hình 3D đầu tiên vẽ thành công (xem frame()).
+  let daHien3D = false;
 
   const renderer = new THREE.WebGLRenderer({ canvas: cvs, antialias: !SMALL, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.5 : 2));
@@ -148,7 +160,8 @@ function start() {
   let W = 0, H = 0, curD = S.dist, yaw = 0, pitchA = 0, dirty = true, visible = false, raf = 0;
   function eyeY(D) { const t = Math.min(1, Math.max(0, (D - 3.6) / 1)); return 2.2 + (1.25 - 2.2) * (t * t * (3 - 2 * t)); }   // trên sân khấu đứng, dưới khán phòng ngồi
   function layout() {
-    const r = cvs.getBoundingClientRect(); if (!r.width) return;
+    // Đo VÙNG CHỨA (luôn hiện), không đo canvas: canvas còn display:none tới khi có lớp co-3d (Codex P4-20).
+    const r = (cvs.parentElement || cvs).getBoundingClientRect(); if (!r.width) return;
     W = r.width; H = r.height; renderer.setSize(W, H, false);
     cam.aspect = W / H; updView();
     dirty = true; kick();
@@ -170,7 +183,9 @@ function start() {
       const look = new THREE.Vector3(0, SCR_Y, 0.08); cam.lookAt(look);
       cam.rotateY(yaw); cam.rotateX(pitchA);
       scrMat.uniforms.uN.value.set(S.SCR_W / S.pitch, S.SCR_H / S.pitch);
-      renderer.render(scene, cam); dirty = false; label();
+      try { renderer.render(scene, cam); } catch (e) { quayVe2D(e); return; }
+      dirty = false; label();
+      if (!daHien3D) { daHien3D = true; document.documentElement.classList.add('co-3d'); window.skv3d = true; layout(); }
     }
     if (moving) raf = requestAnimationFrame(frame);
   }
@@ -194,7 +209,9 @@ function start() {
   const end = () => { dragging = false; cvs.classList.remove('dang-keo'); kick(); };
   cvs.addEventListener('pointerup', end); cvs.addEventListener('pointercancel', end); cvs.addEventListener('lostpointercapture', end);
 
-  window.__h3 = { cam, screen, THREE };   // để kiểm tra bằng script
+  // Mất context WebGL (driver reset, máy yếu) → về bản 2D, không để khung trống.
+  cvs.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; quayVe2D(new Error('mất WebGL context')); });
+  window.__h3 = { cam, screen, THREE, renderer };   // để kiểm tra bằng script
   document.addEventListener('soi-doi', () => { dirty = true; kick(); });
   document.addEventListener('soi-anh', paintContent);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { dirty = true; kick(); } }, { threshold: 0 }).observe(sec);

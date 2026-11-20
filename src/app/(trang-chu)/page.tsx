@@ -7,6 +7,8 @@ import { KhoiDongCanh } from "@/components/trang-chu/KhoiDongCanh";
 import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
 import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
+import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
+import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 /**
  * Trang chủ "từng cảnh" (T054–T056) — chuyển từ bản duyệt v17 (docs/dau-vao.md). Server Component dựng toàn bộ chữ từ
@@ -28,6 +30,19 @@ const ngayVi = (iso: string) => {
   return Number.isNaN(d.getTime()) ? "" : `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${d.getUTCFullYear()}`;
 };
 
+/** Nút dừng hiệu ứng chuyển động (dùng chung trạng thái với nút dừng video đầu trang) — WCAG 2.2.2, Codex P4-12. */
+function NutDung({ className, chu = false }: { className: string; chu?: boolean }) {
+  return (
+    <button type="button" className={className} aria-label="Dừng hiệu ứng chuyển động">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path className="i-dung" d="M8 5h3v14H8zM13 5h3v14h-3z" />
+        <path className="i-chay" d="M8 5l11 7-11 7z" />
+      </svg>
+      {chu ? <span aria-hidden="true">Dừng hiệu ứng</span> : null}
+    </button>
+  );
+}
+
 export default async function TrangChu() {
   await connection();
   const payload = await getPayload({ config });
@@ -47,7 +62,36 @@ export default async function TrangChu() {
   const camKet = (tc.camKet ?? []).filter((c) => c.noiDung && c.noiDung.trim());
   const oSp = tc.oSanPham ?? [];
   const o = (loai: string) => oSp.find((x) => x.loai === loai);
-  const lkCT = tc.lienKetCongTrinh || "/du-an-thi-cong/";
+  // Chỉ hiện liên kết khi đích đang sống (tuyến cố định đã dựng hoặc có trong bảng Đường dẫn) — Codex P4-15. Tra theo URL
+  // HIỆU LỰC (sau khi áp mặc định) và cùng cách chuẩn hóa với proxy (khoaTra: giải mã, NFC, bỏ / thừa).
+  const dichCT = tc.lienKetCongTrinh || "/du-an-thi-cong/";
+  const dichTin = tc.lienKetTinTuc || "/tin-tuc/";
+  const dichManLed = tc.lienKetManLed || "/man-hinh-led/";
+  const dichDen = tc.lienKetDenSanKhau || "/den-san-khau/";
+  const khoa = (u: string) => {
+    try {
+      return khoaTra(new URL(u, "http://x").pathname);
+    } catch {
+      return null;
+    }
+  };
+  const ungVien = [dichCT, dichTin, dichManLed, dichDen, ...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
+    .filter((u): u is string => Boolean(u) && u!.startsWith("/") && !u!.startsWith("//"))
+    .map(khoa)
+    .filter((k): k is string => k !== null);
+  const song = new Set<string>(ungVien.filter(laTuyenCoDinhDaDung));
+  if (ungVien.length) {
+    const dd = await payload.find({ collection: "duong-dan", where: { slug: { in: [...new Set(ungVien)] } }, limit: 200, depth: 0, overrideAccess: true, select: { slug: true } });
+    for (const d of dd.docs as unknown as { slug: string }[]) song.add(d.slug);
+  }
+  // Trả href CHUẨN dựng từ tuyến đã xác minh (bỏ query/#): `?trang=999999` hay tham số lạ trong CMS không lọt ra CTA (P4-15).
+  const lk = (u?: string | null) => {
+    if (!u || !u.startsWith("/") || u.startsWith("//")) return null;
+    const k = khoa(u);
+    return k !== null && song.has(k) ? duongDanChuan(k) : null;
+  };
+  const lkCT = lk(dichCT);
+  const lkTin = lk(dichTin);
 
   const dongCongTrinh = (ds: typeof congTrinh, nguoc = false) => (
     <ul className={`marq__row${nguoc ? " marq__row--rev" : ""}`}>
@@ -55,10 +99,17 @@ export default async function TrangChu() {
         const lap = i >= ds.length;
         return (
           <li key={i} aria-hidden={lap || undefined}>
-            <a className="marq__a" href={c.url || lkCT} tabIndex={lap ? -1 : undefined}>
-              <img src={c.anh} width={560} height={420} alt="" loading="lazy" />
-              <span>{c.ten}</span>
-            </a>
+            {lk(c.url) || lkCT ? (
+              <a className="marq__a" href={(lk(c.url) || lkCT)!} tabIndex={lap ? -1 : undefined}>
+                <img src={c.anh} width={560} height={420} alt="" loading="lazy" />
+                <span>{c.ten}</span>
+              </a>
+            ) : (
+              <div className="marq__a">
+                <img src={c.anh} width={560} height={420} alt="" loading="lazy" />
+                <span>{c.ten}</span>
+              </div>
+            )}
           </li>
         );
       })}
@@ -101,7 +152,7 @@ export default async function TrangChu() {
               <img className="hero__poster" src={tc.anhDau || "/trang-chu/hoi-truong-poster.webp"} alt="" fetchPriority="high" />
               <video className="hero__video" muted playsInline loop autoPlay preload="auto" data-src={tc.video || "/trang-chu/dau-trang.mp4"} data-src-m={tc.videoDienThoai || "/trang-chu/dau-trang-m.mp4"} />
             </div>
-            <button type="button" className="hero__pause" aria-pressed="false" aria-label="Dừng video đầu trang">
+            <button type="button" className="hero__pause" aria-label="Dừng hiệu ứng chuyển động">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path className="i-dung" d="M8 5h3v14H8zM13 5h3v14h-3z" />
                 <path className="i-chay" d="M8 5l11 7-11 7z" />
@@ -201,9 +252,11 @@ export default async function TrangChu() {
                     Mô phỏng theo đúng số điểm ảnh của màn 4 × 2,25 m, không phải ảnh chụp. Hạt nhòa theo quy tắc khoảng cách xem: gần nhất 1 m mỗi mm bước điểm ảnh, xem đẹp 2–3 m mỗi mm.
                   </p>
                 </div>
-                <a className="more" href={tc.lienKetManLed || "/man-hinh-led/"}>
-                  Xem màn hình LED ›
-                </a>
+                {lk(dichManLed) ? (
+                  <a className="more" href={lk(dichManLed)!}>
+                    Xem màn hình LED ›
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -220,14 +273,17 @@ export default async function TrangChu() {
               <img className="stage__img" src="/trang-chu/san-khau.webp" width={800} height={600} alt="" />
               <canvas className="stage__fx" />
             </div>
+            <NutDung className="nut-dung nut-dung--canh" />
             <div className="cp cp--stage">
               <div className="scrim scrim--hero" />
               <div className="copy">
                 <h2>Bật đèn, sân khấu rực sáng.</h2>
                 <p>Moving head, beam, par. Lắp đặt trọn gói.</p>
-                <a className="more" href={tc.lienKetDenSanKhau || "/den-san-khau/"}>
-                  Xem đèn sân khấu ›
-                </a>
+                {lk(dichDen) ? (
+                  <a className="more" href={lk(dichDen)!}>
+                    Xem đèn sân khấu ›
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -237,15 +293,20 @@ export default async function TrangChu() {
         {/* 4 · Sản phẩm còn lại: 2 sản phẩm một khung */}
         <section className="flow flow--tiles" id="san-pham">
           <h2 className="sr-only">Sản phẩm khác</h2>
+          <div className="wrap nut-dung__hang">
+            <NutDung className="nut-dung nut-dung--chu" chu />
+          </div>
           <div className="wrap tiles">
             {o("xu-ly") ? (
               <article className="tile tile--proc rv">
                 <div className="tile__head">
                   <h3>{o("xu-ly")!.tieuDe}</h3>
                   {o("xu-ly")!.mieuTa ? <p>{o("xu-ly")!.mieuTa}</p> : null}
-                  <a className="more" href={o("xu-ly")!.url}>
-                    {o("xu-ly")!.nhan}
-                  </a>
+                  {lk(o("xu-ly")!.url) ? (
+                    <a className="more" href={lk(o("xu-ly")!.url)!}>
+                      {o("xu-ly")!.nhan}
+                    </a>
+                  ) : null}
                 </div>
                 <div className="net net--mini" role="img" aria-label="PixelHue Q8 nhận tín hiệu từ camera, máy tính, media server và xuất ra màn LED, máy chiếu, màn giám sát">
                   <svg className="net__lines" aria-hidden="true" />
@@ -318,9 +379,11 @@ export default async function TrangChu() {
                 <div className="tile__head">
                   <h3>{o("hieu-ung")!.tieuDe}</h3>
                   {o("hieu-ung")!.mieuTa ? <p>{o("hieu-ung")!.mieuTa}</p> : null}
-                  <a className="more" href={o("hieu-ung")!.url}>
-                    {o("hieu-ung")!.nhan}
-                  </a>
+                  {lk(o("hieu-ung")!.url) ? (
+                    <a className="more" href={lk(o("hieu-ung")!.url)!}>
+                      {o("hieu-ung")!.nhan}
+                    </a>
+                  ) : null}
                 </div>
                 <div className="tile__media">
                   <img className="tile__poster" src="/trang-chu/hieu-ung-poster.webp" alt="" loading="lazy" />
@@ -333,9 +396,11 @@ export default async function TrangChu() {
                 <div className="tile__head">
                   <h3>{o("tuyet")!.tieuDe}</h3>
                   {o("tuyet")!.mieuTa ? <p>{o("tuyet")!.mieuTa}</p> : null}
-                  <a className="more" href={o("tuyet")!.url}>
-                    {o("tuyet")!.nhan}
-                  </a>
+                  {lk(o("tuyet")!.url) ? (
+                    <a className="more" href={lk(o("tuyet")!.url)!}>
+                      {o("tuyet")!.nhan}
+                    </a>
+                  ) : null}
                 </div>
                 <div className="tile__media tile__media--snow">
                   <img className="snow__machine" src="/trang-chu/may-tuyet.webp" width={1100} height={807} alt="Máy phun tuyết SKV-SM2000-D" loading="lazy" />
@@ -348,9 +413,11 @@ export default async function TrangChu() {
                 <div className="tile__head">
                   <h3>{o("bong-bong")!.tieuDe}</h3>
                   {o("bong-bong")!.mieuTa ? <p>{o("bong-bong")!.mieuTa}</p> : null}
-                  <a className="more" href={o("bong-bong")!.url}>
-                    {o("bong-bong")!.nhan}
-                  </a>
+                  {lk(o("bong-bong")!.url) ? (
+                    <a className="more" href={lk(o("bong-bong")!.url)!}>
+                      {o("bong-bong")!.nhan}
+                    </a>
+                  ) : null}
                 </div>
                 <div className="tile__media tile__media--bubble">
                   <img className="bubble__machine" src="/trang-chu/may-bong-bong.webp" width={398} height={319} alt="Máy phun bong bóng SKV-BB02" loading="lazy" />
@@ -366,12 +433,14 @@ export default async function TrangChu() {
           <div className="wrap head-row rv">
             <h2>Công trình SKV đã làm</h2>
             <div className="head-row__end">
-              <button type="button" className="marq__toggle" aria-pressed="false">
+              <button type="button" className="marq__toggle">
                 Tạm dừng
               </button>
-              <a className="more" href={lkCT}>
-                Xem tất cả dự án ›
-              </a>
+              {lkCT ? (
+                <a className="more" href={lkCT}>
+                  Xem tất cả dự án ›
+                </a>
+              ) : null}
             </div>
           </div>
           <div className="marq rv" role="group" aria-label="Ảnh các công trình SKV đã thi công">
@@ -395,23 +464,31 @@ export default async function TrangChu() {
             <div className="panel rv">
               <div className="head-row">
                 <h2>Tin tức mới</h2>
-                <a className="more" href={tc.lienKetTinTuc || "/tin-tuc/"}>
-                  Tất cả tin ›
-                </a>
+                {lkTin ? (
+                  <a className="more" href={lkTin}>
+                    Tất cả tin ›
+                  </a>
+                ) : null}
               </div>
               <ul className="news">
                 {(tc.tinNoiBat ?? []).map((t, i) => (
                   <li key={i}>
-                    <a href={t.url || tc.lienKetTinTuc || "/tin-tuc/"}>
-                      {t.anh ? <img src={t.anh} width={800} height={481} alt="" loading="lazy" /> : null}
-                      <span>
-                        <b>{t.tieuDe}</b>
-                        <time dateTime={t.ngay.slice(0, 10)}>
-                          {ngayVi(t.ngay)}
-                          {t.nhan ? ` · ${t.nhan}` : ""}
-                        </time>
-                      </span>
-                    </a>
+                    {(() => {
+                      const ben = (
+                        <>
+                          {t.anh ? <img src={t.anh} width={800} height={481} alt="" loading="lazy" /> : null}
+                          <span>
+                            <b>{t.tieuDe}</b>
+                            <time dateTime={t.ngay.slice(0, 10)}>
+                              {ngayVi(t.ngay)}
+                              {t.nhan ? ` · ${t.nhan}` : ""}
+                            </time>
+                          </span>
+                        </>
+                      );
+                      const dich = lk(t.url) || lkTin;
+                      return dich ? <a href={dich}>{ben}</a> : <div className="news__muc">{ben}</div>;
+                    })()}
                   </li>
                 ))}
               </ul>
@@ -434,7 +511,7 @@ export default async function TrangChu() {
 
         <section className="flow flow--close" id="bao-gia">
           <div className="wrap panel close2">
-            <a className="ledwall rv" href={tel} aria-label={`Gọi hotline SKV ${lh.hotline}`}>
+            <a className="ledwall rv" href={tel} aria-label={`Gọi hotline SKV ${lh.hotline}`} data-hotline={lh.hotline}>
               <div className="ledwall__in">
                 <img src="/trang-chu/hoi-truong-poster.webp" width={1920} height={1080} alt="" loading="lazy" />
                 <canvas className="ledwall__c" aria-hidden="true" />
@@ -471,13 +548,14 @@ export default async function TrangChu() {
               </div>
               {/* Gửi được không JavaScript: POST thẳng tới API (303 → trang đã nhận; sai → trang form 422). */}
               <form className="quote" id="nhan-bao-gia" method="post" action="/api/bao-gia" noValidate>
+                <div className="quote__tomtat" role="alert" tabIndex={-1} hidden />
                 <label className="f f--full">
                   <span>
                     Số điện thoại hoặc Zalo <i aria-hidden="true">*</i>
                   </span>
                   <input name="soDienThoai" type="tel" inputMode="tel" autoComplete="tel" required placeholder="09xx xxx xxx" aria-describedby="phone-msg" />
                 </label>
-                <p className="f__msg" id="phone-msg" role="alert" hidden>
+                <p className="f__msg" id="phone-msg" hidden>
                   Số chưa đúng. Nhập số di động 10 số (ví dụ 0912&nbsp;345&nbsp;678) hoặc số bàn có mã vùng.
                 </p>
                 <label className="f">
@@ -493,7 +571,7 @@ export default async function TrangChu() {
                   <span>Diện tích màn, m²</span>
                   <input name="dienTich" inputMode="decimal" placeholder="Ví dụ 12" pattern="[0-9]+([.,][0-9]+)?" aria-describedby="m2-msg" />
                 </label>
-                <p className="f__msg" id="m2-msg" role="alert" hidden>
+                <p className="f__msg" id="m2-msg" hidden>
                   Chỉ nhập số, ví dụ 12 hoặc 7,5.
                 </p>
                 <label className="f f--full">

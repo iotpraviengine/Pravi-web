@@ -1,0 +1,7 @@
+# Không đưa cấu hình môi trường của máy (kể cả hộp thư giả .env.production.local) vào bản đóng gói (Codex P4-07).
+.env*
+!.env.example
+node_modules
+.next
+du-lieu
+test-results

@@ -35,7 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <html lang="vi" className={face.variable}>
       <body>
-        <a href="#noi-dung" className="sr-only">
+        <a href="#noi-dung" className="skip-link">
           Bỏ qua tới nội dung chính
         </a>
         <header className={s.dau}>

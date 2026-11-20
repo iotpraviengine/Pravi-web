@@ -62,6 +62,9 @@ export const YeuCauBaoGia: CollectionConfig = {
         { name: "dangGuiDen", label: "Đang gửi (khóa tới)", type: "date", admin: { date: { pickerAppearance: "dayAndTime" } } },
         { name: "messageId", label: "Message-ID", type: "text" },
         { name: "guiLuc", label: "Gửi lúc", type: "date", admin: { date: { pickerAppearance: "dayAndTime" } } },
+        { name: "thuTiepLuc", label: "Thử lại lúc", type: "date", admin: { date: { pickerAppearance: "dayAndTime" } } },
+        { name: "nguoiNhanLoi", label: "Số người nhận bị từ chối", type: "number", defaultValue: 0 },
+        { name: "khoa", label: "Token khóa gửi", type: "text", admin: { hidden: true } },
       ],
     },
   ],
@@ -73,7 +76,13 @@ export const YeuCauBaoGia: CollectionConfig = {
         if (!laQuanTri(req)) throw new APIError("Chỉ quản trị viên được xuất danh sách báo giá.", 403, null, true);
         const r = await req.payload.find({ collection: "yeu-cau-bao-gia", limit: 0, pagination: false, depth: 0, sort: "-thoiDiem", overrideAccess: true, req });
         const cot = ["thoiDiem", "soDienThoai", "loaiCongTrinh", "dienTich", "khiNaoCan", "trangGui", "trangThai", "ghiChu"] as const;
-        const o = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`; // chống chèn công thức
+        // Chống chèn công thức (Codex P4-05): bỏ ký tự điều khiển (trừ xuống dòng), ô bắt đầu bằng = + - @ tab CR (kể cả
+        // sau khoảng trắng) thì thêm dấu nháy để bảng tính coi là chữ.
+        const o = (v: unknown) => {
+          let s = String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+          if (/^[\s]*[=+\-@\t\r]/.test(s) || /^[\t\r]/.test(s)) s = `'${s}`;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
         const csv = [cot.join(","), ...r.docs.map((d) => cot.map((c) => {
                 const v = (d as unknown as Record<string, unknown>)[c];
                 return o(c === "loaiCongTrinh" || c === "khiNaoCan" ? nhanLuaChon(v as string) : v);

@@ -8,6 +8,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
-   ALTER TABLE "cong_thu" DROP COLUMN "slug_cu";
-  ALTER TABLE "_cong_thu_v" DROP COLUMN "version_slug_cu";`)
+   ALTER TABLE "cong_thu" DROP COLUMN IF EXISTS "slug_cu";
+  ALTER TABLE "_cong_thu_v" DROP COLUMN IF EXISTS "version_slug_cu";`)
 }

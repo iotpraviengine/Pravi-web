@@ -12,6 +12,7 @@ export function khoiDongCanh() {
   if (daChay) return;
   daChay = true;
   var d = document, root = d.documentElement;
+  if (window.__skvTinh) return;   // đã về bản tĩnh (giám sát ở layout) — không bật lại
   root.classList.add('js');
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SMALL = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
@@ -55,12 +56,24 @@ export function khoiDongCanh() {
     if (hs.indexOf('data:') === 0 && window.fetch) fetch(hs).then(function (r) { return r.blob(); }).then(function (b) { heroVid.src = URL.createObjectURL(b); play(heroVid); }, function () { heroVid.src = hs; play(heroVid); });
     else { heroVid.src = hs; play(heroVid); }
   } else heroVid.removeAttribute('autoplay');
-  var hp = $('.hero__pause');
-  if (hp) hp.addEventListener('click', function () {
-    var stop = hp.getAttribute('aria-pressed') !== 'true';
-    if (stop) heroVid.pause(); else play(heroVid);
-    hp.setAttribute('aria-pressed', String(stop));
-  });
+  /* Dừng hiệu ứng (WCAG 2.2.2 — Codex P4-12): mọi nút dừng (đầu trang, sân khấu, khối sản phẩm) điều khiển CHUNG một
+     trạng thái: video đầu trang, tia đèn quét, video hiệu ứng, tuyết, bong bóng, dải ảnh công trình, xung sơ đồ (CSS).
+     Khi dừng, NỘI DUNG vẫn hiện (cảnh sân khấu vẽ khung tĩnh đã bật đèn, chữ + CTA hiện) — P4-21. Nhãn nút (cả chữ nhìn
+     thấy) luôn nói hành động kế tiếp, nên không dùng thêm aria-pressed. */
+  var DUNG = false, nutDung = $$('.hero__pause, .nut-dung'), fxTrongKhung = false;
+  function datDung(v) {
+    DUNG = v; root.classList.toggle('dung-hieu-ung', v);
+    nutDung.forEach(function (b) {
+      b.setAttribute('aria-label', v ? 'Chạy lại hiệu ứng chuyển động' : 'Dừng hiệu ứng chuyển động');
+      var chu = b.querySelector('span'); if (chu) chu.textContent = v ? 'Chạy lại hiệu ứng' : 'Dừng hiệu ứng';
+    });
+    if (v) { heroVid.pause(); if (fxVid && fxVid._ready) fxVid.pause(); }
+    else { if (!RM) play(heroVid); if (fxTrongKhung && fxVid && fxVid._ready) play(fxVid); }
+    kick();   // vẽ lại ngay: khung tĩnh khi dừng, chạy tiếp khi bỏ dừng
+    if (marq) marq.classList.toggle('marq--dung', v);
+    if (mt) mt.textContent = v ? 'Chạy tiếp' : 'Tạm dừng';
+  }
+  nutDung.forEach(function (b) { b.addEventListener('click', function () { datDung(!DUNG); }); });
 
   /* ---------- 2. soi điểm ảnh ---------- */
   var pitchSc = $('.sc--pitch'), dotsC = $('.m--dots'), dctx = dotsC.getContext('2d'), cpPitch = $('.cp--pitch');
@@ -401,7 +414,8 @@ export function khoiDongCanh() {
     var fam = '"Familjen Grotesk", Arial, sans-serif';
     function fit(txt, wt, hMax) { var sz = Math.round(hMax); x.font = wt + ' ' + sz + 'px ' + fam; while (sz > 6 && x.measureText(txt).width > cols * 0.88) { sz--; x.font = wt + ' ' + sz + 'px ' + fam; } }
     fit('HOTLINE SKV', 600, rows * 0.13); x.fillText('HOTLINE SKV', cols / 2, rows * 0.3);
-    fit('0968 240 789', 700, rows * 0.3); x.fillText('0968 240 789', cols / 2, rows * 0.58);
+    var soHotline = (ledC.closest('.ledwall') && ledC.closest('.ledwall').getAttribute('data-hotline')) || '0968 240 789';   // từ global LienHe (Codex P4-13)
+    fit(soHotline, 700, rows * 0.3); x.fillText(soHotline, cols / 2, rows * 0.58);
     x.fillStyle = '#d23a1f'; x.fillRect(cols * 0.42, rows * 0.8, cols * 0.16, Math.max(1, rows * 0.03));
     var px = x.getImageData(0, 0, cols, rows).data, c = ledC.getContext('2d');
     c.fillStyle = '#06070a'; c.fillRect(0, 0, ledC.width, ledC.height);
@@ -417,10 +431,13 @@ export function khoiDongCanh() {
   function frame(now) {
     raf = 0; var more = false;
     if (pix.run) { pix.t = (now - pix.t0) / 1000; if (pix.t > 1.7) { pix.run = false; pix.done = true; } drawPix(); cpPitch.classList.toggle('on', pix.t > 0.9 || pix.done); if (splitEl) splitEl.classList.toggle('on', pix.t > 1.2 || pix.done); more = more || pix.run; }
-    if (stVisible) { stP = stageP(now); drawStage(now); more = more || !RM; }
+    if (stVisible) {
+      if (DUNG) { stP = st.run ? 1 : 0; drawStage(0); }   // dừng: một khung tĩnh (đèn đã bật đủ nếu cảnh đã chạy), chữ + CTA vẫn hiện
+      else { stP = stageP(now); drawStage(now); more = more || !RM; }
+    }
     if (np.run) { np.t = (now - np.t0) / 1000; if (np.t > 2.8) { np.run = false; np.done = true; } drawNet(); more = more || np.run; }
-    if (snow.on) { snow.step(now); more = true; }
-    if (bub.on) { bub.step(now); more = true; }
+    if (snow.on && !DUNG) { snow.step(now); more = true; }
+    if (bub.on && !DUNG) { bub.step(now); more = true; }
     if (more) kick();
   }
   var baoGia = $('#bao-gia');
@@ -452,7 +469,7 @@ export function khoiDongCanh() {
   watch(tProc, function () { if (np.run || np.done) return; np.run = true; np.t0 = performance.now(); kick(); },
     function () { np.run = false; np.done = false; np.t = 0; drawNet(); }, 0.45);
   if ('IntersectionObserver' in window) { var pre = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadVid(fxVid); pre.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' }); pre.observe(tFx); }
-  watch(tFx, function () { loadVid(fxVid, function () { play(fxVid); }); if (fxVid._ready) play(fxVid); }, function () { if (fxVid._ready) fxVid.pause(); }, 0.35);
+  watch(tFx, function () { fxTrongKhung = true; loadVid(fxVid, function () { if (!DUNG && fxTrongKhung) play(fxVid); }); if (fxVid._ready && !DUNG) play(fxVid); }, function () { fxTrongKhung = false; if (fxVid._ready) fxVid.pause(); }, 0.35);
   watch(tSnow, function () { snow.start(); }, function () { snow.stop(); }, 0.3);
   watch(tBub, function () { bub.start(); }, function () { bub.stop(); }, 0.3);
 
@@ -471,7 +488,7 @@ export function khoiDongCanh() {
   }
 
   var marq = $('.marq'), mt = $('.marq__toggle');   // nút dừng dải ảnh công trình (dải chạy liên tục cần nút dừng)
-  if (mt) mt.addEventListener('click', function () { var on = marq.classList.toggle('marq--dung'); mt.setAttribute('aria-pressed', String(on)); mt.textContent = on ? 'Chạy tiếp' : 'Tạm dừng'; });
+  if (mt) mt.addEventListener('click', function () { var on = marq.classList.toggle('marq--dung'); mt.textContent = on ? 'Chạy tiếp' : 'Tạm dừng'; });
   var form = $('.quote');
   // di động 10 số hoặc số bàn 11 số (024…), có thể bắt đầu bằng 84
   function phoneOk(v) { return /^(0\d{9,10}|84\d{9,10})$/.test(v); }
@@ -489,12 +506,32 @@ export function khoiDongCanh() {
     if (ok !== v) { m2.value = ok; m2msg.hidden = false; } });
   function m2ok() { var good = !m2.value || /^\d+([.,]\d+)?$/.test(m2.value); m2msg.hidden = good; if (good) m2.removeAttribute('aria-invalid'); else m2.setAttribute('aria-invalid', 'true'); return good; }
   m2.addEventListener('blur', m2ok);   // báo khi gõ chữ; rời ô thì kiểm lại cả số
+  var TEN_O = { soDienThoai: 'Số điện thoại hoặc Zalo', dienTich: 'Diện tích màn', loaiCongTrinh: 'Loại công trình', khiNaoCan: 'Khi nào cần' };
+  var tomTat = $('.quote__tomtat', form);
+  function hienTomTat(loi) {   // tóm tắt lỗi đầu form, mỗi lỗi một liên kết tới ô; đưa focus vào tóm tắt (Codex P4-13)
+    var ks = Object.keys(loi);
+    if (!tomTat) return;
+    if (!ks.length) { tomTat.hidden = true; tomTat.innerHTML = ''; return; }
+    tomTat.innerHTML = '';
+    var b = d.createElement('b'); b.textContent = 'Còn ' + ks.length + ' chỗ cần sửa:'; tomTat.appendChild(b);
+    var ul = d.createElement('ul');
+    ks.forEach(function (k) { var li = d.createElement('li'), a = d.createElement('a'); a.href = '#'; a.textContent = TEN_O[k] || k; a.addEventListener('click', function (ev) { ev.preventDefault(); if (form[k]) form[k].focus(); }); li.appendChild(a); li.appendChild(d.createTextNode(': ' + loi[k])); ul.appendChild(li); });
+    tomTat.appendChild(ul); tomTat.hidden = false; tomTat.focus();
+  }
+  function danhDau(ten, loi, msgEl) {
+    var o = form[ten]; if (!o) return;
+    if (loi) { o.setAttribute('aria-invalid', 'true'); if (msgEl) { msgEl.textContent = loi; msgEl.hidden = false; } }
+    else { o.removeAttribute('aria-invalid'); if (msgEl) msgEl.hidden = true; }
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var inp = form.soDienThoai, msg = $('#phone-msg'), v = (inp.value || '').replace(/[\s.\-()+]/g, '');
-    if (!m2ok()) { m2.focus(); return; }
-    if (!phoneOk(v)) { inp.setAttribute('aria-invalid', 'true'); msg.hidden = false; inp.focus(); return; }
-    inp.removeAttribute('aria-invalid'); msg.hidden = true;
+    var loi = {};
+    if (!phoneOk(v)) loi.soDienThoai = 'Số chưa đúng. Nhập số di động 10 số (ví dụ 0912 345 678) hoặc số bàn có mã vùng.';
+    if (m2.value && !/^\d+([.,]\d+)?$/.test(m2.value)) loi.dienTich = 'Chỉ nhập số, ví dụ 12 hoặc 7,5.';
+    danhDau('soDienThoai', loi.soDienThoai, msg); danhDau('dienTich', loi.dienTich, m2msg);
+    hienTomTat(loi);
+    if (Object.keys(loi).length) return;
     var nut = $('button[type=submit]', form), loiChung = $('.quote__loi', form);
     var duLieu = { soDienThoai: inp.value, loaiCongTrinh: form.loaiCongTrinh.value, dienTich: m2.value, khiNaoCan: form.khiNaoCan.value, trangGui: location.pathname, website: form.website ? form.website.value : '' };
     nut.disabled = true; if (loiChung) loiChung.hidden = true;
@@ -509,8 +546,9 @@ export function khoiDongCanh() {
         }
         nut.disabled = false;
         if (k.ma === 422 && k.j.loi && typeof k.j.loi === 'object') {
-          if (k.j.loi.soDienThoai) { inp.setAttribute('aria-invalid', 'true'); msg.textContent = k.j.loi.soDienThoai; msg.hidden = false; inp.focus(); return; }
-          if (k.j.loi.dienTich) { m2.setAttribute('aria-invalid', 'true'); m2msg.hidden = false; m2.focus(); return; }
+          danhDau('soDienThoai', k.j.loi.soDienThoai, msg); danhDau('dienTich', k.j.loi.dienTich, m2msg);
+          danhDau('loaiCongTrinh', k.j.loi.loaiCongTrinh); danhDau('khiNaoCan', k.j.loi.khiNaoCan);
+          hienTomTat(k.j.loi); return;
         }
         if (loiChung) { loiChung.textContent = typeof k.j.loi === 'string' ? k.j.loi : 'Chưa gửi được. Vui lòng gọi hotline.'; loiChung.hidden = false; }
       })

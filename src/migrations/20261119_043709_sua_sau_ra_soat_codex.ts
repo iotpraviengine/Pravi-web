@@ -16,16 +16,16 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
-   ALTER TABLE "cong_thu" DROP CONSTRAINT "cong_thu_nguoi_dua_vao_thung_rac_id_nguoi_dung_id_fk";
+   ALTER TABLE "cong_thu" DROP CONSTRAINT IF EXISTS "cong_thu_nguoi_dua_vao_thung_rac_id_nguoi_dung_id_fk";
   
-  ALTER TABLE "_cong_thu_v" DROP CONSTRAINT "_cong_thu_v_version_nguoi_dua_vao_thung_rac_id_nguoi_dung_id_fk";
+  ALTER TABLE "_cong_thu_v" DROP CONSTRAINT IF EXISTS "_cong_thu_v_version_nguoi_dua_vao_thung_rac_id_nguoi_dung_id_fk";
   
-  DROP INDEX "chuyen_huong_thuc_the_idx";
-  DROP INDEX "cong_thu_nguoi_dua_vao_thung_rac_idx";
-  DROP INDEX "_cong_thu_v_version_version_nguoi_dua_vao_thung_rac_idx";
-  ALTER TABLE "chuyen_huong" DROP COLUMN "thuc_the";
-  ALTER TABLE "cong_thu" DROP COLUMN "tung_xuat_ban";
-  ALTER TABLE "cong_thu" DROP COLUMN "nguoi_dua_vao_thung_rac_id";
-  ALTER TABLE "_cong_thu_v" DROP COLUMN "version_tung_xuat_ban";
-  ALTER TABLE "_cong_thu_v" DROP COLUMN "version_nguoi_dua_vao_thung_rac_id";`)
+  DROP INDEX IF EXISTS "chuyen_huong_thuc_the_idx";
+  DROP INDEX IF EXISTS "cong_thu_nguoi_dua_vao_thung_rac_idx";
+  DROP INDEX IF EXISTS "_cong_thu_v_version_version_nguoi_dua_vao_thung_rac_idx";
+  ALTER TABLE "chuyen_huong" DROP COLUMN IF EXISTS "thuc_the";
+  ALTER TABLE "cong_thu" DROP COLUMN IF EXISTS "tung_xuat_ban";
+  ALTER TABLE "cong_thu" DROP COLUMN IF EXISTS "nguoi_dua_vao_thung_rac_id";
+  ALTER TABLE "_cong_thu_v" DROP COLUMN IF EXISTS "version_tung_xuat_ban";
+  ALTER TABLE "_cong_thu_v" DROP COLUMN IF EXISTS "version_nguoi_dua_vao_thung_rac_id";`)
 }

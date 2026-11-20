@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { nhanVien } from "../access/quyen";
+import { danhDauKhoiPhuc, ghiNguoiKhoiPhuc, ghiNguoiSua, truongNguoiSua } from "../fields/nguoiSua";
 import { lamMoi, tag } from "../lib/revalidate";
 
 /**
@@ -17,9 +18,16 @@ export const TrangChu: GlobalConfig = {
   slug: "trang-chu",
   label: "Trang chủ",
   admin: { group: "Cấu hình trang" },
-  access: { read: () => true, update: nhanVien },
-  hooks: { afterChange: [() => lamMoi(tag.global("trang-chu"))] },
+  access: { read: () => true, update: nhanVien, readVersions: nhanVien },
+  // Hợp đồng quyền: mọi thay đổi nội dung có lịch sử phiên bản (người sửa, thời điểm, khôi phục) — Codex P4-08.
+  versions: { max: 50 },
+  hooks: {
+    beforeOperation: [danhDauKhoiPhuc],
+    beforeChange: [ghiNguoiSua],
+    afterChange: [ghiNguoiKhoiPhuc("trang_chu", "_trang_chu_v"), () => lamMoi(tag.global("trang-chu"))],
+  },
   fields: [
+    truongNguoiSua,
     {
       type: "collapsible",
       label: "Đầu trang",
@@ -53,7 +61,14 @@ export const TrangChu: GlobalConfig = {
       name: "oSanPham",
       label: "Ô sản phẩm",
       type: "array",
+      minRows: 4,
       maxRows: 4,
+      // Mỗi hiệu ứng đúng một ô — hiệu ứng trang chủ cần đủ 4 ô (Codex P4-10).
+      validate: (v: unknown) => {
+        const ds = (Array.isArray(v) ? v : []) as { loai?: string }[];
+        const loai = ds.map((x) => x.loai);
+        return ["xu-ly", "hieu-ung", "tuyet", "bong-bong"].every((l) => loai.filter((x) => x === l).length === 1) || "Cần đủ 4 ô, mỗi hiệu ứng (sơ đồ, video hiệu ứng, tuyết, bong bóng) đúng một ô.";
+      },
       admin: { description: "Bốn ô theo bản duyệt: bộ xử lý, hiệu ứng, phun tuyết, bong bóng (thứ tự cố định theo hiệu ứng của từng ô)." },
       defaultValue: [
         { loai: "xu-ly", tieuDe: "Bộ xử lý hình ảnh", mieuTa: "Một máy, nối mọi thiết bị.", nhan: "NovaStar · PixelHue ›", url: "/bo-xu-ly-hinh-anh/" },

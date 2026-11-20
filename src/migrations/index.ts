@@ -7,6 +7,8 @@ import * as migration_20261119_081617_mac_dinh_chua_duyet_van from './20261119_0
 import * as migration_20261119_082430_nhom_can_duyet_van from './20261119_082430_nhom_can_duyet_van';
 import * as migration_20261120_010643_bao_gia_trang_chu from './20261120_010643_bao_gia_trang_chu';
 import * as migration_20261120_012917_gia_tri_lua_chon_khong_dau from './20261120_012917_gia_tri_lua_chon_khong_dau';
+import * as migration_20261120_020322_ra_soat_codex_p4 from './20261120_020322_ra_soat_codex_p4';
+import * as migration_20261120_023606_nguoi_sua_global from './20261120_023606_nguoi_sua_global';
 
 export const migrations = [
   {
@@ -52,6 +54,16 @@ export const migrations = [
   {
     up: migration_20261120_012917_gia_tri_lua_chon_khong_dau.up,
     down: migration_20261120_012917_gia_tri_lua_chon_khong_dau.down,
-    name: '20261120_012917_gia_tri_lua_chon_khong_dau'
+    name: '20261120_012917_gia_tri_lua_chon_khong_dau',
+  },
+  {
+    up: migration_20261120_020322_ra_soat_codex_p4.up,
+    down: migration_20261120_020322_ra_soat_codex_p4.down,
+    name: '20261120_020322_ra_soat_codex_p4',
+  },
+  {
+    up: migration_20261120_023606_nguoi_sua_global.up,
+    down: migration_20261120_023606_nguoi_sua_global.down,
+    name: '20261120_023606_nguoi_sua_global'
   },
 ];

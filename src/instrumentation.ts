@@ -5,7 +5,8 @@
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || process.env.TAT_QUET_EMAIL === "1") return;
-  const nhip = Number(process.env.NHIP_QUET_EMAIL_MS ?? 60_000);
+  const dat = Number(process.env.NHIP_QUET_EMAIL_MS ?? 60_000);
+  const nhip = Number.isFinite(dat) && dat >= 5_000 && dat <= 3_600_000 ? dat : 60_000; // giá trị sai → 1 phút (Codex P4-07)
   let dangChay = false;
   const chay = async () => {
     if (dangChay) return;

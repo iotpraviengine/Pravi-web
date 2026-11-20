@@ -13,7 +13,7 @@ export function trangFormLoi(gt: Record<string, string>, loi: Record<string, str
   const o = (ten: string) => (loi[ten] ? `<p class="loi" id="${ten}-loi">${e(loi[ten])}</p>` : "");
   const aria = (ten: string) => (loi[ten] ? ` aria-invalid="true" aria-describedby="${ten}-loi"` : "");
   const chon = (ten: string, ds: readonly string[]) =>
-    `<select name="${ten}" id="${ten}"${aria(ten)}><option value="">Chọn…</option>${ds.map((v) => `<option${gt[ten] === v ? " selected" : ""}>${e(v)}</option>`).join("")}</select>`;
+    `<select name="${ten}" id="${ten}"${aria(ten)}><option value="">Chọn…</option>${ds.map((v) => `<option${(gt[ten] ?? "").trim() === v ? " selected" : ""}>${e(v)}</option>`).join("")}</select>`;
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Kiểm tra lại thông tin – SKV Lighting</title>
 <style>

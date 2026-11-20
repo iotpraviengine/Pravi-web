@@ -72,6 +72,7 @@ export interface Config {
     'thuong-hieu': ThuongHieu;
     'tai-lieu': TaiLieu;
     'yeu-cau-bao-gia': YeuCauBaoGia;
+    'dem-gui': DemGui;
     media: Media;
     'duong-dan': DuongDan;
     'chuyen-huong': ChuyenHuong;
@@ -90,6 +91,7 @@ export interface Config {
     'thuong-hieu': ThuongHieuSelect<false> | ThuongHieuSelect<true>;
     'tai-lieu': TaiLieuSelect<false> | TaiLieuSelect<true>;
     'yeu-cau-bao-gia': YeuCauBaoGiaSelect<false> | YeuCauBaoGiaSelect<true>;
+    'dem-gui': DemGuiSelect<false> | DemGuiSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'duong-dan': DuongDanSelect<false> | DuongDanSelect<true>;
     'chuyen-huong': ChuyenHuongSelect<false> | ChuyenHuongSelect<true>;
@@ -408,7 +410,21 @@ export interface YeuCauBaoGia {
     dangGuiDen?: string | null;
     messageId?: string | null;
     guiLuc?: string | null;
+    thuTiepLuc?: string | null;
+    nguoiNhanLoi?: number | null;
+    khoa?: string | null;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dem-gui".
+ */
+export interface DemGui {
+  id: number;
+  khoa: string;
+  luc: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -551,6 +567,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'yeu-cau-bao-gia';
         value: number | YeuCauBaoGia;
+      } | null)
+    | ({
+        relationTo: 'dem-gui';
+        value: number | DemGui;
       } | null)
     | ({
         relationTo: 'media';
@@ -782,7 +802,20 @@ export interface YeuCauBaoGiaSelect<T extends boolean = true> {
         dangGuiDen?: T;
         messageId?: T;
         guiLuc?: T;
+        thuTiepLuc?: T;
+        nguoiNhanLoi?: T;
+        khoa?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dem-gui_select".
+ */
+export interface DemGuiSelect<T extends boolean = true> {
+  khoa?: T;
+  luc?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -941,6 +974,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface TrangChu {
   id: number;
+  /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
   dongNho?: string | null;
   tieuDe: string;
   tieuDeNhan?: string | null;
@@ -1014,6 +1051,10 @@ export interface TrangChu {
  */
 export interface LienHe {
   id: number;
+  /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
   hotline: string;
   dienThoai?: string | null;
   zalo: string;
@@ -1065,6 +1106,7 @@ export interface PhienBanUrl {
  * via the `definition` "trang-chu_select".
  */
 export interface TrangChuSelect<T extends boolean = true> {
+  nguoiSua?: T;
   dongNho?: T;
   tieuDe?: T;
   tieuDeNhan?: T;
@@ -1129,6 +1171,7 @@ export interface TrangChuSelect<T extends boolean = true> {
  * via the `definition` "lien-he_select".
  */
 export interface LienHeSelect<T extends boolean = true> {
+  nguoiSua?: T;
   hotline?: T;
   dienThoai?: T;
   zalo?: T;

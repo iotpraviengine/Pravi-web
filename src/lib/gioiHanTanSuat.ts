@@ -1,18 +1,20 @@
 /**
- * Giới hạn tần suất form báo giá (T051): 5 lần / 10 phút theo IP.
+ * Giới hạn tần suất form báo giá (T051): 5 lần / 10 phút theo IP — bộ đếm DÙNG CHUNG trong Postgres (bảng `dem_gui`),
+ * nguyên tử nhờ khóa tư vấn theo khóa IP trong một giao dịch, nên nhiều tiến trình/container vẫn đếm đúng (Codex P4-04).
  *
  * Lấy IP (contracts/bao-gia-api.md):
- * - Chỉ tin `CF-Connecting-IP` khi bật `TIN_CLOUDFLARE=1` — đặt ở production, nơi Caddy CHỈ nhận kết nối từ dải IP
- *   Cloudflare (cấu hình ở T088). Trên máy tính/thử không bật.
- * - Còn lại: `X-Forwarded-For` do Caddy đặt (Caddy không tin X-Forwarded-For từ client không đáng tin, nên giá trị là IP kết
- *   nối thật tới Caddy). Next không mở cổng ra ngoài ở production nên không ai gửi thẳng header giả được.
- * Bộ đếm trong bộ nhớ tiến trình (một container); khởi động lại thì đếm lại — chấp nhận được với mục đích chống spam.
+ * - Chỉ tin `CF-Connecting-IP` khi `TIN_CLOUDFLARE=1` — đặt ở production khi Caddy CHỈ nhận kết nối từ dải IP Cloudflare
+ *   (T088).
+ * - Còn lại: phần tử ĐẦU của `X-Forwarded-For` do Caddy đặt. Caddy production không tin header này từ client; Caddy máy
+ *   tính tin dải mạng riêng (để test giả nhiều IP qua đúng đường Caddy). Next không mở cổng ra ngoài ở production.
  */
 import { createHash } from "node:crypto";
 
-const SO_LAN = 5;
-const KHUNG_MS = 10 * 60 * 1000;
-const lich = new Map<string, number[]>();
+import { sql } from "@payloadcms/db-postgres";
+import type { Payload } from "payload";
+
+export const SO_LAN = 5;
+const KHUNG_PHUT = 10;
 
 export function layIp(h: Headers): string {
   if (process.env.TIN_CLOUDFLARE === "1") {
@@ -26,17 +28,26 @@ export function layIp(h: Headers): string {
 /** Băm IP để lưu (không lưu IP thô — data-model YeuCauBaoGia.ipBam). */
 export const bamIp = (ip: string) => createHash("sha256").update(`ip:${process.env.PAYLOAD_SECRET ?? ""}:${ip}`).digest("hex").slice(0, 32);
 
-/** Ghi một lần gửi; trả false nếu đã vượt giới hạn trong khung 10 phút. */
-export function choPhep(ip: string, bayGio = Date.now()): boolean {
+type Drizzle = {
+  execute: (q: unknown) => Promise<{ rows: Record<string, unknown>[] }>;
+  transaction: <T>(fn: (tx: Drizzle) => Promise<T>) => Promise<T>;
+};
+
+/** Ghi một lần gửi; trả false nếu đã đủ 5 lần trong 10 phút (lần này không được tính). */
+export async function choPhep(payload: Payload, ip: string): Promise<boolean> {
   const khoa = bamIp(ip);
-  const ds = (lich.get(khoa) ?? []).filter((t) => bayGio - t < KHUNG_MS);
-  if (ds.length >= SO_LAN) {
-    lich.set(khoa, ds);
-    return false;
-  }
-  ds.push(bayGio);
-  lich.set(khoa, ds);
-  // Dọn khóa cũ để bộ nhớ không phình.
-  if (lich.size > 5000) for (const [k, v] of lich) if (!v.some((t) => bayGio - t < KHUNG_MS)) lich.delete(k);
-  return true;
+  const d = (payload.db as unknown as { drizzle: Drizzle }).drizzle;
+  const duoc = await d.transaction(async (tx) => {
+    // Không chờ khóa vô hạn: DB nghẽn → lỗi sau 3 giây, route trả 503 kèm hotline (P4-19).
+    await tx.execute(sql`SET LOCAL lock_timeout = '3s'`);
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`dem-gui:${khoa}`}))`);
+    await tx.execute(sql`DELETE FROM dem_gui WHERE khoa = ${khoa} AND luc < now() - make_interval(mins => ${KHUNG_PHUT})`);
+    const n = Number((await tx.execute(sql`SELECT count(*)::int AS n FROM dem_gui WHERE khoa = ${khoa}`)).rows[0]?.n ?? 0);
+    if (n >= SO_LAN) return false;
+    await tx.execute(sql`INSERT INTO dem_gui (khoa, luc, updated_at, created_at) VALUES (${khoa}, now(), now(), now())`);
+    return true;
+  });
+  // Dọn hàng cũ của mọi khóa thỉnh thoảng (1/50 lần), NGOÀI giao dịch phục vụ form và không chờ (P4-19).
+  if (Math.random() < 0.02) void d.execute(sql`DELETE FROM dem_gui WHERE luc < now() - make_interval(mins => ${KHUNG_PHUT})`).catch(() => undefined);
+  return duoc;
 }

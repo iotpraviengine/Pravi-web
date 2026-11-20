@@ -184,10 +184,10 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "lien_he" CASCADE;
   DROP TABLE "cau_hinh_email_nhan_bao_gia" CASCADE;
   DROP TABLE "cau_hinh" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_yeu_cau_bao_gia_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_yeu_cau_bao_gia_fk";
   
-  DROP INDEX "payload_locked_documents_rels_yeu_cau_bao_gia_id_idx";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "yeu_cau_bao_gia_id";
+  DROP INDEX IF EXISTS "payload_locked_documents_rels_yeu_cau_bao_gia_id_idx";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN IF EXISTS "yeu_cau_bao_gia_id";
   DROP TYPE "public"."enum_yeu_cau_bao_gia_loai_cong_trinh";
   DROP TYPE "public"."enum_yeu_cau_bao_gia_khi_nao_can";
   DROP TYPE "public"."enum_yeu_cau_bao_gia_trang_thai";

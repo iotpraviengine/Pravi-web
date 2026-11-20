@@ -108,6 +108,8 @@ các bước chuyển và quay lui.
 
 **Independent Test**: quickstart 7 và 10
 
+**Rà soát code Claude ↔ Codex (20/11)**: 5 lượt, 23 phát hiện (P4-01…P4-23) đã sửa, không còn mục chặn trước Phase 5 — biên bản `docs/ra-soat-code-codex-p4.md`. Còn nghiệm thu triển khai T075, T088.
+
 ### Implementation for User Story 2
 
 - [X] T048 [P] [US2] Tạo global `src/globals/TrangChu.ts` (chữ đầu trang, chú thích công trình, khối sản phẩm, video, ô "Chờ sếp điền"), `src/globals/LienHe.ts` (hotline, Zalo, email, địa chỉ, MST, mạng xã hội) và `src/globals/CauHinh.ts` (chỉ quản trị: email nhận thông báo báo giá; sửa thì `ghiNhatKy` — khóa SMTP vẫn ở biến môi trường)

@@ -396,22 +396,22 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "thuong_hieu" CASCADE;
   DROP TABLE "tai_lieu" CASCADE;
   DROP TABLE "tai_lieu_rels" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_san_pham_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_san_pham_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_nhom_san_pham_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_nhom_san_pham_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_thuong_hieu_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_thuong_hieu_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_tai_lieu_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_tai_lieu_fk";
   
-  DROP INDEX "payload_locked_documents_rels_san_pham_id_idx";
-  DROP INDEX "payload_locked_documents_rels_nhom_san_pham_id_idx";
-  DROP INDEX "payload_locked_documents_rels_thuong_hieu_id_idx";
-  DROP INDEX "payload_locked_documents_rels_tai_lieu_id_idx";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "san_pham_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "nhom_san_pham_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "thuong_hieu_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "tai_lieu_id";
+  DROP INDEX IF EXISTS "payload_locked_documents_rels_san_pham_id_idx";
+  DROP INDEX IF EXISTS "payload_locked_documents_rels_nhom_san_pham_id_idx";
+  DROP INDEX IF EXISTS "payload_locked_documents_rels_thuong_hieu_id_idx";
+  DROP INDEX IF EXISTS "payload_locked_documents_rels_tai_lieu_id_idx";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN IF EXISTS "san_pham_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN IF EXISTS "nhom_san_pham_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN IF EXISTS "thuong_hieu_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN IF EXISTS "tai_lieu_id";
   DROP TYPE "public"."enum_san_pham_thong_so_trang_thai";
   DROP TYPE "public"."enum_san_pham_trang_thai";
   DROP TYPE "public"."enum_san_pham_bo_loc_trong_nha_ngoai_troi";

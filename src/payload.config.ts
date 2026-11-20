@@ -18,6 +18,7 @@ import { SanPham } from "./collections/SanPham";
 import { TaiLieu } from "./collections/TaiLieu";
 import { ThuongHieu } from "./collections/ThuongHieu";
 import { YeuCauBaoGia } from "./collections/YeuCauBaoGia";
+import { DemGui } from "./collections/DemGui";
 import { CauHinh } from "./globals/CauHinh";
 import { LienHe } from "./globals/LienHe";
 import { TrangChu } from "./globals/TrangChu";
@@ -41,7 +42,7 @@ export default buildConfig({
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
   },
-  collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, YeuCauBaoGia, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
+  collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, YeuCauBaoGia, DemGui, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
   globals: [TrangChu, LienHe, CauHinh, PhienBanUrl],
   editor: lexicalEditor(),
   db: postgresAdapter({
