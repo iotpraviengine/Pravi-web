@@ -23,19 +23,27 @@
 	}
 
 	# Tệp gốc WordPress giữ nguyên đường dẫn (hiến pháp I). Không có tệp → 404, không chuyển cho Next.
+	# Lưu đệm 1 năm CHỈ khi tệp có thật; 404 không mang header lưu đệm — nếu gắn cho mọi phản hồi, trình duyệt giữ 404
+	# "immutable" cả năm và ảnh bổ sung sau vẫn vỡ (phát hiện 20/11). `route` giữ đúng thứ tự viết (mặc định Caddy chạy header TRƯỚC uri strip_prefix).
 	handle /wp-content/uploads/* {
-		uri strip_prefix /wp-content/uploads
-		root * /srv/uploads
-		header Cache-Control "public, max-age=31536000, immutable"
-		file_server
+		route {
+			uri strip_prefix /wp-content/uploads
+			root * /srv/uploads
+			@coTep file
+			header @coTep Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
 	}
 
-	# Ảnh tải lên mới từ trang quản trị.
+	# Ảnh tải lên mới từ trang quản trị (cùng quy tắc lưu đệm).
 	handle /media/* {
-		uri strip_prefix /media
-		root * /srv/media
-		header Cache-Control "public, max-age=31536000, immutable"
-		file_server
+		route {
+			uri strip_prefix /media
+			root * /srv/media
+			@coTep file
+			header @coTep Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
 	}
 
 	# Còn lại: Next (proxy.ts là nơi duy nhất quyết định chuyển hướng trang).
