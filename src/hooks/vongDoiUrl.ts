@@ -49,7 +49,13 @@ async function tungXuatBanThat(req: Parameters<CollectionBeforeChangeHook>[0]["r
   return v.totalDocs > 0;
 }
 
-export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
+/**
+ * `coTrangRieng`: bộ chỉ có trang riêng với một số tài liệu (vd công trình không gắn bài dự án — data-model CongTrinh).
+ * Tài liệu không có trang riêng thì không có bản ghi Đường dẫn; nếu từng có (thêm bài sau khi đã xuất bản) thì coi như gỡ.
+ */
+export type TuyChonVongDoi = { coTrangRieng?: (doc: Record<string, unknown>) => boolean };
+
+export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyChonVongDoi = {}) {
   const beforeChange: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
     const quanTri = laQuanTri(req);
     const vaoThungRac = Boolean(data?.deletedAt) && !originalDoc?.deletedAt;
@@ -81,7 +87,7 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug) {
       await khoaUrl(req); // trước mọi lần đọc để quyết định
       const kho = khoPayload(payload, req);
       const chinh = (await payload.findByID({ collection, id: doc.id, draft: false, trash: true, depth: 0, overrideAccess: true, req })) as unknown as Record<string, unknown>;
-      const dangSong = chinh?._status !== "draft" && !chinh?.deletedAt;
+      const dangSong = chinh?._status !== "draft" && !chinh?.deletedAt && (tc.coTrangRieng ? tc.coTrangRieng(chinh) : true);
       const banGhi = await kho.timDuongDanTheoTro(loai, doc.id);
       // Slug cũ có ký tự đặc biệt được giữ khi đúng là slug WordPress đã lưu của chính tài liệu (slugCu, dữ liệu bền).
       const kyTuCu = Boolean(req.context?.nhapWordPress) || (Boolean(chinh.slugCu) && String(chinh.slug) === String(chinh.slugCu));

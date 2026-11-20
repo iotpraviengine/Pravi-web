@@ -1,0 +1,76 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { JsonLd } from "@/components/JsonLd";
+import { duongDanChuan } from "@/lib/chuanHoaUrl";
+import { dinhDangSo } from "@/lib/dinhDangSo";
+import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
+import { absolute } from "@/lib/site";
+
+import { layBaiCongKhai, PhanTrang, TheBaiViet } from "./chung";
+import s from "./mau-trang.module.css";
+
+/**
+ * Danh sách bài (T068, T069): dùng cho trang chuyên mục (`chuyenMuc` có giá trị) và tuyến cố định /tin-tuc/ (mọi bài).
+ * Mã 404 cho ?trang vượt phạm vi do proxy quyết; notFound() ở đây chỉ là lớp phòng thủ khi gọi thẳng.
+ */
+export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tieuDe: string; moTa?: string | null; goc: string; trang: number; chuyenMuc?: number | string }) {
+  const r = await layBaiCongKhai(chuyenMuc !== undefined ? { chuyenMuc: { in: [chuyenMuc] } } : {}, MOI_TRANG, trang);
+  const soTrang = tongSoTrang(r.tong);
+  if (trang < 1 || trang > soTrang) notFound();
+  const url = absolute(goc);
+  return (
+    <main className="container">
+      <JsonLd
+        nodes={[
+          {
+            "@type": "CollectionPage",
+            "@id": `${url}#danh-sach`,
+            name: tieuDe,
+            url,
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: r.tong,
+              itemListElement: r.docs.map((x, i) => ({ "@type": "ListItem", position: (trang - 1) * MOI_TRANG + i + 1, url: absolute(duongDanChuan(x.slug)), name: x.tieuDe })),
+            },
+          },
+        ]}
+      />
+      <div className={s.dau}>
+        <nav aria-label="Vị trí trang">
+          <ol className="breadcrumb">
+            <li>
+              <Link href="/">Trang chủ</Link>
+            </li>
+            {chuyenMuc !== undefined ? (
+              <li>
+                <Link href="/tin-tuc/">Tin tức</Link>
+              </li>
+            ) : null}
+            <li aria-current="page">{tieuDe}</li>
+          </ol>
+        </nav>
+        <h1 className={s.tenSp}>{tieuDe}</h1>
+        {moTa ? <p className={s.moTaNhom}>{moTa}</p> : null}
+      </div>
+      <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Bài viết: ${tieuDe}`}>
+        <p className="muted small" style={{ marginBottom: 16 }}>
+          {r.tong ? `${dinhDangSo(r.tong)} bài viết` : "Chưa có bài viết."}
+          {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
+        </p>
+        <div className={s.luoi}>
+          {r.docs.map((x) => (
+            <TheBaiViet key={x.id} bai={x} />
+          ))}
+        </div>
+        <PhanTrang goc={goc} trang={trang} soTrang={soTrang} />
+      </section>
+    </main>
+  );
+}
+
+/** Mẫu trang chuyên mục (T068). */
+export async function TrangChuyenMuc({ doc, trang = 1 }: { doc: Record<string, unknown>; trang?: number }) {
+  const c = doc as unknown as { id: number | string; ten: string; slug: string; moTa?: string | null };
+  return <DanhSachBai tieuDe={c.ten} moTa={c.moTa} goc={duongDanChuan(c.slug)} trang={trang} chuyenMuc={c.id} />;
+}

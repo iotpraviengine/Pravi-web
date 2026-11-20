@@ -9,6 +9,7 @@ import * as migration_20261120_010643_bao_gia_trang_chu from './20261120_010643_
 import * as migration_20261120_012917_gia_tri_lua_chon_khong_dau from './20261120_012917_gia_tri_lua_chon_khong_dau';
 import * as migration_20261120_020322_ra_soat_codex_p4 from './20261120_020322_ra_soat_codex_p4';
 import * as migration_20261120_023606_nguoi_sua_global from './20261120_023606_nguoi_sua_global';
+import * as migration_20261120_050341_bai_viet_trang_cong_trinh from './20261120_050341_bai_viet_trang_cong_trinh';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261120_023606_nguoi_sua_global.up,
     down: migration_20261120_023606_nguoi_sua_global.down,
-    name: '20261120_023606_nguoi_sua_global'
+    name: '20261120_023606_nguoi_sua_global',
+  },
+  {
+    up: migration_20261120_050341_bai_viet_trang_cong_trinh.up,
+    down: migration_20261120_050341_bai_viet_trang_cong_trinh.down,
+    name: '20261120_050341_bai_viet_trang_cong_trinh'
   },
 ];

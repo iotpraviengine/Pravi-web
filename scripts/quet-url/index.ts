@@ -2,6 +2,8 @@
  * Quét danh mục URL cũ (T029) — contracts/duong-dan.md "Bảo đảm".
  *   npm run quet:url -- --danh-sach du-lieu/url-cu.csv --goc http://localhost:8080 --moi-truong thu [--kiem-tuyen-co-dinh] [--chi giu,go]
  *     [--pham-vi san-pham]   (chỉ phần sản phẩm + nhóm + PDF + đường dẫn trỏ về chúng — T047)
+ *     [--pham-vi bai-viet]   (bài, chuyên mục, trang, công trình, tuyến /tin-tuc/ /cong-trinh/ và trang chủ, bài 410,
+ *                             đường dẫn không thực thể trỏ về chúng — T071)
  * Không theo chuyển hướng. Kiểm: mã, Location, đúng một bước (đích trả 200), thực thể (skv:id), canonical, noindex
  * (thu: phải có; chinh: không được có), biến thể chữ hoa/thiếu "/"/utm cho 50 URL ngẫu nhiên.
  * Xuất du-lieu/bao-cao/quet-url.csv; mã thoát 1 nếu có dòng lỗi.
@@ -58,11 +60,15 @@ const PHAM_VI = thamSo("--pham-vi");
 const tatCa = docCsv(path.resolve(DS));
 const thucTheTheoKhoa = new Map(tatCa.map((d) => [d.khoa, d.thuc_the]));
 const laSanPham = (tt?: string) => /^(san-pham|nhom-san-pham):/.test(tt ?? "");
-const trongPhamVi = (d: Record<string, string>) =>
-  PHAM_VI !== "san-pham" ||
-  laSanPham(d.thuc_the) ||
-  (d.phan_loai === "tep" && /\.pdf$/i.test(d.khoa)) ||
-  (!d.thuc_the && Boolean(d.den) && laSanPham(thucTheTheoKhoa.get(d.den.replace(/^https?:\/\/[^/]+/, "").replace(/^\/+|\/+$/g, ""))));
+const laBaiTrang = (tt?: string) => /^(bai-viet|chuyen-muc|trang|cong-trinh):|^tuyen-co-dinh:(tin-tuc|cong-trinh|trang-chu)$/.test(tt ?? "");
+const khoaDen = (den: string) => den.replace(/^https?:\/\/[^/]+/, "").replace(/^\/+|\/+$/g, "");
+const trongPhamVi = (d: Record<string, string>) => {
+  if (PHAM_VI === "san-pham")
+    return laSanPham(d.thuc_the) || (d.phan_loai === "tep" && /\.pdf$/i.test(d.khoa)) || (!d.thuc_the && Boolean(d.den) && laSanPham(thucTheTheoKhoa.get(khoaDen(d.den))));
+  if (PHAM_VI === "bai-viet")
+    return laBaiTrang(d.thuc_the) || (!d.thuc_the && Boolean(d.den) && laBaiTrang(thucTheTheoKhoa.get(khoaDen(d.den))));
+  return true;
+};
 const ds = tatCa.filter((d) => (!CHI || CHI.includes(d.phan_loai)) && trongPhamVi(d));
 const kq: KetQua[] = [];
 let i = 0;
@@ -108,7 +114,9 @@ for (const d of ds) {
     mong = "?";
     loi.push("chưa phân loại");
   }
-  if (KIEM_TUYEN && (d.phan_loai === "giu" || d.phan_loai === "cap-nhat") && laTuyenDanhRieng(d.khoa)) loi.push("trùng tuyến dành riêng");
+  // Tuyến cố định kế nhiệm đã duyệt (thực thể `tuyen-co-dinh:*`, quyet-dinh.json) được phép trùng tuyến dành riêng.
+  if (KIEM_TUYEN && (d.phan_loai === "giu" || d.phan_loai === "cap-nhat") && laTuyenDanhRieng(d.khoa) && !d.thuc_the.startsWith("tuyen-co-dinh:"))
+    loi.push("trùng tuyến dành riêng");
   kq.push({ url: duong, mong, ma: r.ma, den: duongDan(r.location), loi: loi.join("; ") });
 }
 

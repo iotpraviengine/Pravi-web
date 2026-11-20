@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
+import { TrangBaiViet } from "@/components/mau-trang/TrangBaiViet";
+import { TrangChuyenMuc } from "@/components/mau-trang/TrangChuyenMuc";
+import { TrangCongTrinh } from "@/components/mau-trang/TrangCongTrinh";
 import { TrangNhomSanPham } from "@/components/mau-trang/TrangNhomSanPham";
 import { TrangSanPham } from "@/components/mau-trang/TrangSanPham";
+import { TrangThuong } from "@/components/mau-trang/TrangThuong";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from "@/lib/layTrang";
 import { docSoTrang } from "@/lib/phanTrang";
@@ -14,7 +18,7 @@ import { siteUrl } from "@/lib/site";
  * Tuyến bắt tất cả (T022). Proxy đã phân giải URL và XÁC THỰC trang sống, rồi gắn header `x-skv-trang` chứa mã phiên
  * bản đã xuất bản (bất biến). Trang và metadata dựng đúng phiên bản đó — không tra lại theo slug, nên một lần đổi slug
  * xảy ra giữa chừng không thể biến thành "không tìm thấy" với mã 200 (Codex lượt 4, mục 1).
- * Mẫu trang: sản phẩm (T043), nhóm sản phẩm (T044); bài viết và trang tĩnh thêm ở Phase 4–5 (T068).
+ * Mẫu trang: sản phẩm (T043), nhóm sản phẩm (T044), bài viết, chuyên mục, trang thường, công trình riêng (T068).
  */
 type Props = { params: Promise<{ duongdan: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -43,9 +47,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
         ? d.canDuyetVan === false
           ? { tieuDe: d.seo?.tieuDe || null, moTa: String(d.seo?.moTa || d.moTa || "") || null }
           : { tieuDe: null, moTa: `${String(d.ten ?? "")} do SKV Lighting phân phối, tư vấn và lắp đặt. Xem các sản phẩm trong nhóm và liên hệ để nhận báo giá.` }
-        : { tieuDe: d.seo?.tieuDe || null, moTa: null };
+        : { tieuDe: d.seo?.tieuDe || null, moTa: (d.seo?.moTa as string | null | undefined) || (typeof d.tomTat === "string" ? d.tomTat : null) || null };
   const ten = String(d.tieuDe || d.ten || trang.slug);
-  const n = trang.loai === "nhom-san-pham" ? await soTrang(searchParams) : 1;
+  const n = trang.loai === "nhom-san-pham" || trang.loai === "chuyen-muc" ? await soTrang(searchParams) : 1;
   const hauTo = n > 1 ? ` – trang ${n}` : "";
   return {
     title: { absolute: seo.tieuDe ? `${seo.tieuDe}${hauTo}` : `${ten}${hauTo} – SKV Lighting` },
@@ -75,6 +79,14 @@ async function NoiDung({ params, searchParams }: Props) {
       return <TrangSanPham doc={trang.doc} />;
     case "nhom-san-pham":
       return <TrangNhomSanPham doc={trang.doc} trang={await soTrang(searchParams)} />;
+    case "bai-viet":
+      return <TrangBaiViet doc={trang.doc} />;
+    case "chuyen-muc":
+      return <TrangChuyenMuc doc={trang.doc} trang={await soTrang(searchParams)} />;
+    case "trang":
+      return <TrangThuong doc={trang.doc} />;
+    case "cong-trinh":
+      return <TrangCongTrinh doc={trang.doc} />;
     default:
       return <MauTam trang={trang} />;
   }

@@ -146,3 +146,51 @@ export async function nhapTaiLieu(payload: Payload, _wp: Wp, tk: ThongKe) {
     tk["san-pham-co-catalog"] = (tk["san-pham-co-catalog"] ?? 0) + 1;
   }
 }
+
+/**
+ * Gắn PDF với bài (T067, bổ sung T042): bài có liên kết tới một PDF trong danh sách 53 tệp (đường dẫn /wp-content/uploads/…)
+ * → `BaiViet.tepDinhKem` thêm TaiLieu của tệp đó. Chỉ đổi trường tepDinhKem, giữ trạng thái xuất bản; bài đang có bản nháp
+ * thì bỏ qua (Codex P3-07). Hợp nhất, không bỏ liên kết biên tập đã thêm.
+ */
+export async function nhapTepBai(payload: Payload, tk: ThongKe) {
+  const ds = docPdf();
+  const tlTheoDuong = new Map<string, number | string>();
+  for (const d of ds) {
+    const duong = new URL(d.url).pathname;
+    const m = (await payload.find({ collection: "media", where: { duongDanCu: { equals: duong } }, limit: 1, depth: 0, overrideAccess: true })).docs[0];
+    if (!m) continue;
+    const tl = (await payload.find({ collection: "tai-lieu", where: { file: { equals: m.id } }, limit: 1, depth: 0, overrideAccess: true })).docs[0];
+    if (tl) tlTheoDuong.set(decodeURIComponent(duong).toLowerCase(), tl.id);
+  }
+  const bai = (await payload.find({ collection: "bai-viet", limit: 0, pagination: false, depth: 0, draft: true, overrideAccess: true, select: { noiDung: true } })).docs as unknown as {
+    id: number;
+    noiDung?: string | null;
+  }[];
+  for (const b of bai) {
+    const can = new Set<number | string>();
+    for (const m of (b.noiDung ?? "").matchAll(/href="(\/wp-content\/uploads\/[^"]+\.pdf)"/gi)) {
+      let k = m[1];
+      try {
+        k = decodeURIComponent(k);
+      } catch {
+        /* giữ nguyên */
+      }
+      const id = tlTheoDuong.get(k.toLowerCase());
+      if (id !== undefined) can.add(id);
+    }
+    if (!can.size) continue;
+    const kq = await trongGiaoDichUrl(payload, async (req) => {
+      req.context.nhapWordPress = true;
+      const ban = (await payload.find({ collection: "bai-viet", where: { id: { equals: b.id } }, limit: 1, depth: 0, draft: true, req })).docs[0] as unknown as
+        | { _status?: string; tepDinhKem?: (number | { id: number })[] }
+        | undefined;
+      if (!ban || ban._status === "draft") return "bo-qua";
+      const cu = (ban.tepDinhKem ?? []).map((x) => (typeof x === "object" ? x.id : x));
+      const moi = [...new Set([...cu, ...can])];
+      if (moi.length === cu.length) return "da-co";
+      await payload.update({ collection: "bai-viet", id: b.id, data: { tepDinhKem: moi, _status: ban._status } as never, depth: 0, req, context: { nhapWordPress: true } });
+      return "gan";
+    });
+    tk[`bai-viet-pdf-${kq}`] = (tk[`bai-viet-pdf-${kq}`] ?? 0) + 1;
+  }
+}

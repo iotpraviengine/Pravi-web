@@ -15,9 +15,9 @@ import { lamSachHtml } from "./lamSachHtml";
 import { soLieuTrongVan, tachSanPham } from "./tachThongSo";
 import { duongDanTep, layMeta, mimeTuTen, phpUnserialize, truyVan, type Wp } from "./wp";
 
-type DongUrl = { khoa: string; phan_loai: string; thuc_the: string };
+export type DongUrl = { khoa: string; phan_loai: string; thuc_the: string };
 
-function docDanhMucUrl(): Map<string, DongUrl> {
+export function docDanhMucUrl(): Map<string, DongUrl> {
   const t = readFileSync(path.resolve("du-lieu/url-cu.csv"), "utf8").replace(/^﻿/, "");
   const kq = new Map<string, DongUrl>();
   for (const dong of t.split("\n").slice(1)) {
@@ -34,10 +34,10 @@ const giaiMa = (s: string) => {
     return s;
   }
 };
-const coKyTuNgoaiAscii = (s: string) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+export const coKyTuNgoaiAscii = (s: string) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 
 /** Tiêu đề/mô tả SEO của Rank Math: bỏ nếu là mẫu có biến (%title%…). */
-const seoSach = (s?: string) => (s && !s.includes("%") ? s.trim() : undefined);
+export const seoSach = (s?: string) => (s && !s.includes("%") ? s.trim() : undefined);
 
 export type ThongKe = Record<string, number>;
 
@@ -133,7 +133,9 @@ export async function nhapNhom(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = fa
 export type TuyChonLuu = { ghiDe?: boolean; capNhat?: (cu: Record<string, unknown>) => Record<string, unknown> | null; tk?: ThongKe };
 const KHONG_GHI_KHI_CAP_NHAT = ["slug", "slugCu", "_status", "trangThai", "wpId"];
 
-export async function luuCoUrl(payload: Payload, collection: "san-pham" | "nhom-san-pham", wpId: number, data: Record<string, unknown>, tc: TuyChonLuu = {}) {
+export type BoCoUrl = "san-pham" | "nhom-san-pham" | "bai-viet" | "chuyen-muc" | "trang" | "cong-trinh";
+
+export async function luuCoUrl(payload: Payload, collection: BoCoUrl, wpId: number, data: Record<string, unknown>, tc: TuyChonLuu = {}) {
   return trongGiaoDichUrl(payload, async (req) => {
     req.context.nhapWordPress = true;
     const co = await payload.find({ collection, where: { wpId: { equals: wpId } }, limit: 1, depth: 0, trash: true, req, draft: true });
@@ -167,20 +169,36 @@ export function altAnToan(alt: string, tenSp: string): string {
   return a && !/\d/.test(a.split(tenSp).join(" ")) ? a : tenSp;
 }
 
-/** Bản ghi Media cho một tệp WordPress (không tải lại tệp — trỏ đường dẫn gốc). */
-async function layMedia(payload: Payload, cache: Map<number, number | string>, att: { id: number; file: string; alt: string; tieuDe: string; tenSp: string }) {
+/**
+ * Tên tệp cho bản ghi Media mới: `filename` là duy nhất, nên hai tệp cùng tên ở hai thư mục (2023/10/a.jpg, 2024/01/a.jpg;
+ * ảnh công trình 0.webp) thì bản sau dùng tên theo cả đường dẫn (2024-01-a.jpg). URL vẫn là đường dẫn gốc (duongDanCu).
+ */
+export async function tenTepDuyNhat(payload: Payload, duong: string): Promise<string> {
+  const ten = path.posix.basename(duong);
+  const co = await payload.find({ collection: "media", where: { filename: { equals: ten } }, limit: 1, depth: 0, overrideAccess: true });
+  if (!co.docs[0]) return ten;
+  return duong.replace(/^\/+/, "").replace(/^wp-content\/uploads\//, "").replace(/[\/\s]+/g, "-");
+}
+
+/** Bản ghi Media cho một tệp WordPress (không tải lại tệp — trỏ đường dẫn gốc). `suaAltCu`: chỉ bước sản phẩm sửa alt cũ. */
+export async function layMedia(
+  payload: Payload,
+  cache: Map<number, number | string>,
+  att: { id: number; file: string; alt: string; tieuDe: string; tenSp: string },
+  suaAltCu = true,
+) {
   if (cache.has(att.id)) return cache.get(att.id)!;
   const duong = duongDanTep(att.file);
   const alt = altAnToan(att.alt || att.tieuDe, att.tenSp);
   const co = await payload.find({ collection: "media", where: { duongDanCu: { equals: duong } }, limit: 1, depth: 0 });
   const cu = co.docs[0] as { id: number | string; alt?: string } | undefined;
   // Bản ghi cũ còn alt mang số liệu (nhập trước khi có quy tắc) → thay bằng alt an toàn.
-  if (cu && cu.alt && altAnToan(cu.alt, att.tenSp) !== cu.alt) await payload.update({ collection: "media", id: cu.id, data: { alt, altTuDong: true } as never, depth: 0 });
+  if (suaAltCu && cu && cu.alt && altAnToan(cu.alt, att.tenSp) !== cu.alt) await payload.update({ collection: "media", id: cu.id, data: { alt, altTuDong: true } as never, depth: 0 });
   const doc =
     cu ??
     (await payload.create({
       collection: "media",
-      data: { duongDanCu: duong, alt, altTuDong: alt !== att.alt, filename: path.posix.basename(att.file), mimeType: mimeTuTen(att.file) } as never,
+      data: { duongDanCu: duong, alt, altTuDong: alt !== att.alt, filename: await tenTepDuyNhat(payload, duong), mimeType: mimeTuTen(att.file) } as never,
       depth: 0,
     }));
   cache.set(att.id, doc.id);

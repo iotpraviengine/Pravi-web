@@ -246,9 +246,17 @@ test.describe("thông số chưa đối chiếu không lọt", () => {
     // Alt của ảnh sản phẩm: mọi cụm có chữ số phải là mã model trong tên của một sản phẩm (cùng quy tắc altAnToan).
     const cumSo = (s: string) => s.toLowerCase().split(/\s+/).filter((x) => /\d/.test(x));
     const tenSo = ds.map((d) => new Set(cumSo(d.ten)));
-    const media = ((await (await fetch(`${GOC}/api/media?limit=0&depth=0`)).json()) as { docs: { alt?: string; duongDanCu?: string }[] }).docs;
+    // Phạm vi: ảnh mà SẢN PHẨM dùng (hiến pháp II chỉ áp cho thông số sản phẩm). Ảnh bài viết / công trình (Phase 5) lấy alt
+    // theo tiêu đề bài, không thuộc phạm vi này.
+    const anhSp = new Set(
+      ((await (await fetch(`${GOC}/api/san-pham?limit=0&depth=0&select[anh]=true`)).json()) as { docs: { anh?: (number | { id: number })[] }[] }).docs.flatMap((d) =>
+        (d.anh ?? []).map((a) => (typeof a === "object" ? a.id : a)),
+      ),
+    );
+    expect(anhSp.size, "có ảnh sản phẩm để kiểm").toBeGreaterThan(100);
+    const media = ((await (await fetch(`${GOC}/api/media?limit=0&depth=0`)).json()) as { docs: { id: number; alt?: string; duongDanCu?: string }[] }).docs;
     for (const m of media) {
-      if (!m.alt || /\.pdf$/i.test(m.duongDanCu ?? "")) continue;
+      if (!anhSp.has(m.id) || !m.alt || /\.pdf$/i.test(m.duongDanCu ?? "")) continue;
       const c = cumSo(m.alt);
       if (c.length && !tenSo.some((s) => c.every((x) => s.has(x)))) loi.push(`media ${m.duongDanCu}: alt "${m.alt}"`);
     }

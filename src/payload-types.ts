@@ -71,6 +71,10 @@ export interface Config {
     'nhom-san-pham': NhomSanPham;
     'thuong-hieu': ThuongHieu;
     'tai-lieu': TaiLieu;
+    'bai-viet': BaiViet;
+    'chuyen-muc': ChuyenMuc;
+    trang: Trang;
+    'cong-trinh': CongTrinh;
     'yeu-cau-bao-gia': YeuCauBaoGia;
     'dem-gui': DemGui;
     media: Media;
@@ -90,6 +94,10 @@ export interface Config {
     'nhom-san-pham': NhomSanPhamSelect<false> | NhomSanPhamSelect<true>;
     'thuong-hieu': ThuongHieuSelect<false> | ThuongHieuSelect<true>;
     'tai-lieu': TaiLieuSelect<false> | TaiLieuSelect<true>;
+    'bai-viet': BaiVietSelect<false> | BaiVietSelect<true>;
+    'chuyen-muc': ChuyenMucSelect<false> | ChuyenMucSelect<true>;
+    trang: TrangSelect<false> | TrangSelect<true>;
+    'cong-trinh': CongTrinhSelect<false> | CongTrinhSelect<true>;
     'yeu-cau-bao-gia': YeuCauBaoGiaSelect<false> | YeuCauBaoGiaSelect<true>;
     'dem-gui': DemGuiSelect<false> | DemGuiSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -379,6 +387,223 @@ export interface TaiLieu {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bai-viet".
+ */
+export interface BaiViet {
+  id: number;
+  tieuDe: string;
+  /**
+   * Bài nhập từ WordPress giữ ngày đăng gốc.
+   */
+  ngayDang: string;
+  ngaySua?: string | null;
+  chuyenMuc?: (number | ChuyenMuc)[] | null;
+  anhDaiDien?: (number | null) | Media;
+  tomTat?: string | null;
+  noiDung?: string | null;
+  tepDinhKem?: (number | TaiLieu)[] | null;
+  sanPhamLienQuan?: (number | SanPham)[] | null;
+  seo?: {
+    tieuDe?: string | null;
+    moTa?: string | null;
+  };
+  /**
+   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   */
+  slug: string;
+  /**
+   * Dùng khi nhập lại dữ liệu từ WordPress.
+   */
+  wpId?: number | null;
+  /**
+   * Slug cũ có ký tự đặc biệt chỉ được giữ khi trùng đúng giá trị này.
+   */
+  slugCu?: string | null;
+  /**
+   * Biên tập viên điền khi muốn gỡ trang đã xuất bản; trang vẫn mở cho tới khi quản trị viên duyệt.
+   */
+  deNghiGo?: {
+    lyDo?: string | null;
+    dichGoiY?: string | null;
+    nguoiDeNghi?: (number | null) | NguoiDung;
+    thoiDiem?: string | null;
+  };
+  /**
+   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   */
+  dichKhiGo?: string | null;
+  tungXuatBan?: boolean | null;
+  nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chuyen-muc".
+ */
+export interface ChuyenMuc {
+  id: number;
+  ten: string;
+  moTa?: string | null;
+  thuTu?: number | null;
+  seo?: {
+    tieuDe?: string | null;
+    moTa?: string | null;
+  };
+  /**
+   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   */
+  slug: string;
+  /**
+   * Dùng khi nhập lại dữ liệu từ WordPress.
+   */
+  wpId?: number | null;
+  /**
+   * Slug cũ có ký tự đặc biệt chỉ được giữ khi trùng đúng giá trị này.
+   */
+  slugCu?: string | null;
+  /**
+   * Biên tập viên điền khi muốn gỡ trang đã xuất bản; trang vẫn mở cho tới khi quản trị viên duyệt.
+   */
+  deNghiGo?: {
+    lyDo?: string | null;
+    dichGoiY?: string | null;
+    nguoiDeNghi?: (number | null) | NguoiDung;
+    thoiDiem?: string | null;
+  };
+  /**
+   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   */
+  dichKhiGo?: string | null;
+  tungXuatBan?: boolean | null;
+  nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trang".
+ */
+export interface Trang {
+  id: number;
+  tieuDe: string;
+  noiDung?: string | null;
+  seo?: {
+    tieuDe?: string | null;
+    moTa?: string | null;
+  };
+  /**
+   * Trang con ghi đủ đường dẫn, ví dụ ve-skv-lighting/tuyen-dung. Chữ thường không dấu, số, gạch ngang; tầng ngăn bằng /.
+   */
+  slug: string;
+  /**
+   * Dùng khi nhập lại dữ liệu từ WordPress.
+   */
+  wpId?: number | null;
+  /**
+   * Slug cũ có ký tự đặc biệt chỉ được giữ khi trùng đúng giá trị này.
+   */
+  slugCu?: string | null;
+  /**
+   * Biên tập viên điền khi muốn gỡ trang đã xuất bản; trang vẫn mở cho tới khi quản trị viên duyệt.
+   */
+  deNghiGo?: {
+    lyDo?: string | null;
+    dichGoiY?: string | null;
+    nguoiDeNghi?: (number | null) | NguoiDung;
+    thoiDiem?: string | null;
+  };
+  /**
+   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   */
+  dichKhiGo?: string | null;
+  tungXuatBan?: boolean | null;
+  nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cong-trinh".
+ */
+export interface CongTrinh {
+  id: number;
+  ten: string;
+  diaDiem?: string | null;
+  loaiKhongGian?:
+    | (
+        | 'hoi-truong'
+        | 'phong-hop'
+        | 'san-khau-su-kien'
+        | 'quang-cao-ngoai-troi'
+        | 'truong-hoc-co-quan'
+        | 'tiec-cuoi-nha-hang'
+        | 'the-thao-cong-cong'
+        | 'bar-karaoke'
+        | 'nha-xuong'
+      )
+    | null;
+  ngay?: string | null;
+  /**
+   * Để trống: giao diện hiện "Chờ sếp điền".
+   */
+  buocDiemAnh?: string | null;
+  /**
+   * Để trống: giao diện hiện "Chờ sếp điền".
+   */
+  dienTich?: number | null;
+  /**
+   * Để trống: giao diện hiện "Chờ sếp điền".
+   */
+  nam?: number | null;
+  tomTat?: string | null;
+  anh?: (number | Media)[] | null;
+  sanPhamDaDung?: (number | SanPham)[] | null;
+  /**
+   * Có bài thì công trình không có trang riêng: thẻ công trình trỏ tới bài này.
+   */
+  baiViet?: (number | null) | BaiViet;
+  noiDung?: string | null;
+  /**
+   * Chỉ cần khi công trình KHÔNG gắn bài dự án (khi đó công trình có trang riêng ở đường dẫn này).
+   */
+  slug?: string | null;
+  /**
+   * Dùng khi nhập lại dữ liệu từ WordPress.
+   */
+  wpId?: number | null;
+  /**
+   * Slug cũ có ký tự đặc biệt chỉ được giữ khi trùng đúng giá trị này.
+   */
+  slugCu?: string | null;
+  /**
+   * Biên tập viên điền khi muốn gỡ trang đã xuất bản; trang vẫn mở cho tới khi quản trị viên duyệt.
+   */
+  deNghiGo?: {
+    lyDo?: string | null;
+    dichGoiY?: string | null;
+    nguoiDeNghi?: (number | null) | NguoiDung;
+    thoiDiem?: string | null;
+  };
+  /**
+   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   */
+  dichKhiGo?: string | null;
+  tungXuatBan?: boolean | null;
+  nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "yeu-cau-bao-gia".
  */
 export interface YeuCauBaoGia {
@@ -563,6 +788,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tai-lieu';
         value: number | TaiLieu;
+      } | null)
+    | ({
+        relationTo: 'bai-viet';
+        value: number | BaiViet;
+      } | null)
+    | ({
+        relationTo: 'chuyen-muc';
+        value: number | ChuyenMuc;
+      } | null)
+    | ({
+        relationTo: 'trang';
+        value: number | Trang;
+      } | null)
+    | ({
+        relationTo: 'cong-trinh';
+        value: number | CongTrinh;
       } | null)
     | ({
         relationTo: 'yeu-cau-bao-gia';
@@ -778,6 +1019,146 @@ export interface TaiLieuSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bai-viet_select".
+ */
+export interface BaiVietSelect<T extends boolean = true> {
+  tieuDe?: T;
+  ngayDang?: T;
+  ngaySua?: T;
+  chuyenMuc?: T;
+  anhDaiDien?: T;
+  tomTat?: T;
+  noiDung?: T;
+  tepDinhKem?: T;
+  sanPhamLienQuan?: T;
+  seo?:
+    | T
+    | {
+        tieuDe?: T;
+        moTa?: T;
+      };
+  slug?: T;
+  wpId?: T;
+  slugCu?: T;
+  deNghiGo?:
+    | T
+    | {
+        lyDo?: T;
+        dichGoiY?: T;
+        nguoiDeNghi?: T;
+        thoiDiem?: T;
+      };
+  dichKhiGo?: T;
+  tungXuatBan?: T;
+  nguoiDuaVaoThungRac?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chuyen-muc_select".
+ */
+export interface ChuyenMucSelect<T extends boolean = true> {
+  ten?: T;
+  moTa?: T;
+  thuTu?: T;
+  seo?:
+    | T
+    | {
+        tieuDe?: T;
+        moTa?: T;
+      };
+  slug?: T;
+  wpId?: T;
+  slugCu?: T;
+  deNghiGo?:
+    | T
+    | {
+        lyDo?: T;
+        dichGoiY?: T;
+        nguoiDeNghi?: T;
+        thoiDiem?: T;
+      };
+  dichKhiGo?: T;
+  tungXuatBan?: T;
+  nguoiDuaVaoThungRac?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trang_select".
+ */
+export interface TrangSelect<T extends boolean = true> {
+  tieuDe?: T;
+  noiDung?: T;
+  seo?:
+    | T
+    | {
+        tieuDe?: T;
+        moTa?: T;
+      };
+  slug?: T;
+  wpId?: T;
+  slugCu?: T;
+  deNghiGo?:
+    | T
+    | {
+        lyDo?: T;
+        dichGoiY?: T;
+        nguoiDeNghi?: T;
+        thoiDiem?: T;
+      };
+  dichKhiGo?: T;
+  tungXuatBan?: T;
+  nguoiDuaVaoThungRac?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cong-trinh_select".
+ */
+export interface CongTrinhSelect<T extends boolean = true> {
+  ten?: T;
+  diaDiem?: T;
+  loaiKhongGian?: T;
+  ngay?: T;
+  buocDiemAnh?: T;
+  dienTich?: T;
+  nam?: T;
+  tomTat?: T;
+  anh?: T;
+  sanPhamDaDung?: T;
+  baiViet?: T;
+  noiDung?: T;
+  slug?: T;
+  wpId?: T;
+  slugCu?: T;
+  deNghiGo?:
+    | T
+    | {
+        lyDo?: T;
+        dichGoiY?: T;
+        nguoiDeNghi?: T;
+        thoiDiem?: T;
+      };
+  dichKhiGo?: T;
+  tungXuatBan?: T;
+  nguoiDuaVaoThungRac?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

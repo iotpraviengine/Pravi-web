@@ -180,6 +180,14 @@
                         "ten":  "Chuyên mục \u0027Tin Tức\u0027 cũ → trang danh sách tin tức mới (giữ phân loại Cập nhật)",
                         "trangThai":  "da-duyet",
                         "duyetNgay":  "2026-11-19"
+                    },
+                    {
+                        "khoa":  "",
+                        "thucTheCu":  "trang:99",
+                        "tuyen":  "trang-chu",
+                        "ten":  "Trang chủ WordPress → trang chủ bản 'từng cảnh' (spec FR-005, bản duyệt v17); ghi nhận khi quét T071 ngày 20/11",
+                        "trangThai":  "da-duyet",
+                        "duyetNgay":  "2026-11-20"
                     }
                 ]
 }

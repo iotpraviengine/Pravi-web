@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
   robots: choIndex ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: "/trang-chu/skv-logo.png" },
+  other: { "skv:id": "tuyen-co-dinh:trang-chu" }, // định danh cho trình quét URL (kế nhiệm trang:99, quyet-dinh.json)
 };
 
 export const viewport: Viewport = { themeColor: "#0a0c0f", viewportFit: "cover" };

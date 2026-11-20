@@ -8,6 +8,10 @@ export const BO_THEO_LOAI: Partial<Record<LoaiTrang, CollectionSlug>> = {
   "cong-thu": "cong-thu",
   "san-pham": "san-pham",
   "nhom-san-pham": "nhom-san-pham",
+  "bai-viet": "bai-viet",
+  "chuyen-muc": "chuyen-muc",
+  trang: "trang",
+  "cong-trinh": "cong-trinh",
 };
 
 /** Header proxy gắn cho trang sau khi xác thực (không nhận từ trình duyệt — proxy luôn ghi đè). */

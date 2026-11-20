@@ -4,7 +4,8 @@
  *   npm run nhap:wp -- --dump du-lieu/nguon/skv-wp-2026-11-16.sql.gz            # nạp dump vào MariaDB tạm (1 lần)
  *   npm run nhap:wp -- --chi-dem                                                # đếm theo loại, so với báo cáo v2
  *   npm run nhap:wp -- --nhap thuong-hieu,nhom,san-pham[,da-soat,tai-lieu,chuyen-huong] [--gioi-han 20]   # nhập vào Payload
- *   npm run nhap:wp:so-sanh                                                     # (T070) hai lượt nhập có ghi trên bản sao DB
+ *   npm run nhap:wp -- --nhap chuyen-muc,trang,bai-viet,cong-trinh,chuyen-huong-bai,tai-lieu-bai           # Phase 5 (T064–T067)
+ *   npm run nhap:wp:so-sanh -- --nhap <các bước>                                # (T070) chạy các bước HAI lượt, so từng bản ghi
  *
  * Đọc từ bản sao DB WordPress (không gọi vào web đang chạy). Định danh khi nhập lại: wpId. Phần nhập từng loại
  * (thương hiệu, nhóm, sản phẩm, bài, trang, công trình, tài liệu) thêm ở Phase 3–5 (T037–T042, T064–T067).
@@ -93,20 +94,48 @@ if (nhap) {
   if (buoc.includes("da-soat")) await (await import("./thongSoDaSoat")).nhapThongSoDaSoat(payload, tk, ghiDe);
   if (buoc.includes("tai-lieu")) await (await import("./taiLieu")).nhapTaiLieu(payload, wp, tk);
   if (buoc.includes("chuyen-huong")) await (await import("./chuyenHuongSanPham")).nhapChuyenHuongSanPham(payload, tk);
+  // Phase 5 (T064–T067): chuyên mục, trang, bài, công trình, chuyển hướng phạm vi bài, PDF gắn bài.
+  const chayPhase5 = async (t: Record<string, number>) => {
+    if (buoc.includes("chuyen-muc")) await (await import("./trang")).nhapChuyenMuc(payload, wp, t, ghiDe);
+    if (buoc.includes("trang")) await (await import("./trang")).nhapTrang(payload, wp, t, ghiDe);
+    if (buoc.includes("bai-viet")) await (await import("./baiViet")).nhapBaiViet(payload, wp, t, thamSo("--gioi-han") ? Number(thamSo("--gioi-han")) : undefined, ghiDe);
+    if (buoc.includes("cong-trinh")) await (await import("./congTrinh")).nhapCongTrinh(payload, t, ghiDe);
+    if (buoc.includes("chuyen-huong-bai")) await (await import("./chuyenHuongRankMath")).nhapChuyenHuongBai(payload, t);
+    if (buoc.includes("tai-lieu-bai")) await (await import("./taiLieu")).nhapTepBai(payload, t);
+  };
+  if (co("--so-sanh")) {
+    // T070: hai lượt CÓ GHI, so từng bản ghi (bỏ trường thời gian) — lượt hai phải không đổi gì.
+    const { chupBanGhi, soBanGhi } = await import("./soSanh");
+    await chayPhase5(tk);
+    const truoc = await chupBanGhi(payload);
+    const tk2: Record<string, number> = {};
+    await chayPhase5(tk2);
+    const sau = await chupBanGhi(payload);
+    const khac = soBanGhi(truoc, sau);
+    console.log("\n== So sánh hai lượt nhập ==");
+    console.table(tk2);
+    console.log(khac.length ? `KHÁC ${khac.length} bản ghi:\n${khac.slice(0, 30).join("\n")}` : `Không khác bản ghi nào (${Object.values(truoc).reduce((a, m) => a + m.size, 0)} bản ghi).`);
+    tk["so-sanh-khac"] = khac.length;
+  } else await chayPhase5(tk);
+  if (["trang", "bai-viet"].some((b) => buoc.includes(b))) {
+    const { vietBaoCaoHtml, demChuaXuLy } = await import("./baoCaoHtml");
+    console.log(`Báo cáo HTML: ${vietBaoCaoHtml()} — chưa xử lý: ${demChuaXuLy()}`);
+    tk["html-chua-xu-ly"] = demChuaXuLy();
+  }
   await wp.db.end();
   console.log(`\nĐã nhập trong ${Math.round((Date.now() - batDau) / 1000)} giây:`);
   console.table(tk);
   // Có lỗi hoặc xung đột → mã thoát 1 (Codex P3-06).
-  const loi = Object.entries(tk).filter(([k, v]) => /loi|xung-dot/.test(k) && v > 0);
+  const loi = Object.entries(tk).filter(([k, v]) => /loi|xung-dot|so-sanh-khac/.test(k) && v > 0);
   process.exit(loi.length ? 1 : 0);
 }
 
 const dump = thamSo("--dump");
 if (dump) await napDump(path.resolve(GOC, dump));
 if (co("--chi-dem") || dump) await dem();
-if (co("--so-sanh") || thamSo("--uploads")) {
+if ((co("--so-sanh") && !nhap) || thamSo("--uploads")) {
   // Rà soát Codex SKV-23: chế độ chưa làm phải báo lỗi, không được thoát 0 như đã xong.
-  console.error("CHƯA HỖ TRỢ: --so-sanh (T070) và --uploads (T042) làm ở Phase 3–5.");
+  console.error(co("--so-sanh") ? "--so-sanh cần --nhap <các bước Phase 5>." : "CHƯA HỖ TRỢ: --uploads (T042).");
   process.exit(2);
 }
 if (!dump && !co("--chi-dem") && !co("--so-sanh") && !nhap) {

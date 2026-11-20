@@ -20,8 +20,10 @@ function xuLyShortcode(html: string, ghi: GhiChuLamSach): string {
   });
   // [embed]url[/embed] → liên kết
   s = s.replace(/\[embed[^\]]*\]([\s\S]*?)\[\/embed\]/gi, (_m, url: string) => `<p><a href="${url.trim()}">${url.trim()}</a></p>`);
-  // Shortcode còn lại (vc_row, et_pb, contact-form-7, gallery…): bỏ thẻ mở/đóng, giữ nội dung bên trong
-  s = s.replace(/\[\/?([a-z][a-z0-9_-]*)(\s[^\]]*)?\]/gi, (m, ten: string) => {
+  // Shortcode còn lại (vc_row, et_pb, contact-form-7, gallery…): bỏ thẻ mở/đóng, giữ nội dung bên trong. Chỉ nhận đúng
+  // dạng shortcode: tên viết thường, thuộc tính dạng khóa="giá trị" — chữ thường trong ngoặc vuông như "[Fine Grayscale]"
+  // hay "[22bit+]" là văn, giữ nguyên.
+  s = s.replace(/\[\/?([a-z][a-z0-9_-]*)((?:\s+[a-z_][a-z0-9_-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s\]"']+))?)*)\s*\/?\]/g, (m, ten: string) => {
     ghi.shortcodeBo.push(ten.toLowerCase());
     return "";
   });
@@ -56,6 +58,8 @@ export function lamSachHtml(html: string): { html: string; ghi: GhiChuLamSach } 
       },
       img: (tag, attribs) => {
         if (attribs.src && MIEN_NOI_BO.test(attribs.src)) attribs.src = attribs.src.replace(MIEN_NOI_BO, "");
+        // srcset: mỗi ứng viên "url rộng" — đổi luôn tên miền cũ sang tương đối (không tải ảnh từ web cũ).
+        if (attribs.srcset) attribs.srcset = attribs.srcset.replace(/https?:\/\/(www\.)?skv\.lighting(?=\/)/gi, "");
         attribs.loading = "lazy";
         return { tagName: tag, attribs };
       },

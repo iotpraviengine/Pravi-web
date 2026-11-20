@@ -2588,3 +2588,36 @@ a.tile-link:active .tile-media {
     margin-bottom: 0;
   }
 }
+
+/* Nội dung nhập từ WordPress (bài, trang — Phase 5): ảnh, video nhúng, bảng không được tràn ngang trên điện thoại. */
+.prose img,
+.prose video {
+  max-width: 100%;
+  height: auto;
+}
+.prose iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.prose figure {
+  margin-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prose figure img {
+  flex: 1 1 240px;
+  object-fit: cover;
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose {
+  overflow-wrap: anywhere;
+}

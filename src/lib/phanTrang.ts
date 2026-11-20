@@ -15,3 +15,6 @@ export function docSoTrang(giaTri: string | string[] | null | undefined): number
 }
 
 export const tongSoTrang = (tong: number) => Math.max(1, Math.ceil(tong / MOI_TRANG));
+
+/** Tuyến cố định là danh sách phân trang (?trang=N): proxy kiểm số trang qua /api/noi-bo/trang như trang trong bảng Đường dẫn. */
+export const TUYEN_CO_DINH_PHAN_TRANG: readonly string[] = ["tin-tuc", "cong-trinh"];

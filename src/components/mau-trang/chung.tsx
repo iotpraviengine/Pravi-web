@@ -50,3 +50,83 @@ export function TheSanPham({ sp }: { sp: TheSp }) {
     </a>
   );
 }
+
+/* ---------- Bài viết, phân trang (Phase 5) ---------- */
+
+export type TheBai = { id: number | string; tieuDe: string; slug: string; ngayDang?: string | null; tomTat?: string | null; anhDaiDien?: unknown };
+
+/** Ngày dạng 20/11/2026 (múi giờ Việt Nam) — cùng một chuỗi ở máy chủ và mọi máy khách. */
+export function ngayVN(iso?: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
+}
+
+/** Bài đã xuất bản (quyền khách), mới nhất trước. */
+export async function layBaiCongKhai(where: Record<string, unknown>, limit: number, page = 1): Promise<{ docs: TheBai[]; tong: number }> {
+  const payload = await layPayload();
+  const r = await payload.find({
+    collection: "bai-viet",
+    where: where as never,
+    limit,
+    page,
+    sort: ["-ngayDang", "-id"],
+    depth: 1,
+    overrideAccess: false,
+    select: { tieuDe: true, slug: true, ngayDang: true, tomTat: true, anhDaiDien: true },
+  });
+  return { docs: r.docs as unknown as TheBai[], tong: r.totalDocs };
+}
+
+export function TheBaiViet({ bai }: { bai: TheBai }) {
+  const anh = bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null;
+  return (
+    <a className={s.the} href={duongDanChuan(bai.slug)}>
+      <span className={s.theAnh}>{anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}</span>
+      <span className={s.theThan}>
+        <h3>{bai.tieuDe}</h3>
+        {bai.ngayDang ? (
+          <p className={s.theHang}>
+            <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time>
+          </p>
+        ) : null}
+      </span>
+    </a>
+  );
+}
+
+/** Phân trang ?trang=N bằng liên kết thường (chạy khi tắt JavaScript). `goc` là đường dẫn chuẩn của danh sách. */
+export function PhanTrang({ goc, trang, soTrang }: { goc: string; trang: number; soTrang: number }) {
+  if (soTrang <= 1) return null;
+  const lienKet = (k: number) => goc + (k > 1 ? `?trang=${k}` : "");
+  // Danh sách dài: hiện trang đầu, cuối và lân cận trang hiện tại.
+  const hien = Array.from({ length: soTrang }, (_, i) => i + 1).filter((k) => k === 1 || k === soTrang || Math.abs(k - trang) <= 2);
+  return (
+    <nav className={s.phanTrang} aria-label="Phân trang">
+      {trang > 1 ? (
+        <a href={lienKet(trang - 1)} rel="prev">
+          ← Trang trước
+        </a>
+      ) : null}
+      <ol>
+        {hien.map((k, i) => (
+          <li key={k}>
+            {i > 0 && k - hien[i - 1] > 1 ? <span aria-hidden="true">…</span> : null}
+            {k === trang ? (
+              <span aria-current="page">{k}</span>
+            ) : (
+              <a href={lienKet(k)} aria-label={`Trang ${k}`}>
+                {k}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+      {trang < soTrang ? (
+        <a href={lienKet(trang + 1)} rel="next">
+          Trang sau →
+        </a>
+      ) : null}
+    </nav>
+  );
+}

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { BanChupUrl, type BangUrl } from "@/lib/bangUrl";
 import { duongDanChuan, khoaTra, laDangChuan } from "@/lib/chuanHoaUrl";
 import { HEADER_TRANG } from "@/lib/layTrang";
-import { docSoTrang } from "@/lib/phanTrang";
+import { docSoTrang, TUYEN_CO_DINH_PHAN_TRANG } from "@/lib/phanTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
@@ -114,6 +114,11 @@ export async function proxy(request: NextRequest) {
   }
 
   if (laTuyenCoDinhDaDung(khoa)) {
+    // Danh sách cố định (/tin-tuc/, /cong-trinh/): ?trang sai dạng hoặc vượt số trang → 404 thật, kể cả trước khi 301.
+    if (TUYEN_CO_DINH_PHAN_TRANG.includes(khoa)) {
+      const kt = await kiemTrangDich(khoa, url);
+      if (kt !== 200) return trangLoi(kt);
+    }
     if (!laDangChuan(url.pathname)) return NextResponse.redirect(dichVoiQuery(duongDanChuan(khoa), url), 301);
     return NextResponse.next({ request: { headers: boHeaderTrang(request) } });
   }
