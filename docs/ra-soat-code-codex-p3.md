@@ -40,8 +40,12 @@ hàng, PDF qua Caddy). Nghiệm thu qua Caddy: 70 unit, 71 e2e, quét `--pham-vi
 
 ## Quyết định của chủ dự án
 
-- **P3-17** (62–93 tên WordPress chứa cụm số + đơn vị, ví dụ "Đèn Chiếu Logo SKV-TM80 80W"): đang chờ người dùng xác nhận
-  trong phiên này. Danh sách xuất ở `du-lieu/bao-cao/ten-co-thong-so.csv`.
+- **P3-17 — ĐÃ QUYẾT 20/11: GIỮ NGUYÊN TÊN** (người dùng xác nhận trực tiếp). 93/537 tên WordPress chứa cụm số + đơn vị
+  (vd "Máy Phun Khói 1500W", "Đèn chiếu LOGO 50W Outdoor"). Tên là dữ liệu nhận diện sản phẩm — cách sales và khách gọi, và
+  là từ khóa tìm kiếm — nên giữ nguyên ở H1, tiêu đề, JSON-LD, API; URL không đổi. Đây là **ngoại lệ có chủ đích** với
+  nguyên tắc II, rủi ro chấp nhận: tên ghi sai công suất sẽ hiện tới khi được rà. Việc tiếp: kỹ thuật đối chiếu dần từng
+  tên trong `du-lieu/bao-cao/ten-co-thong-so.csv` với tài liệu hãng, tên sai số thì sửa trong CMS (URL giữ nguyên).
+  Codex nghiêng về tên hiển thị đã duyệt; quyết định này nằm ngoài cổng theo yêu cầu.
 
 ## Sự cố trong lúc kiểm
 

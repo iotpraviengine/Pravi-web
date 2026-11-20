@@ -4,7 +4,7 @@
  *
  * Ngoại lệ được giới hạn theo trường:
  * - Tên sản phẩm, tên hãng, tên nhóm, hotline: dữ liệu nhận diện, được xuất hiện ở mọi nơi. Tên sản phẩm WordPress có
- *   cụm "số + đơn vị" (vd "Máy Phun Tuyết 2000W …") được GIỮ theo quyết định người dùng 19/11 (Codex P3-17) và liệt kê ở
+ *   cụm "số + đơn vị" (vd "Máy Phun Tuyết 2000W …") được GIỮ theo quyết định người dùng (xác nhận 20/11, Codex P3-17) và liệt kê ở
  *   du-lieu/bao-cao/ten-co-thong-so.csv để nhân viên sửa dần; giá trị chưa đối chiếu chỉ được miễn khi nằm NGUYÊN trong tên.
  * - Bảng thông số trên trang và `additionalProperty` của JSON-LD: so KHỚP ĐÚNG tập hàng đã đối chiếu (không thừa, không
  *   thiếu) — không dùng so chuỗi con.
