@@ -70,7 +70,7 @@ test.describe("rà soát Codex Phase 3", () => {
     expect(duyet.json.doc.canDuyetVan).toBe(false);
     // SEO cũ có số liệu cũng chặn duyệt.
     expect((await qt("PATCH", `/san-pham/${doc.id}?draft=true`, { seo: { moTa: "Chịu nhiệt -10°C" }, canDuyetVan: false })).status).toBe(400);
-    await qt("PATCH", `/san-pham/${doc.id}?draft=true`, { deletedAt: new Date().toISOString() });
+    expect((await qt("PATCH", `/san-pham/${doc.id}`, { deletedAt: new Date().toISOString() })).status).toBe(200);
   });
 
   test("P3-05: không đổi hãng / đưa vào thùng rác tài liệu đang làm nguồn; không xóa vĩnh viễn", async () => {
@@ -127,7 +127,7 @@ test.describe("rà soát Codex Phase 3", () => {
     // Hãng còn sản phẩm thì không vào thùng rác được.
     expect((await qt("PATCH", `/thuong-hieu/${novastar}`, { deletedAt: new Date().toISOString() })).status).toBe(400);
     // Dọn: bỏ đối chiếu rồi mới đưa tài liệu vào thùng rác được.
-    await qt("PATCH", `/san-pham/${sp.json.doc.id}?draft=true`, { thongSo: [], deletedAt: new Date().toISOString() });
+    expect((await qt("PATCH", `/san-pham/${sp.json.doc.id}`, { thongSo: [], deletedAt: new Date().toISOString() })).status).toBe(200);
   });
 
   test("P3-12: trang sản phẩm đọc được khi tắt JavaScript", async ({ browser }) => {
@@ -191,7 +191,7 @@ test.describe("rà soát Codex Phase 3", () => {
     });
     expect(spNgoai.status).toBe(400);
     // Dọn: bỏ đối chiếu rồi đưa sản phẩm thử vào thùng rác.
-    await qt("PATCH", `/san-pham/${sp.json.doc.id}?draft=true`, { thongSo: [], deletedAt: new Date().toISOString() });
+    expect((await qt("PATCH", `/san-pham/${sp.json.doc.id}`, { thongSo: [], deletedAt: new Date().toISOString() })).status).toBe(200);
   });
 
   test("P3-25: bỏ tên miền hãng mà tài liệu nguồn (chỉ có URL) dựa vào → 400; bỏ tên miền không dùng → được", async () => {
@@ -210,7 +210,7 @@ test.describe("rà soát Codex Phase 3", () => {
     expect(sp.status, JSON.stringify(sp.json)).toBe(201);
     expect((await qt("PATCH", `/thuong-hieu/${idHang}`, { tenMienHang: [{ tenMien: `khong-dung-${duoi}.example` }] })).status).toBe(400);
     expect((await qt("PATCH", `/thuong-hieu/${idHang}`, { tenMienHang: [{ tenMien: `thu-${duoi}.example` }] })).status).toBe(200);
-    await qt("PATCH", `/san-pham/${sp.json.doc.id}?draft=true`, { thongSo: [], deletedAt: new Date().toISOString() });
+    expect((await qt("PATCH", `/san-pham/${sp.json.doc.id}`, { thongSo: [], deletedAt: new Date().toISOString() })).status).toBe(200);
   });
 
   test("P3-19: khách chọn riêng thongSo vẫn nhận đủ hàng hợp lệ", async () => {

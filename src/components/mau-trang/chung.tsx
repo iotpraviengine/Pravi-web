@@ -84,7 +84,8 @@ export function TheBaiViet({ bai }: { bai: TheBai }) {
     <a className={s.the} href={duongDanChuan(bai.slug)}>
       <span className={s.theAnh}>{anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}</span>
       <span className={s.theThan}>
-        <h3>{bai.tieuDe}</h3>
+        {/* Thẻ nằm ngay dưới h1 của trang danh sách → h2 (Codex P5-10). */}
+        <h2>{bai.tieuDe}</h2>
         {bai.ngayDang ? (
           <p className={s.theHang}>
             <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time>

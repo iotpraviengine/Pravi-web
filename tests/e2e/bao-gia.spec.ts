@@ -449,7 +449,9 @@ test.describe("form báo giá", () => {
       truoc = await dsPB();
     }
     expect(truoc.length, "có ít nhất một phiên bản trước các lần sửa").toBeGreaterThan(0);
-    const goc = truoc[truoc.length - 1]; // phiên bản cũ nhất = bản gốc trước mọi lần sửa
+    // Phiên bản ngay TRƯỚC các lần sửa của test. Không dùng bản cũ nhất: Liên hệ giữ tối đa 50 phiên bản, khi đã đầy thì hai
+    // lần sửa dưới đây đẩy bản cũ nhất ra ngoài (Payload dọn từ cũ nhất) và khôi phục sẽ 404.
+    const goc = truoc[0];
     // Khách không thấy người sửa, không đọc được lịch sử.
     expect(JSON.stringify(await (await fetch(`${GOC}/api/globals/lien-he?depth=0`)).json())).not.toContain("nguoiSua");
     expect((await fetch(`${GOC}/api/globals/lien-he/versions`)).status).toBe(403);

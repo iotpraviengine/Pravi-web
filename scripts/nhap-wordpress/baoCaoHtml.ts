@@ -29,25 +29,38 @@ export const BO_CO_QUYET_DINH: Record<string, string> = {
 };
 
 type Dong = { loai: string; wpId: number; slug: string; boCuc: string[]; chuaXuLy: string[]; ghiChu: string[] };
-const ds: Dong[] = [];
+const ds = new Map<string, Dong>();
 
-export function ghiShortcode(loai: string, wpId: number, slug: string, shortcode: string[]) {
+/** `thatBai`: lần mở rộng shortcode không thành (tệp/khối thiếu) — luôn là "chưa xử lý" (Codex P5-04). */
+export function ghiShortcode(loai: string, wpId: number, slug: string, shortcode: string[], thatBai: string[] = [], daBo: string[] = [], tepHong: string[] = []) {
   const ten = [...new Set(shortcode)];
-  if (!ten.length) return;
+  if (!ten.length && !thatBai.length && !daBo.length && !tepHong.length) return;
   const boCuc = ten.filter((x) => BO_CUC.test(x) || DA_CHUYEN.has(x));
   const khac = ten.filter((x) => !BO_CUC.test(x) && !DA_CHUYEN.has(x));
-  ds.push({ loai, wpId, slug, boCuc, chuaXuLy: khac.filter((x) => !BO_CO_QUYET_DINH[x]), ghiChu: khac.filter((x) => BO_CO_QUYET_DINH[x]).map((x) => `${x}: ${BO_CO_QUYET_DINH[x]}`) });
+  // Một dòng mỗi tài liệu (chạy hai lượt T070 thì giữ kết quả lượt sau).
+  ds.set(`${loai}:${wpId}`, {
+    loai,
+    wpId,
+    slug,
+    boCuc,
+    chuaXuLy: [...thatBai, ...khac.filter((x) => !BO_CO_QUYET_DINH[x])],
+    ghiChu: [
+      ...khac.filter((x) => BO_CO_QUYET_DINH[x]).map((x) => `${x}: ${BO_CO_QUYET_DINH[x]}`),
+      ...(daBo.length ? [`Bỏ ${daBo.join(" ")}: attachment không còn trong WordPress (đã xóa trên web cũ, ở đó cũng không hiện)`] : []),
+      ...(tepHong.length ? [`Bỏ ${tepHong.length} tham chiếu tệp 404 sẵn trên web cũ: ${tepHong.join(" ")}`] : []),
+    ],
+  });
 }
 
 export function demChuaXuLy(): number {
-  return ds.filter((d) => d.chuaXuLy.length).length;
+  return [...ds.values()].filter((d) => d.chuaXuLy.length).length;
 }
 
 export function vietBaoCaoHtml(): string {
   const f = path.resolve("du-lieu/bao-cao/html.csv");
   mkdirSync(path.dirname(f), { recursive: true });
   const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-  const dong = ds.map((d) => [d.loai, String(d.wpId), d.slug, d.chuaXuLy.length ? "chua-xu-ly" : "da-xu-ly", d.chuaXuLy.join(" "), d.boCuc.join(" "), d.ghiChu.join(" | ")].map(q).join(","));
+  const dong = [...ds.values()].map((d) => [d.loai, String(d.wpId), d.slug, d.chuaXuLy.length ? "chua-xu-ly" : "da-xu-ly", d.chuaXuLy.join(" "), d.boCuc.join(" "), d.ghiChu.join(" | ")].map(q).join(","));
   writeFileSync(f, `﻿${["loai", "wp_id", "slug", "trang_thai", "shortcode_chua_xu_ly", "shortcode_bo_cuc", "ghi_chu"].join(",")}\n${dong.join("\n")}\n`, "utf8");
   return f;
 }

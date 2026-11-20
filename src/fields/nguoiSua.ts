@@ -1,5 +1,5 @@
 import { sql } from "@payloadcms/db-postgres";
-import type { Field, GlobalAfterChangeHook, GlobalBeforeChangeHook, GlobalBeforeOperationHook, PayloadRequest } from "payload";
+import type { CollectionBeforeChangeHook, Field, GlobalAfterChangeHook, GlobalBeforeChangeHook, GlobalBeforeOperationHook, PayloadRequest } from "payload";
 
 /**
  * Người sửa cuối của một global có phiên bản (Codex P4-08). Phiên bản của Payload chụp lại cả tài liệu, nên trường này đi
@@ -20,6 +20,12 @@ export const truongNguoiSua: Field = {
 };
 
 export const ghiNguoiSua: GlobalBeforeChangeHook = ({ data, req }) => ({ ...data, nguoiSua: req.user?.id ?? null });
+
+/**
+ * Bộ nội dung (bài, chuyên mục, trang, công trình — Codex P5-08): mỗi lần lưu, kể cả KHÔI PHỤC phiên bản (thao tác
+ * restoreVersion của collection có gọi beforeChange), ghi người thực hiện vào tài liệu → phiên bản mang tác giả.
+ */
+export const ghiNguoiSuaBo: CollectionBeforeChangeHook = ({ data, req }) => ({ ...data, nguoiSua: req.user?.id ?? null });
 
 const KHOA = "khoiPhucBoi";
 

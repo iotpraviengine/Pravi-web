@@ -1,8 +1,9 @@
 import type { CollectionConfig, FieldHook } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
 /**
@@ -19,7 +20,7 @@ export const BaiViet: CollectionConfig = {
   labels: { singular: "Bài viết", plural: "Bài viết" },
   admin: { useAsTitle: "tieuDe", group: "Nội dung", defaultColumns: ["tieuDe", "ngayDang", "slug", "_status"] },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
-  versions: { drafts: true },
+  versions: PHIEN_BAN_CO_URL,
   trash: true,
   defaultSort: "-ngayDang",
   fields: [
@@ -49,12 +50,14 @@ export const BaiViet: CollectionConfig = {
         { name: "moTa", label: "Mô tả SEO", type: "textarea" },
       ],
     },
+    truongNguoiSua,
     ...truongDungChung,
   ],
   hooks: {
     ...vd,
     beforeChange: [
       ...vd.beforeChange,
+      ghiNguoiSuaBo,
       ({ data, originalDoc, req }) => {
         // Ngày sửa: bộ nhập đặt theo post_modified của WordPress; sửa trong CMS thì là lúc lưu.
         if (!req.context?.nhapWordPress && originalDoc) data.ngaySua = new Date().toISOString();

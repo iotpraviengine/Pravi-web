@@ -76,7 +76,7 @@ export default async function CongTrinhPage({ searchParams }: Props) {
               <>
                 <span className={s.theAnh}>{anh ? <img src={anh.url!} alt="" loading="lazy" decoding="async" /> : null}</span>
                 <span className={s.theThan}>
-                  <h3>{ct.ten}</h3>
+                  <h2>{ct.ten}</h2>
                   <p className={s.theHang}>{[ct.diaDiem, nhanKhongGian(ct.loaiKhongGian)].filter(Boolean).join(" · ")}</p>
                   <SoLieuCongTrinh ct={ct} />
                 </span>

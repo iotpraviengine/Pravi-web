@@ -133,6 +133,32 @@ export async function nhapNhom(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = fa
 export type TuyChonLuu = { ghiDe?: boolean; capNhat?: (cu: Record<string, unknown>) => Record<string, unknown> | null; tk?: ThongKe };
 const KHONG_GHI_KHI_CAP_NHAT = ["slug", "slugCu", "_status", "trangThai", "wpId"];
 
+/** So giá trị bộ nhập định ghi với giá trị đang lưu (depth 0): rỗng/null/undefined như nhau, bỏ `id` của hàng mảng, ngày so theo thời điểm. */
+const chuanSo = (v: unknown): unknown => {
+  if (v === undefined || v === null || v === "") return null;
+  if (Array.isArray(v)) return v.map(chuanSo);
+  if (typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if ("id" in o && Object.keys(o).length > 1 && ("updatedAt" in o || "createdAt" in o)) return o.id; // quan hệ đã populate
+    const e = Object.entries(o)
+      .filter(([k]) => k !== "id")
+      .map(([k, x]) => [k, chuanSo(x)] as const)
+      .filter(([, x]) => x !== null)
+      .sort(([a], [b]) => a.localeCompare(b));
+    return e.length ? Object.fromEntries(e) : null;
+  }
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v)) {
+    const d = new Date(v);
+    return Number.isNaN(d.getTime()) ? v : d.toISOString();
+  }
+  return v;
+};
+export const giongNhau = (a: unknown, b: unknown) => JSON.stringify(chuanSo(a)) === JSON.stringify(chuanSo(b));
+
+const undefThanhNull = (v: unknown): unknown =>
+  v === undefined ? null : Array.isArray(v) ? v.map(undefThanhNull) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, undefThanhNull(x)])) : v;
+const boUndefined = (o: Record<string, unknown> | null) => (o ? Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) : null);
+
 export type BoCoUrl = "san-pham" | "nhom-san-pham" | "bai-viet" | "chuyen-muc" | "trang" | "cong-trinh";
 
 export async function luuCoUrl(payload: Payload, collection: BoCoUrl, wpId: number, data: Record<string, unknown>, tc: TuyChonLuu = {}) {
@@ -145,11 +171,18 @@ export async function luuCoUrl(payload: Payload, collection: BoCoUrl, wpId: numb
     const dem = (k: string) => {
       if (tc.tk) tc.tk[k] = (tc.tk[k] ?? 0) + 1;
     };
+    if (cu.deletedAt) {
+      // Codex P5-06: mục trong thùng rác là quyết định biên tập — không ghi (update mặc định cũng không thấy nó).
+      dem(`${collection}-bo-qua-thung-rac`);
+      return cu.id;
+    }
     if (cu._status === "draft") {
       dem(`${collection}-bo-qua-ban-nhap`);
       return cu.id;
     }
-    let moi: Record<string, unknown> | null = tc.ghiDe ? { ...data } : (tc.capNhat?.(cu) ?? null);
+    // Codex P5-13: Payload BỎ QUA giá trị undefined khi ghi. --ghi-de là "ghi lại theo nguồn" → undefined thành null (xóa giá
+    // trị cũ khi nguồn không còn); cập nhật một phần → bỏ khóa undefined. Nhờ vậy so sánh khớp đúng điều sẽ được lưu.
+    let moi: Record<string, unknown> | null = tc.ghiDe ? (undefThanhNull({ ...data }) as Record<string, unknown>) : boUndefined(tc.capNhat?.(cu) ?? null);
     if (!moi) {
       dem(`${collection}-giu-nguyen`);
       return cu.id;
@@ -157,6 +190,13 @@ export async function luuCoUrl(payload: Payload, collection: BoCoUrl, wpId: numb
     moi = Object.fromEntries(Object.entries(moi).filter(([k]) => !KHONG_GHI_KHI_CAP_NHAT.includes(k)));
     const thongSoMoi = moi.thongSo as { trangThai?: string }[] | undefined;
     if (thongSoMoi && cu.thongSo?.some((h) => h.trangThai === "da-doi-chieu") && !thongSoMoi.some((h) => h.trangThai === "da-doi-chieu")) delete moi.thongSo;
+    // Codex P5-05: dữ liệu không đổi → không ghi (không tạo phiên bản, không đổi updatedAt).
+    const doi = Object.entries(moi).filter(([k, v]) => !giongNhau(v, cu[k])).map(([k]) => k);
+    if (!doi.length) {
+      dem(`${collection}-khong-doi`);
+      return cu.id;
+    }
+    for (const k of doi) dem(`${collection}-doi-truong-${k}`); // thống kê trường đổi (dò trường không ổn định giữa hai lượt)
     const doc = await payload.update({ collection, id: cu.id, data: { ...moi, _status: cu._status } as never, depth: 0, req, context: { nhapWordPress: true } });
     dem(`${collection}-cap-nhat`);
     return doc.id;

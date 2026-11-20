@@ -22,27 +22,40 @@ npm run quet:url -- --pham-vi bai-viet --goc http://localhost:8080 --moi-truong 
 
 ## Nghiệm thu
 
-- **T070 — hai lượt có ghi:** lượt 2 (`--ghi-de`) so với lượt 1: **không khác bản ghi nào** trong 7.572 bản ghi (chuyên mục,
-  trang, bài, công trình, chuyển hướng, đường dẫn, tài liệu, media; bỏ trường thời gian).
-- **html.csv:** 0 dòng "chưa xử lý". Shortcode Flatsome mang nội dung được chuyển thành HTML trước khi làm sạch
-  (`scripts/nhap-wordpress/shortcode.ts`): `[block]` (khối dùng lại), `[gallery]`/`[ux_gallery]`/`[ux_image]`/`[ux_banner]`/
-  `[ux_image_box]` (ảnh thật), `[ux_video]`/`[embedyt]` (YouTube), `[button]` (liên kết), `[accordion-item]`/`[tab]`/`[title]`
-  (tiêu đề). Bỏ có quyết định: giỏ hàng/thanh toán WooCommerce, contact-form-7 (thay bằng form báo giá), danh sách động
-  của theme (`ux_products`, `blog_posts`, `ux_pages`), đồng hồ đếm ngược, nút mạng xã hội/chia sẻ, logo, menu bên, `[l]`
-  (nằm trong mã Google Tag Manager dán tay). Chữ trong ngoặc vuông như "[Fine Grayscale]" giữ nguyên.
-- **T071 — quét qua Caddy:** phạm vi bài/trang/chuyên mục/công trình/410/alias + tuyến /tin-tuc/, /cong-trinh/, trang chủ:
-  **1.099/1.099 đạt** (định danh `skv:id`, canonical, noindex ở bản thử, 301 một bước, 410). Phạm vi sản phẩm vẫn 883/883.
+- **T070 — hai lượt có ghi:** lượt 2 (`--ghi-de`) so với lượt 1: **không khác bản ghi nào** trong 15.609 mục (lần chạy sau lượt 3 rà soát) — nội dung
+  từng bản ghi (chuyên mục, trang, bài, công trình, chuyển hướng, đường dẫn, tài liệu, media), `updatedAt` và tổng số phiên
+  bản (Codex P5-05: bộ nhập không ghi khi dữ liệu không đổi; làm sạch HTML là phép bất biến — bỏ chữ rác trong iframe).
+- **html.csv:** 0 dòng "chưa xử lý"; mỗi lần mở rộng shortcode thất bại được ghi theo tài liệu và làm lệnh nhập thoát mã 1
+  (Codex P5-04). Shortcode Flatsome mang nội dung được chuyển thành HTML trước khi làm sạch
+  (`scripts/nhap-wordpress/shortcode.ts`): `[block]` (khối dùng lại — chỉ khối đã xuất bản, không mật khẩu), `[gallery]`/
+  `[ux_gallery]`/`[ux_image]`/`[ux_banner]`/`[ux_image_box]` (ảnh thật; thiếu `_wp_attached_file` thì dùng guid),
+  `[ux_video]`/`[embedyt]` (YouTube, cả playlist), `[button]` (liên kết), `[accordion-item]`/`[tab]`/`[title]` (tiêu đề).
+  Bỏ có quyết định: giỏ hàng/thanh toán WooCommerce, contact-form-7 (thay bằng form báo giá), danh sách động của theme
+  (`ux_products`, `blog_posts`, `ux_pages`), đồng hồ đếm ngược, nút mạng xã hội/chia sẻ, logo, menu bên, `[l]` (trong mã
+  Google Tag Manager dán tay), ảnh trỏ attachment đã bị xóa khỏi WordPress (trang 552, bài 7791). Chữ trong ngoặc vuông như
+  "[Fine Grayscale]" giữ nguyên.
+- **Bài/trang có mật khẩu, khối nháp:** không nhập (Codex P5-02/P5-11; so theo số byte vì collation coi " " = ""); dump hiện tại
+  không có mục nào trong danh mục giữ. Nếu dump mới đặt mật khẩu cho một bài/trang đang công khai ở web mới, bộ nhập **dừng
+  trước mọi lần ghi** (mã 1) và in danh sách; quản trị viên gỡ URL theo vòng đời URL rồi nhập lại.
+- **Tài nguyên (Codex P5-03, người dùng duyệt 20/11 "tải đúng tệp được dùng"):** `npx tsx scripts/tai-uploads-tham-chieu.ts`
+  tải 4.581 tệp (506 MB) bài/trang tham chiếu từ skv.lighting vào `du-lieu/uploads` (gồm `ledset-manuals.pdf` và hơn 140
+  PDF của các trang "Tải dữ liệu…"). 36 tệp đã **404 sẵn trên web cũ** (danh sách bền `du-lieu/nguon/tep-404-web-cu.json`, báo cáo `du-lieu/bao-cao/tai-uploads.csv`) → bộ nhập bỏ
+  tham chiếu (`tepHong.ts`: 36 ảnh trong 26 tài liệu, 1 liên kết giữ chữ, 2 ảnh đại diện không gắn), ghi trong html.csv.
+- **T071 — quét qua Caddy:** `--pham-vi bai-viet --kiem-tuyen-co-dinh --kiem-tai-nguyen` (GET mọi ảnh/PDF trong nội dung
+  bài/trang): **1.099/1.099 đạt** (định danh `skv:id`, canonical, noindex ở bản thử, 301 một bước, 410, tài nguyên 200).
+  Phạm vi sản phẩm vẫn 883/883.
+
+## Quyết định của người dùng (20/11)
+
+- **4 bài "Cập nhật"** (`hieu-ung-tuyet-bay-va-den-laser…`, `huong-dan-cach-ve-sinh-man-hinh-led-don-tet`,
+  `may-phun-tuyet-noel…`, `man-hinh-led-gob-nang-cap-do-ben…`): chưa có bản đã sửa → **giữ tạm bản WordPress**, nhân viên
+  sửa trong CMS. Nghiệm thu T065 tính theo quyết định này (Codex P5-07).
+- **Trang chủ kế nhiệm `trang:99`** bằng trang chủ bản "từng cảnh" (FR-005): **xác nhận** (quyet-dinh.json, 20/11).
+- **T067:** `ledset-manuals.pdf` phục vụ như tệp thường ở đúng đường dẫn cũ (không thuộc 53 TaiLieu catalog sản phẩm).
 
 ## Việc còn mở
 
-1. **4 bài "Cập nhật"** (`hieu-ung-tuyet-bay-va-den-laser…`, `huong-dan-cach-ve-sinh-man-hinh-led-don-tet`,
-   `may-phun-tuyet-noel…`, `man-hinh-led-gob-nang-cap-do-ben…`): báo cáo dọn dẹp chỉ đánh dấu cần cập nhật, **chưa có bản đã
-   sửa** → đã nhập bản WordPress; nhân viên sửa trong CMS.
-2. **PDF gắn bài (T067):** chỉ một bài (`/phan-mem-ledset/`) có liên kết PDF (`ledset-manuals.pdf`) và tệp này **không thuộc
-   53 PDF** giữ lại (53 tệp là catalog sản phẩm, đã gắn sản phẩm ở T042) → không gắn được tài liệu nào. Liên kết sẽ chạy khi
-   chép toàn bộ thư mục uploads (~5 GB, chưa duyệt tải); nếu không chép thì cần thêm tệp này vào danh sách giữ.
-3. **Trang chủ kế nhiệm `trang:99`:** ghi vào `scripts/danh-muc-url/quyet-dinh.json` ngày 20/11 theo FR-005 (trang chủ bản
-   "từng cảnh" đã duyệt) để trình quét đối chiếu đúng — cần người dùng xác nhận.
-4. **Ảnh bài/trang** trỏ `/wp-content/uploads/…`: trên máy thử chưa có tệp (chỉ có 53 PDF) nên ảnh 404 tới khi chép uploads.
-5. **Dump 16/11** chưa có thay đổi đợt dọn 2 trên web thật (17/11, `don-dep-web\dot2*`): cần dump mới khi chốt nhập thật
+1. **Ảnh sản phẩm** (thẻ "Sản phẩm liên quan", trang sản phẩm) vẫn trỏ thư mục uploads đầy đủ (~5 GB, chưa duyệt tải) —
+   kiểm ở phạm vi sản phẩm khi chép uploads lúc triển khai.
+2. **Dump 16/11** chưa có thay đổi đợt dọn 2 trên web thật (17/11, `don-dep-web\dot2*`): cần dump mới khi chốt nhập thật
    (đã ghi ở việc "đối chiếu Skylight").

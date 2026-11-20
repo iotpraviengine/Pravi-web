@@ -2,7 +2,7 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
-import { vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 import { soLieuTrongVan } from "../lib/phatHienSoLieu";
 import { thongSoHopLe } from "../lib/nguonHopLe";
@@ -53,7 +53,7 @@ export const SanPham: CollectionConfig = {
   labels: { singular: "Sản phẩm", plural: "Sản phẩm" },
   admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "thuongHieu", "trangThai", "_status"] },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
-  versions: { drafts: true },
+  versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
     { name: "ten", label: "Tên sản phẩm", type: "text", required: true },

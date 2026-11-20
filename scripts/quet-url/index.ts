@@ -1,6 +1,6 @@
 /**
  * Quét danh mục URL cũ (T029) — contracts/duong-dan.md "Bảo đảm".
- *   npm run quet:url -- --danh-sach du-lieu/url-cu.csv --goc http://localhost:8080 --moi-truong thu [--kiem-tuyen-co-dinh] [--chi giu,go]
+ *   npm run quet:url -- --danh-sach du-lieu/url-cu.csv --goc http://localhost:8080 --moi-truong thu [--kiem-tuyen-co-dinh] [--kiem-tai-nguyen] [--chi giu,go]
  *     [--pham-vi san-pham]   (chỉ phần sản phẩm + nhóm + PDF + đường dẫn trỏ về chúng — T047)
  *     [--pham-vi bai-viet]   (bài, chuyên mục, trang, công trình, tuyến /tin-tuc/ /cong-trinh/ và trang chủ, bài 410,
  *                             đường dẫn không thực thể trỏ về chúng — T071)
@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
+import { trichTaiNguyen } from "../../src/lib/taiNguyenHtml";
 import { laTuyenDanhRieng } from "../../src/lib/tuyenDanhRieng";
 
 const thamSo = (ten: string, macDinh?: string) => {
@@ -22,6 +23,30 @@ const GOC = thamSo("--goc", "http://localhost:8080")!.replace(/\/$/, "");
 const MOI_TRUONG = thamSo("--moi-truong", "thu") as "thu" | "chinh";
 const CHI = thamSo("--chi")?.split(",");
 const KIEM_TUYEN = process.argv.includes("--kiem-tuyen-co-dinh");
+// Codex P5-03: GET mọi ảnh/PDF /wp-content/uploads/ mà trang được giữ tham chiếu (src/href) — trang 200 mà tài nguyên 404 là lỗi.
+const KIEM_TAI_NGUYEN = process.argv.includes("--kiem-tai-nguyen");
+const maTaiNguyen = new Map<string, number>();
+const hongTheSp = new Set<string>();
+async function maCua(d: string): Promise<number> {
+  if (!maTaiNguyen.has(d)) {
+    const r = await fetch(GOC + encodeURI(d), { method: "HEAD", redirect: "manual" }).catch(() => null);
+    maTaiNguyen.set(d, r?.status ?? 0);
+  }
+  return maTaiNguyen.get(d)!;
+}
+/**
+ * Nội dung bài/trang (mọi <article>) là phạm vi lỗi; phần ngoài <article> (thẻ "Sản phẩm liên quan" — dữ liệu sản phẩm, thuộc
+ * thư mục uploads đầy đủ chưa duyệt tải) chỉ ĐẾM riêng để báo cáo (Codex P5-17). Trích bằng src/lib/taiNguyenHtml.ts — cùng
+ * quy tắc với trình tải và bộ nhập (src, href, srcset, poster, data-src, URL tuyệt đối, bỏ query/fragment).
+ */
+async function kiemTaiNguyen(trangHtml: string): Promise<string[]> {
+  const bai = [...trangHtml.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]).join("\n");
+  const ngoai = trangHtml.replace(/<article[\s\S]*?<\/article>/g, "");
+  const hong: string[] = [];
+  for (const d of trichTaiNguyen(bai)) if ((await maCua(d)) !== 200) hong.push(d);
+  for (const d of trichTaiNguyen(ngoai)) if ((await maCua(d)) !== 200) hongTheSp.add(d);
+  return hong;
+}
 
 function docCsv(file: string): Record<string, string>[] {
   const t = readFileSync(file, "utf8").replace(/^﻿/, "");
@@ -95,6 +120,10 @@ for (const d of ds) {
       const noindex = /noindex/i.test(thuocTinh(r.html, "robots") ?? "") || /noindex/i.test(r.robots);
       if (MOI_TRUONG === "thu" && !noindex) loi.push("thiếu noindex ở môi trường thử");
       if (MOI_TRUONG === "chinh" && noindex) loi.push("còn noindex");
+      if (KIEM_TAI_NGUYEN) {
+        const hong = await kiemTaiNguyen(r.html);
+        if (hong.length) loi.push(`tài nguyên hỏng ${hong.length}: ${hong.slice(0, 3).join(" ")}${hong.length > 3 ? " …" : ""}`);
+      }
     }
   } else if (d.phan_loai === "go" || d.phan_loai === "gop") {
     mong = `301 ${d.den}`;
@@ -142,5 +171,6 @@ const csv = (s: string | number) => `"${String(s).replace(/"/g, '""')}"`;
 writeFileSync("du-lieu/bao-cao/quet-url.csv", "﻿" + ["url,mong,ma,den,loi", ...kq.map((k) => [k.url, k.mong, k.ma, k.den, k.loi].map(csv).join(","))].join("\n"));
 const hong = kq.filter((k) => k.loi);
 console.log(`\nĐã quét ${kq.length} URL (${MOI_TRUONG}). Đạt ${kq.length - hong.length} · Lỗi ${hong.length}. Chi tiết: du-lieu/bao-cao/quet-url.csv`);
+if (KIEM_TAI_NGUYEN) console.log(`Tài nguyên ngoài nội dung bài (thẻ sản phẩm liên quan — dữ liệu sản phẩm, chờ chép uploads đầy đủ): ${hongTheSp.size} tệp chưa có (không tính lỗi).`);
 for (const h of hong.slice(0, 15)) console.log(`  ✗ ${h.url} — mong ${h.mong}: ${h.loi}`);
 process.exit(hong.length ? 1 : 0);

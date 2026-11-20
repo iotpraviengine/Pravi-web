@@ -166,7 +166,9 @@
   min-width: 0;
 }
 .the:hover h3,
-.the:focus-visible h3 {
+.the:focus-visible h3,
+.the:hover h2,
+.the:focus-visible h2 {
   text-decoration: underline;
 }
 .theAnh {
@@ -185,7 +187,8 @@
 .theThan {
   padding: 12px 14px 16px;
 }
-.theThan h3 {
+.theThan h3,
+.theThan h2 {
   font-size: var(--step-small);
   font-weight: 600;
   line-height: 1.3;

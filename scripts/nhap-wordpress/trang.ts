@@ -10,6 +10,8 @@ import type { Payload } from "payload";
 import { lamSachHtml } from "./lamSachHtml";
 import { ghiShortcode } from "./baoCaoHtml";
 import { MoRongShortcode } from "./shortcode";
+import { boTepHong } from "./tepHong";
+import { baoNoiDungCoMatKhau, layWpIdCoMatKhau } from "./baiViet";
 import { coKyTuNgoaiAscii, docDanhMucUrl, luuCoUrl, seoSach, type ThongKe } from "./sanPham";
 import { layMeta, truyVan, type Wp } from "./wp";
 
@@ -50,8 +52,10 @@ export async function nhapTrang(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = f
   const giu = docDanhMucUrl();
   const trang = await truyVan<{ ID: number; post_title: string; post_content: string }>(
     wp,
-    "SELECT ID, post_title, post_content FROM {p}posts WHERE post_type='page' AND post_status='publish' ORDER BY ID",
+    "SELECT ID, post_title, post_content FROM {p}posts WHERE post_type='page' AND post_status='publish' AND OCTET_LENGTH(post_password)=0 ORDER BY ID",
   );
+  // Codex P5-02/P5-11: trang có mật khẩu không công khai (so theo byte); bản đã công khai bị chặn trước ở index.ts.
+  baoNoiDungCoMatKhau("trang", await layWpIdCoMatKhau(wp, "trang"), tk);
   const meta = await layMeta(
     wp,
     trang.map((t) => t.ID),
@@ -65,8 +69,11 @@ export async function nhapTrang(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = f
       tk["trang-bo-qua"] = (tk["trang-bo-qua"] ?? 0) + 1; // không có trong danh mục, hoặc trang chủ (tuyến cố định)
       continue;
     }
-    const sach = lamSachHtml(mr.moRong(t.post_content ?? ""));
-    ghiShortcode("trang", t.ID, dong.khoa, sach.ghi.shortcodeBo);
+    const mo = mr.moRongCoGhi(t.post_content ?? "");
+    const lam = lamSachHtml(mo.html);
+    const hong = boTepHong(lam.html); // Codex P5-03: tham chiếu tệp đã 404 sẵn trên web cũ
+    const sach = { ...lam, html: hong.html };
+    ghiShortcode("trang", t.ID, dong.khoa, sach.ghi.shortcodeBo, mo.thatBai, mo.daBo, hong.daBo);
     const data = {
       tieuDe: giaiMaHtml(t.post_title),
       noiDung: sach.html,

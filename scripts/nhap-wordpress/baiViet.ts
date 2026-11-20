@@ -13,6 +13,7 @@ import type { Payload } from "payload";
 
 import { ghiShortcode } from "./baoCaoHtml";
 import { MoRongShortcode } from "./shortcode";
+import { boTepHong, tepHongTrenWebCu } from "./tepHong";
 import { lamSachHtml } from "./lamSachHtml";
 import { coKyTuNgoaiAscii, docDanhMucUrl, layMedia, luuCoUrl, seoSach, type ThongKe } from "./sanPham";
 import { layMeta, truyVan, type Wp } from "./wp";
@@ -70,12 +71,58 @@ export function sanPhamTrongBai(html: string, tra: (khoa: string) => number | un
   return [...ids];
 }
 
+/** Mục danh mục giữ mà WordPress đặt mật khẩu: không nhập, đếm `*-giu-lai-co-mat-khau` (mã thoát 1, cần quyết định). */
+export function baoNoiDungCoMatKhau(bo: "bai-viet" | "trang", wpIds: number[], tk: ThongKe) {
+  for (const id of wpIds) {
+    console.error(`  ! ${bo} wpId ${id} có mật khẩu trên WordPress — không nhập (cần quyết định)`);
+    tk[`${bo}-giu-lai-co-mat-khau`] = (tk[`${bo}-giu-lai-co-mat-khau`] ?? 0) + 1;
+  }
+}
+
+/** wpId (thuộc danh mục giữ) của bài/trang `publish` mà WordPress đặt mật khẩu — so theo số byte (collation coi " " = ""). */
+export async function layWpIdCoMatKhau(wp: Wp, bo: "bai-viet" | "trang"): Promise<number[]> {
+  const giu = docDanhMucUrl();
+  const loai = bo === "bai-viet" ? "post" : "page";
+  const r = await truyVan<{ ID: number }>(wp, `SELECT ID FROM {p}posts WHERE post_type='${loai}' AND post_status='publish' AND OCTET_LENGTH(post_password)>0`);
+  return r.map((x) => x.ID).filter((id) => giu.has(`${bo}:${id}`));
+}
+
+/**
+ * Codex P5-11 (lượt 3): kiểm TRƯỚC mọi lần ghi. Nếu một mục WordPress vừa đặt mật khẩu đang có bản ĐÃ XUẤT BẢN (chưa vào thùng
+ * rác) trên web mới → dừng cả lượt nhập (mã thoát 1) và in danh sách. Bộ nhập không tự gỡ: quản trị viên gỡ theo vòng đời URL
+ * (chọn trang đích hoặc 410) rồi mới nhập lại. Bản nháp không công khai nên chỉ cảnh báo.
+ */
+export async function chanNeuCoMatKhauDaCongKhai(payload: Payload, wp: Wp, bos: ("bai-viet" | "trang")[]) {
+  const loi: string[] = [];
+  for (const bo of bos) {
+    const ids = await layWpIdCoMatKhau(wp, bo);
+    if (!ids.length) continue;
+    const cu = await payload.find({
+      collection: bo,
+      where: { and: [{ wpId: { in: ids } }, { _status: { equals: "published" } }] },
+      limit: 0,
+      pagination: false,
+      depth: 0,
+      overrideAccess: true,
+      select: { wpId: true, slug: true },
+    });
+    for (const d of cu.docs as unknown as { wpId: number; slug: string }[]) loi.push(`${bo} wpId ${d.wpId} (/${d.slug}/)`);
+  }
+  if (!loi.length) return;
+  console.error(`DỪNG trước khi ghi: ${loi.length} mục WordPress đã đặt mật khẩu nhưng ĐANG CÔNG KHAI trên web mới:`);
+  for (const l of loi) console.error(`  ✗ ${l}`);
+  console.error("Quản trị viên gỡ các URL này theo vòng đời URL (chọn trang đích hoặc 410) rồi chạy lại bộ nhập.");
+  process.exit(1);
+}
+
 export async function nhapBaiViet(payload: Payload, wp: Wp, tk: ThongKe, gioiHan?: number, ghiDe = false) {
   const giu = docDanhMucUrl();
   const bai = await truyVan<{ ID: number; post_title: string; post_content: string; post_excerpt: string; post_date: string; post_date_gmt: string; post_modified: string; post_modified_gmt: string }>(
     wp,
-    "SELECT ID, post_title, post_content, post_excerpt, CAST(post_date AS CHAR) post_date, CAST(post_date_gmt AS CHAR) post_date_gmt, CAST(post_modified AS CHAR) post_modified, CAST(post_modified_gmt AS CHAR) post_modified_gmt FROM {p}posts WHERE post_type='post' AND post_status='publish' ORDER BY ID",
+    "SELECT ID, post_title, post_content, post_excerpt, CAST(post_date AS CHAR) post_date, CAST(post_date_gmt AS CHAR) post_date_gmt, CAST(post_modified AS CHAR) post_modified, CAST(post_modified_gmt AS CHAR) post_modified_gmt FROM {p}posts WHERE post_type='post' AND post_status='publish' AND OCTET_LENGTH(post_password)=0 ORDER BY ID",
   );
+  // Codex P5-02/P5-11: bài có mật khẩu KHÔNG được công khai (bản đã công khai bị chặn trước ở index.ts).
+  baoNoiDungCoMatKhau("bai-viet", await layWpIdCoMatKhau(wp, "bai-viet"), tk);
   const chon = bai.filter((b) => giu.has(`bai-viet:${b.ID}`)).slice(0, gioiHan ?? Infinity);
   tk["bai-viet-bo-qua"] = bai.length - bai.filter((b) => giu.has(`bai-viet:${b.ID}`)).length;
   const ids = chon.map((b) => b.ID);
@@ -109,14 +156,19 @@ export async function nhapBaiViet(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
   for (const b of chon) {
     const dong = giu.get(`bai-viet:${b.ID}`)!;
     const tieuDe = giaiMaHtml(b.post_title);
-    const sach = lamSachHtml(mr.moRong(b.post_content ?? ""));
-    ghiShortcode("bai-viet", b.ID, dong.khoa, sach.ghi.shortcodeBo);
+    const mo = mr.moRongCoGhi(b.post_content ?? "");
+    const lam = lamSachHtml(mo.html);
+    const hong = boTepHong(lam.html); // Codex P5-03: tham chiếu tệp đã 404 sẵn trên web cũ
+    const sach = { ...lam, html: hong.html };
+    ghiShortcode("bai-viet", b.ID, dong.khoa, sach.ghi.shortcodeBo, mo.thatBai, mo.daBo, hong.daBo);
     const m = meta.get(b.ID);
     const anhId = Number(m?.get("_thumbnail_id"));
-    const tep = anhId > 0 ? metaAnh.get(anhId)?.get("_wp_attached_file") : undefined;
+    const tepGoc = anhId > 0 ? metaAnh.get(anhId)?.get("_wp_attached_file") : undefined;
+    // Ảnh đại diện đã 404 sẵn trên web cũ → không gắn (Codex P5-03).
+    const tep = tepGoc && !tepHongTrenWebCu().has(`/wp-content/uploads/${tepGoc.replace(/^\/+/, "")}`) ? tepGoc : undefined;
     const anhDaiDien = tep
       ? await layMedia(payload, cacheMedia, { id: anhId, file: tep, alt: metaAnh.get(anhId)?.get("_wp_attachment_image_alt") ?? "", tieuDe: tieuDeAnh.get(anhId) ?? "", tenSp: tieuDe }, false)
-      : undefined;
+      : null; // null (không phải undefined) để bỏ được ảnh đại diện cũ khi nhập lại
     const data = {
       tieuDe,
       ngayDang: ngayWp(b.post_date_gmt, b.post_date) ?? new Date().toISOString(),

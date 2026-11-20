@@ -18,7 +18,8 @@ export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tie
   const r = await layBaiCongKhai(chuyenMuc !== undefined ? { chuyenMuc: { in: [chuyenMuc] } } : {}, MOI_TRANG, trang);
   const soTrang = tongSoTrang(r.tong);
   if (trang < 1 || trang > soTrang) notFound();
-  const url = absolute(goc);
+  // URL của CHÍNH trang danh sách này (kể cả ?trang=N) — cùng quy tắc với canonical và liên kết phân trang (Codex P5-09).
+  const url = absolute(goc) + (trang > 1 ? `?trang=${trang}` : "");
   return (
     <main className="container">
       <JsonLd

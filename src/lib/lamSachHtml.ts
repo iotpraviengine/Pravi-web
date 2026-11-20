@@ -11,7 +11,8 @@ export type GhiChuLamSach = { shortcodeBo: string[]; lienKetNoiBo: number };
 const MIEN_NOI_BO = /^https?:\/\/(www\.)?skv\.lighting(?=\/|$)/i;
 const NHUNG_CHO_PHEP = /^(https?:)?\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com|www\.google\.com\/maps)\//i;
 
-function xuLyShortcode(html: string, ghi: GhiChuLamSach): string {
+/** Shortcode WordPress — CHỈ dùng khi nhập từ WordPress (lamSachHtmlNhap), không dùng khi lưu/dựng trang (Codex P5-12). */
+export function xuLyShortcodeWp(html: string, ghi: GhiChuLamSach): string {
   // [caption ...]<img ...> Chú thích[/caption] → <figure><img><figcaption>
   let s = html.replace(/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/gi, (_m, ben: string) => {
     const anh = ben.match(/<img[^>]*>/i)?.[0] ?? "";
@@ -30,9 +31,24 @@ function xuLyShortcode(html: string, ghi: GhiChuLamSach): string {
   return s;
 }
 
+/**
+ * Làm sạch HTML khi LƯU và khi DỰNG trang: không nhận diện shortcode (nội dung đã lưu là HTML; chữ "[xyz]" — kể cả đến từ
+ * thực thể &#91;xyz&#93; đã giải mã ở lần trước — là văn và giữ nguyên). Phép bất biến: làm sạch lần hai không đổi gì.
+ */
 export function lamSachHtml(html: string): { html: string; ghi: GhiChuLamSach } {
+  return lamSachTrong(html ?? "", { shortcodeBo: [], lienKetNoiBo: 0 });
+}
+
+/** Làm sạch HTML NHẬP từ WordPress: xử lý shortcode trên bản gốc (một lần) rồi làm sạch như khi lưu. */
+export function lamSachHtmlNhap(html: string): { html: string; ghi: GhiChuLamSach } {
   const ghi: GhiChuLamSach = { shortcodeBo: [], lienKetNoiBo: 0 };
-  const truoc = xuLyShortcode(html ?? "", ghi);
+  return lamSachTrong(xuLyShortcodeWp(html ?? "", ghi), ghi);
+}
+
+function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: GhiChuLamSach } {
+  // Nội dung BÊN TRONG iframe (vd span bookmark của TinyMCE) không bao giờ hiển thị và bị escape thêm một lớp mỗi lần làm
+  // sạch (&lt; → &amp;lt; → &amp;amp;lt;…) — bỏ hẳn để làm sạch là phép bất biến (Codex P5-05: lưu lại không đổi nội dung).
+  const truoc = nguon.replace(/(<iframe\b[^>]*>)[\s\S]*?(<\/iframe>)/gi, "$1$2");
   const sach = sanitizeHtml(truoc, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "figure", "figcaption", "iframe", "h1", "h2", "video", "source"]),
     allowedAttributes: {

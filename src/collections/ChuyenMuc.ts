@@ -1,8 +1,9 @@
 import type { CollectionConfig } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 
 /**
  * Chuyên mục bài viết (T060). data-model.md: ChuyenMuc.slug, ChuyenMuc.wpId, ChuyenMuc.dichKhiGo, ChuyenMuc.deNghiGo.
@@ -15,7 +16,7 @@ export const ChuyenMuc: CollectionConfig = {
   labels: { singular: "Chuyên mục", plural: "Chuyên mục" },
   admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "slug", "_status"] },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
-  versions: { drafts: true },
+  versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
     { name: "ten", label: "Tên chuyên mục", type: "text", required: true },
@@ -30,7 +31,8 @@ export const ChuyenMuc: CollectionConfig = {
         { name: "moTa", label: "Mô tả SEO", type: "textarea" },
       ],
     },
+    truongNguoiSua,
     ...truongDungChung,
   ],
-  hooks: vd,
+  hooks: { ...vd, beforeChange: [...vd.beforeChange, ghiNguoiSuaBo] },
 };

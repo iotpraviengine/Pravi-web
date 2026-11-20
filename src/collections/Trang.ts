@@ -1,8 +1,9 @@
 import type { CollectionConfig, Field, FieldHook } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
 /**
@@ -31,7 +32,7 @@ export const Trang: CollectionConfig = {
   labels: { singular: "Trang", plural: "Trang" },
   admin: { useAsTitle: "tieuDe", group: "Nội dung", defaultColumns: ["tieuDe", "slug", "_status"] },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
-  versions: { drafts: true },
+  versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
     { name: "tieuDe", label: "Tiêu đề", type: "text", required: true },
@@ -45,7 +46,8 @@ export const Trang: CollectionConfig = {
         { name: "moTa", label: "Mô tả SEO", type: "textarea" },
       ],
     },
+    truongNguoiSua,
     ...truong,
   ],
-  hooks: vd,
+  hooks: { ...vd, beforeChange: [...vd.beforeChange, ghiNguoiSuaBo] },
 };

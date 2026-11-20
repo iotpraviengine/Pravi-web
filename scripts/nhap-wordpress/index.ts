@@ -87,6 +87,9 @@ if (nhap) {
   const tk: Record<string, number> = {};
   const buoc = nhap.split(",");
   const batDau = Date.now();
+  // Codex P5-11: mục WordPress vừa đặt mật khẩu mà đang công khai ở web mới → dừng TRƯỚC mọi lần ghi.
+  const boNoiDung = (["trang", "bai-viet"] as const).filter((b) => buoc.includes(b));
+  if (boNoiDung.length) await (await import("./baiViet")).chanNeuCoMatKhauDaCongKhai(payload, wp, [...boNoiDung]);
   if (buoc.includes("thuong-hieu")) await sp.nhapThuongHieu(payload, wp, tk, co("--ghi-de"));
   const ghiDe = co("--ghi-de"); // ghi lại nội dung đã có từ WordPress (vẫn giữ slug, xuất bản, tình trạng) — Codex P3-07
   if (buoc.includes("nhom")) await sp.nhapNhom(payload, wp, tk, ghiDe);
@@ -126,7 +129,7 @@ if (nhap) {
   console.log(`\nĐã nhập trong ${Math.round((Date.now() - batDau) / 1000)} giây:`);
   console.table(tk);
   // Có lỗi hoặc xung đột → mã thoát 1 (Codex P3-06).
-  const loi = Object.entries(tk).filter(([k, v]) => /loi|xung-dot|so-sanh-khac/.test(k) && v > 0);
+  const loi = Object.entries(tk).filter(([k, v]) => /loi|xung-dot|so-sanh-khac|chua-xu-ly|giu-lai-co-mat-khau|co-mat-khau-da-cong-khai/.test(k) && v > 0);
   process.exit(loi.length ? 1 : 0);
 }
 

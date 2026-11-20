@@ -1,8 +1,9 @@
 import type { CollectionConfig, Field, FieldHook, TextFieldSingleValidation } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
 /**
@@ -47,7 +48,7 @@ export const CongTrinh: CollectionConfig = {
   labels: { singular: "Công trình", plural: "Công trình" },
   admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "loaiKhongGian", "nam", "baiViet", "_status"] },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
-  versions: { drafts: true },
+  versions: PHIEN_BAN_CO_URL,
   trash: true,
   defaultSort: "-ngay",
   fields: [
@@ -76,7 +77,8 @@ export const CongTrinh: CollectionConfig = {
       admin: { rows: 12, condition: (_d, s) => !coBai(s) },
       hooks: { beforeChange: [lamSach] },
     },
+    truongNguoiSua,
     ...truong,
   ],
-  hooks: vd,
+  hooks: { ...vd, beforeChange: [...vd.beforeChange, ghiNguoiSuaBo] },
 };

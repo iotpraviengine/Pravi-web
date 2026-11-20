@@ -408,6 +408,10 @@ export interface BaiViet {
     moTa?: string | null;
   };
   /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
+  /**
    * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
@@ -453,6 +457,10 @@ export interface ChuyenMuc {
     moTa?: string | null;
   };
   /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
+  /**
    * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
@@ -496,6 +504,10 @@ export interface Trang {
     tieuDe?: string | null;
     moTa?: string | null;
   };
+  /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
   /**
    * Trang con ghi đủ đường dẫn, ví dụ ve-skv-lighting/tuyen-dung. Chữ thường không dấu, số, gạch ngang; tầng ngăn bằng /.
    */
@@ -570,6 +582,10 @@ export interface CongTrinh {
    */
   baiViet?: (number | null) | BaiViet;
   noiDung?: string | null;
+  /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
   /**
    * Chỉ cần khi công trình KHÔNG gắn bài dự án (khi đó công trình có trang riêng ở đường dẫn này).
    */
@@ -1040,6 +1056,7 @@ export interface BaiVietSelect<T extends boolean = true> {
         tieuDe?: T;
         moTa?: T;
       };
+  nguoiSua?: T;
   slug?: T;
   wpId?: T;
   slugCu?: T;
@@ -1073,6 +1090,7 @@ export interface ChuyenMucSelect<T extends boolean = true> {
         tieuDe?: T;
         moTa?: T;
       };
+  nguoiSua?: T;
   slug?: T;
   wpId?: T;
   slugCu?: T;
@@ -1105,6 +1123,7 @@ export interface TrangSelect<T extends boolean = true> {
         tieuDe?: T;
         moTa?: T;
       };
+  nguoiSua?: T;
   slug?: T;
   wpId?: T;
   slugCu?: T;
@@ -1141,6 +1160,7 @@ export interface CongTrinhSelect<T extends boolean = true> {
   sanPhamDaDung?: T;
   baiViet?: T;
   noiDung?: T;
+  nguoiSua?: T;
   slug?: T;
   wpId?: T;
   slugCu?: T;

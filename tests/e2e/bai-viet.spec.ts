@@ -3,9 +3,63 @@
  * đường dẫn cũ; /tin-tuc/ và /cong-trinh/; chuyển hướng Rank Math một bước; 410; shortcode Flatsome không mất nội dung;
  * nội dung đọc được khi tắt JavaScript. Dữ liệu: bộ nhập WordPress (npm run nhap:wp -- --nhap chuyen-muc,trang,bai-viet,…).
  */
+import nextEnv from "@next/env";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
+nextEnv.loadEnvConfig(process.cwd());
+const GOC = process.env.E2E_BASE_URL ?? "http://localhost:8080";
+const CHO_SUA_CMS = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(GOC) && Boolean(process.env.FIXTURE_ADMIN_EMAIL);
 const BAI_CO_SP = "/den-chieu-logo-giai-phap-moi-nang-tam-thuong-hieu-uu-viet-hien-dai/";
+
+async function dangNhap(email?: string, password?: string) {
+  const r = await fetch(`${GOC}/api/nguoi-dung/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password }) });
+  const j = (await r.json()) as { token: string; user: { id: number } };
+  return { token: j.token, id: j.user.id };
+}
+
+test("P5-08: hai nhân viên sửa cùng bài → mỗi phiên bản ghi đúng người; khôi phục ghi người khôi phục; khách không thấy", async ({}, ti) => {
+  test.skip(ti.project.name !== "may-tinh" || !CHO_SUA_CMS, "Sửa CMS — chạy một lần, chỉ trên bản thử của máy");
+  const qt = await dangNhap(process.env.FIXTURE_ADMIN_EMAIL, process.env.FIXTURE_ADMIN_PASSWORD);
+  const bt = await dangNhap(process.env.FIXTURE_BIEN_TAP_EMAIL, process.env.FIXTURE_BIEN_TAP_PASSWORD);
+  const h = (tk: string) => ({ "content-type": "application/json", authorization: `JWT ${tk}` });
+  // Codex P5-16: bài THỬ riêng (bản nháp, không có URL công khai) — không đụng bài đã nhập từ WordPress. Cuối test đưa vào thùng rác.
+  const tao = await fetch(`${GOC}/api/bai-viet?draft=true`, {
+    method: "POST",
+    headers: h(qt.token),
+    body: JSON.stringify({ tieuDe: "Bài thử e2e tác giả", slug: `e2e-tac-gia-${Date.now()}`, ngayDang: new Date().toISOString(), tomTat: "Gốc", _status: "draft" }),
+  });
+  expect(tao.status).toBe(201);
+  const bai = ((await tao.json()) as { doc: { id: number } }).doc;
+  type PB = { id: string; version: { tomTat?: string | null; nguoiSua?: number | null } };
+  const dsPB = async () =>
+    ((await (await fetch(`${GOC}/api/bai-viet/versions?where[parent][equals]=${bai.id}&sort=-id&limit=5&depth=0`, { headers: h(qt.token) })).json()) as { docs: PB[] }).docs;
+  const sua = (tk: string, tomTat: string) =>
+    fetch(`${GOC}/api/bai-viet/${bai.id}?draft=true`, { method: "PATCH", headers: h(tk), body: JSON.stringify({ tomTat, _status: "draft" }) });
+  try {
+    const truoc = (await dsPB())[0];
+    expect(truoc.version.nguoiSua).toBe(qt.id);
+    expect((await sua(qt.token, "Tóm tắt thử A")).status).toBe(200);
+    expect((await sua(bt.token, "Tóm tắt thử B")).status).toBe(200);
+    const [b, a] = await dsPB();
+    expect([a.version.tomTat, a.version.nguoiSua]).toEqual(["Tóm tắt thử A", qt.id]);
+    expect([b.version.tomTat, b.version.nguoiSua]).toEqual(["Tóm tắt thử B", bt.id]);
+    // Biên tập khôi phục bản đầu → phiên bản mới ghi người khôi phục.
+    expect((await fetch(`${GOC}/api/bai-viet/versions/${truoc.id}`, { method: "POST", headers: h(bt.token) })).status).toBe(200);
+    const [moi] = await dsPB();
+    expect([moi.version.tomTat, moi.version.nguoiSua]).toEqual(["Gốc", bt.id]);
+    // Khách: bản nháp không đọc được; bài công khai (chỉ ĐỌC) không trả trường nguoiSua.
+    expect((await fetch(`${GOC}/api/bai-viet/${bai.id}?depth=0`)).status).toBe(404);
+    const cong = ((await (await fetch(`${GOC}/api/bai-viet?where[slug][equals]=phan-mem-ledset&depth=0`)).json()) as { docs: Record<string, unknown>[] }).docs[0];
+    expect(cong).toBeTruthy();
+    expect(Object.keys(cong)).not.toContain("nguoiSua");
+  } finally {
+    // Codex P5-16 (lượt 3): PATCH KHÔNG kèm draft=true — có draft=true Payload chỉ ghi phiên bản, bản chính không vào thùng rác.
+    const rac = await fetch(`${GOC}/api/bai-viet/${bai.id}`, { method: "PATCH", headers: h(qt.token), body: JSON.stringify({ deletedAt: new Date().toISOString() }) });
+    expect(rac.status).toBe(200);
+    const kt = (await (await fetch(`${GOC}/api/bai-viet/${bai.id}?trash=true&depth=0`, { headers: h(qt.token) })).json()) as { deletedAt?: string | null };
+    expect(kt.deletedAt).toBeTruthy();
+  }
+});
 
 async function maCuoi(request: APIRequestContext, u: string) {
   return (await request.get(u)).status();
@@ -76,6 +130,19 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
     const anh = await page.locator('article img[src^="/wp-content/uploads/"]').count();
     expect(anh).toBeGreaterThanOrEqual(11);
     expect(await page.locator("article").innerText()).not.toMatch(/\[\/?(ux_|gallery|block|button)/);
+  });
+
+  test("P5-03: ảnh và PDF bài/trang tham chiếu đều tải được (200)", async ({ page, request }) => {
+    for (const u of ["/ve-skv-lighting/loi-gioi-thieu/", "/phan-mem-ledset/", "/tai-du-lieu-den-san-khau/"]) {
+      await page.goto(u);
+      const ds = await page.locator('article [src^="/wp-content/uploads/"], article a[href^="/wp-content/uploads/"]').evaluateAll((els) =>
+        [...new Set(els.map((e) => e.getAttribute("src") ?? e.getAttribute("href")!))],
+      );
+      expect(ds.length, u).toBeGreaterThan(0);
+      for (const d of ds) expect((await request.head(d)).status(), `${u} → ${d}`).toBe(200);
+    }
+    await page.goto("/phan-mem-ledset/");
+    await expect(page.locator('article a[href="/wp-content/uploads/2024/09/ledset-manuals.pdf"]')).toHaveCount(1);
   });
 
   test("Rank Math: 301 một bước tới trang sống; bài khử khuẩn: 410", async ({ request }) => {

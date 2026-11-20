@@ -53,6 +53,13 @@ async function tungXuatBanThat(req: Parameters<CollectionBeforeChangeHook>[0]["r
  * `coTrangRieng`: bộ chỉ có trang riêng với một số tài liệu (vd công trình không gắn bài dự án — data-model CongTrinh).
  * Tài liệu không có trang riêng thì không có bản ghi Đường dẫn; nếu từng có (thêm bài sau khi đã xuất bản) thì coi như gỡ.
  */
+/**
+ * Cấu hình phiên bản cho MỌI bộ có đường dẫn công khai (Codex P5-01): proxy phân giải URL bằng bản `published` trong lịch
+ * sử phiên bản, nên lịch sử KHÔNG được dọn (maxPerDoc: 0 = không giới hạn) — nếu không, nhiều lần lưu nháp có thể đẩy bản đã
+ * xuất bản cuối cùng ra khỏi lịch sử và URL đang sống trả 404. Bộ nhập không tạo phiên bản khi dữ liệu không đổi (P5-05).
+ */
+export const PHIEN_BAN_CO_URL = { drafts: true, maxPerDoc: 0 } as const;
+
 export type TuyChonVongDoi = { coTrangRieng?: (doc: Record<string, unknown>) => boolean };
 
 export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyChonVongDoi = {}) {
