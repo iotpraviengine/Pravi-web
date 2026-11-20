@@ -23,3 +23,17 @@ export const truongMaSuon: Field = {
   access: { read: chiNhanVienDoc, create: () => false, update: () => false },
   admin: { hidden: true },
 };
+
+/**
+ * T073 — khối "Xóa vĩnh viễn" (xác nhận hai bước) ở thanh bên trang của mục đang trong thùng rác; chỉ quản trị viên thấy
+ * (component tự ẩn), máy chủ kiểm lại mọi điều kiện.
+ */
+export const truongXoaVinhVien: Field = {
+  name: "xoaVinhVienUi",
+  type: "ui",
+  admin: {
+    position: "sidebar",
+    condition: (data) => Boolean(data?.deletedAt),
+    components: { Field: "/components/admin/XoaVinhVien#XoaVinhVien" },
+  },
+};

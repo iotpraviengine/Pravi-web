@@ -65,7 +65,9 @@ Mong đợi: đủ 53 PDF ở đường dẫn gốc, đúng `Content-Type`, đú
 - Đăng nhập vai biên tập: thêm một sản phẩm đầy đủ (bấm giờ, mục tiêu < 10 phút với người chưa dùng), đăng một công
   trình, sửa một đối tác rồi thấy trên trang chủ, sửa mục chung Trang chủ.
 - Đổi slug A → B: A trả 301 một bước tới B; chuyển hướng cũ X → A thành X → B; đổi ngược B → A không tạo vòng.
-- Biên tập viên bấm "Đề nghị gỡ" trang đã xuất bản: trang vẫn mở; quản trị viên duyệt + chọn đích → URL 301 tới đích.
+- Biên tập viên bấm "Đề nghị gỡ" trang đã xuất bản: trang vẫn mở; quản trị viên duyệt + chọn đích → URL 301 tới đích;
+  hoặc chọn **gỡ hẳn** khi không có trang tương đương → URL trả 410 (bị chặn nếu còn chuyển hướng trỏ vào).
+- Yêu cầu báo giá: biên tập viên đổi trạng thái Mới → Đã gọi → Đang báo giá → Xong / Rác; chỉ quản trị viên xuất danh sách.
 - `npm run test:e2e -- quyen-api`: gọi thẳng REST/GraphQL bằng khách, biên tập, quản trị theo
   [contracts/quyen-quan-tri.md](contracts/quyen-quan-tri.md) (khách không đọc được nháp và báo giá; biên tập không sửa
   được chuyển hướng, không xóa vĩnh viễn; preview cần đăng nhập).

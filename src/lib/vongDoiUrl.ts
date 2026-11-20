@@ -87,7 +87,9 @@ async function vietLaiDen(kho: KhoUrl, slugCu: string, denMoi: string) {
 async function giaiPhongSlug(kho: KhoUrl, slug: string, chuSoHuu: string) {
   const ch = await kho.timChuyenHuongTheoTu(slug);
   if (!ch) return;
-  if (ch.lyDo === "xoa-han") throw new LoiUrl(`"/${slug}/" là trang đã gỡ hẳn (410). Quản trị viên phải xóa quyết định đó trước.`);
+  // 410 do CHÍNH trang này gỡ hẳn (cachGo = go-han) → khôi phục trang là thu hồi quyết định đó; 410 khác (đợt dọn, trang
+  // khác, thủ công) thì chặn.
+  if (ch.lyDo === "xoa-han" && ch.thucThe !== chuSoHuu) throw new LoiUrl(`"/${slug}/" là trang đã gỡ hẳn (410). Quản trị viên phải xóa quyết định đó trước.`);
   if (ch.thucThe !== chuSoHuu) throw new LoiUrl(`"/${slug}/" đang chuyển hướng tới ${ch.den}. Quản trị viên phải xóa chuyển hướng đó trước.`);
   await kho.xoaChuyenHuong(ch.id);
 }
@@ -135,6 +137,24 @@ export async function duyetGo(kho: KhoUrl, loai: LoaiTrang, tro: string | number
   await kho.xoaDuongDan(banGhi.id);
   await vietLaiDen(kho, banGhi.slug, dich);
   await kho.themChuyenHuong({ tu: banGhi.slug, den: dich, lyDo: "go", thucThe: thucTheCua(loai, tro) });
+  await kho.tangPhienBan();
+}
+
+/**
+ * Quản trị viên gỡ HẲN trang đã xuất bản (cachGo = go-han, bổ sung 20/11 — lệch số 8 giữa sườn và thiết kế 19/11): không
+ * có trang tương đương nên URL trả 410. Chặn khi còn chuyển hướng trỏ vào URL này (đổi đích chúng trước, không để chuỗi
+ * kết thúc ở 410). 410 gắn với chính thực thể: khôi phục trang từ thùng rác sẽ thu hồi nó.
+ */
+export async function goHan(kho: KhoUrl, loai: LoaiTrang, tro: string | number) {
+  const banGhi = await kho.timDuongDanTheoTro(loai, tro);
+  if (!banGhi) return;
+  const troVao = await kho.timChuyenHuongTheoDen(duongDanChuan(banGhi.slug));
+  if (troVao.length)
+    throw new LoiUrl(
+      `Còn ${troVao.length} chuyển hướng trỏ vào "/${banGhi.slug}/" (${troVao.slice(0, 5).map((c) => `/${c.tu}/`).join(", ")}). Chọn "gộp" vào trang tương đương, hoặc đổi đích các chuyển hướng đó trước khi gỡ hẳn.`,
+    );
+  await kho.xoaDuongDan(banGhi.id);
+  await kho.themChuyenHuong({ tu: banGhi.slug, den: null, lyDo: "xoa-han", thucThe: thucTheCua(loai, tro) });
   await kho.tangPhienBan();
 }
 

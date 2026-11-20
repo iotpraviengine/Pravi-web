@@ -11,7 +11,7 @@ Quyền áp như nhau ở giao diện `/admin`, REST/GraphQL API và Local API (
 | Sửa mục chung Trang chủ, Liên hệ | ✗ | ✓ | ✓ |
 | Đổi slug trang đã xuất bản (tự sinh 301 một bước) | ✗ | ✓ | ✓ |
 | Gỡ trang chưa từng xuất bản (vào thùng rác) | ✗ | ✓ | ✓ |
-| Gỡ trang đã xuất bản | ✗ | Chỉ **đề nghị gỡ** (ghi lý do, gợi ý đích) | ✓ Duyệt, chọn trang đích 301 |
+| Gỡ trang đã xuất bản | ✗ | Chỉ **đề nghị gỡ** (ghi lý do, gợi ý đích) | ✓ Duyệt: **gộp** vào trang tương đương (301 một bước) hoặc **gỡ hẳn** (410) khi không có trang tương đương — chặn nếu còn chuyển hướng trỏ vào (bổ sung 20/11, lệch số 8 giữa sườn và thiết kế 19/11) |
 | Khôi phục từ thùng rác | ✗ | ✓ (mục do mình gỡ, chưa xuất bản) | ✓ |
 | Xóa vĩnh viễn | ✗ | ✗ | ✓ Xác nhận hai bước, hệ thống kiểm còn ai tham chiếu, ghi nhật ký |
 | Xem danh sách chuyển hướng | ✗ | ✓ (chỉ xem) | ✓ |

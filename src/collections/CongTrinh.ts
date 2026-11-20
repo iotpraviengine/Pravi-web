@@ -3,7 +3,7 @@ import type { CollectionConfig, Field, FieldHook, TextFieldSingleValidation } fr
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
 /**
@@ -46,7 +46,7 @@ export const LOAI_KHONG_GIAN = [
 export const CongTrinh: CollectionConfig = {
   slug: "cong-trinh",
   labels: { singular: "Công trình", plural: "Công trình" },
-  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "loaiKhongGian", "nam", "baiViet", "_status"] },
+  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "loaiKhongGian", "nam", "baiViet", "_status"], preview: xemTruoc("cong-trinh") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 
+import { truongXoaVinhVien } from "../fields/truongSuon";
 import { baoVeTaiLieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
@@ -19,6 +20,7 @@ export const TaiLieu: CollectionConfig = {
   versions: { maxPerDoc: 50 },
   hooks: { beforeChange: [baoVeTaiLieu], beforeDelete: [khoaXoaVinhVien] },
   fields: [
+    truongXoaVinhVien,
     { name: "ten", label: "Tên tài liệu", type: "text", required: true },
     {
       name: "loai",

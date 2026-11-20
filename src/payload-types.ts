@@ -237,7 +237,11 @@ export interface SanPham {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -355,7 +359,11 @@ export interface NhomSanPham {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -462,7 +470,11 @@ export interface BaiViet {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -511,7 +523,11 @@ export interface ChuyenMuc {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -559,7 +575,11 @@ export interface Trang {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -637,7 +657,11 @@ export interface CongTrinh {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -784,7 +808,11 @@ export interface CongThu {
     thoiDiem?: string | null;
   };
   /**
-   * Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
+   * Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.
+   */
+  cachGo?: ('gop' | 'go-han') | null;
+  /**
+   * Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/
    */
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
@@ -979,6 +1007,7 @@ export interface SanPhamSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
@@ -1018,6 +1047,7 @@ export interface NhomSanPhamSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
@@ -1102,6 +1132,7 @@ export interface BaiVietSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
@@ -1136,6 +1167,7 @@ export interface ChuyenMucSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
@@ -1169,6 +1201,7 @@ export interface TrangSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
@@ -1206,6 +1239,7 @@ export interface CongTrinhSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
@@ -1355,6 +1389,7 @@ export interface CongThuSelect<T extends boolean = true> {
         nguoiDeNghi?: T;
         thoiDiem?: T;
       };
+  cachGo?: T;
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;

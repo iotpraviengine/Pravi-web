@@ -15,6 +15,7 @@ import * as migration_20261120_080607_dieu_huong from './20261120_080607_dieu_hu
 import * as migration_20261120_082927_nhom_theo_suon from './20261120_082927_nhom_theo_suon';
 import * as migration_20261120_084503_menu_theo_suon from './20261120_084503_menu_theo_suon';
 import * as migration_20261120_094007_suon_da_ap from './20261120_094007_suon_da_ap';
+import * as migration_20261120_141144_cach_go from './20261120_141144_cach_go';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20261120_094007_suon_da_ap.up,
     down: migration_20261120_094007_suon_da_ap.down,
-    name: '20261120_094007_suon_da_ap'
+    name: '20261120_094007_suon_da_ap',
+  },
+  {
+    up: migration_20261120_141144_cach_go.up,
+    down: migration_20261120_141144_cach_go.down,
+    name: '20261120_141144_cach_go'
   },
 ];

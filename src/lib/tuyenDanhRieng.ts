@@ -4,7 +4,7 @@
  */
 
 /** Tuyến cố định ĐÃ có trang trong src/app/(site). Chỉ thêm vào đây khi trang đã dựng. */
-export const TUYEN_CO_DINH_DA_DUNG: readonly string[] = ["", "khong-tim-thay", "lien-he", "lien-he/da-nhan", "tin-tuc", "cong-trinh", "san-pham", "bao-gia", "tai-nguyen", "tim-kiem"];
+export const TUYEN_CO_DINH_DA_DUNG: readonly string[] = ["", "khong-tim-thay", "lien-he", "lien-he/da-nhan", "tin-tuc", "cong-trinh", "san-pham", "bao-gia", "tai-nguyen", "tim-kiem", "xem-truoc"];
 
 /** Tuyến cố định sẽ có (đã hứa trong hợp đồng) — dành trước, không slug nào được dùng. */
 export const TUYEN_CO_DINH_DU_KIEN: readonly string[] = [];

@@ -10,7 +10,7 @@ import type {
 
 import { laQuanTri } from "../access/quyen";
 import { ghiNhatKy } from "../collections/NhatKy";
-import { duyetGo, LoiUrl, xuatBan, type LoaiTrang } from "../lib/vongDoiUrl";
+import { duyetGo, goHan, LoiUrl, xuatBan, type LoaiTrang } from "../lib/vongDoiUrl";
 import { khoaUrl } from "./giaoDichUrl";
 import { khoPayload } from "./khoPayload";
 
@@ -60,6 +60,15 @@ async function tungXuatBanThat(req: Parameters<CollectionBeforeChangeHook>[0]["r
  */
 export const PHIEN_BAN_CO_URL = { drafts: true, maxPerDoc: 0 } as const;
 
+/**
+ * T075 — nút "Xem trước" trong trang quản trị: mở bản NHÁP mới nhất qua tuyến cố định /xem-truoc/ (chỉ người đăng nhập xem
+ * được, noindex, không đệm). Không dùng URL công khai: URL công khai luôn là bản đã xuất bản.
+ */
+export const xemTruoc =
+  (bo: string) =>
+  (doc: Record<string, unknown>): string =>
+    `/xem-truoc/?bo=${bo}&id=${encodeURIComponent(String(doc.id ?? ""))}`;
+
 export type TuyChonVongDoi = { coTrangRieng?: (doc: Record<string, unknown>) => boolean };
 
 export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyChonVongDoi = {}) {
@@ -107,8 +116,10 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyC
         await ghiNhatKy(payload, req, "doi-slug", `${loai}:${doc.id}`, { tu: slugCu, den: chinh.slug });
       } else if (!dangSong && banGhi) {
         if (!laQuanTri(req)) throw new APIError("Biên tập viên chỉ được đề nghị gỡ trang đã xuất bản; quản trị viên duyệt và chọn trang đích.", 403, null, true);
-        await duyetGo(kho, loai, doc.id, chinh.dichKhiGo as string | undefined);
-        await ghiNhatKy(payload, req, "duyet-go", `${loai}:${doc.id}`, { slug: banGhi.slug, dich: chinh.dichKhiGo });
+        // Cách gỡ do quản trị viên chọn: gộp (301 tới dichKhiGo) hoặc gỡ hẳn (410) khi không có trang tương đương.
+        if (chinh.cachGo === "go-han") await goHan(kho, loai, doc.id);
+        else await duyetGo(kho, loai, doc.id, chinh.dichKhiGo as string | undefined);
+        await ghiNhatKy(payload, req, "duyet-go", `${loai}:${doc.id}`, { slug: banGhi.slug, cach: chinh.cachGo ?? "gop", dich: chinh.cachGo === "go-han" ? null : chinh.dichKhiGo });
       }
     } catch (e) {
       boiLoi(e);
@@ -119,17 +130,16 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyC
 
   const beforeDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
     if (!laQuanTri(req)) throw new Forbidden(req.t);
-    // Codex lượt 4, mục 2: TẠM KHÓA xóa vĩnh viễn ở tầng ghi cho tới T073 (giao diện xác nhận hai bước + kiểm tham chiếu).
-    // Chỉ script tin cậy có context.choPhepXoaVinhVien mới xóa được (ví dụ dọn dữ liệu thử).
+    // T073: xóa vĩnh viễn chỉ qua POST /api/xoa-vinh-vien (xác nhận hai bước, kiểm tham chiếu, nhật ký — src/lib/xoaVinhVien.ts)
+    // hoặc script tin cậy; nút xóa có sẵn của Payload và DELETE REST thẳng bị chặn ở đây.
     if (!req.context?.choPhepXoaVinhVien)
-      throw new APIError("Xóa vĩnh viễn đang tạm khóa cho tới khi có bước xác nhận hai lần (T073). Trang trong thùng rác vẫn an toàn.", 403, null, true);
+      throw new APIError('Xóa vĩnh viễn dùng nút "Xóa vĩnh viễn" trong trang của mục ở thùng rác (xác nhận hai bước).', 403, null, true);
     await khoaUrl(req);
     const ban = (await req.payload.findByID({ collection, id, trash: true, depth: 0, overrideAccess: true, req })) as unknown as Record<string, unknown>;
     if (!ban?.deletedAt) throw new APIError("Chỉ xóa vĩnh viễn được bản đã nằm trong thùng rác.", 400, null, true);
     const banGhi = await khoPayload(req.payload, req).timDuongDanTheoTro(loai, id);
-    if (banGhi) throw new APIError(`Trang đang có đường dẫn /${banGhi.slug}/. Hãy gỡ (chọn trang đích 301) trước khi xóa vĩnh viễn.`, 400, null, true);
-    // Kiểm tài liệu khác còn tham chiếu: bật khi bộ sưu tập có quan hệ đầu tiên (Phase 3) — điều kiện trước khi cho xóa vĩnh viễn ở bộ đó.
-    // Xác nhận hai bước (gõ lại tên) làm ở giao diện T073; tầng ghi sẽ đòi tham số xác nhận khi có giao diện đó.
+    if (banGhi) throw new APIError(`Trang đang có đường dẫn /${banGhi.slug}/. Hãy gỡ (gộp 301 hoặc gỡ hẳn 410) trước khi xóa vĩnh viễn.`, 400, null, true);
+    // Kiểm tham chiếu và xác nhận hai bước: src/lib/xoaVinhVien.ts (trước khi gọi delete với choPhepXoaVinhVien).
   };
 
   const afterDelete: CollectionAfterDeleteHook = async ({ id, doc, req }) => {

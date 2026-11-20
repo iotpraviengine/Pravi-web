@@ -3,7 +3,7 @@ import type { CollectionConfig } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 
 /**
  * Chuyên mục bài viết (T060). data-model.md: ChuyenMuc.slug, ChuyenMuc.wpId, ChuyenMuc.dichKhiGo, ChuyenMuc.deNghiGo.
@@ -14,7 +14,7 @@ const vd = vongDoiUrl("chuyen-muc", "chuyen-muc");
 export const ChuyenMuc: CollectionConfig = {
   slug: "chuyen-muc",
   labels: { singular: "Chuyên mục", plural: "Chuyên mục" },
-  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "slug", "_status"] },
+  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "slug", "_status"], preview: xemTruoc("chuyen-muc") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,

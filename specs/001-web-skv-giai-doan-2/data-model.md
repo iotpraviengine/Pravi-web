@@ -29,7 +29,8 @@ khi sửa; nhãn hiển thị trong trang quản trị viết tiếng Việt có
 - `slug` (bắt buộc; đã chuẩn hóa; duy nhất trong bảng Đường dẫn; không trùng tuyến dành riêng)
 - `wpId` (số, chỉ đọc; **định danh khi nhập lại**: nhập lần sau tìm theo `wpId` để cập nhật, không tạo bản ghi mới;
   bản ghi tạo mới trong CMS không có `wpId`)
-- `dichKhiGo` (đường dẫn chuẩn của trang thay thế; bắt buộc khi quản trị viên duyệt gỡ bản đã xuất bản)
+- `cachGo` (bổ sung 20/11: `gop` = chuyển 301 tới `dichKhiGo` — mặc định; `go-han` = trả 410, chỉ quản trị viên, khi không có trang tương đương)
+- `dichKhiGo` (đường dẫn chuẩn của trang thay thế; bắt buộc khi quản trị viên duyệt gỡ bản đã xuất bản với `cachGo = gop`)
 - `deNghiGo` (`{ nguoiDeNghi, lyDo, dichGoiY, thoiDiem }`; biên tập viên điền khi đề nghị gỡ; trang vẫn mở cho tới khi
   quản trị viên duyệt hoặc từ chối)
 - Thùng rác: dùng tùy chọn có sẵn `trash: true` của Payload (trường `deletedAt`) — kết luận T003, không cần `daXoa` tự làm
@@ -162,7 +163,9 @@ Mọi bước dưới đây chạy trong **một giao dịch** cơ sở dữ li�
   [contracts/duong-dan.md](contracts/duong-dan.md).
 - **Chuyển bản đã xuất bản về nháp (ẩn)**: chỉ quản trị viên, và coi như gỡ (cần `dichKhiGo`) — tránh URL thành 404.
 - **Đề nghị gỡ** (biên tập viên): điền `deNghiGo`; không đổi gì ở `duong-dan`.
-- **Duyệt gỡ** (quản trị viên, `dichKhiGo` bắt buộc): (1) gỡ slug khỏi `duong-dan`; (2) viết lại mọi `chuyen-huong` có
+- **Duyệt gỡ hẳn** (quản trị viên, `cachGo = go-han`): kiểm không còn `chuyen-huong` nào trỏ vào URL của trang (còn thì chặn,
+  đổi đích trước); gỡ slug khỏi `duong-dan`; tạo `slug` `lyDo = xoa-han` (410); đưa vào thùng rác; ghi `nhat-ky`.
+- **Duyệt gỡ** (quản trị viên, `cachGo = gop`, `dichKhiGo` bắt buộc): (1) gỡ slug khỏi `duong-dan`; (2) viết lại mọi `chuyen-huong` có
   `den` = URL của trang thành `dichKhiGo`; (3) tạo `slug → dichKhiGo` `lyDo = go`; (4) đưa vào thùng rác; (5) ghi `nhat-ky`.
 - **Khôi phục từ thùng rác**: xóa bản ghi `slug → dichKhiGo`, ghi lại `duong-dan` (các bản ghi đã viết lại ở bước 2
   không tự quay về — quản trị viên sửa tay nếu cần, có cảnh báo).

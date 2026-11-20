@@ -184,19 +184,38 @@ các bước chuyển và quay lui.
 
 ## Phase 6: User Story 4 - Nhân viên SKV tự cập nhật nội dung (Priority: P2)
 
-**Goal**: biên tập viên tự thêm/sửa; đổi slug tự 301; gỡ trang đã xuất bản qua đề nghị/duyệt; quyền đúng ma trận ở cả API
+**Goal**: biên tập viên tự thêm/sửa; đổi slug tự 301; gỡ trang đã xuất bản qua đề nghị/duyệt (gộp 301 hoặc gỡ hẳn 410); quyền đúng ma trận ở cả API. Cập nhật 20/11 theo `Workflow-van-hanh-web-SKV.pdf` (12 luồng) và 8 chỗ lệch Codex tìm giữa sườn và thiết kế 19/11.
 
-**Independent Test**: quickstart 6
+**Independent Test**: quickstart 6 + **đường đi của biên tập viên** (mỗi đường đi là một ca trong `tests/e2e/quan-tri.spec.ts`, bạn bấm thử lại bằng tay trước khi đóng phase):
+1. Thêm sản phẩm: tra hãng + mã (tránh trùng) → bản nháp → thông số kèm nguồn hãng → nhóm chính → xem trước → xuất bản → hiện ở hub, menu, tìm kiếm.
+2. Đổi đường dẫn trang đã đăng → đường dẫn cũ 301 một bước; nhật ký ghi.
+3. Đề nghị gỡ (lý do + gợi ý đích) → trang vẫn mở → quản trị duyệt: gộp (301 tới đích) hoặc gỡ hẳn (410) → nhật ký.
+4. Lỡ đưa nhầm vào thùng rác → khôi phục → URL sống lại đúng chỗ.
+5. Sửa mục chung (Liên hệ, menu) → lên web ≤ 1 phút sau khi cache nóng.
+6. Cập nhật yêu cầu báo giá: Mới → Đã gọi → Đang báo giá → Xong / Rác; chỉ quản trị xuất danh sách.
+7. Quản trị xóa vĩnh viễn: xác nhận hai bước, bị chặn khi còn nội dung tham chiếu; nhật ký không sửa được.
+8. Duyệt văn WordPress cũ: lọc sản phẩm "văn chưa duyệt" → bỏ số liệu thiếu nguồn, chuyển số liệu có nguồn sang bảng thông số → bỏ cờ → bản công khai hiện văn đã duyệt (luồng 8; Codex rà kế hoạch P6).
+9. Khôi phục một phiên bản cũ của bài đã sửa → web hiện lại bản đó; lịch sử ghi người khôi phục.
+10. Đăng dự án: gắn đúng model đã dùng, có bài dự án cũ thì giữ URL bài đó → trang model hiện dự án (luồng 5).
+
+Nhánh gỡ hẳn 410 làm theo sườn (người dùng: "khớp hết theo sườn, sếp chốt thì chỉnh sau"); workflow còn ghi "chờ chốt" — nếu sếp không duyệt thì chỉ cần bỏ lựa chọn `go-han` ở trường `cachGo`. Đường đi số 1 phần "nhóm chính" thuộc T112 (lệch #2).
+
+Làm ngay (không phụ thuộc buổi sếp chốt 21/11): T072, T073, T075, T076. Sau 21/11: T074 (phần trường chưa ổn định), T077 (ca phụ thuộc trường mới), T078 (ảnh, phần chờ chốt), T110–T114. Theo Codex: T077 viết trước các ca đã ổn định (đổi slug, gỡ 301/410, thùng rác, báo giá, duyệt văn, khôi phục phiên bản).
 
 ### Implementation for User Story 4
 
-- [ ] T072 [US4] Viết `src/components/admin/DeNghiGo.tsx` và `src/components/admin/DuyetGo.tsx`: biên tập điền lý do + gợi ý đích; quản trị xem danh sách đề nghị, chọn `dichKhiGo`, duyệt hoặc từ chối (gọi hook T019)
-- [ ] T073 [US4] Thùng rác và xóa vĩnh viễn trong `src/components/admin/ThungRac.tsx`: khôi phục; xóa vĩnh viễn chỉ quản trị, hộp xác nhận hai bước gõ lại tên, chặn khi còn tham chiếu, ghi NhatKy
+- [X] T072 [US4] Viết `src/components/admin/DeNghiGo.tsx` và `src/components/admin/DuyetGo.tsx`: biên tập điền lý do + gợi ý đích; quản trị xem danh sách đề nghị, chọn cách gỡ — **gộp** (`dichKhiGo`, 301 một bước) hoặc **gỡ hẳn** (410, khi không có trang tương đương; chặn nếu còn chuyển hướng trỏ vào) — duyệt hoặc từ chối (gọi hook T019). Thêm trường `cachGo` vào data model; sửa `contracts/quyen-quan-tri.md` (lệch số 8) — *ĐẠT 20/11: `cachGo` (gộp 301 / gỡ hẳn 410, migration 20261120_141144), `goHan()` trong `src/lib/vongDoiUrl.ts` (chặn khi còn chuyển hướng trỏ vào; khôi phục thu hồi đúng 410 của chính trang), khối "Đề nghị gỡ đang chờ" `src/components/admin/DuyetGo.tsx` trên bảng điều khiển. Đề nghị gỡ dùng nhóm trường sẵn có (không cần DeNghiGo.tsx riêng). Unit 4 ca + e2e.*
+- [X] T073 [US4] Thùng rác và xóa vĩnh viễn trong `src/components/admin/ThungRac.tsx`: khôi phục; xóa vĩnh viễn chỉ quản trị, hộp xác nhận hai bước gõ lại tên, chặn khi còn tham chiếu, ghi NhatKy — *ĐẠT 20/11: `POST /api/xoa-vinh-vien` (`src/lib/xoaVinhVien.ts`, `src/endpoints/xoaVinhVien.ts`): chỉ quản trị, phải ở thùng rác, gõ lại đường dẫn/tên, dò tham chiếu tự động từ cấu hình mọi collection (kể cả mục trong thùng rác), ghi nhật ký; khối hai bước `src/components/admin/XoaVinhVien.tsx`. Nút xóa có sẵn của Payload và DELETE thẳng bị chặn. Media không xóa vĩnh viễn qua đây.*
 - [ ] T074 [US4] Nhãn và mô tả tiếng Việt cho mọi trường, nhóm trường theo thứ tự nhập thực tế, giá trị mặc định hợp lý trong `src/collections/*.ts`
-- [ ] T075 [P] [US4] Bật xem trước bản nháp có xác thực (Payload live preview) cho sản phẩm, bài, công trình trong `src/payload.config.ts`; truy vấn công khai không dùng `overrideAccess`
-- [ ] T076 [US4] Viết `tests/e2e/quyen-api.spec.ts`: gọi thẳng REST và GraphQL bằng khách, biên tập, quản trị cho từng dòng của ma trận quyền (nháp, preview, báo giá, chuyển hướng, xóa vĩnh viễn, người dùng, cấu hình)
-- [ ] T077 [US4] Viết `tests/e2e/quan-tri.spec.ts`: biên tập thêm sản phẩm, đổi slug → 301 một bước, đề nghị gỡ → trang vẫn mở, quản trị duyệt → 301 tới đích, sửa đối tác → thấy trên trang chủ, sửa global → lên trang ≤ 1 phút sau khi cache đã nóng
-- [ ] T078 [P] [US4] Viết `docs/huong-dan-bien-tap.md` (có ảnh chụp: thêm sản phẩm, thông số kèm nguồn hãng, đăng công trình, sửa đối tác, đề nghị gỡ, ô "Chờ sếp điền") và `docs/bai-do-nhan-vien-moi.md` (cách bấm giờ SC-004 với một người chưa dùng)
+- [X] T075 [P] [US4] Bật xem trước bản nháp có xác thực (Payload live preview) cho sản phẩm, bài, công trình trong `src/payload.config.ts`; truy vấn công khai không dùng `overrideAccess` — *ĐẠT 20/11: nút Xem trước → `/xem-truoc/?bo=&id=` (bản nháp mới nhất, chỉ người đăng nhập, quyền của chính người đó, noindex); không dùng Payload live preview vì URL công khai luôn là bản đã xuất bản.*
+- [X] T076 [US4] Viết `tests/e2e/quyen-api.spec.ts`: gọi thẳng REST và GraphQL bằng khách, biên tập, quản trị cho từng dòng của ma trận quyền (nháp, preview, báo giá và đổi trạng thái Mới → Đã gọi → Đang báo giá → Xong / Rác, chuyển hướng, gỡ 301/410, xóa vĩnh viễn, người dùng, cấu hình, menu Điều hướng) — *ĐẠT 20/11: `tests/e2e/quyen-api.spec.ts` 6 ca (khách, biên tập, quản trị; REST + GraphQL; báo giá đổi trạng thái, CSV + nhật ký, gỡ 410, xóa vĩnh viễn, xem trước); toàn bộ e2e 184 qua.*
+- [ ] T077 [US4] Viết `tests/e2e/quan-tri.spec.ts` theo 7 đường đi của biên tập viên ở trên (sau 21/11 vì phụ thuộc nhãn, trường xác minh)
+- [ ] T078 [P] [US4] Viết `docs/huong-dan-bien-tap.md` theo 12 luồng của `Workflow-van-hanh-web-SKV.pdf` (có ảnh chụp: thêm sản phẩm, thông số kèm nguồn hãng, nhóm chính, đăng công trình, sửa đối tác, menu, đề nghị gỡ, yêu cầu báo giá) và `docs/bai-do-nhan-vien-moi.md` (cách bấm giờ SC-004 với một người chưa dùng)
+- [ ] T110 [US4] (sau 21/11, chờ chốt) Trường xác minh cho sản phẩm, hãng, dự án, tài liệu, FAQ, khoảng giá: ai xác minh (tên sales/kỹ thuật/đầu mối hãng — họ không cần tài khoản), ngày, căn cứ; sửa phần đã xác minh thì bản sửa chờ xác minh lại (luồng "Vòng đời một nội dung", Bước tiếp 5c)
+- [ ] T111 [US4] (sau 21/11, chờ chốt) FAQ đã xác minh: câu hỏi + trả lời + người duyệt trên sản phẩm, nhóm, giải pháp, dịch vụ, hãng, dự án, bài; chỉ câu đã duyệt hiện trên trang và trong FAQPage (lệch số 4)
+- [ ] T112 [US4] (sau 21/11, chờ chốt) Trạng thái bán thêm "chưa xác minh" (bỏ mặc định "còn bán", chưa xác minh thì không hiện nhãn); hồ sơ giấy chứng nhận hãng: đơn vị cấp, phạm vi, thời hạn, ảnh bản gốc (lệch số 2, 3)
+- [ ] T114 [US4] (sau 21/11, chờ chốt) Lệch #5–#7: quan hệ ngành – giải pháp – dự án ("Theo ngành"); bài so sánh, trang HTML cho từng PDF, trang phần mềm/firmware (bản hiện hành, bản cũ, model tương thích); mục hiển thị chính cho bài cũ (881 bài: Tin tức / Kiến thức / Dự án)
+- [ ] T113 [US4] (sau 21/11, chờ chốt vị trí form) Form báo giá theo sườn: tên, mô tả, model + số lượng (thiết bị) hoặc ứng dụng + diện tích, môi trường, khu vực, tiến độ (công trình); sửa `contracts/bao-gia-api.md`, YeuCauBaoGia, email (lệch số 1)
 
 **Checkpoint**: US1–US4 chạy độc lập
 

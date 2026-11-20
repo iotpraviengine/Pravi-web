@@ -3,7 +3,7 @@ import type { CollectionConfig, FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
-import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
 /**
@@ -18,7 +18,7 @@ const vd = vongDoiUrl("bai-viet", "bai-viet");
 export const BaiViet: CollectionConfig = {
   slug: "bai-viet",
   labels: { singular: "Bài viết", plural: "Bài viết" },
-  admin: { useAsTitle: "tieuDe", group: "Nội dung", defaultColumns: ["tieuDe", "ngayDang", "slug", "_status"] },
+  admin: { useAsTitle: "tieuDe", group: "Nội dung", defaultColumns: ["tieuDe", "ngayDang", "slug", "_status"], preview: xemTruoc("bai-viet") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,

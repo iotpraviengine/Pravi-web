@@ -3,7 +3,7 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
 import { truongSuonDaAp } from "../fields/truongSuon";
-import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
+import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 import { soLieuTrongVan } from "../lib/phatHienSoLieu";
 import { thongSoHopLe } from "../lib/nguonHopLe";
@@ -52,7 +52,7 @@ const lamSach: FieldHook = ({ value }) => (typeof value === "string" ? lamSachHt
 export const SanPham: CollectionConfig = {
   slug: "san-pham",
   labels: { singular: "Sản phẩm", plural: "Sản phẩm" },
-  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "thuongHieu", "trangThai", "_status"] },
+  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "thuongHieu", "trangThai", "_status"], preview: xemTruoc("san-pham") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,

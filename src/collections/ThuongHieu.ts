@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 
+import { truongXoaVinhVien } from "../fields/truongSuon";
 import { baoVeThuongHieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
@@ -18,6 +19,7 @@ export const ThuongHieu: CollectionConfig = {
   versions: { maxPerDoc: 50 },
   hooks: { beforeChange: [baoVeThuongHieu], beforeDelete: [khoaXoaVinhVien] },
   fields: [
+    truongXoaVinhVien,
     { name: "ten", label: "Tên", type: "text", required: true },
     { name: "slug", label: "Mã (không dấu)", type: "text", required: true, unique: true, index: true },
     {

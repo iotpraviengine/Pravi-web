@@ -2,6 +2,8 @@ import type { Field, FieldAccess } from "payload";
 
 import { daDangNhap, truongQuanTri } from "../access/quyen";
 
+import { truongXoaVinhVien } from "./truongSuon";
+
 /**
  * Trường dùng chung cho mọi bộ có đường dẫn công khai (T015) — data-model.md mục "Trường dùng chung":
  * slug, wpId, dichKhiGo, deNghiGo (+ tungXuatBan, nguoiDuaVaoThungRac cho quyền khôi phục). Thùng rác dùng `trash: true`.
@@ -51,13 +53,30 @@ export const truongDungChung: Field[] = [
     ],
   },
   {
+    // Bổ sung 20/11 (lệch số 8 giữa sườn và thiết kế 19/11): quản trị viên chọn gộp (301) hoặc gỡ hẳn (410).
+    name: "cachGo",
+    label: "Cách gỡ (quản trị viên)",
+    type: "select",
+    defaultValue: "gop",
+    options: [
+      { label: "Gộp vào trang tương đương (chuyển 301)", value: "gop" },
+      { label: "Gỡ hẳn — không có trang thay thế (trả 410)", value: "go-han" },
+    ],
+    access: { read: chiNhanVienDoc, update: truongQuanTri, create: truongQuanTri },
+    admin: {
+      position: "sidebar",
+      description: "Chỉ dùng khi gỡ trang đã xuất bản. Gỡ hẳn bị chặn nếu còn chuyển hướng trỏ vào trang này.",
+    },
+  },
+  {
     name: "dichKhiGo",
     label: "Trang đích khi gỡ (quản trị viên)",
     type: "text",
     access: { read: chiNhanVienDoc, update: truongQuanTri, create: truongQuanTri },
     admin: {
       position: "sidebar",
-      description: "Bắt buộc khi gỡ (đưa vào thùng rác hoặc ngừng xuất bản) trang đã xuất bản. Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/",
+      condition: (data) => data?.cachGo !== "go-han",
+      description: "Bắt buộc khi gộp (đưa vào thùng rác hoặc ngừng xuất bản trang đã xuất bản). Phải là trang đang xuất bản, ví dụ /man-hinh-led-trong-nha/",
     },
   },
   {
@@ -74,4 +93,5 @@ export const truongDungChung: Field[] = [
     access: { read: chiNhanVienDoc },
     admin: { hidden: true },
   },
+  truongXoaVinhVien,
 ];

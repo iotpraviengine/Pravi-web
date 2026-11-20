@@ -21,7 +21,7 @@ export type TrangXacThuc = { loai: LoaiTrang; bo: CollectionSlug; tro: string; p
 export type TrangDaTra = { loai: LoaiTrang; slug: string; doc: Record<string, unknown> };
 
 /** Các trường nội bộ không bao giờ đưa ra trang công khai. */
-const TRUONG_NOI_BO = ["deNghiGo", "dichKhiGo", "tungXuatBan", "nguoiDuaVaoThungRac", "slugCu", "nguoiSua"] as const;
+export const TRUONG_NOI_BO = ["deNghiGo", "dichKhiGo", "cachGo", "tungXuatBan", "nguoiDuaVaoThungRac", "slugCu", "nguoiSua", "suonDaAp", "maSuon"] as const;
 
 /**
  * Lấy nội dung từ PHIÊN BẢN đã xuất bản mà proxy vừa xác thực (bất biến). Không tra lại theo slug.

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { doiSlug, duyetGo, LoiUrl, slugHopLe, themChuyenHuongThuCong, xuatBan } from "@/lib/vongDoiUrl";
+import { doiSlug, duyetGo, goHan, LoiUrl, slugHopLe, themChuyenHuongThuCong, xuatBan } from "@/lib/vongDoiUrl";
 
 import { KhoBoNho } from "./khoBoNho";
 
@@ -147,5 +147,38 @@ describe("chuyển hướng thủ công và 410", () => {
     await xuatBan(kho, "a", "trang", 1);
     await xuatBan(kho, "b", "trang", 2);
     await expect(themChuyenHuongThuCong(kho, "a", "/b/", "gop")).rejects.toBeInstanceOf(LoiUrl);
+  });
+});
+
+/** T072 (bổ sung 20/11, lệch số 8): quản trị viên gỡ HẲN trang đã xuất bản → 410. */
+describe("gỡ hẳn (410)", () => {
+  it("URL trả 410, không còn trang sống; tăng phiên bản", async () => {
+    await xuatBan(kho, "a", "trang", 1);
+    const pb = kho.phienBan;
+    await goHan(kho, "trang", 1);
+    expect(kho.phanGiai("a")).toEqual({ ma: 410 });
+    expect(kho.phienBan).toBe(pb + 1);
+    kho.kiemBatBien();
+  });
+  it("còn chuyển hướng trỏ vào → chặn, trang vẫn sống", async () => {
+    await xuatBan(kho, "a", "trang", 1);
+    await themChuyenHuongThuCong(kho, "x", "/a/", "gop");
+    await expect(goHan(kho, "trang", 1)).rejects.toBeInstanceOf(LoiUrl);
+    expect(kho.phanGiai("a")).toEqual({ ma: 200 });
+    expect(kho.phanGiai("x")).toEqual({ ma: 301, den: "/a/" });
+  });
+  it("khôi phục chính trang đó → thu hồi 410, trang sống lại", async () => {
+    await xuatBan(kho, "a", "trang", 1);
+    await goHan(kho, "trang", 1);
+    await xuatBan(kho, "a", "trang", 1);
+    expect(kho.phanGiai("a")).toEqual({ ma: 200 });
+    kho.kiemBatBien();
+  });
+  it("410 của trang khác (hoặc đợt dọn) không bị trang mới chiếm slug", async () => {
+    await xuatBan(kho, "a", "trang", 1);
+    await goHan(kho, "trang", 1);
+    await expect(xuatBan(kho, "a", "bai-viet", 9)).rejects.toBeInstanceOf(LoiUrl);
+    await themChuyenHuongThuCong(kho, "b", null, "xoa-han");
+    await expect(xuatBan(kho, "b", "trang", 2)).rejects.toBeInstanceOf(LoiUrl);
   });
 });

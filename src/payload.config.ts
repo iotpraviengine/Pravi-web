@@ -25,6 +25,7 @@ import { YeuCauBaoGia } from "./collections/YeuCauBaoGia";
 import { DemGui } from "./collections/DemGui";
 import { CauHinh } from "./globals/CauHinh";
 import { DieuHuong } from "./globals/DieuHuong";
+import { diemXoaVinhVien } from "./endpoints/xoaVinhVien";
 import { LienHe } from "./globals/LienHe";
 import { TrangChu } from "./globals/TrangChu";
 
@@ -42,6 +43,8 @@ export default buildConfig({
     user: NguoiDung.slug,
     meta: { titleSuffix: " — Quản trị SKV" },
     importMap: { baseDir: path.resolve(dirname) },
+    // T072: danh sách "Đề nghị gỡ đang chờ" đầu bảng điều khiển.
+    components: { beforeDashboard: ["/components/admin/DuyetGo#DuyetGo"] },
   },
   i18n: {
     supportedLanguages: { vi },
@@ -49,6 +52,8 @@ export default buildConfig({
   },
   collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, BaiViet, ChuyenMuc, Trang, CongTrinh, YeuCauBaoGia, DemGui, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
   globals: [TrangChu, LienHe, DieuHuong, CauHinh, PhienBanUrl],
+  // T073: xóa vĩnh viễn có xác nhận hai bước, kiểm tham chiếu, nhật ký.
+  endpoints: [diemXoaVinhVien],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL ?? "" },

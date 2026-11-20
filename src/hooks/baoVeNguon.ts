@@ -78,6 +78,7 @@ export const baoVeThuongHieu: CollectionBeforeChangeHook = async ({ data, origin
 };
 
 export const khoaXoaVinhVien: CollectionBeforeDeleteHook = async ({ context }) => {
-  if (context?.heThong) return;
-  throw new APIError("Xóa vĩnh viễn đang tạm khóa cho tới khi có bước xác nhận hai lần (T073). Dùng thùng rác.", 403, null, true);
+  // Chỉ qua POST /api/xoa-vinh-vien (T073: quản trị viên, xác nhận hai bước, kiểm tham chiếu, nhật ký) hoặc script hệ thống.
+  if (context?.heThong || context?.choPhepXoaVinhVien) return;
+  throw new APIError('Xóa vĩnh viễn dùng nút "Xóa vĩnh viễn" trong trang của mục ở thùng rác (xác nhận hai bước).', 403, null, true);
 };
