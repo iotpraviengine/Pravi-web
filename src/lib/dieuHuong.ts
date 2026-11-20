@@ -9,7 +9,7 @@ import { getPayload } from "payload";
 
 import { CHAN_TRANG_MAC_DINH, MENU_MAC_DINH, type LienKet, type MucMenu } from "@/globals/DieuHuong";
 
-import { docCayNhom, type CayNhom, type NutNhom } from "./cayNhom";
+import { docCayNhom, nhomCoSanPham, type CayNhom, type NutNhom } from "./cayNhom";
 import { duongDanChuan } from "./chuanHoaUrl";
 import { dichDangSong, hrefSong } from "./dichSong";
 import { tag } from "./revalidate";
@@ -19,13 +19,10 @@ export type MucCon = LkHienThi & { con: LkHienThi[] };
 export type MucHienThi = { nhan: string; href: string | null; con: MucCon[] };
 export type DieuHuongHienThi = { muc: MucHienThi[]; chanTrang: LkHienThi[] };
 
-/** Nhóm có sản phẩm đang xuất bản (đếm cả nhóm con) — nhóm rỗng không lên menu. */
+/** Nhóm có sản phẩm đang xuất bản (cùng quy tắc với trang nhóm) — nhóm rỗng không lên menu. */
 async function nhomCoHang(payload: Awaited<ReturnType<typeof getPayload>>, cay: CayNhom): Promise<Set<number>> {
-  const r = await payload.find({ collection: "san-pham", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { nhom: true } });
-  const co = new Set<number>();
-  for (const sp of r.docs as unknown as { nhom?: (number | { id: number })[] }[])
-    for (const x of sp.nhom ?? []) for (const n of cay.chuoiCha(typeof x === "object" ? x.id : x)) co.add(n.id);
-  return co;
+  const r = await payload.find({ collection: "san-pham", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { nhom: true, nhomChinh: true } });
+  return nhomCoSanPham(cay, r.docs as unknown as Parameters<typeof nhomCoSanPham>[1]);
 }
 
 function conTuDong(m: MucMenu, cay: CayNhom, co: Set<number>): { nhan: string; url: string; con: { nhan: string; url: string }[] }[] {

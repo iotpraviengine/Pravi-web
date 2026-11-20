@@ -2,6 +2,7 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
+import { truongMaSuon, truongSuonDaAp } from "../fields/truongSuon";
 import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 import { soLieuTrongVan } from "../lib/phatHienSoLieu";
 
@@ -64,6 +65,8 @@ export const NhomSanPham: CollectionConfig = {
       options: LOAI_NHOM.map((x) => ({ label: x.nhan, value: x.giaTri })),
       admin: { position: "sidebar", description: "Loại thiết bị hiện ở menu Sản phẩm; Ứng dụng hiện ở Giải pháp; Hãng ở Thương hiệu." },
     },
+    truongSuonDaAp,
+    truongMaSuon,
     { name: "anh", label: "Ảnh", type: "upload", relationTo: "media" },
     { name: "thuTu", label: "Thứ tự", type: "number", defaultValue: 100 },
     {

@@ -117,6 +117,12 @@
   top: 100%;
   padding: 12px;
 }
+/* Bảng xổ không bao giờ dài quá màn hình: cuộn bên trong (Fable S-05). 120 px ≈ hai hàng đầu trang. */
+.bang {
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .cot {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

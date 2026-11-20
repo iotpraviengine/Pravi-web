@@ -161,3 +161,65 @@ test("CMS từ chối menu có đường dẫn chết hoặc ngoài web", async 
   const g = (await (await fetch(`${GOC}/api/globals/dieu-huong?depth=0`)).json()) as { muc?: { url: string }[] };
   expect((g.muc ?? []).some((m) => m.url.includes("khong-co-trang-nay-e2e") || m.url.startsWith("http"))).toBe(false);
 });
+
+/** Rà độc lập Fable 5.2 (20/11) — S-04 … S-11. */
+test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
+  test("S-04: mỗi switcher chỉ ở hub Switcher, không lặp trong Bộ xử lý hình ảnh; hub cộng lại = nhóm lớn", async ({ page }) => {
+    await page.goto("/switcher/");
+    const sw = await page.locator("main a[href^='/'] h3").allInnerTexts();
+    expect(sw.length).toBeGreaterThan(0);
+    const bxl: string[] = [];
+    for (let k = 1; k < 10; k++) {
+      const r = await page.goto(`/bo-xu-ly-hinh-anh/${k > 1 ? `?trang=${k}` : ""}`);
+      if (r?.status() !== 200) break;
+      bxl.push(...(await page.locator("main a[href^='/'] h3").allInnerTexts()));
+    }
+    expect(bxl.length).toBeGreaterThan(0);
+    expect(bxl.filter((t) => sw.includes(t))).toEqual([]);
+    await page.goto("/san-pham/");
+    const the = page.locator("li", { has: page.locator("h2", { hasText: "Bộ xử lý hình ảnh & điều khiển" }) });
+    const so = (s: string) => Number(s.replace(/\D/g, ""));
+    const lon = so((await the.getByText(/sản phẩm$/).textContent())!);
+    const hub = await the.locator("ul a span").allInnerTexts();
+    expect(hub.reduce((a, b) => a + so(b), 0)).toBe(lon);
+  });
+
+  test("S-05, S-06: bảng xổ nằm trong màn hình; Tab ra khỏi bảng thì bảng đóng", async ({ page }, ti) => {
+    test.skip((page.viewportSize()?.width ?? 1440) < 1100, "menu ngang chỉ có ở ≥ 1100 px");
+    await page.goto(TRANG_CON);
+    await page.locator("nav[data-menu] summary", { hasText: "Thương hiệu" }).click();
+    const bang = page.locator("nav[data-menu] details[open] > div");
+    const r = (await bang.boundingBox())!;
+    expect(r.y + r.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+    const cuoi = bang.locator("a").last();
+    await cuoi.scrollIntoViewIfNeeded();
+    await expect(cuoi).toBeInViewport();
+    // Tab qua hết các liên kết trong bảng → focus ra ngoài → bảng đóng.
+    await page.locator("nav[data-menu] summary", { hasText: "Thương hiệu" }).focus();
+    const soLk = await bang.locator("a").count();
+    for (let i = 0; i <= soLk; i++) await page.keyboard.press("Tab");
+    await expect(page.locator("nav[data-menu] details[open]")).toHaveCount(0);
+    void ti;
+  });
+
+  test("S-07: /tai-nguyen/ có đủ mọi tài liệu PDF công khai, chia theo loại, không có tài liệu thử", async ({ page, request }) => {
+    const api = (await (await request.get("/api/tai-lieu?where[file][exists]=true&limit=0&depth=0&pagination=false")).json()) as { docs: { ten: string }[] };
+    await page.goto("/tai-nguyen/");
+    const lk = page.locator("main a[href$='.pdf']");
+    await expect(lk).toHaveCount(api.docs.length);
+    await expect(page.getByRole("heading", { name: "Catalogue" })).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("Căn cứ thử");
+  });
+
+  test("S-09, S-10, S-11: nhóm mới có mô tả; /bao-gia/?… noindex; nút báo giá theo ngữ cảnh", async ({ page }) => {
+    await page.goto("/switcher/");
+    await expect(page.locator("meta[name='description']")).toHaveAttribute("content", /Switcher/);
+    await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveAttribute("href", "/bao-gia/?nguon=switcher");
+    await page.goto("/lap-dat-man-hinh-led/");
+    await expect(page.locator("nav[aria-label='Vị trí trang'] li").nth(1)).toHaveText("Dịch vụ");
+    await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).click();
+    await expect(page).toHaveURL(/\/bao-gia\/\?nguon=lap-dat-man-hinh-led$/);
+    await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
+    await expect(page.locator("input[name='trangGui']")).toHaveValue("/lap-dat-man-hinh-led/");
+  });
+});

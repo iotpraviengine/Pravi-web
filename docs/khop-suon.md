@@ -8,16 +8,16 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 
 | Sườn | Trên web thử | Sửa ở đâu khi sếp chốt khác |
 |---|---|---|
-| Đầu trang: logo · menu cấp 1 · ô tìm kiếm · hotline · Nhận báo giá | Hàng 1: logo, ô tìm kiếm, gọi, Zalo, Nhận báo giá. Hàng 2 menu (≥ 1100 px). Điện thoại: nút Menu, ô tìm kiếm trong bảng | — |
+| Đầu trang: logo · menu cấp 1 · ô tìm kiếm · hotline · Nhận báo giá | Trang con: hàng 1 logo, ô tìm kiếm, gọi, Zalo, Nhận báo giá; hàng 2 menu (≥ 1100 px). Điện thoại: nút Menu, ô tìm kiếm trong bảng. **Ngoại lệ trang chủ**: giữ thanh 5 mục của bản duyệt (FR-017, sườn: "trang chủ làm sau cùng"), chưa có ô tìm kiếm, nút Nhận báo giá cuộn tới form trong trang | — |
 | Menu cấp 1 (PA A): Sản phẩm · Giải pháp · Dịch vụ · Dự án · Thương hiệu · Tài nguyên · Tin tức · Về SKV · Liên hệ | Đúng 9 mục. Menu Sản phẩm xổ nhóm lớn → nhóm nhỏ (lấy từ dữ liệu) | CMS → Cấu hình trang → Điều hướng (menu). PA B: xóa bớt mục |
-| Chân trang: công ty, cột Sản phẩm, Giải pháp, Tài nguyên, Về SKV, chính sách | Đủ; 5 trang chính sách ở hàng riêng | CMS → Điều hướng → Chân trang |
+| Chân trang: công ty, cột Sản phẩm, Giải pháp, Tài nguyên, Về SKV, chính sách, mạng xã hội | Đủ cột và 5 trang chính sách. Mạng xã hội hiện khi global Liên hệ có link (đang trống — cần danh sách kênh chính thức) | CMS → Điều hướng → Chân trang; CMS → Liên hệ → Mạng xã hội |
 | Sản phẩm theo loại thiết bị: 6 nhóm lớn → hub | `/san-pham/` và menu: Màn hình LED · Bộ xử lý hình ảnh & điều khiển (mới) · Linh kiện màn LED · Đèn sân khấu · Thiết bị hiệu ứng · Vật tư tiêu hao; hub Switcher (mới). URL cũ giữ nguyên | `scripts/nhap-wordpress/suon-nhom.json` rồi `npm run nhap:wp -- --nhap suon`, hoặc sửa từng nhóm trong CMS |
-| Mỗi model một nhóm chính (breadcrumb) | `SanPham.nhomChinh` cho 537 sản phẩm theo cột "máy tự xếp" của Bảng 560 SP (1 sửa tay: wpId 12465 → Cabin LED). Breadcrumb: Trang chủ › Sản phẩm › nhóm lớn › hub › model | Sales/kỹ thuật sửa trường "Nhóm chính" trong CMS, hoặc `nhom-chinh-sp.json` |
+| Mỗi model một nhóm chính (breadcrumb) | `SanPham.nhomChinh` cho 537 sản phẩm theo cột "máy tự xếp" của Bảng 560 SP (1 sửa tay: wpId 12465 → Cabin LED). Breadcrumb: Trang chủ › Sản phẩm › nhóm lớn › hub › model. Trang nhóm LOẠI THIẾT BỊ liệt kê theo nhóm chính (mỗi model đúng một hub — 13 switcher không còn lặp trong Bộ xử lý hình ảnh); trang hãng, ứng dụng vẫn theo danh sách nhóm | Sales/kỹ thuật sửa trường "Nhóm chính" trong CMS — bước `suon` chạy lại KHÔNG ghi đè (xem dưới), trừ khi `--ghi-de` |
 | Danh mục ứng dụng cũ → Giải pháp, giữ URL 200 | 7 nhóm (LED phòng họp, hội trường, sân khấu, sự kiện, quảng cáo, karaoke-bar; đèn KTV) loại "Ứng dụng", nằm dưới Giải pháp | `suon-nhom.json` (loai) |
-| Danh mục hãng → Thương hiệu; dòng là con của hãng | 17 nhóm hãng loại "Hãng", nhóm con loại "Dòng"; `/thuong-hieu/` liệt kê các hãng | `suon-nhom.json` (danh sách `hang`) |
+| Danh mục hãng → Thương hiệu; dòng là con của hãng | 17 nhóm hãng loại "Hãng", nhóm con loại "Dòng"; `/thuong-hieu/` liệt kê các hãng. Sườn có 18 hãng: Kystar không có vì `url-cu.csv` xếp `/kystar/` là "go" (gỡ) — cần sếp quyết lại nếu SKV vẫn phân phối Kystar | `suon-nhom.json` (danh sách `hang`) |
 | Trang tổng mục liệt kê trang con | `/giai-phap/`, `/thuong-hieu/`, `/dich-vu/`, `/ve-skv-lighting/`, `/tai-nguyen/`, `/tin-tuc/` hiện "Trong mục này" theo menu | Menu con trong CMS |
 | Tài nguyên | `/tai-nguyen/` mới: phần mềm và dữ liệu tải về, video, hỏi đáp, catalogue PDF theo hãng (đường dẫn PDF cũ) | Menu con "Tài nguyên" |
-| Báo giá riêng `/bao-gia/` (PA A) | Mới; nút Nhận báo giá ở đầu trang, `/san-pham/` và trang sản phẩm trỏ về đây; `?sp=` hiện tên model và ghi URL model cho sales | PA B: đổi link nút về `/lien-he/` |
+| Báo giá riêng `/bao-gia/` (PA A) | Mới; nút Nhận báo giá ở đầu trang, trang sản phẩm (`?sp=`), cuối mọi trang nhóm và giải pháp, trang dịch vụ (`?nguon=`). URL có tham số noindex. `/lien-he/` giữ form ngắn cho việc chung + dẫn sang `/bao-gia/` | PA B: đổi link nút về `/lien-he/` |
 | Tìm kiếm thông minh, noindex | `/tim-kiem/`: không phân biệt dấu, khoảng trắng; "h 2" ra NovaStar H2 trước, sản phẩm trước bài | — |
 | Khối thiếu dữ liệu thì ẩn | Nhóm không có sản phẩm, mục menu trỏ trang chưa có đều không hiện | — |
 
@@ -37,6 +37,20 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
   `/phu-kien-san-khau/` gộp vào hub "Bàn điều khiển & phụ kiện sân khấu"; danh mục rỗng Skylight, Đèn tạo hiệu ứng, Chớp
   LED — ghi vào bảng URL cũ → đích, chỉ 301 khi sếp duyệt.
 - 23 sản phẩm WordPress chưa nhập (Bảng 560 SP có 560, web thử 537): quyết từng URL.
+
+## Rà độc lập (Fable 5.2, 20/11 — Codex hết hạn mức)
+
+13 mục (1 HIGH, 6 MEDIUM, 6 LOW), đã sửa hết:
+- S-01 (chặn): chạy lại `suon` ghi đè sửa trong CMS → mỗi bản ghi lưu `suonDaAp`; chỉ ghi trường còn đúng giá trị lần trước
+  đã áp, trường biên tập đã sửa thì giữ và báo `suon-giu-sua-cms`; không đổi trạng thái xuất bản. Tái hiện: đổi nhóm chính
+  wpId 12465 và tên Switcher trong CMS → chạy `suon` → cả hai được giữ.
+- S-02: nhóm mới nhận diện bằng `maSuon`, tìm cả thùng rác; slug đã thành chuyển hướng thì không tạo lại; lỗi tạo không dừng lệnh.
+- S-03: `--ghi-de` cho `nhom`/`san-pham` tự chạy `suon` (ghi đè theo nguồn). Tái hiện: `--nhap nhom --ghi-de` → tên, cha theo sườn.
+- S-04: hub loại thiết bị lọc theo nhóm chính (trang, đếm, menu, proxy cùng một quy tắc).
+- S-05, S-06, S-08: bảng xổ cuộn trong màn hình, danh sách dài chia cột; Tab ra ngoài thì đóng; "Xem mục … →".
+- S-07: `/tai-nguyen/` lấy hết tài liệu có tệp, chia theo loại; test P3-21 dọn tài liệu thử; 43 tài liệu thử cũ vào thùng rác.
+- S-09: nhóm chưa có văn dùng mô tả tự sinh. S-10: `/bao-gia/?…` noindex. S-11: nút báo giá theo ngữ cảnh, `/lien-he/` cho việc
+  chung. S-12: tài liệu này. S-13: bộ đếm `suon` chỉ đếm lần ghi thật.
 
 ## Kiểm
 

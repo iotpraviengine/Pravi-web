@@ -59,15 +59,25 @@ export async function GET(request: Request) {
         return { loai: "song", trang, soTrang: tongSoTrang(Number(demBai?.n ?? 0)) };
       }
       if (dd.loai !== "nhom-san-pham") return { loai: "song", trang };
-      // FR-018: trang nhóm liệt kê sản phẩm của nhóm và mọi nhóm con đang xuất bản (cùng định nghĩa với TrangNhomSanPham).
+      // FR-018: trang nhóm liệt kê sản phẩm của nhóm và mọi nhóm con đang xuất bản — CÙNG quy tắc với dieuKienSanPham
+      // (src/lib/cayNhom.ts): cây gốc là loại thiết bị → theo nhóm chính (chưa có nhóm chính thì theo nhom); còn lại theo nhom.
       const dem = (
         await tx.execute(
           sql`WITH RECURSIVE cay AS (
                 SELECT id FROM nhom_san_pham WHERE id = ${Number(dd.tro)}
                 UNION SELECT n.id FROM nhom_san_pham n JOIN cay ON n.cha_id = cay.id WHERE n._status = 'published' AND n.deleted_at IS NULL
-              )
-              SELECT count(DISTINCT p.id)::int AS n FROM san_pham p JOIN san_pham_rels r ON r.parent_id = p.id AND r.path = 'nhom' AND r.nhom_san_pham_id IN (SELECT id FROM cay)
-              WHERE p._status = 'published' AND p.deleted_at IS NULL`,
+              ), len AS (
+                SELECT id, cha_id, loai_nhom, 0 AS sau FROM nhom_san_pham WHERE id = ${Number(dd.tro)}
+                UNION SELECT n.id, n.cha_id, n.loai_nhom, len.sau + 1 FROM nhom_san_pham n JOIN len ON n.id = len.cha_id
+                WHERE n._status = 'published' AND n.deleted_at IS NULL
+              ), goc AS (SELECT loai_nhom FROM len ORDER BY sau DESC LIMIT 1)
+              SELECT count(DISTINCT p.id)::int AS n FROM san_pham p
+              WHERE p._status = 'published' AND p.deleted_at IS NULL AND (
+                CASE WHEN (SELECT loai_nhom FROM goc) = 'loai-thiet-bi'
+                  THEN p.nhom_chinh_id IN (SELECT id FROM cay)
+                    OR (p.nhom_chinh_id IS NULL AND EXISTS (SELECT 1 FROM san_pham_rels r WHERE r.parent_id = p.id AND r.path = 'nhom' AND r.nhom_san_pham_id IN (SELECT id FROM cay)))
+                  ELSE EXISTS (SELECT 1 FROM san_pham_rels r WHERE r.parent_id = p.id AND r.path = 'nhom' AND r.nhom_san_pham_id IN (SELECT id FROM cay))
+                END)`,
         )
       ).rows[0];
       return { loai: "song", trang, soTrang: tongSoTrang(Number(dem?.n ?? 0)) };

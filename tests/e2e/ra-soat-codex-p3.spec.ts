@@ -194,6 +194,8 @@ test.describe("rà soát Codex Phase 3", () => {
     expect(spNgoai.status).toBe(400);
     // Dọn: bỏ đối chiếu rồi đưa sản phẩm thử vào thùng rác.
     expect((await qt("PATCH", `/san-pham/${sp.json.doc.id}`, { thongSo: [], deletedAt: new Date().toISOString() })).status).toBe(200);
+    // Tài liệu thử cũng vào thùng rác — không được hiện công khai ở /tai-nguyen/ (Fable S-07).
+    for (const id of [tl.json.doc.id, tlNgoai.json.doc.id]) expect((await qt("PATCH", `/tai-lieu/${id}`, { deletedAt: new Date().toISOString() })).status, `tài liệu thử ${id}`).toBe(200);
   });
 
   test("P3-25: bỏ tên miền hãng mà tài liệu nguồn (chỉ có URL) dựa vào → 400; bỏ tên miền không dùng → được", async () => {
@@ -236,7 +238,12 @@ test.describe("rà soát Codex Phase 3", () => {
     for (const q of ["?trang=99", "?trang=0", "?trang=abc", "?trang=1e3", "?trang=9999999999", "?trang=2&trang=3", "?trang=-1"]) {
       expect((await fetch(`${GOC}/phu-kien-man-led/${q}`)).status, q).toBe(404);
     }
-    expect((await fetch(`${GOC}/phu-kien-man-led/?trang=5`)).status).toBe(200);
+    // Trang cuối đọc từ chính trang ("trang 1/N") — số trang đổi khi nhóm lọc theo nhóm chính (FR-018, Fable S-04).
+    const html = await (await fetch(`${GOC}/phu-kien-man-led/`)).text();
+    const cuoi = Number(html.match(/trang 1\/(\d+)/)?.[1] ?? 1);
+    expect(cuoi).toBeGreaterThan(1);
+    expect((await fetch(`${GOC}/phu-kien-man-led/?trang=${cuoi}`)).status).toBe(200);
+    expect((await fetch(`${GOC}/phu-kien-man-led/?trang=${cuoi + 1}`)).status).toBe(404);
   });
 
   test("P3-13: trang nhóm phân trang bằng liên kết thường", async ({ browser }) => {

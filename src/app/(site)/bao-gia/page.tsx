@@ -16,12 +16,18 @@ import { siteUrl } from "@/lib/site";
  */
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-export const metadata: Metadata = {
-  title: "Nhận báo giá",
-  description: "Gửi nhu cầu màn hình LED, đèn sân khấu, thiết bị hiệu ứng để kỹ thuật SKV Lighting gọi lại tư vấn cấu hình và báo giá.",
-  alternates: { canonical: `${siteUrl}/bao-gia/` },
-  other: { "skv:id": "tuyen-co-dinh:bao-gia" },
-};
+// URL có ngữ cảnh (?sp=, ?nguon=) là URL phát sinh — noindex, follow (tab "Cho máy đọc" của sườn; Fable S-10).
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const sp = await searchParams;
+  const coThamSo = sp.sp !== undefined || sp.nguon !== undefined;
+  return {
+    title: "Nhận báo giá",
+    description: "Gửi nhu cầu màn hình LED, đèn sân khấu, thiết bị hiệu ứng để kỹ thuật SKV Lighting gọi lại tư vấn cấu hình và báo giá.",
+    alternates: { canonical: `${siteUrl}/bao-gia/` },
+    ...(coThamSo ? { robots: { index: false, follow: true } } : {}),
+    other: { "skv:id": "tuyen-co-dinh:bao-gia" },
+  };
+}
 
 export const instant = false;
 
@@ -76,7 +82,7 @@ export default async function BaoGia({ searchParams }: Props) {
             Gọi <a href={lh.tel}>{lh.hotline}</a> hoặc nhắn <a href={lh.zaloUrl}>Zalo</a>.
           </p>
           <p className="muted small" style={{ marginTop: 12 }}>
-            Việc chung (hợp tác, hỗ trợ kỹ thuật, bảo hành) xem ở trang <a href="/lien-he/">Liên hệ</a>.
+            Việc chung (hợp tác, hỗ trợ kỹ thuật, bảo hành) xem ở trang <Link href="/lien-he/">Liên hệ</Link>.
           </p>
         </section>
       </div>

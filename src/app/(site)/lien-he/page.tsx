@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { FormBaoGia } from "@/components/FormBaoGia";
 import { docLienHe } from "@/lib/lienHe";
@@ -18,12 +19,14 @@ export default async function LienHe() {
     <main className="container section-sm">
       <h1 className="headline">Liên hệ SKV Lighting</h1>
       <p className="lead" style={{ marginTop: 12, maxWidth: 680 }}>
-        Gọi hotline, nhắn Zalo hoặc gửi vài thông tin bên dưới. Kỹ thuật SKV gọi lại để hỏi thêm và báo giá.
+        Gọi hotline, nhắn Zalo hoặc gửi vài thông tin bên dưới. Kỹ thuật SKV gọi lại để hỏi thêm. Cần báo giá thiết bị hay công trình,
+        dùng trang <Link href="/bao-gia/">Nhận báo giá</Link>.
       </p>
       <div className="grid grid-2" style={{ marginTop: 32, alignItems: "start" }}>
         <section aria-labelledby="gui-thong-tin">
+          {/* Sườn PA A: Liên hệ cho việc chung (form ngắn); báo giá ở /bao-gia/ (Fable S-11). */}
           <h2 id="gui-thong-tin" className="title">
-            Nhận báo giá
+            Gửi yêu cầu
           </h2>
           <FormBaoGia trangGui="/lien-he/" hotline={lh.hotline} />
         </section>

@@ -59,9 +59,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <a href={lh.zaloUrl} className={s.nutDau}>
               Zalo
             </a>
-            <a href="/bao-gia/" className={`${s.nutDau} ${s.nutChinh}`}>
+            <Link href="/bao-gia/" className={`${s.nutDau} ${s.nutChinh}`}>
               Nhận báo giá
-            </a>
+            </Link>
           </nav>
           <MenuChinh muc={dh.muc} />
         </header>
@@ -126,6 +126,21 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             Hotline <a href={lh.tel}>{lh.hotline}</a> · Zalo <a href={lh.zaloUrl}>{lh.hotline}</a> · <a href={`mailto:${lh.email}`}>{lh.email}</a> ·{" "}
             <Link href="/lien-he/">Liên hệ</Link>
           </p>
+          {/* Sườn: chân trang có mạng xã hội — từ global Liên hệ, chỉ link https (Fable S-12). */}
+          {(lh.mangXaHoi ?? []).filter((m) => /^https:\/\//.test(m.url)).length ? (
+            <p>
+              {(lh.mangXaHoi ?? [])
+                .filter((m) => /^https:\/\//.test(m.url))
+                .map((m, i) => (
+                  <span key={m.url}>
+                    {i ? " · " : ""}
+                    <a href={m.url} rel="me noopener">
+                      {m.ten}
+                    </a>
+                  </span>
+                ))}
+            </p>
+          ) : null}
         </footer>
         <ThanhGoiNhanh tel={lh.tel} zalo={lh.zaloUrl} hotline={lh.hotline} />
       </body>

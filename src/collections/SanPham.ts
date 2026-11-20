@@ -2,6 +2,7 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
+import { truongSuonDaAp } from "../fields/truongSuon";
 import { PHIEN_BAN_CO_URL, vongDoiUrl } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 import { soLieuTrongVan } from "../lib/phatHienSoLieu";
@@ -69,6 +70,7 @@ export const SanPham: CollectionConfig = {
       filterOptions: { loaiNhom: { equals: "loai-thiet-bi" } },
       admin: { position: "sidebar", description: "Nhóm loại thiết bị nhỏ nhất của sản phẩm (ví dụ Module LED). Dùng cho đường dẫn vị trí." },
     },
+    truongSuonDaAp,
     {
       name: "trangThai",
       label: "Tình trạng kinh doanh",

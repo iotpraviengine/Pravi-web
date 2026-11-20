@@ -7,9 +7,10 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { absolute } from "@/lib/site";
 
-import { demSanPham, docCayNhom, viTriNhom } from "@/lib/cayNhom";
+import { demSanPham, dieuKienSanPham, docCayNhom, viTriNhom } from "@/lib/cayNhom";
 
 import { laySanPhamCongKhai, layPayload, TheSanPham, type Ref } from "./chung";
+import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 
 /**
@@ -25,7 +26,7 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
   const cay = await docCayNhom(payload);
   const [conDem, spR] = await Promise.all([
     Promise.all(cay.con(n.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) }))),
-    laySanPhamCongKhai({ nhom: { in: cay.conChau(n.id) } }, MOI_TRANG, trang),
+    laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang),
   ]);
   const viTri = viTriNhom(cay, n.id);
   const con = conDem.filter((c) => c.so > 0);
@@ -121,6 +122,7 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </nav>
         ) : null}
       </section>
+      <NutBaoGia nguon={n.slug} loiMoi={`Cần tư vấn cấu hình và báo giá ${n.ten}? Gửi nhu cầu, kỹ thuật SKV gọi lại.`} />
     </main>
   );
 }

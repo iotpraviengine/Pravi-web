@@ -4,7 +4,10 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 
 import { layPayload } from "./chung";
+import { docDieuHuong } from "@/lib/dieuHuong";
+
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
+import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 
 /**
@@ -23,6 +26,12 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
     .map((sl) => (chaR?.docs as unknown as { tieuDe: string; slug: string }[] | undefined)?.find((d) => d.slug === sl))
     .filter((x): x is { tieuDe: string; slug: string } => Boolean(x));
   const noiDung = t.noiDung ? lamSachHtml(t.noiDung).html : "";
+  // Trang cấp 1 nằm trong menu con của một mục (Lắp đặt màn LED dưới Dịch vụ): breadcrumb qua mục đó (sườn FR-018).
+  const href = duongDanChuan(t.slug);
+  const dh = await docDieuHuong();
+  const mucCha = cha.length ? undefined : dh.muc.find((m) => m.href && m.href !== href && m.con.some((c) => c.href === href));
+  // Dịch vụ: khối nhận báo giá theo ngữ cảnh (Fable S-11).
+  const laDichVu = href === "/dich-vu/" || dh.muc.some((m) => m.href === "/dich-vu/" && m.con.some((c) => c.href === href));
   return (
     <main className="container">
       <article className="container-narrow section-sm" style={{ paddingInline: 0 }}>
@@ -31,6 +40,11 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
             <li>
               <Link href="/">Trang chủ</Link>
             </li>
+            {mucCha ? (
+              <li>
+                <a href={mucCha.href!}>{mucCha.nhan}</a>
+              </li>
+            ) : null}
             {cha.map((c) => (
               <li key={c.slug}>
                 <a href={duongDanChuan(c.slug)}>{c.tieuDe}</a>
@@ -42,7 +56,8 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
         <h1 className={s.tenSp}>{t.tieuDe}</h1>
         {noiDung ? <div className="prose" data-van="noi-dung-trang" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
         {/* Trang tổng mục (Dịch vụ, Về SKV, Thương hiệu…): liệt kê trang con theo menu (sườn FR-018). */}
-        <DanhSachTrongMuc href={duongDanChuan(t.slug)} tieuDe={t.slug === "thuong-hieu" ? "Các thương hiệu" : "Trong mục này"} />
+        <DanhSachTrongMuc href={href} tieuDe={t.slug === "thuong-hieu" ? "Các thương hiệu" : "Trong mục này"} />
+        {laDichVu ? <NutBaoGia nguon={t.slug} loiMoi={`Cần ${t.tieuDe.toLocaleLowerCase("vi")}? Gửi nhu cầu, kỹ thuật SKV khảo sát và báo giá.`} /> : null}
       </article>
     </main>
   );

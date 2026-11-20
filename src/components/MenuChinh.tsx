@@ -42,7 +42,8 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
                   </a>
                 </li>
               );
-            const nhieuCot = m.con.some((c) => c.con.length);
+            // Cấp 3 (Sản phẩm) hoặc danh sách dài (Thương hiệu: 17 hãng) → bảng rộng nhiều cột, không tràn đáy màn hình (S-05).
+            const nhieuCot = m.con.some((c) => c.con.length) || m.con.length > 8;
             return (
               <li key={m.nhan} className={s.coCon}>
                 <details className={s.tha}>
@@ -55,13 +56,13 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
                   <div className={`${s.bang} ${nhieuCot ? s.bangRong : ""}`}>
                     {m.href ? (
                       <a href={m.href} className={s.tatCa}>
-                        Tất cả {m.nhan.toLowerCase()} →
+                        Xem mục {m.nhan} →
                       </a>
                     ) : null}
                     <ul className={nhieuCot ? s.cot : s.danhSach}>
                       {m.con.map((c) => (
                         <li key={c.href}>
-                          <a href={c.href} className={nhieuCot ? s.lkNhom : s.lkCon}>
+                          <a href={c.href} className={c.con.length ? s.lkNhom : s.lkCon}>
                             {c.nhan}
                           </a>
                           {c.con.length ? (

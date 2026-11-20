@@ -69,8 +69,8 @@ export default async function SanPhamPage() {
         </nav>
         <h1 className={s.tenSp}>Sản phẩm</h1>
         <p className={s.moTaNhom}>
-          Thiết bị SKV Lighting cung cấp, chia theo loại thiết bị. Tìm theo hãng ở mục <a href="/thuong-hieu/">Thương hiệu</a>, theo không gian sử dụng ở mục{" "}
-          <a href="/giai-phap/">Giải pháp</a>.
+          Thiết bị SKV Lighting cung cấp, chia theo loại thiết bị. Tìm theo hãng ở mục <Link href="/thuong-hieu/">Thương hiệu</Link>, theo không gian sử dụng ở mục{" "}
+          <Link href="/giai-phap/">Giải pháp</Link>.
         </p>
       </div>
 
@@ -98,9 +98,9 @@ export default async function SanPhamPage() {
 
       <section className={k.cuoi} aria-label="Nhận báo giá">
         <p>Chưa chắc chọn thiết bị nào? Gửi nhu cầu, SKV tư vấn cấu hình và báo giá.</p>
-        <a className="btn btn-primary" href="/bao-gia/?nguon=san-pham">
+        <Link className="btn btn-primary" href="/bao-gia/?nguon=san-pham">
           Nhận báo giá
-        </a>
+        </Link>
       </section>
     </main>
   );

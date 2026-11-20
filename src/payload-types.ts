@@ -174,6 +174,15 @@ export interface SanPham {
    * Nhóm loại thiết bị nhỏ nhất của sản phẩm (ví dụ Module LED). Dùng cho đường dẫn vị trí.
    */
   nhomChinh?: (number | null) | NhomSanPham;
+  suonDaAp?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   trangThai: 'con-ban' | 'ngung-ban' | 'chua-ban';
   thayThe?: (number | null) | SanPham;
   anh?: (number | Media)[] | null;
@@ -308,6 +317,16 @@ export interface NhomSanPham {
    * Loại thiết bị hiện ở menu Sản phẩm; Ứng dụng hiện ở Giải pháp; Hãng ở Thương hiệu.
    */
   loaiNhom: 'loai-thiet-bi' | 'ung-dung' | 'hang' | 'dong' | 'khac';
+  suonDaAp?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  maSuon?: string | null;
   anh?: (number | null) | Media;
   thuTu?: number | null;
   seo?: {
@@ -915,6 +934,7 @@ export interface SanPhamSelect<T extends boolean = true> {
   thuongHieu?: T;
   nhom?: T;
   nhomChinh?: T;
+  suonDaAp?: T;
   trangThai?: T;
   thayThe?: T;
   anh?: T;
@@ -977,6 +997,8 @@ export interface NhomSanPhamSelect<T extends boolean = true> {
   canDuyetVan?: T;
   cha?: T;
   loaiNhom?: T;
+  suonDaAp?: T;
+  maSuon?: T;
   anh?: T;
   thuTu?: T;
   seo?:

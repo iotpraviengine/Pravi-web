@@ -44,9 +44,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     trang.loai === "san-pham"
       ? seoCongKhaiSanPham(d as Parameters<typeof seoCongKhaiSanPham>[0])
       : trang.loai === "nhom-san-pham"
-        ? d.canDuyetVan === false
-          ? { tieuDe: d.seo?.tieuDe || null, moTa: String(d.seo?.moTa || d.moTa || "") || null }
-          : { tieuDe: null, moTa: `${String(d.ten ?? "")} do SKV Lighting phân phối, tư vấn và lắp đặt. Xem các sản phẩm trong nhóm và liên hệ để nhận báo giá.` }
+        ? d.canDuyetVan === false && (d.seo?.moTa || d.moTa)
+          ? { tieuDe: d.seo?.tieuDe || null, moTa: String(d.seo?.moTa || d.moTa) }
+          : // Văn chưa duyệt, hoặc nhóm mới chưa có văn (Fable S-09): câu tự sinh không mang số liệu.
+            { tieuDe: d.canDuyetVan === false ? d.seo?.tieuDe || null : null, moTa: `${String(d.ten ?? "")} do SKV Lighting phân phối, tư vấn và lắp đặt. Xem các sản phẩm trong nhóm và liên hệ để nhận báo giá.` }
         : { tieuDe: d.seo?.tieuDe || null, moTa: (d.seo?.moTa as string | null | undefined) || (typeof d.tomTat === "string" ? d.tomTat : null) || null };
   const ten = String(d.tieuDe || d.ten || trang.slug);
   const n = trang.loai === "nhom-san-pham" || trang.loai === "chuyen-muc" ? await soTrang(searchParams) : 1;

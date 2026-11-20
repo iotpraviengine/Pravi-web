@@ -296,3 +296,19 @@
 .trongMuc a:hover {
   background: var(--bg-alt);
 }
+
+/* Khối nhận báo giá cuối trang (Fable S-11). */
+.baoGia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 32px 0 64px;
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.baoGia p {
+  margin: 0;
+  color: var(--text-2);
+}

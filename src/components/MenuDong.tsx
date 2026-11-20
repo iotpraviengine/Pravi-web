@@ -34,12 +34,24 @@ export function MenuDong() {
     for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-menu] a[href]")) {
       if (a.getAttribute("href") === duong) a.setAttribute("aria-current", "page");
     }
+    // Focus rời khỏi một menu đang mở (Tab ra ngoài) → đóng, để bảng xổ không che phần tử đang focus (WCAG 2.4.11, Fable S-06).
+    const khiRoi = (e: FocusEvent) => {
+      const d = e.currentTarget as HTMLDetailsElement;
+      const toi = e.relatedTarget as Node | null;
+      if (d.open && toi && !d.contains(toi)) d.open = false;
+    };
     const tat = ds();
-    tat.forEach((d) => d.addEventListener("toggle", khiMo));
+    tat.forEach((d) => {
+      d.addEventListener("toggle", khiMo);
+      d.addEventListener("focusout", khiRoi);
+    });
     document.addEventListener("click", khiBam);
     document.addEventListener("keydown", khiPhim);
     return () => {
-      tat.forEach((d) => d.removeEventListener("toggle", khiMo));
+      tat.forEach((d) => {
+        d.removeEventListener("toggle", khiMo);
+        d.removeEventListener("focusout", khiRoi);
+      });
       document.removeEventListener("click", khiBam);
       document.removeEventListener("keydown", khiPhim);
     };
