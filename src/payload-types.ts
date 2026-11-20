@@ -71,6 +71,7 @@ export interface Config {
     'nhom-san-pham': NhomSanPham;
     'thuong-hieu': ThuongHieu;
     'tai-lieu': TaiLieu;
+    'yeu-cau-bao-gia': YeuCauBaoGia;
     media: Media;
     'duong-dan': DuongDan;
     'chuyen-huong': ChuyenHuong;
@@ -88,6 +89,7 @@ export interface Config {
     'nhom-san-pham': NhomSanPhamSelect<false> | NhomSanPhamSelect<true>;
     'thuong-hieu': ThuongHieuSelect<false> | ThuongHieuSelect<true>;
     'tai-lieu': TaiLieuSelect<false> | TaiLieuSelect<true>;
+    'yeu-cau-bao-gia': YeuCauBaoGiaSelect<false> | YeuCauBaoGiaSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'duong-dan': DuongDanSelect<false> | DuongDanSelect<true>;
     'chuyen-huong': ChuyenHuongSelect<false> | ChuyenHuongSelect<true>;
@@ -104,9 +106,15 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'trang-chu': TrangChu;
+    'lien-he': LienHe;
+    'cau-hinh': CauHinh;
     'phien-ban-url': PhienBanUrl;
   };
   globalsSelect: {
+    'trang-chu': TrangChuSelect<false> | TrangChuSelect<true>;
+    'lien-he': LienHeSelect<false> | LienHeSelect<true>;
+    'cau-hinh': CauHinhSelect<false> | CauHinhSelect<true>;
     'phien-ban-url': PhienBanUrlSelect<false> | PhienBanUrlSelect<true>;
   };
   locale: null;
@@ -369,6 +377,43 @@ export interface TaiLieu {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "yeu-cau-bao-gia".
+ */
+export interface YeuCauBaoGia {
+  id: number;
+  soDienThoai: string;
+  loaiCongTrinh?:
+    | (
+        | 'hoi-truong'
+        | 'phong-hop'
+        | 'san-khau-su-kien'
+        | 'bar-karaoke'
+        | 'tiec-cuoi-nha-hang'
+        | 'truong-hoc-co-quan'
+        | 'ngoai-troi-mat-tien'
+        | 'khac'
+      )
+    | null;
+  dienTich?: number | null;
+  khiNaoCan?: ('cang-som-cang-tot' | 'trong-thang-nay' | '1-3-thang-toi' | 'dang-tham-khao') | null;
+  trangGui?: string | null;
+  thoiDiem: string;
+  ipBam?: string | null;
+  trangThai: 'moi' | 'da-goi' | 'dang-bao-gia' | 'xong' | 'rac';
+  ghiChu?: string | null;
+  email?: {
+    daGui?: boolean | null;
+    lanThu?: number | null;
+    loiCuoi?: string | null;
+    dangGuiDen?: string | null;
+    messageId?: string | null;
+    guiLuc?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "duong-dan".
  */
 export interface DuongDan {
@@ -502,6 +547,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tai-lieu';
         value: number | TaiLieu;
+      } | null)
+    | ({
+        relationTo: 'yeu-cau-bao-gia';
+        value: number | YeuCauBaoGia;
       } | null)
     | ({
         relationTo: 'media';
@@ -712,6 +761,33 @@ export interface TaiLieuSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "yeu-cau-bao-gia_select".
+ */
+export interface YeuCauBaoGiaSelect<T extends boolean = true> {
+  soDienThoai?: T;
+  loaiCongTrinh?: T;
+  dienTich?: T;
+  khiNaoCan?: T;
+  trangGui?: T;
+  thoiDiem?: T;
+  ipBam?: T;
+  trangThai?: T;
+  ghiChu?: T;
+  email?:
+    | T
+    | {
+        daGui?: T;
+        lanThu?: T;
+        loiCuoi?: T;
+        dangGuiDen?: T;
+        messageId?: T;
+        guiLuc?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -861,6 +937,121 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trang-chu".
+ */
+export interface TrangChu {
+  id: number;
+  dongNho?: string | null;
+  tieuDe: string;
+  tieuDeNhan?: string | null;
+  doanDau?: string | null;
+  chuThichCongTrinh?: string | null;
+  video?: string | null;
+  videoDienThoai?: string | null;
+  anhDau?: string | null;
+  lienKetManLed?: string | null;
+  lienKetDenSanKhau?: string | null;
+  lienKetCongTrinh?: string | null;
+  lienKetTinTuc?: string | null;
+  /**
+   * Bốn ô theo bản duyệt: bộ xử lý, hiệu ứng, phun tuyết, bong bóng (thứ tự cố định theo hiệu ứng của từng ô).
+   */
+  oSanPham?:
+    | {
+        loai: 'xu-ly' | 'hieu-ung' | 'tuyet' | 'bong-bong';
+        tieuDe: string;
+        mieuTa?: string | null;
+        nhan: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Ảnh + tên công trình chạy ngang. Khi có trang công trình (Phase 5) thì gắn đường dẫn.
+   */
+  congTrinh?:
+    | {
+        ten: string;
+        anh: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tinNoiBat?:
+    | {
+        tieuDe: string;
+        ngay: string;
+        nhan?: string | null;
+        anh?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buoc?:
+    | {
+        ten: string;
+        id?: string | null;
+      }[]
+    | null;
+  tieuDeBaoGia?: string | null;
+  doanBaoGia?: string | null;
+  /**
+   * Ô nào chưa có nội dung thì trang chủ không hiện ô đó (không hiện chữ “Chờ sếp điền” cho khách).
+   */
+  camKet?:
+    | {
+        ten: string;
+        noiDung?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lien-he".
+ */
+export interface LienHe {
+  id: number;
+  hotline: string;
+  dienThoai?: string | null;
+  zalo: string;
+  email: string;
+  congTy?: string | null;
+  mst?: string | null;
+  truSo?: string | null;
+  vanPhong?: string | null;
+  mangXaHoi?:
+    | {
+        ten: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cau-hinh".
+ */
+export interface CauHinh {
+  id: number;
+  /**
+   * Mỗi yêu cầu báo giá mới gửi một email tới các địa chỉ này. Máy chủ SMTP cấu hình ở biến môi trường.
+   */
+  emailNhanBaoGia?:
+    | {
+        email: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "phien-ban-url".
  */
 export interface PhienBanUrl {
@@ -868,6 +1059,109 @@ export interface PhienBanUrl {
   so: number;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trang-chu_select".
+ */
+export interface TrangChuSelect<T extends boolean = true> {
+  dongNho?: T;
+  tieuDe?: T;
+  tieuDeNhan?: T;
+  doanDau?: T;
+  chuThichCongTrinh?: T;
+  video?: T;
+  videoDienThoai?: T;
+  anhDau?: T;
+  lienKetManLed?: T;
+  lienKetDenSanKhau?: T;
+  lienKetCongTrinh?: T;
+  lienKetTinTuc?: T;
+  oSanPham?:
+    | T
+    | {
+        loai?: T;
+        tieuDe?: T;
+        mieuTa?: T;
+        nhan?: T;
+        url?: T;
+        id?: T;
+      };
+  congTrinh?:
+    | T
+    | {
+        ten?: T;
+        anh?: T;
+        url?: T;
+        id?: T;
+      };
+  tinNoiBat?:
+    | T
+    | {
+        tieuDe?: T;
+        ngay?: T;
+        nhan?: T;
+        anh?: T;
+        url?: T;
+        id?: T;
+      };
+  buoc?:
+    | T
+    | {
+        ten?: T;
+        id?: T;
+      };
+  tieuDeBaoGia?: T;
+  doanBaoGia?: T;
+  camKet?:
+    | T
+    | {
+        ten?: T;
+        noiDung?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lien-he_select".
+ */
+export interface LienHeSelect<T extends boolean = true> {
+  hotline?: T;
+  dienThoai?: T;
+  zalo?: T;
+  email?: T;
+  congTy?: T;
+  mst?: T;
+  truSo?: T;
+  vanPhong?: T;
+  mangXaHoi?:
+    | T
+    | {
+        ten?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cau-hinh_select".
+ */
+export interface CauHinhSelect<T extends boolean = true> {
+  emailNhanBaoGia?:
+    | T
+    | {
+        email?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

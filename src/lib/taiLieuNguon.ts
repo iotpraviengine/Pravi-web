@@ -31,9 +31,9 @@ function bamTep(f: string): string | null {
 /** Đường dẫn trên đĩa của tệp mà Media phục vụ: tệp WordPress cũ (UPLOADS_DIR) hoặc tệp tải lên mới (MEDIA_DIR). */
 export function tepTrenDia(m: MediaDoc): string | null {
   if (m.duongDanCu?.startsWith("/wp-content/uploads/")) {
-    return path.join(path.resolve(process.env.UPLOADS_DIR ?? "du-lieu/uploads"), decodeURIComponent(m.duongDanCu.slice("/wp-content/uploads/".length)));
+    return path.join(path.resolve(/*turbopackIgnore: true*/ process.env.UPLOADS_DIR ?? "du-lieu/uploads"), decodeURIComponent(m.duongDanCu.slice("/wp-content/uploads/".length)));
   }
-  if (m.filename) return path.join(path.resolve(process.env.MEDIA_DIR ?? "media"), m.filename);
+  if (m.filename) return path.join(path.resolve(/*turbopackIgnore: true*/ process.env.MEDIA_DIR ?? "media"), m.filename);
   return null;
 }
 

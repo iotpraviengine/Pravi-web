@@ -17,6 +17,10 @@ import { NhomSanPham } from "./collections/NhomSanPham";
 import { SanPham } from "./collections/SanPham";
 import { TaiLieu } from "./collections/TaiLieu";
 import { ThuongHieu } from "./collections/ThuongHieu";
+import { YeuCauBaoGia } from "./collections/YeuCauBaoGia";
+import { CauHinh } from "./globals/CauHinh";
+import { LienHe } from "./globals/LienHe";
+import { TrangChu } from "./globals/TrangChu";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -37,8 +41,8 @@ export default buildConfig({
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
   },
-  collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
-  globals: [PhienBanUrl],
+  collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, YeuCauBaoGia, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
+  globals: [TrangChu, LienHe, CauHinh, PhienBanUrl],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL ?? "" },

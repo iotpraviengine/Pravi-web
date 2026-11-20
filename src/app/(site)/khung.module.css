@@ -1,0 +1,81 @@
+/* Đầu trang và chân trang dùng chung (T057). */
+.dau {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px var(--gutter, 16px);
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line, #333);
+}
+.thuongHieu {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.thuongHieu img {
+  width: 30px;
+  height: auto;
+}
+.lienHe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nutDau {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: var(--step-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nutDau:hover {
+  background: var(--bg-alt);
+}
+.nutChinh {
+  background: var(--accent);
+  color: #fff;
+}
+.nutChinh:hover {
+  background: var(--accent-hover);
+}
+@media (max-width: 560px) {
+  .anNho,
+  .nutChinh {
+    display: none;
+  }
+}
+.chan {
+  padding: 32px var(--gutter, 16px) 96px;
+  border-top: 1px solid var(--line, #333);
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+.chan p + p {
+  margin-top: 6px;
+}
+.chan a {
+  color: var(--text);
+}
+@media (min-width: 761px) {
+  .chan {
+    padding-bottom: 32px;
+  }
+}

@@ -48,6 +48,7 @@ export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe, ghiD
   );
   const brands = JSON.parse(readFileSync(path.resolve("content/brands.json"), "utf8")) as { name: string; badge?: string; text?: string; featured?: boolean }[];
   const TRONG_TAM = ["ledman", "novastar", "boe", "pixelhue", "djpower", "muxwave"];
+  const DOI_TAC_TRANG_CHU = ["boe", "novastar", "pixelhue", "ledman", "muxwave", "gloshine", "yellow-river", "djpower", "magnimage", "filmbase"];
   // Tên miền tài liệu chính thức: chỉ ghi khi chắc chắn; còn lại để nhân viên bổ sung (không đoán).
   // en-website001.oss-us-east-1.aliyuncs.com: kho tài liệu của trang NovaStar (đúng host bucket, không phải cả aliyuncs.com).
   const TEN_MIEN: Record<string, string[]> = { novastar: ["novastar.tech", "en-website001.oss-us-east-1.aliyuncs.com"], pixelhue: ["pixelhue.com"] };
@@ -64,7 +65,9 @@ export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe, ghiD
       gioiThieu: b?.text,
       trongTam: TRONG_TAM.includes(d.slug),
       dangBan: d.slug !== "magnimage",
-      hienTrangChu: Boolean(b?.featured),
+      // Khối "Đối tác chính thức" của trang chủ bản duyệt (v17): đúng 10 hãng, đúng thứ tự (T054).
+      hienTrangChu: DOI_TAC_TRANG_CHU.includes(d.slug),
+      thuTu: DOI_TAC_TRANG_CHU.includes(d.slug) ? (DOI_TAC_TRANG_CHU.indexOf(d.slug) + 1) * 10 : 100,
       tenMienHang: (TEN_MIEN[d.slug] ?? []).map((tenMien) => ({ tenMien })),
     };
     const co = await payload.find({ collection: "thuong-hieu", where: { slug: { equals: d.slug } }, limit: 1, depth: 0 });

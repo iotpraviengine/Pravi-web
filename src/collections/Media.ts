@@ -17,7 +17,7 @@ export const Media: CollectionConfig = {
   access: { read: congKhaiTruThungRac, create: nhanVien, update: nhanVien, delete: quanTri },
   trash: true,
   upload: {
-    staticDir: path.resolve(process.cwd(), process.env.MEDIA_DIR ?? "media"),
+    staticDir: path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.MEDIA_DIR ?? "media"),
     filesRequiredOnCreate: false,
     mimeTypes: ["image/*", "application/pdf"],
   },

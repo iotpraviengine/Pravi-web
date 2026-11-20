@@ -1,0 +1,52 @@
+.thanh {
+  display: none;
+}
+@media (max-width: 760px) {
+  .thanh {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 1px solid var(--line, #333);
+    transition-property: transform, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+  .an {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.nut svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.zalo {
+  background: #0068ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thanh {
+    transition: none;
+  }
+}

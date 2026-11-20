@@ -1,0 +1,74 @@
+/**
+ * Kiểm dữ liệu form báo giá (T050) — đúng contracts/bao-gia-api.md. Một chỗ cho API (JSON và form không JS) và form.
+ */
+export const LOAI_CONG_TRINH = [
+  "Hội trường",
+  "Phòng họp",
+  "Sân khấu, sự kiện",
+  "Bar, karaoke",
+  "Tiệc cưới, nhà hàng",
+  "Trường học, cơ quan",
+  "Ngoài trời, mặt tiền",
+  "Khác",
+] as const;
+export const KHI_NAO_CAN = ["Càng sớm càng tốt", "Trong tháng này", "1–3 tháng tới", "Đang tham khảo"] as const;
+
+/**
+ * Giá trị lưu trong DB của một lựa chọn: không dấu, chỉ [a-z0-9-] (Payload dùng giá trị select làm tên enum GraphQL —
+ * chữ có dấu hay "–" làm hỏng cả lược đồ GraphQL). Nhãn tiếng Việt chỉ để hiển thị.
+ */
+export const giaTriLuaChon = (nhan: string) =>
+  nhan
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+/** Nhãn hiển thị từ giá trị đã lưu. */
+export const nhanLuaChon = (giaTri: string | null | undefined) => [...LOAI_CONG_TRINH, ...KHI_NAO_CAN].find((n) => giaTriLuaChon(n) === giaTri) ?? giaTri ?? null;
+
+export const LOI_SO_DIEN_THOAI = "Số chưa đúng. Nhập số di động 10 số (ví dụ 0912 345 678) hoặc số bàn có mã vùng.";
+export const LOI_DIEN_TICH = "Diện tích chỉ nhập số, ví dụ 7,5";
+export const LOI_DANH_SACH = "Chọn một mục trong danh sách.";
+
+/** Bỏ khoảng trắng, dấu chấm, gạch, ngoặc, dấu + rồi phải khớp ^(0\d{9,10}|84\d{9,10})$. Trả số đã chuẩn hóa hoặc null. */
+export function chuanHoaSoDienThoai(nhap: unknown): string | null {
+  if (typeof nhap !== "string") return null;
+  const so = nhap.replace(/[\s.\-()+]/g, "");
+  return /^(0\d{9,10}|84\d{9,10})$/.test(so) ? so : null;
+}
+
+/** Diện tích (m²): trống → null; số ≥ 0, ≤ 10.000, một dấu thập phân `,` hoặc `.`. Sai → undefined. */
+export function docDienTich(nhap: unknown): number | null | undefined {
+  if (nhap === undefined || nhap === null) return null;
+  const s = String(nhap).trim();
+  if (!s) return null;
+  if (!/^\d+([.,]\d+)?$/.test(s)) return undefined;
+  const n = Number(s.replace(",", "."));
+  return Number.isFinite(n) && n >= 0 && n <= 10000 ? n : undefined;
+}
+
+export type DuLieuBaoGia = { soDienThoai: string; loaiCongTrinh: string | null; dienTich: number | null; khiNaoCan: string | null; trangGui: string | null };
+export type KetQuaKiem = { ok: true; duLieu: DuLieuBaoGia } | { ok: false; loi: Record<string, string> };
+
+/** Kiểm cả form; `nhap` là object đã đọc từ JSON hoặc form (tên trường theo hợp đồng). */
+export function kiemBaoGia(nhap: Record<string, unknown>): KetQuaKiem {
+  const loi: Record<string, string> = {};
+  const so = chuanHoaSoDienThoai(nhap.soDienThoai);
+  if (!so) loi.soDienThoai = LOI_SO_DIEN_THOAI;
+  const dt = docDienTich(nhap.dienTich);
+  if (dt === undefined) loi.dienTich = LOI_DIEN_TICH;
+  const chon = (v: unknown, ds: readonly string[], ten: string) => {
+    const s = typeof v === "string" ? v.trim() : "";
+    if (!s) return null;
+    if (!ds.includes(s)) loi[ten] = LOI_DANH_SACH;
+    return s;
+  };
+  const loai = chon(nhap.loaiCongTrinh, LOAI_CONG_TRINH, "loaiCongTrinh");
+  const khi = chon(nhap.khiNaoCan, KHI_NAO_CAN, "khiNaoCan");
+  const trang = typeof nhap.trangGui === "string" && nhap.trangGui.startsWith("/") ? nhap.trangGui.slice(0, 500) : null;
+  if (Object.keys(loi).length) return { ok: false, loi };
+  return { ok: true, duLieu: { soDienThoai: so!, loaiCongTrinh: loai, dienTich: dt ?? null, khiNaoCan: khi, trangGui: trang } };
+}

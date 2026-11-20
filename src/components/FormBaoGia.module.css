@@ -1,0 +1,67 @@
+.form {
+  max-width: 560px;
+}
+.nhan {
+  display: block;
+  margin: 18px 0 6px;
+  font-weight: 600;
+  font-size: var(--step-small);
+}
+.o {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.o:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.o[aria-invalid="true"] {
+  border-color: var(--link);
+}
+.hai {
+  display: grid;
+  gap: 0 16px;
+}
+@media (min-width: 560px) {
+  .hai {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.loi {
+  margin-top: 6px;
+  color: var(--link);
+  font-size: var(--step-small);
+}
+.loi:empty {
+  display: none;
+}
+.tomTat {
+  padding: 12px 16px;
+  border: 1px solid var(--link);
+  border-radius: 12px;
+  font-size: var(--step-small);
+}
+.tomTat ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.tomTat a {
+  color: var(--link);
+  text-decoration: underline;
+}
+.gui {
+  margin-top: 24px;
+  min-height: 48px;
+}
+.xong {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: var(--step-lead);
+}

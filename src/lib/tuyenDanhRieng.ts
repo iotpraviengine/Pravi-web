@@ -4,10 +4,10 @@
  */
 
 /** Tuyến cố định ĐÃ có trang trong src/app/(site). Chỉ thêm vào đây khi trang đã dựng. */
-export const TUYEN_CO_DINH_DA_DUNG: readonly string[] = ["", "khong-tim-thay"];
+export const TUYEN_CO_DINH_DA_DUNG: readonly string[] = ["", "khong-tim-thay", "lien-he", "lien-he/da-nhan"];
 
 /** Tuyến cố định sẽ có (đã hứa trong hợp đồng) — dành trước, không slug nào được dùng. */
-export const TUYEN_CO_DINH_DU_KIEN: readonly string[] = ["san-pham", "tin-tuc", "cong-trinh", "lien-he", "lien-he/da-nhan", "tim-kiem"];
+export const TUYEN_CO_DINH_DU_KIEN: readonly string[] = ["san-pham", "tin-tuc", "cong-trinh", "tim-kiem"];
 
 /** Đoạn đầu dành riêng cho hệ thống. */
 export const TIEN_TO_HE_THONG: readonly string[] = ["admin", "api", "_next", "wp-content", "media"];

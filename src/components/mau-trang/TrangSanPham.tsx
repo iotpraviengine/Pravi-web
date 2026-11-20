@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
-import { HOTLINE, HOTLINE_TEL, ZALO } from "@/lib/lienHe";
+import { docLienHe } from "@/lib/lienHe";
 import { thongSoHopLe } from "@/lib/nguonHopLe";
 import { CHUA_CO_TAI_LIEU, giaTriHienThi, seoCongKhaiSanPham, thongSoTheoNhom } from "@/lib/sanPhamCongKhai";
 import { absolute } from "@/lib/site";
@@ -43,6 +43,7 @@ type TaiLieuCk = { id: number | string; ten: string; tenBan?: string | null; url
 export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const sp = doc as unknown as DocSp;
   const payload = await layPayload();
+  const lh = await docLienHe();
   // Hàng công khai = đã đối chiếu VÀ nguồn còn hợp lệ — cùng quy tắc với API (src/lib/nguonHopLe.ts).
   const nguonKiem = await thongSoHopLe(payload, sp.thongSo, sp.thuongHieu);
   const congKhai = nguonKiem.hang;
@@ -163,10 +164,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             </dl>
             {moTaNganSach ? <div className="prose" data-van="mo-ta-ngan" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
             <div className="actions" style={{ marginTop: 28 }}>
-              <a className="btn btn-primary" href={HOTLINE_TEL}>
-                Gọi {HOTLINE} để nhận báo giá
+              <a className="btn btn-primary" href={lh.tel}>
+                Gọi {lh.hotline} để nhận báo giá
               </a>
-              <a className="btn btn-secondary" href={ZALO}>
+              <a className="btn btn-secondary" href={lh.zaloUrl}>
                 Nhắn Zalo
               </a>
             </div>
@@ -221,7 +222,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
           </>
         ) : (
-          <p className={s.chuaCo}>{CHUA_CO_TAI_LIEU}. Gọi {HOTLINE} để nhận thông số chính hãng.</p>
+          <p className={s.chuaCo}>{CHUA_CO_TAI_LIEU}. Gọi {lh.hotline} để nhận thông số chính hãng.</p>
         )}
       </section>
 
