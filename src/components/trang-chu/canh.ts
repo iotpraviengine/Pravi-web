@@ -480,11 +480,13 @@ export function khoiDongCanh() {
     rvs.forEach(function (el) { io2.observe(el); });
   } else rvs.forEach(function (el) { el.classList.add('in'); });
 
-  var navLinks = $$('.nav__links a'), secs = navLinks.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+  // Mục thanh trên cùng trỏ tới trang thật (FR-017); phần tương ứng trong trang lấy từ data-phan. Tô sáng bằng data-dang-xem
+  // (không dùng aria-current: liên kết dẫn sang trang khác, không phải "trang hiện tại").
+  var navLinks = $$('.nav__links a'), secs = navLinks.map(function (a) { return d.getElementById(a.getAttribute('data-phan') || ''); });
   function navNow() {
     var y = scrollY + vh * 0.4, cur = -1;
     secs.forEach(function (el, i) { if (el && el.getBoundingClientRect().top + scrollY <= y) cur = i; });
-    navLinks.forEach(function (a, i) { a.setAttribute('aria-current', String(i === cur)); });
+    navLinks.forEach(function (a, i) { a.setAttribute('data-dang-xem', String(i === cur)); });
   }
 
   var marq = $('.marq'), mt = $('.marq__toggle');   // nút dừng dải ảnh công trình (dải chạy liên tục cần nút dừng)

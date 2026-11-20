@@ -166,6 +166,13 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
 - **FR-016**: Giai đoạn 2 chỉ làm tiếng Việt đầy đủ; bản tiếng Anh và tiếng Trung (đang có trong dự án tháng 10)
   được tắt và để giai đoạn sau. Đường dẫn tiếng Anh/Trung của bản tháng 10 chưa từng chạy công khai nên không cần 301.
 
+- **FR-017** (bổ sung 20/11): Mọi trang MUST có điều hướng tới các trang con chính. Trang con có thanh menu dùng
+  chung theo cấu trúc menu chính của web WordPress (Sản phẩm, Dịch vụ, Giải pháp, Công trình, Tin tức, Về SKV,
+  Liên hệ). Trên điện thoại menu mở bằng một nút. Menu MUST chạy được khi tắt JavaScript và dùng được bằng bàn phím.
+  Trang chủ giữ giao diện đã duyệt, nhưng các mục trên thanh trên cùng trỏ tới trang thật, không cuộn trong trang.
+  Menu sửa được trong trang quản trị, và chỉ nhận đường dẫn đang sống. `/san-pham/` có danh sách nhóm sản phẩm
+  ngay từ bây giờ; bộ lọc (FR-013) làm sau.
+
 ### Key Entities
 
 - **Sản phẩm**: tên, mã, hãng, nhóm, trạng thái (còn bán / ngừng bán), ảnh, thông số (mỗi thông số có nguồn),
@@ -210,6 +217,7 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
 - Q: Sau khi web mới chạy, biên tập viên có được tự đổi slug không? → A: Được, hệ thống tự sinh 301 (hiến pháp 1.1.0).
 - Q: Kiểm khả năng truy cập "100% trang" thế nào? → A: Quét toàn bộ trang, ở cả điện thoại và máy tính.
 - Q: Bài "Gộp" / "Gỡ + 301" trong báo cáo v2 chưa có trang đích hoặc chưa được sếp duyệt (306 + 59 URL, đếm 19/11) xử lý thế nào? → A: Tạm giữ nguyên trang (nhập như bài Giữ, URL trả 200). Khi được duyệt, quản trị viên gỡ trong trang quản trị và chọn trang đích (tự sinh 301 một bước).
+- Q (20/11, sau Phase 5): Web mới thiếu menu tới trang con — làm thế nào? → A: Làm menu theo menu web cũ trước Phase 6 (FR-017).
 
 ## Assumptions
 

@@ -1,0 +1,65 @@
+/* /san-pham/ bản danh sách nhóm (T100). */
+.khoi {
+  padding: 24px 0 48px;
+}
+.tieuDe {
+  margin: 0 0 16px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+}
+.luoiLoai {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.the {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.tenNhom {
+  margin: 0;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.tenNhom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+.tenNhom a:hover {
+  color: var(--link);
+}
+.dem {
+  margin: 0 0 12px;
+  color: var(--text-2);
+  font-size: var(--step-small);
+  font-variant-numeric: tabular-nums;
+}
+.luoiHang {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hang {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line);
+}
+.hang:hover {
+  background: var(--bg-alt);
+}

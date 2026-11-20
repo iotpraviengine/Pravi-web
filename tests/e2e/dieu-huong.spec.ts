@@ -1,0 +1,111 @@
+/**
+ * FR-017 (T102) — điều hướng toàn site: menu trang con, trang chủ trỏ tới trang thật, /san-pham/, chạy khi tắt JS,
+ * dùng được bằng bàn phím, CMS từ chối đường dẫn chết. Chạy ở cả 1440, 1024 và 390 px (ba project).
+ */
+import nextEnv from "@next/env";
+import { expect, test } from "@playwright/test";
+
+nextEnv.loadEnvConfig(process.cwd());
+const GOC = process.env.E2E_BASE_URL ?? "http://localhost:8080";
+const CHO_SUA_CMS = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(GOC) && Boolean(process.env.FIXTURE_ADMIN_EMAIL);
+const TRANG_CON = "/phan-mem-ledset/";
+
+const laDiDong = (w: number | undefined) => (w ?? 1440) < 1100;
+
+test("mọi liên kết menu trang con và chân trang trả 200, không chuyển hướng", async ({ page, request }) => {
+  await page.goto(TRANG_CON);
+  const href = await page.locator("[data-menu] a[href], footer nav a[href]").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))]);
+  expect(href.length).toBeGreaterThan(15);
+  for (const h of href) {
+    expect(h, h).toMatch(/^\/[^/]/);
+    const r = await request.get(h, { maxRedirects: 0 });
+    expect(r.status(), h).toBe(200);
+  }
+});
+
+test("menu trang con: mở menu con / nút Menu, Esc đóng và trả focus", async ({ page }) => {
+  await page.goto(TRANG_CON);
+  const w = page.viewportSize()?.width;
+  if (laDiDong(w)) {
+    const nut = page.getByText("Menu", { exact: true });
+    await expect(page.locator("nav[aria-label='Menu chính']").first()).toBeHidden();
+    await nut.click();
+    const tam = page.locator("details[data-menu] nav[aria-label='Menu chính']");
+    await expect(tam.getByRole("link", { name: "Lắp đặt màn hình LED" })).toBeVisible();
+    // Không tràn ngang khi mở bảng menu.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(tam).toBeHidden();
+    await expect(nut).toBeFocused();
+  } else {
+    const sp = page.locator("nav[data-menu] summary", { hasText: "Sản phẩm" });
+    await sp.focus();
+    await page.keyboard.press("Enter");
+    const lk = page.locator("nav[data-menu]").getByRole("link", { name: "Đèn sân khấu", exact: true });
+    await expect(lk).toBeVisible();
+    // Mở mục khác thì mục trước đóng.
+    await page.locator("nav[data-menu] summary", { hasText: "Dịch vụ" }).click();
+    await expect(lk).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("nav[data-menu] details[open]")).toHaveCount(0);
+    await expect(page.locator("nav[data-menu] summary", { hasText: "Dịch vụ" })).toBeFocused();
+    // Liên kết trang hiện tại được đánh dấu.
+    await page.goto("/tin-tuc/");
+    await expect(page.locator("nav[data-menu] a[href='/tin-tuc/']")).toHaveAttribute("aria-current", "page");
+  }
+});
+
+test.describe("tắt JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("menu vẫn mở và đi tới trang con", async ({ page }) => {
+    await page.goto(TRANG_CON);
+    if (laDiDong(page.viewportSize()?.width)) await page.getByText("Menu", { exact: true }).click();
+    else await page.locator("nav[data-menu] summary", { hasText: "Sản phẩm" }).click();
+    const lk = page.locator("[data-menu]").getByRole("link", { name: "Đèn sân khấu", exact: true }).locator("visible=true").first();
+    await lk.click();
+    await expect(page).toHaveURL(/\/den-san-khau\/$/);
+    await expect(page.locator("h1")).toHaveText(/Đèn Sân Khấu/i);
+  });
+});
+
+test("trang chủ: mục thanh trên cùng trỏ tới trang thật và trả 200", async ({ page, request }) => {
+  await page.goto("/");
+  const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  expect(href).toEqual(["/man-hinh-led/", "/den-san-khau/", "/san-pham/", "/cong-trinh/", "/lien-he/"]);
+  for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
+  // Chân trang trang chủ có danh sách trang chính.
+  await expect(page.locator("footer nav[aria-label='Các trang chính'] a")).toHaveCount(7);
+});
+
+test("/san-pham/: nhóm theo loại và theo hãng, đúng định danh tuyến cố định", async ({ page }) => {
+  const r = await page.goto("/san-pham/");
+  expect(r?.status()).toBe(200);
+  await expect(page.locator("meta[name='skv:id']")).toHaveAttribute("content", "tuyen-co-dinh:san-pham");
+  await expect(page.locator("h1")).toHaveText("Sản phẩm");
+  await expect(page.getByRole("heading", { name: "Theo loại" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Màn Hình LED", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Novastar", exact: true })).toBeVisible();
+  // Thứ tự đề mục không nhảy cấp (h1 → h2 → h3).
+  const cap = await page.locator("main h1, main h2, main h3").evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
+  for (let i = 1; i < cap.length; i++) expect(cap[i] - cap[i - 1]).toBeLessThanOrEqual(1);
+});
+
+test("CMS từ chối menu có đường dẫn chết hoặc ngoài web", async ({}, ti) => {
+  test.skip(ti.project.name !== "may-tinh" || !CHO_SUA_CMS, "Sửa CMS — chạy một lần, chỉ trên bản thử của máy");
+  const r = await fetch(`${GOC}/api/nguoi-dung/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: process.env.FIXTURE_BIEN_TAP_EMAIL, password: process.env.FIXTURE_BIEN_TAP_PASSWORD }),
+  });
+  const { token } = (await r.json()) as { token: string };
+  const h = { "content-type": "application/json", authorization: `JWT ${token}` };
+  const gui = (muc: unknown) => fetch(`${GOC}/api/globals/dieu-huong`, { method: "POST", headers: h, body: JSON.stringify({ muc }) });
+  const chet = await gui([{ nhan: "Thử", url: "/khong-co-trang-nay-e2e/" }]);
+  expect(chet.status).toBe(400);
+  expect(JSON.stringify(await chet.json())).toContain("khong-co-trang-nay-e2e");
+  const ngoai = await gui([{ nhan: "Thử", url: "https://example.com/" }]);
+  expect(ngoai.status).toBe(400);
+  // Menu không đổi sau hai lần từ chối.
+  const g = (await (await fetch(`${GOC}/api/globals/dieu-huong?depth=0`)).json()) as { muc?: { url: string }[] };
+  expect((g.muc ?? []).some((m) => m.url.includes("khong-co-trang-nay-e2e") || m.url.startsWith("http"))).toBe(false);
+});

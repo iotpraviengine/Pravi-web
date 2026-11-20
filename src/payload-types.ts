@@ -118,12 +118,14 @@ export interface Config {
   globals: {
     'trang-chu': TrangChu;
     'lien-he': LienHe;
+    'dieu-huong': DieuHuong;
     'cau-hinh': CauHinh;
     'phien-ban-url': PhienBanUrl;
   };
   globalsSelect: {
     'trang-chu': TrangChuSelect<false> | TrangChuSelect<true>;
     'lien-he': LienHeSelect<false> | LienHeSelect<true>;
+    'dieu-huong': DieuHuongSelect<false> | DieuHuongSelect<true>;
     'cau-hinh': CauHinhSelect<false> | CauHinhSelect<true>;
     'phien-ban-url': PhienBanUrlSelect<false> | PhienBanUrlSelect<true>;
   };
@@ -1476,6 +1478,36 @@ export interface LienHe {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dieu-huong".
+ */
+export interface DieuHuong {
+  id: number;
+  /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
+  /**
+   * Thứ tự trên web theo thứ tự ở đây. Mục có menu con: bấm vào mở danh sách con.
+   */
+  muc?:
+    | {
+        nhan: string;
+        url: string;
+        con?:
+          | {
+              nhan: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cau-hinh".
  */
 export interface CauHinh {
@@ -1586,6 +1618,30 @@ export interface LienHeSelect<T extends boolean = true> {
     | {
         ten?: T;
         url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dieu-huong_select".
+ */
+export interface DieuHuongSelect<T extends boolean = true> {
+  nguoiSua?: T;
+  muc?:
+    | T
+    | {
+        nhan?: T;
+        url?: T;
+        con?:
+          | T
+          | {
+              nhan?: T;
+              url?: T;
+              id?: T;
+            };
         id?: T;
       };
   updatedAt?: T;

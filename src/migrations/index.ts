@@ -11,6 +11,7 @@ import * as migration_20261120_020322_ra_soat_codex_p4 from './20261120_020322_r
 import * as migration_20261120_023606_nguoi_sua_global from './20261120_023606_nguoi_sua_global';
 import * as migration_20261120_050341_bai_viet_trang_cong_trinh from './20261120_050341_bai_viet_trang_cong_trinh';
 import * as migration_20261120_065704_nguoi_sua_noi_dung from './20261120_065704_nguoi_sua_noi_dung';
+import * as migration_20261120_080607_dieu_huong from './20261120_080607_dieu_huong';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261120_065704_nguoi_sua_noi_dung.up,
     down: migration_20261120_065704_nguoi_sua_noi_dung.down,
-    name: '20261120_065704_nguoi_sua_noi_dung'
+    name: '20261120_065704_nguoi_sua_noi_dung',
+  },
+  {
+    up: migration_20261120_080607_dieu_huong.up,
+    down: migration_20261120_080607_dieu_huong.down,
+    name: '20261120_080607_dieu_huong'
   },
 ];

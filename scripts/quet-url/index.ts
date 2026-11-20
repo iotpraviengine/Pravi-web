@@ -84,7 +84,7 @@ const duongDan = (u: string | null) => (u ? new URL(u, GOC).pathname + new URL(u
 const PHAM_VI = thamSo("--pham-vi");
 const tatCa = docCsv(path.resolve(DS));
 const thucTheTheoKhoa = new Map(tatCa.map((d) => [d.khoa, d.thuc_the]));
-const laSanPham = (tt?: string) => /^(san-pham|nhom-san-pham):/.test(tt ?? "");
+const laSanPham = (tt?: string) => /^(san-pham|nhom-san-pham):|^tuyen-co-dinh:san-pham$/.test(tt ?? ""); // /san-pham/ dựng ở T100
 const laBaiTrang = (tt?: string) => /^(bai-viet|chuyen-muc|trang|cong-trinh):|^tuyen-co-dinh:(tin-tuc|cong-trinh|trang-chu)$/.test(tt ?? "");
 const khoaDen = (den: string) => den.replace(/^https?:\/\/[^/]+/, "").replace(/^\/+|\/+$/g, "");
 const trongPhamVi = (d: Record<string, string>) => {

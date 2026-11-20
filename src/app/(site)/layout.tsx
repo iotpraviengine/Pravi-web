@@ -3,7 +3,9 @@ import { Familjen_Grotesk } from "next/font/google";
 import Link from "next/link";
 import type React from "react";
 
+import { MenuChinh } from "@/components/MenuChinh";
 import { ThanhGoiNhanh } from "@/components/ThanhGoiNhanh";
+import { docDieuHuong } from "@/lib/dieuHuong";
 import { docLienHe } from "@/lib/lienHe";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -28,10 +30,11 @@ export const viewport: Viewport = { themeColor: "#000000" };
  * - Đầu trang luôn có link gọi `tel:` và Zalo (≤ 2 lần chạm trên điện thoại, kể cả khi thanh nổi đang ẩn).
  * - Thanh gọi + Zalo cố định đáy màn hình trên điện thoại (vùng chạm ≥ 44 px), ẩn ở đầu trang và cạnh form báo giá.
  * - Liên hệ đọc từ global LienHe (có bộ nhớ đệm, làm mới khi sửa).
+ * - Menu chính (FR-017) đọc từ global Điều hướng; chân trang lặp lại các mục cấp 1.
  * Trang chủ dùng root layout riêng (bản duyệt "từng cảnh").
  */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const lh = await docLienHe();
+  const [lh, menu] = await Promise.all([docLienHe(), docDieuHuong()]);
   return (
     <html lang="vi" className={face.variable}>
       <body>
@@ -41,8 +44,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <header className={s.dau}>
           <Link href="/" className={s.thuongHieu}>
             <img src="/trang-chu/skv-logo.png" width={256} height={212} alt="" />
-            <span>SKV Lighting</span>
+            <span className={s.tenThuongHieu}>SKV Lighting</span>
           </Link>
+          <MenuChinh muc={menu} />
           <nav className={s.lienHe} aria-label="Liên hệ nhanh">
             <a href={lh.tel} className={s.nutDau}>
               <span className={s.anNho}>Gọi </span>
@@ -58,6 +62,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </header>
         <div id="noi-dung">{children}</div>
         <footer className={s.chan}>
+        {menu.length ? (
+          <nav aria-label="Các trang chính" className={s.menuChan}>
+            <ul>
+              {menu.map((m) => (m.href ? <li key={m.href}><a href={m.href}>{m.nhan}</a></li> : null))}
+            </ul>
+          </nav>
+        ) : null}
           {lh.congTy ? (
             <p>
               SKV Lighting là thương hiệu của {lh.congTy}

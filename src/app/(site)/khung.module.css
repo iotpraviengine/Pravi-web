@@ -27,6 +27,7 @@
   height: auto;
 }
 .lienHe {
+  order: 2;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -78,4 +79,34 @@
   .chan {
     padding-bottom: 32px;
   }
+}
+
+/* Menu chính (FR-017): trên 1100 px menu nằm giữa; nhỏ hơn: logo · gọi/Zalo · nút Menu. */
+.dau {
+  flex-wrap: nowrap;
+}
+@media (max-width: 1099px) {
+  .lienHe {
+    margin-left: auto;
+  }
+}
+@media (max-width: 420px) {
+  .tenThuongHieu {
+    display: none;
+  }
+}
+.menuChan ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.menuChan a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
 }

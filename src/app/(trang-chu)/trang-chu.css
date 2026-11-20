@@ -330,7 +330,7 @@ html:not(.js) .pitch, html:not(.js) .ribbon { display: none; }
 .canh .nav { height: calc(var(--nav-h) + 12px); background: linear-gradient(rgba(8, 10, 13, .7), rgba(8, 10, 13, 0)); }
 .canh .nav__links { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: clamp(22px, 2.4vw, 38px); margin: 0; font: 600 .95rem/1 var(--font); }
 .canh .nav__links a { color: rgba(242, 244, 247, .78); text-decoration: none; transition: color .16s var(--ease); }
-.canh .nav__links a[aria-current="true"] { color: #fff; }
+.canh .nav__links a[data-dang-xem="true"] { color: #fff; }
 @media (hover: hover) and (pointer: fine) { .canh .nav__links a:hover { color: #fff; } }
 .nav__end { margin-left: auto; display: flex; align-items: center; gap: 14px; padding: 5px 5px 5px 18px; border-radius: 999px; border: 1px solid rgba(242, 244, 247, .22); background: rgba(10, 12, 15, .38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .canh .nav__tel { margin: 0; color: var(--ink); }
@@ -468,6 +468,10 @@ html.js .cp--stage .copy { max-width: 560px; }
 .foot { padding: 28px var(--gutter) 90px; border-top: 1px solid var(--line); font-size: .78rem; line-height: 1.55; color: #8d97a6; background: var(--canvas); }
 .foot p + p { margin-top: 4px; }
 .foot a { color: var(--ink-soft); }
+/* Chân trang: danh sách trang chính (FR-017). */
+.foot__menu ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 12px; padding: 0; list-style: none; }
+.foot__menu a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; font-size: .85rem; text-decoration: none; }
+.foot__menu a:hover { text-decoration: underline; }
 
 html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 html.js .rv.in { opacity: 1; transform: none; }
@@ -605,7 +609,7 @@ html.dung-hieu-ung .hero__pause .i-chay { display: inline; }
   .canh .nav__links { position: static; translate: none; order: 3; flex: 0 0 calc(100% + 2 * var(--gutter)); display: flex; gap: 8px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
   .canh .nav__links::-webkit-scrollbar { display: none; }
   .canh .nav__links a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(242, 244, 247, .16); background: rgba(10, 12, 15, .45); color: rgba(242, 244, 247, .85); white-space: nowrap; font-size: .88rem; }
-  .canh .nav__links a[aria-current="true"] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+  .canh .nav__links a[data-dang-xem="true"] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
 }
 @media (max-width: 760px) { .canh { --nav-h: 100px; } .canh .nav__brand, .canh .nav__end { height: 44px; } }
 /* chú thích video đầu trang: công trình nào, bước P, diện tích */

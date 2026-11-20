@@ -156,6 +156,18 @@ các bước chuyển và quay lui.
 
 ---
 
+## Phase 5b: Điều hướng toàn site (FR-017, bổ sung 20/11 trước Phase 6)
+
+**Goal**: khách đi được từ mọi trang tới các trang con chính; menu sửa được trong CMS
+
+- [X] T098 Global `src/globals/DieuHuong.ts` (mục cấp 1 + mục con, chỉ nhận đường dẫn nội bộ đang sống, có phiên bản và người sửa); `src/lib/dieuHuong.ts` đọc menu (mặc định theo menu chính WordPress `Main-Menu`), bỏ liên kết không còn sống — *ĐẠT 20/11: `src/globals/DieuHuong.ts` (từ chối đường dẫn ngoài web hoặc chết, phiên bản, người sửa), `src/lib/dieuHuong.ts` + `src/lib/dichSong.ts`; mặc định theo `Main-Menu` WordPress.*
+- [X] T099 Thanh menu trang con trong `src/app/(site)/layout.tsx` + `src/components/MenuChinh.tsx`: máy tính có menu con, điện thoại mở bằng nút; dùng `<details>` nên chạy khi tắt JavaScript; JS chỉ thêm đóng khi bấm ra ngoài hoặc Esc; vùng chạm ≥ 44 px — *ĐẠT 20/11: `src/components/MenuChinh.tsx` + `MenuDong.tsx`; ≥ 1100 px hàng ngang có menu con, nhỏ hơn nút "Menu"; chân trang lặp mục cấp 1.*
+- [X] T100 `src/app/(site)/san-pham/page.tsx` bản danh sách nhóm sản phẩm (theo loại, theo hãng) với `skv:id tuyen-co-dinh:san-pham`; bộ lọc thêm ở T079 — *ĐẠT 20/11: 6 nhóm theo loại (kèm số sản phẩm, nhóm con), 17 nhóm theo hãng; quét phạm vi sản phẩm 884/884.*
+- [X] T101 Trang chủ: mục thanh trên cùng trỏ tới trang thật (giữ giao diện, tô sáng mục khi cuộn qua `data-phan`), chân trang có danh sách menu — *ĐẠT 20/11: 5 mục trỏ /man-hinh-led/, /den-san-khau/, /san-pham/, /cong-trinh/, /lien-he/ (đích chết thì giữ neo cuộn); tô sáng khi cuộn bằng `data-dang-xem`.*
+- [X] T102 `tests/e2e/dieu-huong.spec.ts`: mọi liên kết menu trả 200 ở 1440 và 390 px, mở menu con bằng bàn phím và khi tắt JavaScript, CMS từ chối đường dẫn chết — *ĐẠT 20/11: 16 qua ở 1440/1024/390 px (CMS chỉ chạy ở máy tính); toàn bộ e2e 156 qua.*
+
+---
+
 ## Phase 6: User Story 4 - Nhân viên SKV tự cập nhật nội dung (Priority: P2)
 
 **Goal**: biên tập viên tự thêm/sửa; đổi slug tự 301; gỡ trang đã xuất bản qua đề nghị/duyệt; quyền đúng ma trận ở cả API

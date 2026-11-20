@@ -8,6 +8,7 @@ import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
 import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
 import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
+import { docDieuHuong } from "@/lib/dieuHuong";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 /**
@@ -46,10 +47,11 @@ function NutDung({ className, chu = false }: { className: string; chu?: boolean 
 export default async function TrangChu() {
   await connection();
   const payload = await getPayload({ config });
-  const [tc, lh, hangR] = await Promise.all([
+  const [tc, lh, hangR, menu] = await Promise.all([
     payload.findGlobal({ slug: "trang-chu", depth: 0 }) as Promise<unknown> as Promise<TrangChuDuLieu>,
     payload.findGlobal({ slug: "lien-he", depth: 0 }) as Promise<unknown> as Promise<LienHeDuLieu>,
     payload.find({ collection: "thuong-hieu", where: { hienTrangChu: { equals: true } }, sort: ["thuTu", "ten"], limit: 24, depth: 1, overrideAccess: false }),
+    docDieuHuong(),
   ]);
   const tel = soTel(lh.hotline);
   const zalo = linkZalo(lh.zalo);
@@ -75,7 +77,15 @@ export default async function TrangChu() {
       return null;
     }
   };
-  const ungVien = [dichCT, dichTin, dichManLed, dichDen, ...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
+  // Thanh trên cùng (FR-017): mục trỏ tới trang thật; đích chết thì giữ neo cuộn trong trang như bản duyệt.
+  const MENU_TREN = [
+    { nhan: "Màn hình LED", url: dichManLed, phan: "man-led" },
+    { nhan: "Đèn sân khấu", url: dichDen, phan: "den-san-khau" },
+    { nhan: "Sản phẩm", url: "/san-pham/", phan: "san-pham" },
+    { nhan: "Công trình", url: "/cong-trinh/", phan: "cong-trinh" },
+    { nhan: "Liên hệ", url: "/lien-he/", phan: "bao-gia" },
+  ];
+  const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen,...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
     .filter((u): u is string => Boolean(u) && u!.startsWith("/") && !u!.startsWith("//"))
     .map(khoa)
     .filter((k): k is string => k !== null);
@@ -127,12 +137,12 @@ export default async function TrangChu() {
           <img src="/trang-chu/skv-logo.png" width={256} height={212} alt="" />
           <span>SKV Lighting</span>
         </a>
-        <nav className="nav__links" aria-label="Các phần của trang">
-          <a href="#man-led">Màn hình LED</a>
-          <a href="#den-san-khau">Đèn sân khấu</a>
-          <a href="#san-pham">Sản phẩm</a>
-          <a href="#cong-trinh">Công trình</a>
-          <a href="#bao-gia">Liên hệ</a>
+        <nav className="nav__links" aria-label="Menu chính">
+          {MENU_TREN.map((m) => (
+            <a key={m.phan} href={lk(m.url) ?? `#${m.phan}`} data-phan={m.phan}>
+              {m.nhan}
+            </a>
+          ))}
         </nav>
         <div className="nav__end">
           <a className="nav__tel" href={tel}>
@@ -616,6 +626,19 @@ export default async function TrangChu() {
 
       <footer className="foot">
         <div className="wrap">
+          {menu.length ? (
+            <nav className="foot__menu" aria-label="Các trang chính">
+              <ul>
+                {menu.map((m) =>
+                  m.href ? (
+                    <li key={m.href}>
+                      <a href={m.href}>{m.nhan}</a>
+                    </li>
+                  ) : null,
+                )}
+              </ul>
+            </nav>
+          ) : null}
           {lh.congTy ? (
             <p>
               SKV Lighting là thương hiệu của {lh.congTy}
