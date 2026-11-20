@@ -29,7 +29,7 @@ describe("diện tích", () => {
 describe("kiemBaoGia", () => {
   it("đúng hợp đồng", () => {
     const r = kiemBaoGia({ soDienThoai: "0912 345 678", loaiCongTrinh: "Hội trường", dienTich: "7,5", khiNaoCan: "1–3 tháng tới", trangGui: "/novastar-h5/" });
-    expect(r).toEqual({ ok: true, duLieu: { soDienThoai: "0912345678", loaiCongTrinh: "Hội trường", dienTich: 7.5, khiNaoCan: "1–3 tháng tới", trangGui: "/novastar-h5/" } });
+    expect(r).toMatchObject({ ok: true, duLieu: { soDienThoai: "0912345678", loaiCongTrinh: "Hội trường", dienTich: 7.5, khiNaoCan: "1–3 tháng tới", trangGui: "/novastar-h5/" } });
   });
   it("gom lỗi từng ô, giá trị ngoài danh sách bị từ chối", () => {
     const r = kiemBaoGia({ soDienThoai: "abc", dienTich: "-5", loaiCongTrinh: "Nhà kho" });
@@ -55,5 +55,25 @@ describe("giá trị lưu của lựa chọn", () => {
     }
     expect(giaTriLuaChon("1–3 tháng tới")).toBe("1-3-thang-toi");
     expect(new Set([...LOAI_CONG_TRINH, ...KHI_NAO_CAN].map(giaTriLuaChon)).size).toBe(LOAI_CONG_TRINH.length + KHI_NAO_CAN.length);
+  });
+});
+
+/** T113 — trường ngữ cảnh của form báo giá theo sườn (tùy chọn ở máy chủ). */
+describe("kiemBaoGia: trường ngữ cảnh T113", () => {
+  it("nhận đủ trường, chuẩn hóa, bỏ ký tự điều khiển nhưng giữ xuống dòng", () => {
+    const kq = kiemBaoGia({ soDienThoai: "0912345678", hoTen: "  Anh Minh ", moTa: "Hội trường 300 chỗ\nCần trong tháng", sanPham: "Novastar H5", soLuong: "4", moiTruong: "Trong nhà", khuVuc: "Bắc Ninh" });
+    expect(kq.ok).toBe(true);
+    if (!kq.ok) return;
+    expect(kq.duLieu).toMatchObject({ hoTen: "Anh Minh", moTa: "Hội trường 300 chỗ\nCần trong tháng", sanPham: "Novastar H5", soLuong: 4, moiTruong: "Trong nhà", khuVuc: "Bắc Ninh" });
+  });
+  it("chỉ số điện thoại vẫn hợp lệ (form trang chủ không đổi)", () => {
+    const kq = kiemBaoGia({ soDienThoai: "0912345678" });
+    expect(kq.ok && kq.duLieu.hoTen === null && kq.duLieu.soLuong === null).toBe(true);
+  });
+  it("sai → lỗi cạnh ô", () => {
+    const kq = kiemBaoGia({ soDienThoai: "0912345678", soLuong: "2,5", moiTruong: "Dưới nước", hoTen: "x".repeat(101) });
+    expect(kq.ok).toBe(false);
+    if (kq.ok) return;
+    expect(Object.keys(kq.loi).sort()).toEqual(["hoTen", "moiTruong", "soLuong"]);
   });
 });

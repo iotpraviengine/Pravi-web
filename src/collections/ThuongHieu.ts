@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 import { truongXoaVinhVien } from "../fields/truongSuon";
+import { truongHoiDap, truongHoSoPhanPhoi, truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { baoVeThuongHieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
@@ -17,7 +18,7 @@ export const ThuongHieu: CollectionConfig = {
   trash: true,
   // Hợp đồng quyền-quan-tri: mọi thay đổi nội dung có lịch sử phiên bản (Codex P3-05 lượt 2).
   versions: { maxPerDoc: 50 },
-  hooks: { beforeChange: [baoVeThuongHieu], beforeDelete: [khoaXoaVinhVien] },
+  hooks: { beforeChange: [baoVeThuongHieu, xacMinhLaiKhiSua(["hoSoPhanPhoi"])], beforeDelete: [khoaXoaVinhVien] },
   fields: [
     truongXoaVinhVien,
     { name: "ten", label: "Tên", type: "text", required: true },
@@ -41,13 +42,17 @@ export const ThuongHieu: CollectionConfig = {
     { name: "dangBan", label: "Đang bán", type: "checkbox", defaultValue: true },
     {
       name: "tenMienHang",
+      labels: { singular: "Tên miền", plural: "Tên miền" },
       label: "Tên miền tài liệu chính thức của hãng",
       type: "array",
       admin: { description: "Dùng để kiểm nguồn thông số dạng đường dẫn (ví dụ novastar.tech)." },
-      fields: [{ name: "tenMien", type: "text", required: true }],
+      fields: [{ name: "tenMien", label: "Tên miền", type: "text", required: true }],
     },
     { name: "hienTrangChu", label: "Hiện ở khối đối tác trang chủ", type: "checkbox", defaultValue: false },
     { name: "thuTu", label: "Thứ tự", type: "number", defaultValue: 100 },
     { name: "wpTermId", label: "Mã WordPress (thuộc tính thương hiệu)", type: "number", index: true, admin: { readOnly: true } },
+    truongHoSoPhanPhoi,
+    truongXacMinh("hồ sơ phân phối (đầu mối hãng giữ giấy)"),
+    truongHoiDap,
   ],
 };

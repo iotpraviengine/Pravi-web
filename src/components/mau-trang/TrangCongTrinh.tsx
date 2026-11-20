@@ -1,10 +1,12 @@
 import Link from "next/link";
 
+import { anCongTrinhChuaXacMinh, type CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 
 import { anhDau, idsCua, laySanPhamCongKhai, TheSanPham, type Ref } from "./chung";
+import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
 export const CHO_SEP_DIEN = "Chờ sếp điền";
@@ -61,7 +63,7 @@ export function SoLieuCongTrinh({ ct }: { ct: CongTrinhCongKhai }) {
 
 /** Mẫu trang riêng của công trình KHÔNG gắn bài dự án (T068). Công trình có bài thì không có trang này. */
 export async function TrangCongTrinh({ doc }: { doc: Record<string, unknown> }) {
-  const ct = doc as unknown as CongTrinhCongKhai;
+  const ct = anCongTrinhChuaXacMinh(doc) as unknown as CongTrinhCongKhai;
   const anh = anhDau(ct.anh);
   const idsSp = idsCua(ct.sanPhamDaDung);
   const spR = idsSp.length ? await laySanPhamCongKhai({ id: { in: idsSp } }, 12) : null;
@@ -102,6 +104,7 @@ export async function TrangCongTrinh({ doc }: { doc: Record<string, unknown> }) 
           </div>
         </section>
       ) : null}
+      <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
     </main>
   );
 }

@@ -500,4 +500,26 @@ test.describe("form báo giá", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Đã nhận");
     await ctx.close();
   });
+
+  test("T113: /bao-gia/ theo ngữ cảnh — model điền sẵn, bắt buộc họ tên + mô tả, lưu đủ trường", async ({ browser }) => {
+    const ctx = await browser.newContext({ extraHTTPHeaders: { "x-forwarded-for": ipMoi() } });
+    const page = await ctx.newPage();
+    await page.goto(`${GOC}/bao-gia/?sp=novastar-h5`);
+    await expect(page.locator("#o-sanPham")).toHaveValue("Novastar H5");
+    await page.fill("#o-soDienThoai", so());
+    await page.click('form[action="/api/bao-gia"] button[type=submit]');
+    await expect(page.locator("#hoTen-loi")).toBeVisible();
+    await expect(page.locator("#moTa-loi")).toBeVisible();
+    const sdt = so();
+    await page.fill("#o-soDienThoai", sdt);
+    await page.fill("#o-hoTen", "Anh Thử");
+    await page.fill("#o-soLuong", "4");
+    await page.fill("#o-moTa", "Cần 4 bộ cho hội trường.");
+    await page.click('form[action="/api/bao-gia"] button[type=submit]');
+    await expect(page.getByRole("status")).toContainText("Đã nhận");
+    const r = await fetch(`${GOC}/api/yeu-cau-bao-gia?where[soDienThoai][equals]=${sdt}&depth=0`, { headers: { Authorization: `JWT ${qt.token}` } });
+    const d = ((await r.json()) as { docs: Record<string, unknown>[] }).docs[0];
+    expect(d).toMatchObject({ hoTen: "Anh Thử", sanPham: "Novastar H5", soLuong: 4, moTa: "Cần 4 bộ cho hội trường.", trangGui: "/novastar-h5/" });
+    await ctx.close();
+  });
 });

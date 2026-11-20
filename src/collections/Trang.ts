@@ -3,6 +3,7 @@ import type { CollectionConfig, Field, FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
+import { truongHoiDap } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
@@ -48,6 +49,7 @@ export const Trang: CollectionConfig = {
     },
     truongNguoiSua,
     ...truong,
+    truongHoiDap,
   ],
   hooks: { ...vd, beforeChange: [...vd.beforeChange, ghiNguoiSuaBo] },
 };

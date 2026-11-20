@@ -59,6 +59,7 @@ export const TrangChu: GlobalConfig = {
     },
     {
       name: "oSanPham",
+      labels: { singular: "Ô sản phẩm", plural: "Ô sản phẩm" },
       label: "Ô sản phẩm",
       type: "array",
       minRows: 4,
@@ -96,6 +97,7 @@ export const TrangChu: GlobalConfig = {
     },
     {
       name: "congTrinh",
+      labels: { singular: "Công trình", plural: "Công trình" },
       label: "Băng ảnh công trình",
       type: "array",
       admin: { description: "Ảnh + tên công trình chạy ngang. Khi có trang công trình (Phase 5) thì gắn đường dẫn." },
@@ -123,6 +125,7 @@ export const TrangChu: GlobalConfig = {
     },
     {
       name: "tinNoiBat",
+      labels: { singular: "Tin", plural: "Tin" },
       label: "Tin tức (tạm, tới khi nhập bài viết ở Phase 5)",
       type: "array",
       maxRows: 3,
@@ -141,6 +144,7 @@ export const TrangChu: GlobalConfig = {
     },
     {
       name: "buoc",
+      labels: { singular: "Bước", plural: "Bước" },
       label: "Các bước làm việc",
       type: "array",
       defaultValue: [{ ten: "Khảo sát" }, { ten: "Báo giá, thiết kế" }, { ten: "Thi công" }, { ten: "Bàn giao" }],
@@ -159,6 +163,7 @@ export const TrangChu: GlobalConfig = {
         },
         {
           name: "camKet",
+          labels: { singular: "Cam kết", plural: "Cam kết" },
           label: "Cam kết (Chờ sếp điền)",
           type: "array",
           maxRows: 3,

@@ -183,7 +183,7 @@ export interface SanPham {
     | number
     | boolean
     | null;
-  trangThai: 'con-ban' | 'ngung-ban' | 'chua-ban';
+  trangThai: 'chua-xac-minh' | 'con-ban' | 'ngung-ban' | 'chua-ban';
   thayThe?: (number | null) | SanPham;
   anh?: (number | Media)[] | null;
   moTaNgan?: string | null;
@@ -246,6 +246,28 @@ export interface SanPham {
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
   nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  /**
+   * Ghi khi mã model, tình trạng bán và model thay thế đã được xác nhận. Sửa lại phần đó thì ngày xác minh tự xóa — cần xác minh lại.
+   */
+  xacMinh?: {
+    nguoi?: string | null;
+    vaiTro?: ('sales' | 'ky-thuat' | 'dau-moi-hang' | 'khac') | null;
+    ngay?: string | null;
+    canCu?: string | null;
+  };
+  /**
+   * Câu khách hay hỏi thật (điện thoại, Zalo). Chỉ câu đã đánh dấu xác minh (có người và ngày) mới hiện trên web và trong dữ liệu cho Google. Sales duyệt câu thương mại, kỹ thuật duyệt câu kỹ thuật.
+   */
+  hoiDap?:
+    | {
+        hoi: string;
+        dap: string;
+        daXacMinh?: boolean | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -278,6 +300,39 @@ export interface ThuongHieu {
   hienTrangChu?: boolean | null;
   thuTu?: number | null;
   wpTermId?: number | null;
+  /**
+   * Chỉ hiện nhãn phân phối chính thức và ảnh giấy khi trạng thái là "có giấy" và đã xác minh (đầu mối hãng).
+   */
+  hoSoPhanPhoi?: {
+    trangThai?: ('chua-xac-minh' | 'dang-cho' | 'co-giay' | 'ban-lai') | null;
+    donViCap?: string | null;
+    phamVi?: string | null;
+    hieuLucTu?: string | null;
+    hieuLucDen?: string | null;
+    anhGiay?: (number | Media)[] | null;
+  };
+  /**
+   * Ghi khi hồ sơ phân phối (đầu mối hãng giữ giấy) đã được xác nhận. Sửa lại phần đó thì ngày xác minh tự xóa — cần xác minh lại.
+   */
+  xacMinh?: {
+    nguoi?: string | null;
+    vaiTro?: ('sales' | 'ky-thuat' | 'dau-moi-hang' | 'khac') | null;
+    ngay?: string | null;
+    canCu?: string | null;
+  };
+  /**
+   * Câu khách hay hỏi thật (điện thoại, Zalo). Chỉ câu đã đánh dấu xác minh (có người và ngày) mới hiện trên web và trong dữ liệu cho Google. Sales duyệt câu thương mại, kỹ thuật duyệt câu kỹ thuật.
+   */
+  hoiDap?:
+    | {
+        hoi: string;
+        dap: string;
+        daXacMinh?: boolean | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -368,6 +423,19 @@ export interface NhomSanPham {
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
   nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  /**
+   * Câu khách hay hỏi thật (điện thoại, Zalo). Chỉ câu đã đánh dấu xác minh (có người và ngày) mới hiện trên web và trong dữ liệu cho Google. Sales duyệt câu thương mại, kỹ thuật duyệt câu kỹ thuật.
+   */
+  hoiDap?:
+    | {
+        hoi: string;
+        dap: string;
+        daXacMinh?: boolean | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -418,6 +486,15 @@ export interface TaiLieu {
   tenBan?: string | null;
   checksum?: string | null;
   sanPham?: (number | SanPham)[] | null;
+  /**
+   * Ghi khi phiên bản, ngày, hãng và model áp dụng (kỹ thuật) đã được xác nhận. Sửa lại phần đó thì ngày xác minh tự xóa — cần xác minh lại.
+   */
+  xacMinh?: {
+    nguoi?: string | null;
+    vaiTro?: ('sales' | 'ky-thuat' | 'dau-moi-hang' | 'khac') | null;
+    ngay?: string | null;
+    canCu?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -435,6 +512,14 @@ export interface BaiViet {
   ngayDang: string;
   ngaySua?: string | null;
   chuyenMuc?: (number | ChuyenMuc)[] | null;
+  loaiBai?: ('tin-tuc' | 'doi-ngoai' | 'su-kien' | 'noi-bo' | 'kien-thuc' | 'so-sanh' | 'du-an') | null;
+  /**
+   * Nơi bài hiện chính (đường dẫn vị trí). Các chuyên mục khác chỉ dẫn link về.
+   */
+  mucChinh?: (number | null) | ChuyenMuc;
+  nguoiViet?: string | null;
+  kyThuatDuyet?: string | null;
+  ngayCapNhatNoiDung?: string | null;
   anhDaiDien?: (number | null) | Media;
   tomTat?: string | null;
   noiDung?: string | null;
@@ -479,6 +564,19 @@ export interface BaiViet {
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
   nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  /**
+   * Câu khách hay hỏi thật (điện thoại, Zalo). Chỉ câu đã đánh dấu xác minh (có người và ngày) mới hiện trên web và trong dữ liệu cho Google. Sales duyệt câu thương mại, kỹ thuật duyệt câu kỹ thuật.
+   */
+  hoiDap?:
+    | {
+        hoi: string;
+        dap: string;
+        daXacMinh?: boolean | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -584,6 +682,19 @@ export interface Trang {
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
   nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  /**
+   * Câu khách hay hỏi thật (điện thoại, Zalo). Chỉ câu đã đánh dấu xác minh (có người và ngày) mới hiện trên web và trong dữ liệu cho Google. Sales duyệt câu thương mại, kỹ thuật duyệt câu kỹ thuật.
+   */
+  hoiDap?:
+    | {
+        hoi: string;
+        dap: string;
+        daXacMinh?: boolean | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -666,6 +777,28 @@ export interface CongTrinh {
   dichKhiGo?: string | null;
   tungXuatBan?: boolean | null;
   nguoiDuaVaoThungRac?: (number | null) | NguoiDung;
+  /**
+   * Ghi khi cấu hình thực tế, model đã lắp và việc khách cho phép công bố (kỹ thuật, đầu mối dự án) đã được xác nhận. Sửa lại phần đó thì ngày xác minh tự xóa — cần xác minh lại.
+   */
+  xacMinh?: {
+    nguoi?: string | null;
+    vaiTro?: ('sales' | 'ky-thuat' | 'dau-moi-hang' | 'khac') | null;
+    ngay?: string | null;
+    canCu?: string | null;
+  };
+  /**
+   * Câu khách hay hỏi thật (điện thoại, Zalo). Chỉ câu đã đánh dấu xác minh (có người và ngày) mới hiện trên web và trong dữ liệu cho Google. Sales duyệt câu thương mại, kỹ thuật duyệt câu kỹ thuật.
+   */
+  hoiDap?:
+    | {
+        hoi: string;
+        dap: string;
+        daXacMinh?: boolean | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -693,6 +826,12 @@ export interface YeuCauBaoGia {
   dienTich?: number | null;
   khiNaoCan?: ('cang-som-cang-tot' | 'trong-thang-nay' | '1-3-thang-toi' | 'dang-tham-khao') | null;
   trangGui?: string | null;
+  hoTen?: string | null;
+  moTa?: string | null;
+  sanPham?: string | null;
+  soLuong?: number | null;
+  moiTruong?: ('trong-nha' | 'ngoai-troi' | 'ban-ngoai-troi') | null;
+  khuVuc?: string | null;
   thoiDiem: string;
   ipBam?: string | null;
   trangThai: 'moi' | 'da-goi' | 'dang-bao-gia' | 'xong' | 'rac';
@@ -1011,6 +1150,24 @@ export interface SanPhamSelect<T extends boolean = true> {
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
+  xacMinh?:
+    | T
+    | {
+        nguoi?: T;
+        vaiTro?: T;
+        ngay?: T;
+        canCu?: T;
+      };
+  hoiDap?:
+    | T
+    | {
+        hoi?: T;
+        dap?: T;
+        daXacMinh?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1051,6 +1208,16 @@ export interface NhomSanPhamSelect<T extends boolean = true> {
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
+  hoiDap?:
+    | T
+    | {
+        hoi?: T;
+        dap?: T;
+        daXacMinh?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1079,6 +1246,34 @@ export interface ThuongHieuSelect<T extends boolean = true> {
   hienTrangChu?: T;
   thuTu?: T;
   wpTermId?: T;
+  hoSoPhanPhoi?:
+    | T
+    | {
+        trangThai?: T;
+        donViCap?: T;
+        phamVi?: T;
+        hieuLucTu?: T;
+        hieuLucDen?: T;
+        anhGiay?: T;
+      };
+  xacMinh?:
+    | T
+    | {
+        nguoi?: T;
+        vaiTro?: T;
+        ngay?: T;
+        canCu?: T;
+      };
+  hoiDap?:
+    | T
+    | {
+        hoi?: T;
+        dap?: T;
+        daXacMinh?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1096,6 +1291,14 @@ export interface TaiLieuSelect<T extends boolean = true> {
   tenBan?: T;
   checksum?: T;
   sanPham?: T;
+  xacMinh?:
+    | T
+    | {
+        nguoi?: T;
+        vaiTro?: T;
+        ngay?: T;
+        canCu?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1109,6 +1312,11 @@ export interface BaiVietSelect<T extends boolean = true> {
   ngayDang?: T;
   ngaySua?: T;
   chuyenMuc?: T;
+  loaiBai?: T;
+  mucChinh?: T;
+  nguoiViet?: T;
+  kyThuatDuyet?: T;
+  ngayCapNhatNoiDung?: T;
   anhDaiDien?: T;
   tomTat?: T;
   noiDung?: T;
@@ -1136,6 +1344,16 @@ export interface BaiVietSelect<T extends boolean = true> {
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
+  hoiDap?:
+    | T
+    | {
+        hoi?: T;
+        dap?: T;
+        daXacMinh?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1205,6 +1423,16 @@ export interface TrangSelect<T extends boolean = true> {
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
+  hoiDap?:
+    | T
+    | {
+        hoi?: T;
+        dap?: T;
+        daXacMinh?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1243,6 +1471,24 @@ export interface CongTrinhSelect<T extends boolean = true> {
   dichKhiGo?: T;
   tungXuatBan?: T;
   nguoiDuaVaoThungRac?: T;
+  xacMinh?:
+    | T
+    | {
+        nguoi?: T;
+        vaiTro?: T;
+        ngay?: T;
+        canCu?: T;
+      };
+  hoiDap?:
+    | T
+    | {
+        hoi?: T;
+        dap?: T;
+        daXacMinh?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1258,6 +1504,12 @@ export interface YeuCauBaoGiaSelect<T extends boolean = true> {
   dienTich?: T;
   khiNaoCan?: T;
   trangGui?: T;
+  hoTen?: T;
+  moTa?: T;
+  sanPham?: T;
+  soLuong?: T;
+  moiTruong?: T;
+  khuVuc?: T;
   thoiDiem?: T;
   ipBam?: T;
   trangThai?: T;

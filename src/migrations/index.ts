@@ -16,6 +16,10 @@ import * as migration_20261120_082927_nhom_theo_suon from './20261120_082927_nho
 import * as migration_20261120_084503_menu_theo_suon from './20261120_084503_menu_theo_suon';
 import * as migration_20261120_094007_suon_da_ap from './20261120_094007_suon_da_ap';
 import * as migration_20261120_141144_cach_go from './20261120_141144_cach_go';
+import * as migration_20261120_143252_xac_minh_hoi_dap from './20261120_143252_xac_minh_hoi_dap';
+import * as migration_20261120_143400_trang_thai_chua_xac_minh from './20261120_143400_trang_thai_chua_xac_minh';
+import * as migration_20261120_144840_bao_gia_ngu_canh from './20261120_144840_bao_gia_ngu_canh';
+import * as migration_20261120_145035_loai_bai from './20261120_145035_loai_bai';
 
 export const migrations = [
   {
@@ -106,6 +110,26 @@ export const migrations = [
   {
     up: migration_20261120_141144_cach_go.up,
     down: migration_20261120_141144_cach_go.down,
-    name: '20261120_141144_cach_go'
+    name: '20261120_141144_cach_go',
+  },
+  {
+    up: migration_20261120_143252_xac_minh_hoi_dap.up,
+    down: migration_20261120_143252_xac_minh_hoi_dap.down,
+    name: '20261120_143252_xac_minh_hoi_dap',
+  },
+  {
+    up: migration_20261120_143400_trang_thai_chua_xac_minh.up,
+    down: migration_20261120_143400_trang_thai_chua_xac_minh.down,
+    name: '20261120_143400_trang_thai_chua_xac_minh',
+  },
+  {
+    up: migration_20261120_144840_bao_gia_ngu_canh.up,
+    down: migration_20261120_144840_bao_gia_ngu_canh.down,
+    name: '20261120_144840_bao_gia_ngu_canh',
+  },
+  {
+    up: migration_20261120_145035_loai_bai.up,
+    down: migration_20261120_145035_loai_bai.down,
+    name: '20261120_145035_loai_bai'
   },
 ];

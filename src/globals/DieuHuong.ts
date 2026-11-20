@@ -105,6 +105,7 @@ export const DieuHuong: GlobalConfig = {
     truongNguoiSua,
     {
       name: "muc",
+      labels: { singular: "Mục menu", plural: "Mục menu" },
       label: "Menu đầu trang",
       type: "array",
       maxRows: 10,
@@ -121,9 +122,9 @@ export const DieuHuong: GlobalConfig = {
           options: TU_DONG.map((x) => ({ label: x.nhan, value: x.giaTri })),
           admin: { description: "Chọn nguồn tự động thì menu con nhập tay bên dưới bị bỏ qua." },
         },
-        { name: "con", label: "Menu con", type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
+        { name: "con", label: "Menu con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
       ],
     },
-    { name: "chanTrang", label: "Chân trang: chính sách", type: "array", maxRows: 10, defaultValue: CHAN_TRANG_MAC_DINH, fields: [truongNhan, truongUrl] },
+    { name: "chanTrang", label: "Chân trang: chính sách", labels: { singular: "Liên kết", plural: "Liên kết" }, type: "array", maxRows: 10, defaultValue: CHAN_TRANG_MAC_DINH, fields: [truongNhan, truongUrl] },
   ],
 };

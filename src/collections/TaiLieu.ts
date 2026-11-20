@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 import { truongXoaVinhVien } from "../fields/truongSuon";
+import { truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { baoVeTaiLieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
@@ -18,7 +19,7 @@ export const TaiLieu: CollectionConfig = {
   trash: true,
   // Hợp đồng quyền-quan-tri: mọi thay đổi nội dung có lịch sử phiên bản (Codex P3-05 lượt 2).
   versions: { maxPerDoc: 50 },
-  hooks: { beforeChange: [baoVeTaiLieu], beforeDelete: [khoaXoaVinhVien] },
+  hooks: { beforeChange: [baoVeTaiLieu, xacMinhLaiKhiSua(["tenBan", "file", "sanPham", "hang"])], beforeDelete: [khoaXoaVinhVien] },
   fields: [
     truongXoaVinhVien,
     { name: "ten", label: "Tên tài liệu", type: "text", required: true },
@@ -41,5 +42,6 @@ export const TaiLieu: CollectionConfig = {
     // Chỉ bộ nhập / hệ thống (Local API) ghi sau khi đối soát byte; khóa ghi qua REST/GraphQL (Codex P3-22).
     { name: "checksum", label: "SHA-256 tệp gốc", type: "text", admin: { readOnly: true }, access: { create: () => false, update: () => false } },
     { name: "sanPham", label: "Sản phẩm liên quan", type: "relationship", relationTo: "san-pham", hasMany: true },
+    truongXacMinh("phiên bản, ngày, hãng và model áp dụng (kỹ thuật)"),
   ],
 };

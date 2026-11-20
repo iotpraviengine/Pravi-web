@@ -3,6 +3,7 @@ import type { CollectionConfig, FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
+import { truongHoiDap } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
@@ -36,6 +37,40 @@ export const BaiViet: CollectionConfig = {
     },
     { name: "ngaySua", label: "Ngày sửa", type: "date", admin: { position: "sidebar", readOnly: true } },
     { name: "chuyenMuc", label: "Chuyên mục", type: "relationship", relationTo: "chuyen-muc", hasMany: true, index: true },
+    // T114 (sườn, lệch #6–#7): mỗi bài 1 nơi hiển thị chính; loại bài quyết định khung và dữ liệu cho Google.
+    {
+      name: "loaiBai",
+      label: "Loại bài",
+      type: "select",
+      defaultValue: "tin-tuc",
+      index: true,
+      options: [
+        { label: "Tin sản phẩm & thị trường", value: "tin-tuc" },
+        { label: "Tin đối ngoại (ký kết, chứng nhận)", value: "doi-ngoai" },
+        { label: "Sự kiện & triển lãm", value: "su-kien" },
+        { label: "Hoạt động nội bộ", value: "noi-bo" },
+        { label: "Kiến thức (hướng dẫn chọn, lắp, vận hành)", value: "kien-thuc" },
+        { label: "So sánh (model, công nghệ)", value: "so-sanh" },
+        { label: "Dự án", value: "du-an" },
+      ],
+      admin: { position: "sidebar" },
+    },
+    {
+      name: "mucChinh",
+      label: "Mục hiển thị chính",
+      type: "relationship",
+      relationTo: "chuyen-muc",
+      admin: { position: "sidebar", description: "Nơi bài hiện chính (đường dẫn vị trí). Các chuyên mục khác chỉ dẫn link về." },
+    },
+    {
+      // Sườn khung "Bài tin tức / kiến thức": người viết · kỹ thuật duyệt · ngày cập nhật nội dung (khác ngày lưu kỹ thuật).
+      type: "row",
+      fields: [
+        { name: "nguoiViet", label: "Người viết", type: "text" },
+        { name: "kyThuatDuyet", label: "Kỹ thuật duyệt", type: "text" },
+        { name: "ngayCapNhatNoiDung", label: "Ngày cập nhật nội dung", type: "date", admin: { date: { pickerAppearance: "dayOnly", displayFormat: "dd/MM/yyyy" } } },
+      ],
+    },
     { name: "anhDaiDien", label: "Ảnh đại diện", type: "upload", relationTo: "media" },
     { name: "tomTat", label: "Tóm tắt (hiện ở danh sách bài)", type: "textarea" },
     { name: "noiDung", label: "Nội dung (HTML)", type: "textarea", maxLength: 500_000, admin: { rows: 18 }, hooks: { beforeChange: [lamSach] } },
@@ -52,6 +87,7 @@ export const BaiViet: CollectionConfig = {
     },
     truongNguoiSua,
     ...truongDungChung,
+    truongHoiDap,
   ],
   hooks: {
     ...vd,

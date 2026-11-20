@@ -1,7 +1,7 @@
 import { APIError, type CollectionConfig } from "payload";
 
 import { chiHeThong, laQuanTri, nhanVien, quanTri } from "../access/quyen";
-import { giaTriLuaChon, KHI_NAO_CAN, LOAI_CONG_TRINH, nhanLuaChon } from "../lib/kiemSoDienThoai";
+import { giaTriLuaChon, KHI_NAO_CAN, LOAI_CONG_TRINH, MOI_TRUONG, nhanLuaChon } from "../lib/kiemSoDienThoai";
 import { ghiNhatKy } from "./NhatKy";
 
 /**
@@ -30,6 +30,13 @@ export const YeuCauBaoGia: CollectionConfig = {
     { name: "dienTich", label: "Diện tích màn (m²)", type: "number", min: 0, max: 10000, access: chiDoc },
     { name: "khiNaoCan", label: "Khi nào cần", type: "select", options: KHI_NAO_CAN.map((v) => ({ label: v, value: giaTriLuaChon(v) })), access: chiDoc },
     { name: "trangGui", label: "Trang khách đang xem", type: "text", access: chiDoc },
+    // T113 (sườn: một form, hai ngữ cảnh — thiết bị: model + số lượng; công trình: diện tích, môi trường, khu vực, tiến độ).
+    { name: "hoTen", label: "Họ tên", type: "text", access: chiDoc },
+    { name: "moTa", label: "Mô tả nhu cầu", type: "textarea", access: chiDoc },
+    { name: "sanPham", label: "Model quan tâm", type: "text", access: chiDoc },
+    { name: "soLuong", label: "Số lượng", type: "number", min: 1, access: chiDoc },
+    { name: "moiTruong", label: "Môi trường lắp", type: "select", options: MOI_TRUONG.map((v) => ({ label: v, value: giaTriLuaChon(v) })), access: chiDoc },
+    { name: "khuVuc", label: "Khu vực (tỉnh, thành)", type: "text", access: chiDoc },
     { name: "thoiDiem", label: "Thời điểm", type: "date", required: true, index: true, admin: { date: { pickerAppearance: "dayAndTime" } }, access: chiDoc },
     { name: "ipBam", label: "IP (đã băm)", type: "text", admin: { hidden: true }, access: { ...chiDoc, read: ({ req }) => laQuanTri(req) } },
     {
@@ -75,7 +82,7 @@ export const YeuCauBaoGia: CollectionConfig = {
       handler: async (req) => {
         if (!laQuanTri(req)) throw new APIError("Chỉ quản trị viên được xuất danh sách báo giá.", 403, null, true);
         const r = await req.payload.find({ collection: "yeu-cau-bao-gia", limit: 0, pagination: false, depth: 0, sort: "-thoiDiem", overrideAccess: true, req });
-        const cot = ["thoiDiem", "soDienThoai", "loaiCongTrinh", "dienTich", "khiNaoCan", "trangGui", "trangThai", "ghiChu"] as const;
+        const cot = ["thoiDiem", "soDienThoai", "hoTen", "loaiCongTrinh", "dienTich", "moiTruong", "khuVuc", "khiNaoCan", "sanPham", "soLuong", "moTa", "trangGui", "trangThai", "ghiChu"] as const;
         // Chống chèn công thức (Codex P4-05): bỏ ký tự điều khiển (trừ xuống dòng), ô bắt đầu bằng = + - @ tab CR (kể cả
         // sau khoảng trắng) thì thêm dấu nháy để bảng tính coi là chữ.
         const o = (v: unknown) => {
@@ -85,7 +92,7 @@ export const YeuCauBaoGia: CollectionConfig = {
         };
         const csv = [cot.join(","), ...r.docs.map((d) => cot.map((c) => {
                 const v = (d as unknown as Record<string, unknown>)[c];
-                return o(c === "loaiCongTrinh" || c === "khiNaoCan" ? nhanLuaChon(v as string) : v);
+                return o(c === "loaiCongTrinh" || c === "khiNaoCan" || c === "moiTruong" ? nhanLuaChon(v as string) : v);
               }).join(","))].join("\r\n");
         await ghiNhatKy(req.payload, req, "xuat-bao-gia", "yeu-cau-bao-gia", { soDong: r.docs.length });
         return new Response(`﻿${csv}`, {

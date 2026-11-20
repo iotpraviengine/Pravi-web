@@ -37,6 +37,7 @@ export const LienHe: GlobalConfig = {
     { name: "vanPhong", label: "Văn phòng", type: "text", defaultValue: "Vinhomes Ocean Park 3, Hưng Yên" },
     {
       name: "mangXaHoi",
+      labels: { singular: "Kênh", plural: "Kênh" },
       label: "Mạng xã hội",
       type: "array",
       fields: [

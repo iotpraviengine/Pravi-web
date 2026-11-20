@@ -12,6 +12,10 @@ export const LOAI_CONG_TRINH = [
   "Khác",
 ] as const;
 export const KHI_NAO_CAN = ["Càng sớm càng tốt", "Trong tháng này", "1–3 tháng tới", "Đang tham khảo"] as const;
+/** T113 (sườn: ô theo ngữ cảnh công trình). */
+export const MOI_TRUONG = ["Trong nhà", "Ngoài trời", "Bán ngoài trời"] as const;
+/** Giới hạn độ dài các ô chữ tự do (T113). */
+export const DO_DAI = { hoTen: 100, moTa: 2000, sanPham: 200, khuVuc: 100 } as const;
 
 /**
  * Giá trị lưu trong DB của một lựa chọn: không dấu, chỉ [a-z0-9-] (Payload dùng giá trị select làm tên enum GraphQL —
@@ -27,11 +31,13 @@ export const giaTriLuaChon = (nhan: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 /** Nhãn hiển thị từ giá trị đã lưu. */
-export const nhanLuaChon = (giaTri: string | null | undefined) => [...LOAI_CONG_TRINH, ...KHI_NAO_CAN].find((n) => giaTriLuaChon(n) === giaTri) ?? giaTri ?? null;
+export const nhanLuaChon = (giaTri: string | null | undefined) => [...LOAI_CONG_TRINH, ...KHI_NAO_CAN, ...MOI_TRUONG].find((n) => giaTriLuaChon(n) === giaTri) ?? giaTri ?? null;
 
 export const LOI_SO_DIEN_THOAI = "Số chưa đúng. Nhập số di động 10 số (ví dụ 0912 345 678) hoặc số bàn có mã vùng.";
 export const LOI_DIEN_TICH = "Diện tích chỉ nhập số, ví dụ 7,5";
 export const LOI_DANH_SACH = "Chọn một mục trong danh sách.";
+export const LOI_SO_LUONG = "Số lượng nhập số nguyên, ví dụ 4";
+export const loiQuaDai = (n: number) => `Tối đa ${n} ký tự.`;
 
 /** Bỏ khoảng trắng, dấu chấm, gạch, ngoặc, dấu + rồi phải khớp ^(0\d{9,10}|84\d{9,10})$. Trả số đã chuẩn hóa hoặc null. */
 export function chuanHoaSoDienThoai(nhap: unknown): string | null {
@@ -50,7 +56,20 @@ export function docDienTich(nhap: unknown): number | null | undefined {
   return Number.isFinite(n) && n >= 0 && n <= 10000 ? n : undefined;
 }
 
-export type DuLieuBaoGia = { soDienThoai: string; loaiCongTrinh: string | null; dienTich: number | null; khiNaoCan: string | null; trangGui: string | null };
+export type DuLieuBaoGia = {
+  soDienThoai: string;
+  loaiCongTrinh: string | null;
+  dienTich: number | null;
+  khiNaoCan: string | null;
+  trangGui: string | null;
+  // T113 — tùy chọn ở máy chủ (form trang chủ đã duyệt chỉ có số điện thoại); trang /bao-gia/ yêu cầu họ tên + mô tả.
+  hoTen: string | null;
+  moTa: string | null;
+  sanPham: string | null;
+  soLuong: number | null;
+  moiTruong: string | null;
+  khuVuc: string | null;
+};
 export type KetQuaKiem = { ok: true; duLieu: DuLieuBaoGia } | { ok: false; loi: Record<string, string> };
 
 /** Kiểm cả form; `nhap` là object đã đọc từ JSON hoặc form (tên trường theo hợp đồng). */
@@ -69,6 +88,26 @@ export function kiemBaoGia(nhap: Record<string, unknown>): KetQuaKiem {
   const loai = chon(nhap.loaiCongTrinh, LOAI_CONG_TRINH, "loaiCongTrinh");
   const khi = chon(nhap.khiNaoCan, KHI_NAO_CAN, "khiNaoCan");
   const trang = typeof nhap.trangGui === "string" && nhap.trangGui.startsWith("/") ? nhap.trangGui.slice(0, 500) : null;
+  const moiTruong = chon(nhap.moiTruong, MOI_TRUONG, "moiTruong");
+  // Ô chữ tự do: bỏ ký tự điều khiển (trừ xuống dòng), cắt khoảng trắng; quá dài → lỗi (không cắt lặng lẽ).
+  const chu = (ten: keyof typeof DO_DAI) => {
+    const v = nhap[ten];
+    if (v === undefined || v === null) return null;
+    const s = String(v).replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").trim();
+    if (!s) return null;
+    if (s.length > DO_DAI[ten]) loi[ten] = loiQuaDai(DO_DAI[ten]);
+    return s;
+  };
+  const hoTen = chu("hoTen");
+  const moTa = chu("moTa");
+  const sanPham = chu("sanPham");
+  const khuVuc = chu("khuVuc");
+  let soLuong: number | null = null;
+  const slTho = nhap.soLuong === undefined || nhap.soLuong === null ? "" : String(nhap.soLuong).trim();
+  if (slTho) {
+    if (/^\d{1,6}$/.test(slTho) && Number(slTho) >= 1) soLuong = Number(slTho);
+    else loi.soLuong = LOI_SO_LUONG;
+  }
   if (Object.keys(loi).length) return { ok: false, loi };
-  return { ok: true, duLieu: { soDienThoai: so!, loaiCongTrinh: loai, dienTich: dt ?? null, khiNaoCan: khi, trangGui: trang } };
+  return { ok: true, duLieu: { soDienThoai: so!, loaiCongTrinh: loai, dienTich: dt ?? null, khiNaoCan: khi, trangGui: trang, hoTen, moTa, sanPham, soLuong, moiTruong, khuVuc } };
 }

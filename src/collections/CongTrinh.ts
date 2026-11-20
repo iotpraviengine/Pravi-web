@@ -3,6 +3,7 @@ import type { CollectionConfig, Field, FieldHook, TextFieldSingleValidation } fr
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
+import { anCongTrinhChuaXacMinh, TRUONG_CONG_TRINH_CAN_XAC_MINH, truongHoiDap, truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 
@@ -79,6 +80,14 @@ export const CongTrinh: CollectionConfig = {
     },
     truongNguoiSua,
     ...truong,
+    truongXacMinh("cấu hình thực tế, model đã lắp và việc khách cho phép công bố (kỹ thuật, đầu mối dự án)"),
+    truongHoiDap,
   ],
-  hooks: { ...vd, beforeChange: [...vd.beforeChange, ghiNguoiSuaBo] },
+  hooks: {
+    ...vd,
+    beforeChange: [...vd.beforeChange, ghiNguoiSuaBo, xacMinhLaiKhiSua([...TRUONG_CONG_TRINH_CAN_XAC_MINH])],
+    // Khách (không đăng nhập): cấu hình + model đã lắp chưa xác minh bị ẩn (Codex P6-02). Chạy trước khi quyền trường bỏ
+    // `xacMinh`, nên câu truy vấn có `select` phải chọn cả `xacMinh`.
+    beforeRead: [({ doc, req }) => (req.user ? doc : anCongTrinhChuaXacMinh(doc))],
+  },
 };

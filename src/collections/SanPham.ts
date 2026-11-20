@@ -3,6 +3,7 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
 import { truongSuonDaAp } from "../fields/truongSuon";
+import { truongHoiDap, truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
 import { soLieuTrongVan } from "../lib/phatHienSoLieu";
@@ -76,8 +77,10 @@ export const SanPham: CollectionConfig = {
       label: "Tình trạng kinh doanh",
       type: "select",
       required: true,
-      defaultValue: "con-ban",
+      // Sườn (đề xuất, chờ chốt): chưa có sales xác nhận thì "chưa xác minh" — trang không hiện nhãn bán.
+      defaultValue: "chua-xac-minh",
       options: [
+        { label: "Chưa xác minh", value: "chua-xac-minh" },
         { label: "Còn bán", value: "con-ban" },
         { label: "Ngừng bán", value: "ngung-ban" },
         { label: "Chưa bán", value: "chua-ban" },
@@ -106,6 +109,7 @@ export const SanPham: CollectionConfig = {
     },
     {
       name: "thongSo",
+      labels: { singular: "Dòng thông số", plural: "Dòng thông số" },
       label: "Bảng thông số",
       type: "array",
       admin: { description: "Chỉ hàng ĐÃ ĐỐI CHIẾU (có nguồn tài liệu hãng) mới hiện cho khách." },
@@ -137,8 +141,8 @@ export const SanPham: CollectionConfig = {
       type: "group",
       admin: { readOnly: true },
       fields: [
-        { name: "trongNhaNgoaiTroi", type: "select", options: ["trong-nha", "ngoai-troi", "ca-hai"].map((v) => ({ label: v, value: v })) },
-        { name: "buocDiemAnh", type: "number" },
+        { name: "trongNhaNgoaiTroi", label: "Trong nhà / ngoài trời", type: "select", options: [{ label: "Trong nhà", value: "trong-nha" }, { label: "Ngoài trời", value: "ngoai-troi" }, { label: "Cả hai", value: "ca-hai" }] },
+        { name: "buocDiemAnh", label: "Bước điểm ảnh (mm)", type: "number" },
       ],
     },
     { name: "catalog", label: "Catalog / tài liệu tải về", type: "relationship", relationTo: "tai-lieu", hasMany: true },
@@ -155,11 +159,14 @@ export const SanPham: CollectionConfig = {
       ],
     },
     ...truongDungChung,
+    truongXacMinh("mã model, tình trạng bán và model thay thế"),
+    truongHoiDap,
   ],
   hooks: {
     ...vd,
     beforeChange: [
       ...vd.beforeChange,
+      xacMinhLaiKhiSua(["ma", "trangThai", "thayThe"]),
       ({ data, originalDoc, req }) => {
         // Văn (mô tả, nội dung, SEO) còn số liệu thì KHÔNG được công khai: tự bật cờ khi văn đổi; từ chối bỏ cờ khi văn
         // (sau làm sạch) vẫn còn số liệu — số liệu phải chuyển sang bảng thông số có nguồn (Codex P3-04). Bộ nhập tự tính.

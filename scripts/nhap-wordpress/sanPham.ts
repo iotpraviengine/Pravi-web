@@ -317,7 +317,7 @@ export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
       ten: s.post_title.trim(),
       thuongHieu: hang,
       nhom,
-      trangThai: "con-ban",
+      trangThai: "chua-xac-minh", // sườn T112: chưa có sales xác nhận
       anh,
       moTaNgan: mt,
       noiDung: nd,

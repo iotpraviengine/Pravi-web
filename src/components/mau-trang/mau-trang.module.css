@@ -312,3 +312,72 @@
   margin: 0;
   color: var(--text-2);
 }
+
+/* Hỏi đáp (T111). */
+.hoiDap details {
+  border-bottom: 1px solid var(--line);
+}
+.hoiDap summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.hoiDap summary::-webkit-details-marker {
+  display: none;
+}
+.hoiDap summary::after {
+  content: "+";
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--text-2);
+}
+.hoiDap details[open] summary::after {
+  content: "–";
+}
+.hoiDap p {
+  margin: 0 0 16px;
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+/* Xác minh, phân phối (T110, T112). */
+.doiChieu {
+  margin-top: 16px;
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+.phanPhoi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+}
+.phanPhoi strong {
+  color: var(--text);
+}
+.giayHang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.giayHang img {
+  max-width: 240px;
+  height: auto;
+  border: 1px solid var(--line);
+}
+.nhanBan {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  font-size: var(--step-small);
+}

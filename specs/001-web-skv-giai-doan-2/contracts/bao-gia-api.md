@@ -55,3 +55,20 @@ nối từ dải IP Cloudflare; ngoài ra dùng IP kết nối. Kiểm qua đún
 
 - Lưu vào `yeu-cau-bao-gia` **trước** khi gửi email; email lỗi không làm hỏng phản hồi 200 và được gửi lại.
 - Không lưu IP thô; không trả dữ liệu khách trong phản hồi.
+
+
+## Bổ sung 20/11 — T113 (sườn web SKV mới, "một form, hai ngữ cảnh"; chờ sếp chốt)
+
+Thêm 6 trường **tùy chọn** (máy chủ vẫn chỉ bắt buộc `soDienThoai`, để form trang chủ đã duyệt và trang Liên hệ không đổi):
+
+| Trường | Kiểu | Kiểm |
+|---|---|---|
+| `hoTen` | chuỗi | ≤ 100 ký tự sau khi bỏ ký tự điều khiển |
+| `moTa` | chuỗi | ≤ 2.000 ký tự (giữ xuống dòng) |
+| `sanPham` | chuỗi | ≤ 200 ký tự (model quan tâm; trang `/bao-gia/?sp=` điền sẵn) |
+| `soLuong` | số nguyên hoặc chuỗi số | 1–999.999 |
+| `moiTruong` | một trong: Trong nhà, Ngoài trời, Bán ngoài trời | lưu dạng không dấu |
+| `khuVuc` | chuỗi | ≤ 100 ký tự |
+
+Trang `/bao-gia/` (form React và form không JS) yêu cầu thêm `hoTen` và `moTa` ở phía trình duyệt theo đề xuất của sườn.
+Sai → 422 với lỗi cạnh ô như các trường cũ. Email gửi sales và tệp CSV có thêm các trường này.

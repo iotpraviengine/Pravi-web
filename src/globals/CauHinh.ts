@@ -15,6 +15,7 @@ export const CauHinh: GlobalConfig = {
   fields: [
     {
       name: "emailNhanBaoGia",
+      labels: { singular: "Email", plural: "Email" },
       label: "Email nhận thông báo yêu cầu báo giá",
       type: "array",
       minRows: 1,

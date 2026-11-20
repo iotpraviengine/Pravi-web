@@ -12,7 +12,7 @@ export const DemGui: CollectionConfig = {
   access: { read: chiHeThong, create: chiHeThong, update: chiHeThong, delete: chiHeThong },
   graphQL: false,
   fields: [
-    { name: "khoa", type: "text", required: true, index: true },
-    { name: "luc", type: "date", required: true, index: true },
+    { name: "khoa", label: "Khóa đếm (IP đã băm)", type: "text", required: true, index: true },
+    { name: "luc", label: "Thời điểm gửi", type: "date", required: true, index: true },
   ],
 };

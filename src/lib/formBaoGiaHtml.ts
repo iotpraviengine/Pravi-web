@@ -2,12 +2,23 @@
  * Trang form báo giá trả lại khi gửi KHÔNG JavaScript mà sai dữ liệu (contracts/bao-gia-api.md: mã 422, giữ giá trị đã
  * nhập, lỗi cạnh từng ô, tóm tắt lỗi ở đầu form). HTML thuần, CSS nội tuyến — không phụ thuộc bundle của Next.
  */
-import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "./kiemSoDienThoai";
+import { KHI_NAO_CAN, LOAI_CONG_TRINH, MOI_TRUONG } from "./kiemSoDienThoai";
 
 const e = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-const TEN_O: Record<string, string> = { soDienThoai: "Số điện thoại hoặc Zalo", dienTich: "Diện tích màn", loaiCongTrinh: "Loại công trình", khiNaoCan: "Khi nào cần" };
+const TEN_O: Record<string, string> = {
+  soDienThoai: "Số điện thoại hoặc Zalo",
+  dienTich: "Diện tích màn",
+  loaiCongTrinh: "Loại công trình",
+  khiNaoCan: "Khi nào cần",
+  hoTen: "Họ tên",
+  moTa: "Mô tả nhu cầu",
+  sanPham: "Model quan tâm",
+  soLuong: "Số lượng",
+  moiTruong: "Môi trường lắp",
+  khuVuc: "Khu vực",
+};
 
 export function trangFormLoi(gt: Record<string, string>, loi: Record<string, string>, hotline: string): string {
   const o = (ten: string) => (loi[ten] ? `<p class="loi" id="${ten}-loi">${e(loi[ten])}</p>` : "");
@@ -20,7 +31,7 @@ export function trangFormLoi(gt: Record<string, string>, loi: Record<string, str
 body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0a0c0f;color:#f5f5f7}
 main{max-width:560px;margin:0 auto;padding:40px 16px}h1{font-size:28px;line-height:1.2;margin:0 0 16px}
 a{color:#ff7a5c}.tom{border:1px solid #ff7a5c;padding:12px 16px;margin:0 0 24px}.tom ul{margin:8px 0 0;padding-left:20px}
-label{display:block;font-weight:600;margin:18px 0 6px}input,select{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;background:#16181c;color:#f5f5f7;border:1px solid #55585e}
+label{display:block;font-weight:600;margin:18px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;background:#16181c;color:#f5f5f7;border:1px solid #55585e}
 [aria-invalid=true]{border-color:#ff7a5c}.loi{color:#ff9c84;margin:6px 0 0;font-size:15px}
 button{margin-top:24px;min-height:48px;padding:0 24px;font:inherit;font-weight:600;background:#c8321a;color:#fff;border:0;border-radius:999px;cursor:pointer}
 .an{position:absolute;left:-10000px}
@@ -36,6 +47,12 @@ button{margin-top:24px;min-height:48px;padding:0 24px;font:inherit;font-weight:6
 <label for="dienTich">Diện tích màn, m²</label>
 <input id="dienTich" name="dienTich" inputmode="decimal" value="${e(gt.dienTich)}"${aria("dienTich")}>${o("dienTich")}
 <label for="khiNaoCan">Khi nào cần</label>${chon("khiNaoCan", KHI_NAO_CAN)}${o("khiNaoCan")}
+${["hoTen", "sanPham", "khuVuc"].map((k) => `<label for="${k}">${TEN_O[k]}</label><input id="${k}" name="${k}" value="${e(gt[k])}"${aria(k)}>${o(k)}`).join("")}
+<label for="soLuong">Số lượng</label>
+<input id="soLuong" name="soLuong" inputmode="numeric" value="${e(gt.soLuong)}"${aria("soLuong")}>${o("soLuong")}
+<label for="moiTruong">Môi trường lắp</label>${chon("moiTruong", MOI_TRUONG)}${o("moiTruong")}
+<label for="moTa">Mô tả nhu cầu</label>
+<textarea id="moTa" name="moTa" rows="4"${aria("moTa")}>${e(gt.moTa)}</textarea>${o("moTa")}
 <input type="hidden" name="trangGui" value="${e(gt.trangGui)}">
 <div class="an" aria-hidden="true"><label for="website">Để trống ô này</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit">Nhận báo giá</button>

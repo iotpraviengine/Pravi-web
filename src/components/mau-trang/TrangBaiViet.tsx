@@ -1,11 +1,14 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { docDieuHuong } from "@/lib/dieuHuong";
+import type { CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { absolute } from "@/lib/site";
 
 import { idsCua, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
 type Bai = {
@@ -18,6 +21,11 @@ type Bai = {
   noiDung?: string | null;
   anhDaiDien?: unknown;
   chuyenMuc?: Ref[] | null;
+  mucChinh?: Ref;
+  loaiBai?: string | null;
+  nguoiViet?: string | null;
+  kyThuatDuyet?: string | null;
+  ngayCapNhatNoiDung?: string | null;
   tepDinhKem?: Ref[] | null;
   sanPhamLienQuan?: Ref[] | null;
 };
@@ -30,7 +38,8 @@ type Bai = {
 export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const b = doc as unknown as Bai;
   const payload = await layPayload();
-  const idsCm = idsCua(b.chuyenMuc);
+  // Mục hiển thị chính đứng đầu (T114): breadcrumb theo nó; chưa chọn thì theo chuyên mục đầu như trước.
+  const idsCm = [...new Set([...idsCua([b.mucChinh]), ...idsCua(b.chuyenMuc)])];
   const idsTep = idsCua(b.tepDinhKem);
   const idsSp = idsCua(b.sanPhamLienQuan);
   const [cmR, tepR, spR] = await Promise.all([
@@ -38,7 +47,12 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
     idsTep.length ? payload.find({ collection: "tai-lieu", where: { id: { in: idsTep } }, limit: 50, depth: 1, overrideAccess: false, select: { ten: true, file: true } }) : null,
     idsSp.length ? laySanPhamCongKhai({ id: { in: idsSp } }, 12) : null,
   ]);
-  const cm = (cmR?.docs ?? []) as unknown as { id: number | string; ten: string; slug: string }[];
+  const cm0 = (cmR?.docs ?? []) as unknown as { id: number | string; ten: string; slug: string }[];
+  const cm = idsCm.map((id) => cm0.find((c) => String(c.id) === String(id))).filter((c): c is (typeof cm0)[number] => Boolean(c));
+  // Mục là mục menu cấp 1 (Giải pháp) thì không nằm dưới "Tin tức".
+  const dh = await docDieuHuong();
+  const cap1 = cm[0] ? dh.muc.some((m) => m.href === duongDanChuan(cm[0].slug)) : false;
+  const laTin = !b.loaiBai || ["tin-tuc", "doi-ngoai", "su-kien", "noi-bo"].includes(b.loaiBai);
   const tep = ((tepR?.docs ?? []) as unknown as { id: number | string; ten: string; file?: { url?: string | null } | null }[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const sp = spR?.docs ?? [];
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
@@ -50,16 +64,17 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       <JsonLd
         nodes={[
           {
-            "@type": "BlogPosting",
+            // Sườn "Cho máy đọc": NewsArticle cho tin thật; Article cho kiến thức, so sánh, bài dự án.
+            "@type": laTin ? "NewsArticle" : "Article",
             "@id": `${url}#bai`,
             headline: b.tieuDe,
             url,
             mainEntityOfPage: url,
             ...(b.ngayDang ? { datePublished: b.ngayDang } : {}),
-            ...(b.ngaySua || b.ngayDang ? { dateModified: b.ngaySua || b.ngayDang } : {}),
+            ...(b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang ? { dateModified: b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang } : {}),
             ...(anh?.url ? { image: absolute(anh.url) } : {}),
             ...(b.tomTat ? { description: b.tomTat } : {}),
-            author: { "@type": "Organization", name: "SKV Lighting", url: absolute("/") },
+            author: b.nguoiViet ? { "@type": "Person", name: b.nguoiViet } : { "@type": "Organization", name: "SKV Lighting", url: absolute("/") },
             publisher: { "@type": "Organization", name: "SKV Lighting", url: absolute("/") },
           },
         ]}
@@ -70,9 +85,11 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             <li>
               <Link href="/">Trang chủ</Link>
             </li>
-            <li>
-              <Link href="/tin-tuc/">Tin tức</Link>
-            </li>
+            {cap1 ? null : (
+              <li>
+                <Link href="/tin-tuc/">Tin tức</Link>
+              </li>
+            )}
             {cm[0] ? (
               <li>
                 <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
@@ -99,6 +116,18 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             </>
           ) : null}
         </p>
+        {b.nguoiViet || b.kyThuatDuyet || b.ngayCapNhatNoiDung ? (
+          // Sườn: "Người viết · Kỹ thuật duyệt · Cập nhật" — có dữ liệu mới hiện.
+          <p className="muted small" style={{ marginTop: 4 }} data-tac-gia="">
+            {[
+              b.nguoiViet && `Người viết: ${b.nguoiViet}`,
+              b.kyThuatDuyet && `Kỹ thuật duyệt: ${b.kyThuatDuyet}`,
+              b.ngayCapNhatNoiDung && `Cập nhật nội dung: ${ngayVN(b.ngayCapNhatNoiDung)}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        ) : null}
         {anh?.url ? (
           <p style={{ marginTop: 24 }}>
             <img src={anh.url} alt={anh.alt || ""} style={{ width: "100%", height: "auto", borderRadius: 12 }} decoding="async" />
@@ -130,6 +159,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
           </div>
         </section>
       ) : null}
+      <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
     </main>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
-import { chuanHoaSoDienThoai, docDienTich, KHI_NAO_CAN, LOAI_CONG_TRINH, LOI_DIEN_TICH, LOI_SO_DIEN_THOAI } from "@/lib/kiemSoDienThoai";
+import { chuanHoaSoDienThoai, docDienTich, KHI_NAO_CAN, LOAI_CONG_TRINH, LOI_DIEN_TICH, LOI_SO_DIEN_THOAI, MOI_TRUONG } from "@/lib/kiemSoDienThoai";
 
 import s from "./FormBaoGia.module.css";
 
@@ -11,10 +11,32 @@ import s from "./FormBaoGia.module.css";
  * - Không JavaScript: `method="post"` tới /api/bao-gia → 303 trang đã nhận, hoặc trang form 422 có lỗi cạnh ô.
  * - Có JavaScript: kiểm ngay, gửi JSON, lỗi tiếng Việt cạnh từng ô + tóm tắt lỗi đầu form, thông báo qua `aria-live`.
  */
-const TEN_O: Record<string, string> = { soDienThoai: "Số điện thoại hoặc Zalo", dienTich: "Diện tích màn", loaiCongTrinh: "Loại công trình", khiNaoCan: "Khi nào cần" };
+const TEN_O: Record<string, string> = {
+  soDienThoai: "Số điện thoại hoặc Zalo",
+  dienTich: "Diện tích màn",
+  loaiCongTrinh: "Loại công trình",
+  khiNaoCan: "Khi nào cần",
+  hoTen: "Họ tên",
+  moTa: "Mô tả nhu cầu",
+  sanPham: "Model",
+  soLuong: "Số lượng",
+  moiTruong: "Môi trường lắp",
+  khuVuc: "Khu vực",
+};
 
-export function FormBaoGia({ trangGui, hotline }: { trangGui: string; hotline: string }) {
+/**
+ * Ngữ cảnh trang /bao-gia/ (T113, sườn "một form, hai ngữ cảnh"): thiết bị → model + số lượng; công trình → loại, diện tích,
+ * môi trường, khu vực, tiến độ. Có ngữ cảnh thì họ tên và mô tả bắt buộc (đề xuất của sườn, chờ chốt). Không có ngữ cảnh
+ * (trang Liên hệ) thì form giữ nguyên như cũ.
+ */
+const khongTheoDoi = () => () => {};
+
+export type NguCanhBaoGia = { loai: "thiet-bi"; model: string } | { loai: "cong-trinh" };
+
+export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; hotline: string; nguCanh?: NguCanhBaoGia }) {
   const [loi, setLoi] = useState<Record<string, string>>({});
+  // Chưa có JavaScript (HTML từ máy chủ): để trình duyệt tự kiểm `required`. Đã chạy JS: tắt để hiện lỗi tiếng Việt của form (Codex P6-05).
+  const coJs = useSyncExternalStore(khongTheoDoi, () => true, () => false);
   const [loiChung, setLoiChung] = useState("");
   const [xong, setXong] = useState("");
   const [dangGui, setDangGui] = useState(false);
@@ -27,6 +49,9 @@ export function FormBaoGia({ trangGui, hotline }: { trangGui: string; hotline: s
     const l: Record<string, string> = {};
     if (!chuanHoaSoDienThoai(duLieu.soDienThoai)) l.soDienThoai = LOI_SO_DIEN_THOAI;
     if (docDienTich(duLieu.dienTich) === undefined) l.dienTich = LOI_DIEN_TICH;
+    if (nguCanh && !(duLieu.hoTen ?? "").trim()) l.hoTen = "Nhập họ tên để kỹ thuật SKV xưng hô khi gọi lại.";
+    if (nguCanh && !(duLieu.moTa ?? "").trim()) l.moTa = "Mô tả ngắn nhu cầu (công trình ở đâu, cần gì).";
+    if ((duLieu.soLuong ?? "").trim() && !/^[0-9]{1,6}$/.test(duLieu.soLuong.trim())) l.soLuong = "Số lượng nhập số nguyên, ví dụ 4";
     setLoi(l);
     setLoiChung("");
     if (Object.keys(l).length) {
@@ -65,7 +90,7 @@ export function FormBaoGia({ trangGui, hotline }: { trangGui: string; hotline: s
     ) : null;
 
   return (
-    <form className={s.form} id="nhan-bao-gia" method="post" action="/api/bao-gia" noValidate onSubmit={gui}>
+    <form className={s.form} id="nhan-bao-gia" method="post" action="/api/bao-gia" noValidate={coJs} onSubmit={gui}>
       {Object.keys(loi).length ? (
         <div className={s.tomTat} role="alert" tabIndex={-1} ref={tomTat}>
           <b>Còn {Object.keys(loi).length} chỗ cần sửa:</b>
@@ -83,7 +108,34 @@ export function FormBaoGia({ trangGui, hotline }: { trangGui: string; hotline: s
       </label>
       <input className={s.o} id="o-soDienThoai" name="soDienThoai" type="tel" inputMode="tel" autoComplete="tel" required placeholder="09xx xxx xxx" {...aria("soDienThoai")} />
       {dongLoi("soDienThoai")}
-      <div className={s.hai}>
+      {nguCanh ? (
+        <>
+          <label className={s.nhan} htmlFor="o-hoTen">
+            Họ tên <span aria-hidden="true">*</span>
+          </label>
+          <input className={s.o} id="o-hoTen" name="hoTen" autoComplete="name" required maxLength={100} {...aria("hoTen")} />
+          {dongLoi("hoTen")}
+        </>
+      ) : null}
+      {nguCanh?.loai === "thiet-bi" ? (
+        <div className={s.hai}>
+          <div>
+            <label className={s.nhan} htmlFor="o-sanPham">
+              Model
+            </label>
+            <input className={s.o} id="o-sanPham" name="sanPham" defaultValue={nguCanh.model} maxLength={200} {...aria("sanPham")} />
+            {dongLoi("sanPham")}
+          </div>
+          <div>
+            <label className={s.nhan} htmlFor="o-soLuong">
+              Số lượng
+            </label>
+            <input className={s.o} id="o-soLuong" name="soLuong" inputMode="numeric" placeholder="Ví dụ 4" {...aria("soLuong")} />
+            {dongLoi("soLuong")}
+          </div>
+        </div>
+      ) : null}
+      <div className={s.hai} style={nguCanh?.loai === "thiet-bi" ? { display: "none" } : undefined}>
         <div>
           <label className={s.nhan} htmlFor="o-loaiCongTrinh">
             Loại công trình
@@ -114,6 +166,38 @@ export function FormBaoGia({ trangGui, hotline }: { trangGui: string; hotline: s
         ))}
       </select>
       {dongLoi("khiNaoCan")}
+      {nguCanh?.loai === "cong-trinh" ? (
+        <div className={s.hai}>
+          <div>
+            <label className={s.nhan} htmlFor="o-moiTruong">
+              Môi trường lắp
+            </label>
+            <select className={s.o} id="o-moiTruong" name="moiTruong" defaultValue="" {...aria("moiTruong")}>
+              <option value="">Chọn…</option>
+              {MOI_TRUONG.map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+            {dongLoi("moiTruong")}
+          </div>
+          <div>
+            <label className={s.nhan} htmlFor="o-khuVuc">
+              Khu vực (tỉnh, thành)
+            </label>
+            <input className={s.o} id="o-khuVuc" name="khuVuc" maxLength={100} {...aria("khuVuc")} />
+            {dongLoi("khuVuc")}
+          </div>
+        </div>
+      ) : null}
+      {nguCanh ? (
+        <>
+          <label className={s.nhan} htmlFor="o-moTa">
+            Mô tả nhu cầu <span aria-hidden="true">*</span>
+          </label>
+          <textarea className={s.o} id="o-moTa" name="moTa" rows={4} required maxLength={2000} {...aria("moTa")} />
+          {dongLoi("moTa")}
+        </>
+      ) : null}
       <input type="hidden" name="trangGui" value={trangGui} />
       <div className="sr-only" aria-hidden="true">
         <label>

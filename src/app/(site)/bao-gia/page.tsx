@@ -72,7 +72,7 @@ export default async function BaoGia({ searchParams }: Props) {
           <h2 id="gui-yeu-cau" className="title">
             Gửi yêu cầu
           </h2>
-          <FormBaoGia trangGui={trangGui} hotline={lh.hotline} />
+          <FormBaoGia trangGui={trangGui} hotline={lh.hotline} nguCanh={model ? { loai: "thiet-bi", model: model.ten } : { loai: "cong-trinh" }} />
         </section>
         <section aria-labelledby="can-ngay" className="card">
           <h2 id="can-ngay" className="title">

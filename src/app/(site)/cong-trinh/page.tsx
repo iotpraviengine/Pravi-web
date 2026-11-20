@@ -38,7 +38,7 @@ export default async function CongTrinhPage({ searchParams }: Props) {
     sort: ["-ngay", "-id"],
     depth: 1,
     overrideAccess: false,
-    select: { ten: true, diaDiem: true, loaiKhongGian: true, buocDiemAnh: true, dienTich: true, nam: true, tomTat: true, anh: true, slug: true, baiViet: true },
+    select: { ten: true, diaDiem: true, loaiKhongGian: true, buocDiemAnh: true, dienTich: true, nam: true, tomTat: true, anh: true, slug: true, baiViet: true, xacMinh: true },
   });
   const soTrang = tongSoTrang(r.totalDocs);
   if (trang > soTrang) notFound();

@@ -20,7 +20,7 @@ import { giaTriLuaChon, kiemBaoGia } from "@/lib/kiemSoDienThoai";
  */
 const DA_NHAN = "Đã nhận. Kỹ thuật SKV sẽ gọi lại cho bạn.";
 const TOI_DA_BYTE = 8 * 1024;
-const TRUONG = ["soDienThoai", "loaiCongTrinh", "dienTich", "khiNaoCan", "trangGui", "website"] as const;
+const TRUONG = ["soDienThoai", "loaiCongTrinh", "dienTich", "khiNaoCan", "trangGui", "website", "hoTen", "moTa", "sanPham", "soLuong", "moiTruong", "khuVuc"] as const;
 
 async function hotline(): Promise<string> {
   try {
@@ -124,7 +124,7 @@ export async function POST(request: Request) {
       const v = (j as Record<string, unknown>)[k];
       if (v === undefined || v === null) continue;
       if (typeof v === "string") nhap[k] = v;
-      else if (typeof v === "number" && k === "dienTich" && Number.isFinite(v)) nhap[k] = String(v);
+      else if (typeof v === "number" && (k === "dienTich" || k === "soLuong") && Number.isFinite(v)) nhap[k] = String(v);
       else loiKieu[k] = "Dữ liệu không đúng kiểu.";
     }
   }
@@ -145,6 +145,7 @@ export async function POST(request: Request) {
         ...kq.duLieu,
         loaiCongTrinh: kq.duLieu.loaiCongTrinh ? giaTriLuaChon(kq.duLieu.loaiCongTrinh) : null,
         khiNaoCan: kq.duLieu.khiNaoCan ? giaTriLuaChon(kq.duLieu.khiNaoCan) : null,
+        moiTruong: kq.duLieu.moiTruong ? giaTriLuaChon(kq.duLieu.moiTruong) : null,
         thoiDiem: new Date().toISOString(),
         ipBam: bamIp(ip),
         trangThai: "moi",

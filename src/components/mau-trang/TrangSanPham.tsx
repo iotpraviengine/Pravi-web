@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { daXacMinh, phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -10,8 +11,12 @@ import { CHUA_CO_TAI_LIEU, giaTriHienThi, seoCongKhaiSanPham, thongSoTheoNhom } 
 import { absolute } from "@/lib/site";
 import type { HangThongSo } from "@/lib/thongSoCongKhai";
 
-import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { KhoiHoiDap } from "./KhoiHoiDap";
+import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
+
+const TEN_VAI_TRO: Record<string, string> = { sales: "Sales", "ky-thuat": "Kỹ thuật", "dau-moi-hang": "Đầu mối hãng", khac: "Người xác nhận" };
 
 /**
  * Mẫu trang sản phẩm (T043) — hiến pháp II:
@@ -28,6 +33,8 @@ type DocSp = {
   thuongHieu?: Ref;
   nhom?: Ref[];
   nhomChinh?: Ref;
+  xacMinh?: { nguoi?: string | null; vaiTro?: string | null; ngay?: string | null } | null;
+  hoiDap?: CauHoi[] | null;
   trangThai?: "con-ban" | "ngung-ban" | string | null;
   thayThe?: Ref;
   anh?: unknown[];
@@ -53,7 +60,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const idLienQuan = idsCua(sp.lienQuan).filter((x) => String(x) !== String(sp.id));
 
   const [hangR, nhomR, catalogR, thayTheR, lienQuanR] = await Promise.all([
-    idCua(sp.thuongHieu) ? payload.find({ collection: "thuong-hieu", where: { id: { equals: idCua(sp.thuongHieu) } }, limit: 1, depth: 0, overrideAccess: false }) : null,
+    // Đọc nội bộ để biết hồ sơ phân phối và xác minh (khách không đọc được qua API); trang chỉ hiện phần được phép (T112).
+    idCua(sp.thuongHieu) ? payload.find({ collection: "thuong-hieu", where: { id: { equals: idCua(sp.thuongHieu) } }, limit: 1, depth: 1, overrideAccess: true }) : null,
     idNhom.length ? payload.find({ collection: "nhom-san-pham", where: { id: { in: idNhom } }, limit: 10, depth: 0, overrideAccess: false, select: { ten: true, slug: true } }) : null,
     idsCua(sp.catalog).length ? payload.find({ collection: "tai-lieu", where: { id: { in: idsCua(sp.catalog) } }, limit: idsCua(sp.catalog).length, depth: 1, overrideAccess: false }) : null,
     sp.trangThai === "ngung-ban" && idCua(sp.thayThe) ? laySanPhamCongKhai({ id: { equals: idCua(sp.thayThe) } }, 1) : null,
@@ -64,7 +72,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         : null,
   ]);
 
-  const hang = hangR?.docs[0] as { ten: string; slug: string } | undefined;
+  const hang = hangR?.docs[0] as (Parameters<typeof phanPhoiHien>[0] & { ten: string; slug: string; hoSoPhanPhoi?: { phamVi?: string | null } | null }) | undefined;
   const coHang = hang && hang.slug !== "chua-ro-hang";
   const nhom = (nhomR?.docs ?? []) as unknown as { ten: string; slug: string }[];
   // FR-018: breadcrumb theo nhóm chính (Sản phẩm → nhóm lớn → hub); chưa có nhóm chính thì theo nhóm đầu như trước.
@@ -75,6 +83,19 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     : nhom[0]
       ? [{ ten: nhom[0].ten, href: duongDanChuan(nhom[0].slug) }]
       : [];
+  // Sườn T110/T112: nhãn bán và model thay thế chỉ hiện khi sales đã xác nhận; phân phối chính thức chỉ khi có giấy đã xác minh.
+  const xm = daXacMinh(sp);
+  const nhomHang = hang ? [...cay.theoId.values()].find((n) => n.loaiNhom === "hang" && (n.slug === hang.slug || n.slug.replace(/-mled$/, "") === hang.slug)) : undefined;
+  const coPhanPhoi = hang ? phanPhoiHien(hang) : false;
+  // Khung trang Sản phẩm, khối 10 "Dự án đã dùng" (sườn): công trình đã xuất bản có model này; đích là bài dự án gốc (khi
+  // bài đang xuất bản) hoặc trang riêng — không có đích sống thì bỏ (không dẫn tới 404).
+  const ctR = await payload.find({ collection: "cong-trinh", where: { sanPhamDaDung: { in: [sp.id] } }, limit: 6, depth: 0, sort: ["-ngay", "-id"], overrideAccess: false, select: { ten: true, diaDiem: true, nam: true, slug: true, baiViet: true, sanPhamDaDung: true, xacMinh: true } });
+  // Công trình chưa xác minh: hook beforeRead đã xóa sanPhamDaDung → không nhận là "đã dùng" model này (Codex P6-02).
+  const ctDs = (ctR.docs as unknown as CongTrinhCongKhai[]).filter((c) => (c.sanPhamDaDung ?? []).some((x) => String(idCua(x as never)) === String(sp.id)));
+  const idsBaiCt = ctDs.map((c) => idCua(c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
+  const baiCt = idsBaiCt.length ? await payload.find({ collection: "bai-viet", where: { id: { in: idsBaiCt } }, limit: idsBaiCt.length, depth: 0, overrideAccess: false, select: { slug: true } }) : null;
+  const baiSong = new Map(((baiCt?.docs ?? []) as unknown as { id: number | string; slug: string }[]).map((b) => [String(b.id), b.slug]));
+  const duAn = ctDs.map((c) => ({ c, dich: dichCongTrinh(c, baiSong) })).filter((x): x is { c: CongTrinhCongKhai; dich: string } => Boolean(x.dich));
   const nguon = [...new Set(congKhai.map((h) => idCua(h.nguonTaiLieu as Ref)).filter(Boolean).map(String))].map((id) => nguonKiem.taiLieu.get(id)!).filter(Boolean);
   const nguonUrl = [...new Set(congKhai.map((h) => h.nguonUrl).filter((u): u is string => Boolean(u)))];
   const catalog = ((catalogR?.docs ?? []) as unknown as TaiLieuCk[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
@@ -144,7 +165,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
           <div>
             <h1 className={s.tenSp}>{sp.ten}</h1>
-            {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
+            {xm && sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
+            {xm && sp.trangThai === "con-ban" ? <p className={s.nhanBan}>Đang kinh doanh</p> : null}
             <dl className={s.thongTin}>
               {coHang ? (
                 <>
@@ -189,7 +211,17 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         </div>
       </div>
 
-      {sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
+      {coPhanPhoi ? (
+        <section className={s.phanPhoi} aria-label="Phân phối chính hãng">
+          <span>
+            <strong>Phân phối chính hãng {hang!.ten}</strong>
+            {hang!.hoSoPhanPhoi?.phamVi ? ` · ${hang!.hoSoPhanPhoi.phamVi}` : ""}
+          </span>
+          {nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>Xem giấy chứng nhận và các dòng {hang!.ten} →</a> : null}
+        </section>
+      ) : null}
+
+      {xm && sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
         <section className={s.khoi} aria-labelledby="thay-the">
           <h2 id="thay-the">Sản phẩm thay thế</h2>
           <div className={s.luoi}>
@@ -238,6 +270,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         ) : (
           <p className={s.chuaCo}>{CHUA_CO_TAI_LIEU}. Gọi {lh.hotline} để nhận thông số chính hãng.</p>
         )}
+        {xm ? (
+          <p className={s.doiChieu} data-doi-chieu="">
+            Đối chiếu · Cập nhật: mã model và tình trạng bán xác nhận ngày {ngayVN(sp.xacMinh!.ngay)}
+            {sp.xacMinh?.vaiTro ? ` (${TEN_VAI_TRO[sp.xacMinh.vaiTro] ?? sp.xacMinh.vaiTro}: ${sp.xacMinh.nguoi})` : ` (${sp.xacMinh?.nguoi})`}.
+          </p>
+        ) : null}
       </section>
 
       {noiDungSach ? (
@@ -258,6 +296,22 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           </ul>
         </section>
       ) : null}
+
+      {duAn.length ? (
+        <section className={s.khoi} aria-labelledby="du-an-da-dung">
+          <h2 id="du-an-da-dung">Dự án đã dùng</h2>
+          <ul className={s.dsTaiLieu}>
+            {duAn.map(({ c, dich }) => (
+              <li key={c.id}>
+                <a href={dich}>{c.ten}</a>
+                {[c.diaDiem, c.nam].filter(Boolean).length ? <span className="muted small"> · {[c.diaDiem, c.nam].filter(Boolean).join(" · ")}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <KhoiHoiDap ds={sp.hoiDap} />
 
       {lienQuanR?.docs.length ? (
         <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-labelledby="lien-quan">

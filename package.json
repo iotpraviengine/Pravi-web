@@ -20,6 +20,7 @@
     "test:lighthouse": "lhci autorun",
     "quet:a11y": "tsx scripts/quet-a11y/index.ts",
     "quet:url": "tsx scripts/quet-url/index.ts",
+    "kiem:nhan": "tsx scripts/kiem-nhan-truong.ts",
     "danh-muc-url": "tsx scripts/danh-muc-url/index.ts",
     "doi-soat-uploads": "tsx scripts/doi-soat-uploads/index.ts",
     "nhap:wp": "node scripts/nhap-wordpress/chay.mjs",

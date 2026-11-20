@@ -7,9 +7,11 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { absolute } from "@/lib/site";
 
+import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { demSanPham, dieuKienSanPham, docCayNhom, viTriNhom } from "@/lib/cayNhom";
 
-import { laySanPhamCongKhai, layPayload, TheSanPham, type Ref } from "./chung";
+import { laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
+import { KhoiHoiDap } from "./KhoiHoiDap";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 
@@ -18,7 +20,7 @@ import s from "./mau-trang.module.css";
  * nhóm con kèm số sản phẩm (ẩn nhóm "khác" và nhóm chưa có sản phẩm), sản phẩm của nhóm và mọi nhóm con.
  */
 export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string, unknown>; trang?: number }) {
-  const n0 = doc as unknown as { id: number; ten: string; slug: string; moTa?: string | null; cha?: Ref; canDuyetVan?: boolean | null };
+  const n0 = doc as unknown as { id: number; ten: string; slug: string; moTa?: string | null; cha?: Ref; canDuyetVan?: boolean | null; hoiDap?: CauHoi[] | null };
   // Văn nhóm chưa duyệt không hiện (Codex P3-18) — trang đọc phiên bản bằng overrideAccess nên lọc tại đây.
   // id ép về số: tài liệu đọc từ bảng phiên bản có thể mang id dạng chuỗi, cây nhóm khóa theo số.
   const n = { ...n0, id: Number(n0.id), moTa: n0.canDuyetVan === false ? n0.moTa : null };
@@ -29,6 +31,14 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
     laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang),
   ]);
   const viTri = viTriNhom(cay, n.id);
+  // Trang hãng (nhóm loại "hãng", sườn: "Thương hiệu"): hồ sơ phân phối của thương hiệu cùng slug — chỉ hiện khi có giấy đã
+  // xác minh và còn hiệu lực (T112). Đọc nội bộ (khách không đọc được hồ sơ qua API), hiện đúng phần được phép.
+  const laHang = cay.theoId.get(n.id)?.loaiNhom === "hang";
+  const th = laHang
+    ? ((await payload.find({ collection: "thuong-hieu", where: { or: [{ slug: { equals: n.slug } }, { slug: { equals: n.slug.replace(/-mled$/, "") } }] }, limit: 1, depth: 1, overrideAccess: true }))
+        .docs[0] as unknown as (Parameters<typeof phanPhoiHien>[0] & { ten: string; hoiDap?: CauHoi[] | null; hoSoPhanPhoi?: { donViCap?: string | null; phamVi?: string | null; hieuLucDen?: string | null; anhGiay?: { url?: string | null; alt?: string | null }[] | null } | null }) | undefined)
+    : undefined;
+  const coGiay = th ? phanPhoiHien(th) : false;
   const con = conDem.filter((c) => c.so > 0);
   const url = absolute(duongDanChuan(n.slug));
   // Phân trang ?trang=N bằng liên kết thường (chạy khi tắt JavaScript — Codex P3-13). Mã 404 cho trang vượt phạm vi do
@@ -122,6 +132,30 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </nav>
         ) : null}
       </section>
+      {coGiay ? (
+        <section className={s.phanPhoi} aria-labelledby="phan-phoi">
+          <div>
+            <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
+              Phân phối chính hãng {th!.ten}
+            </h2>
+            <p style={{ margin: "8px 0 0" }}>
+              {[th!.hoSoPhanPhoi?.donViCap && `Cấp bởi ${th!.hoSoPhanPhoi.donViCap}`, th!.hoSoPhanPhoi?.phamVi, th!.hoSoPhanPhoi?.hieuLucDen && `hiệu lực đến ${ngayVN(th!.hoSoPhanPhoi.hieuLucDen)}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            {th!.hoSoPhanPhoi?.anhGiay?.length ? (
+              <div className={s.giayHang}>
+                {th!.hoSoPhanPhoi.anhGiay
+                  .filter((a) => a?.url)
+                  .map((a) => (
+                    <img key={a.url!} src={a.url!} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
+                  ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+      <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
       <NutBaoGia nguon={n.slug} loiMoi={`Cần tư vấn cấu hình và báo giá ${n.ten}? Gửi nhu cầu, kỹ thuật SKV gọi lại.`} />
     </main>
   );

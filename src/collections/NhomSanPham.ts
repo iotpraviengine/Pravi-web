@@ -3,6 +3,7 @@ import { APIError, type CollectionConfig, type FieldHook } from "payload";
 import { docDaXuatBan, nhanVien } from "../access/quyen";
 import { truongDungChung } from "../fields/truongDungChung";
 import { truongMaSuon, truongSuonDaAp } from "../fields/truongSuon";
+import { truongHoiDap } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { soLieuTrongVan } from "../lib/phatHienSoLieu";
 
@@ -81,6 +82,7 @@ export const NhomSanPham: CollectionConfig = {
       ],
     },
     ...truongDungChung,
+    truongHoiDap,
   ],
   hooks: {
     ...vd,
