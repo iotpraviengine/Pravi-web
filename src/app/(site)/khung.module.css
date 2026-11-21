@@ -327,3 +327,16 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* Tỉ lệ trình bày theo luxwave.vn (21/11, người dùng: "lấy tỉ lệ trình bày như web luxwave, không giống trang chủ cũng được").
+   Đo luxwave.vn ở 1440 px: khung 1440 gồm lề 40 (nội dung 1360), khối py-16/24 (64/96 px), H1 48, H2 36, H3 thẻ 18,
+   cột chữ mở đầu max-w-2xl/3xl (~720), đầu khối cách lưới mb-10 (40), lưới cách 24. Màu và font giữ của SKV. */
+.than {
+  --container: 1360px;
+  --h2-trang: clamp(1.5rem, 1.05rem + 1.4vw, 2.25rem);
+  --h3-the: 1.125rem;
+  --khoang-khoi: clamp(56px, 6.7vw, 96px);
+  --khoang-dau-khoi: clamp(24px, 2.8vw, 40px);
+  --khoang-luoi: clamp(16px, 1.7vw, 24px);
+  --cot-chu: 720px;
+}

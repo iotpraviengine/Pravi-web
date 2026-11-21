@@ -1022,9 +1022,8 @@
 /* Fable U-03: dải nền phủ hết bề ngang cho khối phụ (thông số & tài liệu, nhóm khác, chúng tôi là ai, bài liên quan).
    box-shadow + clip-path thay vì 50vw: không làm trang rộng ra, không tràn ngang (tránh lặp X-03). */
 .dai {
-  background: var(--dai-nen);
-  box-shadow: 0 0 0 100vmax var(--dai-nen);
-  clip-path: inset(0 -100vmax);
+  /* border-image tô nền tràn hai bên mà không cần box-shadow / 100vw (taste: không bóng ở trạng thái nghỉ, không tràn ngang). */
+  border-image: conic-gradient(var(--dai-nen) 0 0) fill 0 / / 0 100vmax;
   padding-block: clamp(28px, 4vw, 48px);
 }
 .dai + .dai {
@@ -1519,4 +1518,254 @@ h3.tenDong {
   color: var(--text-2);
   font-size: var(--step-small);
   line-height: 1.5;
+}
+
+/* Nội dung viết sẵn (21/11): cách chọn, cấu hình điển hình, sai lầm thường gặp — ô nền một bậc tông, tiêu đề H3. */
+.luoiChon,
+.luoiCauHinh,
+.luoiLuuY {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .luoiChon,
+  .luoiLuuY {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .luoiCauHinh {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+}
+.luoiChon > li,
+.luoiCauHinh > li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+}
+.luoiChon h3,
+.luoiCauHinh h3 {
+  margin: 0;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.luoiChon p,
+.luoiCauHinh p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.dsThietBi {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dsThietBi li {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--control);
+  font-size: var(--step-small);
+}
+.luoiLuuY > li {
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  line-height: 1.55;
+}
+
+/* ======================================================================================================
+   Tỉ lệ trình bày theo luxwave.vn (21/11). Token ở .than (khung.module.css).
+   - Đầu trang: vị trí → H1 → đoạn mở đầu một cột ~720 px → hàng nút; khoảng dưới bằng một nhịp khối.
+   - Hai khối cách nhau đúng một nhịp 96 px (56 px máy nhỏ) như py-24 của luxwave; không kẻ đường ngăn (taste: chỉ bảng
+     và ô nhập mới có đường kẻ) — tách bằng khoảng trống, dải nền tối (.dai) thì cách thêm nửa nhịp mỗi đầu.
+   - Đầu khối: H2 36 px bên trái, số đếm / "Xem tất cả" bên phải, cách lưới 40 px.
+   - Lưới cách 24 px, thẻ bo 12 px, chữ trong thẻ 18 px.
+   ====================================================================================================== */
+.dau {
+  padding-top: clamp(20px, 2.6vw, 36px);
+  padding-bottom: calc(var(--khoang-khoi) / 2);
+}
+.dau :global(.breadcrumb) {
+  margin-bottom: clamp(20px, 2.6vw, 36px);
+}
+.tenSp {
+  max-width: 22ch;
+  font-size: var(--h1-trang);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.moTaNhom,
+.dongDanLon {
+  max-width: var(--cot-chu);
+  margin-top: clamp(16px, 1.8vw, 24px);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.nhomCta {
+  margin-top: clamp(24px, 2.6vw, 32px);
+}
+
+main > .khoi,
+main > .khoiLon,
+main > .khoiThongSo {
+  margin-block: 0;
+  padding-block: calc(var(--khoang-khoi) / 2);
+}
+main > .dai {
+  margin-block: calc(var(--khoang-khoi) / 2);
+  padding-block: var(--khoang-khoi);
+}
+main > .nhomKhac {
+  margin-block: 0;
+}
+.baoGia {
+  margin-block: var(--khoang-khoi);
+  border-radius: var(--radius-lg);
+}
+
+.tieuDeKhoi,
+.khoi h2,
+.khoiThongSo h2 {
+  margin: 0;
+  font-size: var(--h2-trang);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.khoiLon > .tieuDeKhoi,
+.khoi > h2,
+.khoiThongSo > h2,
+.dauKhoi {
+  margin-bottom: var(--khoang-dau-khoi);
+}
+.dauKhoi {
+  align-items: end;
+}
+.dongDan {
+  max-width: var(--cot-chu);
+  margin: calc(-1 * var(--khoang-dau-khoi) + 14px) 0 var(--khoang-dau-khoi);
+  line-height: 1.6;
+}
+.chungToiDoan {
+  max-width: var(--cot-chu);
+  font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+}
+
+/* Lưới: cùng một khoảng cách 24 px ở mọi loại thẻ. */
+.luoi,
+.luoiBai,
+.luoiDong,
+.luoiHangLon,
+.luoiHangNho,
+.luoiChon,
+.luoiCauHinh,
+.luoiLuuY,
+.luoiTaiLieu,
+.chungToiViec {
+  gap: var(--khoang-luoi);
+}
+
+/* Thẻ: bo 12 px (luxwave rounded-lg), chữ 18 px, đệm 24–28 px cho thẻ chữ. */
+.the,
+.theBai,
+.theDong,
+.theHangLon,
+.oLogo,
+.luoiChon > li,
+.luoiCauHinh > li {
+  border-radius: var(--radius-md);
+}
+.theHangNho,
+.luoiLuuY > li,
+.anhDong {
+  border-radius: var(--radius-sm);
+}
+.theThan {
+  padding: 14px 16px 18px;
+}
+.theThan h3,
+.theThan h2 {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.theBaiThan {
+  padding: clamp(20px, 2vw, 28px);
+}
+.theBaiThan h2,
+.theBaiThan h3,
+.luoiChon h3,
+.luoiCauHinh h3,
+.chungToiViec h3 {
+  font-size: var(--h3-the);
+  line-height: 1.35;
+}
+.tenDong {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+}
+.luoiChon > li,
+.luoiCauHinh > li {
+  padding: clamp(20px, 2.2vw, 28px);
+}
+.luoiChon p,
+.luoiCauHinh p,
+.luoiLuuY > li {
+  font-size: 1rem;
+}
+
+/* Trang sản phẩm: tên SP 28–36 px như luxwave (text-3xl lg:text-4xl; tên SP dài); loại · hãng một dòng ngay dưới. */
+.spTen {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);
+  line-height: 1.15;
+}
+.spMeta {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: 1rem;
+}
+.spMeta a {
+  color: var(--link);
+  text-decoration: none;
+}
+.spMeta a:hover {
+  text-decoration: underline;
+}
+/* "Hãng khác" trên /thuong-hieu/: 12 hãng chia đều 4 cột như lưới luxwave (không còn hàng cuối lẻ 2 ô). */
+@media (min-width: 700px) {
+  .luoiHangNho {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .luoiHangNho {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Chữ chạy trong thẻ tối thiểu 16 px (taste body-size; luxwave dùng 14 px trên nền trắng — nền tối cần to hơn một bậc). */
+.dsThietBi li,
+.theBaiTomTat,
+.quyTrinh p,
+.moTaTaiLieu {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Máy tính bảng (720–959 px): ảnh và thông tin hai cột 5:7 để tên sản phẩm nằm ở màn đầu (taste no-title @768). */
+@media (min-width: 720px) and (max-width: 959px) {
+  .spHero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
 }

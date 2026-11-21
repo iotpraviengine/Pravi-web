@@ -48,10 +48,24 @@ Bỏ `Critical-CH` của withPayload (Chrome không còn tải lại trang lần
 Còn chờ người dùng quyết: tạo bản `.webp` cho ảnh WordPress chưa có (~15.000 tệp, thư mục 2026/xx) và đưa lên thư mục uploads
 trên VPS (ước −300–400 ms ở P10, BOE, đèn logo); tắt Email Address Obfuscation trên Cloudflare (ước −0–100 ms).
 
+## Diễn tập khôi phục (21/11, docs/khoi-phuc.md mục 3)
+
+`bash scripts/dien-tap-khoi-phuc.sh du-lieu/phat-hanh/skv_phat_hanh-20261121-1443.dump`: nạp bản sao lưu 13 MB vào Postgres 17 trắng
+(container tạm, cổng 5433), chạy bản build hiện có trên DB đó (cổng 3010), quét toàn bộ URL cũ.
+
+| Bước | Mốc |
+|---|---|
+| Postgres trắng sẵn sàng | 3 s |
+| Nạp xong: 537 sản phẩm, 862 bài, 1.498 đường dẫn | 8 s |
+| Web chạy trên DB khôi phục | 1 phút 50 s |
+| Quét URL: 1.835 / 1.835 đạt, 0 lỗi | 3 phút 25 s (xong) |
+
+Ảnh không cần khôi phục riêng ở bước này: web đọc ảnh WordPress từ thư mục uploads giữ nguyên trên VPS
+(media mới tải lên Payload nằm ở `/srv/skv/data/caddy/gd2-media` — chưa diễn tập khôi phục phần này; cần đưa vào lịch sao lưu trước khi chạy chính thức). Báo cáo: `du-lieu/bao-cao/dien-tap-khoi-phuc.txt`.
+
 ## Còn lại trong T092
 
 - LCP trang sản phẩm < 2,5 s (SC-003) — xem mục trên.
 - Quét a11y toàn bộ trên moi (đã chạy đủ trên bản local cùng ảnh; chạy lại trên moi khi cần) — SC-005.
 - Gửi form báo giá thật trên moi với SMTP thật (cần `SMTP_*` trong `/srv/skv-gd2/.env` — người dùng đặt), kiểm email tới (quickstart 7).
-- Thử khôi phục sao lưu Postgres + ảnh vào máy trắng (docs/khoi-phuc.md mục 3).
 - Một nhân viên thật thao tác trang quản trị (SC-004) — cần tài khoản quản trị trên moi.

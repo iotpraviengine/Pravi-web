@@ -47,7 +47,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const mxh = (lh.mangXaHoi ?? []).filter((m) => /^https:\/\//.test(m.url));
   return (
     <html lang="vi" className={face.variable}>
-      <body>
+      <body className={s.than}>
         <a href="#noi-dung" className="skip-link">
           Bỏ qua tới nội dung chính
         </a>

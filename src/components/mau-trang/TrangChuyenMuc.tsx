@@ -76,7 +76,6 @@ export async function DanhSachBai({
         </nav>
         {/* Đầu trang danh sách tin theo luxwave.vn: nhãn mục, tiêu đề lớn, đoạn dẫn, căn giữa vùng hẹp. */}
         <div className={s.dsTinDau}>
-          <p className={s.spMucTieuDe}>{nhan ?? (chuyenMuc !== undefined && !laCap1 ? "Tin tức" : tieuDe)}</p>
           <h1 className={s.tenSp}>{tieuDe}</h1>
           {moTa ? <p className={s.moTaNhom}>{moTa}</p> : null}
           {lienKetMuc?.length ? (
@@ -94,7 +93,7 @@ export async function DanhSachBai({
         </div>
         {trang === 1 && !lienKetMuc ? <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} /> : null}
       </div>
-      <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Bài viết: ${tieuDe}`}>
+      <section className={`${s.khoi}`} aria-label={`Bài viết: ${tieuDe}`}>
         <p className="muted small" style={{ marginBottom: 16 }}>
           {r.tong ? `${dinhDangSo(r.tong)} bài viết` : "Chưa có bài viết."}
           {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}

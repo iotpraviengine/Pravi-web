@@ -197,7 +197,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
       {sp.length ? (
         <section className={`${s.khoi} section-sm`} aria-labelledby="sp-lien-quan">
-          <h2 id="sp-lien-quan">Sản phẩm liên quan</h2>
+          <h2 id="sp-lien-quan">{laTin ? "Sản phẩm nhắc tới" : "Sản phẩm liên quan"}</h2>
           <div className={s.luoi}>
             {sp.map((x) => (
               <TheSanPham key={x.id} sp={x} />
@@ -208,7 +208,6 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
       {lienQuan?.docs.length ? (
         <section className={`${s.khoi} section-sm ${s.dai}`} aria-labelledby="bai-lien-quan">
-          <p className={s.spMucTieuDe}>Đọc thêm</p>
           <h2 id="bai-lien-quan">Bài liên quan</h2>
           <div className={s.luoiBai}>
             {lienQuan.docs.map((x) => (

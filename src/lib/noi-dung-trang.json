@@ -1,0 +1,732 @@
+{
+  "_ghiChu": "Nội dung trang nhóm/giải pháp viết 21/11 từ tài liệu đào tạo và kiến thức sản phẩm SKV; xem docs/nguon-noi-dung-trang.md",
+  "nhom": {
+    "man-hinh-led": {
+      "moDau": "Màn hình LED là màn ghép từ nhiều module hoặc cabinet gắn bóng LED, nên kích thước màn là bội số của module. Có loại trong nhà, ngoài trời, trong suốt, module dẻo; dùng cho hội trường, phòng họp, sân khấu, sự kiện, quảng cáo.",
+      "cachChon": [
+        {
+          "tieuDe": "Chọn P theo hàng ghế gần nhất",
+          "noiDung": "P là khoảng cách giữa tâm hai bóng LED liền kề, tính bằng mm. P càng nhỏ, điểm ảnh càng dày, người đứng gần vẫn thấy mịn. Cách ước nhanh trong nghề: cự ly xem gần nhất (mét) xấp xỉ số P, ví dụ màn P2.5 xem tốt từ khoảng 2,5 m."
+        },
+        {
+          "tieuDe": "Kích thước theo module",
+          "noiDung": "Chiều ngang và chiều cao màn phải chia hết cho khổ module (phổ biến 320×160 mm) hoặc khổ cabinet. Điểm ảnh, số card nhận, số cáp đều tính từ số module, không lấy cả màn chia cho P."
+        },
+        {
+          "tieuDe": "Trong nhà hay ngoài trời",
+          "noiDung": "Màn trong nhà chỉ cần độ sáng vừa phải; màn ngoài trời phải sáng gấp nhiều lần để đọc được dưới nắng, và mặt đèn phải chống nước. Ví dụ các dòng BOE: trong nhà khoảng 450–600 nit, ngoài trời từ khoảng 4.200 nit. Không đưa màn trong nhà ra chỗ nắng mưa."
+        },
+        {
+          "tieuDe": "COB hay SMD",
+          "noiDung": "COB phủ liền một lớp keo, mặt phẳng, lau được, hợp nơi người xem đứng sát như phòng họp, phòng điều hành, showroom. SMD là bóng LED hàn lên bo mạch, dải P rộng hơn cho cự ly xem xa hơn."
+        },
+        {
+          "tieuDe": "Tính luôn hệ điều khiển",
+          "noiDung": "Màn chỉ lên hình khi đủ chuỗi: nguồn hình, bộ xử lý, cáp mạng, card nhận, module. Mỗi cổng mạng tải khoảng 650.000 điểm ảnh, màn càng nhiều điểm ảnh thì bộ xử lý càng cần nhiều cổng."
+        }
+      ]
+    },
+    "man-hinh-led-trong-nha": {
+      "moDau": "Màn hình LED trong nhà là màn LED lắp nơi có mái che, độ sáng vừa phải, không cần chống nước như màn ngoài trời. Có hai họ chính: SMD (bóng LED hàn rời trên bo mạch) và COB (phủ liền một lớp keo, thường dùng cho P nhỏ); dùng cho phòng họp, hội trường, sân khấu, showroom, sảnh.",
+      "cachChon": [
+        {
+          "tieuDe": "Ngồi gần bao nhiêu thì chọn P đó",
+          "noiDung": "Lấy cự ly hàng ghế gần nhất tính bằng mét làm mức P tối đa: người ngồi cách màn 1,5 m thì chọn P1.5 trở xuống. Đây là cách ước nhanh; khi chốt cấu hình, đối chiếu cự ly xem ghi trong tài liệu của đúng dòng."
+        },
+        {
+          "tieuDe": "Khách có hay chạm vào màn",
+          "noiDung": "Nơi người đứng sát, hay phải lau như phòng họp, quầy lễ tân: cân nhắc COB, mặt phẳng, lau được. Chỉ lau bằng khăn mịn với nước sạch hoặc cồn, không dùng dung môi khác."
+        },
+        {
+          "tieuDe": "Ốp sát tường: chọn bảo trì mặt trước",
+          "noiDung": "Màn ốp tường không có lối đi phía sau phải chọn loại bảo trì mặt trước: hút module ra bằng đầu hút chân không rồi mới thay được card nhận, nguồn bên trong."
+        },
+        {
+          "tieuDe": "Khung đỡ, thông gió, nối đất",
+          "noiDung": "Khung hoặc sàn đỡ tính theo trọng lượng thật của cả màn cộng hệ số an toàn hãng yêu cầu, chừa khoảng thông gió quanh màn theo tài liệu lắp đặt, và toàn màn phải nối đất."
+        }
+      ]
+    },
+    "man-hinh-led-ngoai-troi": {
+      "moDau": "Màn hình LED ngoài trời là màn LED chịu nắng mưa: độ sáng cao gấp nhiều lần màn trong nhà, mặt đèn chống nước. Dải P phổ biến P2.5 đến P10; dùng cho biển quảng cáo, sân khấu ngoài trời, bảng thông tin giao thông.",
+      "cachChon": [
+        {
+          "tieuDe": "Người xem đứng cách bao xa",
+          "noiDung": "Cự ly xem tối thiểu tính bằng mét xấp xỉ số P. Biển nhìn từ xa dùng được P lớn; màn đặt sát lối đi bộ, người đứng gần cần P nhỏ hơn."
+        },
+        {
+          "tieuDe": "Đủ sáng cho ban ngày",
+          "noiDung": "Module ngoài trời sáng gấp nhiều lần module trong nhà; ví dụ các dòng BOE ngoài trời ghi từ khoảng 4.200 nit, dòng trong nhà khoảng 450–600 nit. Hai loại không dùng thay nhau được."
+        },
+        {
+          "tieuDe": "Chống nước của cả tủ",
+          "noiDung": "Mức chống nước ghi trên module thường chỉ áp cho mặt đèn. Nguồn 5 V và card nhận lắp trong tủ phía sau, nên hỏi rõ mức chống nước của cả tủ chứ không chỉ module."
+        },
+        {
+          "tieuDe": "Màn chạy không người trực",
+          "noiDung": "Biển cố định phát theo lịch, không có người ngồi máy: dùng bộ điều khiển gộp máy tính công nghiệp và bộ xử lý như NovaStar MBOX600 Pro, hoặc dòng TB phát nội dung theo lịch qua cloud."
+        }
+      ]
+    },
+    "man-hinh-led-trong-suot": {
+      "moDau": "Màn hình LED trong suốt là màn LED vẫn nhìn xuyên qua được khi đang hiển thị, nên giữ được khoảng không và ánh sáng phía sau. Thường dùng cho quảng cáo, trưng bày thương hiệu và sắp đặt nghệ thuật."
+    },
+    "bo-xu-ly-hinh-anh-va-dieu-khien": {
+      "moDau": "Bộ xử lý hình ảnh và điều khiển là nhóm thiết bị đưa hình từ máy tính, camera lên màn LED: switcher (P10, P20, P80) chọn, trộn nguồn; bộ xử lý (VC, VX, H) chia hình qua cáp mạng; card nhận đẩy hình lên module.",
+      "cachChon": [
+        {
+          "tieuDe": "Một nguồn, một màn: chưa cần switcher",
+          "noiDung": "Máy tính cắm thẳng vào bộ xử lý rồi lên màn là cách khoảng 90% hệ thống ở Việt Nam đang chạy. Switcher chỉ cần khi có nhiều nguồn, cần chuyển cảnh mượt hoặc chia hình cho nhiều màn."
+        },
+        {
+          "tieuDe": "Đếm cổng mạng từ điểm ảnh",
+          "noiDung": "Một cổng mạng tải khoảng 650.000 điểm ảnh. Lấy tổng điểm ảnh của màn chia 650.000, làm tròn lên, rồi kiểm lại theo cách chia cột card nhận để biết bộ xử lý cần bao nhiêu cổng."
+        },
+        {
+          "tieuDe": "Phòng máy cách màn bao xa",
+          "noiDung": "Cáp mạng tối đa 100 m, thực tế nên dừng ở khoảng 80 m; HDMI thường chỉ 10–20 m. Xa hơn thì dùng cáp quang: cặp bộ chuyển quang TX/RX, hoặc switcher có cổng quang nối thẳng bộ xử lý."
+        },
+        {
+          "tieuDe": "Ít thiết bị, ít chỗ hỏng",
+          "noiDung": "Khi switcher và bộ xử lý cùng hệ, switcher đi cáp quang thẳng vào bộ xử lý VX hoặc H có cổng quang, bỏ được bộ chuyển quang ở giữa. Bớt một thiết bị là bớt một điểm có thể lỗi."
+        }
+      ]
+    },
+    "bo-xu-ly-hinh-anh": {
+      "moDau": "Bộ xử lý hình ảnh màn LED (còn gọi card phát) nhận hình qua HDMI, SDI hoặc cổng quang rồi chia ra các cổng mạng tới card nhận. Ba dòng NovaStar dùng nhiều cho sự kiện ở Việt Nam là VC, VX và H.",
+      "cachChon": [
+        {
+          "tieuDe": "Đủ cổng mạng chưa",
+          "noiDung": "Mỗi cổng mạng tải khoảng 650.000 điểm ảnh ở 8-bit. Dòng VC tối đa 24 cổng, VX tối đa 20 cổng; dòng H tính theo khung: H2 tối đa 40, H5 60, H9 100 cổng."
+        },
+        {
+          "tieuDe": "Cần những cổng vào nào",
+          "noiDung": "VC đơn giản: vào HDMI, ra cổng mạng. VX có thêm SDI, cổng màn giám sát, RS-232 để nối hệ điều khiển phòng họp, cổng quang và chế độ dự phòng."
+        },
+        {
+          "tieuDe": "Màn rất lớn, nhiều nguồn: dòng H",
+          "noiDung": "Dòng H là khung rút thẻ: tự chọn thẻ vào (HDMI, DP, SDI, quang, IP) và thẻ ra theo màn. H5, H9 lắp thêm được bộ nguồn dự phòng; máy chỉ đặt nằm ngang trong tủ rack."
+        },
+        {
+          "tieuDe": "Chạy 8-bit hay 10-bit",
+          "noiDung": "Chạy 10-bit thì mỗi cổng mạng tải được ít điểm ảnh hơn chạy 8-bit, nên cần nhiều cổng hơn. Tính số cổng theo đúng chế độ màu sẽ chạy và kiểm tra cả card nhận có hỗ trợ chế độ đó."
+        },
+        {
+          "tieuDe": "Phòng họp, màn phát theo lịch",
+          "noiDung": "Ngoài VC, VX, H còn có dòng TU (chạy Android, phát nội dung không cần máy tính, cho phòng họp, màn đến 4K) và dòng TB (phát nội dung theo lịch qua cloud cho màn quảng cáo)."
+        }
+      ]
+    },
+    "switcher": {
+      "moDau": "Switcher là thiết bị đứng trước bộ xử lý màn LED: nhận nhiều nguồn (laptop, camera, media server), xếp lớp, xem trước rồi chuyển cảnh mượt lên màn. PixelHue P10, P20 cho sự kiện vừa và nhỏ; P80 cho chương trình lớn hơn.",
+      "cachChon": [
+        {
+          "tieuDe": "Bao nhiêu nguồn vào",
+          "noiDung": "P10 nhận 6 nguồn (4 cổng DP/HDMI, 2 cổng 12G-SDI), P20 nhận 12 nguồn (8 DP/HDMI, 4 12G-SDI). Mỗi cổng DP/HDMI chỉ dùng một trong hai cùng lúc."
+        },
+        {
+          "tieuDe": "Bao nhiêu màn 4K độc lập",
+          "noiDung": "Ở chế độ Switcher có xem trước, P10 ra 1 hình 4K, P20 ra tối đa 2 hình 4K; các cổng HDMI còn lại là cổng sao chép. P20 có 8 cổng HDMI nhưng không phải 8 màn riêng."
+        },
+        {
+          "tieuDe": "Đếm lớp hiển thị",
+          "noiDung": "Lớp tính theo đơn vị DL, một nguồn 4K chiếm 2 DL: P10 có 6 DL (3 lớp 4K), P20 có 12 DL (6 lớp 4K). Lớp bật viền, bóng hoặc khóa màu bị tính là lớp chính, mà lớp chính có hạn."
+        },
+        {
+          "tieuDe": "Nối quang thẳng bộ xử lý",
+          "noiDung": "Cổng quang OPT của P10, P20 chỉ phát ra, đi xa tới 10 km bằng cáp đơn mode, nối thẳng bộ xử lý NovaStar có cổng quang như VX1000, VX600, VX400, dòng H. Hãng ghi hiện chỉ hỗ trợ bộ xử lý NovaStar."
+        },
+        {
+          "tieuDe": "Cần âm thanh, Dante",
+          "noiDung": "P10 chưa dùng được âm thanh, P20 có âm thanh nhúng ở một số cổng. Cần Dante, cổng ra SDI hoặc chuyển đổi HDR thì chọn P20-DS."
+        }
+      ]
+    },
+    "card-led": {
+      "moDau": "Card nhận là bo mạch gắn sau module hoặc trong cabinet, nhận dữ liệu từ bộ xử lý qua cáp mạng rồi đẩy hình lên module. NovaStar có dòng NV phổ thông (thay dòng DH đã ngừng), MRV tầm trung và dòng A cao cấp.",
+      "cachChon": [
+        {
+          "tieuDe": "Sức tải của card",
+          "noiDung": "Catalog ghi sức tải dạng rộng × cao điểm ảnh. Số module một card gánh được bằng sức tải chia điểm ảnh của một module; sau đó chia đều số cột module cho các card."
+        },
+        {
+          "tieuDe": "Đi dây theo cột dọc",
+          "noiDung": "Mỗi card nhận phụ trách một khối hình chữ nhật đứng. Cột nào lỗi thì biết ngay card nào hỏng, sửa nhanh; đây là quy chuẩn lắp của SKV."
+        },
+        {
+          "tieuDe": "Màn bậc thang, hình chữ L",
+          "noiDung": "Vùng card không phải hình chữ nhật thì phần trống vẫn bị tính là điểm ảnh ảo, nên lấy tổng điểm ảnh chia ra sẽ thiếu card. Tính theo từng khối chữ nhật."
+        },
+        {
+          "tieuDe": "Mỗi cáp gánh được bao nhiêu card",
+          "noiDung": "Một cổng mạng tải khoảng 650.000 điểm ảnh; lấy 650.000 chia điểm ảnh của một card ra số card nối tiếp trên một cáp. Các cột chia lệch nhau có thể phát sinh thêm cáp."
+        },
+        {
+          "tieuDe": "Cabinet thường có card sẵn",
+          "noiDung": "Cabinet thường lắp sẵn card nhận từ lúc sản xuất, cùng nguồn và bo HUB; khi đặt cabinet thì chọn luôn mã card nhận."
+        }
+      ]
+    },
+    "phu-kien-man-led": {
+      "moDau": "Linh kiện màn LED là các phần ghép nên một màn: module, cabinet, card nhận, nguồn, cáp mạng và cáp nguồn. Dùng khi lắp màn mới, mở rộng màn hoặc thay phần hỏng.",
+      "cachChon": [
+        {
+          "tieuDe": "Thay đúng loại đang chạy",
+          "noiDung": "Module, card nhận thay thế nên cùng mã với màn đang chạy. Dữ liệu hiệu chỉnh màu lưu trên bo đèn của module, sau khi thay phải đọc lại trong phần mềm NovaLCT."
+        },
+        {
+          "tieuDe": "Cáp mạng tối thiểu Cat5e",
+          "noiDung": "Cáp tín hiệu giữa bộ xử lý và card nhận dùng Cat5e trở lên, mỗi đường tối đa 100 m, thực tế nên dưới khoảng 80 m."
+        },
+        {
+          "tieuDe": "Giữ module dự phòng",
+          "noiDung": "Với sự kiện lớn hoặc màn chạy liên tục, giữ sẵn module dự phòng để thay ngay khi có điểm hỏng."
+        }
+      ]
+    },
+    "module-led": {
+      "moDau": "Module LED là tấm bo mạch gắn bóng LED, đơn vị nhỏ nhất để ghép thành màn hình LED. Khổ phổ biến 320×160 mm, ngoài ra có 250×250, 192×192 mm; có module trong nhà, ngoài trời và module dẻo uốn cong.",
+      "cachChon": [
+        {
+          "tieuDe": "Điểm ảnh một module",
+          "noiDung": "Lấy cạnh module chia cho P, làm tròn xuống: module 320×160 mm P2.5 có 128×64 điểm, P1.538 có 208×104 điểm. Từ đây mới tính card nhận và cáp."
+        },
+        {
+          "tieuDe": "Kích thước màn theo khổ module",
+          "noiDung": "Màn phải là bội số của khổ module; chọn khổ module trước rồi mới chốt kích thước màn cho khớp bức tường."
+        },
+        {
+          "tieuDe": "Module rời cần nguồn và card riêng",
+          "noiDung": "Module rời chạy điện 5 V, cổng tín hiệu HUB75, chưa có nguồn hay card nhận; phải tính thêm nguồn 5 V, card nhận và khung hoặc tủ."
+        },
+        {
+          "tieuDe": "Trong nhà hay ngoài trời",
+          "noiDung": "Module ngoài trời sáng hơn nhiều và mặt đèn chống nước; module trong nhà sáng vừa phải, không dùng ngoài trời."
+        },
+        {
+          "tieuDe": "Bọc cột, uốn cong",
+          "noiDung": "Cột tròn, dải uốn lượn dùng module dẻo; dòng BTX-FL của BOE uốn được, sáu module quanh một vòng tròn đường kính tối thiểu khoảng 611 mm."
+        }
+      ]
+    },
+    "cabin-led": {
+      "moDau": "Cabinet LED là khung (thường nhôm đúc) chứa nhiều module cùng bo HUB, nguồn và card nhận, ghép thành màn nhanh và phẳng. Có cabinet lắp cố định cho phòng họp, hội trường và cabinet sân khấu cho thuê.",
+      "cachChon": [
+        {
+          "tieuDe": "Có sẵn nguồn và card nhận không",
+          "noiDung": "Phần lớn cabinet đã gắn sẵn nguồn, card nhận và bo HUB; module rời thì không. Tên gọi trên thị trường hay lẫn giữa module và cabinet, nên hỏi rõ trong khung có gì."
+        },
+        {
+          "tieuDe": "Bao nhiêu cabinet trên một cáp",
+          "noiDung": "Lấy khoảng 650.000 điểm ảnh chia điểm ảnh của một cabinet. Ví dụ cabinet P1.25 có 480×270 điểm, mỗi cáp mạng gánh được 5 cabinet."
+        },
+        {
+          "tieuDe": "Bảo trì mặt trước hay mặt sau",
+          "noiDung": "Màn ốp tường cần cabinet bảo trì mặt trước; có dòng chỉ thay được từ mặt trước, có dòng cho cả trước lẫn sau."
+        },
+        {
+          "tieuDe": "Dự phòng nguồn và tín hiệu",
+          "noiDung": "Một số cabinet có bản hai card nhận, hoặc dự phòng cả nguồn lẫn card nhận, hợp với màn không được tắt giữa chừng như phòng điều hành."
+        },
+        {
+          "tieuDe": "Lắp đúng sơ đồ lô hàng",
+          "noiDung": "Lắp cabinet theo sơ đồ đi kèm lô hàng; lắp lệch thì dữ liệu hiệu chỉnh không khớp vị trí, màu giữa các ô dễ lệch."
+        }
+      ]
+    },
+    "nguon-led": {
+      "moDau": "Nguồn LED là bộ đổi điện lưới xoay chiều sang điện một chiều điện áp thấp, thường 5 V, để cấp cho module LED. Cabinet thường có nguồn lắp sẵn; module rời phải mua nguồn riêng.",
+      "cachChon": [
+        {
+          "tieuDe": "Module rời hay cabinet",
+          "noiDung": "Cabinet thường có nguồn trong khung, nhận điện xoay chiều trực tiếp. Module rời chạy 5 V và không kèm nguồn, phải tính số nguồn theo số module."
+        },
+        {
+          "tieuDe": "Tính tủ điện cho cả màn",
+          "noiDung": "Lấy số cabinet nhân công suất tối đa của một cabinet theo thông số đúng mã, cộng thêm phần dự phòng. Aptomat chọn theo hướng dẫn của hãng, vì màn LED có dòng khởi động lớn lúc bật."
+        },
+        {
+          "tieuDe": "Đi dây nguồn giữa cabinet",
+          "noiDung": "Mỗi đường dây nguồn chỉ nối tiếp được số cabinet hãng cho phép, tùy cỡ dây và điện áp; con số này ghi trong tài liệu lắp đặt của từng dòng."
+        },
+        {
+          "tieuDe": "Nối đất bắt buộc",
+          "noiDung": "Toàn màn phải nối đất, điện trở nối đất đạt mức hãng ghi trong tài liệu lắp đặt."
+        }
+      ]
+    },
+    "den-san-khau": {
+      "moDau": "Đèn sân khấu là nhóm đèn tạo ánh sáng và hiệu ứng cho biểu diễn, sự kiện: đèn moving head beam, đèn par LED, đèn laser, đèn follow, đèn chiếu logo, đèn hiệu ứng karaoke. Dùng cho sân khấu, hội trường, tiệc cưới, bar, karaoke.",
+      "cachChon": [
+        {
+          "tieuDe": "Đèn tia cần khói haze",
+          "noiDung": "Tia của đèn beam và đèn laser chỉ hiện rõ khi trong không khí có haze; khi chọn đèn tia thì tính luôn máy haze đi kèm."
+        },
+        {
+          "tieuDe": "Chạy tự động hay qua bàn DMX",
+          "noiDung": "Đèn có thể chạy tự động, cảm ứng theo nhạc, chỉnh tay hoặc điều khiển qua bàn DMX. Muốn nhiều đèn và máy hiệu ứng chạy đồng bộ theo chương trình thì đi qua bàn DMX."
+        },
+        {
+          "tieuDe": "Mỗi loại đèn một việc",
+          "noiDung": "Đèn follow rọi theo MC, người biểu diễn đang di chuyển; đèn par phủ màu; đèn beam, laser tạo tia động; đèn chiếu logo hiện hình thương hiệu. Chọn theo việc đèn cần làm."
+        }
+      ]
+    },
+    "den-par-led": {
+      "moDau": "Đèn par LED là đèn LED chiếu ánh sáng đơn màu hoặc nhiều màu cho sân khấu và sự kiện, dùng để phủ màu cho sân khấu, hội trường, tiệc cưới."
+    },
+    "den-moving-head": {
+      "moDau": "Đèn moving head beam (đèn rô bốt, đèn xoay) là đèn có đầu quay được, bắn chùm tia sáng mạnh với nhiều màu và hoa văn; đi cùng máy haze thì tia hiện rõ. Dùng cho sân khấu, vũ trường, tiệc cưới, bar, karaoke."
+    },
+    "den-chieu-logo": {
+      "moDau": "Đèn chiếu logo là đèn LED chiếu hình logo lên tường, sàn qua một tấm phim hoặc lăng kính khắc hình, để logo đứng yên hoặc xoay. Dùng cho mặt tiền cửa hàng, quán cà phê, nhà hàng, bar, karaoke và biển chỉ dẫn.",
+      "cachChon": [
+        {
+          "tieuDe": "Trong nhà hay ngoài trời",
+          "noiDung": "Đèn đặt ngoài trời phải có vỏ chống nước; hỏi rõ mức chống nước của đúng mã trước khi lắp ngoài mái hiên."
+        },
+        {
+          "tieuDe": "Chiếu càng xa, đèn càng mạnh",
+          "noiDung": "Khoảng cách từ đèn tới mặt chiếu càng xa thì cần công suất càng lớn để logo còn rõ; cùng một đèn, trời tối chiếu được xa hơn lúc còn sáng."
+        },
+        {
+          "tieuDe": "Logo đứng yên hay xoay",
+          "noiDung": "Đa số đèn có hai chế độ: đứng yên hoặc xoay vòng; có mã chiếu luân phiên nhiều hình theo thời gian đặt sẵn."
+        },
+        {
+          "tieuDe": "Đổi logo bằng thay phim",
+          "noiDung": "Hình chiếu nằm ở tấm phim hoặc lăng kính khắc sẵn; muốn đổi logo thì làm phim mới theo thiết kế rồi thay vào đèn."
+        }
+      ]
+    },
+    "den-follow": {
+      "moDau": "Đèn follow là đèn rọi bám theo MC, người biểu diễn hoặc nhân vật quan trọng khi họ di chuyển trên sân khấu, làm họ nổi bật trước khán giả. Dùng cho sân khấu biểu diễn và sự kiện."
+    },
+    "den-laser": {
+      "moDau": "Đèn laser sân khấu là đèn bắn tia laser tạo hiệu ứng tia sáng trên sân khấu, thường đi cùng máy haze để tia hiện rõ. Dùng cho sự kiện, liveshow, đám cưới, bar, vũ trường, karaoke."
+    },
+    "thiet-bi-dieu-khien": {
+      "moDau": "Bàn điều khiển và phụ kiện sân khấu là nhóm thiết bị để điều khiển đèn và máy hiệu ứng từ một chỗ, chủ yếu qua tín hiệu DMX, cùng phụ kiện đi kèm, để đèn, khói, tuyết chạy đồng bộ theo chương trình.",
+      "cachChon": [
+        {
+          "tieuDe": "Đếm tổng kênh DMX",
+          "noiDung": "Mỗi thiết bị chiếm số kênh DMX khác nhau: máy khói nhỏ chỉ 1 kênh, máy khói đứng có đèn LED từ 8 đến 16 kênh. Cộng kênh của mọi thiết bị để chọn bàn đủ kênh và đặt địa chỉ cho từng máy."
+        },
+        {
+          "tieuDe": "Nối DMX thì nút trên máy ngừng",
+          "noiDung": "Khi đã nối DMX, điều khiển tại máy mất tác dụng và DMX được ưu tiên hơn điều khiển không dây; mọi thao tác chuyển về bàn."
+        },
+        {
+          "tieuDe": "Bàn đèn khác bàn điều khiển màn",
+          "noiDung": "Bàn DMX điều khiển đèn và máy hiệu ứng. Switcher màn LED như PixelHue P10, P20 dùng bàn riêng U5, U5 Pro, U5 MINI hoặc phần mềm PixelFlow, Stream Deck."
+        }
+      ]
+    },
+    "thiet-bi-hieu-ung-san-khau": {
+      "moDau": "Thiết bị hiệu ứng sân khấu là các máy tạo khói, tuyết, bong bóng, lửa, CO2, pháo điện, kim tuyến cho sân khấu, sự kiện, tiệc cưới, bar. Mỗi loại máy dùng một loại vật tư riêng: dung dịch, gas, giấy, thuốc pháo.",
+      "cachChon": [
+        {
+          "tieuDe": "Chọn theo hiệu ứng cần thấy",
+          "noiDung": "Muốn thấy rõ tia đèn mà không mù phòng: haze. Khói dày bùng nhanh rồi tan: fog hoặc khói đứng. Khói bò sát sàn: khói thấp chạy nước hoặc đá khô."
+        },
+        {
+          "tieuDe": "Vật tư phải đúng loại máy",
+          "noiDung": "Mỗi máy có dung dịch hãng chỉ định; nạp sai loại là nguyên nhân hay gặp khiến máy phun nước hoặc tắc."
+        },
+        {
+          "tieuDe": "Điện riêng, không qua dimmer",
+          "noiDung": "Nhiều máy khói từ 1.500 đến 3.500 W, máy khói thấp đá khô tới 9.000 W. Cắm ổ có nối đất, không nối qua dimmer hay biến trở."
+        },
+        {
+          "tieuDe": "Sàn trơn và khoảng trống an toàn",
+          "noiDung": "Tuyết, bong bóng, khói thấp làm sàn ướt trơn: lót vật thấm hút dưới máy, lau ngay sau buổi. Đặt máy cách vật xung quanh ít nhất 50 cm, không dùng trong phòng kín."
+        },
+        {
+          "tieuDe": "Điều khiển chung qua DMX",
+          "noiDung": "Phần lớn máy khói, haze, tuyết có cổng DMX nên chạy đồng bộ được với đèn; một số máy nhỏ chỉ có remote."
+        }
+      ]
+    },
+    "may-tao-khoi": {
+      "moDau": "Máy tạo khói là máy biến dung dịch thành khói hoặc sương để làm lộ tia đèn và tạo không khí sân khấu. Có nhiều kiểu: fog thường, haze, khói đứng, khói thấp (chạy nước hoặc đá khô), mỗi kiểu dùng dung dịch riêng.",
+      "cachChon": [
+        {
+          "tieuDe": "Haze, fog hay khói đứng",
+          "noiDung": "Haze cho sương mịn phủ đều, hợp làm lộ tia đèn và laser. Fog cho khói dày từng đợt. Khói đứng bắn cột khói thẳng lên, có thể thay cột CO2 trong một số trường hợp."
+        },
+        {
+          "tieuDe": "Phun liên tục hay theo đợt",
+          "noiDung": "Máy fog và khói đứng chỉ phun mỗi đợt khoảng 7 đến 50 giây rồi phải nóng lại; đó là giới hạn của máy, không phải lỗi. Cần phủ liên tục cả buổi thì chọn haze."
+        },
+        {
+          "tieuDe": "Thời gian làm nóng",
+          "noiDung": "Máy fog dùng khối nhôm cần 4 đến 9,5 phút làm nóng; haze cuộn nóng nhanh chỉ khoảng 50 giây đến 3,5 phút. Bật máy trước giờ diễn cho đủ thời gian."
+        },
+        {
+          "tieuDe": "Khói bò sát sàn",
+          "noiDung": "Khói thấp chạy nước dùng siêu âm và nước tinh khiết, không cần đá khô. Khói thấp đá khô lạnh và sát sàn hơn nhưng phải thông gió tốt, đeo găng khi cầm đá."
+        },
+        {
+          "tieuDe": "Trong nhà hay ngoài trời",
+          "noiDung": "Nhiều máy khói chỉ dùng trong nhà. Chạy ngoài trời phải chọn mã hãng ghi có chống nước, và không máy nào được để ngập nước."
+        }
+      ]
+    },
+    "may-phun-tuyet": {
+      "moDau": "Máy phun tuyết là máy biến dung dịch tuyết thành bọt tơi bay như tuyết rơi, dùng cho sự kiện Giáng sinh, tiệc cưới, sân khấu, khu vui chơi. Có máy treo hoặc đặt sàn, loại trong nhà và loại chống nước cho ngoài trời.",
+      "cachChon": [
+        {
+          "tieuDe": "Trong nhà hay ngoài trời",
+          "noiDung": "Máy tuyết trong nhà thường không chống nước. Đặt ngoài trời cần mã có chống nước, ví dụ DJPOWER H-SIP7 vỏ inox, IP55."
+        },
+        {
+          "tieuDe": "Tầm phun và cách lắp",
+          "noiDung": "Tầm phun giữa các mã chênh nhiều, từ khoảng 6 m đến 20 m khi không gió. Treo máy phải có dây an toàn và khung chịu tải ít nhất 1,5 lần khối lượng máy."
+        },
+        {
+          "tieuDe": "Chọn dung dịch theo kiểu tuyết",
+          "noiDung": "Có dung dịch dễ tan không để cặn, loại giữ tuyết nằm trên sàn lâu, và loại chống đông tới -10°C cho nơi lạnh."
+        },
+        {
+          "tieuDe": "Sàn trơn khi tuyết rơi",
+          "noiDung": "Dung dịch tuyết rơi xuống làm sàn trơn: lót vật thấm hút dưới máy và lau ngay sau khi dùng. Dung dịch không ăn được, tránh để dính mắt."
+        },
+        {
+          "tieuDe": "Vệ sinh sau mỗi lần",
+          "noiDung": "Xả dung dịch còn lại, nạp nước sạch cho máy tự bơm rửa động cơ và miệng phun, tránh để bơm chạy khô."
+        }
+      ]
+    },
+    "may-phun-kim-tuyen": {
+      "moDau": "Máy phun kim tuyến là thiết bị bắn giấy màu, kim tuyến, ruy băng lên không trung, tạo điểm nhấn cho khoảnh khắc chính của sự kiện: khai trương, khánh thành, trao giải, tiệc cưới, giới thiệu nhân vật quan trọng."
+    },
+    "may-phun-lua": {
+      "moDau": "Máy phun lửa sân khấu là thiết bị tạo cột lửa bằng gas chuyên dụng, dùng cho các đoạn cao trào của chương trình biểu diễn và sự kiện."
+    },
+    "may-phun-co2": {
+      "moDau": "Máy phun CO2 là thiết bị xả khí CO2 thành cột khói trắng phụt lên cao, tạo điểm bùng nổ cho sân khấu, liveshow, DJ, bar, vũ trường. Một số máy khói đứng có thể thay cột CO2 trong vài trường hợp."
+    },
+    "may-phun-phao-dien": {
+      "moDau": "Máy phun pháo điện là thiết bị tạo hiệu ứng pháo hoa sân khấu bằng thuốc pháo điện chuyên dụng, dùng cho biểu diễn âm nhạc, trình diễn thời trang, tiệc cưới, bar, khai trương, khánh thành."
+    },
+    "may-phun-bong-bong": {
+      "moDau": "Máy phun bong bóng là máy tạo nhiều bong bóng xà phòng từ dung dịch chuyên dụng, dùng cho sân khấu, tiệc cưới, sinh nhật, chương trình thiếu nhi. Có loại bong bóng chứa khói, dùng hai bình dung dịch riêng.",
+      "cachChon": [
+        {
+          "tieuDe": "Bong bóng thường hay chứa khói",
+          "noiDung": "Máy bong bóng chứa khói có hai bình riêng: dung dịch bong bóng và dung dịch khói; không trộn hai loại vào nhau."
+        },
+        {
+          "tieuDe": "Rửa miệng phun sau mỗi lần",
+          "noiDung": "Dung dịch bong bóng khô lại sẽ dính tắc miệng phun; rửa bằng nước sạch sau mỗi buổi."
+        },
+        {
+          "tieuDe": "Sàn trơn",
+          "noiDung": "Bong bóng vỡ làm sàn trơn; lót vật thấm hút dưới máy và lau ngay sau khi dùng."
+        },
+        {
+          "tieuDe": "Muốn bóng bay xa hơn",
+          "noiDung": "Có quạt DMX phụ dùng chung với máy bong bóng, máy khói, máy tuyết để hiệu ứng bay xa hơn."
+        }
+      ]
+    },
+    "thiet-bi-phu-tro": {
+      "moDau": "Vật tư tiêu hao là nguyên liệu nạp cho máy hiệu ứng: dung dịch tạo khói, tạo tuyết, tạo bong bóng, gas phun lửa, giấy bắn kim tuyến và thuốc pháo điện. Mỗi loại máy dùng đúng loại vật tư của nó.",
+      "cachChon": [
+        {
+          "tieuDe": "Đúng loại hãng chỉ định",
+          "noiDung": "Vật tư sai loại là nguyên nhân hay gặp khiến máy tắc, phun nước hoặc hỏng; xem tên vật tư ghi trong tài liệu của đúng máy trước khi mua."
+        },
+        {
+          "tieuDe": "Bảo quản và an toàn",
+          "noiDung": "Cất nơi khô mát, xa tầm trẻ em. Dung dịch không được uống; dính mắt thì rửa nhiều nước."
+        }
+      ]
+    },
+    "dung-dich-tao-khoi": {
+      "moDau": "Dung dịch tạo khói là chất lỏng nạp vào máy khói để hóa thành khói hoặc sương. Có loại cho fog thường, haze nền nước, haze nền dầu, khói đứng tan nhanh và khói thấp; mỗi loại máy dùng loại riêng.",
+      "cachChon": [
+        {
+          "tieuDe": "Theo đúng loại máy",
+          "noiDung": "Ví dụ với DJPOWER: fog nhỏ dùng D-01, D-03; khói đứng dùng PRO-V tan nhanh; haze nền nước dùng PRO-C hoặc PRO-J; haze nền dầu chỉ dùng PRO-H1L. Nạp sai loại, máy dễ phun nước hoặc tắc."
+        },
+        {
+          "tieuDe": "Nền nước và nền dầu không lẫn",
+          "noiDung": "Không đổ dung dịch nền nước vào máy haze nền dầu và ngược lại; không pha thêm dầu, gas, nước hoa hay chất dễ cháy vào dung dịch."
+        },
+        {
+          "tieuDe": "Khói tan nhanh hay lưu lâu",
+          "noiDung": "Có loại khói bùng rồi tan trong vài giây, hợp hiệu ứng nhấn; có loại lưu lâu trong không khí, hợp phủ nền cả buổi. Chọn theo hiệu ứng cần."
+        }
+      ]
+    },
+    "dung-dich-tao-tuyet": {
+      "moDau": "Dung dịch tạo tuyết là chất lỏng nạp cho máy phun tuyết để thổi ra bọt trắng như tuyết. Có loại dễ tan không để cặn, loại tuyết nằm lâu trên sàn và loại chống đông.",
+      "cachChon": [
+        {
+          "tieuDe": "Tan nhanh hay nằm lâu",
+          "noiDung": "Sân khấu cần dọn nhanh dùng loại dễ tan, không cặn; cảnh cần tuyết phủ sàn lâu dùng loại nằm lâu. Nơi lạnh dùng loại chống đông tới -10°C."
+        },
+        {
+          "tieuDe": "An toàn khi dùng",
+          "noiDung": "Dung dịch tuyết không ăn được; dính mắt hoặc nuốt phải thì đi khám ngay. Lót vật thấm hút dưới máy vì sàn dễ trơn."
+        }
+      ]
+    },
+    "dung-dich-tao-bong-bong": {
+      "moDau": "Dung dịch tạo bong bóng là dung dịch xà phòng chuyên dụng nạp cho máy phun bong bóng. Máy bong bóng chứa khói dùng hai dung dịch riêng: dung dịch bong bóng và dung dịch khói.",
+      "cachChon": [
+        {
+          "tieuDe": "Không trộn với dung dịch khói",
+          "noiDung": "Máy bong bóng chứa khói có hai bình riêng; đổ đúng bình, không trộn hai loại với nhau."
+        },
+        {
+          "tieuDe": "Rửa sau khi dùng",
+          "noiDung": "Dung dịch khô lại sẽ dính tắc miệng phun; rửa miệng phun bằng nước sạch sau mỗi buổi."
+        }
+      ]
+    },
+    "gas-phun-lua": {
+      "moDau": "Gas phun lửa là bình gas chuyên dụng cấp nhiên liệu cho máy phun lửa sân khấu để tạo cột lửa trong biểu diễn và sự kiện."
+    },
+    "giay-ban-kim-tuyen": {
+      "moDau": "Giấy bắn kim tuyến là vật tư nạp cho máy phun kim tuyến, gồm giấy màu, kim tuyến, ruy băng, dùng cho khai trương, khánh thành, tiệc cưới và sân khấu sự kiện."
+    },
+    "thuoc-phao-dien": {
+      "moDau": "Thuốc pháo điện là vật tư nạp cho máy phun pháo điện để tạo hiệu ứng pháo hoa sân khấu trong sự kiện, biểu diễn, tiệc cưới."
+    }
+  },
+  "giaiPhap": {
+    "man-hinh-led-hoi-truong": {
+      "baiToan": "Hội trường có nhiều hàng ghế, người ngồi đầu và người ngồi cuối cách màn rất khác nhau, cần màn đủ lớn để cả phòng đọc được slide, xem video và hình camera. Chủ đầu tư thường lo chữ nhỏ không đọc rõ, phòng máy ở cuối hội trường xa màn, và màn tắt giữa buổi lễ.",
+      "cauHinh": [
+        {
+          "ten": "Hội trường vừa, trình chiếu từ máy tính",
+          "moTa": "Máy tính hoặc laptop cắm thẳng vào bộ xử lý, cáp mạng lên màn; cách chạy phổ biến nhất, ít thiết bị.",
+          "thietBi": [
+            "Màn LED trong nhà SMD hoặc COB, P (mm) không lớn hơn cự ly hàng ghế đầu (m)",
+            "Bộ xử lý dòng VC, đủ cổng mạng theo tổng điểm ảnh (mỗi cổng khoảng 650.000 điểm)",
+            "Card nhận NovaStar dòng NV, đi dây theo cột dọc",
+            "Cáp mạng Cat5e trở lên, phòng máy trong khoảng 80 m"
+          ]
+        },
+        {
+          "ten": "Hội trường lớn, nhiều nguồn và camera",
+          "moTa": "Có laptop diễn giả, camera sân khấu, video mở màn; cần chuyển cảnh mượt và hình trong hình.",
+          "thietBi": [
+            "Màn LED trong nhà SMD, P theo hàng ghế đầu",
+            "Switcher PixelHue P10 (6 nguồn) hoặc P20 (12 nguồn)",
+            "Bộ xử lý VX có cổng quang, nhận cáp quang thẳng từ switcher",
+            "Card nhận NovaStar; bật dự phòng nguồn vào trên switcher"
+          ]
+        },
+        {
+          "ten": "Hội trường có màn chính và hai màn phụ",
+          "moTa": "Màn giữa chiếu nội dung chính, hai màn bên chiếu camera hoặc nội dung khác.",
+          "thietBi": [
+            "Switcher P20: tối đa 2 đầu ra 4K độc lập ở chế độ Switcher",
+            "Bộ xử lý VX cho từng màn, hoặc dòng H khi tổng điểm ảnh vượt sức tải VX",
+            "Cáp quang từ phòng điều khiển khi xa quá khoảng 80 m"
+          ]
+        }
+      ],
+      "luuY": [
+        "Lấy cả diện tích màn chia cho P để tính card nhận và cáp sẽ sai, phải tính qua số module.",
+        "Kéo cáp mạng quá 80–100 m hoặc HDMI quá 10–20 m từ phòng máy cuối hội trường thì tín hiệu suy hao, phải chuyển sang cáp quang.",
+        "Lắp cabinet lệch sơ đồ đi kèm lô hàng làm màu giữa các ô không đều; cabinet COB để kho quá 1 tháng phải chạy già hóa 6 giờ trước khi chạy độ sáng cao."
+      ]
+    },
+    "man-hinh-led-phong-hop": {
+      "baiToan": "Phòng họp có người ngồi sát màn, đọc bảng tính và tài liệu chữ nhỏ, màn bật tắt hằng ngày bởi người không chuyên kỹ thuật. Khách lo màn lộ điểm ảnh khi ngồi gần, mặt màn bị chạm bẩn, và vận hành rắc rối.",
+      "cauHinh": [
+        {
+          "ten": "Phòng họp nhỏ và vừa, dùng hằng ngày",
+          "moTa": "Ưu tiên P nhỏ và bộ điều khiển chạy không cần máy tính riêng, người dùng bật lên là họp.",
+          "thietBi": [
+            "Màn LED COB P0.9375 đến P1.5625, mặt phẳng, lau được",
+            "Bộ điều khiển NovaStar dòng TU: chạy Android, nhận HDMI, hỗ trợ phần mềm họp, cho màn đến 4K",
+            "Cabinet có sẵn nguồn và card nhận, bảo trì mặt trước khi ốp tường"
+          ]
+        },
+        {
+          "ten": "Phòng họp lớn, phòng điều hành",
+          "moTa": "Nhiều nguồn cùng hiển thị, nối vào hệ điều khiển trung tâm của tòa nhà.",
+          "thietBi": [
+            "Màn LED COB hoặc SMD trong nhà, P theo cự ly hàng ghế gần nhất",
+            "Bộ xử lý VX: thêm SDI, cổng màn giám sát, RS-232 để bấm một nút bật cả phòng",
+            "Switcher P10 khi cần ghép nhiều nguồn, chuyển cảnh",
+            "Cabinet có bản dự phòng card nhận cho màn chạy liên tục"
+          ]
+        }
+      ],
+      "luuY": [
+        "Chọn P lớn cho rẻ trong khi người ngồi gần: số P (mm) không nên lớn hơn cự ly ngồi gần nhất (m).",
+        "Lau màn COB bằng dung môi tẩy rửa, trong khi hãng chỉ cho dùng khăn mịn với nước sạch hoặc cồn.",
+        "Ốp màn sát tường nhưng chọn loại chỉ bảo trì mặt sau, đến lúc hỏng phải tháo cả mảng màn."
+      ]
+    },
+    "man-hinh-led-san-khau": {
+      "baiToan": "Sân khấu biểu diễn có màn chính phía sau, thường thêm màn phụ hai bên, nội dung lấy từ camera, media server, laptop và chuyển liên tục theo chương trình. Lo nhất là đen màn hoặc giật hình giữa show, và đường tín hiệu dài từ khu điều khiển lên sân khấu.",
+      "cauHinh": [
+        {
+          "ten": "Sân khấu vừa, một màn chính",
+          "moTa": "Vài nguồn hình, cần xem trước rồi chuyển cảnh mượt.",
+          "thietBi": [
+            "Cabinet LED trong nhà hoặc ngoài trời theo địa điểm, P theo cự ly hàng khán giả đầu",
+            "Switcher PixelHue P10 (6 nguồn, 1 đầu ra 4K)",
+            "Bộ xử lý VX có cổng quang",
+            "Máy haze và đèn moving head beam để tia sáng hiện rõ"
+          ]
+        },
+        {
+          "ten": "Sân khấu lớn, màn chính và màn phụ",
+          "moTa": "Nhiều camera, nhiều màn, khu điều khiển xa sân khấu.",
+          "thietBi": [
+            "Switcher P20 (12 nguồn, 2 đầu ra 4K) hoặc P80 cho chương trình lớn hơn",
+            "Cáp quang từ switcher thẳng vào bộ xử lý VX hoặc H, đi xa tới 10 km bằng cáp đơn mode",
+            "Dự phòng nguồn vào và dự phòng thiết bị trên switcher",
+            "Card nhận NovaStar, đi dây theo cột dọc"
+          ]
+        },
+        {
+          "ten": "Màn rất lớn",
+          "moTa": "Tổng điểm ảnh vượt sức tải 20–24 cổng mạng của VC, VX.",
+          "thietBi": [
+            "Bộ xử lý dòng H: H2 tối đa 40 cổng mạng, H5 60, H9 100",
+            "Thẻ ra chọn theo màn; H5, H9 lắp thêm bộ nguồn dự phòng",
+            "Switcher P20 hoặc P80 nối cáp quang vào H"
+          ]
+        }
+      ],
+      "luuY": [
+        "Nghĩ 8 cổng HDMI của P20 là 8 màn riêng, trong khi ở chế độ Switcher chỉ có 2 đầu ra 4K độc lập.",
+        "Chọn bộ xử lý khác hãng rồi định nối cáp quang thẳng từ switcher PixelHue, trong khi hãng ghi hiện chỉ hỗ trợ bộ xử lý NovaStar.",
+        "Không đặt nguồn dự phòng nên nguồn chính mất tín hiệu là màn đen, dù switcher có sẵn chức năng tự chuyển sang nguồn dự phòng."
+      ]
+    },
+    "man-hinh-led-su-kien": {
+      "baiToan": "Sự kiện như hội nghị khách hàng, ra mắt sản phẩm, lễ hội, triển lãm dựng màn trong vài giờ rồi tháo, địa điểm đổi mỗi lần, trong nhà hoặc ngoài trời. Khách lo lắp không kịp giờ, khu điều khiển đặt xa màn, và có sự cố mà không có đồ thay ngay.",
+      "cauHinh": [
+        {
+          "ten": "Sự kiện trong nhà, trình chiếu đơn giản",
+          "moTa": "Máy tính vào bộ xử lý rồi lên màn, ít thiết bị nên dựng nhanh.",
+          "thietBi": [
+            "Cabinet LED trong nhà, P theo cự ly khán giả gần nhất",
+            "Bộ xử lý VC hoặc VX",
+            "Cáp mạng Cat5e trở lên, mỗi đường dưới khoảng 80 m",
+            "Module và card nhận dự phòng mang theo"
+          ]
+        },
+        {
+          "ten": "Sự kiện ngoài trời, khu điều khiển xa",
+          "moTa": "Bàn điều khiển cách màn từ 100–200 m trở lên.",
+          "thietBi": [
+            "Màn LED ngoài trời độ sáng cao, mặt đèn chống nước",
+            "Cặp bộ chuyển quang TX/RX, hoặc switcher có cổng quang nối thẳng bộ xử lý",
+            "Bộ xử lý VX có cổng quang"
+          ]
+        },
+        {
+          "ten": "Sự kiện nhiều camera, nhiều màn",
+          "moTa": "Hội nghị lớn có camera và màn phụ.",
+          "thietBi": [
+            "Switcher P20, nhận camera qua cổng 12G-SDI",
+            "Bộ xử lý VX hoặc H theo tổng điểm ảnh",
+            "Máy haze, đèn moving head beam khi có phần biểu diễn"
+          ]
+        }
+      ],
+      "luuY": [
+        "Kéo HDMI dài từ bàn điều khiển, trong khi HDMI thường chỉ ổn trong 10–20 m, xa hơn phải đổi sang cáp quang.",
+        "Không mang module và card nhận dự phòng, một điểm hỏng giữa chương trình không có gì để thay.",
+        "Tính thiếu điện: tủ điện phải theo công suất tối đa của toàn màn cộng dự phòng, aptomat chọn theo hướng dẫn của hãng."
+      ]
+    },
+    "man-hinh-led-quang-cao": {
+      "baiToan": "Màn quảng cáo đặt ở mặt tiền, ngã tư, sảnh hoặc cửa hàng, chạy hằng ngày theo lịch và thường không có người trực. Khách cần hình rõ cả ban ngày, đổi nội dung từ xa, và lo màn hỏng vì nắng mưa.",
+      "cauHinh": [
+        {
+          "ten": "Biển ngoài trời cố định",
+          "moTa": "Màn lớn nhìn từ đường, phát nội dung theo lịch, quản lý từ xa.",
+          "thietBi": [
+            "Module LED ngoài trời P2.5 đến P10 chọn theo khoảng cách người xem, độ sáng cao, mặt đèn chống nước",
+            "Bộ điều khiển NovaStar MBOX600 Pro (máy tính công nghiệp gộp bộ xử lý, cho màn không người trực) hoặc dòng TB phát theo lịch qua cloud",
+            "Card nhận và nguồn 5 V lắp trong tủ có che chắn"
+          ]
+        },
+        {
+          "ten": "Màn quảng cáo trong cửa hàng, sảnh",
+          "moTa": "Màn nhỏ đến vừa, người xem đi ngang ở gần.",
+          "thietBi": [
+            "Tủ LED nhỏ treo hoặc ghép như dòng BOE BSL, có bản sáng từ 3.500 nit",
+            "P nhỏ vì người xem đứng gần",
+            "Bộ điều khiển dòng TB hoặc TU phát nội dung không cần máy tính"
+          ]
+        }
+      ],
+      "luuY": [
+        "Đưa màn trong nhà ra ngoài trời: độ sáng không đủ cho ban ngày và không chống nước.",
+        "Chỉ hỏi mức chống nước của module, trong khi mức đó thường chỉ ghi cho mặt đèn; nguồn và card nhận phía sau cần tủ che chắn.",
+        "Bỏ qua nối đất và aptomat phù hợp, trong khi màn phải nối đất và có dòng khởi động lớn lúc bật."
+      ]
+    },
+    "man-hinh-led-karaoke-bar": {
+      "baiToan": "Quán karaoke, bar, club dùng màn LED làm phông sau sân khấu DJ hoặc trong phòng hát, chạy cùng đèn và máy khói mỗi đêm. Khách lo màn trong phòng hát bị va chạm, bẩn, và hệ thống phải đủ đơn giản để nhân viên bật hằng đêm.",
+      "cauHinh": [
+        {
+          "ten": "Phòng karaoke VIP",
+          "moTa": "Khách ngồi gần, hay chạm vào màn.",
+          "thietBi": [
+            "Màn LED COB trong nhà, mặt phẳng, lau được",
+            "Máy tính phát nhạc cắm thẳng bộ xử lý VC",
+            "Máy haze nhỏ treo tường dành cho bar, KTV (như DJPOWER DJ-200)",
+            "Đèn hiệu ứng karaoke chạy tự động hoặc theo nhạc"
+          ]
+        },
+        {
+          "ten": "Bar, club có sân khấu DJ",
+          "moTa": "Màn lớn sau DJ, nhiều nguồn hình, đèn và khói chạy theo nhạc.",
+          "thietBi": [
+            "Màn LED trong nhà SMD, P theo cự ly sàn nhảy",
+            "Switcher P10 khi cần trộn nhiều nguồn hình",
+            "Bộ xử lý VX",
+            "Máy haze cỡ vừa (như DJPOWER DFZ-800, DFZ-2100), đèn moving head beam, laser, bàn DMX"
+          ]
+        }
+      ],
+      "luuY": [
+        "Nạp sai dung dịch cho máy haze khiến máy phun nước hoặc tắc.",
+        "Không vệ sinh máy khói: sau khoảng 40 giờ chạy, hãng hướng dẫn cho chạy hỗn hợp 35% giấm và 65% nước cất qua máy để tránh cặn.",
+        "Đặt máy khói sát tường, sát thiết bị, trong khi phải chừa ít nhất 50 cm và không che miệng phun, khe gió."
+      ]
+    },
+    "den-karaoke-ktv": {
+      "baiToan": "Phòng hát karaoke cần ánh sáng đổi màu, tia laser, đèn xoay để không khí sôi động theo nhạc, nhưng nhân viên chỉ có ít phút để chuẩn bị phòng cho khách. Chủ quán cần hệ thống tự chạy được, tia sáng hiện rõ, và dễ bảo dưỡng khi chạy hằng đêm.",
+      "cauHinh": [
+        {
+          "ten": "Phòng hát nhỏ, chạy tự động",
+          "moTa": "Bật là chạy, không cần người chỉnh.",
+          "thietBi": [
+            "Đèn hiệu ứng karaoke nhiều màu, chạy tự động hoặc cảm ứng theo nhạc",
+            "Đèn laser hoặc đèn xoay cỡ nhỏ",
+            "Máy haze nhỏ treo tường, điều khiển hồng ngoại (như DJPOWER DJ-200)"
+          ]
+        },
+        {
+          "ten": "Phòng VIP lớn, chạy theo cảnh",
+          "moTa": "Nhiều đèn chạy đồng bộ, đổi cảnh theo bài hát.",
+          "thietBi": [
+            "Đèn moving head beam, đèn par LED, đèn laser",
+            "Bàn điều khiển DMX, đặt địa chỉ riêng cho từng đèn và máy",
+            "Máy haze có DMX (như DJPOWER DJ-700, DFZ-800)"
+          ]
+        }
+      ],
+      "luuY": [
+        "Lắp đèn tia mà không có haze thì tia beam, laser gần như không thấy.",
+        "Cộng thiếu kênh DMX: mỗi đèn, mỗi máy chiếm số kênh khác nhau, phải cộng đủ để chọn bàn và đặt địa chỉ.",
+        "Bỏ quên máy haze: hãng khuyên chạy thử mỗi tháng một lần dù không dùng, và vệ sinh bộ nóng sau khoảng 40 giờ chạy."
+      ]
+    }
+  }
+}

@@ -5,7 +5,7 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 
-import { anhDau, idsCua, laySanPhamCongKhai, TheSanPham, type Ref } from "./chung";
+import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type Ref } from "./chung";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
@@ -96,7 +96,7 @@ export async function TrangCongTrinh({ doc }: { doc: Record<string, unknown> }) 
       </article>
       {spR?.docs.length ? (
         <section className={`${s.khoi} section-sm`} aria-labelledby="sp-da-dung">
-          <h2 id="sp-da-dung">Sản phẩm đã dùng</h2>
+          <h2 id="sp-da-dung">Cấu hình thiết bị đã dùng</h2>
           <div className={s.luoi}>
             {spR.docs.map((x) => (
               <TheSanPham key={x.id} sp={x} />
@@ -104,8 +104,50 @@ export async function TrangCongTrinh({ doc }: { doc: Record<string, unknown> }) 
           </div>
         </section>
       ) : null}
+      <DuAnTuongTu ct={ct} />
       <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
     </main>
+  );
+}
+
+/** Bản trình sếp, trang dự án: "Dự án tương tự" — 3 công trình cùng loại không gian, mới nhất trước, chỉ đích còn sống. */
+async function DuAnTuongTu({ ct }: { ct: CongTrinhCongKhai }) {
+  if (!ct.loaiKhongGian) return null;
+  const payload = await layPayload();
+  const r = await payload.find({
+    collection: "cong-trinh",
+    where: { and: [{ loaiKhongGian: { equals: ct.loaiKhongGian } }, { id: { not_equals: ct.id } }] },
+    limit: 6,
+    depth: 0,
+    sort: ["-ngay", "-id"],
+    overrideAccess: false,
+    select: { ten: true, diaDiem: true, nam: true, slug: true, baiViet: true },
+  });
+  const ds0 = r.docs as unknown as CongTrinhCongKhai[];
+  const idsBai = ds0.map((c) => idCua(c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
+  const baiR = idsBai.length ? await payload.find({ collection: "bai-viet", where: { id: { in: idsBai } }, limit: idsBai.length, depth: 0, overrideAccess: false, select: { slug: true } }) : null;
+  const baiSong = new Map(((baiR?.docs ?? []) as unknown as { id: number | string; slug: string }[]).map((b) => [String(b.id), b.slug]));
+  const ds = ds0
+    .map((c) => ({ c, dich: dichCongTrinh(c, baiSong) }))
+    .filter((x): x is { c: CongTrinhCongKhai; dich: string } => Boolean(x.dich))
+    .slice(0, 3);
+  if (!ds.length) return null;
+  return (
+    <section className={s.khoiLon} aria-labelledby="du-an-tuong-tu">
+      <h2 id="du-an-tuong-tu" className={s.tieuDeKhoi}>
+        Dự án tương tự
+      </h2>
+      <ul className={s.luoiTaiLieu}>
+        {ds.map(({ c, dich }) => (
+          <li key={c.id}>
+            <a href={dich}>
+              <span className={s.tenTaiLieu}>{c.ten}</span>
+              {[c.diaDiem, c.nam].filter(Boolean).length ? <span className={s.moTaTaiLieu}>{[c.diaDiem, c.nam].filter(Boolean).join(" · ")}</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

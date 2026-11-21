@@ -177,19 +177,18 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           </div>
 
           <div className={s.spThongTin}>
-            <p className={s.spEyebrow}>
-              {coHang ? nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>{hang!.ten}</a> : <span>{hang!.ten}</span> : null}
-              {coHang && viTri.length ? <span aria-hidden="true"> · </span> : null}
-              {viTri.length ? <span className={s.spLoai}>{viTri[viTri.length - 1].ten}</span> : null}
-            </p>
             <h1 className={s.spTen}>{sp.ten}</h1>
-            {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
-            {moTaNganSach ? (
-              <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} />
-            ) : viTri.length || coHang ? (
-              // Fable U-06: chưa có mô tả đã duyệt → "{loại} {hãng}", không câu cam kết.
-              <p className={s.spTagline}>{[viTri.length ? viTri[viTri.length - 1].ten : null, coHang ? hang!.ten : null].filter(Boolean).join(" ")}</p>
+            {/* Loại · hãng ngay dưới tên (không làm nhãn nhỏ viết hoa phía trên — /impeccable cấm eyebrow).
+                Fable U-06: chưa có mô tả đã duyệt thì dòng này là phần giới thiệu duy nhất, không câu cam kết. */}
+            {viTri.length || coHang ? (
+              <p className={s.spMeta}>
+                {viTri.length ? <a href={viTri[viTri.length - 1].href}>{viTri[viTri.length - 1].ten}</a> : null}
+                {coHang && viTri.length ? <span aria-hidden="true"> · </span> : null}
+                {coHang ? nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>{hang!.ten}</a> : <span>{hang!.ten}</span> : null}
+              </p>
             ) : null}
+            {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
+            {moTaNganSach ? <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
 
             {thongSoChinh.length ? (
               <ul className={s.spThongSoChinh} aria-label="Thông số chính" data-thong-so-chinh="">
@@ -273,7 +272,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       <section className={`${s.khoiThongSo} ${s.dai}`} aria-labelledby="thong-so">
-        <p className={s.spMucTieuDe}>Thông số &amp; tài liệu</p>
         <h2 id="thong-so">Thông số kỹ thuật {sp.ten}</h2>
         {congKhai.length ? (
           <>
@@ -317,7 +315,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
       {noiDungSach ? (
         <section className={s.khoi} id="gioi-thieu" aria-label="Giới thiệu sản phẩm">
-          <p className={s.spMucTieuDe}>Giới thiệu</p>
           <div className="prose container-narrow" data-van="noi-dung" style={{ paddingInline: 0 }} dangerouslySetInnerHTML={{ __html: noiDungSach }} />
         </section>
       ) : null}
@@ -354,7 +351,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
 
       {lienQuanR?.docs.length ? (
-        <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-labelledby="lien-quan">
+        <section className={s.khoi} aria-labelledby="lien-quan">
           <h2 id="lien-quan">Sản phẩm liên quan</h2>
           <div className={s.luoi}>
             {lienQuanR.docs.map((x) => (

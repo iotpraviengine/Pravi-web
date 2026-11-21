@@ -12,7 +12,7 @@ import { duongDanTrangHang } from "./KhoiLienQuan";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 
-type Hang = { id: number; ten: string; slug: string; trongTam?: boolean | null; logoNenToi?: unknown };
+type Hang = { id: number; ten: string; slug: string; gioiThieu?: string | null; trongTam?: boolean | null; logoNenToi?: unknown };
 
 /**
  * Trang "Thương hiệu" (/thuong-hieu/, 21/11) — thay nội dung WordPress cũ (một cột ảnh và logo xếp dọc, lệch trái).
@@ -22,7 +22,7 @@ type Hang = { id: number; ten: string; slug: string; trongTam?: boolean | null; 
 export async function TrangDanhSachThuongHieu() {
   const payload = await layPayload();
   const [hR, dd, cay] = await Promise.all([
-    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 1, sort: ["thuTu", "ten"], overrideAccess: false, select: { ten: true, slug: true, trongTam: true, logoNenToi: true } }),
+    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 1, sort: ["thuTu", "ten"], overrideAccess: false, select: { ten: true, slug: true, gioiThieu: true, trongTam: true, logoNenToi: true } }),
     duongDanTrangHang(payload),
     docCayNhom(payload),
   ]);
@@ -120,7 +120,8 @@ function TheHang({ h, lon = false }: { h: Hang & { so: number; mo: string; href:
         </span>
       ) : null}
       <span className={s.tenHang}>{h.ten}</span>
-      {lon && h.mo ? <span className={s.gioiThieuHang}>{h.mo}</span> : null}
+      {/* Người dùng 21/11: hiện giới thiệu hãng; chưa có thì dòng dựng từ các dòng sản phẩm. */}
+      {lon && (h.gioiThieu || h.mo) ? <span className={s.gioiThieuHang}>{h.gioiThieu || h.mo}</span> : null}
       <span className={s.chanHang}>
         <span>{dinhDangSo(h.so)} sản phẩm</span>
         {h.href ? <span aria-hidden="true">→</span> : null}
