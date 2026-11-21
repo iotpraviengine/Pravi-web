@@ -21,7 +21,8 @@ export const tag = {
  */
 export function lamMoi(...tags: string[]) {
   const chay = () => {
-    for (const t of tags) revalidateTag(t, "max");
+    // Chỉ mục tìm kiếm hết hạn NGAY (không phục vụ bản cũ lần đầu — mục vừa gỡ không còn hiện, Fable P7-06); tag khác giữ "max".
+    for (const t of tags) revalidateTag(t, t === tag.timKiem ? { expire: 0 } : "max");
   };
   try {
     after(chay);

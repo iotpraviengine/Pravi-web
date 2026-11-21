@@ -26,13 +26,13 @@ test.describe("tìm kiếm — top 3 (tests/fixtures/tim-kiem.json)", () => {
 
 test.describe("bộ lọc /san-pham/", () => {
   // Môi trường thử (SITE_ENV=thu) gắn noindex cho MỌI trang, nên chỉ kiểm được nhánh "có lọc": tiêu đề riêng + noindex.
-  test("trang lọc noindex, tiêu đề riêng, canonical về /san-pham/", async ({ page }) => {
+  test("trang lọc noindex, tiêu đề riêng, không canonical trỏ trang khác (P7-07)", async ({ page }) => {
     await page.goto("/san-pham/");
     await expect(page).toHaveTitle(/^Sản phẩm/);
     await page.goto("/san-pham/?nhom=man-hinh-led");
     await expect(page).toHaveTitle(/^Lọc sản phẩm/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/san-pham\/$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });
 
   test("số đếm của lựa chọn = số kết quả khi chọn nó; hãng: mọi thẻ đúng hãng", async ({ page }) => {
@@ -67,6 +67,8 @@ test.describe("bộ lọc /san-pham/", () => {
 
   test("quickstart 8: Màn hình LED + ngoài trời + 3–6 mm chỉ trả sản phẩm thỏa cả ba (theo giá trị lọc trên API)", async ({ page, request }) => {
     await page.goto("/san-pham/?nhom=man-hinh-led&moiTruong=ngoai-troi&buoc=3-6");
+    // P7-05: chưa có sản phẩm nào có giá trị lọc đã đối chiếu thì ca này KHÔNG được coi là đạt — báo bỏ qua cho rõ.
+    test.skip((await page.locator("#loc-moiTruong option").count()) === 1, "Chưa có thông số đã đối chiếu cho môi trường/bước điểm ảnh — ca quickstart 8 chưa kiểm được trên dữ liệu thật.");
     const slugTrang = await page.locator('section[aria-labelledby="kq-loc"] a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!.replace(/^\/|\/$/g, "")));
     // Mỗi sản phẩm hiện ra: giá trị lọc (suy từ thông số đã đối chiếu) thỏa cả hai điều kiện số.
     for (const slug of slugTrang.filter((s) => !s.startsWith("san-pham"))) {

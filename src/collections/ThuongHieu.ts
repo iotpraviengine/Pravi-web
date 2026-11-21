@@ -24,6 +24,7 @@ export const ThuongHieu: CollectionConfig = {
     beforeDelete: [khoaXoaVinhVien],
     // T080: tên hãng nằm trong chỉ mục tìm kiếm của sản phẩm.
     afterChange: [() => lamMoi(tag.timKiem)],
+    afterDelete: [() => lamMoi(tag.timKiem)],
   },
   fields: [
     truongXoaVinhVien,

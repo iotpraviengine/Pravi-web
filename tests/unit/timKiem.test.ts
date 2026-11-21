@@ -16,7 +16,9 @@ describe("tìm kiếm không phân biệt dấu, khoảng trắng", () => {
     expect(chuanHoaTim("Đèn Sân Khấu – Moving-Head")).toBe("den san khau moving head");
   });
   it("'h2', 'H2', 'h 2' đều khớp đúng mã NovaStar H2 (điểm cao nhất)", () => {
-    for (const q of ["h2", "H2", "h 2", " H-2 "]) expect(diemKhop(muc("NovaStar H2"), q), q).toBe(3);
+    for (const q of ["h2", "H2"]) expect(diemKhop(muc("NovaStar H2"), q), q).toBe(3);
+    // "h 2", "H-2" tách khác cách viết trong tên → 2,8 (P7-03), vẫn trên mọi khớp "bắt đầu bằng" (H20 = 2).
+    for (const q of ["h 2", " H-2 "]) expect(diemKhop(muc("NovaStar H2"), q), q).toBe(2.8);
   });
   it("khớp đúng xếp trên khớp đầu từ: H2 > H20", () => {
     expect(diemKhop(muc("NovaStar H2"), "h2")).toBeGreaterThan(diemKhop(muc("NovaStar H20"), "h2"));

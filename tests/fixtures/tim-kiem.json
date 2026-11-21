@@ -6,6 +6,7 @@
     { "q": "P2.5", "tenChua": "p2.5" },
     { "q": "máy khói", "tenChua": "khói" },
     { "q": "may khoi", "tenChua": "khói" },
-    { "q": "P20", "slug": "pixelhue-p20" }
+    { "q": "P20", "slug": "pixelhue-p20" },
+    { "q": "P2.0", "tenChua": "p2.0" }
   ]
 }

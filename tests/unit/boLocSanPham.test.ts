@@ -15,6 +15,8 @@ function cay(): CayNhom {
     { id: 3, ten: "Màn hình LED trong nhà", slug: "man-hinh-led-trong-nha", cha: 1, loaiNhom: "loai-thiet-bi", thuTu: 2 },
     { id: 4, ten: "Đèn sân khấu", slug: "den-san-khau", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 2 },
     { id: 9, ten: "Phòng họp", slug: "man-hinh-led-phong-hop", cha: null, loaiNhom: "ung-dung", thuTu: 1 },
+    // Nhóm con loại "dòng" dưới gốc loại thiết bị (P7-01): lọc theo gốc, như dieuKienSanPham.
+    { id: 5, ten: "Dòng COB", slug: "dong-cob", cha: 1, loaiNhom: "dong", thuTu: 3 },
   ];
   const theoId = new Map(ds.map((n) => [n.id, n]));
   const con = (id: number | null) => ds.filter((n) => n.cha === id).sort((a, b) => a.thuTu - b.thuTu);
@@ -41,6 +43,7 @@ const ds: SpLoc[] = [
   { id: 6, ten: "Đèn beam", nhomChinh: 4, thuongHieu: 100, boLoc: null },
   // Chưa có nhóm chính: thuộc nhóm theo `nhom` (quy tắc trang nhóm); nhóm ứng dụng không làm nó thuộc "Màn hình LED".
   { id: 7, ten: "LED cũ", nhom: [3, 9], thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: "trong-nha", buocDiemAnh: 3 } },
+  { id: 8, ten: "Cabin COB P1.25", nhomChinh: 5, thuongHieu: 200, boLoc: null },
 ];
 
 describe("T079 đọc tham số lọc", () => {
@@ -66,12 +69,16 @@ describe("T079 lọc: quickstart 8 — Màn hình LED + ngoài trời + 3–6 mm
     expect(kq.sort()).toEqual([1, 3]);
   });
   it("nhóm lớn gồm nhóm con; sản phẩm chưa có nhóm chính theo trường nhóm", () => {
-    expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led" }), nc).map((x) => x.id).sort()).toEqual([1, 2, 3, 4, 5, 7]);
+    expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led" }), nc).map((x) => x.id).sort()).toEqual([1, 2, 3, 4, 5, 7, 8]);
     expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led-trong-nha" }), nc).map((x) => x.id).sort()).toEqual([2, 7]);
   });
   it("lọc theo hãng; hãng không tồn tại → không có kết quả (không bỏ qua điều kiện)", () => {
     expect(apLoc(ds, docThamSo({ hang: "novastar" }), nc).map((x) => x.id)).toEqual([6]);
     expect(apLoc(ds, docThamSo({ hang: "khong-co" }), nc)).toEqual([]);
+  });
+  it("P7-01: nhóm con loại 'dòng' dưới gốc loại thiết bị lọc được, số đếm khớp kết quả", () => {
+    expect(apLoc(ds, docThamSo({ nhom: "dong-cob" }), nc).map((x) => x.id)).toEqual([8]);
+    expect(demLuaChon(ds, docThamSo({}), nc).nhom.find((n) => n.giaTri === "dong-cob")?.so).toBe(1);
   });
   it("nhóm ứng dụng không dùng làm bộ lọc nhóm thiết bị (giải pháp nằm ở /giai-phap/)", () => {
     expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led-phong-hop" }), nc)).toEqual([]);
@@ -106,6 +113,14 @@ describe("T080 chỉ mục tìm kiếm: tên/mã trước, hãng, nhóm, thông 
     expect(diemTong(muc("Cabin COB 600x337.5", "BOE MLED Khoảng cách điểm ảnh 1,25 mm"), "boe")).toBeGreaterThan(0);
     expect(diemTong(muc("Cabin COB 600x337.5", "BOE MLED Khoảng cách điểm ảnh 1,25 mm"), "1,25")).toBeGreaterThan(0);
     expect(diemTong(muc("Màn hình LED P2.5 trong nhà"), "P2.5")).toBeGreaterThan(3);
+  });
+  it("P7-03: 'P20' ra PIXELHUE P20 trước module P2.0, 'P2.0' ra module P2.0 trước PIXELHUE P20", () => {
+    expect(diemTong(muc("PIXELHUE P20"), "P20")).toBeGreaterThan(diemTong(muc("Module LED P2.0 Indoor"), "P20"));
+    expect(diemTong(muc("Module LED P2.0 Indoor"), "P2.0")).toBeGreaterThan(diemTong(muc("PIXELHUE P20"), "P2.0"));
+  });
+  it("P7-04: 'hãng + mã' khớp khi tên hãng chỉ nằm ở phần phụ; P7-09: truy vấn 1 ký tự không khớp phần phụ", () => {
+    expect(diemTong(muc("H2", "Novastar Bộ xử lý hình ảnh"), "novastar h2")).toBeGreaterThan(0);
+    expect(diemTong(muc("Cabin COB", "BOE MLED Khoảng cách điểm ảnh 1,25 mm"), "5")).toBe(0);
   });
   it("không khớp ở đâu → 0", () => {
     expect(diemTong(muc("Đèn beam 230", "Yellow River Đèn sân khấu"), "novastar")).toBe(0);

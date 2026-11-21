@@ -58,7 +58,8 @@ async function chiMuc(): Promise<MucTim[]> {
     ...(sp.docs as unknown as SpTim[]).map((x) => {
       // Thông số: chỉ hàng đã đối chiếu (khách vốn chỉ đọc được các hàng này — lọc thêm để chắc chắn).
       const ts = (x.thongSo ?? []).filter((h) => h.trangThai === "da-doi-chieu").map((h) => `${h.ten ?? ""} ${h.giaTri ?? ""} ${h.donVi ?? ""}`);
-      const phu = [tenCua(x.thuongHieu), tenCua(x.nhomChinh), ...(x.nhom ?? []).map(tenCua), ...ts].filter(Boolean).join(" ");
+      const hang = tenCua(x.thuongHieu);
+      const phu = [hang === "Chưa rõ hãng" ? "" : hang, tenCua(x.nhomChinh), ...(x.nhom ?? []).map(tenCua), ...ts].filter(Boolean).join(" ");
       return muc("san-pham", x.ten, x.slug, x.ma, phu);
     }),
     ...(bai.docs as unknown as { tieuDe: string; slug: string }[]).map((x) => muc("bai-viet", x.tieuDe, x.slug)),
@@ -74,8 +75,9 @@ export function diemKhop(m: { tu: string[]; gon: string }, q: string): number {
   // Ghép các từ liền nhau của mục để "h 2" khớp từ "h2" và "nova star" khớp "novastar".
   const ghep = new Set<string>();
   for (let i = 0; i < m.tu.length; i++) for (let j = i; j < Math.min(m.tu.length, i + 3); j++) ghep.add(m.tu.slice(i, j + 1).join(""));
-  // Đúng nguyên một từ của mục (PIXELHUE "P20") xếp trên từ ghép từ hai từ rời ("P2.0" → "p2" + "0") — T081 "P20".
-  if (m.tu.includes(gonQ)) return 3;
+  // Dãy từ của truy vấn trùng nguyên một dãy từ liền nhau của mục (cùng cách tách) → 3: "P20" ra PIXELHUE P20, "P2.0" ra
+  // module P2.0. Chỉ khớp khi ghép các từ theo cách tách khác ("p20" với "p2" + "0") → 2,8 (Fable P7-03).
+  for (let i = 0; i + tuQ.length <= m.tu.length; i++) if (tuQ.every((t, j) => m.tu[i + j] === t)) return 3;
   if (ghep.has(gonQ)) return 2.8;
   if ([...ghep].some((t) => t.startsWith(gonQ))) return 2;
   if (m.gon.includes(gonQ)) return 1;
@@ -88,7 +90,15 @@ export function diemKhop(m: { tu: string[]; gon: string }, q: string): number {
 export function diemTong(m: { tu: string[]; gon: string; phu?: Khop }, q: string): number {
   const d = diemKhop(m, q);
   if (d > 0) return 3 + d;
-  return m.phu ? diemKhop(m.phu, q) / 10 : 0;
+  const n = chuanHoaTim(q);
+  // Phần phụ chỉ xét khi truy vấn dài ≥ 2 ký tự (gõ "5", "m" không kéo theo hàng loạt thông số) — P7-09.
+  if (!m.phu || n.replace(/ /g, "").length < 2) return 0;
+  const p = diemKhop(m.phu, q);
+  if (p > 0) return p / 10;
+  // "hãng + mã" ("novastar h2", "boe p1.25"): mỗi từ có mặt ở tên hoặc phần phụ — điểm thấp nhất (P7-04).
+  const tuQ = n.split(" ");
+  const gop = `${m.gon} ${m.phu.gon}`;
+  return tuQ.length > 1 && tuQ.every((t) => t.length >= 2 && gop.includes(t)) ? 0.05 : 0;
 }
 
 export async function timKiem(q: string): Promise<{ sanPham: MucTim[]; baiViet: MucTim[] }> {

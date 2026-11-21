@@ -94,7 +94,8 @@ export type NguCanh = { cay: CayNhom; hangTheoSlug: Map<string, { id: number; te
 
 /** Áp các bộ lọc, trừ bộ lọc `bo` (để đếm lựa chọn của chính bộ lọc đó). */
 export function apLoc(ds: SpLoc[], t: ThamSoLoc, nc: NguCanh, bo?: keyof ThamSoLoc): SpLoc[] {
-  const nhomId = t.nhom ? [...nc.cay.theoId.values()].find((n) => n.slug === t.nhom && n.loaiNhom === "loai-thiet-bi")?.id : undefined;
+  // Như dieuKienSanPham: xét loại của NHÓM GỐC (nhóm con loại "dòng", "hãng" dưới gốc loại thiết bị vẫn lọc theo nhomChinh).
+  const nhomId = t.nhom ? [...nc.cay.theoId.values()].find((n) => n.slug === t.nhom && nc.cay.chuoiCha(n.id)[0]?.loaiNhom === "loai-thiet-bi")?.id : undefined;
   const ids = nhomId !== undefined ? new Set(nc.cay.conChau(nhomId)) : null;
   const hangId = t.hang ? (nc.hangTheoSlug.get(t.hang)?.id ?? -1) : null;
   return ds.filter(

@@ -38,14 +38,14 @@ function O({ ten, nhan, giaTri, ds, tatCa, chuaCo }: { ten: string; nhan: string
 
 export function BoLocSanPham({ t, luaChon }: Props) {
   const chuaCo = "Chưa có sản phẩm nào có thông số này đã đối chiếu tài liệu hãng.";
-  const dangLoc: { nhan: string; bo: Partial<ThamSoLoc> }[] = [];
+  const dangLoc: { khoa: string; nhan: string; bo: Partial<ThamSoLoc> }[] = [];
   const tim = (ds: LuaChon[], v: string | null) => ds.find((x) => x.giaTri === v)?.nhan ?? v ?? "";
-  if (t.nhom) dangLoc.push({ nhan: tim(luaChon.nhom, t.nhom), bo: { ...t, nhom: null, trang: 1 } });
-  if (t.hang) dangLoc.push({ nhan: tim(luaChon.hang, t.hang), bo: { ...t, hang: null, trang: 1 } });
-  if (t.moiTruong) dangLoc.push({ nhan: tim(luaChon.moiTruong, t.moiTruong), bo: { ...t, moiTruong: null, trang: 1 } });
-  if (t.buoc) dangLoc.push({ nhan: tim(luaChon.buoc, t.buoc), bo: { ...t, buoc: null, trang: 1 } });
+  if (t.nhom) dangLoc.push({ khoa: "nhom", nhan: tim(luaChon.nhom, t.nhom), bo: { ...t, nhom: null, trang: 1 } });
+  if (t.hang) dangLoc.push({ khoa: "hang", nhan: tim(luaChon.hang, t.hang), bo: { ...t, hang: null, trang: 1 } });
+  if (t.moiTruong) dangLoc.push({ khoa: "moiTruong", nhan: tim(luaChon.moiTruong, t.moiTruong), bo: { ...t, moiTruong: null, trang: 1 } });
+  if (t.buoc) dangLoc.push({ khoa: "buoc", nhan: tim(luaChon.buoc, t.buoc), bo: { ...t, buoc: null, trang: 1 } });
   return (
-    <form className={k.form} action="/san-pham/" method="get" role="search" aria-labelledby="loc-tieu-de">
+    <form className={k.form} action="/san-pham/" method="get" aria-labelledby="loc-tieu-de">
       <h2 id="loc-tieu-de" className={k.tieuDe}>
         Lọc sản phẩm
       </h2>
@@ -61,7 +61,7 @@ export function BoLocSanPham({ t, luaChon }: Props) {
       {dangLoc.length ? (
         <ul className={k.dangLoc} aria-label="Bộ lọc đang bật">
           {dangLoc.map((d) => (
-            <li key={d.nhan}>
+            <li key={d.khoa}>
               <a href={`/san-pham/${chuoiLoc(d.bo)}`} aria-label={`Bỏ lọc ${d.nhan}`}>
                 {d.nhan} <span aria-hidden="true">×</span>
               </a>
