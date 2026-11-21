@@ -15,9 +15,26 @@ qua Cloudflare (mây cam, chỉ IP văn phòng theo luật 5 trong `vps-skv/LUAT
 | Sitemap, robots | `/sitemap.xml`, `/robots.txt` | 1.505 URL tuyệt đối `https://moi.skv.lighting/…`, không hreflang; robots chặn /admin /api /tim-kiem |
 | Truy cập ngoài văn phòng | Điện thoại 4G mở moi | (người dùng tự kiểm — phải bị chặn) |
 
+## Lighthouse trên moi qua Cloudflare (21/11, ảnh 1dfbdc4-thu, giao diện trang chủ)
+
+Điện thoại, mô phỏng 4G chậm, 3 lượt, lấy trung vị:
+
+| Trang | LCP | CLS | Hiệu năng | Truy cập |
+|---|---|---|---|---|
+| / | 2,25 s ✔ | 0 | 0,67 | 1 |
+| /novastar-h5/ | 3,43 s | 0 | 0,90 | 1 |
+| /boe-byh012-ultra-p1-25/ | 3,58 s | 0 | 0,90 | 0,96 |
+| /may-phun-khoi-1000w/ | 3,85 s | 0 | 0,87 | 0,96 |
+| /den-chieu-logo-15w/ | 3,96 s | 0 | 0,87 | 1 |
+| /pixelhue-p10/ | 4,02 s | 0 | 0,86 | 0,96 |
+
+CLS đạt hết. LCP trang sản phẩm chưa đạt < 2,5 s (SC-003): phần tử LCP là ảnh sản phẩm đầu trang (đã có srcset webp); phần chậm
+là JS Next/React và font tải trước ảnh trên mạng mô phỏng. Việc khó còn mở — giao Fable xem phương án (ảnh LCP preload / bớt JS
+client ở trang sản phẩm / font subset).
+
 ## Còn lại trong T092
 
-- Lighthouse trên moi qua Cloudflare (trang chủ + 5 sản phẩm) — SC-003.
+- LCP trang sản phẩm < 2,5 s (SC-003) — xem mục trên.
 - Quét a11y toàn bộ trên moi (đã chạy đủ trên bản local cùng ảnh; chạy lại trên moi khi cần) — SC-005.
 - Gửi form báo giá thật trên moi với SMTP thật (cần `SMTP_*` trong `/srv/skv-gd2/.env` — người dùng đặt), kiểm email tới (quickstart 7).
 - Thử khôi phục sao lưu Postgres + ảnh vào máy trắng (docs/khoi-phuc.md mục 3).

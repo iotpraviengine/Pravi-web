@@ -17,6 +17,8 @@ export function MenuDong() {
     const khiMo = (e: Event) => {
       const d = e.target as HTMLDetailsElement;
       if (d.open) dongTru(d);
+      // Ô tìm ở đầu trang: mở là gõ được ngay (Fable kiểm 21/11).
+      if (d.open && d.hasAttribute("data-tim")) d.querySelector<HTMLInputElement>("input[type=search]")?.focus();
     };
     const khiBam = (e: MouseEvent) => {
       const t = e.target as Element;

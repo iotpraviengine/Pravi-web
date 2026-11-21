@@ -52,7 +52,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <span className={s.tenThuongHieu}>SKV Lighting</span>
           </Link>
           {/* Máy tính: đầu trang một hàng như trang chủ — tìm kiếm thu thành nút mở ô (details, chạy khi tắt JS). */}
-          <details className={s.timMayTinh}>
+          <details className={s.timMayTinh} data-menu data-tim>
             <summary className={s.nutTimDau} aria-label="Tìm kiếm">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="8.5" cy="8.5" r="5.5" />

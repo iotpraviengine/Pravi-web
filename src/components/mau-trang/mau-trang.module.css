@@ -49,6 +49,25 @@
   max-height: 100%;
   object-fit: contain;
 }
+@media (max-width: 639px) {
+  /* Cột ảnh là phần tử lưới: không có min-width 0 thì dãy cuộn ngang kéo cả trang rộng ra. */
+  .spAnh {
+    min-width: 0;
+  }
+  .dayAnh {
+    min-width: 0;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 4px;
+  }
+  .dayAnh a {
+    scroll-snap-align: start;
+  }
+}
 
 .tenSp {
   font-size: var(--h1-trang);
