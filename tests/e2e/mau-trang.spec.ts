@@ -67,6 +67,17 @@ test.describe("mọi mẫu trang", () => {
     });
   }
 
+  test("thẻ sản phẩm không bị ảnh kéo cao (Fable U-01): cao ≤ 1,6 × rộng ở trang nhóm và sản phẩm liên quan", async ({ page }) => {
+    for (const duong of ["/bo-xu-ly-hinh-anh/", "/novastar-h5/"]) {
+      await page.goto(duong);
+      const the = page.locator('main a:has(> span[class*="theAnh"])');
+      const so = await the.count();
+      expect(so, duong).toBeGreaterThan(0);
+      const tiLe = await the.evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect()).map((r) => r.height / r.width));
+      expect(Math.max(...tiLe), duong).toBeLessThanOrEqual(1.6);
+    }
+  });
+
   test("404 thật có ô tìm kiếm và nhóm sản phẩm; tìm được", async ({ page }) => {
     const r = await page.goto("/khong-co-trang-nay-xyz/");
     expect(r?.status()).toBe(404);
