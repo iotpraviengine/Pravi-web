@@ -338,3 +338,4 @@ Mô tả SEO tự sinh của sản phẩm và nhóm ghi "… do SKV Lighting ph�
 | U-05 | Token `--h1-trang` (32–48 px) cho `.tenSp`, `.spTen`, H1 báo giá, `h1.headline`; `--h1-bai` (36–56 px) cho đầu bài. Đo: /novastar-h5/ 48 px ở 1440, 32 px ở 375 |
 | U-05b | Không làm (Fable chốt giữ 19 px) |
 | U-06 | Chưa có mô tả đã duyệt → dòng "{loại} {hãng}" dưới tên (vd "Bộ xử lý hình ảnh Novastar"), không câu cam kết; < 640 px nút Zalo giãn hết bề ngang (343/375 px) |
+| U-06b | Kiểm lại (Fable): ở trang nhóm < 640 px nút hotline giãn 339 px còn "Nhận báo giá" 169 px → quy tắc giãn chỉ áp cho `.spCta .spNutPhu` (trang sản phẩm) |

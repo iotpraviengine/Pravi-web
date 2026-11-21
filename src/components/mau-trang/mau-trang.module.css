@@ -984,7 +984,8 @@
 
 /* Fable U-06: dưới 640 px hai nút báo giá / Zalo cùng giãn hết bề ngang. */
 @media (max-width: 639px) {
-  .spNutPhu {
+  /* Chỉ trong khối nút trang sản phẩm — ở trang nhóm nút phụ (hotline) không được to hơn nút chính (Fable kiểm lại 21/11). */
+  .spCta .spNutPhu {
     flex: 1 1 100%;
   }
 }
