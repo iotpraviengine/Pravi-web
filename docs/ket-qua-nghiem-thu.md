@@ -32,6 +32,22 @@ CLS đạt hết. LCP trang sản phẩm chưa đạt < 2,5 s (SC-003): phần t
 là JS Next/React và font tải trước ảnh trên mạng mô phỏng. Việc khó còn mở — giao Fable xem phương án (ảnh LCP preload / bớt JS
 client ở trang sản phẩm / font subset).
 
+### Sau sửa LCP của Fable (ảnh 8b4ae11-thu, docs/ra-soat-fable-lcp-21-11.md)
+
+Bỏ `Critical-CH` của withPayload (Chrome không còn tải lại trang lần đầu), logo WebP 96 px ưu tiên thấp, tắt tải trước trang chủ:
+
+| Trang | Trước | Sau | Hiệu năng |
+|---|---|---|---|
+| / | 2,25 s | **2,02 s ✔** | 0,72 |
+| /den-chieu-logo-15w/ | 3,96 s | 2,86 s | 0,95 |
+| /may-phun-khoi-1000w/ | 3,85 s | 2,90 s | 0,93 |
+| /novastar-h5/ | 3,43 s | 3,02 s | 0,94 |
+| /boe-byh012-ultra-p1-25/ | 3,58 s | 3,19 s | 0,92 |
+| /pixelhue-p10/ | 4,02 s | 3,49 s | 0,91 |
+
+Còn chờ người dùng quyết: tạo bản `.webp` cho ảnh WordPress chưa có (~15.000 tệp, thư mục 2026/xx) và đưa lên thư mục uploads
+trên VPS (ước −300–400 ms ở P10, BOE, đèn logo); tắt Email Address Obfuscation trên Cloudflare (ước −0–100 ms).
+
 ## Còn lại trong T092
 
 - LCP trang sản phẩm < 2,5 s (SC-003) — xem mục trên.
