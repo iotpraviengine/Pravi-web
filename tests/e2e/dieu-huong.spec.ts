@@ -117,7 +117,9 @@ test("trang tổng mục liệt kê trang con: Giải pháp, Thương hiệu, D�
   };
   // Sếp chốt 21/11: Hội trường, Phòng họp, Trường học lên trước.
   expect((await con("/giai-phap/")).slice(0, 3)).toEqual(["/man-hinh-led-hoi-truong/", "/man-hinh-led-phong-hop/", "/giai-phap-man-hinh-led-truong-hoc/"]);
-  expect(await con("/thuong-hieu/")).toContain("/novastar/");
+  // /thuong-hieu/ là mẫu tổng mục thương hiệu riêng (21/11): ô hãng dẫn tới trang hãng.
+  await page.goto("/thuong-hieu/");
+  expect(await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toContain("/novastar/");
   expect(await con("/dich-vu/")).toEqual(["/lap-dat-man-hinh-led/", "/lap-dat-den-san-khau/", "/sua-chua-man-hinh-led/", "/cho-thue-man-hinh-led/"]);
   expect(await con("/tai-nguyen/")).toContain("/download-3/");
   // Catalogue PDF trên /tai-nguyen/ giữ đường dẫn cũ và tải được.

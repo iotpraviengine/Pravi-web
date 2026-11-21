@@ -2639,3 +2639,9 @@ a.tile-link:active .tile-media {
 h1.headline {
   font-size: var(--h1-trang);
 }
+
+/* <details> đóng: ẩn hẳn nội dung (Chrome mới giữ khung bố cục của nội dung đóng qua ::details-content — bảng menu đóng vẫn
+   bị tính là tràn mép, lệch lề khi đo; 21/11). Không đổi hành vi mở/đóng. */
+details:not([open]) > :not(summary) {
+  display: none;
+}

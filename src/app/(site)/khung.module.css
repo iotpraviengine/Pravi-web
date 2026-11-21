@@ -7,12 +7,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px var(--gutter, 16px);
+  padding: 8px max(var(--gutter, 16px), calc((100% - var(--container, 1180px)) / 2));
   background: rgba(10, 12, 15, 0.8);
   /* Như .nav trang chủ. -webkit- đặt TRƯỚC: bộ nén CSS gộp hai dòng và chỉ giữ dòng sau (Fable kiểm 21/11). */
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid var(--line, #333);
 }
 .thuongHieu {
   display: inline-flex;
@@ -65,8 +64,10 @@
   }
 }
 .chan {
-  padding: 32px var(--gutter, 16px) 96px;
-  border-top: 1px solid var(--line, #333);
+  /* Không viền: tách khỏi nội dung bằng khoảng trống và nền một bậc tông (như trang chủ). */
+  margin-top: clamp(72px, 9vw, 128px);
+  padding: clamp(40px, 5vw, 64px) max(var(--gutter, 16px), calc((100% - var(--container, 1180px)) / 2)) 96px;
+  background: var(--bg-alt);
   font-size: var(--step-small);
   color: var(--text-2);
 }
@@ -163,7 +164,7 @@
 }
 .cotChan {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 24px;
   margin-bottom: 24px;
 }

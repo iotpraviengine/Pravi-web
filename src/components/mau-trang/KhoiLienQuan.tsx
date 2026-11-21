@@ -1,0 +1,198 @@
+import type { Payload } from "payload";
+
+import { duongDanChuan } from "@/lib/chuanHoaUrl";
+import { dinhDangSo } from "@/lib/dinhDangSo";
+import { logoHang } from "@/lib/logoHang";
+
+import { idCua, layBaiCongKhai, layPayload, TheBaiViet } from "./chung";
+import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
+import s from "./mau-trang.module.css";
+
+/**
+ * Các khối liên kết theo sườn (Khung trang, 21/11) dùng chung cho trang nhóm, trang hãng: chỉ hiện khi có dữ liệu thật
+ * (khách đọc được), không đoán. Mỗi khối mở bằng một h2 nói rõ nó là gì.
+ */
+
+export type SpGon = { id: number; thuongHieu: number | null };
+
+/** Mọi sản phẩm công khai thỏa điều kiện (chỉ id + hãng) — để tìm hãng, bài, dự án, tài liệu liên quan. */
+export async function sanPhamGon(payload: Payload, where: Record<string, unknown>): Promise<SpGon[]> {
+  const r = await payload.find({ collection: "san-pham", where: where as never, limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { thuongHieu: true } });
+  return (r.docs as unknown as { id: number | string; thuongHieu?: unknown }[]).map((d) => ({ id: Number(d.id), thuongHieu: d.thuongHieu == null ? null : Number(idCua(d.thuongHieu as never)) }));
+}
+
+/** Đường dẫn trang hãng (nhóm loại "hãng" cùng slug, BOE là boe-mled) theo id thương hiệu. */
+export async function duongDanTrangHang(payload: Payload): Promise<Map<string, string>> {
+  const r = await payload.find({ collection: "nhom-san-pham", where: { loaiNhom: { equals: "hang" } }, limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { slug: true } });
+  const m = new Map<string, string>();
+  for (const n of r.docs as unknown as { slug: string }[]) {
+    m.set(n.slug, duongDanChuan(n.slug));
+    m.set(n.slug.replace(/-mled$/, ""), duongDanChuan(n.slug));
+  }
+  return m;
+}
+
+/** Sườn, trang nhóm khối 4 "SKV phân phối": các hãng có sản phẩm trong nhóm, hãng chính trước, kèm số sản phẩm. */
+export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false }: { sp: SpGon[]; tenNhom: string; gon?: boolean }) {
+  const dem = new Map<number, number>();
+  for (const x of sp) if (x.thuongHieu !== null) dem.set(x.thuongHieu, (dem.get(x.thuongHieu) ?? 0) + 1);
+  if (!dem.size) return null;
+  const payload = await layPayload();
+  const [hR, dd] = await Promise.all([
+    payload.find({ collection: "thuong-hieu", where: { id: { in: [...dem.keys()] } }, limit: 0, pagination: false, depth: 1, sort: ["thuTu", "ten"], overrideAccess: false, select: { ten: true, slug: true, logoNenToi: true } }),
+    duongDanTrangHang(payload),
+  ]);
+  // Fable N2: xếp theo số sản phẩm trong nhóm (giảm dần), ẩn hãng chỉ có 1 sản phẩm — ô phản ánh đúng hãng chính của nhóm.
+  const ds = (hR.docs as unknown as { id: number; ten: string; slug: string; logoNenToi?: unknown }[])
+    .filter((h) => h.slug !== "chua-ro-hang" && !h.slug.startsWith("hang-thu-") && (dem.get(Number(h.id)) ?? 0) >= 2)
+    .sort((a, b) => (dem.get(Number(b.id)) ?? 0) - (dem.get(Number(a.id)) ?? 0));
+  if (!ds.length) return null;
+  if (gon)
+    return (
+      <section className={s.oHang} aria-labelledby="hang-trong-nhom">
+        <h2 id="hang-trong-nhom" className={s.tieuDeO}>
+          Hãng SKV cung cấp
+        </h2>
+        <ul className={s.dsHangGon}>
+          {ds.map((h) => {
+            const logo = logoHang(h.slug, h.logoNenToi);
+            const href = dd.get(h.slug);
+            const noi = (
+              <>
+                {logo ? <img src={logo} alt={h.ten} loading="lazy" decoding="async" /> : <span className={s.tenHangChu}>{h.ten}</span>}
+                <span className={s.demHang}>{dinhDangSo(dem.get(Number(h.id)) ?? 0)} sản phẩm</span>
+              </>
+            );
+            return <li key={h.id}>{href ? <a href={href}>{noi}</a> : <span>{noi}</span>}</li>;
+          })}
+        </ul>
+      </section>
+    );
+  return (
+    <section className={s.khoiLon} aria-labelledby="hang-trong-nhom">
+      <h2 id="hang-trong-nhom" className={s.tieuDeKhoi}>
+        Hãng SKV cung cấp
+      </h2>
+      <p className={s.dongDan}>
+        {tenNhom} của {ds.length} hãng. Bấm vào hãng để xem giới thiệu, các dòng và tài liệu.
+      </p>
+      <ul className={s.daiHang}>
+        {ds.map((h) => {
+          const logo = logoHang(h.slug, h.logoNenToi);
+          const href = dd.get(h.slug);
+          const noi = (
+            <>
+              {logo ? <img src={logo} alt={h.ten} loading="lazy" decoding="async" /> : <span className={s.tenHangChu}>{h.ten}</span>}
+              <span className={s.demHang}>{dinhDangSo(dem.get(Number(h.id)) ?? 0)} sản phẩm</span>
+            </>
+          );
+          return <li key={h.id}>{href ? <a href={href}>{noi}</a> : <span>{noi}</span>}</li>;
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** Bài viết có gắn sản phẩm trong danh sách (sườn: "Tin của hãng", "Bài viết liên quan"), mới nhất trước. */
+export async function KhoiBaiLienQuan({ spIds, tieuDe, id, gioiHan = 3 }: { spIds: number[]; tieuDe: string; id: string; gioiHan?: number }) {
+  if (!spIds.length) return null;
+  const r = await layBaiCongKhai({ sanPhamLienQuan: { in: spIds } }, gioiHan);
+  if (!r.docs.length) return null;
+  return (
+    <section className={s.khoiLon} aria-labelledby={id}>
+      <div className={s.dauKhoi}>
+        <h2 id={id} className={s.tieuDeKhoi}>
+          {tieuDe}
+        </h2>
+        {r.tong > r.docs.length ? <span className={s.demKhoi}>{dinhDangSo(r.tong)} bài</span> : null}
+      </div>
+      <div className={s.luoiBai}>
+        {r.docs.map((b) => (
+          <TheBaiViet key={b.id} bai={b} cap="h3" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+type TlGon = { id: number; ten: string; loai?: string | null; tenBan?: string | null; file?: { url?: string | null } | number | null };
+const NHAN_LOAI_TL: Record<string, string> = { catalog: "Catalogue", datasheet: "Thông số hãng", "huong-dan": "Hướng dẫn sử dụng" };
+
+/** Sườn, trang hãng khối 8 "Tài liệu": catalogue, hướng dẫn của hãng có tệp đăng trên web. */
+export async function KhoiTaiLieuHang({ hangId, tenHang }: { hangId: number; tenHang: string }) {
+  const payload = await layPayload();
+  const r = await payload.find({
+    collection: "tai-lieu",
+    where: { and: [{ hang: { equals: hangId } }, { file: { exists: true } }] },
+    limit: 8,
+    depth: 1,
+    sort: ["ten"],
+    overrideAccess: false,
+    select: { ten: true, loai: true, tenBan: true, file: true },
+  });
+  const ds = (r.docs as unknown as TlGon[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
+  if (!ds.length) return null;
+  return (
+    <section className={s.khoiLon} aria-labelledby="tai-lieu-hang">
+      <div className={s.dauKhoi}>
+        <h2 id="tai-lieu-hang" className={s.tieuDeKhoi}>
+          Tài liệu {tenHang}
+        </h2>
+        <a className={s.xemTatCa} href="/tai-nguyen/">
+          Thư viện tài liệu <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul className={s.luoiTaiLieu}>
+        {ds.map((t) => (
+          <li key={t.id}>
+            <a href={(t.file as { url: string }).url}>
+              <span className={s.tenTaiLieu}>{t.ten}</span>
+              <span className={s.moTaTaiLieu}>{[t.loai ? NHAN_LOAI_TL[t.loai] ?? null : null, t.tenBan, "PDF"].filter(Boolean).join(" · ")}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Sườn "Dự án dùng hãng" / "Dự án tiêu biểu": công trình đã xác minh có sản phẩm trong danh sách, đích là trang sống. */
+export async function KhoiDuAnDung({ spIds, tieuDe }: { spIds: number[]; tieuDe: string }) {
+  if (!spIds.length) return null;
+  const payload = await layPayload();
+  const ctR = await payload.find({
+    collection: "cong-trinh",
+    where: { sanPhamDaDung: { in: spIds } },
+    limit: 6,
+    depth: 0,
+    sort: ["-ngay", "-id"],
+    overrideAccess: false,
+    select: { ten: true, diaDiem: true, nam: true, slug: true, baiViet: true, sanPhamDaDung: true, xacMinh: true },
+  });
+  const tap = new Set(spIds.map(String));
+  // Công trình chưa xác minh: hook beforeRead xóa sanPhamDaDung → không nhận là "đã dùng" (Codex P6-02).
+  const ctDs = (ctR.docs as unknown as CongTrinhCongKhai[]).filter((c) => (c.sanPhamDaDung ?? []).some((x) => tap.has(String(idCua(x as never)))));
+  if (!ctDs.length) return null;
+  const idsBai = ctDs.map((c) => idCua(c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
+  const baiR = idsBai.length ? await payload.find({ collection: "bai-viet", where: { id: { in: idsBai } }, limit: idsBai.length, depth: 0, overrideAccess: false, select: { slug: true } }) : null;
+  const baiSong = new Map(((baiR?.docs ?? []) as unknown as { id: number | string; slug: string }[]).map((b) => [String(b.id), b.slug]));
+  const ds = ctDs.map((c) => ({ c, dich: dichCongTrinh(c, baiSong) })).filter((x): x is { c: CongTrinhCongKhai; dich: string } => Boolean(x.dich));
+  if (!ds.length) return null;
+  return (
+    <section className={s.khoiLon} aria-labelledby="du-an-dung">
+      <h2 id="du-an-dung" className={s.tieuDeKhoi}>
+        {tieuDe}
+      </h2>
+      <ul className={s.luoiTaiLieu}>
+        {ds.map(({ c, dich }) => (
+          <li key={c.id}>
+            <a href={dich}>
+              <span className={s.tenTaiLieu}>{c.ten}</span>
+              {[c.diaDiem, c.nam].filter(Boolean).length ? <span className={s.moTaTaiLieu}>{[c.diaDiem, c.nam].filter(Boolean).join(" · ")}</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

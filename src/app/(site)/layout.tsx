@@ -64,11 +64,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <OTimKiem id="tim-dau-trang" />
             </div>
           </details>
+          {/* Người dùng 21/11: bỏ số điện thoại ở đầu trang (hotline vẫn ở chân trang, thanh gọi nhanh trên điện thoại, trang báo giá). */}
           <nav className={s.lienHe} aria-label="Liên hệ nhanh">
-            <a href={lh.tel} className={s.nutDau}>
-              <span className={s.anNho}>Gọi{" "}</span>
-              {lh.hotline}
-            </a>
             <a href={lh.zaloUrl} className={`${s.nutDau} ${s.zaloDau}`}>
               Zalo
             </a>

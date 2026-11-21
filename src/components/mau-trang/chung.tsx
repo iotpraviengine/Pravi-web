@@ -87,7 +87,8 @@ export async function layBaiCongKhai(where: Record<string, unknown>, limit: numb
   return { docs: r.docs as unknown as TheBai[], tong: r.totalDocs };
 }
 
-export function TheBaiViet({ bai }: { bai: TheBai }) {
+export function TheBaiViet({ bai, cap = "h2" }: { bai: TheBai; cap?: "h2" | "h3" }) {
+  const TieuDe = cap;
   const anh = bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null;
   const tomTat = bai.tomTat ? boThe(bai.tomTat) : "";
   // Thẻ bài theo luxwave.vn (sếp chốt 21/11): ảnh + nhãn loại, tiêu đề, tóm tắt 3 dòng, ngày, "Đọc tiếp".
@@ -100,7 +101,7 @@ export function TheBaiViet({ bai }: { bai: TheBai }) {
       </span>
       <span className={s.theBaiThan}>
         {/* Thẻ nằm ngay dưới h1 của trang danh sách → h2 (Codex P5-10). */}
-        <h2>{bai.tieuDe}</h2>
+        <TieuDe>{bai.tieuDe}</TieuDe>
         {tomTat ? <span className={s.theBaiTomTat}>{tomTat}</span> : null}
         <span className={s.theBaiChan}>
           {bai.ngayDang ? <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time> : <span />}

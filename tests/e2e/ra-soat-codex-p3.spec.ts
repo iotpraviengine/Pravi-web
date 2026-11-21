@@ -253,10 +253,10 @@ test.describe("rà soát Codex Phase 3", () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto("/phu-kien-man-led/");
-    const trang1 = await page.locator('main h3:not([aria-labelledby="chung-toi-la-ai"] h3)').allTextContents();
+    const trang1 = await page.locator("#san-pham h3").allTextContents();
     await page.getByRole("link", { name: "Trang sau →" }).click();
     await expect(page).toHaveURL(/\?trang=2$/);
-    const trang2 = await page.locator('main h3:not([aria-labelledby="chung-toi-la-ai"] h3)').allTextContents();
+    const trang2 = await page.locator("#san-pham h3").allTextContents();
     expect(trang2.length).toBeGreaterThan(0);
     expect(trang2.filter((t) => trang1.includes(t))).toEqual([]);
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/\/phu-kien-man-led\/\?trang=2$/);

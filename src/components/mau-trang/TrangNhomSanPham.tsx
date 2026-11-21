@@ -11,7 +11,10 @@ import { absolute } from "@/lib/site";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { demSanPham, dieuKienSanPham, docCayNhom, viTriNhom } from "@/lib/cayNhom";
 
-import { laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
+import { logoHang } from "@/lib/logoHang";
+
+import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
+import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiChungToiLaAi } from "./KhoiChungToiLaAi";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { NutBaoGia } from "./NutBaoGia";
@@ -44,10 +47,22 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
   const laHang = cay.theoId.get(n.id)?.loaiNhom === "hang";
   const th = laHang
     ? ((await payload.find({ collection: "thuong-hieu", where: { or: [{ slug: { equals: n.slug } }, { slug: { equals: n.slug.replace(/-mled$/, "") } }] }, limit: 1, depth: 1, overrideAccess: true }))
-        .docs[0] as unknown as (Parameters<typeof phanPhoiHien>[0] & { ten: string; hoiDap?: CauHoi[] | null; hoSoPhanPhoi?: { donViCap?: string | null; phamVi?: string | null; hieuLucDen?: string | null; anhGiay?: { url?: string | null; alt?: string | null }[] | null } | null }) | undefined)
+        .docs[0] as unknown as (Parameters<typeof phanPhoiHien>[0] & { id: number; ten: string; slug: string; gioiThieu?: string | null; logoNenToi?: unknown; hoiDap?: CauHoi[] | null; hoSoPhanPhoi?: { donViCap?: string | null; phamVi?: string | null; hieuLucDen?: string | null; anhGiay?: { url?: string | null; alt?: string | null }[] | null } | null }) | undefined)
     : undefined;
   const coGiay = th ? phanPhoiHien(th) : false;
   const con = conDem.filter((c) => c.so > 0);
+  // Khối liên kết theo sườn (21/11): mọi sản phẩm công khai của nhóm (id + hãng) để tìm hãng, bài, dự án liên quan.
+  const spGon = await sanPhamGon(payload, dieuKienSanPham(cay, n.id));
+  const spIds = spGon.map((x) => x.id);
+  // Trang hãng, khối "Dòng sản phẩm": mỗi nhóm con kèm 3 model đầu (ảnh model đầu làm ảnh thẻ).
+  const dong = laHang ? await Promise.all(con.map(async (c) => ({ ...c, mau: (await laySanPhamCongKhai(dieuKienSanPham(cay, c.id), 3, 1, ["ten", "id"])).docs }))) : [];
+  const logo = laHang ? logoHang(n.slug, th?.logoNenToi) : null;
+  // Fable C1: ThuongHieu.gioiThieu là văn WordPress chưa duyệt (có câu "độc quyền", "hàng đầu thế giới") — không hiện. Trang
+  // hãng dùng mô tả nhóm đã duyệt; chưa có thì một dòng dựng từ các dòng sản phẩm thật, không cam kết.
+  const dongTen = con.map((c) => c.ten.replace(new RegExp(`\\s*${n.ten.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "i"), "").trim());
+  const gioiThieu = n.moTa || (laHang && dongTen.length ? `${n.ten} tại SKV Lighting: ${dongTen.slice(0, 3).join(" · ")}.` : null);
+  // Trang nhóm: có sản phẩm của ít nhất một hãng thật → ô "Hãng SKV cung cấp" bên phải đầu trang (cân màn đầu).
+  const coHangPhai = !laHang && spGon.some((x) => x.thuongHieu !== null);
   const url = absolute(duongDanChuan(n.slug));
   // Phân trang ?trang=N bằng liên kết thường (chạy khi tắt JavaScript — Codex P3-13). Mã 404 cho trang vượt phạm vi do
   // proxy quyết (P3-14); đây chỉ là lớp phòng thủ khi gọi thẳng không qua proxy.
@@ -87,9 +102,12 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
             <li aria-current="page">{n.ten}</li>
           </ol>
         </nav>
-        {/* Bố cục đầu trang nhóm theo luxwave.vn (sếp chốt 21/11): tên, mô tả, hàng nút báo giá · hotline · xem sản phẩm. */}
+        {/* Bố cục đầu trang nhóm theo luxwave.vn (sếp chốt 21/11): tên, mô tả, hàng nút báo giá · hotline · xem sản phẩm.
+            Trang hãng (sườn "Thương hiệu", 21/11): hai cột — giới thiệu hãng bên trái, ô logo + số liệu thật bên phải. */}
+        <div className={laHang || coHangPhai ? s.hangDau : undefined}>
+        <div>
         <h1 className={s.tenSp}>{n.ten}</h1>
-        {n.moTa ? <p className={s.moTaNhom}>{n.moTa}</p> : null}
+        {gioiThieu ? <p className={laHang ? s.dongDanLon : s.moTaNhom}>{gioiThieu}</p> : null}
         <div className={s.nhomCta}>
           <a className={s.spNutChinh} href={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`}>
             Nhận báo giá <span aria-hidden="true">→</span>
@@ -103,7 +121,19 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
             </a>
           ) : null}
         </div>
-        {con.length ? (
+        </div>
+        {laHang ? (
+          <div className={s.oLogo}>
+            {logo ? <img src={logo} alt={`Logo ${n.ten}`} decoding="async" /> : <span className={s.tenHangChu}>{n.ten}</span>}
+            <p className={s.soLieuHang}>
+              {dinhDangSo(spR.tong)} sản phẩm{con.length ? ` · ${dinhDangSo(con.length)} dòng` : ""}
+            </p>
+          </div>
+        ) : coHangPhai ? (
+          <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon />
+        ) : null}
+        </div>
+        {con.length && !laHang ? (
           <ul className={s.nhomCon} aria-label="Nhóm con">
             {con.map((c) => (
               <li key={c.id}>
@@ -115,6 +145,34 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </ul>
         ) : null}
       </div>
+
+      {laHang && dong.length ? (
+        <section className={s.khoiLon} aria-labelledby="dong-san-pham">
+          <h2 id="dong-san-pham" className={s.tieuDeKhoi}>
+            Dòng sản phẩm {n.ten}
+          </h2>
+          <ul className={s.luoiDong}>
+            {dong.map((d) => {
+              const anh = anhDau(d.mau[0]?.anh);
+              return (
+                <li key={d.id}>
+                  <a className={s.theDong} href={duongDanChuan(d.slug)}>
+                    <span className={s.anhDong}>{anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}</span>
+                    <span className={s.thanDong}>
+                      <span className={s.tenDong}>{d.ten}</span>
+                      <span className={s.mauDong}>{d.mau.map((m) => m.ten).join(" · ")}</span>
+                      <span className={s.chanHang}>
+                        <span>{dinhDangSo(d.so)} sản phẩm</span>
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       {coGiay ? (
         <section className={s.phanPhoi} aria-labelledby="phan-phoi">
@@ -192,6 +250,9 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </nav>
         ) : null}
       </section>
+      <KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : "Dự án tiêu biểu"} />
+      <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${n.ten.toLocaleLowerCase("vi")}`} />
+      {laHang && th ? <KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} /> : null}
       <KhoiChungToiLaAi />
       <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
       <NutBaoGia nguon={n.slug} loiMoi={`Cần tư vấn cấu hình và báo giá ${n.ten}? Gửi nhu cầu, kỹ thuật SKV gọi lại.`} />

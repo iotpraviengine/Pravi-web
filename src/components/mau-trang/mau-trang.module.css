@@ -183,7 +183,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--bg-alt);
   color: var(--text);
@@ -216,7 +215,7 @@
 }
 .theThan h3,
 .theThan h2 {
-  font-size: var(--step-small);
+  font-size: var(--step-body);
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -330,14 +329,20 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin: 32px 0 64px;
-  padding: 24px;
-  border: 1px solid var(--line);
+  gap: 20px 32px;
+  margin: clamp(72px, 9vw, 128px) 0 0;
+  padding: clamp(28px, 4vw, 48px);
+  /* Ô khối như trang chủ: nền một bậc tông, bo 22 px, không viền. */
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
 }
 .baoGia p {
   margin: 0;
-  color: var(--text-2);
+  max-width: 48ch;
+  color: var(--text);
+  font-size: var(--step-lead);
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
 /* Hỏi đáp (T111). */
@@ -411,7 +416,6 @@
 
 /* Khối "Chúng tôi là ai" (global gioi-thieu-skv, 21/11). */
 .chungToi {
-  border-top: 1px solid var(--line);
   padding-top: clamp(32px, 5vw, 56px);
 }
 .chungToiDoan {
@@ -699,15 +703,12 @@
   gap: 12px;
   margin-top: clamp(24px, 4vw, 40px);
   padding: 12px 0;
-  border-block: 1px solid var(--line);
   overflow-x: auto;
 }
 .nhomKhac > span {
   flex: none;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--step-small);
+  font-weight: 600;
   color: var(--text-2);
 }
 .nhomKhac ul {
@@ -765,7 +766,6 @@
   min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-md);
-  border: 1px solid var(--line);
   background: var(--bg-alt);
   color: var(--text);
   text-decoration: none;
@@ -810,7 +810,8 @@
   gap: 10px;
   padding: 18px 20px 20px;
 }
-.theBaiThan h2 {
+.theBaiThan h2,
+.theBaiThan h3 {
   margin: 0;
   font-size: var(--step-body);
   font-weight: 700;
@@ -834,7 +835,6 @@
   gap: 12px;
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid var(--line);
   font-size: var(--step-small);
   color: var(--text-2);
 }
@@ -1029,4 +1029,446 @@
 }
 .dai + .dai {
   margin-top: 0;
+}
+
+/* ===== Trang con theo sườn + bộ giao diện trang chủ (21/11, /impeccable + taste) =====
+   Ô khối như .tile trang chủ: nền --bg-alt (#111419), bo --radius-xl (22px), không viền, không bóng; tiêu đề khối cỡ h2 trang chủ.
+   Mỗi khối mở bằng h2 nói rõ nó là gì; khối không có dữ liệu thì không dựng (KhoiLienQuan.tsx). */
+.khoiLon {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+.tieuDeKhoi {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.dauKhoi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.dauKhoi .tieuDeKhoi {
+  margin: 0;
+}
+.khoiLon > .tieuDeKhoi {
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.dongDan {
+  margin: calc(-1 * clamp(8px, 1.5vw, 16px)) 0 clamp(20px, 3vw, 32px);
+  max-width: 62ch;
+  color: var(--text-2);
+}
+.dongDanLon {
+  margin: 20px 0 0;
+  max-width: 56ch;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.demKhoi,
+.xemTatCa {
+  color: var(--text-2);
+  font-size: var(--step-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.xemTatCa {
+  color: var(--link);
+  text-decoration: none;
+}
+.xemTatCa:hover {
+  text-decoration: underline;
+}
+
+/* Đầu trang hãng: giới thiệu bên trái, ô logo bên phải. */
+.hangDau {
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .hangDau {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+.oLogo {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 28px;
+  min-height: clamp(220px, 24vw, 320px);
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+.oLogo > img {
+  width: min(80%, 360px);
+  height: auto;
+  max-height: 96px;
+  object-fit: contain;
+}
+.soLieuHang {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--step-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tenHangChu {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Dòng sản phẩm của hãng: ảnh model đầu · tên dòng · 3 model · số sản phẩm. */
+.luoiDong {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .luoiDong {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.theDong {
+  display: grid;
+  grid-template-columns: clamp(96px, 12vw, 148px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: center;
+  height: 100%;
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.theDong:hover,
+a.theHangLon:hover,
+a.theHangNho:hover {
+  background: var(--control);
+}
+.theKhongLink {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.anhDong {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.anhDong img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thanDong {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.tenDong {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mauDong {
+  color: var(--text-2);
+  font-size: var(--step-small);
+}
+.chanHang {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-2);
+  font-size: var(--step-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chanHang [aria-hidden] {
+  color: var(--text);
+  transition: transform var(--dur-fast) var(--ease);
+}
+a:hover > .chanHang [aria-hidden],
+a:hover .chanHang [aria-hidden] {
+  transform: translateX(4px);
+}
+
+/* Trang "Thương hiệu": hãng trọng tâm là ô lớn như trang chủ, hãng khác lưới gọn. */
+.luoiHangLon,
+.luoiHangNho {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.luoiHangLon {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .luoiHangLon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .luoiHangLon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.luoiHangNho {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.theHangLon,
+.theHangNho {
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.theHangLon {
+  grid-template-rows: auto auto 1fr auto;
+  min-height: clamp(260px, 22vw, 320px);
+  padding: clamp(24px, 3vw, 36px);
+}
+.theHangNho {
+  grid-template-rows: auto auto 1fr;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+}
+.logoHangO {
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+.theHangNho .logoHangO {
+  height: 36px;
+}
+.logoHangO img {
+  max-width: 70%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.tenHang {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.theHangNho .tenHang {
+  font-size: var(--step-body);
+}
+.gioiThieuHang {
+  color: var(--text-2);
+  line-height: 1.55;
+}
+.theHangNho .chanHang {
+  align-self: end;
+}
+
+/* Trang nhóm: hãng SKV cung cấp (logo + số sản phẩm). */
+.daiHang {
+  display: grid;
+  gap: clamp(10px, 1.5vw, 16px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.daiHang a,
+.daiHang li > span {
+  display: grid;
+  justify-items: start;
+  align-content: space-between;
+  gap: 16px;
+  height: 100%;
+  min-height: 112px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.daiHang a:hover {
+  background: var(--control);
+}
+.daiHang img {
+  max-width: 78%;
+  height: 36px;
+  object-fit: contain;
+  object-position: left center;
+}
+.demHang {
+  color: var(--text-2);
+  font-size: var(--step-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tài liệu, dự án: danh sách hai cột, mỗi mục là ô bấm được. */
+.luoiTaiLieu {
+  display: grid;
+  gap: clamp(10px, 1.5vw, 14px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .luoiTaiLieu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.luoiTaiLieu a {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.luoiTaiLieu a:hover {
+  background: var(--control);
+}
+.tenTaiLieu {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.moTaTaiLieu {
+  color: var(--text-2);
+  font-size: var(--step-small);
+}
+.theBai:hover h3,
+.theBai:focus-visible h3 {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chanHang [aria-hidden] {
+    transition: none;
+  }
+}
+
+/* Chuyển động khi cuộn (21/11, taste bước 9): tiêu đề, đoạn dẫn, lưới của mỗi khối nổi lên lần lượt khi khối vào màn hình.
+   Chỉ transform + opacity; mặc định nội dung luôn hiện (trình duyệt không hỗ trợ animation-timeline, hoặc giảm chuyển động). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .khoiLon > .tieuDeKhoi,
+    .khoiLon > .dauKhoi,
+    .khoiLon > .dongDan,
+    .luoiHangLon > li,
+    .luoiHangNho > li,
+    .luoiDong > li,
+    .luoiTaiLieu > li,
+    .luoi > *,
+    .luoiBai > * {
+      animation: hienLen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes hienLen {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Trang nhóm: ô "Hãng SKV cung cấp" bên phải đầu trang (cùng khối như ô logo trang hãng). */
+.oHang {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+.tieuDeO {
+  margin: 0;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.dsHangGon {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsHangGon a,
+.dsHangGon li > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--control);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.dsHangGon a:hover {
+  background: var(--control-hover);
+}
+.dsHangGon img {
+  max-width: 60%;
+  height: 32px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Fable N4: màn hẹp — ô hãng thu thành một hàng logo cuộn ngang, lưới sản phẩm lên gần màn đầu. */
+@media (max-width: 959px) {
+  .oHang {
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--radius-lg);
+  }
+  .tieuDeO {
+    font-size: var(--step-body);
+  }
+  .dsHangGon {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(150px, max-content);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 2px;
+  }
+  .dsHangGon a,
+  .dsHangGon li > span {
+    min-height: 48px;
+    padding: 8px 12px;
+  }
+  .dsHangGon img {
+    height: 24px;
+  }
 }

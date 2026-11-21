@@ -146,10 +146,8 @@ export default async function TrangChu() {
             </a>
           ))}
         </nav>
+        {/* Người dùng 21/11: bỏ số điện thoại ở thanh trên (hotline vẫn ở khối liên hệ cuối trang). */}
         <div className="nav__end">
-          <a className="nav__tel" href={tel}>
-            {lh.hotline}
-          </a>
           <a className="btn btn--primary nav__cta" href="#nhan-bao-gia">
             Nhận báo giá
           </a>
