@@ -50,6 +50,15 @@ test.describe("bộ lọc /san-pham/", () => {
     for (const h of hangThe) expect(h).toBe(tenHang);
   });
 
+  test("hãng chính đứng đầu ô Hãng và đầu kết quả (sếp 21/11)", async ({ page }) => {
+    await page.goto("/san-pham/");
+    const hang = await page.locator("#loc-hang option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).filter(Boolean));
+    expect(hang.slice(0, 2)).toEqual(["novastar", "pixelhue"]);
+    expect(hang.indexOf("boe-mled") === -1 ? hang.indexOf("boe") : hang.indexOf("boe-mled")).toBe(2);
+    await page.goto("/san-pham/?nhom=bo-xu-ly-hinh-anh");
+    await expect(page.locator('section[aria-labelledby="kq-loc"] a p').first()).toHaveText(/novastar/i);
+  });
+
   test("bộ lọc chưa có dữ liệu đã đối chiếu thì ghi rõ, không bịa giá trị", async ({ page }) => {
     await page.goto("/san-pham/");
     for (const id of ["#loc-moiTruong", "#loc-buoc"]) {

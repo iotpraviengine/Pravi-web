@@ -54,7 +54,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
       context: { docBoLoc: true },
       select: { ten: true, nhomChinh: true, nhom: true, thuongHieu: true, boLoc: true },
     }),
-    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { ten: true, slug: true }, sort: "ten" }),
+    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { ten: true, slug: true }, sort: ["thuTu", "ten"] }), // hãng chính trước (sếp 21/11)
   ]);
   const ds = (spR.docs as unknown as SpLoc[]).map((x) => ({ ...x, id: Number(x.id) }));
   // P7-02: chỉ tin giá trị lọc sau khi suy lại từ thông số CÒN hợp lệ lúc đọc (hook thongSo của khách đã bỏ hàng hết nguồn).
@@ -76,7 +76,10 @@ export default async function SanPhamPage({ searchParams }: Props) {
   const t = { ...t0, nhom: nhomHopLe(t0.nhom) ? t0.nhom : null, hang: t0.hang && hangTheoSlug.has(t0.hang) ? t0.hang : null };
   const luaChon = demLuaChon(ds, t, nc);
   const dangLoc = coLoc(t);
-  const kq = dangLoc ? apLoc(ds, t, nc).sort((a, b) => a.ten.localeCompare(b.ten, "vi") || a.id - b.id) : [];
+  // Kết quả: hãng chính trước (thứ tự hãng như danh sách hãng), rồi theo tên.
+  const hangThu = new Map([...hangTheoSlug.values()].map((h, i) => [h.id, i]));
+  const thuHang = (x: SpLoc) => hangThu.get(x.thuongHieu && typeof x.thuongHieu === "object" ? Number(x.thuongHieu.id) : Number(x.thuongHieu)) ?? hangThu.size;
+  const kq = dangLoc ? apLoc(ds, t, nc).sort((a, b) => thuHang(a) - thuHang(b) || a.ten.localeCompare(b.ten, "vi") || a.id - b.id) : [];
   const soTrangLoc = tongSoTrang(kq.length);
   const idsTrang = kq.slice((t.trang - 1) * MOI_TRANG, t.trang * MOI_TRANG).map((x) => x.id);
   const theTrang = idsTrang.length ? (await laySanPhamCongKhai({ id: { in: idsTrang } }, MOI_TRANG, 1)).docs : [];

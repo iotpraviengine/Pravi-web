@@ -126,8 +126,8 @@ export function demLuaChon(ds: SpLoc[], t: ThamSoLoc, nc: NguCanh): { nhom: LuaC
     for (const c of nc.cay.con(lon.id).filter((x) => x.loaiNhom !== "khac")) nhom.push({ giaTri: c.slug, nhan: `${lon.ten} › ${c.ten}`, so: dem(c.id) });
   }
   const hang = [...nc.hangTheoSlug.entries()]
-    .map(([slug, h]) => ({ giaTri: slug, nhan: h.ten, so: choHang.filter((sp) => id(sp.thuongHieu) === h.id).length }))
-    .sort((a, b) => a.nhan.localeCompare(b.nhan, "vi"));
+    // Giữ thứ tự của hangTheoSlug (trang đọc hãng theo thuTu: NovaStar, PixelHue, BOE… trước — sếp 21/11).
+    .map(([slug, h]) => ({ giaTri: slug, nhan: h.ten, so: choHang.filter((sp) => id(sp.thuongHieu) === h.id).length }));
   const moiTruong = MOI_TRUONG.map((m) => ({ giaTri: m.giaTri, nhan: m.nhan, so: choMt.filter((sp) => hopMoiTruong(sp, m.giaTri)).length }));
   const buoc = KHOANG_BUOC.map((k) => ({ giaTri: k.giaTri, nhan: k.nhan, so: choBuoc.filter((sp) => trongKhoang(sp.boLoc?.buocDiemAnh, k.giaTri)).length }));
   return { nhom, hang, moiTruong, buoc };
