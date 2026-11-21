@@ -21,6 +21,13 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 | Tìm kiếm thông minh, noindex | `/tim-kiem/`: không phân biệt dấu, khoảng trắng; "h 2" ra NovaStar H2 trước, sản phẩm trước bài | — |
 | Khối thiếu dữ liệu thì ẩn | Nhóm không có sản phẩm, mục menu trỏ trang chưa có đều không hiện | — |
 
+## Đã chốt 21/11 (người dùng)
+
+- **Xác minh nội dung (mục B)** theo đề xuất: sales xác nhận tình trạng bán, kỹ thuật xác nhận thông số và cấu hình dự án,
+  đầu mối hãng xác nhận giấy chứng nhận; chưa xác nhận thì không hiện. Dự án chỉ công bố cấu hình, model đã lắp khi kỹ thuật
+  xác nhận và khách cho phép. Còn thiếu dữ liệu: danh sách hãng SKV phân phối chính thức + ảnh giấy.
+- Bỏ Kystar; gộp 4 URL trùng (xem dưới).
+
 ## Chưa làm — chờ dữ liệu hoặc sếp chốt (không đoán)
 
 - **Nội dung mới**: khoảng 20 trang giải pháp (nội dung, cấu hình mẫu, khoảng giá), Kiến thức, So sánh, Thuật ngữ, Tin đối

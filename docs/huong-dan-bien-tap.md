@@ -36,14 +36,14 @@ Ba quy tắc chung:
 5. **Xuất bản tài liệu.** Trang có ngay địa chỉ `https://<tên miền>/<Đường dẫn>/`, hiện ở nhóm, menu, tìm kiếm (tìm kiếm
    cập nhật trong ≤ 1 phút). Mở nhanh: thanh bên, khối **Trang công khai → Mở trang /…/ ↗**.
 
-**Tình trạng kinh doanh (chờ chốt):** mặc định "Chưa xác minh" — trang không hiện nhãn bán. Khi sales xác nhận: chọn "Còn
+**Tình trạng kinh doanh (đã chốt 21/11):** mặc định "Chưa xác minh" — trang không hiện nhãn bán. Khi sales xác nhận: chọn "Còn
 bán" hoặc "Ngừng bán" (kèm **Sản phẩm thay thế**), rồi ghi nhóm **Xác minh** ở thanh bên (người, vai trò, ngày, căn cứ).
 Trang khi đó hiện nhãn và dòng "Đối chiếu · Cập nhật". Đổi mã model / tình trạng / model thay thế mà không ghi ngày mới →
 xác minh bị xóa, nhãn ẩn cho tới khi xác minh lại.
 
 ![Sửa sản phẩm](anh-huong-dan/03-sua-san-pham.jpg)
 
-## 2. Thêm hãng, cập nhật giấy chứng nhận (chờ chốt)
+## 2. Thêm hãng, cập nhật giấy chứng nhận (đã chốt 21/11; chờ danh sách hãng và ảnh giấy)
 
 ![Thương hiệu](anh-huong-dan/07-thuong-hieu.jpg)
 
@@ -61,7 +61,7 @@ xác minh bị xóa, nhãn ẩn cho tới khi xác minh lại.
 3. Điền **Người viết**, **Kỹ thuật duyệt**, **Ngày cập nhật nội dung** (khác ngày lưu): hiện dưới tiêu đề và trong dữ liệu
    cho Google.
 
-## 4. Hỏi đáp (FAQ) (chờ chốt)
+## 4. Hỏi đáp (FAQ) (đã chốt 21/11)
 
 ![Hỏi đáp](anh-huong-dan/08-hoi-dap.jpg)
 
@@ -76,7 +76,7 @@ Có ở sản phẩm, nhóm, bài, trang, công trình, hãng. **Thêm: Câu h�
 1. **Nội dung → Công trình.** Nhận ảnh, hồ sơ bàn giao từ đội dự án.
 2. Gắn **Sản phẩm đã dùng** (đúng model đã lắp). Nếu đã có bài dự án cũ, chọn **Bài viết dự án** — trang dự án dùng đường dẫn
    bài đó.
-3. Kỹ thuật xác nhận cấu hình thực tế; đầu mối dự án xác nhận khách cho phép công bố → ghi **Xác minh** (chờ chốt).
+3. Kỹ thuật xác nhận cấu hình thực tế; đầu mối dự án xác nhận khách cho phép công bố → ghi **Xác minh** (đã chốt 21/11). Chưa xác minh thì trang dự án ẩn cấu hình và model đã lắp.
 4. Xuất bản: trang của từng model tự hiện khối "Dự án đã dùng".
 
 ## 6. Tài liệu, phần mềm, firmware
