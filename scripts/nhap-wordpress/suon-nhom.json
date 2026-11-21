@@ -24,7 +24,6 @@
   "den-follow": { "ten": "Đèn follow", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 4 },
   "den-laser": { "ten": "Đèn laser", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 5 },
   "thiet-bi-dieu-khien": { "ten": "Bàn điều khiển & phụ kiện sân khấu", "cha": "den-san-khau", "loai": "loai-thiet-bi", "thuTu": 6 },
-  "phu-kien-san-khau": { "ten": "Phụ kiện sân khấu", "cha": "thiet-bi-dieu-khien", "loai": "loai-thiet-bi", "thuTu": 1 },
 
   "thiet-bi-hieu-ung-san-khau": { "ten": "Thiết bị hiệu ứng", "cha": null, "loai": "loai-thiet-bi", "thuTu": 5 },
   "may-tao-khoi": { "ten": "Máy tạo khói", "cha": "thiet-bi-hieu-ung-san-khau", "loai": "loai-thiet-bi", "thuTu": 1 },
@@ -46,9 +45,7 @@
   "den-karaoke-ktv": { "ten": "Đèn karaoke - KTV", "cha": null, "loai": "ung-dung", "thuTu": 7 },
 
   "san-pham-khac": { "ten": "Sản phẩm khác", "cha": null, "loai": "khac", "thuTu": 99 },
-  "den-hieu-ung": { "ten": "Đèn tạo hiệu ứng", "cha": "den-san-khau", "loai": "khac", "thuTu": 90 },
-  "den-skylight": { "ten": "Đèn Skylight", "cha": "den-san-khau", "loai": "khac", "thuTu": 91 },
-  "den-chop-led": { "ten": "Đèn chớp LED", "cha": "den-san-khau", "loai": "khac", "thuTu": 92 }
+  "den-hieu-ung": { "ten": "Đèn tạo hiệu ứng", "cha": "den-san-khau", "loai": "khac", "thuTu": 90 }
  },
  "hang": ["skv", "leyard", "czcl", "uad", "g-energy", "ledman", "yellow-river", "glux", "lemass", "novastar", "pixelhue", "djpower", "magnimage", "boe-mled", "filmbase", "gloshine", "muxwave"]
 }

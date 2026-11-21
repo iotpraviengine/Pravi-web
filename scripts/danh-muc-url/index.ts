@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { duongDanChuan, khoaTra } from "../../src/lib/chuanHoaUrl";
-import { laTuyenDanhRieng } from "../../src/lib/tuyenDanhRieng";
+import { laTuyenCoDinhDaDung, laTuyenDanhRieng } from "../../src/lib/tuyenDanhRieng";
 import { docBaoCao, type DongBaoCao } from "../nhap-wordpress/danhSachBo";
 import { chupRankMath, chupSitemap, docRankMath, docSitemap } from "./nguonPhu";
 
@@ -239,7 +239,8 @@ for (const c of qd.chuyenHuong) {
   const d = bang.get(c.tu);
   if (!d || c.trangThai !== "da-duyet") continue;
   const kd = khoaTra(new URL(c.den, "https://x").pathname) ?? "";
-  if (!conSongKhoa(kd)) {
+  // Đích hợp lệ: trang WordPress được giữ, hoặc tuyến cố định mới đã dựng (ví dụ /cong-trinh/ — gộp 21/11).
+  if (!conSongKhoa(kd) && !laTuyenCoDinhDaDung(kd)) {
     d.vanDe.push(`Quyết định đã duyệt trỏ tới "${c.den}" nhưng trang đó không được giữ`);
     continue;
   }
@@ -272,7 +273,7 @@ for (const d of bang.values()) {
   const dich = bang.get(kd);
   if (dich && (dich.phanLoai === "go" || dich.phanLoai === "gop" || dich.phanLoai === "xoa-han"))
     d.vanDe.push(`Chuỗi: /${d.khoa}/ → ${d.den} → ${dich.phanLoai === "xoa-han" ? "410" : dich.den}`);
-  else if (!conSongKhoa(kd)) d.vanDe.push(`Đích ${d.den} không phải trang được giữ`);
+  else if (!conSongKhoa(kd) && !laTuyenCoDinhDaDung(kd)) d.vanDe.push(`Đích ${d.den} không phải trang được giữ`);
 }
 
 // Kiểm cuối: mục chưa phân loại / chuyển hướng thiếu đích

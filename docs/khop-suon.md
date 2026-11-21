@@ -33,9 +33,10 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 - **FAQ đã xác minh, trường xác minh (người viết, kỹ thuật duyệt, ngày)**: cần thêm trường vào các collection; chỉ hiện khi
   sales/kỹ thuật đã xác minh (Bước tiếp 5c).
 - **Trang tài liệu HTML cho từng PDF**, trang phần mềm/firmware, bộ lọc sản phẩm (T079), lọc dự án.
-- **URL trùng chủ đề**: `/du-an-thi-cong/` (chuyên mục cũ) và `/cong-trinh/` (danh sách mới, menu "Dự án" trỏ vào đây);
-  `/phu-kien-san-khau/` gộp vào hub "Bàn điều khiển & phụ kiện sân khấu"; danh mục rỗng Skylight, Đèn tạo hiệu ứng, Chớp
-  LED — ghi vào bảng URL cũ → đích, chỉ 301 khi sếp duyệt.
+- **URL trùng chủ đề — ĐÃ GỘP (người dùng duyệt 21/11)**: `/du-an-thi-cong/` → `/cong-trinh/`; `/phu-kien-san-khau/` →
+  `/thiet-bi-dieu-khien/`; `/den-skylight/`, `/den-chop-led/` → `/den-san-khau/` (301 một bước). Ghi ở
+  `scripts/danh-muc-url/quyet-dinh.json` (chuyenHuong), bỏ khỏi `suon-nhom.json`, áp lên web thử bằng "Gộp vào trang tương
+  đương". `/den-hieu-ung/` (Đèn tạo hiệu ứng) chưa đụng.
 - ~~23 sản phẩm WordPress chưa nhập~~ — không phải câu chờ chốt: đó là 23 sản phẩm đã gộp ở đợt dọn 1 (17/11) — 19 model Kystar + 4 màn LED cũ — đã 301 trên web thật và trên web thử (560 − 23 = 537).
 
 ## Rà độc lập (Fable 5.2, 20/11 — Codex hết hạn mức)
