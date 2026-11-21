@@ -143,7 +143,7 @@ test.describe("rà soát Codex Phase 3", () => {
     await expect(page.locator('[aria-labelledby="thong-so"] table').first()).toBeVisible();
     // FR-018: nút chính là "Nhận báo giá" (→ /bao-gia/?sp=), gọi hotline ngay cạnh.
     await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveAttribute("href", "/bao-gia/?sp=novastar-h5");
-    await expect(page.locator("main").getByRole("link", { name: /^Gọi / })).toBeVisible();
+    await expect(page.locator('main a[href^="tel:"]').first()).toBeVisible(); // bố cục Luxwave: dòng "Hotline <số>"
     await ctx.close();
   });
 

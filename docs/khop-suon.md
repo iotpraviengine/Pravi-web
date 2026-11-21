@@ -27,6 +27,12 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
   đầu mối hãng xác nhận giấy chứng nhận; chưa xác nhận thì không hiện. Dự án chỉ công bố cấu hình, model đã lắp khi kỹ thuật
   xác nhận và khách cho phép. Còn thiếu dữ liệu: danh sách hãng SKV phân phối chính thức + ảnh giấy.
 - **Menu: phương án B + Về SKV** (xem bảng trên).
+- **21/11 (sếp, qua người dùng):** giao diện trang sản phẩm, nhóm, tin tức, bài viết và form báo giá **theo bố cục
+  luxwave.vn** (khung Luxwave gửi SKV: `du-lieu/nguon/khung-luxwave-2026-11-21/`, chỉ lấy bố cục; màu, font SKV; không
+  chép câu cam kết của Luxwave). Tạm bỏ mã model và nhãn tình trạng bán: mọi sản phẩm **đang bán** (trừ LED cũ, Kystar đã
+  gỡ). **Trả 410 khi gỡ hẳn**: giữ. Form báo giá: họ tên + số điện thoại bắt buộc, nhu cầu/dự án/email không bắt buộc.
+  Giải pháp: Hội trường, Phòng họp, Trường học (bài `/giai-phap-man-hinh-led-truong-hoc/`) lên trước. Bài đo người thật:
+  bỏ (trang quản trị chủ yếu nối qua AI — tài khoản AI biên tập).
 - Bỏ Kystar; gộp 4 URL trùng (xem dưới).
 
 ## Chưa làm — chờ dữ liệu hoặc sếp chốt (không đoán)

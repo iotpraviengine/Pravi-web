@@ -25,7 +25,22 @@ export type LienKet = { nhan: string; url: string };
 export const MENU_MAC_DINH: MucMenu[] = [
   { nhan: "Sản phẩm", url: "/san-pham/", tuDong: "san-pham" },
   { nhan: "Thương hiệu", url: "/thuong-hieu/", tuDong: "thuong-hieu" },
-  { nhan: "Giải pháp", url: "/giai-phap/", tuDong: "giai-phap" },
+  // Sếp chốt 21/11: Hội trường, Phòng họp, Trường học lên trước, còn lại theo thứ tự nhóm ứng dụng. Trường học chưa có nhóm
+  // sản phẩm nên trỏ bài giải pháp có sẵn. Danh sách nhập tay (nhóm ứng dụng mới cần thêm vào đây).
+  {
+    nhan: "Giải pháp",
+    url: "/giai-phap/",
+    con: [
+      { nhan: "Màn hình LED hội trường", url: "/man-hinh-led-hoi-truong/" },
+      { nhan: "Màn hình LED phòng họp", url: "/man-hinh-led-phong-hop/" },
+      { nhan: "Màn hình LED trường học", url: "/giai-phap-man-hinh-led-truong-hoc/" },
+      { nhan: "Màn hình LED sân khấu", url: "/man-hinh-led-san-khau/" },
+      { nhan: "Màn hình LED sự kiện", url: "/man-hinh-led-su-kien/" },
+      { nhan: "Màn hình LED quảng cáo", url: "/man-hinh-led-quang-cao/" },
+      { nhan: "Màn hình LED karaoke, bar", url: "/man-hinh-led-karaoke-bar/" },
+      { nhan: "Đèn karaoke - KTV", url: "/den-karaoke-ktv/" },
+    ],
+  },
   { nhan: "Dự án", url: "/cong-trinh/" },
   {
     nhan: "Tài nguyên",

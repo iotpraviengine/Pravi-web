@@ -93,8 +93,8 @@ export const SanPham: CollectionConfig = {
       label: "Tình trạng kinh doanh",
       type: "select",
       required: true,
-      // Sườn (đề xuất, chờ chốt): chưa có sales xác nhận thì "chưa xác minh" — trang không hiện nhãn bán.
-      defaultValue: "chua-xac-minh",
+      // Sếp chốt 21/11: mọi sản phẩm đang bán (tạm bỏ bước xác minh tình trạng bán); trang chỉ hiện nhãn khi ngừng bán.
+      defaultValue: "con-ban",
       options: [
         { label: "Chưa xác minh", value: "chua-xac-minh" },
         { label: "Còn bán", value: "con-ban" },

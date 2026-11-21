@@ -186,6 +186,13 @@ const rmTheoNguon = new Map<string, string>();
 for (const q of rankMath?.quyTac ?? []) if (q.soSanh === "exact" && q.ma === 301) rmTheoNguon.set(khoaTra(`/${q.mau}`) ?? "", khoaDich(q.den));
 for (const q of rankMath?.quyTac ?? []) {
   if (q.soSanh !== "exact" || q.ma !== 301) {
+    // Quy tắc 410 "exact" cho URL đã quyết xóa hẳn (đợt dọn 1, 16/11: 6 bài khử khuẩn) — trùng với quyết định đã có, không
+    // phải việc cần xem tay (bản sao 21/11 có thêm các quy tắc id 394–399 này).
+    const kh = q.soSanh === "exact" && (q.ma === 410 || q.ma === 451) ? khoaTra(`/${q.mau}`) : null;
+    if (kh && bang.get(kh)?.phanLoai === "xoa-han") {
+      bang.get(kh)!.nguon.add(`rank-math:${q.id}`);
+      continue;
+    }
     const d = lay(`rank-math-quy-tac-${q.id}`, `rank-math:${q.id}`);
     d.nguon.add(`rank-math:${q.id}`);
     d.vanDe.push(`Quy tắc Rank Math theo mẫu (${q.soSanh} "${q.mau}", mã ${q.ma}) — cần xem tay`);

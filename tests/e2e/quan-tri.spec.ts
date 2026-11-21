@@ -84,12 +84,12 @@ test.describe("đường đi của biên tập viên", () => {
     expect(so.html).toMatch(/\d+ sản phẩm/);
   });
 
-  test("T110: ghi xác minh → hiện nhãn bán và dòng đối chiếu; sửa mã model → mất xác minh, nhãn ẩn", async () => {
+  test("T110: ghi xác minh; sửa mã model → mất xác minh (21/11: trang tạm không hiện nhãn bán, dòng đối chiếu, mã model)", async () => {
     const ngay = new Date().toISOString();
     expect((await bt("PATCH", `/san-pham/${idSp}`, { trangThai: "con-ban", xacMinh: { nguoi: "Lan", vaiTro: "sales", ngay, canCu: "Zalo 20/11" }, _status: "published" })).status).toBe(200);
     const t = await trang(`/${slug}/`);
-    expect(t.html).toContain("Đang kinh doanh");
-    expect(t.html).toContain("Đối chiếu · Cập nhật");
+    expect(t.html, "sếp chốt 21/11: tạm bỏ nhãn bán").not.toContain("Đang kinh doanh");
+    expect(t.html).not.toContain("Đối chiếu · Cập nhật");
     expect((await bt("PATCH", `/san-pham/${idSp}`, { ma: `THU2-${duoi}`, _status: "published" })).status).toBe(200);
     const doc = (await bt("GET", `/san-pham/${idSp}?depth=0`)).json;
     expect(doc.xacMinh?.ngay ?? null, "sửa phần đã xác minh → chờ xác minh lại").toBeNull();

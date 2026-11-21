@@ -843,6 +843,7 @@ export interface YeuCauBaoGia {
   soLuong?: number | null;
   moiTruong?: ('trong-nha' | 'ngoai-troi' | 'ban-ngoai-troi') | null;
   khuVuc?: string | null;
+  emailKhach?: string | null;
   thoiDiem: string;
   ipBam?: string | null;
   trangThai: 'moi' | 'da-goi' | 'dang-bao-gia' | 'xong' | 'rac';
@@ -1523,6 +1524,7 @@ export interface YeuCauBaoGiaSelect<T extends boolean = true> {
   soLuong?: T;
   moiTruong?: T;
   khuVuc?: T;
+  emailKhach?: T;
   thoiDiem?: T;
   ipBam?: T;
   trangThai?: T;

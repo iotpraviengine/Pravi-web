@@ -47,6 +47,7 @@ function noiDungThu(d: Record<string, unknown>) {
     `Mã yêu cầu: #${d.id}`,
     `Số điện thoại / Zalo: ${d.soDienThoai}`,
     ...(d.hoTen ? [`Họ tên: ${d.hoTen}`] : []),
+    ...(d.emailKhach ? [`Email: ${d.emailKhach}`] : []),
     ...(d.sanPham ? [`Model quan tâm: ${d.sanPham}${d.soLuong ? ` — số lượng ${d.soLuong}` : ""}`] : []),
     `Loại công trình: ${nhanLuaChon(d.loaiCongTrinh as string) ?? "—"}`,
     `Diện tích màn: ${d.dienTich ?? "—"} m²`,

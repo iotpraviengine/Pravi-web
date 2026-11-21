@@ -15,7 +15,9 @@ export const KHI_NAO_CAN = ["Càng sớm càng tốt", "Trong tháng này", "1�
 /** T113 (sườn: ô theo ngữ cảnh công trình). */
 export const MOI_TRUONG = ["Trong nhà", "Ngoài trời", "Bán ngoài trời"] as const;
 /** Giới hạn độ dài các ô chữ tự do (T113). */
-export const DO_DAI = { hoTen: 100, moTa: 2000, sanPham: 200, khuVuc: 100 } as const;
+export const DO_DAI = { hoTen: 100, moTa: 2000, sanPham: 200, khuVuc: 100, emailKhach: 200 } as const;
+/** Form báo giá kiểu luxwave.vn (21/11): email không bắt buộc. */
+export const LOI_EMAIL = "Email chưa đúng dạng, ví dụ ten@congty.vn";
 
 /**
  * Giá trị lưu trong DB của một lựa chọn: không dấu, chỉ [a-z0-9-] (Payload dùng giá trị select làm tên enum GraphQL —
@@ -69,6 +71,7 @@ export type DuLieuBaoGia = {
   soLuong: number | null;
   moiTruong: string | null;
   khuVuc: string | null;
+  emailKhach: string | null;
 };
 export type KetQuaKiem = { ok: true; duLieu: DuLieuBaoGia } | { ok: false; loi: Record<string, string> };
 
@@ -102,6 +105,8 @@ export function kiemBaoGia(nhap: Record<string, unknown>): KetQuaKiem {
   const moTa = chu("moTa");
   const sanPham = chu("sanPham");
   const khuVuc = chu("khuVuc");
+  const emailKhach = chu("emailKhach");
+  if (emailKhach && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailKhach)) loi.emailKhach = LOI_EMAIL;
   let soLuong: number | null = null;
   const slTho = nhap.soLuong === undefined || nhap.soLuong === null ? "" : String(nhap.soLuong).trim();
   if (slTho) {
@@ -109,5 +114,5 @@ export function kiemBaoGia(nhap: Record<string, unknown>): KetQuaKiem {
     else loi.soLuong = LOI_SO_LUONG;
   }
   if (Object.keys(loi).length) return { ok: false, loi };
-  return { ok: true, duLieu: { soDienThoai: so!, loaiCongTrinh: loai, dienTich: dt ?? null, khiNaoCan: khi, trangGui: trang, hoTen, moTa, sanPham, soLuong, moiTruong, khuVuc } };
+  return { ok: true, duLieu: { soDienThoai: so!, loaiCongTrinh: loai, dienTich: dt ?? null, khiNaoCan: khi, trangGui: trang, hoTen, moTa, sanPham, soLuong, moiTruong, khuVuc, emailKhach } };
 }

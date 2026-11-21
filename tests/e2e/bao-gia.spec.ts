@@ -484,7 +484,10 @@ test.describe("form báo giá", () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false, extraHTTPHeaders: { "x-forwarded-for": ipMoi() } });
     const page = await ctx.newPage();
     await page.goto(`${GOC}/lien-he/`);
+    // Form kiểu Luxwave (21/11): họ tên bắt buộc (trình duyệt tự kiểm khi tắt JS); thông tin dự án nằm trong nhóm gập.
+    await page.fill("#o-hoTen", "Anh Thử");
     await page.fill("#o-soDienThoai", "abc");
+    await page.locator("summary", { hasText: "Thông tin dự án" }).click();
     await page.fill("#o-dienTich", "1,2,3");
     await page.selectOption("#o-loaiCongTrinh", "Hội trường");
     const [r] = await Promise.all([page.waitForResponse((x) => x.url().endsWith("/api/bao-gia")), page.click('form[action="/api/bao-gia"] button[type=submit]')]);
@@ -501,7 +504,7 @@ test.describe("form báo giá", () => {
     await ctx.close();
   });
 
-  test("T113: /bao-gia/ theo ngữ cảnh — model điền sẵn, bắt buộc họ tên + mô tả, lưu đủ trường", async ({ browser }) => {
+  test("T113 + form kiểu Luxwave (21/11): model điền sẵn, bắt buộc họ tên + số điện thoại, mô tả và email không bắt buộc", async ({ browser }) => {
     const ctx = await browser.newContext({ extraHTTPHeaders: { "x-forwarded-for": ipMoi() } });
     const page = await ctx.newPage();
     await page.goto(`${GOC}/bao-gia/?sp=novastar-h5`);
@@ -509,7 +512,13 @@ test.describe("form báo giá", () => {
     await page.fill("#o-soDienThoai", so());
     await page.click('form[action="/api/bao-gia"] button[type=submit]');
     await expect(page.locator("#hoTen-loi")).toBeVisible();
-    await expect(page.locator("#moTa-loi")).toBeVisible();
+    await expect(page.locator("#moTa-loi"), "nhu cầu không bắt buộc").toHaveCount(0);
+    // Email sai dạng → báo lỗi; email đúng được lưu cùng yêu cầu.
+    await page.locator("summary", { hasText: "Thêm email" }).click();
+    await page.fill("#o-emailKhach", "khong-phai-email");
+    await page.click('form[action="/api/bao-gia"] button[type=submit]');
+    await expect(page.locator("#emailKhach-loi")).toBeVisible();
+    await page.fill("#o-emailKhach", "anh.thu@congty.vn");
     const sdt = so();
     await page.fill("#o-soDienThoai", sdt);
     await page.fill("#o-hoTen", "Anh Thử");
@@ -519,7 +528,7 @@ test.describe("form báo giá", () => {
     await expect(page.getByRole("status")).toContainText("Đã nhận");
     const r = await fetch(`${GOC}/api/yeu-cau-bao-gia?where[soDienThoai][equals]=${sdt}&depth=0`, { headers: { Authorization: `JWT ${qt.token}` } });
     const d = ((await r.json()) as { docs: Record<string, unknown>[] }).docs[0];
-    expect(d).toMatchObject({ hoTen: "Anh Thử", sanPham: "Novastar H5", soLuong: 4, moTa: "Cần 4 bộ cho hội trường.", trangGui: "/novastar-h5/" });
+    expect(d).toMatchObject({ hoTen: "Anh Thử", sanPham: "Novastar H5", soLuong: 4, moTa: "Cần 4 bộ cho hội trường.", emailKhach: "anh.thu@congty.vn", trangGui: "/novastar-h5/" });
     await ctx.close();
   });
 });

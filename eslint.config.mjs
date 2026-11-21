@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Dữ liệu nguồn (bản sao WordPress, khung Luxwave tham khảo…) — không phải mã của dự án.
+    "du-lieu/**",
   ]),
 ]);
 

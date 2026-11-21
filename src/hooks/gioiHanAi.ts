@@ -36,7 +36,7 @@ const rong = (v: unknown) => chuanHoa(v) === undefined;
 
 /** Trường chỉ người thật được đổi (so với bản gốc). `cachGo` mặc định "gop" nên so sau khi điền mặc định. */
 const TRUONG_KHOA = ["xacMinh", "trangThai", "thayThe", "kyThuatDuyet", "suonDaAp", "maSuon", "deNghiGo", "dichKhiGo", "cachGo"] as const;
-const macDinh = (k: string, v: unknown) => (k === "cachGo" ? (v ?? "gop") : k === "trangThai" ? (v ?? "chua-xac-minh") : v);
+const macDinh = (k: string, v: unknown) => (k === "cachGo" ? (v ?? "gop") : k === "trangThai" ? (v ?? "con-ban") : v);
 
 export const aiChiSoanNhap: CollectionBeforeOperationHook = ({ args, operation, req }) => {
   if (!laAiBienTap(req)) return args;

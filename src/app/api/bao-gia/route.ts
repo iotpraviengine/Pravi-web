@@ -20,7 +20,7 @@ import { giaTriLuaChon, kiemBaoGia } from "@/lib/kiemSoDienThoai";
  */
 const DA_NHAN = "Đã nhận. Kỹ thuật SKV sẽ gọi lại cho bạn.";
 const TOI_DA_BYTE = 8 * 1024;
-const TRUONG = ["soDienThoai", "loaiCongTrinh", "dienTich", "khiNaoCan", "trangGui", "website", "hoTen", "moTa", "sanPham", "soLuong", "moiTruong", "khuVuc"] as const;
+const TRUONG = ["soDienThoai", "loaiCongTrinh", "dienTich", "khiNaoCan", "trangGui", "website", "hoTen", "moTa", "sanPham", "soLuong", "moiTruong", "khuVuc", "emailKhach"] as const;
 
 async function hotline(): Promise<string> {
   try {

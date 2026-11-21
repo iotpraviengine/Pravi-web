@@ -64,6 +64,7 @@ export type PhanTrang = {
   moTa: string;
   jsonLdChu: string;
   jsonLdThuocTinh: { ten: string; giaTri: string }[];
+  thongSoChinh?: { ten: string; giaTri: string }[];
   chuChinh: string;
   nguon: string;
   thuocTinh: string;
@@ -106,9 +107,15 @@ export function tachTrang(html: string): PhanTrang {
   // khác), breadcrumb.
   for (const el of main.querySelectorAll('[aria-labelledby="lien-quan"], [aria-labelledby="thay-the"], [aria-labelledby="tai-ve"], nav, script')) el.remove();
   for (const el of main.querySelectorAll('[aria-labelledby="thong-so"] table')) el.remove();
+  // Ô "thông số chính" ở đầu trang (bố cục Luxwave, 21/11): kiểm cấu trúc riêng — mọi hàng phải là hàng đã đối chiếu.
+  const thongSoChinh = main.querySelectorAll("[data-thong-so-chinh] li").map((li) => ({
+    ten: li.querySelector('[data-k="ten"]')?.textContent ?? "",
+    giaTri: li.querySelector('[data-k="gia-tri"]')?.textContent ?? "",
+  }));
+  for (const el of main.querySelectorAll("[data-thong-so-chinh]")) el.remove();
   const nguon = main.querySelectorAll("[data-nguon]").map((e) => e.textContent).join(" ");
   for (const el of main.querySelectorAll("[data-nguon]")) el.remove();
-  return { tieuDe, moTa, jsonLdChu, jsonLdThuocTinh: thuocTinhLd, chuChinh: main.textContent, nguon, thuocTinh, bangThongSo, taiVe, coVan };
+  return { tieuDe, moTa, jsonLdChu, jsonLdThuocTinh: thuocTinhLd, chuChinh: main.textContent, nguon, thuocTinh, bangThongSo, thongSoChinh, taiVe, coVan };
 }
 
 const khoaHang = (ten: string, giaTri: string) => `${chuan(ten)} = ${chuan(giaTri)}`;
@@ -132,6 +139,7 @@ export function kiemTrang(sp: SpKiem, cam: string[], t: PhanTrang, hienThi: (h: 
     for (const k of daDoiChieu) if (!tren.has(k)) loi.push(`${sp.slug} · ${ten} thiếu hàng đã đối chiếu: ${k}`);
   };
   soSanh(t.bangThongSo, "bảng thông số");
+  for (const h of t.thongSoChinh ?? []) if (!daDoiChieu.has(khoaHang(h.ten, h.giaTri))) loi.push(`${sp.slug} · ô thông số chính có hàng chưa đối chiếu: ${khoaHang(h.ten, h.giaTri)}`);
   if (t.jsonLdThuocTinh.length || daDoiChieu.size) soSanh(t.jsonLdThuocTinh, "JSON-LD additionalProperty");
 
   const conLai = (sp.tenNguon ?? []).map(chuan).sort((a, b) => b.length - a.length).reduce((s, x) => (x ? s.split(x).join(" ") : s), chuan(t.nguon));

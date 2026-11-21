@@ -37,6 +37,7 @@ export const YeuCauBaoGia: CollectionConfig = {
     { name: "soLuong", label: "Số lượng", type: "number", min: 1, access: chiDoc },
     { name: "moiTruong", label: "Môi trường lắp", type: "select", options: MOI_TRUONG.map((v) => ({ label: v, value: giaTriLuaChon(v) })), access: chiDoc },
     { name: "khuVuc", label: "Khu vực (tỉnh, thành)", type: "text", access: chiDoc },
+    { name: "emailKhach", label: "Email của khách (không bắt buộc)", type: "text", access: chiDoc },
     { name: "thoiDiem", label: "Thời điểm", type: "date", required: true, index: true, admin: { date: { pickerAppearance: "dayAndTime" } }, access: chiDoc },
     { name: "ipBam", label: "IP (đã băm)", type: "text", admin: { hidden: true }, access: { ...chiDoc, read: ({ req }) => laQuanTri(req) } },
     {
@@ -82,7 +83,7 @@ export const YeuCauBaoGia: CollectionConfig = {
       handler: async (req) => {
         if (!laQuanTri(req)) throw new APIError("Chỉ quản trị viên được xuất danh sách báo giá.", 403, null, true);
         const r = await req.payload.find({ collection: "yeu-cau-bao-gia", limit: 0, pagination: false, depth: 0, sort: "-thoiDiem", overrideAccess: true, req });
-        const cot = ["thoiDiem", "soDienThoai", "hoTen", "loaiCongTrinh", "dienTich", "moiTruong", "khuVuc", "khiNaoCan", "sanPham", "soLuong", "moTa", "trangGui", "trangThai", "ghiChu"] as const;
+        const cot = ["thoiDiem", "soDienThoai", "hoTen", "loaiCongTrinh", "dienTich", "moiTruong", "khuVuc", "khiNaoCan", "sanPham", "soLuong", "emailKhach", "moTa", "trangGui", "trangThai", "ghiChu"] as const;
         // Chống chèn công thức (Codex P4-05): bỏ ký tự điều khiển (trừ xuống dòng), ô bắt đầu bằng = + - @ tab CR (kể cả
         // sau khoảng trắng) thì thêm dấu nháy để bảng tính coi là chữ.
         const o = (v: unknown) => {

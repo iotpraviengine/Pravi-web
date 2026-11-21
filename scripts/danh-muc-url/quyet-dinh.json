@@ -186,6 +186,30 @@
       "ten": "Danh mục rỗng 'Đèn chớp LED' → Đèn sân khấu",
       "trangThai": "da-duyet",
       "duyetNgay": "2026-11-21"
+    },
+    {
+      "tu": "man-hinh-led-cu",
+      "den": "/man-hinh-led/",
+      "lyDo": "gop",
+      "ten": "Danh mục 'Màn Hình Led Cũ' (không còn sản phẩm) → Màn hình LED — đã áp trên web thật 16/11 (Rank Math 425, dot1c)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-11-16"
+    },
+    {
+      "tu": "den-hieu-ung",
+      "den": "/den-san-khau/",
+      "lyDo": "gop",
+      "ten": "Danh mục 'Đèn Tạo Hiệu Ứng' → Đèn sân khấu — đã áp trên web thật 17/11 (Rank Math 427, đợt dọn 2)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-11-17"
+    },
+    {
+      "tu": "nhung-tinh-nang-kystar-ks9800-trong-he-thong-hien-thi-da-man-hinh",
+      "den": "/bo-xu-ly-hinh-anh-novastar/",
+      "lyDo": "gop",
+      "ten": "Bài Kystar KS9800 → Bộ xử lý hình ảnh NovaStar — đã áp trên web thật (Rank Math 424, bỏ Kystar)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-11-16"
     }
   ],
   "keNhiem": [

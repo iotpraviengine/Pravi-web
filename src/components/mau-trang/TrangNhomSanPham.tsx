@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
+import { docLienHe } from "@/lib/lienHe";
 import { absolute } from "@/lib/site";
 
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
@@ -33,6 +34,10 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
     laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang, ["nhomChinh.thuTu", "ten", "id"]),
   ]);
   const viTri = viTriNhom(cay, n.id);
+  const lh = await docLienHe();
+  // Luxwave "Nhóm khác": các nhóm cùng cấp (cùng nhóm cha) có sản phẩm — nhóm lá không có nhóm con thì vẫn chuyển nhanh được.
+  const cha = cay.theoId.get(n.id)?.cha ?? null;
+  const cungCap = cha === null ? [] : await Promise.all(cay.con(cha).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: c.id === n.id ? 1 : await demSanPham(payload, cay, c.id) })));
   // Trang hãng (nhóm loại "hãng", sườn: "Thương hiệu"): hồ sơ phân phối của thương hiệu cùng slug — chỉ hiện khi có giấy đã
   // xác minh và còn hiệu lực (T112). Đọc nội bộ (khách không đọc được hồ sơ qua API), hiện đúng phần được phép.
   const laHang = cay.theoId.get(n.id)?.loaiNhom === "hang";
@@ -81,8 +86,22 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
             <li aria-current="page">{n.ten}</li>
           </ol>
         </nav>
+        {/* Bố cục đầu trang nhóm theo luxwave.vn (sếp chốt 21/11): tên, mô tả, hàng nút báo giá · hotline · xem sản phẩm. */}
         <h1 className={s.tenSp}>{n.ten}</h1>
         {n.moTa ? <p className={s.moTaNhom}>{n.moTa}</p> : null}
+        <div className={s.nhomCta}>
+          <a className={s.spNutChinh} href={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`}>
+            Nhận báo giá <span aria-hidden="true">→</span>
+          </a>
+          <a className={s.spNutPhu} href={lh.tel}>
+            {lh.hotline}
+          </a>
+          {spR.tong ? (
+            <a className={s.nhomXem} href="#san-pham">
+              Xem sản phẩm ngay <span aria-hidden="true">↓</span>
+            </a>
+          ) : null}
+        </div>
         {con.length ? (
           <ul className={s.nhomCon} aria-label="Nhóm con">
             {con.map((c) => (
@@ -96,7 +115,45 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
         ) : null}
       </div>
 
-      <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Sản phẩm thuộc ${n.ten}`}>
+      {coGiay ? (
+        <section className={s.phanPhoi} aria-labelledby="phan-phoi">
+          <div>
+            <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
+              Phân phối chính hãng {th!.ten}
+            </h2>
+            <p style={{ margin: "8px 0 0" }}>
+              {[th!.hoSoPhanPhoi?.donViCap && `Cấp bởi ${th!.hoSoPhanPhoi.donViCap}`, th!.hoSoPhanPhoi?.phamVi, th!.hoSoPhanPhoi?.hieuLucDen && `hiệu lực đến ${ngayVN(th!.hoSoPhanPhoi.hieuLucDen)}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            {th!.hoSoPhanPhoi?.anhGiay?.length ? (
+              <div className={s.giayHang}>
+                {th!.hoSoPhanPhoi.anhGiay
+                  .filter((a) => a?.url)
+                  .map((a) => (
+                    <img key={a.url!} src={a.url!} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
+                  ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+      {cungCap.filter((c) => c.so > 0).length > 1 ? (
+        <nav className={s.nhomKhac} aria-label="Nhóm khác">
+          <span>Nhóm khác:</span>
+          <ul>
+            {cungCap
+              .filter((c) => c.so > 0)
+              .map((c) => (
+                <li key={c.id}>
+                  {c.id === n.id ? <span aria-current="page">{c.ten}</span> : <a href={duongDanChuan(c.slug)}>{c.ten}</a>}
+                </li>
+              ))}
+          </ul>
+        </nav>
+      ) : null}
+
+      <section id="san-pham" className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Sản phẩm thuộc ${n.ten}`}>
         <p className="muted small" style={{ marginBottom: 16 }}>
           {spR.tong ? `${dinhDangSo(spR.tong)} sản phẩm` : "Nhóm này chưa có sản phẩm đang bán."}
           {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
@@ -134,29 +191,6 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </nav>
         ) : null}
       </section>
-      {coGiay ? (
-        <section className={s.phanPhoi} aria-labelledby="phan-phoi">
-          <div>
-            <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
-              Phân phối chính hãng {th!.ten}
-            </h2>
-            <p style={{ margin: "8px 0 0" }}>
-              {[th!.hoSoPhanPhoi?.donViCap && `Cấp bởi ${th!.hoSoPhanPhoi.donViCap}`, th!.hoSoPhanPhoi?.phamVi, th!.hoSoPhanPhoi?.hieuLucDen && `hiệu lực đến ${ngayVN(th!.hoSoPhanPhoi.hieuLucDen)}`]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            {th!.hoSoPhanPhoi?.anhGiay?.length ? (
-              <div className={s.giayHang}>
-                {th!.hoSoPhanPhoi.anhGiay
-                  .filter((a) => a?.url)
-                  .map((a) => (
-                    <img key={a.url!} src={a.url!} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
-                  ))}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
       <KhoiChungToiLaAi />
       <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
       <NutBaoGia nguon={n.slug} loiMoi={`Cần tư vấn cấu hình và báo giá ${n.ten}? Gửi nhu cầu, kỹ thuật SKV gọi lại.`} />

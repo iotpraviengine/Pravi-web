@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import s from "./bao-gia.module.css";
 import { FormBaoGia } from "@/components/FormBaoGia";
 import { layPayload } from "@/components/mau-trang/chung";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -47,6 +48,7 @@ export default async function BaoGia({ searchParams }: Props) {
   const dichNguon = nguon ? hrefSong(`/${nguon.replace(/^\/+|\/+$/g, "")}/`, await dichDangSong(payload, [`/${nguon.replace(/^\/+|\/+$/g, "")}/`])) : null;
   const trangGui = model?.href ?? dichNguon ?? "/bao-gia/";
 
+  // Bố cục theo trang /quote của luxwave.vn (sếp chốt 21/11): một cột hẹp — nhãn, tiêu đề, form ngắn, liên hệ trực tiếp.
   return (
     <main className="container section-sm">
       <nav aria-label="Vị trí trang">
@@ -57,31 +59,39 @@ export default async function BaoGia({ searchParams }: Props) {
           <li aria-current="page">Nhận báo giá</li>
         </ol>
       </nav>
-      <h1 className="headline">Nhận báo giá</h1>
-      {model ? (
-        <p className="lead" style={{ marginTop: 12, maxWidth: 680 }}>
-          Báo giá cho <a href={model.href}>{model.ten}</a>. Gửi số điện thoại, kỹ thuật SKV gọi lại hỏi số lượng và báo giá.
-        </p>
-      ) : (
-        <p className="lead" style={{ marginTop: 12, maxWidth: 680 }}>
-          Gửi vài thông tin về công trình hoặc thiết bị cần mua. Kỹ thuật SKV gọi lại để hỏi thêm và báo giá.
-        </p>
-      )}
-      <div className="grid grid-2" style={{ marginTop: 32, alignItems: "start" }}>
-        <section aria-labelledby="gui-yeu-cau">
-          <h2 id="gui-yeu-cau" className="title">
-            Gửi yêu cầu
-          </h2>
+      <div className={s.cot}>
+        <p className={s.nhan}>Nhận báo giá</p>
+        <h1 className={s.tieuDe}>Vài thông tin, kỹ thuật SKV gọi lại.</h1>
+        {model ? (
+          <p className={s.dan}>
+            Báo giá cho <a href={model.href}>{model.ten}</a>. Form ngắn để SKV có đủ thông tin; chi tiết kỹ thuật, số lượng và lắp đặt sẽ được hỏi thêm khi gọi.
+          </p>
+        ) : (
+          <p className={s.dan}>Form ngắn để SKV có đủ thông tin. Chi tiết kỹ thuật được hỏi thêm qua điện thoại, nhanh và chính xác hơn form dài.</p>
+        )}
+
+        <section aria-label="Gửi yêu cầu" className={s.khoiForm}>
           <FormBaoGia trangGui={trangGui} hotline={lh.hotline} nguCanh={model ? { loai: "thiet-bi", model: model.ten } : { loai: "cong-trinh" }} />
         </section>
-        <section aria-labelledby="can-ngay" className="card">
-          <h2 id="can-ngay" className="title">
-            Cần trả lời ngay
+
+        <section aria-labelledby="can-ngay" className={s.lienHe}>
+          <p className={s.nhan}>Hoặc liên hệ trực tiếp</p>
+          <h2 id="can-ngay" className={s.tieuDeNho}>
+            Cần phản hồi ngay?
           </h2>
-          <p style={{ marginTop: 12 }}>
-            Gọi <a href={lh.tel}>{lh.hotline}</a> hoặc nhắn <a href={lh.zaloUrl}>Zalo</a>.
-          </p>
-          <p className="muted small" style={{ marginTop: 12 }}>
+          <div className={s.oLienHe}>
+            <a href={lh.tel}>
+              <span className={s.oNhan}>Hotline</span>
+              <span className={s.oGiaTri}>{lh.hotline}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href={lh.zaloUrl}>
+              <span className={s.oNhan}>Zalo</span>
+              <span className={s.oGiaTri}>Nhắn trực tiếp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p className="muted small" style={{ marginTop: 16 }}>
             Việc chung (hợp tác, hỗ trợ kỹ thuật, bảo hành) xem ở trang <Link href="/lien-he/">Liên hệ</Link>.
           </p>
         </section>

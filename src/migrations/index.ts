@@ -26,6 +26,7 @@ import * as migration_20261121_020438_menu_phuong_an_b from './20261121_020438_m
 import * as migration_20261121_022748_ra_soat_21_11 from './20261121_022748_ra_soat_21_11';
 import * as migration_20261121_023923_tim_kiem_san_pham from './20261121_023923_tim_kiem_san_pham';
 import * as migration_20261121_031645_ai_bien_tap from './20261121_031645_ai_bien_tap';
+import * as migration_20261121_040811_bao_gia_email_con_ban from './20261121_040811_bao_gia_email_con_ban';
 
 export const migrations = [
   {
@@ -166,6 +167,11 @@ export const migrations = [
   {
     up: migration_20261121_031645_ai_bien_tap.up,
     down: migration_20261121_031645_ai_bien_tap.down,
-    name: '20261121_031645_ai_bien_tap'
+    name: '20261121_031645_ai_bien_tap',
+  },
+  {
+    up: migration_20261121_040811_bao_gia_email_con_ban.up,
+    down: migration_20261121_040811_bao_gia_email_con_ban.down,
+    name: '20261121_040811_bao_gia_email_con_ban'
   },
 ];

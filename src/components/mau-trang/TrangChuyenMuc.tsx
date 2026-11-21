@@ -56,8 +56,12 @@ export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tie
             <li aria-current="page">{tieuDe}</li>
           </ol>
         </nav>
-        <h1 className={s.tenSp}>{tieuDe}</h1>
-        {moTa ? <p className={s.moTaNhom}>{moTa}</p> : null}
+        {/* Đầu trang danh sách tin theo luxwave.vn: nhãn mục, tiêu đề lớn, đoạn dẫn, căn giữa vùng hẹp. */}
+        <div className={s.dsTinDau}>
+          <p className={s.spMucTieuDe}>{chuyenMuc !== undefined && !laCap1 ? "Tin tức" : tieuDe}</p>
+          <h1 className={s.tenSp}>{tieuDe}</h1>
+          {moTa ? <p className={s.moTaNhom}>{moTa}</p> : null}
+        </div>
         {trang === 1 ? <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} /> : null}
       </div>
       <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Bài viết: ${tieuDe}`}>
@@ -65,7 +69,7 @@ export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tie
           {r.tong ? `${dinhDangSo(r.tong)} bài viết` : "Chưa có bài viết."}
           {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
         </p>
-        <div className={s.luoi}>
+        <div className={s.luoiBai}>
           {r.docs.map((x) => (
             <TheBaiViet key={x.id} bai={x} />
           ))}

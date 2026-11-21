@@ -96,7 +96,8 @@ test.describe("tài khoản AI biên tập", () => {
   test("không ghi phần xác minh (mục B): xác minh, tình trạng bán, duyệt văn, FAQ đã xác minh, thông số đã đối chiếu, kỹ thuật duyệt", async () => {
     const ngay = new Date().toISOString();
     expect((await ai("POST", "/san-pham?draft=true", spMoi({ xacMinh: { nguoi: "AI", vaiTro: "sales", ngay } }))).status).toBe(403);
-    expect((await ai("POST", "/san-pham?draft=true", spMoi({ trangThai: "con-ban" }))).status).toBe(403);
+    // "Còn bán" là mặc định từ 21/11 → AI không được đổi sang trạng thái khác (ví dụ ngừng bán).
+    expect((await ai("POST", "/san-pham?draft=true", spMoi({ trangThai: "ngung-ban" }))).status).toBe(403);
     expect((await ai("POST", "/san-pham?draft=true", spMoi({ hoiDap: [{ hoi: "Có bảo hành?", dap: "Có.", daXacMinh: true, nguoiXacMinh: "AI", ngayXacMinh: ngay }] }))).status).toBe(403);
     const coSo = await ai("POST", "/san-pham?draft=true", spMoi({ moTaNgan: "<p>Công suất 60 W.</p>" }));
     expect(coSo.status).toBe(201);
@@ -137,6 +138,6 @@ test.describe("tài khoản AI biên tập", () => {
     expect((await ai("PATCH", `/san-pham/${coSo.json.doc.id}?draft=true`, { canDuyetVan: null })).status).toBe(403);
     // Lượt 2: gửi trangThai null (tương đương mặc định) được nhận nhưng giá trị gốc được giữ nguyên.
     expect((await ai("PATCH", `/san-pham/${coSo.json.doc.id}?draft=true`, { trangThai: null })).status).toBe(200);
-    expect((await ai("GET", `/san-pham/${coSo.json.doc.id}?depth=0&draft=true`)).json.trangThai).toBe("chua-xac-minh");
+    expect((await ai("GET", `/san-pham/${coSo.json.doc.id}?depth=0&draft=true`)).json.trangThai).toBe("con-ban"); // mặc định từ 21/11
   });
 });

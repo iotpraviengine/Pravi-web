@@ -113,8 +113,10 @@ export async function nhapNhom(payload: Payload, wp: Wp, tk: ThongKe, ghiDe = fa
         if (!t.parent || !idTheoTerm.has(t.parent)) continue;
         data.cha = idTheoTerm.get(t.parent);
       }
-      // Đã có: chỉ gắn nhóm cha khi còn trống; nội dung nhóm là của biên tập (Codex P3-07).
-      const id = await luuCoUrl(payload, "nhom-san-pham", t.term_id, data, { ghiDe, tk, capNhat: (cu) => (lan === 2 && !cu.cha ? { cha: data.cha } : null) });
+      // Đã có: chỉ gắn nhóm cha khi còn trống; nội dung nhóm là của biên tập (Codex P3-07). Nhóm mà bước `suon` đã quyết nhóm
+      // cha (kể cả "không có cha", ví dụ nhóm ứng dụng dưới Giải pháp) thì không điền lại theo WordPress (lỗi thấy 21/11).
+      const suonQuyetCha = (cu: Record<string, unknown>) => Boolean(cu.suonDaAp && typeof cu.suonDaAp === "object" && "cha" in (cu.suonDaAp as object));
+      const id = await luuCoUrl(payload, "nhom-san-pham", t.term_id, data, { ghiDe, tk, capNhat: (cu) => (lan === 2 && !cu.cha && !suonQuyetCha(cu) ? { cha: data.cha } : null) });
       idTheoTerm.set(t.term_id, id);
       if (lan === 1) tk["nhom-san-pham"] = (tk["nhom-san-pham"] ?? 0) + 1;
     }
@@ -317,7 +319,7 @@ export async function nhapSanPham(payload: Payload, wp: Wp, tk: ThongKe, gioiHan
       ten: s.post_title.trim(),
       thuongHieu: hang,
       nhom,
-      trangThai: "chua-xac-minh", // sườn T112: chưa có sales xác nhận
+      trangThai: "con-ban", // sếp chốt 21/11: mọi sản phẩm đang bán (LED cũ, Kystar đã gỡ 301 ở đợt dọn 1)
       anh,
       moTaNgan: mt,
       noiDung: nd,

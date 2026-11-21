@@ -6,8 +6,9 @@ import type { CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { absolute } from "@/lib/site";
+import { taoSlug } from "@/lib/taoSlug";
 
-import { idsCua, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheBaiViet, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
@@ -56,7 +57,21 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const tep = ((tepR?.docs ?? []) as unknown as { id: number | string; ten: string; file?: { url?: string | null } | null }[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const sp = spR?.docs ?? [];
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
-  const noiDung = b.noiDung ? lamSachHtml(b.noiDung).html : "";
+  // Bài theo luxwave.vn (sếp chốt 21/11): mỗi H2 có neo để làm mục lục "Trên trang" ở cột phải (máy tính).
+  const mucLuc: { id: string; ten: string }[] = [];
+  const daDung = new Set<string>();
+  const noiDung = (b.noiDung ? lamSachHtml(b.noiDung).html : "").replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
+    const ten = ben.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
+    let id = taoSlug(ten) || `muc-${mucLuc.length + 1}`;
+    while (daDung.has(id)) id += "-2";
+    daDung.add(id);
+    if (ten) mucLuc.push({ id, ten });
+    const tt = (thuocTinh ?? "").replace(/\sid="[^"]*"/i, "");
+    return `<h2${tt} id="${id}">${ben}</h2>`;
+  });
+  const phutDoc = Math.max(1, Math.round(noiDung.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
+  const lienQuan = cm[0] ? await layBaiCongKhai({ and: [{ chuyenMuc: { in: [cm[0].id] } }, { id: { not_equals: b.id } }] }, 3) : null;
+  const tomTatSach = b.tomTat ? b.tomTat.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
   const url = absolute(duongDanChuan(b.slug));
 
   return (
@@ -79,74 +94,85 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
           },
         ]}
       />
-      <article className="container-narrow section-sm" style={{ paddingInline: 0 }}>
-        <nav aria-label="Vị trí trang">
-          <ol className="breadcrumb">
+      {/* Đầu bài nền tối theo luxwave.vn: nhãn loại · tiêu đề · đoạn dẫn · ngày, cập nhật, thời gian đọc, người viết. */}
+      <nav aria-label="Vị trí trang" className={s.baiViTri}>
+        <ol className="breadcrumb">
+          <li>
+            <Link href="/">Trang chủ</Link>
+          </li>
+          {cap1 ? null : (
             <li>
-              <Link href="/">Trang chủ</Link>
+              <Link href="/tin-tuc/">Tin tức</Link>
             </li>
-            {cap1 ? null : (
-              <li>
-                <Link href="/tin-tuc/">Tin tức</Link>
-              </li>
-            )}
-            {cm[0] ? (
-              <li>
-                <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
-              </li>
-            ) : null}
-          </ol>
-        </nav>
-        <h1 className={s.tenSp}>{b.tieuDe}</h1>
-        <p className="muted small" style={{ marginTop: 8 }}>
-          {b.ngayDang ? (
-            <>
-              Đăng ngày <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
-            </>
+          )}
+          {cm[0] ? (
+            <li>
+              <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
+            </li>
           ) : null}
-          {cm.length ? (
-            <>
-              {b.ngayDang ? " · " : ""}
-              {cm.map((c, i) => (
-                <span key={c.id}>
-                  {i ? ", " : ""}
-                  <a href={duongDanChuan(c.slug)}>{c.ten}</a>
-                </span>
-              ))}
-            </>
-          ) : null}
+        </ol>
+      </nav>
+      <article>
+      <header className={s.baiDau}>
+        <p className={s.baiNhan}>{NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? cm[0]?.ten ?? "Tin tức"}</p>
+        <h1 className={s.baiTieuDe}>{b.tieuDe}</h1>
+        {tomTatSach ? <p className={s.baiDan}>{tomTatSach}</p> : null}
+        <p className={s.baiMeta}>
+          {b.ngayDang ? <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time> : null}
+          {b.ngayCapNhatNoiDung ? <span>cập nhật {ngayVN(b.ngayCapNhatNoiDung)}</span> : null}
+          {noiDung ? <span>{phutDoc} phút đọc</span> : null}
+          {b.nguoiViet ? <span data-tac-gia="">Người viết: {b.nguoiViet}</span> : null}
+          {b.kyThuatDuyet ? <span>Kỹ thuật duyệt: {b.kyThuatDuyet}</span> : null}
         </p>
-        {b.nguoiViet || b.kyThuatDuyet || b.ngayCapNhatNoiDung ? (
-          // Sườn: "Người viết · Kỹ thuật duyệt · Cập nhật" — có dữ liệu mới hiện.
-          <p className="muted small" style={{ marginTop: 4 }} data-tac-gia="">
-            {[
-              b.nguoiViet && `Người viết: ${b.nguoiViet}`,
-              b.kyThuatDuyet && `Kỹ thuật duyệt: ${b.kyThuatDuyet}`,
-              b.ngayCapNhatNoiDung && `Cập nhật nội dung: ${ngayVN(b.ngayCapNhatNoiDung)}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-        ) : null}
-        {anh?.url ? (
-          <p style={{ marginTop: 24 }}>
-            <img src={anh.url} alt={anh.alt || ""} style={{ width: "100%", height: "auto", borderRadius: 12 }} decoding="async" />
-          </p>
-        ) : null}
-        {noiDung ? <div className="prose" data-van="noi-dung-bai" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+      </header>
 
-        {tep.length ? (
-          <section className={s.khoi} aria-labelledby="tep-dinh-kem">
-            <h2 id="tep-dinh-kem">Tài liệu tải về</h2>
-            <ul className={s.dsTaiLieu}>
-              {tep.map((t) => (
-                <li key={t.id}>
-                  <a href={t.file!.url!}>{t.ten} (PDF)</a>
+      <div className={s.baiKhung}>
+        <div className={s.baiThan}>
+          {anh?.url ? (
+            <p className={s.baiAnh}>
+              <img src={anh.url} alt={anh.alt || ""} decoding="async" />
+            </p>
+          ) : null}
+          {noiDung ? <div className="prose" data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+
+          {tep.length ? (
+            <section className={s.khoi} aria-labelledby="tep-dinh-kem">
+              <h2 id="tep-dinh-kem">Tài liệu tải về</h2>
+              <ul className={s.dsTaiLieu}>
+                {tep.map((t) => (
+                  <li key={t.id}>
+                    <a href={t.file!.url!}>{t.ten} (PDF)</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {cm.length > 1 ? (
+            <p className={s.baiChuyenMuc} aria-label="Chuyên mục">
+              {cm.map((c) => (
+                <a key={c.id} href={duongDanChuan(c.slug)}>
+                  {c.ten}
+                </a>
+              ))}
+            </p>
+          ) : null}
+          <p className={s.baiCta}>
+            Cần tư vấn cấu hình cho dự án? <a href={`/bao-gia/?nguon=${encodeURIComponent(b.slug)}`}>Nhận báo giá →</a>
+          </p>
+        </div>
+        {mucLuc.length > 1 ? (
+          <aside className={s.baiMucLuc} aria-label="Trên trang">
+            <p>Trên trang</p>
+            <ol>
+              {mucLuc.map((m) => (
+                <li key={m.id}>
+                  <a href={`#${m.id}`}>{m.ten}</a>
                 </li>
               ))}
-            </ul>
-          </section>
+            </ol>
+          </aside>
         ) : null}
+      </div>
       </article>
 
       {sp.length ? (
@@ -160,6 +186,17 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         </section>
       ) : null}
       <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
+      {lienQuan?.docs.length ? (
+        <section className={`${s.khoi} section-sm`} aria-labelledby="bai-lien-quan">
+          <p className={s.spMucTieuDe}>Đọc thêm</p>
+          <h2 id="bai-lien-quan">Bài liên quan</h2>
+          <div className={s.luoiBai}>
+            {lienQuan.docs.map((x) => (
+              <TheBaiViet key={x.id} bai={x} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

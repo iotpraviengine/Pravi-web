@@ -37,10 +37,8 @@ Ba quy tắc chung:
 5. **Xuất bản.** Trang có ngay địa chỉ `https://<tên miền>/<Đường dẫn>/`, hiện ở nhóm, menu, tìm kiếm (tìm kiếm
    cập nhật trong ≤ 1 phút). Mở nhanh: thanh bên, khối **Trang công khai → Mở trang /…/ ↗**.
 
-**Tình trạng kinh doanh (đã chốt 21/11):** mặc định "Chưa xác minh" — trang không hiện nhãn bán. Khi sales xác nhận: chọn "Còn
-bán" hoặc "Ngừng bán" (kèm **Sản phẩm thay thế**), rồi ghi nhóm **Xác minh** ở thanh bên (người, vai trò, ngày, căn cứ).
-Trang khi đó hiện nhãn và dòng "Đối chiếu · Cập nhật". Đổi mã model / tình trạng / model thay thế mà không ghi ngày mới →
-xác minh bị xóa, nhãn ẩn cho tới khi xác minh lại.
+**Tình trạng kinh doanh (sếp chốt 21/11):** mặc định **Còn bán**; trang sản phẩm tạm không hiện nhãn bán, dòng đối chiếu và
+mã model. Chỉ sản phẩm chọn **Ngừng bán** mới hiện "Đã ngừng kinh doanh" (kèm **Sản phẩm thay thế** nếu có).
 
 ![Sửa sản phẩm](anh-huong-dan/03-sua-san-pham.jpg)
 
@@ -100,8 +98,9 @@ tick **Văn chưa duyệt** rồi xuất bản. Còn số liệu thì hệ thố
 
 ![Yêu cầu báo giá](anh-huong-dan/04-yeu-cau-bao-gia.jpg)
 
-Khách gửi từ `/bao-gia/` (từ trang sản phẩm: điền sẵn model, hỏi số lượng; từ trang giải pháp, dịch vụ: hỏi diện tích, môi
-trường, khu vực, tiến độ) hoặc trang chủ, Liên hệ. Hệ thống lưu trước, báo khách "đã nhận", gửi email cho sales (lỗi thì tự
+Khách gửi từ `/bao-gia/` (form kiểu luxwave.vn: họ tên + số điện thoại bắt buộc; nhu cầu, "Thông tin dự án" — model + số
+lượng khi đi từ trang sản phẩm, hoặc loại công trình, diện tích, môi trường, khu vực, tiến độ — và email không bắt buộc)
+hoặc trang chủ, Liên hệ. Hệ thống lưu trước, báo khách "đã nhận", gửi email cho sales (lỗi thì tự
 gửi lại). **Khách hàng → Yêu cầu báo giá:** đổi **Trạng thái** Mới → Đã gọi → Đang báo giá → Xong (hoặc Rác nếu spam), ghi
 **Ghi chú xử lý**. Chỉ quản trị viên **Xuất CSV** (mỗi lần xuất có nhật ký).
 

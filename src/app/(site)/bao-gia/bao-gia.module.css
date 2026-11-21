@@ -1,0 +1,87 @@
+/* Trang /bao-gia/ theo bố cục /quote của luxwave.vn (sếp chốt 21/11) — màu, font SKV. */
+.cot {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-top: clamp(24px, 5vw, 64px);
+}
+.nhan {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+.tieuDe {
+  margin: 14px 0 0;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.dan {
+  margin: 20px 0 0;
+  max-width: 60ch;
+  font-size: var(--step-body);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.dan a {
+  color: var(--link);
+}
+.khoiForm {
+  margin-top: clamp(32px, 5vw, 48px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.lienHe {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.tieuDeNho {
+  margin: 10px 0 0;
+  font-size: var(--step-lead);
+  font-weight: 600;
+}
+.oLienHe {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (min-width: 600px) {
+  .oLienHe {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.oLienHe a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.oLienHe a:hover {
+  border-color: var(--text);
+}
+.oLienHe a > span:last-child {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  color: var(--text-2);
+}
+.oNhan {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.oGiaTri {
+  font-weight: 600;
+}

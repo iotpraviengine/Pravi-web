@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 
 import { chuanHoaSoDienThoai, docDienTich, KHI_NAO_CAN, LOAI_CONG_TRINH, LOI_DIEN_TICH, LOI_SO_DIEN_THOAI, MOI_TRUONG } from "@/lib/kiemSoDienThoai";
@@ -22,12 +23,13 @@ const TEN_O: Record<string, string> = {
   soLuong: "Số lượng",
   moiTruong: "Môi trường lắp",
   khuVuc: "Khu vực",
+  emailKhach: "Email",
 };
 
 /**
  * Ngữ cảnh trang /bao-gia/ (T113, sườn "một form, hai ngữ cảnh"): thiết bị → model + số lượng; công trình → loại, diện tích,
- * môi trường, khu vực, tiến độ. Có ngữ cảnh thì họ tên và mô tả bắt buộc (đề xuất của sườn, chờ chốt). Không có ngữ cảnh
- * (trang Liên hệ) thì form giữ nguyên như cũ.
+ * môi trường, khu vực, tiến độ. Bố cục theo form luxwave.vn (sếp chốt 21/11): họ tên + số điện thoại bắt buộc; nhu cầu,
+ * thông tin dự án và email không bắt buộc (gập lại). Trang Liên hệ dùng cùng form (không ngữ cảnh → nhóm công trình).
  */
 const khongTheoDoi = () => () => {};
 
@@ -49,8 +51,9 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
     const l: Record<string, string> = {};
     if (!chuanHoaSoDienThoai(duLieu.soDienThoai)) l.soDienThoai = LOI_SO_DIEN_THOAI;
     if (docDienTich(duLieu.dienTich) === undefined) l.dienTich = LOI_DIEN_TICH;
-    if (nguCanh && !(duLieu.hoTen ?? "").trim()) l.hoTen = "Nhập họ tên để kỹ thuật SKV xưng hô khi gọi lại.";
-    if (nguCanh && !(duLieu.moTa ?? "").trim()) l.moTa = "Mô tả ngắn nhu cầu (công trình ở đâu, cần gì).";
+    // Form kiểu luxwave.vn (sếp chốt 21/11): họ tên + số điện thoại bắt buộc; nhu cầu, thông tin dự án, email không bắt buộc.
+    if (!(duLieu.hoTen ?? "").trim()) l.hoTen = "Nhập họ tên để kỹ thuật SKV xưng hô khi gọi lại.";
+    if ((duLieu.emailKhach ?? "").trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(duLieu.emailKhach.trim())) l.emailKhach = "Email chưa đúng dạng, ví dụ ten@congty.vn";
     if ((duLieu.soLuong ?? "").trim() && !/^[0-9]{1,6}$/.test(duLieu.soLuong.trim())) l.soLuong = "Số lượng nhập số nguyên, ví dụ 4";
     setLoi(l);
     setLoiChung("");
@@ -89,6 +92,7 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
       </p>
     ) : null;
 
+  const moDuAn = nguCanh?.loai === "thiet-bi" || ["loaiCongTrinh", "dienTich", "khiNaoCan", "sanPham", "soLuong", "moiTruong", "khuVuc"].some((k) => loi[k]);
   return (
     <form className={s.form} id="nhan-bao-gia" method="post" action="/api/bao-gia" noValidate={coJs} onSubmit={gui}>
       {Object.keys(loi).length ? (
@@ -103,101 +107,111 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
           </ul>
         </div>
       ) : null}
+      <label className={s.nhan} htmlFor="o-hoTen">
+        Họ tên <span aria-hidden="true">*</span>
+      </label>
+      <input className={s.o} id="o-hoTen" name="hoTen" autoComplete="name" required maxLength={100} placeholder="Nguyễn Văn A" {...aria("hoTen")} />
+      {dongLoi("hoTen")}
       <label className={s.nhan} htmlFor="o-soDienThoai">
         Số điện thoại hoặc Zalo <span aria-hidden="true">*</span>
       </label>
       <input className={s.o} id="o-soDienThoai" name="soDienThoai" type="tel" inputMode="tel" autoComplete="tel" required placeholder="09xx xxx xxx" {...aria("soDienThoai")} />
+      <p className={s.goiY}>Kỹ thuật SKV gọi lại số này để hỏi thêm và báo giá.</p>
       {dongLoi("soDienThoai")}
-      {nguCanh ? (
-        <>
-          <label className={s.nhan} htmlFor="o-hoTen">
-            Họ tên <span aria-hidden="true">*</span>
-          </label>
-          <input className={s.o} id="o-hoTen" name="hoTen" autoComplete="name" required maxLength={100} {...aria("hoTen")} />
-          {dongLoi("hoTen")}
-        </>
-      ) : null}
-      {nguCanh?.loai === "thiet-bi" ? (
-        <div className={s.hai}>
-          <div>
-            <label className={s.nhan} htmlFor="o-sanPham">
-              Model
-            </label>
-            <input className={s.o} id="o-sanPham" name="sanPham" defaultValue={nguCanh.model} maxLength={200} {...aria("sanPham")} />
-            {dongLoi("sanPham")}
+      <label className={s.nhan} htmlFor="o-moTa">
+        Nhu cầu của bạn
+      </label>
+      <textarea className={s.o} id="o-moTa" name="moTa" rows={5} maxLength={2000} placeholder="Ví dụ: cần màn LED 4 × 3 m cho phòng họp, dự kiến lắp tháng 3…" {...aria("moTa")} />
+      <p className={s.goiY}>Càng cụ thể, kỹ thuật tư vấn càng nhanh. Viết ngắn cũng được, kỹ thuật sẽ hỏi thêm khi gọi.</p>
+      {dongLoi("moTa")}
+
+      <details className={s.thuGon} open={moDuAn}>
+        <summary>Thông tin dự án (không bắt buộc, giúp báo giá nhanh hơn)</summary>
+        <div className={s.thuGonThan}>
+          {nguCanh?.loai === "thiet-bi" ? (
+            <div className={s.hai}>
+              <div>
+                <label className={s.nhan} htmlFor="o-sanPham">
+                  Model
+                </label>
+                <input className={s.o} id="o-sanPham" name="sanPham" defaultValue={nguCanh.model} maxLength={200} {...aria("sanPham")} />
+                {dongLoi("sanPham")}
+              </div>
+              <div>
+                <label className={s.nhan} htmlFor="o-soLuong">
+                  Số lượng
+                </label>
+                <input className={s.o} id="o-soLuong" name="soLuong" inputMode="numeric" placeholder="Ví dụ 4" {...aria("soLuong")} />
+                {dongLoi("soLuong")}
+              </div>
+            </div>
+          ) : (
+            <div className={s.hai}>
+              <div>
+                <label className={s.nhan} htmlFor="o-loaiCongTrinh">
+                  Loại công trình
+                </label>
+                <select className={s.o} id="o-loaiCongTrinh" name="loaiCongTrinh" defaultValue="" {...aria("loaiCongTrinh")}>
+                  <option value="">Chọn…</option>
+                  {LOAI_CONG_TRINH.map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+                {dongLoi("loaiCongTrinh")}
+              </div>
+              <div>
+                <label className={s.nhan} htmlFor="o-dienTich">
+                  Diện tích màn, m²
+                </label>
+                <input className={s.o} id="o-dienTich" name="dienTich" inputMode="decimal" placeholder="Ví dụ 12" {...aria("dienTich")} />
+                {dongLoi("dienTich")}
+              </div>
+            </div>
+          )}
+          <div className={s.hai}>
+            <div>
+              <label className={s.nhan} htmlFor="o-moiTruong">
+                Môi trường lắp
+              </label>
+              <select className={s.o} id="o-moiTruong" name="moiTruong" defaultValue="" {...aria("moiTruong")}>
+                <option value="">Chọn…</option>
+                {MOI_TRUONG.map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+              {dongLoi("moiTruong")}
+            </div>
+            <div>
+              <label className={s.nhan} htmlFor="o-khuVuc">
+                Khu vực (tỉnh, thành)
+              </label>
+              <input className={s.o} id="o-khuVuc" name="khuVuc" maxLength={100} {...aria("khuVuc")} />
+              {dongLoi("khuVuc")}
+            </div>
           </div>
-          <div>
-            <label className={s.nhan} htmlFor="o-soLuong">
-              Số lượng
-            </label>
-            <input className={s.o} id="o-soLuong" name="soLuong" inputMode="numeric" placeholder="Ví dụ 4" {...aria("soLuong")} />
-            {dongLoi("soLuong")}
-          </div>
-        </div>
-      ) : null}
-      <div className={s.hai} style={nguCanh?.loai === "thiet-bi" ? { display: "none" } : undefined}>
-        <div>
-          <label className={s.nhan} htmlFor="o-loaiCongTrinh">
-            Loại công trình
+          <label className={s.nhan} htmlFor="o-khiNaoCan">
+            Khi nào cần
           </label>
-          <select className={s.o} id="o-loaiCongTrinh" name="loaiCongTrinh" defaultValue="" {...aria("loaiCongTrinh")}>
+          <select className={s.o} id="o-khiNaoCan" name="khiNaoCan" defaultValue="" {...aria("khiNaoCan")}>
             <option value="">Chọn…</option>
-            {LOAI_CONG_TRINH.map((v) => (
+            {KHI_NAO_CAN.map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
-          {dongLoi("loaiCongTrinh")}
+          {dongLoi("khiNaoCan")}
         </div>
-        <div>
-          <label className={s.nhan} htmlFor="o-dienTich">
-            Diện tích màn, m²
+      </details>
+      <details className={s.thuGon} open={Boolean(loi.emailKhach)}>
+        <summary>Thêm email (không bắt buộc)</summary>
+        <div className={s.thuGonThan}>
+          <label className={s.nhan} htmlFor="o-emailKhach">
+            Email
           </label>
-          <input className={s.o} id="o-dienTich" name="dienTich" inputMode="decimal" placeholder="Ví dụ 12" {...aria("dienTich")} />
-          {dongLoi("dienTich")}
+          <input className={s.o} id="o-emailKhach" name="emailKhach" type="email" autoComplete="email" maxLength={200} placeholder="ten@congty.vn" {...aria("emailKhach")} />
+          {dongLoi("emailKhach")}
         </div>
-      </div>
-      <label className={s.nhan} htmlFor="o-khiNaoCan">
-        Khi nào cần
-      </label>
-      <select className={s.o} id="o-khiNaoCan" name="khiNaoCan" defaultValue="" {...aria("khiNaoCan")}>
-        <option value="">Chọn…</option>
-        {KHI_NAO_CAN.map((v) => (
-          <option key={v}>{v}</option>
-        ))}
-      </select>
-      {dongLoi("khiNaoCan")}
-      {nguCanh?.loai === "cong-trinh" ? (
-        <div className={s.hai}>
-          <div>
-            <label className={s.nhan} htmlFor="o-moiTruong">
-              Môi trường lắp
-            </label>
-            <select className={s.o} id="o-moiTruong" name="moiTruong" defaultValue="" {...aria("moiTruong")}>
-              <option value="">Chọn…</option>
-              {MOI_TRUONG.map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-            {dongLoi("moiTruong")}
-          </div>
-          <div>
-            <label className={s.nhan} htmlFor="o-khuVuc">
-              Khu vực (tỉnh, thành)
-            </label>
-            <input className={s.o} id="o-khuVuc" name="khuVuc" maxLength={100} {...aria("khuVuc")} />
-            {dongLoi("khuVuc")}
-          </div>
-        </div>
-      ) : null}
-      {nguCanh ? (
-        <>
-          <label className={s.nhan} htmlFor="o-moTa">
-            Mô tả nhu cầu <span aria-hidden="true">*</span>
-          </label>
-          <textarea className={s.o} id="o-moTa" name="moTa" rows={4} required maxLength={2000} {...aria("moTa")} />
-          {dongLoi("moTa")}
-        </>
-      ) : null}
+      </details>
+
       <input type="hidden" name="trangGui" value={trangGui} />
       <div className="sr-only" aria-hidden="true">
         <label>
@@ -205,9 +219,12 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button className={`btn btn-primary ${s.gui}`} type="submit" disabled={dangGui}>
-        {dangGui ? "Đang gửi…" : "Nhận báo giá"}
+      <button className={s.guiLx} type="submit" disabled={dangGui}>
+        {dangGui ? "Đang gửi…" : "Gửi yêu cầu tư vấn"} <span aria-hidden="true">→</span>
       </button>
+      <p className={s.dongY}>
+        Gửi đồng nghĩa với việc bạn đồng ý SKV liên hệ qua thông tin đã cung cấp. <Link href="/chinh-sach-bao-mat-thong-tin/">Chính sách bảo mật thông tin</Link>.
+      </p>
       <p className={s.loi} role="alert" aria-live="assertive">
         {loiChung}
       </p>

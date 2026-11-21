@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
-import { daXacMinh, phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
+import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -11,12 +11,10 @@ import { CHUA_CO_TAI_LIEU, giaTriHienThi, seoCongKhaiSanPham, thongSoTheoNhom } 
 import { absolute } from "@/lib/site";
 import type { HangThongSo } from "@/lib/thongSoCongKhai";
 
-import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
-
-const TEN_VAI_TRO: Record<string, string> = { sales: "Sales", "ky-thuat": "Kỹ thuật", "dau-moi-hang": "Đầu mối hãng", khac: "Người xác nhận" };
 
 /**
  * Mẫu trang sản phẩm (T043) — hiến pháp II:
@@ -83,8 +81,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     : nhom[0]
       ? [{ ten: nhom[0].ten, href: duongDanChuan(nhom[0].slug) }]
       : [];
-  // Sườn T110/T112: nhãn bán và model thay thế chỉ hiện khi sales đã xác nhận; phân phối chính thức chỉ khi có giấy đã xác minh.
-  const xm = daXacMinh(sp);
+  // Sếp chốt 21/11: tạm bỏ nhãn tình trạng bán và mã model trên trang (mọi sản phẩm đang bán); chỉ hiện "Đã ngừng kinh
+  // doanh" cho sản phẩm ngừng bán. Phân phối chính thức vẫn chỉ hiện khi có giấy đã xác minh.
   const nhomHang = hang ? [...cay.theoId.values()].find((n) => n.loaiNhom === "hang" && (n.slug === hang.slug || n.slug.replace(/-mled$/, "") === hang.slug)) : undefined;
   const coPhanPhoi = hang ? phanPhoiHien(hang) : false;
   // Khung trang Sản phẩm, khối 10 "Dự án đã dùng" (sườn): công trình đã xuất bản có model này; đích là bài dự án gốc (khi
@@ -149,8 +147,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           </ol>
         </nav>
 
-        <div className={s.boCuc}>
-          <div>
+        {/* Bố cục theo trang sản phẩm luxwave.vn (sếp chốt 21/11): ảnh trái · thông tin + báo giá phải. Màu, font SKV. */}
+        <div className={s.spHero}>
+          <div className={s.spAnh}>
             <div className={s.anhChinh}>{chinh ? <img src={chinh.url!} alt={sp.ten} fetchPriority="high" decoding="async" /> : <span className={s.chuaCo}>Chưa có ảnh</span>}</div>
             {anh.length > 1 ? (
               <div className={s.dayAnh}>
@@ -163,65 +162,89 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
           </div>
 
-          <div>
-            <h1 className={s.tenSp}>{sp.ten}</h1>
-            {xm && sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
-            {xm && sp.trangThai === "con-ban" ? <p className={s.nhanBan}>Đang kinh doanh</p> : null}
-            <dl className={s.thongTin}>
-              {coHang ? (
-                <>
-                  <dt>Hãng</dt>
-                  <dd>{hang!.ten}</dd>
-                </>
-              ) : null}
-              {sp.ma ? (
-                <>
-                  <dt>Mã</dt>
-                  <dd>{sp.ma}</dd>
-                </>
-              ) : null}
-              {nhom.length ? (
-                <>
-                  <dt>Nhóm</dt>
-                  <dd>
-                    {nhom.map((n, i) => (
-                      <span key={n.slug}>
-                        {i ? ", " : ""}
-                        <a href={duongDanChuan(n.slug)}>{n.ten}</a>
-                      </span>
-                    ))}
-                  </dd>
-                </>
-              ) : null}
-            </dl>
-            {moTaNganSach ? <div className="prose" data-van="mo-ta-ngan" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
-            <div className="actions" style={{ marginTop: 28 }}>
-              {/* Sườn FR-018: nút báo giá mở /bao-gia/ điền sẵn model; gọi, Zalo vẫn ngay cạnh. */}
-              <a className="btn btn-primary" href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>
-                Nhận báo giá
+          <div className={s.spThongTin}>
+            <p className={s.spEyebrow}>
+              {coHang ? nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>{hang!.ten}</a> : <span>{hang!.ten}</span> : null}
+              {coHang && viTri.length ? <span aria-hidden="true"> · </span> : null}
+              {viTri.length ? <span className={s.spLoai}>{viTri[viTri.length - 1].ten}</span> : null}
+            </p>
+            <h1 className={s.spTen}>{sp.ten}</h1>
+            {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
+            {moTaNganSach ? <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
+
+            {congKhai.length ? (
+              <ul className={s.spThongSoChinh} aria-label="Thông số chính" data-thong-so-chinh="">
+                {congKhai.slice(0, 5).map((h, i) => (
+                  <li key={i}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m3 8.5 3 3 7-7" />
+                    </svg>
+                    <span className={s.spThongSoTen} data-k="ten">{h.ten}</span>
+                    <span className={s.spThongSoGiaTri} data-k="gia-tri">{giaTriHienThi(h)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            <p className={s.spGia}>
+              <strong>Giá:</strong> liên hệ để nhận báo giá theo cấu hình và số lượng.
+            </p>
+            <div className={s.spCta}>
+              {/* Sườn FR-018: nút báo giá mở /bao-gia/ điền sẵn model; Zalo ngay cạnh. */}
+              <a className={s.spNutChinh} href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>
+                Nhận báo giá <span aria-hidden="true">→</span>
               </a>
-              <a className="btn btn-secondary" href={lh.tel}>
-                Gọi {lh.hotline}
-              </a>
-              <a className="btn btn-secondary" href={lh.zaloUrl}>
-                Nhắn Zalo
+              <a className={s.spNutPhu} href={lh.zaloUrl}>
+                Zalo tư vấn
               </a>
             </div>
+            <p className={s.spHotline}>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5.6 9.3a11.7 11.7 0 0 0 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2.9.3 1.8.5 2.8.5.4 0 .8.3.8.8v2.7c0 .4-.4.8-.8.8A13.3 13.3 0 0 1 2.7 4.1c0-.4.4-.8.8-.8h2.7c.5 0 .8.4.8.8 0 1 .2 1.9.5 2.8.1.3 0 .6-.2.8z" />
+              </svg>
+              Hotline <a href={lh.tel}>{lh.hotline}</a>
+            </p>
+            {coPhanPhoi ? (
+              <p className={s.spTinCay}>
+                Phân phối chính hãng {hang!.ten}
+                {hang!.hoSoPhanPhoi?.phamVi ? ` · ${hang!.hoSoPhanPhoi.phamVi}` : ""}
+                {nhomHang ? <a href={duongDanChuan(nhomHang.slug)}> · Xem giấy chứng nhận</a> : null}
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
 
-      {coPhanPhoi ? (
-        <section className={s.phanPhoi} aria-label="Phân phối chính hãng">
-          <span>
-            <strong>Phân phối chính hãng {hang!.ten}</strong>
-            {hang!.hoSoPhanPhoi?.phamVi ? ` · ${hang!.hoSoPhanPhoi.phamVi}` : ""}
-          </span>
-          {nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>Xem giấy chứng nhận và các dòng {hang!.ten} →</a> : null}
-        </section>
-      ) : null}
+      {/* Mục neo như trang Luxwave — chỉ hiện các phần có nội dung. */}
+      <nav className={s.spMucLuc} aria-label="Mục lục sản phẩm">
+        <ul>
+          <li>
+            <a href="#thong-so">Thông số</a>
+          </li>
+          {noiDungSach ? (
+            <li>
+              <a href="#gioi-thieu">Giới thiệu</a>
+            </li>
+          ) : null}
+          {catalog.length ? (
+            <li>
+              <a href="#tai-ve">Tài liệu</a>
+            </li>
+          ) : null}
+          {duAn.length ? (
+            <li>
+              <a href="#du-an-da-dung">Dự án</a>
+            </li>
+          ) : null}
+          {lienQuanR?.docs.length ? (
+            <li>
+              <a href="#lien-quan">Liên quan</a>
+            </li>
+          ) : null}
+        </ul>
+      </nav>
 
-      {xm && sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
+      {sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
         <section className={s.khoi} aria-labelledby="thay-the">
           <h2 id="thay-the">Sản phẩm thay thế</h2>
           <div className={s.luoi}>
@@ -231,7 +254,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       <section className={s.khoiThongSo} aria-labelledby="thong-so">
-        <h2 id="thong-so">Thông số kỹ thuật</h2>
+        <p className={s.spMucTieuDe}>Thông số &amp; tài liệu</p>
+        <h2 id="thong-so">Thông số kỹ thuật {sp.ten}</h2>
         {congKhai.length ? (
           <>
             {thongSoTheoNhom(congKhai).map((g, i) => (
@@ -270,16 +294,11 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         ) : (
           <p className={s.chuaCo}>{CHUA_CO_TAI_LIEU}. Gọi {lh.hotline} để nhận thông số chính hãng.</p>
         )}
-        {xm ? (
-          <p className={s.doiChieu} data-doi-chieu="">
-            Đối chiếu · Cập nhật: mã model và tình trạng bán xác nhận ngày {ngayVN(sp.xacMinh!.ngay)}
-            {sp.xacMinh?.vaiTro ? ` (${TEN_VAI_TRO[sp.xacMinh.vaiTro] ?? sp.xacMinh.vaiTro}: ${sp.xacMinh.nguoi})` : ` (${sp.xacMinh?.nguoi})`}.
-          </p>
-        ) : null}
       </section>
 
       {noiDungSach ? (
-        <section className={s.khoi} aria-label="Giới thiệu sản phẩm">
+        <section className={s.khoi} id="gioi-thieu" aria-label="Giới thiệu sản phẩm">
+          <p className={s.spMucTieuDe}>Giới thiệu</p>
           <div className="prose container-narrow" data-van="noi-dung" style={{ paddingInline: 0 }} dangerouslySetInnerHTML={{ __html: noiDungSach }} />
         </section>
       ) : null}

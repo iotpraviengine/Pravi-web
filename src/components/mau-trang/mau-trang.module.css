@@ -441,3 +441,506 @@
   font-weight: 600;
   margin-right: 8px;
 }
+
+/* ============ Trang sản phẩm theo bố cục luxwave.vn (sếp chốt 21/11) — màu, font SKV ============ */
+.spHero {
+  display: grid;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-top: 16px;
+}
+@media (min-width: 960px) {
+  .spHero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .spAnh {
+    position: sticky;
+    top: calc(var(--nav-h) + 72px);
+  }
+}
+.spAnh .anhChinh {
+  border: 1px solid var(--line);
+  min-height: clamp(240px, 32vw, 460px);
+}
+.spEyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.spEyebrow a,
+.spEyebrow > span:first-child {
+  color: var(--link);
+  text-decoration: none;
+}
+.spEyebrow a:hover {
+  text-decoration: underline;
+}
+.spLoai {
+  color: var(--text-2);
+}
+.spTen {
+  margin: 12px 0 0;
+  font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.spTagline {
+  margin-top: 12px;
+  font-size: var(--step-body);
+  line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 62ch;
+}
+.spTagline p {
+  margin: 0 0 8px;
+}
+.spThongSoChinh {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+.spThongSoChinh li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--step-small);
+}
+.spThongSoChinh li:first-child {
+  border-top: 0;
+}
+.spThongSoChinh svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #34c759;
+  stroke-width: 2;
+  align-self: center;
+}
+.spThongSoTen {
+  color: var(--text-2);
+}
+.spThongSoGiaTri {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.spGia {
+  margin: 20px 0 0;
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+.spGia strong {
+  color: var(--text);
+}
+.spCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.spNutChinh,
+.spNutPhu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-weight: 600;
+  text-decoration: none;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--dur-fast);
+}
+.spNutChinh {
+  flex: 1 1 220px;
+  background: var(--accent);
+  color: #fff;
+}
+.spNutChinh:hover {
+  background: var(--accent-hover);
+}
+.spNutPhu {
+  flex: 0 1 auto;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.spNutPhu:hover {
+  border-color: var(--text);
+}
+.spHotline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+.spHotline svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.spHotline a {
+  color: var(--text);
+  font-weight: 600;
+}
+.spTinCay {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+.spTinCay a {
+  color: var(--link);
+}
+.spMucLuc {
+  margin-top: clamp(32px, 5vw, 56px);
+  border-block: 1px solid var(--line);
+  overflow-x: auto;
+}
+.spMucLuc ul {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+.spMucLuc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  white-space: nowrap;
+  color: var(--text-soft);
+  text-decoration: none;
+  font-weight: 500;
+}
+.spMucLuc a:hover {
+  color: var(--text);
+  background: var(--bg-alt);
+}
+.spMucTieuDe {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+/* Trang nhóm theo luxwave.vn: hàng nút + "Nhóm khác". */
+.nhomCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.nhomCta .spNutChinh {
+  flex: 0 1 auto;
+}
+.nhomXem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 8px;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+.nhomXem:hover {
+  color: var(--text);
+}
+.nhomKhac {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(24px, 4vw, 40px);
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  overflow-x: auto;
+}
+.nhomKhac > span {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.nhomKhac ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nhomKhac a,
+.nhomKhac span[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--text);
+  text-decoration: none;
+}
+.nhomKhac a:hover {
+  border-color: var(--text);
+}
+.nhomKhac span[aria-current] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Danh sách tin + thẻ bài theo luxwave.vn. */
+.dsTinDau {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 64px) clamp(16px, 3vw, 32px);
+}
+.luoiBai {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 700px) {
+  .luoiBai {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .luoiBai {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.theBai {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.theBai:hover,
+.theBai:focus-visible {
+  border-color: var(--text-2);
+}
+.theBai:hover h2,
+.theBai:focus-visible h2 {
+  text-decoration: underline;
+}
+.theBaiAnh {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--card);
+  overflow: hidden;
+}
+.theBaiAnh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.theBaiNhan {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.theBaiThan {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+.theBaiThan h2 {
+  margin: 0;
+  font-size: var(--step-body);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.theBaiTomTat {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--step-small);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.theBaiChan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--step-small);
+  color: var(--text-2);
+}
+.theBaiDoc {
+  color: var(--link);
+  font-weight: 600;
+}
+
+/* Trang bài viết theo luxwave.vn: đầu bài nền tối tràn khung, thân + mục lục "Trên trang" (máy tính). */
+.baiViTri {
+  padding-top: clamp(16px, 3vw, 24px);
+}
+.baiDau {
+  margin-top: 16px;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(40px, 7vw, 96px) max(var(--gutter), calc(50vw - var(--container) / 2));
+  background:
+    radial-gradient(120% 140% at 100% 100%, rgba(200, 50, 26, 0.28), transparent 55%),
+    linear-gradient(135deg, #0b0f17 0%, #161a22 60%, #1d1d1f 100%);
+  color: #fff;
+}
+.baiNhan {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+.baiTieuDe {
+  max-width: 22ch;
+  margin: 16px 0 0;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.baiDan {
+  max-width: 62ch;
+  margin: 20px 0 0;
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  text-wrap: pretty;
+}
+.baiMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 24px 0 0;
+  font-size: var(--step-small);
+  color: rgba(255, 255, 255, 0.72);
+}
+.baiKhung {
+  display: grid;
+  gap: clamp(24px, 5vw, 64px);
+  padding-top: clamp(32px, 5vw, 64px);
+}
+@media (min-width: 1040px) {
+  .baiKhung {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+}
+.baiThan {
+  min-width: 0;
+  max-width: 760px;
+}
+.baiAnh {
+  margin: 0 0 28px;
+}
+.baiAnh img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+.baiThan :global(.prose) h2 {
+  scroll-margin-top: calc(var(--nav-h) + var(--localnav-h) + 16px);
+}
+.baiMucLuc {
+  display: none;
+}
+@media (min-width: 1040px) {
+  .baiMucLuc {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--localnav-h) + 24px);
+    align-self: start;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+  }
+}
+.baiMucLuc > p {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.baiMucLuc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.baiMucLuc a {
+  display: block;
+  padding: 8px 0 8px 16px;
+  font-size: var(--step-small);
+  line-height: 1.4;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.baiMucLuc a:hover {
+  color: var(--text);
+}
+.baiChuyenMuc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 32px 0 0;
+}
+.baiChuyenMuc a {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step-small);
+  color: var(--text-soft);
+  text-decoration: none;
+}
+.baiCta {
+  margin: 32px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+.baiCta a {
+  color: var(--link);
+  font-weight: 600;
+}

@@ -53,7 +53,11 @@ export function TheSanPham({ sp }: { sp: TheSp }) {
 
 /* ---------- Bài viết, phân trang (Phase 5) ---------- */
 
-export type TheBai = { id: number | string; tieuDe: string; slug: string; ngayDang?: string | null; tomTat?: string | null; anhDaiDien?: unknown };
+export type TheBai = { id: number | string; tieuDe: string; slug: string; ngayDang?: string | null; tomTat?: string | null; anhDaiDien?: unknown; loaiBai?: string | null };
+
+/** Nhãn loại bài trên thẻ (kiểu luxwave.vn: "TIN TỨC", "KIẾN THỨC LED"…). */
+export const NHAN_LOAI_BAI: Record<string, string> = { "tin-tuc": "Tin tức", "doi-ngoai": "Tin đối ngoại", "su-kien": "Sự kiện", "noi-bo": "Hoạt động doanh nghiệp", "kien-thuc": "Kiến thức", "so-sanh": "So sánh", "du-an": "Dự án" };
+const boThe = (v: string) => v.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 
 /** Ngày dạng 20/11/2026 (múi giờ Việt Nam) — cùng một chuỗi ở máy chủ và mọi máy khách. */
 export function ngayVN(iso?: string | null): string {
@@ -73,24 +77,31 @@ export async function layBaiCongKhai(where: Record<string, unknown>, limit: numb
     sort: ["-ngayDang", "-id"],
     depth: 1,
     overrideAccess: false,
-    select: { tieuDe: true, slug: true, ngayDang: true, tomTat: true, anhDaiDien: true },
+    select: { tieuDe: true, slug: true, ngayDang: true, tomTat: true, anhDaiDien: true, loaiBai: true },
   });
   return { docs: r.docs as unknown as TheBai[], tong: r.totalDocs };
 }
 
 export function TheBaiViet({ bai }: { bai: TheBai }) {
   const anh = bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null;
+  const tomTat = bai.tomTat ? boThe(bai.tomTat) : "";
+  // Thẻ bài theo luxwave.vn (sếp chốt 21/11): ảnh + nhãn loại, tiêu đề, tóm tắt 3 dòng, ngày, "Đọc tiếp".
   return (
-    <a className={s.the} href={duongDanChuan(bai.slug)}>
-      <span className={s.theAnh}>{anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}</span>
-      <span className={s.theThan}>
+    <a className={s.theBai} href={duongDanChuan(bai.slug)}>
+      <span className={s.theBaiAnh}>
+        {anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}
+        <span className={s.theBaiNhan}>{NHAN_LOAI_BAI[bai.loaiBai ?? "tin-tuc"] ?? "Tin tức"}</span>
+      </span>
+      <span className={s.theBaiThan}>
         {/* Thẻ nằm ngay dưới h1 của trang danh sách → h2 (Codex P5-10). */}
         <h2>{bai.tieuDe}</h2>
-        {bai.ngayDang ? (
-          <p className={s.theHang}>
-            <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time>
-          </p>
-        ) : null}
+        {tomTat ? <span className={s.theBaiTomTat}>{tomTat}</span> : null}
+        <span className={s.theBaiChan}>
+          {bai.ngayDang ? <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time> : <span />}
+          <span className={s.theBaiDoc}>
+            Đọc tiếp <span aria-hidden="true">→</span>
+          </span>
+        </span>
       </span>
     </a>
   );

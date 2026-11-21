@@ -115,7 +115,8 @@ test("trang tổng mục liệt kê trang con: Giải pháp, Thương hiệu, D�
     await page.goto(u);
     return page.locator("section[aria-labelledby='trong-muc'] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   };
-  expect(await con("/giai-phap/")).toContain("/man-hinh-led-phong-hop/");
+  // Sếp chốt 21/11: Hội trường, Phòng họp, Trường học lên trước.
+  expect((await con("/giai-phap/")).slice(0, 3)).toEqual(["/man-hinh-led-hoi-truong/", "/man-hinh-led-phong-hop/", "/giai-phap-man-hinh-led-truong-hoc/"]);
   expect(await con("/thuong-hieu/")).toContain("/novastar/");
   expect(await con("/dich-vu/")).toEqual(["/lap-dat-man-hinh-led/", "/lap-dat-den-san-khau/", "/sua-chua-man-hinh-led/", "/cho-thue-man-hinh-led/"]);
   expect(await con("/tai-nguyen/")).toContain("/download-3/");
@@ -215,10 +216,11 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
   test("S-09, S-10, S-11: nhóm mới có mô tả; /bao-gia/?… noindex; nút báo giá theo ngữ cảnh", async ({ page }) => {
     await page.goto("/switcher/");
     await expect(page.locator("meta[name='description']")).toHaveAttribute("content", /Switcher/);
-    await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveAttribute("href", "/bao-gia/?nguon=switcher");
+    // Trang nhóm có nút báo giá ở đầu trang (bố cục Luxwave) và cuối trang — cả hai cùng ngữ cảnh.
+    for (const lk of await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).all()) await expect(lk).toHaveAttribute("href", "/bao-gia/?nguon=switcher");
     await page.goto("/lap-dat-man-hinh-led/");
     await expect(page.locator("nav[aria-label='Vị trí trang'] li").nth(1)).toHaveText("Dịch vụ");
-    await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).click();
+    await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).last().click();
     await expect(page).toHaveURL(/\/bao-gia\/\?nguon=lap-dat-man-hinh-led$/);
     await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
     await expect(page.locator("input[name='trangGui']")).toHaveValue("/lap-dat-man-hinh-led/");
