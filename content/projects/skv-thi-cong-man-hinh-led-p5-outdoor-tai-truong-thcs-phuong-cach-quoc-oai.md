@@ -70,7 +70,7 @@ Do đó, khách hàng quan tâm và có **nhu cầu lắp đặt màn hình led*
 
 - Trụ sở: Số 2, ngách 20, ngõ 77 Phố Lụa, Tổ Dân Phố Hồng Phong, P.Vạn Phúc, Q.Hà Đông, Tp.Hà Nội.
 - VPGD: Phố Biển 16-08 và Phố Biển 16-10 dự án Vinhome Ocean Park 3, Nghĩa Trụ, Hưng Yên.
-- Email: ceo@skv.lighting
+- Email: info@skv.lighting
 - Hotline: 0968.240.789
 - Fanpage: https://www.facebook.com/skvlighting
 - Youtube: https://www.youtube.com/@skvlighting

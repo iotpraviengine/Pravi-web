@@ -49,7 +49,7 @@ export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false, tieuDe = "HÃ
   if (!ds.length) return null;
   if (gon)
     return (
-      <section className={s.oHang} aria-labelledby="hang-trong-nhom">
+      <section className={`${s.oHang} theme-dark`} aria-labelledby="hang-trong-nhom">
         <h2 id="hang-trong-nhom" className={s.tieuDeO}>
           {tieuDe}
         </h2>
@@ -86,7 +86,7 @@ export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false, tieuDe = "HÃ
               <span className={s.demHang}>{dinhDangSo(dem.get(Number(h.id)) ?? 0)} sáº£n pháº©m</span>
             </>
           );
-          return <li key={h.id}>{href ? <a href={href}>{noi}</a> : <span>{noi}</span>}</li>;
+          return <li key={h.id}>{href ? <a href={href} className="theme-dark">{noi}</a> : <span className="theme-dark">{noi}</span>}</li>;
         })}
       </ul>
     </section>

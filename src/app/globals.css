@@ -72,6 +72,7 @@
   --dot: #6e6e73;
   --dot-hover: #a1a1a6;
   --dot-fill: #f5f5f7;
+  --bong-noi: 0 16px 40px rgba(0, 0, 0, 0.5);
 
   color-scheme: dark;
 }
@@ -89,7 +90,11 @@
   --text-2: #6e6e73;
   --text-3: #6e6e73;
   --line: #d2d2d7;
-  --link: #c8321a;
+  --link: #c8321a; /* 5,3:1 trên trắng */
+  /* Trang con nền sáng (21/11): dải nền khối, viền ô nhập ≥ 3:1 trên trắng (#86868b = 3,6:1), bóng bảng nổi nhẹ. */
+  --dai-nen: #f5f5f7;
+  --line-control: #86868b;
+  --bong-noi: 0 12px 32px rgba(0, 0, 0, 0.12);
 
   --glass: rgba(250, 250, 252, 0.82);
   --glass-line: rgba(0, 0, 0, 0.1);

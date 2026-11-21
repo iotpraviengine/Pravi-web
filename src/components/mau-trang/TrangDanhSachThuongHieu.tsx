@@ -128,7 +128,8 @@ function TheHang({ h, lon = false }: { h: Hang & { so: number; mo: string; href:
       </span>
     </>
   );
-  const lop = lon ? s.theHangLon : s.theHangNho;
+  // Logo hãng là bản cho nền tối (chữ trắng) → thẻ hãng giữ nền tối trên trang con nền sáng (rà /impeccable 21/11).
+  const lop = `${lon ? s.theHangLon : s.theHangNho} theme-dark`;
   return h.href ? (
     <a className={lop} href={h.href}>
       {noi}

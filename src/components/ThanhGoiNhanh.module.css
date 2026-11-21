@@ -12,8 +12,8 @@
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    background: rgba(0, 0, 0, 0.9);
-    border-top: 1px solid var(--line, #333);
+    /* Nền đặc một bậc tông, không kính mờ, không đường kẻ (taste: một thanh mờ duy nhất là đầu trang). */
+    background: var(--bg-alt);
     transition-property: transform, opacity;
     transition-duration: 200ms;
     transition-timing-function: ease-out;

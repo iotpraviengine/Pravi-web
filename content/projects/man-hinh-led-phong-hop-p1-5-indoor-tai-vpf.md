@@ -85,7 +85,7 @@ Do đó, khách hàng quan tâm và có nhu cầu lắp đặt màn hình led tr
 
 - Công ty CP PT ĐT TM & DV Hồ Gia (SKV Lighting)
 - VPGD: Phố Biển 16-08 và Phố Biển 16-10 dự án Vinhome Ocean Park 3, Nghĩa Trụ, Hưng Yên.
-- Email: ceo@skv.lighting
+- Email: info@skv.lighting
 - Hotline: 0968.240.789
 - Fanpage: https://www.facebook.com/skvlighting
 - Youtube: https://www.youtube.com/@skvlighting

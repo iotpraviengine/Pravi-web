@@ -309,7 +309,13 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
           </>
         ) : (
-          <p className={s.chuaCo}>{CHUA_CO_TAI_LIEU}. Gọi {lh.hotline} để nhận thông số chính hãng.</p>
+          // Rà /impeccable 21/11: trạng thái trống là một ô gọn có nút gọi, không còn dòng chữ 14 px giữa dải nền rộng.
+          <div className={s.chuaCoTL}>
+            <p>{CHUA_CO_TAI_LIEU}. Gọi {lh.hotline} để nhận thông số chính hãng.</p>
+            <a className={s.spNutPhu} href={lh.tel}>
+              Gọi {lh.hotline}
+            </a>
+          </div>
         )}
       </section>
 

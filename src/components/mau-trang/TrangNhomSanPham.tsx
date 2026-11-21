@@ -135,7 +135,7 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
         </div>
         </div>
         {laHang ? (
-          <div className={s.oLogo}>
+          <div className={`${s.oLogo} theme-dark`}>
             {logo ? <img src={logo} alt={`Logo ${n.ten}`} decoding="async" /> : <span className={s.tenHangChu}>{n.ten}</span>}
             <p className={s.soLieuHang}>
               {dinhDangSo(spR.tong)} sản phẩm{con.length ? ` · ${dinhDangSo(con.length)} dòng` : ""}

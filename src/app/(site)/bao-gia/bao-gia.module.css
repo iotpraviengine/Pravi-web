@@ -13,7 +13,9 @@
   color: var(--link);
 }
 .tieuDe {
-  margin: 14px 0 0;
+  /* 21/11: bỏ nhãn nhỏ "Nhận báo giá" phía trên (vị trí trang đã nói); tiêu đề và dòng dẫn căn giữa như các trang con. */
+  margin: 0;
+  text-align: center;
   font-size: var(--h1-trang); /* Fable U-05 */
   line-height: 1.1;
   font-weight: 600;
@@ -21,7 +23,8 @@
   text-wrap: balance;
 }
 .dan {
-  margin: 20px 0 0;
+  margin: 20px auto 0;
+  text-align: center;
   max-width: 60ch;
   font-size: var(--step-body);
   line-height: 1.6;
@@ -41,7 +44,7 @@
   border-top: 1px solid var(--line);
 }
 .tieuDeNho {
-  margin: 10px 0 0;
+  margin: 0;
   font-size: var(--step-lead);
   font-weight: 600;
 }

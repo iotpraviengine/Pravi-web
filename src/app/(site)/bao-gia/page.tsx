@@ -60,7 +60,6 @@ export default async function BaoGia({ searchParams }: Props) {
         </ol>
       </nav>
       <div className={s.cot}>
-        <p className={s.nhan}>Nhận báo giá</p>
         <h1 className={s.tieuDe}>Vài thông tin, kỹ thuật SKV gọi lại.</h1>
         {model ? (
           <p className={s.dan}>
@@ -75,9 +74,8 @@ export default async function BaoGia({ searchParams }: Props) {
         </section>
 
         <section aria-labelledby="can-ngay" className={s.lienHe}>
-          <p className={s.nhan}>Hoặc liên hệ trực tiếp</p>
           <h2 id="can-ngay" className={s.tieuDeNho}>
-            Cần phản hồi ngay?
+            Cần phản hồi ngay? Liên hệ trực tiếp
           </h2>
           <div className={s.oLienHe}>
             <a href={lh.tel}>

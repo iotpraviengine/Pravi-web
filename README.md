@@ -49,7 +49,7 @@ Git đã được khởi tạo sẵn và có commit đầu tiên.
 | Biến | Giá trị |
 | --- | --- |
 | `RESEND_API_KEY` | API key lấy tại https://resend.com/api-keys (bắt buộc để form liên hệ gửi email) |
-| `CONTACT_TO_EMAIL` | `ceo@skv.lighting` (hoặc nhiều email, cách nhau dấu phẩy) |
+| `CONTACT_TO_EMAIL` | `info@skv.lighting` (hoặc nhiều email, cách nhau dấu phẩy) |
 | `CONTACT_FROM_EMAIL` | Tạm để `SKV Website <onboarding@resend.dev>` |
 | `NEXT_PUBLIC_SITE_URL` | Khi chạy thử: địa chỉ `https://….vercel.app` Vercel cấp. Khi chính thức: `https://skv.lighting` |
 
@@ -59,7 +59,7 @@ Từ đó, mỗi lần `git push` lên nhánh `main`, Vercel tự động cập 
 
 ### Lưu ý về email (Resend)
 
-- Khi chưa xác minh tên miền, Resend chỉ gửi được tới **email đã đăng ký tài khoản Resend**. Nên đăng ký Resend bằng `ceo@skv.lighting`, hoặc
+- Khi chưa xác minh tên miền, Resend chỉ gửi được tới **email đã đăng ký tài khoản Resend**. Nên đăng ký Resend bằng `info@skv.lighting`, hoặc
 - Xác minh tên miền `skv.lighting` trong Resend (**Domains → Add domain**, thêm các bản ghi DNS được hướng dẫn), rồi đổi `CONTACT_FROM_EMAIL` thành ví dụ `SKV Website <website@skv.lighting>`.
 - Nếu thiếu `RESEND_API_KEY`, form vẫn hiển thị nhưng báo lỗi và gợi ý khách gọi hotline.
 

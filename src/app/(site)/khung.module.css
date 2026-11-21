@@ -8,7 +8,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 8px max(var(--gutter, 16px), calc((100% - var(--container, 1180px)) / 2));
-  background: rgba(10, 12, 15, 0.8);
+  background: var(--glass);
   /* Như .nav trang chủ. -webkit- đặt TRƯỚC: bộ nén CSS gộp hai dòng và chỉ giữ dòng sau (Fable kiểm 21/11). */
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
@@ -160,7 +160,7 @@
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--bong-noi);
 }
 .cotChan {
   display: grid;
@@ -339,4 +339,22 @@
   --khoang-dau-khoi: clamp(24px, 2.8vw, 40px);
   --khoang-luoi: clamp(16px, 1.7vw, 24px);
   --cot-chu: 720px;
+}
+
+/* Cột hẹp (trang thường, dự án, liên hệ): trước đây bám mép trái của khung 1360 nên cả trang lệch trái.
+   Người dùng 21/11 hỏi "sao lệch hết về bên trái" → cột chữ 780 px nằm giữa; chữ đọc dài trong cột vẫn căn trái. */
+.than :global(.container-narrow) > * {
+  margin-inline: auto;
+}
+.than :global(.breadcrumb) {
+  justify-content: center;
+}
+
+/* Rà /impeccable 21/11: H2 trong bài (64 px) lớn hơn H1 bài (56 px) → H2 bài theo cỡ H2 trang con (≤ 36 px), H3 ≤ 22 px. */
+.than :global(.prose) h2 {
+  font-size: var(--h2-trang);
+  line-height: 1.2;
+}
+.than :global(.prose) h3 {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
 }

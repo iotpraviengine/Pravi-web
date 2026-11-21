@@ -37,7 +37,7 @@ Cùng theo dõi SKV để cập nhật những hình ảnh và nội dung mới 
 Mọi thông tin vui lòng liên hệ **SKVLIGHTING** để được tư vấn giải pháp và hỗ trợ kỹ thuật:
 
 - **Địa chỉ:** Phố Biển 16-08 và Phố Biển 16-10, dự án Vinhome Ocean Park 3, Nghĩa Trụ, Hưng Yên.
-- **Email:** ceo@skv.lighting
+- **Email:** info@skv.lighting
 - **Hotline:** 0968.240.789
 - **Fanpage:** https://www.facebook.com/skvlighting
 - **YouTube:** https://www.youtube.com/@skvlighting

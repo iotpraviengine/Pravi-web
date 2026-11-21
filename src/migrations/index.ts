@@ -27,6 +27,8 @@ import * as migration_20261121_022748_ra_soat_21_11 from './20261121_022748_ra_s
 import * as migration_20261121_023923_tim_kiem_san_pham from './20261121_023923_tim_kiem_san_pham';
 import * as migration_20261121_031645_ai_bien_tap from './20261121_031645_ai_bien_tap';
 import * as migration_20261121_040811_bao_gia_email_con_ban from './20261121_040811_bao_gia_email_con_ban';
+import * as migration_20261121_164144_email_info from './20261121_164144_email_info';
+import * as migration_20261121_170000_sua_ten_novastar from './20261121_170000_sua_ten_novastar';
 
 export const migrations = [
   {
@@ -172,6 +174,16 @@ export const migrations = [
   {
     up: migration_20261121_040811_bao_gia_email_con_ban.up,
     down: migration_20261121_040811_bao_gia_email_con_ban.down,
-    name: '20261121_040811_bao_gia_email_con_ban'
+    name: '20261121_040811_bao_gia_email_con_ban',
+  },
+  {
+    up: migration_20261121_164144_email_info.up,
+    down: migration_20261121_164144_email_info.down,
+    name: '20261121_164144_email_info'
+  },
+  {
+    up: migration_20261121_170000_sua_ten_novastar.up,
+    down: migration_20261121_170000_sua_ten_novastar.down,
+    name: '20261121_170000_sua_ten_novastar',
   },
 ];

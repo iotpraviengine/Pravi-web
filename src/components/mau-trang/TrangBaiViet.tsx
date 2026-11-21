@@ -121,10 +121,11 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       </nav>
       <article>
       <header className={s.baiDau}>
-        <p className={s.baiNhan}>{NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? cm[0]?.ten ?? "Tin tức"}</p>
         <h1 className={s.baiTieuDe}>{b.tieuDe}</h1>
         {tomTatSach ? <p className={s.baiDan}>{tomTatSach}</p> : null}
+        {/* Loại bài nằm trong dòng ngày giờ, không làm nhãn chữ hoa trên tiêu đề (/impeccable cấm eyebrow, rà 21/11). */}
         <p className={s.baiMeta}>
+          <span>{NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? cm[0]?.ten ?? "Tin tức"}</span>
           {b.ngayDang ? <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time> : null}
           {b.ngayCapNhatNoiDung ? <span>cập nhật {ngayVN(b.ngayCapNhatNoiDung)}</span> : null}
           {noiDung ? <span>{phutDoc} phút đọc</span> : null}

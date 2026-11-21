@@ -93,5 +93,5 @@ Mọi vấn đề về tư vấn-thiết kế-lắp đặt về Màn hình led, 
 - **Website chính thức: http://skv.lighting/**
 - **Showroom:** Phố Biển 16-08 và Phố Biển 16-10 dự án Vinhome Ocean Park 3, Nghĩa Trụ, Hưng Yên.
 - **Hotline: 0968.240.789**
-- **Email: ceo@skv.lighting**
+- **Email: info@skv.lighting**
 - **Fanpage: https://www.facebook.com/skvlighting**

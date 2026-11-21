@@ -68,9 +68,11 @@
 
 /* Form kiểu luxwave.vn (21/11): nhãn chữ hoa giãn, gợi ý dưới ô, nhóm gập, nút tròn, dòng đồng ý. */
 .form .nhan {
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  /* Rà /impeccable 21/11: chữ hoa giãn 12 px làm dấu tiếng Việt khó đọc → nhãn 14 px chữ thường, đậm vừa. */
+  font-size: var(--step-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .form .nhan span {
   color: var(--link);

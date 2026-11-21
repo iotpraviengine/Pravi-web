@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   robots: choIndex ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0c0f" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 /**
  * Khung dùng chung cho các trang ngoài trang chủ (T024, T057). Chạy được khi chặn JavaScript.
@@ -33,6 +33,7 @@ export const viewport: Viewport = { themeColor: "#0a0c0f" };
  * - Menu chính (FR-017) đọc từ global Điều hướng; chân trang lặp lại các mục cấp 1.
  * Trang chủ dùng root layout riêng (bản duyệt "từng cảnh").
  */
+// Người dùng 21/11: trang con nền sáng ("để nền sáng đi cho dễ chỉnh"); trang chủ giữ nền tối đã duyệt.
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [lh, dh] = await Promise.all([docLienHe(), docDieuHuong()]);
   // Chân trang theo sườn: cột Sản phẩm, Giải pháp, Dịch vụ, Tài nguyên, Tin tức, Về SKV (mục có con, kể cả mục chỉ ở chân
@@ -46,7 +47,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const hangPhu = tatCa.filter((m) => m.href && !COT.includes(m.href));
   const mxh = (lh.mangXaHoi ?? []).filter((m) => /^https:\/\//.test(m.url));
   return (
-    <html lang="vi" className={face.variable}>
+    <html lang="vi" className={face.variable} data-theme="light">
       <body className={s.than}>
         <a href="#noi-dung" className="skip-link">
           Bỏ qua tới nội dung chính

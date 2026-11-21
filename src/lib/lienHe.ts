@@ -14,7 +14,7 @@ export const HOTLINE = "0968 240 789";
 export const HOTLINE_TEL = "tel:0968240789";
 export const ZALO = "https://zalo.me/0968240789";
 
-const DU_PHONG: LienHeDuLieu = { hotline: HOTLINE, zalo: "0968240789", email: "ceo@skv.lighting" };
+const DU_PHONG: LienHeDuLieu = { hotline: HOTLINE, zalo: "0968240789", email: "info@skv.lighting" };
 
 export type LienHeHienThi = LienHeDuLieu & { tel: string; zaloUrl: string };
 

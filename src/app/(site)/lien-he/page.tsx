@@ -17,8 +17,9 @@ export default async function LienHe() {
   const lh = await docLienHe();
   return (
     <main className="container section-sm">
-      <h1 className="headline">Liên hệ SKV Lighting</h1>
-      <p className="lead" style={{ marginTop: 12, maxWidth: 680 }}>
+      {/* Người dùng 21/11: đầu trang căn giữa như các trang con khác; form và thông tin bên dưới vẫn hai cột. */}
+      <h1 className="headline center">Liên hệ SKV Lighting</h1>
+      <p className="lead center" style={{ marginTop: 12, maxWidth: 680, marginInline: "auto" }}>
         Gọi hotline, nhắn Zalo hoặc gửi vài thông tin bên dưới. Kỹ thuật SKV gọi lại để hỏi thêm. Cần báo giá thiết bị hay công trình,
         dùng trang <Link href="/bao-gia/">Nhận báo giá</Link>.
       </p>

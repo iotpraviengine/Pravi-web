@@ -25,7 +25,7 @@ export const LienHe: GlobalConfig = {
     { name: "hotline", label: "Hotline (hiển thị)", type: "text", required: true, defaultValue: "0968 240 789" },
     { name: "dienThoai", label: "Điện thoại bàn (hiển thị)", type: "text", defaultValue: "024 6686 3633" },
     { name: "zalo", label: "Số Zalo", type: "text", required: true, defaultValue: "0968240789" },
-    { name: "email", label: "Email liên hệ", type: "email", required: true, defaultValue: "ceo@skv.lighting" },
+    { name: "email", label: "Email liên hệ", type: "email", required: true, defaultValue: "info@skv.lighting" },
     {
       name: "congTy",
       label: "Tên công ty",

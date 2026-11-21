@@ -852,9 +852,9 @@
   margin-inline: calc(50% - 50vw);
   padding: clamp(40px, 7vw, 96px) max(var(--gutter), calc(50vw - var(--container) / 2));
   background:
-    radial-gradient(120% 140% at 100% 100%, rgba(200, 50, 26, 0.28), transparent 55%),
-    linear-gradient(135deg, #0b0f17 0%, #161a22 60%, #1d1d1f 100%);
-  color: #fff;
+    radial-gradient(120% 140% at 100% 100%, rgba(200, 50, 26, 0.1), transparent 55%),
+    var(--bg-alt);
+  color: var(--text);
 }
 .baiNhan {
   margin: 0;
@@ -862,7 +862,7 @@
   font-weight: 700;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-2);
 }
 .baiTieuDe {
   max-width: 22ch;
@@ -879,7 +879,7 @@
   margin: 20px 0 0;
   font-size: var(--step-lead);
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-2);
   text-wrap: pretty;
 }
 .baiMeta {
@@ -888,7 +888,7 @@
   gap: 6px 18px;
   margin: 24px 0 0;
   font-size: var(--step-small);
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--text-2);
 }
 .baiKhung {
   display: grid;
@@ -1768,4 +1768,184 @@ main > .nhomKhac {
   .spHero {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
+}
+
+/* ======================================================================================================
+   Căn giữa (21/11, người dùng: "sao mọi text đều lệch hết về bên trái, không căn giữa hả").
+   - Đầu trang danh sách / nhóm / tin tức / tài nguyên / tìm kiếm: vị trí, H1, đoạn mở đầu, hàng nút căn giữa.
+     Đầu trang hai cột (sản phẩm: ảnh | thông tin; hãng: giới thiệu | logo) giữ trái theo cột.
+   - Đầu khối: H2 + dòng dẫn căn giữa; "Xem tất cả" / số đếm xuống dưới tiêu đề, cũng căn giữa.
+   - Chữ đọc dài (bài viết, trang thường, mô tả trong thẻ) vẫn căn trái để dễ đọc, nhưng cột chữ ~70 ký tự nằm giữa trang.
+   ====================================================================================================== */
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) {
+  text-align: center;
+}
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) :global(.breadcrumb),
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) .nhomCta {
+  justify-content: center;
+}
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) .tenSp,
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) .moTaNhom,
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) .dongDanLon,
+:is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) form {
+  margin-inline: auto;
+}
+.tenSp {
+  text-wrap: balance;
+}
+
+.dauKhoi {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.tieuDeKhoi,
+.khoi > h2,
+.khoiThongSo > h2 {
+  text-align: center;
+}
+.dongDan,
+.chungToiDoan {
+  margin-inline: auto;
+  text-align: center;
+}
+.dongDan {
+  margin-top: calc(-1 * var(--khoang-dau-khoi) + 14px);
+}
+.baoGia {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* H1 của trang thường / dự án (ngoài .dau) cũng căn giữa; dòng địa điểm ngay dưới theo cùng trục.
+   Trang hãng hai cột giữ trái trong cột của nó; trang sản phẩm dùng .spTen nên không bị ảnh hưởng. */
+.tenSp {
+  text-align: center;
+  margin-inline: auto;
+}
+.tenSp + :global(.muted) {
+  text-align: center;
+}
+.hangDau:has(> :nth-child(2)) .tenSp {
+  text-align: left;
+  margin-inline: 0;
+}
+.dau:has(.spHero) :global(.breadcrumb),
+.dau:has(.hangDau > :nth-child(2)) :global(.breadcrumb) {
+  justify-content: flex-start;
+}
+/* Trang nhóm không có cột hãng bên phải: khung hai cột chỉ còn một con → bỏ lưới để cột chữ nằm giữa. */
+.hangDau:has(> :only-child) {
+  grid-template-columns: none;
+}
+
+/* Đầu bài viết: tiêu đề, dẫn, ngày căn giữa trong dải nền. */
+.baiDau {
+  text-align: center;
+}
+.baiTieuDe,
+.baiDan {
+  margin-inline: auto;
+}
+.baiMeta {
+  justify-content: center;
+}
+
+/* Rà /impeccable 21/11 (bộ dò): dòng chữ quá dài trong thẻ "Cách chọn" 2 cột (~92 ký tự) → máy tính rộng xếp một hàng
+   theo số thẻ (2–5 thẻ, tối thiểu 240 px); đoạn mở đầu ~64 ký tự; tiêu đề thẻ bài cân dòng. */
+@media (min-width: 1100px) {
+  .luoiChon {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+}
+.moTaNhom,
+.dongDanLon {
+  max-width: min(var(--cot-chu), 64ch);
+}
+.theBaiThan h2,
+.theBaiThan h3 {
+  text-wrap: balance;
+}
+
+/* ===== Rà /impeccable critique 21/11 (A: đánh giá thiết kế · B: bộ dò) ===== */
+/* Tiêu đề bài: 22ch làm H1 56 px gãy 3 dòng hẹp → 28ch. */
+.baiTieuDe {
+  max-width: 28ch;
+}
+/* Dải chuyên mục / "Nhóm khác": máy tính xuống dòng và căn giữa thay vì thanh cuộn ngang cắt chữ; điện thoại vẫn vuốt ngang. */
+@media (min-width: 761px) {
+  .nhomKhac {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+  }
+  .nhomKhac ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+/* Đoạn mở đầu dài 5–6 dòng căn giữa trên điện thoại khó đọc (mép trái lởm chởm) → điện thoại căn trái; tiêu đề vẫn giữa. */
+@media (max-width: 560px) {
+  :is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) .moTaNhom,
+  :is(.dau:not(:has(.spHero, .hangDau)), .dau:has(.hangDau > :only-child)) .dongDanLon {
+    text-align: left;
+  }
+}
+/* "Sai lầm thường gặp" 3 mục trong lưới 2 cột để lại ô lẻ → xếp theo số mục như "Cách chọn". */
+@media (min-width: 1100px) {
+  .luoiLuuY {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+}
+/* "Chúng tôi là ai": dòng khách hàng theo trục giữa như tiêu đề khối. */
+.chungToiKhach {
+  text-align: center;
+}
+/* Bảng thông số: 1344 px chữ 14 px làm nhãn và giá trị cách xa nhau → cột 960 px ở giữa, chữ 16 px. */
+.bangThongSo,
+.khoiThongSo > .nguon {
+  max-width: 960px;
+  margin-inline: auto;
+}
+.bangThongSo {
+  font-size: 1rem;
+}
+/* Chưa có thông số: ô gọn ở giữa, có nút gọi. */
+.chuaCoTL {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+}
+.chuaCoTL p {
+  margin: 0;
+  color: var(--text-2);
+}
+.chuaCoTL .spNutPhu {
+  background: var(--bg);
+  color: var(--text);
+}
+/* Thẻ hãng không có trang riêng: vẫn nền tối để logo trắng đọc được. */
+.theKhongLink:global(.theme-dark) {
+  background: var(--bg-alt);
+  box-shadow: none;
+}
+/* Mục neo trang sản phẩm: vùng chạm 44 px (đang 40). */
+.spMucLuc a {
+  min-height: 44px;
+}
+/* taste grey-body: chữ đọc chính (đoạn mở đầu, chữ trong thẻ) đậm hơn xám phụ (#424245 ≈ 10:1 trên trắng);
+   xám --text-2 chỉ còn cho ghi chú, số đếm, ngày. */
+.moTaNhom,
+.dongDanLon,
+.dongDan,
+.luoiChon p,
+.luoiCauHinh p,
+.luoiLuuY > li,
+.chungToiDoan {
+  color: var(--text-soft);
 }
