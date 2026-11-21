@@ -513,8 +513,8 @@ export function khoiDongCanh() {
   function hienTomTat(loi) {   // tóm tắt lỗi đầu form, mỗi lỗi một liên kết tới ô; đưa focus vào tóm tắt (Codex P4-13)
     var ks = Object.keys(loi);
     if (!tomTat) return;
-    if (!ks.length) { tomTat.hidden = true; tomTat.innerHTML = ''; return; }
-    tomTat.innerHTML = '';
+    if (!ks.length) { tomTat.hidden = true; tomTat.replaceChildren(); return; }
+    tomTat.replaceChildren();   // xoá con không qua bộ phân tích HTML (modern-web-guidance, quét 21/11)
     var b = d.createElement('b'); b.textContent = 'Còn ' + ks.length + ' chỗ cần sửa:'; tomTat.appendChild(b);
     var ul = d.createElement('ul');
     ks.forEach(function (k) { var li = d.createElement('li'), a = d.createElement('a'); a.href = '#'; a.textContent = TEN_O[k] || k; a.addEventListener('click', function (ev) { ev.preventDefault(); if (form[k]) form[k].focus(); }); li.appendChild(a); li.appendChild(d.createTextNode(': ' + loi[k])); ul.appendChild(li); });
