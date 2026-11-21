@@ -1,7 +1,12 @@
 /**
  * Tìm kiếm toàn site (T108, FR-014, FR-018): không phân biệt dấu, hoa thường, khoảng trắng, dấu gạch ("h 2" = "H2",
  * "vc2" = "VC2"). Khớp đúng mã/từ đứng trước, rồi bắt đầu bằng, rồi chứa. Sản phẩm trước, bài viết sau.
- * Chỉ mục: sản phẩm và bài đã xuất bản (quyền khách), đệm theo tag `tim-kiem`, tự làm mới ≤ 1 phút.
+ * Chỉ mục: sản phẩm và bài đã xuất bản (quyền khách), đệm theo tag `tim-kiem`, tự làm mới ≤ 1 phút và làm mới ngay khi
+ * sản phẩm, bài, hãng, nhóm đổi (xuất bản, đổi slug, gỡ, thùng rác, khôi phục — hook `lamMoiTimKiem`).
+ * T080: sản phẩm tìm được theo tên, mã, hãng, nhóm và thông số ĐÃ ĐỐI CHIẾU (khách chỉ đọc được hàng đã đối chiếu — field
+ * hook của SanPham); bài theo tiêu đề. Khớp ở tên/mã luôn xếp trên khớp ở hãng, nhóm, thông số.
+ * Không dùng @payloadcms/plugin-search: plugin chép tài liệu sang một collection riêng bằng quyền hệ thống, dễ lọt bản nháp,
+ * thông số chưa đối chiếu và mục trong thùng rác; chỉ mục ở đây đọc bằng quyền khách nên không thể lọt.
  */
 import config from "@payload-config";
 import { cacheLife, cacheTag } from "next/cache";
@@ -19,7 +24,14 @@ export function chuanHoaTim(s: string): string {
     .trim();
 }
 
-type MucTim = { loai: "san-pham" | "bai-viet"; ten: string; slug: string; ma?: string | null; tu: string[]; gon: string };
+type Khop = { tu: string[]; gon: string };
+type MucTim = { loai: "san-pham" | "bai-viet"; ten: string; slug: string; ma?: string | null; tu: string[]; gon: string; phu?: Khop };
+
+const khop = (s: string): Khop => {
+  const n = chuanHoaTim(s);
+  return { tu: n ? n.split(" ") : [], gon: n.replace(/ /g, "") };
+};
+const tenCua = (x: unknown): string => (x && typeof x === "object" && "ten" in x ? String((x as { ten?: unknown }).ten ?? "") : "");
 
 async function chiMuc(): Promise<MucTim[]> {
   "use cache";
@@ -27,20 +39,33 @@ async function chiMuc(): Promise<MucTim[]> {
   cacheLife("minutes");
   const payload = await getPayload({ config });
   const [sp, bai] = await Promise.all([
-    payload.find({ collection: "san-pham", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { ten: true, slug: true, ma: true } }),
+    payload.find({
+      collection: "san-pham",
+      limit: 0,
+      pagination: false,
+      depth: 1,
+      overrideAccess: false,
+      select: { ten: true, slug: true, ma: true, thuongHieu: true, nhomChinh: true, nhom: true, thongSo: true },
+    }),
     payload.find({ collection: "bai-viet", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { tieuDe: true, slug: true } }),
   ]);
-  const muc = (loai: MucTim["loai"], ten: string, slug: string, ma?: string | null): MucTim => {
+  const muc = (loai: MucTim["loai"], ten: string, slug: string, ma?: string | null, phu?: string): MucTim => {
     const n = chuanHoaTim(`${ten} ${ma ?? ""}`);
-    return { loai, ten, slug, ma, tu: n.split(" "), gon: n.replace(/ /g, "") };
+    return { loai, ten, slug, ma, tu: n.split(" "), gon: n.replace(/ /g, ""), ...(phu ? { phu: khop(phu) } : {}) };
   };
+  type SpTim = { ten: string; slug: string; ma?: string | null; thuongHieu?: unknown; nhomChinh?: unknown; nhom?: unknown[] | null; thongSo?: { ten?: string; giaTri?: string; donVi?: string | null; trangThai?: string }[] | null };
   return [
-    ...(sp.docs as unknown as { ten: string; slug: string; ma?: string | null }[]).map((x) => muc("san-pham", x.ten, x.slug, x.ma)),
+    ...(sp.docs as unknown as SpTim[]).map((x) => {
+      // Thông số: chỉ hàng đã đối chiếu (khách vốn chỉ đọc được các hàng này — lọc thêm để chắc chắn).
+      const ts = (x.thongSo ?? []).filter((h) => h.trangThai === "da-doi-chieu").map((h) => `${h.ten ?? ""} ${h.giaTri ?? ""} ${h.donVi ?? ""}`);
+      const phu = [tenCua(x.thuongHieu), tenCua(x.nhomChinh), ...(x.nhom ?? []).map(tenCua), ...ts].filter(Boolean).join(" ");
+      return muc("san-pham", x.ten, x.slug, x.ma, phu);
+    }),
     ...(bai.docs as unknown as { tieuDe: string; slug: string }[]).map((x) => muc("bai-viet", x.tieuDe, x.slug)),
   ];
 }
 
-/** Điểm khớp: 3 = đúng một từ/mã, 2 = có từ bắt đầu bằng, 1 = chứa; 0 = không khớp. */
+/** Điểm khớp: 3 = đúng một từ/mã, 2,8 = khớp khi ghép các từ liền nhau, 2 = có từ bắt đầu bằng, 1 = chứa; 0 = không khớp. */
 export function diemKhop(m: { tu: string[]; gon: string }, q: string): number {
   const n = chuanHoaTim(q);
   if (!n) return 0;
@@ -49,7 +74,9 @@ export function diemKhop(m: { tu: string[]; gon: string }, q: string): number {
   // Ghép các từ liền nhau của mục để "h 2" khớp từ "h2" và "nova star" khớp "novastar".
   const ghep = new Set<string>();
   for (let i = 0; i < m.tu.length; i++) for (let j = i; j < Math.min(m.tu.length, i + 3); j++) ghep.add(m.tu.slice(i, j + 1).join(""));
-  if (ghep.has(gonQ)) return 3;
+  // Đúng nguyên một từ của mục (PIXELHUE "P20") xếp trên từ ghép từ hai từ rời ("P2.0" → "p2" + "0") — T081 "P20".
+  if (m.tu.includes(gonQ)) return 3;
+  if (ghep.has(gonQ)) return 2.8;
   if ([...ghep].some((t) => t.startsWith(gonQ))) return 2;
   if (m.gon.includes(gonQ)) return 1;
   // Nhiều từ ở bất kỳ vị trí nào ("khoi 1500w"): chỉ khi mọi từ dài ≥ 2 — từ một ký tự ("h", "2") khớp gần như mọi thứ.
@@ -57,9 +84,16 @@ export function diemKhop(m: { tu: string[]; gon: string }, q: string): number {
   return 0;
 }
 
+/** Điểm tổng: khớp tên/mã (4–6) luôn trên khớp phần phụ — hãng, nhóm, thông số (0,1–0,3). */
+export function diemTong(m: { tu: string[]; gon: string; phu?: Khop }, q: string): number {
+  const d = diemKhop(m, q);
+  if (d > 0) return 3 + d;
+  return m.phu ? diemKhop(m.phu, q) / 10 : 0;
+}
+
 export async function timKiem(q: string): Promise<{ sanPham: MucTim[]; baiViet: MucTim[] }> {
   if (!chuanHoaTim(q)) return { sanPham: [], baiViet: [] };
-  const ds = (await chiMuc()).map((m) => ({ m, d: diemKhop(m, q) })).filter((x) => x.d > 0);
+  const ds = (await chiMuc()).map((m) => ({ m, d: diemTong(m, q) })).filter((x) => x.d > 0);
   ds.sort((a, b) => b.d - a.d || a.m.ten.localeCompare(b.m.ten, "vi"));
   return {
     sanPham: ds.filter((x) => x.m.loai === "san-pham").slice(0, 40).map((x) => x.m),

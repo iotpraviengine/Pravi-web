@@ -229,9 +229,9 @@ Làm ngay (không phụ thuộc buổi sếp chốt 21/11): T072, T073, T075, T0
 
 ### Implementation for User Story 5
 
-- [ ] T079 [US5] Viết `src/app/(site)/san-pham/page.tsx` + `src/components/BoLocSanPham.tsx`: lọc bằng tham số URL (form GET, chạy được không JS) trên `data-model.md` SanPham.boLoc (đã suy từ thông số đối chiếu ở T035), số lượng kết quả đúng
-- [ ] T080 [US5] Cấu hình plugin search trong `src/payload.config.ts`: sản phẩm (tên, mã, hãng, nhóm, thông số qua `thongSoCongKhai`), bài (tiêu đề); cập nhật chỉ mục khi xuất bản, đổi slug, gỡ, khôi phục; viết `src/app/(site)/tim-kiem/page.tsx`
-- [ ] T081 [US5] Viết `tests/fixtures/tim-kiem.json` (truy vấn → kết quả mong đợi top 3) và `tests/e2e/loc-tim.spec.ts` theo quickstart 8
+- [X] T079 [US5] Viết `src/app/(site)/san-pham/page.tsx` + `src/components/BoLocSanPham.tsx`: lọc bằng tham số URL (form GET, chạy được không JS) trên `data-model.md` SanPham.boLoc (đã suy từ thông số đối chiếu ở T035), số lượng kết quả đúng — *ĐẠT 21/11 (nhánh 002-p7-loc-tim, làm song song Phase 6): `src/lib/boLocSanPham.ts` (nhóm loại thiết bị theo đúng quy tắc trang nhóm, hãng, trong nhà/ngoài trời — "cả hai" tính cho cả hai, 5 khoảng bước điểm ảnh, 3–6 gồm hai đầu), đếm từng lựa chọn theo các bộ lọc khác; trang lọc noindex, canonical /san-pham/. Môi trường và bước điểm ảnh hiện chưa có sản phẩm nào có thông số đã đối chiếu → ô bị khóa kèm ghi chú, không bịa giá trị.*
+- [X] T080 [US5] Cấu hình plugin search trong `src/payload.config.ts`: sản phẩm (tên, mã, hãng, nhóm, thông số qua `thongSoCongKhai`), bài (tiêu đề); cập nhật chỉ mục khi xuất bản, đổi slug, gỡ, khôi phục; viết `src/app/(site)/tim-kiem/page.tsx` — *ĐẠT 21/11, KHÔNG dùng plugin-search (plugin chép dữ liệu bằng quyền hệ thống, dễ lọt nháp, thông số chưa đối chiếu, mục thùng rác): chỉ mục `src/lib/timKiem.ts` đọc bằng quyền khách, thêm hãng, nhóm, thông số đã đối chiếu (khớp tên/mã luôn xếp trên); hook `vongDoiUrl` + ThuongHieu làm mới tag `tim-kiem` sau commit; đúng nguyên một từ xếp trên từ ghép ("P20" ra PIXELHUE P20 trước "P2.0").*
+- [X] T081 [US5] Viết `tests/fixtures/tim-kiem.json` (truy vấn → kết quả mong đợi top 3) và `tests/e2e/loc-tim.spec.ts` theo quickstart 8 — *ĐẠT 21/11: 6 truy vấn fixture, lọc + đếm + hãng + không JS; unit `tests/unit/boLocSanPham.test.ts` (quickstart 8 trên dữ liệu mẫu có giá trị lọc). Kiểm ở :3007 trên DB riêng skv_p7.*
 
 **Checkpoint**: mọi câu chuyện chạy độc lập
 

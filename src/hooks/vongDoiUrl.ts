@@ -13,6 +13,7 @@ import { ghiNhatKy } from "../collections/NhatKy";
 import { duyetGo, goHan, LoiUrl, xuatBan, type LoaiTrang } from "../lib/vongDoiUrl";
 import { khoaUrl } from "./giaoDichUrl";
 import { khoPayload } from "./khoPayload";
+import { lamMoi, tag } from "../lib/revalidate";
 
 /**
  * Gắn vòng đời URL vào một bộ nội dung (T019). Sau mỗi thay đổi, đọc TRẠNG THÁI CHÍNH của tài liệu (bản đã xuất bản,
@@ -125,6 +126,7 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyC
       boiLoi(e);
     }
     if (req.context?.vuaDeNghiGo) await ghiNhatKy(payload, req, "de-nghi-go", `${loai}:${doc.id}`, { lyDo: doc.deNghiGo?.lyDo });
+    lamMoi(tag.timKiem); // T080: chỉ mục tìm kiếm làm mới sau khi giao dịch commit (xuất bản, đổi slug, gỡ, thùng rác, khôi phục)
     return doc;
   };
 
@@ -144,6 +146,7 @@ export function vongDoiUrl(loai: LoaiTrang, collection: CollectionSlug, tc: TuyC
 
   const afterDelete: CollectionAfterDeleteHook = async ({ id, doc, req }) => {
     await ghiNhatKy(req.payload, req, "xoa-vinh-vien", `${loai}:${id}`, { slug: doc?.slug });
+    lamMoi(tag.timKiem);
   };
 
   return {
