@@ -6,7 +6,7 @@
 # proxy tới `web:3000` qua mạng chung `skv_default` (docker/vps/Caddyfile là các khối cần thêm vào Caddyfile đó).
 # VPS 4 GB RAM, 4 nhân, đang chạy WordPress + MariaDB + Redis → giới hạn RAM chặt; đo thật ở T090 trước khi chép dữ liệu.
 #
-#   install -d -o 1001 -g 1001 media backup          (Codex P8-02: web chạy UID 1001, phải ghi được ./media)
+#   install -d -o 1001 -g 1001 /srv/skv/data/caddy/gd2-media && install -d backup   (web chạy UID 1001, phải ghi được thư mục ảnh)
 #   docker compose up -d postgres
 #   docker compose --profile tools run --rm migrate        (payload migrate — trước mỗi lần đổi ảnh web)
 #   docker compose up -d web
@@ -43,7 +43,8 @@ services:
       NODE_OPTIONS: --max-old-space-size=768
       # Caddy chỉ nhận kết nối từ dải IP Cloudflare → tin CF-Connecting-IP cho giới hạn tần suất báo giá (gioiHanTanSuat.ts).
       TIN_CLOUDFLARE: "1"
-      # Ảnh WordPress đọc chung thư mục của /srv/skv (chỉ đọc); ảnh tải lên mới ghi vào ./media.
+      # Ảnh WordPress đọc chung thư mục của /srv/skv (chỉ đọc). Ảnh tải lên mới ghi vào /srv/skv/data/caddy/gd2-media — thư mục
+      # Caddy của bộ WordPress đã gắn sẵn ở /data, nên không phải tạo lại container Caddy (không gián đoạn web đang chạy, 21/11).
       UPLOADS_DIR: /srv/uploads
       MEDIA_DIR: /app/media
     mem_limit: 1g
@@ -51,7 +52,7 @@ services:
       postgres: { condition: service_healthy }
     volumes:
       - /srv/skv/html/wp-content/uploads:/srv/uploads:ro
-      - ./media:/app/media
+      - /srv/skv/data/caddy/gd2-media:/app/media
     networks:
       rieng: {}
       skv_default:

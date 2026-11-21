@@ -4,7 +4,7 @@
 #   40 2 * * * root /srv/skv-gd2/sao-luu.sh >> /var/log/skv-sao-luu.log 2>&1
 #
 # 1. pg_dump định dạng custom (-Fc, khôi phục chọn lọc được) → /srv/skv-gd2/backup/pg-YYYY-MM-DD_HHMM.dump.zst, giữ 7 bản.
-# 2. Ảnh tải lên mới (/srv/skv-gd2/media) → một gói tar, chỉ đẩy lại khi có thay đổi.
+# 2. Ảnh tải lên mới (/srv/skv/data/caddy/gd2-media) → một gói tar, chỉ đẩy lại khi có thay đổi.
 # 3. Đẩy lên Google Drive công ty bằng rclone đã cấu hình (remote "gdrive", thư mục SKV-VPS-saoluu/gd2/), giữ 30 ngày.
 # Ảnh WordPress (/wp-content/uploads) đã được sao-luu-drive.sh của bộ WordPress đóng gói theo tháng — không đẩy hai lần.
 # Không bao giờ đẩy .env. Khôi phục: docs/khoi-phuc.md.
@@ -40,10 +40,11 @@ if command -v rclone >/dev/null && rclone listremotes | grep -q '^gdrive:'; then
   rclone copy backup "$R/csdl" --include "pg-*.dump.zst" --max-age 3d $OPT || LOI=$((LOI + 1))
   rclone delete "$R/csdl" --min-age 30d $OPT || true
 
-  dau=$(find media -type f -printf '%p %s %T@\n' 2>/dev/null | sort | md5sum | cut -d' ' -f1)
+  MEDIA=/srv/skv/data/caddy/gd2-media
+  dau=$(find "$MEDIA" -type f -printf '%p %s %T@\n' 2>/dev/null | sort | md5sum | cut -d' ' -f1)
   if [ "$(cat backup/.drive-state/media 2>/dev/null)" != "$dau" ]; then
     # Codex P8-05: tải bản mới lên tên tạm trước; xong mới cất bản cũ và đổi tên — lỗi giữa chừng không mất bản đang có.
-    if tar -cf - media | rclone rcat "$R/media.tar.moi" $OPT; then
+    if tar -C "$(dirname "$MEDIA")" -cf - "$(basename "$MEDIA")" | rclone rcat "$R/media.tar.moi" $OPT; then
       # Chép (không chuyển) bản cũ sang da-thay-doi; moveto sau ghi đè bản hiện hành — lỗi ở bước nào cũng còn một bản đủ.
       if [ -n "$(rclone lsf "$R/media.tar" 2>/dev/null || true)" ]; then rclone copyto "$R/media.tar" "$R/da-thay-doi/$HOM_NAY/media.tar" $OPT; fi
       if rclone moveto "$R/media.tar.moi" "$R/media.tar" $OPT; then echo "$dau" > backup/.drive-state/media; echo "  da day media.tar"; else LOI=$((LOI + 1)); fi

@@ -50,8 +50,8 @@ chắc (vài ngày). Kiểm: mở `/admin`, đếm sản phẩm/bài; chạy qu�
 4. Viết lại `.env` từ bản giữ riêng (mục trên). `WEB_TAG` = thẻ ảnh muốn chạy.
 5. Nạp ảnh web: trên máy tính `docker save skv/web-gd2:<tag> skv/web-gd2-migrate:<tag> | zstd -T0 | ssh vps 'zstd -d | docker load'`
    (hoặc build lại từ git đúng commit theo `Dockerfile`).
-6. Ảnh tải lên mới: `rclone cat gdrive:SKV-VPS-saoluu/gd2/media.tar | tar -xf -` (tạo `./media`).
-7. `install -d -o 1001 -g 1001 media backup && docker compose up -d --wait postgres`; chép bản sao lưu vào `backup/`, đặt
+6. Ảnh tải lên mới: `rclone cat gdrive:SKV-VPS-saoluu/gd2/media.tar | tar -C /srv/skv/data/caddy -xf -` (tạo `gd2-media`), rồi `chown -R 1001:1001 /srv/skv/data/caddy/gd2-media`.
+7. `install -d -o 1001 -g 1001 /srv/skv/data/caddy/gd2-media && install -d backup && docker compose up -d --wait postgres`; chép bản sao lưu vào `backup/`, đặt
    `B='backup/pg-2026-11-30_0240.dump.zst'` (tên thật, trong dấu nháy), rồi chạy
    `zstd -dc "$B" | docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --single-transaction --exit-on-error'`
    (DB mới đã trống; chưa có container `web` để dừng hay khởi động).

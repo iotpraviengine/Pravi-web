@@ -1,9 +1,11 @@
 # Khối Caddy cho web giai đoạn 2 (T088) — thêm vào /srv/skv/conf/Caddyfile (bộ WordPress, đang qua Cloudflare).
 # CHƯA áp dụng. Cùng quy tắc với docker/dev/Caddyfile; khác: TLS chứng chỉ gốc Cloudflare, chỉ nhận kết nối từ dải IP
 # Cloudflare, IP khách lấy từ CF-Connecting-IP (khối toàn cục `trusted_proxies` đã có sẵn trong Caddyfile.cloudflare).
-# Caddy chạy trong container của /srv/skv nên thư mục trong đây là đường dẫn TRONG container Caddy: cần thêm 2 volume
-#   - ./html/wp-content/uploads:/srv/uploads:ro        (đã có ./html:/var/www/html:ro — dùng /var/www/html/wp-content/uploads cũng được)
-#   - /srv/skv-gd2/media:/srv/media:ro
+# Caddy chạy trong container của /srv/skv nên đường dẫn ở đây là đường dẫn TRONG container Caddy, và chỉ dùng thư mục đã gắn
+# sẵn — KHÔNG thêm volume (thêm volume = tạo lại Caddy = web đang chạy gián đoạn vài giây):
+#   - ảnh WordPress: /var/www/html/wp-content/uploads   (./html đã gắn)
+#   - ảnh tải lên mới: /data/gd2-media                  (./data/caddy đã gắn ở /data; web gắn cùng thư mục, ghi được)
+# Áp dụng: ghi đè nội dung Caddyfile (cat > , giữ inode vì là bind-mount một tệp) rồi `caddy reload` — nạp nóng, không rớt kết nối.
 
 (skv_gd2) {
 	encode zstd gzip
@@ -49,7 +51,7 @@
 	handle /media/* {
 		route {
 			uri strip_prefix /media
-			root * /srv/media
+			root * /data/gd2-media
 			@coTep file
 			header @coTep Cache-Control "public, max-age=31536000, immutable"
 			file_server
