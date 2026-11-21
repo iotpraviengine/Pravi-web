@@ -52,3 +52,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /.lighthouseci/
+
+# Bản chạy trên máy (docker/local): mật khẩu ngẫu nhiên và ảnh tải lên
+/docker/local/.env
+/docker/local/media/

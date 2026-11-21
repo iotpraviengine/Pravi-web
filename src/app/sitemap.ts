@@ -39,7 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (ra.has(p)) continue;
     const sua = bang.get(String(d.tro));
     ra.set(p, {
-      url: absolute(p),
+      // Chuẩn sitemap: URL phải mã hoá % (slug cũ có ký tự như "²", "㎡", chữ Trung).
+      url: absolute(encodeURI(p)),
       ...(sua ? { lastModified: sua } : {}),
       priority: d.loai === "nhom-san-pham" || d.loai === "chuyen-muc" ? 0.7 : d.loai === "san-pham" ? 0.6 : 0.5,
     });

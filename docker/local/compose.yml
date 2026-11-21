@@ -1,0 +1,61 @@
+# Web SKV chạy trên máy như website thật (21/11): cùng ảnh Docker, cùng cách Caddy phục vụ ảnh như trên VPS, dữ liệu sạch
+# từ DB phát hành (scripts/dung-db-phat-hanh.sh). Bật/tắt bằng CHAY-WEB-LOCAL.bat / TAT-WEB-LOCAL.bat ở thư mục gốc dự án.
+#   Web:        http://localhost:8090      Quản trị: http://localhost:8090/admin
+# .env (mật khẩu ngẫu nhiên, WEB_TAG) do docker/local/chay.ps1 tạo lần đầu — không vào git. Không gửi email: yêu cầu báo
+# giá xem trong /admin → Yêu cầu báo giá. Không đụng môi trường thử (docker/dev.yml, cổng 8080) và không đụng VPS.
+name: skv-local
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: skv
+      POSTGRES_USER: skv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?chạy CHAY-WEB-LOCAL.bat để tạo .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skv -d skv"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    image: skv/web-gd2:${WEB_TAG:?chạy CHAY-WEB-LOCAL.bat để tạo .env}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SITE_ENV: thu
+      TAT_QUET_EMAIL: "1"
+      UPLOADS_DIR: /srv/uploads
+      MEDIA_DIR: /app/media
+    depends_on:
+      postgres: { condition: service_healthy }
+    volumes:
+      - ../../du-lieu/uploads:/srv/uploads:ro
+      - ./media:/app/media
+
+  migrate:
+    image: skv/web-gd2-migrate:${WEB_TAG:?chạy CHAY-WEB-LOCAL.bat để tạo .env}
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      TAT_QUET_EMAIL: "1"
+    command: ["npx", "payload", "migrate"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../../du-lieu/uploads:/srv/uploads:ro
+      - ./media:/srv/media:ro
+    depends_on: [web]
+
+volumes:
+  pgdata:
