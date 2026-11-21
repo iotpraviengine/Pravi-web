@@ -49,7 +49,7 @@
 }
 
 .tenSp {
-  font-size: var(--step-head);
+  font-size: var(--h1-trang);
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -486,7 +486,7 @@
 }
 .spTen {
   margin: 12px 0 0;
-  font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem);
+  font-size: var(--h1-trang);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -511,7 +511,7 @@
 }
 .spThongSoChinh li {
   display: grid;
-  grid-template-columns: 16px minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 16px minmax(0, 2fr) minmax(0, 3fr); /* Fable U-04: nhãn ~40 % */
   align-items: baseline;
   gap: 12px;
   padding: 11px 16px;
@@ -559,6 +559,7 @@
   gap: 8px;
   min-height: 48px;
   padding: 0 24px;
+  border-radius: 980px; /* Fable U-02: nút theo .btn của SKV */
   font-weight: 600;
   text-decoration: none;
   transition-property: background-color, border-color, color;
@@ -837,7 +838,7 @@
 .baiTieuDe {
   max-width: 22ch;
   margin: 16px 0 0;
-  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  font-size: var(--h1-bai);
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -979,4 +980,23 @@
   .baiMucLucNho {
     display: none;
   }
+}
+
+/* Fable U-06: dưới 640 px hai nút báo giá / Zalo cùng giãn hết bề ngang. */
+@media (max-width: 639px) {
+  .spNutPhu {
+    flex: 1 1 100%;
+  }
+}
+
+/* Fable U-03: dải nền phủ hết bề ngang cho khối phụ (thông số & tài liệu, nhóm khác, chúng tôi là ai, bài liên quan).
+   box-shadow + clip-path thay vì 50vw: không làm trang rộng ra, không tràn ngang (tránh lặp X-03). */
+.dai {
+  background: var(--dai-nen);
+  box-shadow: 0 0 0 100vmax var(--dai-nen);
+  clip-path: inset(0 -100vmax);
+  padding-block: clamp(28px, 4vw, 48px);
+}
+.dai + .dai {
+  margin-top: 0;
 }

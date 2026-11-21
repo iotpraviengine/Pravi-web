@@ -139,7 +139,10 @@ export function kiemTrang(sp: SpKiem, cam: string[], t: PhanTrang, hienThi: (h: 
     for (const k of daDoiChieu) if (!tren.has(k)) loi.push(`${sp.slug} · ${ten} thiếu hàng đã đối chiếu: ${k}`);
   };
   soSanh(t.bangThongSo, "bảng thông số");
-  for (const h of t.thongSoChinh ?? []) if (!daDoiChieu.has(khoaHang(h.ten, h.giaTri))) loi.push(`${sp.slug} · ô thông số chính có hàng chưa đối chiếu: ${khoaHang(h.ten, h.giaTri)}`);
+  // Ô thông số chính hiện giá trị cắt trước " (" (Fable U-04) — so với bản rút gọn của hàng đã đối chiếu.
+  const rutGon = (v: string) => v.replace(/\s*\(.*$/, "") || v;
+  const daDoiChieuGon = new Set(sp.thongSo.filter((h) => h.trangThai === "da-doi-chieu").map((h) => khoaHang(h.ten, rutGon(hienThi(h)))));
+  for (const h of t.thongSoChinh ?? []) if (!daDoiChieuGon.has(khoaHang(h.ten, h.giaTri))) loi.push(`${sp.slug} · ô thông số chính có hàng chưa đối chiếu: ${khoaHang(h.ten, h.giaTri)}`);
   if (t.jsonLdThuocTinh.length || daDoiChieu.size) soSanh(t.jsonLdThuocTinh, "JSON-LD additionalProperty");
 
   const conLai = (sp.tenNguon ?? []).map(chuan).sort((a, b) => b.length - a.length).reduce((s, x) => (x ? s.split(x).join(" ") : s), chuan(t.nguon));

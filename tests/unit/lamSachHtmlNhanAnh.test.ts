@@ -15,4 +15,12 @@ describe("lamSachHtml — liên kết bọc ảnh không chữ (a11y 21/11)", ()
     const mot = lamSachHtml(vao).html;
     expect(lamSachHtml(mot).html).toBe(mot);
   });
+
+  it("ảnh thiếu alt được thêm alt rỗng; iframe thiếu tiêu đề được đặt tiêu đề; bất biến", () => {
+    const v = '<p><img src="/a.jpg"><iframe src="https://www.youtube-nocookie.com/embed/abc"></iframe></p>';
+    const mot = lamSachHtml(v).html;
+    expect(mot).toContain('alt=""');
+    expect(mot).toContain('title="Video YouTube"');
+    expect(lamSachHtml(mot).html).toBe(mot);
+  });
 });

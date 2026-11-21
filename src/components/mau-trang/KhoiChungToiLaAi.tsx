@@ -16,7 +16,7 @@ export async function KhoiChungToiLaAi({ trangHienTai, gon = false }: { trangHie
   const conSo = (gt.conSo ?? []).filter(conSoDaXacMinh); // chỉ con số đã xác nhận (Codex R-02)
   const lienKet = hrefSong(gt.lienKet, song);
   return (
-    <section className={`${s.khoi} ${s.chungToi}`} aria-labelledby="chung-toi-la-ai">
+    <section className={`${s.khoi} ${s.chungToi} ${s.dai}`} aria-labelledby="chung-toi-la-ai">
       <h2 id="chung-toi-la-ai">{gt.tieuDe || "Chúng tôi là ai"}</h2>
       <p className={s.chungToiDoan}>{gt.doan}</p>
       {conSo.length ? (

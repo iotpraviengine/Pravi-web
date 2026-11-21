@@ -67,14 +67,14 @@ test.describe("mọi mẫu trang", () => {
     });
   }
 
-  test("thẻ sản phẩm không bị ảnh kéo cao (Fable U-01): cao ≤ 1,6 × rộng ở trang nhóm và sản phẩm liên quan", async ({ page }) => {
+  test("thẻ sản phẩm không bị ảnh kéo cao (Fable U-01): khung ảnh vuông ở trang nhóm và sản phẩm liên quan", async ({ page }) => {
+    // Đo khung ảnh .theAnh (aspect-ratio 1), không đo cả thẻ — tên dài ở 390 px làm thẻ cao hơn mà không phải lỗi.
     for (const duong of ["/bo-xu-ly-hinh-anh/", "/novastar-h5/"]) {
       await page.goto(duong);
-      const the = page.locator('main a:has(> span[class*="theAnh"])');
-      const so = await the.count();
-      expect(so, duong).toBeGreaterThan(0);
-      const tiLe = await the.evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect()).map((r) => r.height / r.width));
-      expect(Math.max(...tiLe), duong).toBeLessThanOrEqual(1.6);
+      const khung = page.locator('main a > span[class*="theAnh"]');
+      expect(await khung.count(), duong).toBeGreaterThan(0);
+      const lech = await khung.evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect()).map((r) => Math.abs(r.width - r.height)));
+      expect(Math.max(...lech), duong).toBeLessThanOrEqual(2);
     }
   });
 

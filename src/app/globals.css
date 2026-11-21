@@ -30,6 +30,11 @@
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); /* 20-26px: intros, card titles */
   --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem); /* 32-64px: section headings */
   --step-display: clamp(2.25rem, 0.9rem + 5.6vw, 5.5rem); /* 36-88px: page titles */
+  /* Fable U-05 (21/11): H1 trang con chỉ hai cỡ — trang danh sách, sản phẩm, báo giá ~48 px; đầu bài ~56 px. */
+  --h1-trang: clamp(2rem, 1.45rem + 2vw, 3rem); /* 32-48px */
+  --h1-bai: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); /* 36-56px */
+  /* Fable U-03: bề mặt cho dải nền khối (cùng màu bề mặt sẵn có). */
+  --dai-nen: #161617;
 
   --nav-h: 48px;
   --localnav-h: 52px;
@@ -2625,4 +2630,8 @@ a.tile-link:active .tile-media {
 }
 .prose {
   overflow-wrap: anywhere;
+}
+/* U-05: trang liên hệ, đã nhận, xem trước dùng cỡ H1 trang con. */
+h1.headline {
+  font-size: var(--h1-trang);
 }

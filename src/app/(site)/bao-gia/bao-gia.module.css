@@ -14,7 +14,7 @@
 }
 .tieuDe {
   margin: 14px 0 0;
-  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  font-size: var(--h1-trang); /* Fable U-05 */
   line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.02em;

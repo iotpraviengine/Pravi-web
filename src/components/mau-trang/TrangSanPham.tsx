@@ -183,7 +183,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             </p>
             <h1 className={s.spTen}>{sp.ten}</h1>
             {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
-            {moTaNganSach ? <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
+            {moTaNganSach ? (
+              <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} />
+            ) : viTri.length || coHang ? (
+              // Fable U-06: chưa có mô tả đã duyệt → "{loại} {hãng}", không câu cam kết.
+              <p className={s.spTagline}>{[viTri.length ? viTri[viTri.length - 1].ten : null, coHang ? hang!.ten : null].filter(Boolean).join(" ")}</p>
+            ) : null}
 
             {thongSoChinh.length ? (
               <ul className={s.spThongSoChinh} aria-label="Thông số chính" data-thong-so-chinh="">
@@ -193,7 +198,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                       <path d="m3 8.5 3 3 7-7" />
                     </svg>
                     <span className={s.spThongSoTen} data-k="ten">{h.ten}</span>
-                    <span className={s.spThongSoGiaTri} data-k="gia-tri">{giaTriHienThi(h)}</span>
+                    <span className={s.spThongSoGiaTri} data-k="gia-tri">{giaTriHienThi(h).replace(/\s*\(.*$/, "") || giaTriHienThi(h)}</span>
                   </li>
                 ))}
               </ul>
@@ -266,7 +271,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         </section>
       ) : null}
 
-      <section className={s.khoiThongSo} aria-labelledby="thong-so">
+      <section className={`${s.khoiThongSo} ${s.dai}`} aria-labelledby="thong-so">
         <p className={s.spMucTieuDe}>Thông số &amp; tài liệu</p>
         <h2 id="thong-so">Thông số kỹ thuật {sp.ten}</h2>
         {congKhai.length ? (
@@ -317,7 +322,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       {catalog.length ? (
-        <section className={s.khoi} aria-labelledby="tai-ve">
+        <section className={`${s.khoi} ${s.dai}`} aria-labelledby="tai-ve">
           <h2 id="tai-ve">Tài liệu tải về</h2>
           <ul className={s.dsTaiLieu}>
             {catalog.map((t) => (

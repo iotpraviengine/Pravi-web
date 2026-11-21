@@ -207,7 +207,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
       <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
       {lienQuan?.docs.length ? (
-        <section className={`${s.khoi} section-sm`} aria-labelledby="bai-lien-quan">
+        <section className={`${s.khoi} section-sm ${s.dai}`} aria-labelledby="bai-lien-quan">
           <p className={s.spMucTieuDe}>Đọc thêm</p>
           <h2 id="bai-lien-quan">Bài liên quan</h2>
           <div className={s.luoiBai}>

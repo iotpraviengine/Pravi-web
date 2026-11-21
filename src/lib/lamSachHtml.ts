@@ -77,6 +77,14 @@ function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: G
         // srcset: mỗi ứng viên "url rộng" — đổi luôn tên miền cũ sang tương đối (không tải ảnh từ web cũ).
         if (attribs.srcset) attribs.srcset = attribs.srcset.replace(/https?:\/\/(www\.)?skv\.lighting(?=\/)/gi, "");
         attribs.loading = "lazy";
+        // Ảnh WordPress cũ thiếu hẳn alt (quét a11y 21/11: 150 ảnh, 16 bài) → alt rỗng (ảnh minh hoạ). Ảnh bọc trong liên kết
+        // được gắn nhãn ở bước sau.
+        if (attribs.alt === undefined) attribs.alt = "";
+        return { tagName: tag, attribs };
+      },
+      // iframe nhúng thiếu tiêu đề (axe frame-title) → tiêu đề chung; bất biến khi làm sạch lại.
+      iframe: (tag, attribs) => {
+        if (!attribs.title) attribs.title = /youtu/i.test(attribs.src ?? "") ? "Video YouTube" : "Nội dung nhúng";
         return { tagName: tag, attribs };
       },
     },

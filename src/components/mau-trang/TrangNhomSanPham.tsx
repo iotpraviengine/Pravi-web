@@ -140,7 +140,7 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
         </section>
       ) : null}
       {cungCap.filter((c) => c.so > 0).length > 1 ? (
-        <nav className={s.nhomKhac} aria-label="Nhóm khác">
+        <nav className={`${s.nhomKhac} ${s.dai}`} aria-label="Nhóm khác">
           <span>Nhóm khác:</span>
           <ul>
             {cungCap
