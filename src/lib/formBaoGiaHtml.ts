@@ -48,7 +48,9 @@ button{margin-top:24px;min-height:48px;padding:0 24px;font:inherit;font-weight:6
 <label for="dienTich">Diện tích màn, m²</label>
 <input id="dienTich" name="dienTich" inputmode="decimal" value="${e(gt.dienTich)}"${aria("dienTich")}>${o("dienTich")}
 <label for="khiNaoCan">Khi nào cần</label>${chon("khiNaoCan", KHI_NAO_CAN)}${o("khiNaoCan")}
-${["hoTen", "emailKhach", "sanPham", "khuVuc"].map((k) => `<label for="${k}">${TEN_O[k]}</label><input id="${k}" name="${k}" value="${e(gt[k])}"${aria(k)}>${o(k)}`).join("")}
+<label for="hoTen">Họ tên *</label>
+<input id="hoTen" name="hoTen" autocomplete="name" required value="${e(gt.hoTen)}"${aria("hoTen")}>${o("hoTen")}
+${["emailKhach", "sanPham", "khuVuc"].map((k) => `<label for="${k}">${TEN_O[k]}</label><input id="${k}" name="${k}" value="${e(gt[k])}"${aria(k)}>${o(k)}`).join("")}
 <label for="soLuong">Số lượng</label>
 <input id="soLuong" name="soLuong" inputmode="numeric" value="${e(gt.soLuong)}"${aria("soLuong")}>${o("soLuong")}
 <label for="moiTruong">Môi trường lắp</label>${chon("moiTruong", MOI_TRUONG)}${o("moiTruong")}

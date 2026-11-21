@@ -1,3 +1,4 @@
+import { parse } from "node-html-parser";
 import config from "@payload-config";
 import { getPayload } from "payload";
 
@@ -57,7 +58,9 @@ export type TheBai = { id: number | string; tieuDe: string; slug: string; ngayDa
 
 /** Nhãn loại bài trên thẻ (kiểu luxwave.vn: "TIN TỨC", "KIẾN THỨC LED"…). */
 export const NHAN_LOAI_BAI: Record<string, string> = { "tin-tuc": "Tin tức", "doi-ngoai": "Tin đối ngoại", "su-kien": "Sự kiện", "noi-bo": "Hoạt động doanh nghiệp", "kien-thuc": "Kiến thức", "so-sanh": "So sánh", "du-an": "Dự án" };
-const boThe = (v: string) => v.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+/** Chữ thuần từ HTML: bỏ thẻ, giải mã thực thể (&amp; → &, Fable X-02), gộp khoảng trắng. */
+export const chuThuong = (v: string) => parse(v).textContent.replace(/ /g, " ").replace(/\s+/g, " ").trim();
+const boThe = chuThuong;
 
 /** Ngày dạng 20/11/2026 (múi giờ Việt Nam) — cùng một chuỗi ở máy chủ và mọi máy khách. */
 export function ngayVN(iso?: string | null): string {
@@ -90,7 +93,8 @@ export function TheBaiViet({ bai }: { bai: TheBai }) {
     <a className={s.theBai} href={duongDanChuan(bai.slug)}>
       <span className={s.theBaiAnh}>
         {anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}
-        <span className={s.theBaiNhan}>{NHAN_LOAI_BAI[bai.loaiBai ?? "tin-tuc"] ?? "Tin tức"}</span>
+        {/* Fable X-07: bài nhập từ WordPress đều mang loại mặc định "tin-tuc" → chỉ hiện nhãn khi biên tập đã chọn loại khác. */}
+        {bai.loaiBai && bai.loaiBai !== "tin-tuc" && NHAN_LOAI_BAI[bai.loaiBai] ? <span className={s.theBaiNhan}>{NHAN_LOAI_BAI[bai.loaiBai]}</span> : null}
       </span>
       <span className={s.theBaiThan}>
         {/* Thẻ nằm ngay dưới h1 của trang danh sách → h2 (Codex P5-10). */}

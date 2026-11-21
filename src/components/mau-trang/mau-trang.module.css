@@ -944,3 +944,36 @@
   color: var(--link);
   font-weight: 600;
 }
+
+/* Fable X-03: đầu bài tràn khung bằng margin âm theo vw — cắt phần dư do thanh cuộn dọc (không tạo thanh cuộn ngang). */
+.baiMain {
+  overflow-x: clip;
+}
+/* Fable X-09: mục lục gập cho điện thoại. */
+.baiMucLucNho {
+  margin: 0 0 24px;
+  border: 1px solid var(--line);
+}
+.baiMucLucNho > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.baiMucLucNho ol {
+  margin: 0;
+  padding: 0 16px 12px 36px;
+}
+.baiMucLucNho a {
+  display: block;
+  padding: 6px 0;
+  color: var(--text-soft);
+  font-size: var(--step-small);
+}
+@media (min-width: 1040px) {
+  .baiMucLucNho {
+    display: none;
+  }
+}

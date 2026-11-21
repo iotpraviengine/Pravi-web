@@ -18,6 +18,7 @@ export const MOI_TRUONG = ["Trong nhà", "Ngoài trời", "Bán ngoài trời"] 
 export const DO_DAI = { hoTen: 100, moTa: 2000, sanPham: 200, khuVuc: 100, emailKhach: 200 } as const;
 /** Form báo giá kiểu luxwave.vn (21/11): email không bắt buộc. */
 export const LOI_EMAIL = "Email chưa đúng dạng, ví dụ ten@congty.vn";
+export const LOI_HO_TEN = "Nhập họ tên để kỹ thuật SKV xưng hô khi gọi lại.";
 
 /**
  * Giá trị lưu trong DB của một lựa chọn: không dấu, chỉ [a-z0-9-] (Payload dùng giá trị select làm tên enum GraphQL —
@@ -102,6 +103,9 @@ export function kiemBaoGia(nhap: Record<string, unknown>): KetQuaKiem {
     return s;
   };
   const hoTen = chu("hoTen");
+  // Fable X-01: form có ô họ tên (Báo giá, Liên hệ — kiểu Luxwave) thì bắt buộc cả ở máy chủ. Form trang chủ (bản duyệt)
+  // không có ô này nên không gửi khóa hoTen.
+  if ("hoTen" in nhap && !hoTen && !loi.hoTen) loi.hoTen = LOI_HO_TEN;
   const moTa = chu("moTa");
   const sanPham = chu("sanPham");
   const khuVuc = chu("khuVuc");

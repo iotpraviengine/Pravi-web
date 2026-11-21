@@ -17,7 +17,25 @@ import s from "./mau-trang.module.css";
  * Danh sách bài (T068, T069): dùng cho trang chuyên mục (`chuyenMuc` có giá trị) và tuyến cố định /tin-tuc/ (mọi bài).
  * Mã 404 cho ?trang vượt phạm vi do proxy quyết; notFound() ở đây chỉ là lớp phòng thủ khi gọi thẳng.
  */
-export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tieuDe: string; moTa?: string | null; goc: string; trang: number; chuyenMuc?: number | string }) {
+export async function DanhSachBai({
+  tieuDe,
+  moTa,
+  goc,
+  trang,
+  chuyenMuc,
+  nhan,
+  lienKetMuc,
+}: {
+  tieuDe: string;
+  moTa?: string | null;
+  goc: string;
+  trang: number;
+  chuyenMuc?: number | string;
+  /** Nhãn nhỏ trên tiêu đề (kiểu Luxwave); mặc định "Tin tức" cho chuyên mục con, tên mục cho mục cấp 1. */
+  nhan?: string;
+  /** Hàng chuyên mục dưới đoạn dẫn (trang /tin-tuc/) — thay khối "Trong mục này" (Fable X-06). */
+  lienKetMuc?: { ten: string; href: string }[];
+}) {
   const [r, dh] = await Promise.all([layBaiCongKhai(chuyenMuc !== undefined ? { chuyenMuc: { in: [chuyenMuc] } } : {}, MOI_TRANG, trang), docDieuHuong()]);
   // Chuyên mục là mục menu cấp 1 (Giải pháp) thì không nằm dưới "Tin tức" trong breadcrumb (sườn FR-018).
   const laCap1 = tatCaMuc(dh).some((m) => m.href === goc);
@@ -58,11 +76,23 @@ export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tie
         </nav>
         {/* Đầu trang danh sách tin theo luxwave.vn: nhãn mục, tiêu đề lớn, đoạn dẫn, căn giữa vùng hẹp. */}
         <div className={s.dsTinDau}>
-          <p className={s.spMucTieuDe}>{chuyenMuc !== undefined && !laCap1 ? "Tin tức" : tieuDe}</p>
+          <p className={s.spMucTieuDe}>{nhan ?? (chuyenMuc !== undefined && !laCap1 ? "Tin tức" : tieuDe)}</p>
           <h1 className={s.tenSp}>{tieuDe}</h1>
           {moTa ? <p className={s.moTaNhom}>{moTa}</p> : null}
+          {lienKetMuc?.length ? (
+            <nav className={s.nhomKhac} aria-label="Chuyên mục">
+              <span>Chuyên mục:</span>
+              <ul>
+                {lienKetMuc.map((c) => (
+                  <li key={c.href}>
+                    <a href={c.href}>{c.ten}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
         </div>
-        {trang === 1 ? <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} /> : null}
+        {trang === 1 && !lienKetMuc ? <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} /> : null}
       </div>
       <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-label={`Bài viết: ${tieuDe}`}>
         <p className="muted small" style={{ marginBottom: 16 }}>

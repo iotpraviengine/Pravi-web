@@ -122,7 +122,7 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
         Nhu cầu của bạn
       </label>
       <textarea className={s.o} id="o-moTa" name="moTa" rows={5} maxLength={2000} placeholder="Ví dụ: cần màn LED 4 × 3 m cho phòng họp, dự kiến lắp tháng 3…" {...aria("moTa")} />
-      <p className={s.goiY}>Càng cụ thể, kỹ thuật tư vấn càng nhanh. Viết ngắn cũng được, kỹ thuật sẽ hỏi thêm khi gọi.</p>
+      <p className={s.goiY}>Vài dòng về công trình: ở đâu, màn bao lớn, dùng làm gì. Chưa rõ thì để trống.</p>
       {dongLoi("moTa")}
 
       <details className={s.thuGon} open={moDuAn}>
@@ -223,7 +223,7 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
         {dangGui ? "Đang gửi…" : "Gửi yêu cầu tư vấn"} <span aria-hidden="true">→</span>
       </button>
       <p className={s.dongY}>
-        Gửi đồng nghĩa với việc bạn đồng ý SKV liên hệ qua thông tin đã cung cấp. <Link href="/chinh-sach-bao-mat-thong-tin/">Chính sách bảo mật thông tin</Link>.
+        Thông tin bạn gửi được xử lý theo <Link href="/chinh-sach-bao-mat-thong-tin/">Chính sách bảo mật thông tin</Link> của SKV.
       </p>
       <p className={s.loi} role="alert" aria-live="assertive">
         {loiChung}

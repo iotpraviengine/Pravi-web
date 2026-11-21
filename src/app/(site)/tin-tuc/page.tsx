@@ -34,22 +34,15 @@ export default async function TinTuc({ searchParams }: Props) {
     ten: string;
     slug: string;
   }[];
+  // Fable X-06: đầu trang theo Luxwave — nhãn, tiêu đề, đoạn dẫn, hàng chuyên mục, rồi lưới thẻ (bỏ dải nút cũ phía trên).
   return (
-    <>
-      {cm.length ? (
-        <nav className="container" aria-label="Chuyên mục" style={{ paddingTop: 24 }}>
-          <ul style={{ display: "flex", flexWrap: "wrap", gap: 8, listStyle: "none", padding: 0, margin: 0 }}>
-            {cm.map((c) => (
-              <li key={c.id}>
-                <a className="btn btn--ghost" href={duongDanChuan(c.slug)} style={{ minHeight: 44 }}>
-                  {c.ten}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
-      <DanhSachBai tieuDe="Tin tức" goc="/tin-tuc/" trang={trang} />
-    </>
+    <DanhSachBai
+      tieuDe="Tin tức"
+      nhan="SKV Lighting"
+      moTa="Tin sản phẩm, dự án và hoạt động của SKV Lighting về màn hình LED, đèn sân khấu, bộ xử lý hình ảnh và thiết bị hiệu ứng."
+      goc="/tin-tuc/"
+      trang={trang}
+      lienKetMuc={cm.map((c) => ({ ten: c.ten, href: duongDanChuan(c.slug) }))}
+    />
   );
 }

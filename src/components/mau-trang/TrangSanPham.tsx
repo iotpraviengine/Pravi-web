@@ -97,6 +97,19 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const nguon = [...new Set(congKhai.map((h) => idCua(h.nguonTaiLieu as Ref)).filter(Boolean).map(String))].map((id) => nguonKiem.taiLieu.get(id)!).filter(Boolean);
   const nguonUrl = [...new Set(congKhai.map((h) => h.nguonUrl).filter((u): u is string => Boolean(u)))];
   const catalog = ((catalogR?.docs ?? []) as unknown as TaiLieuCk[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
+  // Fable X-04: ô "thông số chính" như Luxwave — bỏ dòng Model/Mã (sếp tạm bỏ mã model), ưu tiên thông số quyết định mua
+  // (pixel pitch, độ sáng, tần số quét, độ phân giải, công suất…), còn lại theo thứ tự bảng; tối đa 5 dòng.
+  const UU_TIEN = [/pixel|khoảng cách điểm|pitch/i, /độ sáng|brightness|nits/i, /tần số quét|refresh/i, /độ phân giải|resolution|tải điểm ảnh|load capacity/i, /công suất|power/i, /cổng|input|đầu vào|khe/i, /ip\d|chống nước/i];
+  const thuHang = (ten: string) => {
+    const k = UU_TIEN.findIndex((r) => r.test(ten));
+    return k === -1 ? UU_TIEN.length : k;
+  };
+  const thongSoChinh = congKhai
+    .map((h, i) => ({ h, i }))
+    .filter(({ h }) => !/^(model|mã|mã model|tên sản phẩm)$/i.test(h.ten.trim()))
+    .sort((a, b) => thuHang(a.h.ten) - thuHang(b.h.ten) || a.i - b.i)
+    .slice(0, 5)
+    .map(({ h }) => h);
   const anh = (sp.anh ?? []).filter((a): a is AnhCongKhai => Boolean(a && typeof a === "object" && (a as AnhCongKhai).url));
   const chinh = anhDau(anh);
   const hienNoiDung = !sp.canDuyetVan;
@@ -116,7 +129,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             name: sp.ten,
             url,
             description: moTa,
-            ...(sp.ma ? { sku: sp.ma } : {}),
             ...(coHang ? { brand: { "@type": "Brand", name: hang!.ten } } : {}),
             ...(anh.length ? { image: anh.map((a) => absolute(a.url!)) } : {}),
             ...(congKhai.length ? { additionalProperty: congKhai.map((h) => ({ "@type": "PropertyValue", name: h.ten, value: giaTriHienThi(h) })) } : {}),
@@ -172,9 +184,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
             {moTaNganSach ? <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} /> : null}
 
-            {congKhai.length ? (
+            {thongSoChinh.length ? (
               <ul className={s.spThongSoChinh} aria-label="Thông số chính" data-thong-so-chinh="">
-                {congKhai.slice(0, 5).map((h, i) => (
+                {thongSoChinh.map((h, i) => (
                   <li key={i}>
                     <svg viewBox="0 0 16 16" aria-hidden="true">
                       <path d="m3 8.5 3 3 7-7" />

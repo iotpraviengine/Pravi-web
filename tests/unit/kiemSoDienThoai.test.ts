@@ -76,4 +76,10 @@ describe("kiemBaoGia: trường ngữ cảnh T113", () => {
     if (kq.ok) return;
     expect(Object.keys(kq.loi).sort()).toEqual(["hoTen", "moiTruong", "soLuong"]);
   });
+  it("Fable X-01: form có ô họ tên mà để trống → lỗi ở máy chủ (gọi API thẳng cũng không lọt)", () => {
+    const kq = kiemBaoGia({ soDienThoai: "0912345678", hoTen: "   " });
+    expect(kq.ok).toBe(false);
+    if (kq.ok) return;
+    expect(Object.keys(kq.loi)).toEqual(["hoTen"]);
+  });
 });

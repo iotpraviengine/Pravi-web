@@ -64,10 +64,10 @@ export default async function BaoGia({ searchParams }: Props) {
         <h1 className={s.tieuDe}>Vài thông tin, kỹ thuật SKV gọi lại.</h1>
         {model ? (
           <p className={s.dan}>
-            Báo giá cho <a href={model.href}>{model.ten}</a>. Form ngắn để SKV có đủ thông tin; chi tiết kỹ thuật, số lượng và lắp đặt sẽ được hỏi thêm khi gọi.
+            Báo giá cho <a href={model.href}>{model.ten}</a>. Họ tên và số điện thoại là đủ để bắt đầu; số lượng, cấu hình và lắp đặt kỹ thuật SKV sẽ trao đổi khi gọi lại.
           </p>
         ) : (
-          <p className={s.dan}>Form ngắn để SKV có đủ thông tin. Chi tiết kỹ thuật được hỏi thêm qua điện thoại, nhanh và chính xác hơn form dài.</p>
+          <p className={s.dan}>Họ tên và số điện thoại là đủ để bắt đầu. Kỹ thuật SKV gọi lại, hỏi về công trình rồi mới báo giá.</p>
         )}
 
         <section aria-label="Gửi yêu cầu" className={s.khoiForm}>

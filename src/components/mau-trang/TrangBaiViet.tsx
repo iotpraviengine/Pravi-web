@@ -8,7 +8,7 @@ import { lamSachHtml } from "@/lib/lamSachHtml";
 import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
-import { idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheBaiViet, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheBaiViet, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
@@ -59,23 +59,29 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
   // Bài theo luxwave.vn (sếp chốt 21/11): mỗi H2 có neo để làm mục lục "Trên trang" ở cột phải (máy tính).
   const mucLuc: { id: string; ten: string }[] = [];
-  const daDung = new Set<string>();
-  const noiDung = (b.noiDung ? lamSachHtml(b.noiDung).html : "").replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
-    const ten = ben.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
-    let id = taoSlug(ten) || `muc-${mucLuc.length + 1}`;
-    while (daDung.has(id)) id += "-2";
-    daDung.add(id);
+  const htmlSach = b.noiDung ? lamSachHtml(b.noiDung).html : "";
+  // Fable X-08: giữ id sẵn có (link chia sẻ #ftoc-heading-… vẫn nhảy đúng); id mới không trùng bất kỳ id nào trong bài.
+  const daDung = new Set<string>([...htmlSach.matchAll(/\sid="([^"]+)"/gi)].map((m) => m[1]));
+  const noiDung = htmlSach.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
+    // Fable X-02: chữ mục lục giải mã thực thể (&amp; → &) trước khi hiện và trước khi tạo neo.
+    const ten = chuThuong(ben);
+    const idCu = (thuocTinh ?? "").match(/\sid="([^"]+)"/i)?.[1];
+    let id = idCu;
+    if (!id) {
+      id = taoSlug(ten) || `muc-${mucLuc.length + 1}`;
+      while (daDung.has(id)) id += "-2";
+      daDung.add(id);
+    }
     if (ten) mucLuc.push({ id, ten });
-    const tt = (thuocTinh ?? "").replace(/\sid="[^"]*"/i, "");
-    return `<h2${tt} id="${id}">${ben}</h2>`;
+    return idCu ? `<h2${thuocTinh}>${ben}</h2>` : `<h2${thuocTinh ?? ""} id="${id}">${ben}</h2>`;
   });
   const phutDoc = Math.max(1, Math.round(noiDung.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
   const lienQuan = cm[0] ? await layBaiCongKhai({ and: [{ chuyenMuc: { in: [cm[0].id] } }, { id: { not_equals: b.id } }] }, 3) : null;
-  const tomTatSach = b.tomTat ? b.tomTat.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
+  const tomTatSach = b.tomTat ? chuThuong(b.tomTat) : "";
   const url = absolute(duongDanChuan(b.slug));
 
   return (
-    <main className="container">
+    <main className={`container ${s.baiMain}`}>
       <JsonLd
         nodes={[
           {
@@ -128,6 +134,19 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
       <div className={s.baiKhung}>
         <div className={s.baiThan}>
+          {/* Fable X-09: điện thoại không có cột mục lục → khối gập "Trên trang" (chạy khi tắt JS). */}
+          {mucLuc.length > 1 ? (
+            <details className={s.baiMucLucNho}>
+              <summary>Trên trang ({mucLuc.length} mục)</summary>
+              <ol>
+                {mucLuc.map((m) => (
+                  <li key={m.id}>
+                    <a href={`#${m.id}`}>{m.ten}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : null}
           {anh?.url ? (
             <p className={s.baiAnh}>
               <img src={anh.url} alt={anh.alt || ""} decoding="async" />
