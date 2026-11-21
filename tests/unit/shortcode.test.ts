@@ -48,7 +48,7 @@ describe("mở rộng shortcode Flatsome trước khi làm sạch", () => {
     expect(ra).toContain("youtube-nocookie.com/embed/kAeRcPW13tk");
     expect(ra).toContain('<a href="tel:0968240789">Gọi hotline</a>');
     expect(ra).toContain("<h3>Nhân viên kinh doanh</h3>");
-    expect(ra).toContain('<a href="/den-par-led/">'); // liên kết nội bộ thành tương đối
+    expect(ra).toContain('<a href="/den-par-led/"'); // liên kết nội bộ thành tương đối
     expect(ra).not.toMatch(/\[\/?[a-z_-]+/);
   });
 

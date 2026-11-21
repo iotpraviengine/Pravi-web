@@ -52,7 +52,7 @@ function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: G
   const sach = sanitizeHtml(truoc, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "figure", "figcaption", "iframe", "h1", "h2", "video", "source"]),
     allowedAttributes: {
-      a: ["href", "title", "target", "rel"],
+      a: ["href", "title", "target", "rel", "aria-label"],
       img: ["src", "alt", "title", "width", "height", "srcset", "sizes", "loading"],
       iframe: ["src", "width", "height", "allow", "allowfullscreen", "title"],
       video: ["src", "controls", "poster", "width", "height"],
@@ -81,5 +81,11 @@ function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: G
       },
     },
   });
-  return { html: sach, ghi };
+  // Liên kết chỉ bọc một ảnh không có chữ thay thế (ảnh WordPress mở to) không có tên cho trình đọc màn hình (axe link-name,
+  // quét a11y 21/11) → gắn nhãn. Bất biến: lần làm sạch sau thấy aria-label rồi thì bỏ qua.
+  const coNhan = sach.replace(/<a((?:(?!aria-label)[^>])*)>(\s*<img\b[^>]*\balt=""[^>]*\/?>\s*)<\/a>/gi, (_, thuocTinh: string, anh: string) => {
+    const laAnh = /href="[^"]+\.(?:jpe?g|png|webp|gif|avif)(?:[?#][^"]*)?"/i.test(thuocTinh);
+    return `<a${thuocTinh} aria-label="${laAnh ? "Xem ảnh lớn" : "Xem chi tiết"}">${anh}</a>`;
+  });
+  return { html: coNhan, ghi };
 }
