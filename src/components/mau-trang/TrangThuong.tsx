@@ -8,6 +8,7 @@ import type { CauHoi } from "@/fields/xacMinh";
 import { docDieuHuong } from "@/lib/dieuHuong";
 
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
+import { KhoiChungToiLaAi } from "./KhoiChungToiLaAi";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
@@ -59,6 +60,7 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
         {noiDung ? <div className="prose" data-van="noi-dung-trang" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
         {/* Trang tổng mục (Dịch vụ, Về SKV, Thương hiệu…): liệt kê trang con theo menu (sườn FR-018). */}
         <DanhSachTrongMuc href={href} tieuDe={t.slug === "thuong-hieu" ? "Các thương hiệu" : "Trong mục này"} />
+        {laDichVu ? <KhoiChungToiLaAi trangHienTai={href} /> : null}
         <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
         {laDichVu ? <NutBaoGia nguon={t.slug} loiMoi={`Cần ${t.tieuDe.toLocaleLowerCase("vi")}? Gửi nhu cầu, kỹ thuật SKV khảo sát và báo giá.`} /> : null}
       </article>

@@ -26,6 +26,7 @@ import { DemGui } from "./collections/DemGui";
 import { CauHinh } from "./globals/CauHinh";
 import { DieuHuong } from "./globals/DieuHuong";
 import { diemXoaVinhVien } from "./endpoints/xoaVinhVien";
+import { GioiThieuSKV } from "./globals/GioiThieuSKV";
 import { LienHe } from "./globals/LienHe";
 import { TrangChu } from "./globals/TrangChu";
 
@@ -51,7 +52,7 @@ export default buildConfig({
     fallbackLanguage: "vi",
   },
   collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, BaiViet, ChuyenMuc, Trang, CongTrinh, YeuCauBaoGia, DemGui, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
-  globals: [TrangChu, LienHe, DieuHuong, CauHinh, PhienBanUrl],
+  globals: [TrangChu, LienHe, GioiThieuSKV, DieuHuong, CauHinh, PhienBanUrl],
   // T073: xóa vĩnh viễn có xác nhận hai bước, kiểm tham chiếu, nhật ký.
   endpoints: [diemXoaVinhVien],
   editor: lexicalEditor(),

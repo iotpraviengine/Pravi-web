@@ -53,7 +53,7 @@ export const TrangChu: GlobalConfig = {
       fields: [
         { name: "lienKetManLed", label: "“Xem màn hình LED”", type: "text", defaultValue: "/man-hinh-led/" },
         { name: "lienKetDenSanKhau", label: "“Xem đèn sân khấu”", type: "text", defaultValue: "/den-san-khau/" },
-        { name: "lienKetCongTrinh", label: "“Xem tất cả dự án”", type: "text", defaultValue: "/du-an-thi-cong/" },
+        { name: "lienKetCongTrinh", label: "“Xem tất cả dự án”", type: "text", defaultValue: "/cong-trinh/" },
         { name: "lienKetTinTuc", label: "“Tất cả tin”", type: "text", defaultValue: "/tin-tuc/" },
       ],
     },

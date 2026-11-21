@@ -11,6 +11,7 @@ import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { demSanPham, dieuKienSanPham, docCayNhom, viTriNhom } from "@/lib/cayNhom";
 
 import { laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
+import { KhoiChungToiLaAi } from "./KhoiChungToiLaAi";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
@@ -155,6 +156,7 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </div>
         </section>
       ) : null}
+      <KhoiChungToiLaAi />
       <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
       <NutBaoGia nguon={n.slug} loiMoi={`Cần tư vấn cấu hình và báo giá ${n.ten}? Gửi nhu cầu, kỹ thuật SKV gọi lại.`} />
     </main>

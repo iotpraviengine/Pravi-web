@@ -124,7 +124,7 @@ gửi lại). **Khách hàng → Yêu cầu báo giá:** đổi **Trạng thái*
 
 **Cấu hình trang → Điều hướng (menu).** Mục cấp 1, menu con nhập tay hoặc **tự động** (Sản phẩm: nhóm lớn → nhóm nhỏ;
 Giải pháp: nhóm ứng dụng; Thương hiệu: nhóm hãng). Chỉ nhận đường dẫn trong web đang có; trang bị gỡ thì mục tự ẩn.
-**Chân trang: chính sách** — các trang chính sách. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó.
+**Chân trang: chính sách** — các trang chính sách. **Cấu hình trang → Giới thiệu SKV (Chúng tôi là ai)**: khối ở cuối trang nhóm sản phẩm và trang dịch vụ (đoạn giới thiệu, việc SKV làm, khách tiêu biểu, con số). Chỉ điền con số đã xác nhận; ô trống thì không hiện. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó.
 
 ## 12. Rà định kỳ hằng quý (chờ chốt người phụ trách)
 

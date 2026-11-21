@@ -118,6 +118,7 @@ export interface Config {
   globals: {
     'trang-chu': TrangChu;
     'lien-he': LienHe;
+    'gioi-thieu-skv': GioiThieuSkv;
     'dieu-huong': DieuHuong;
     'cau-hinh': CauHinh;
     'phien-ban-url': PhienBanUrl;
@@ -125,6 +126,7 @@ export interface Config {
   globalsSelect: {
     'trang-chu': TrangChuSelect<false> | TrangChuSelect<true>;
     'lien-he': LienHeSelect<false> | LienHeSelect<true>;
+    'gioi-thieu-skv': GioiThieuSkvSelect<false> | GioiThieuSkvSelect<true>;
     'dieu-huong': DieuHuongSelect<false> | DieuHuongSelect<true>;
     'cau-hinh': CauHinhSelect<false> | CauHinhSelect<true>;
     'phien-ban-url': PhienBanUrlSelect<false> | PhienBanUrlSelect<true>;
@@ -216,7 +218,7 @@ export interface SanPham {
     moTa?: string | null;
   };
   /**
-   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   * Để trống: tự tạo từ tên khi lưu. Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
   /**
@@ -393,7 +395,7 @@ export interface NhomSanPham {
     moTa?: string | null;
   };
   /**
-   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   * Để trống: tự tạo từ tên khi lưu. Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
   /**
@@ -534,7 +536,7 @@ export interface BaiViet {
    */
   nguoiSua?: (number | null) | NguoiDung;
   /**
-   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   * Để trống: tự tạo từ tên khi lưu. Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
   /**
@@ -600,7 +602,7 @@ export interface ChuyenMuc {
    */
   nguoiSua?: (number | null) | NguoiDung;
   /**
-   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   * Để trống: tự tạo từ tên khi lưu. Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
   /**
@@ -926,7 +928,7 @@ export interface CongThu {
   id: number;
   tieuDe: string;
   /**
-   * Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
+   * Để trống: tự tạo từ tên khi lưu. Chữ thường không dấu, số, gạch ngang (ví dụ novastar-h5). Đổi đường dẫn của trang đã xuất bản sẽ tự tạo chuyển hướng 301 từ địa chỉ cũ.
    */
   slug: string;
   /**
@@ -1796,6 +1798,43 @@ export interface LienHe {
   createdAt?: string | null;
 }
 /**
+ * Hiện ở cuối trang nhóm sản phẩm và trang dịch vụ.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gioi-thieu-skv".
+ */
+export interface GioiThieuSkv {
+  id: number;
+  /**
+   * Tự ghi khi lưu hoặc khôi phục. Xem lịch sử ở thẻ Phiên bản.
+   */
+  nguoiSua?: (number | null) | NguoiDung;
+  tieuDe: string;
+  doan: string;
+  viecLam?:
+    | {
+        ten: string;
+        moTa?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  daThiCongCho?: string | null;
+  /**
+   * Ví dụ năm thành lập, số dự án đã làm. Chỉ điền số đã xác nhận. Để trống thì khối không hiện phần này.
+   */
+  conSo?:
+    | {
+        so: string;
+        nhan: string;
+        id?: string | null;
+      }[]
+    | null;
+  lienKet?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "dieu-huong".
  */
@@ -1950,6 +1989,35 @@ export interface LienHeSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gioi-thieu-skv_select".
+ */
+export interface GioiThieuSkvSelect<T extends boolean = true> {
+  nguoiSua?: T;
+  tieuDe?: T;
+  doan?: T;
+  viecLam?:
+    | T
+    | {
+        ten?: T;
+        moTa?: T;
+        url?: T;
+        id?: T;
+      };
+  daThiCongCho?: T;
+  conSo?:
+    | T
+    | {
+        so?: T;
+        nhan?: T;
+        id?: T;
+      };
+  lienKet?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
