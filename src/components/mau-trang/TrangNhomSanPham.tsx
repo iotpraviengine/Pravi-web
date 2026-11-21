@@ -77,7 +77,7 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
-              <Link href="/">Trang chủ</Link>
+              <Link href="/" prefetch={false}>Trang chủ</Link>
             </li>
             {viTri.map((v) => (
               <li key={v.href}>

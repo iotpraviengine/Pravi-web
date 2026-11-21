@@ -41,7 +41,7 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
-              <Link href="/">Trang chủ</Link>
+              <Link href="/" prefetch={false}>Trang chủ</Link>
             </li>
             {mucCha ? (
               <li>

@@ -105,7 +105,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       <nav aria-label="Vị trí trang" className={s.baiViTri}>
         <ol className="breadcrumb">
           <li>
-            <Link href="/">Trang chủ</Link>
+            <Link href="/" prefetch={false}>Trang chủ</Link>
           </li>
           {cap1 ? null : (
             <li>
