@@ -48,7 +48,8 @@ export async function nhapThuongHieu(payload: Payload, wp: Wp, tk: ThongKe, ghiD
   );
   const brands = JSON.parse(readFileSync(path.resolve("content/brands.json"), "utf8")) as { name: string; badge?: string; text?: string; featured?: boolean }[];
   const TRONG_TAM = ["ledman", "novastar", "boe", "pixelhue", "djpower", "muxwave"];
-  const DOI_TAC_TRANG_CHU = ["boe", "novastar", "pixelhue", "ledman", "muxwave", "gloshine", "yellow-river", "djpower", "magnimage", "filmbase"];
+  // Sếp 21/11: NovaStar, PixelHue, BOE lên đầu; rồi các hãng trọng tâm (tô đỏ) LedMan, DJPower, Muxwave.
+  const DOI_TAC_TRANG_CHU = ["novastar", "pixelhue", "boe", "ledman", "djpower", "muxwave", "gloshine", "yellow-river", "magnimage", "filmbase"];
   // Tên miền tài liệu chính thức: chỉ ghi khi chắc chắn; còn lại để nhân viên bổ sung (không đoán).
   // en-website001.oss-us-east-1.aliyuncs.com: kho tài liệu của trang NovaStar (đúng host bucket, không phải cả aliyuncs.com).
   const TEN_MIEN: Record<string, string[]> = { novastar: ["novastar.tech", "en-website001.oss-us-east-1.aliyuncs.com"], pixelhue: ["pixelhue.com"] };

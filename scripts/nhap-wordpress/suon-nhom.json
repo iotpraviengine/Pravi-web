@@ -45,5 +45,5 @@
 
   "san-pham-khac": { "ten": "Sản phẩm khác", "cha": null, "loai": "khac", "thuTu": 99 }
  },
- "hang": ["skv", "leyard", "czcl", "uad", "g-energy", "ledman", "yellow-river", "glux", "lemass", "novastar", "pixelhue", "djpower", "magnimage", "boe-mled", "filmbase", "gloshine", "muxwave"]
+ "hang": ["novastar", "pixelhue", "boe-mled", "ledman", "djpower", "muxwave", "skv", "leyard", "czcl", "uad", "g-energy", "yellow-river", "glux", "lemass", "magnimage", "filmbase", "gloshine"]
 }

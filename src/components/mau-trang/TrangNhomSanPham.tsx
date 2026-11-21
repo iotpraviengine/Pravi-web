@@ -31,7 +31,8 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
   const [conDem, spR] = await Promise.all([
     Promise.all(cay.con(n.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) }))),
     // Fable F-07: xếp theo thứ tự nhóm con trong sườn rồi theo tên — ở "Đèn sân khấu", đèn đứng trước bàn điều khiển, phụ kiện.
-    laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang, ["nhomChinh.thuTu", "ten", "id"]),
+    // Sếp 21/11: sản phẩm hãng chính (NovaStar, PixelHue, BOE, rồi LedMan, DJPower, Muxwave) lên đầu — theo thứ tự hãng.
+    laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang, ["thuongHieu.thuTu", "nhomChinh.thuTu", "ten", "id"]),
   ]);
   const viTri = viTriNhom(cay, n.id);
   const lh = await docLienHe();

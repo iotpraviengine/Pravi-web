@@ -131,7 +131,12 @@ export async function apSuon(payload: Payload, tk: ThongKe, ghiDe = false) {
     if (n) muon.set(n.id, { ten: d.ten, cha: idCua(d.cha), loaiNhom: d.loai, thuTu: d.thuTu, ...(d.moi ? { maSuon: key } : {}) });
   }
   const idHang = new Set(cfg.hang.map(idCua).filter((x): x is number => x !== null));
-  for (const id of idHang) muon.set(id, { ...(muon.get(id) ?? {}), cha: null, loaiNhom: "hang" });
+  // Thứ tự hãng = thứ tự trong danh sách `hang` (sếp 21/11: NovaStar, PixelHue, BOE, rồi các hãng trọng tâm LedMan, DJPower,
+  // Muxwave, sau đó hãng khác) — menu Thương hiệu và trang /thuong-hieu/ xếp theo đây.
+  cfg.hang.forEach((slug, i) => {
+    const id = idCua(slug);
+    if (id !== null) muon.set(id, { ...(muon.get(id) ?? {}), cha: null, loaiNhom: "hang", thuTu: (i + 1) * 10 });
+  });
   for (const n of ds) if (n.cha && idHang.has(n.cha) && !muon.has(n.id)) muon.set(n.id, { loaiNhom: "dong" });
 
   for (const n of ds) {

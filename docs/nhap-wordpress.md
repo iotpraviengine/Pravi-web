@@ -33,3 +33,9 @@ ngày chuyển, hoặc báo nhân viên ngừng sửa trong lúc chạy).
   "giu" (tạm giữ) và alias `danh-muc-san-pham/den-san-khau/den-skylight` trỏ về `/den-skylight/`. Khi chạy lại
   `npm run danh-muc-url` trên dump mới, danh mục phải ra: `den-skylight` → 301 `/den-san-khau/` và alias → 301 thẳng
   `/den-san-khau/` (một bước), rồi nhập lại chuyển hướng và quét `--pham-vi san-pham`.
+
+## Sau khi nhập: gán hãng theo danh mục hãng (21/11)
+
+WordPress có ~230 sản phẩm không gắn thuộc tính hãng nhưng nằm trong danh mục hãng (BOE MLED, DJPOWER, NovaStar…). Sau bước
+`san-pham` + `suon`, chạy `npx tsx scripts/gan-hang-theo-danh-muc.ts --ghi` (bỏ `--ghi` để xem trước): sản phẩm "Chưa rõ hãng"
+thuộc đúng một nhóm hãng được gán hãng đó — để sản phẩm hãng chính lên đầu danh sách (sắp theo `thuongHieu.thuTu`).
