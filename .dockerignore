@@ -14,3 +14,7 @@ docs
 specs
 playwright-report
 *.log
+# Codex P8 lượt 3: .env lồng dưới thư mục con (docker/local/.env có mật khẩu) và dữ liệu bản local
+**/.env*
+!.env.example
+docker/local/

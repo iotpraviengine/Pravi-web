@@ -47,7 +47,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           Bỏ qua tới nội dung chính
         </a>
         <header className={s.dau}>
-          <Link href="/" className={s.thuongHieu}>
+          <Link href="/" className={s.thuongHieu} aria-label="SKV Lighting — Trang chủ">
             <img src="/trang-chu/skv-logo.png" width={256} height={212} alt="" />
             <span className={s.tenThuongHieu}>SKV Lighting</span>
           </Link>

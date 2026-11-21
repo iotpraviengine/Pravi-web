@@ -7,10 +7,14 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 
 /** Đường dẫn chuẩn của bản đầu tiên khách đọc được trong một collection (hoặc null nếu trống). */
 async function mau(request: APIRequestContext, loai: string, where = ""): Promise<string | null> {
-  const r = await request.get(`/api/${loai}?limit=1&depth=0&sort=-updatedAt${where}`);
+  const r = await request.get(`/api/${loai}?limit=10&depth=0&sort=-updatedAt${where}`);
   if (!r.ok()) return null;
-  const d = ((await r.json()) as { docs: { slug?: string }[] }).docs[0];
-  return d?.slug ? `/${d.slug}/` : null;
+  // Lấy bản đầu tiên CÓ trang riêng trả 200 (công trình có thể chỉ hiện qua bài dự án).
+  for (const d of ((await r.json()) as { docs: { slug?: string }[] }).docs) {
+    if (!d.slug) continue;
+    if ((await request.get(`/${d.slug}/`, { maxRedirects: 0 })).status() === 200) return `/${d.slug}/`;
+  }
+  return null;
 }
 
 const CO_DINH: [string, string][] = [

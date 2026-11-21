@@ -31,3 +31,15 @@ Codex còn 7 mục; đã sửa 6, giữ 1:
 - P8-07/08: `docker compose up -d --wait postgres`; `B='…'` có tên thật trong dấu nháy.
 - Mới: slug dưới `images/`, `trang-chu/`, `videos/` và tên tệp hệ thống bị proxy bỏ qua → thêm vào `TIEN_TO_HE_THONG` (CMS từ chối); DB hiện không có slug nào như vậy.
 - **Giữ (P8-03):** tệp trong thùng rác vẫn mở qua URL tĩnh — chặn được thì Caddy phải hỏi Payload ở mỗi lượt tải ảnh; ghi là hạn chế đã biết trong docs/khoi-phuc.md.
+
+## Lượt 3 — bản chạy trên máy và script phát hành (cùng ngày)
+
+8 mục, đã sửa cả 8:
+1. `TAO-QUAN-TRI-LOCAL.bat` có ký tự tab trong đường dẫn (printf hiểu `\t`) → sửa lại byte.
+2. `chay.ps1 -NapLai` xoá volume trước khi kiểm có bản phát hành → kiểm dump trước, `pg_dump` DB hiện tại vào `docker/local/sao-luu/` rồi mới xoá.
+3. `docker compose cp` lỗi vẫn chạy tiếp → kiểm `$LASTEXITCODE`, tên tệp tạm theo PID, luôn xoá tệp tạm.
+4. Lệnh Docker lỗi hoặc web chưa lên vẫn báo thành công → kiểm mã thoát từng bước, thoát 1 nếu web chưa sẵn sàng sau 90 giây.
+5. `docker/local/.env` không bị `.dockerignore` loại (mẫu `.env*` chỉ ở gốc) → thêm `**/.env*` và `docker/local/`.
+6. `dung-db-phat-hanh.sh` có thể xoá DB khác nếu truyền tên → chỉ nhận tên bắt đầu bằng `skv_phat_hanh`.
+7. `tong-duyet-vps.sh` dọn theo project và mạng cố định → project `skvtd<PID>`, mạng riêng, chỉ xoá mạng do lượt đó tạo.
+8. Sitemap: `encodeURI` giữ `&` → mã hoá từng đoạn bằng `encodeURIComponent`.

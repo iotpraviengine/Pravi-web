@@ -14,6 +14,7 @@ $env:QUAN_TRI_TEN = $ten
 $env:QUAN_TRI_MAT_KHAU = Ro $mk
 try {
   docker compose --profile tools run --rm -e QUAN_TRI_EMAIL -e QUAN_TRI_TEN -e QUAN_TRI_MAT_KHAU migrate npx payload run scripts/tao-quan-tri.ts
+  if ($LASTEXITCODE -ne 0) { Write-Host 'Tao tai khoan loi.'; exit 1 }
 } finally {
   Remove-Item Env:QUAN_TRI_MAT_KHAU -ErrorAction SilentlyContinue
 }

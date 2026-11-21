@@ -294,6 +294,11 @@ button {
   color: var(--text);
   font-weight: 600;
 }
+/* Liên kết trong đoạn dẫn phải phân biệt được không chỉ bằng màu (axe link-in-text-block, quét a11y 21/11). */
+.lead a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .muted {
   color: var(--text-2);
 }

@@ -19,7 +19,8 @@ for a in "$@"; do
     *) DB=$a ;;
   esac
 done
-[[ "$DB" =~ ^[a-z_][a-z0-9_]{2,40}$ && "$DB" != skv ]] || { echo "Tên DB không hợp lệ (không được là skv): $DB"; exit 1; }
+# Codex P8 lượt 3: chỉ dựng (và xoá trước khi dựng) DB có tên bắt đầu bằng skv_phat_hanh — không bao giờ xoá nhầm DB khác.
+[[ "$DB" =~ ^skv_phat_hanh[a-z0-9_]{0,30}$ ]] || { echo "Tên DB phải bắt đầu bằng skv_phat_hanh: $DB"; exit 1; }
 PG="docker compose -f docker/dev.yml exec -T postgres"
 docker ps --format '{{.Names}}' | grep -q mariadb-nhap || { echo "MariaDB tạm chưa chạy: docker compose -f docker/dev.yml --profile nhap up -d mariadb-nhap"; exit 1; }
 

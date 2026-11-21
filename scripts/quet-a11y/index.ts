@@ -45,8 +45,15 @@ async function layDanhSach(): Promise<string[]> {
   // Mẫu trang cho 1024 px: bản đầu của mỗi loại lấy qua API công khai.
   for (const loai of ["san-pham", "nhom-san-pham", "chuyen-muc", "bai-viet", "trang", "cong-trinh"]) {
     try {
-      const r = (await (await fetch(`${GOC}/api/${loai}?limit=1&depth=0&sort=-updatedAt`)).json()) as { docs: { slug?: string }[] };
-      if (r.docs[0]?.slug) MAU_TRANG.push(`/${r.docs[0].slug}/`);
+      const r = (await (await fetch(`${GOC}/api/${loai}?limit=10&depth=0&sort=-updatedAt`)).json()) as { docs: { slug?: string }[] };
+      for (const d of r.docs) {
+        if (!d.slug) continue;
+        const u = `/${d.slug}/`;
+        if ((await fetch(GOC + u, { redirect: "manual" })).status === 200) {
+          MAU_TRANG.push(u);
+          break;
+        }
+      }
     } catch {
       /* bỏ qua loại không đọc được */
     }

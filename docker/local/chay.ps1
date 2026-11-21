@@ -38,9 +38,23 @@ if (-not (Test-Path .env)) {
 }
 New-Item -ItemType Directory -Force media | Out-Null
 
+$dump = Get-ChildItem ..\..\du-lieu\phat-hanh\*.dump -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if ($NapLai) {
+  # Codex P8 luot 3: kiem co ban phat hanh va giu ban sao DB hien tai TRUOC khi xoa volume.
+  if (-not $dump) { Viet 'Khong thay ban DB phat hanh (du-lieu\phat-hanh\*.dump) - khong xoa gi.'; exit 1 }
+  $chay = docker compose ps -q postgres
+  if ($chay) {
+    New-Item -ItemType Directory -Force sao-luu | Out-Null
+    $bk = "sao-luu\truoc-nap-lai-$(Get-Date -Format yyyyMMdd-HHmm).dump"
+    docker compose exec -T postgres sh -c 'pg_dump -U skv -d skv -Fc -f /tmp/truoc-nap-lai.dump'
+    if ($LASTEXITCODE -ne 0) { Viet 'Khong sao luu duoc DB hien tai - dung, khong xoa gi.'; exit 1 }
+    docker compose cp postgres:/tmp/truoc-nap-lai.dump $bk
+    if ($LASTEXITCODE -ne 0) { Viet 'Khong chep duoc ban sao luu - dung, khong xoa gi.'; exit 1 }
+    Viet "Da giu ban DB cu: docker\local\$bk"
+  }
   Viet 'Xoa DB local de nap lai...'
   docker compose down -v
+  if ($LASTEXITCODE -ne 0) { Viet 'Khong xoa duoc DB local.'; exit 1 }
   $moi = $true
 }
 
@@ -49,11 +63,12 @@ if ($LASTEXITCODE -ne 0) { Viet 'Postgres khong khoi dong duoc.'; exit 1 }
 
 $coBang = docker compose exec -T postgres psql -U skv -d skv -tAc "select count(*) from information_schema.tables where table_name = 'san_pham'"
 if ($moi -or ($coBang.Trim() -eq '0')) {
-  $dump = Get-ChildItem ..\..\du-lieu\phat-hanh\*.dump -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if (-not $dump) { Viet 'Khong thay ban DB phat hanh (du-lieu\phat-hanh\*.dump). Nho Claude chay scripts/dung-db-phat-hanh.sh'; exit 1 }
   Viet "Nap du lieu: $($dump.Name)"
-  docker compose cp $dump.FullName postgres:/tmp/phat-hanh.dump
-  docker compose exec -T postgres sh -c 'pg_restore -U skv -d skv --no-owner --single-transaction --exit-on-error /tmp/phat-hanh.dump && rm /tmp/phat-hanh.dump'
+  $tam = "/tmp/phat-hanh-$PID.dump"
+  docker compose cp $dump.FullName "postgres:$tam"
+  if ($LASTEXITCODE -ne 0) { Viet 'Khong chep duoc ban phat hanh vao Postgres.'; exit 1 }
+  docker compose exec -T postgres sh -c "pg_restore -U skv -d skv --no-owner --single-transaction --exit-on-error $tam; r=`$?; rm -f $tam; exit `$r"
   if ($LASTEXITCODE -ne 0) { Viet 'Nap du lieu loi.'; exit 1 }
 }
 
@@ -62,10 +77,13 @@ docker compose --profile tools run --rm migrate
 if ($LASTEXITCODE -ne 0) { Viet 'Migration loi.'; exit 1 }
 
 docker compose up -d web caddy
+if ($LASTEXITCODE -ne 0) { Viet 'Khong bat duoc web.'; exit 1 }
+$san = $false
 for ($i = 0; $i -lt 90; $i++) {
-  try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 http://localhost:8090/robots.txt; if ($r.StatusCode -eq 200) { break } } catch { }
+  try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 http://localhost:8090/robots.txt; if ($r.StatusCode -eq 200) { $san = $true; break } } catch { }
   Start-Sleep -Seconds 1
 }
+if (-not $san) { Viet 'Web chua san sang sau 90 giay. Xem: docker compose -f docker\local\compose.yml logs web'; exit 1 }
 $soNguoi = docker compose exec -T postgres psql -U skv -d skv -tAc "select count(*) from nguoi_dung"
 Viet ''
 Viet '  Web SKV dang chay:   http://localhost:8090'

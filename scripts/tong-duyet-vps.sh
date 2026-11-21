@@ -13,9 +13,14 @@ DUMP=${2:?tệp dump}
 [ -f "$DUMP" ] || { echo "Không thấy $DUMP"; exit 1; }
 GOC_DA=$(pwd)
 TD=$(mktemp -d)
-trap 'cd "$TD" && docker compose down -v >/dev/null 2>&1; docker network rm skv_default >/dev/null 2>&1 || true; rm -rf "$TD"' EXIT
+# Codex P8 lượt 3: project và mạng riêng cho mỗi lượt — chỉ dọn tài nguyên do lượt này tạo.
+export COMPOSE_PROJECT_NAME="skvtd$$"
+MANG="skv_default_td$$"
+TAO_MANG=0
+trap 'cd "$TD" && docker compose down -v >/dev/null 2>&1; [ "$TAO_MANG" = 1 ] && docker network rm "$MANG" >/dev/null 2>&1; rm -rf "$TD"' EXIT
 cp docker/vps/compose.yml "$TD/"
 cd "$TD"
+sed -i "s#^  skv_default:#  $MANG:#; s#^      skv_default:#      $MANG:#" compose.yml
 mkdir -p media backup
 MK=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
 {
@@ -33,7 +38,7 @@ services:
   web:
     ports: ["127.0.0.1:3013:3000"]
 EOF
-docker network create skv_default >/dev/null
+docker network create "$MANG" >/dev/null && TAO_MANG=1
 docker compose up -d --wait postgres
 docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --single-transaction --exit-on-error' < "$GOC_DA/$DUMP"
 docker compose --profile tools run --rm migrate
