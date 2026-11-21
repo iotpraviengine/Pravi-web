@@ -1,0 +1,12 @@
+{
+  "_ghiChu": "T081 / quickstart 8: truy vấn → kết quả mong đợi trong 3 sản phẩm đầu của /tim-kiem/. 'slug' = phải có đúng trang đó trong top 3; 'tenChua' = cả 3 sản phẩm đầu đều có chuỗi này trong tên (không phân biệt hoa thường). Dữ liệu theo bản nhập WordPress 16/11.",
+  "ca": [
+    { "q": "H5", "slug": "novastar-h5" },
+    { "q": "h 2", "slug": "novastar-h2" },
+    { "q": "P2.5", "tenChua": "p2.5" },
+    { "q": "máy khói", "tenChua": "khói" },
+    { "q": "may khoi", "tenChua": "khói" },
+    { "q": "P20", "slug": "pixelhue-p20" },
+    { "q": "P2.0", "tenChua": "p2.0" }
+  ]
+}

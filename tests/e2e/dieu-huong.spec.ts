@@ -83,7 +83,7 @@ test("/san-pham/: 6 nhóm lớn theo loại thiết bị (sườn FR-018), đún
   expect(r?.status()).toBe(200);
   await expect(page.locator("meta[name='skv:id']")).toHaveAttribute("content", "tuyen-co-dinh:san-pham");
   await expect(page.locator("h1")).toHaveText("Sản phẩm");
-  await expect(page.locator("main h2")).toHaveText([
+  await expect(page.locator('main ul[aria-label="Nhóm sản phẩm"] h2')).toHaveText([
     "Màn hình LED",
     "Bộ xử lý hình ảnh & điều khiển",
     "Linh kiện màn LED",

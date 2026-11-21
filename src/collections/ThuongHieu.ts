@@ -5,6 +5,7 @@ import { truongHoiDap, truongHoSoPhanPhoi, truongXacMinh, xacMinhLaiKhiSua } fro
 import { baoVeThuongHieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
+import { lamMoi, tag } from "../lib/revalidate";
 
 /**
  * Thương hiệu (T031) — trên giao diện gọi là "đối tác". data-model.md: ThuongHieu.vaiTro, ThuongHieu.trongTam,
@@ -18,7 +19,13 @@ export const ThuongHieu: CollectionConfig = {
   trash: true,
   // Hợp đồng quyền-quan-tri: mọi thay đổi nội dung có lịch sử phiên bản (Codex P3-05 lượt 2).
   versions: { maxPerDoc: 50 },
-  hooks: { beforeChange: [baoVeThuongHieu, xacMinhLaiKhiSua(["hoSoPhanPhoi"])], beforeDelete: [khoaXoaVinhVien] },
+  hooks: {
+    beforeChange: [baoVeThuongHieu, xacMinhLaiKhiSua(["hoSoPhanPhoi"])],
+    beforeDelete: [khoaXoaVinhVien],
+    // T080: tên hãng nằm trong chỉ mục tìm kiếm của sản phẩm.
+    afterChange: [() => lamMoi(tag.timKiem)],
+    afterDelete: [() => lamMoi(tag.timKiem)],
+  },
   fields: [
     truongXoaVinhVien,
     { name: "ten", label: "Tên", type: "text", required: true },

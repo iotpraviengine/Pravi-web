@@ -157,6 +157,10 @@ export const SanPham: CollectionConfig = {
       label: "Giá trị lọc (tự suy từ thông số đã đối chiếu)",
       type: "group",
       admin: { readOnly: true },
+      // P7-02 (Fable): giá trị lưu lúc ghi có thể cũ khi nguồn hết hợp lệ (tài liệu vào thùng rác, hãng đổi tên miền) — khách
+      // KHÔNG đọc giá trị lưu qua API. Trang /san-pham/ đọc bằng context `docBoLoc` rồi tự suy lại từ hàng còn hợp lệ.
+      // Trả nhóm rỗng (không trả null cho cả nhóm — Payload còn đọc tiếp các trường con).
+      hooks: { afterRead: [({ value, req, context }) => (req.user || context?.docBoLoc ? value : { trongNhaNgoaiTroi: null, buocDiemAnh: null })] },
       fields: [
         { name: "trongNhaNgoaiTroi", label: "Trong nhà / ngoài trời", type: "select", options: [{ label: "Trong nhà", value: "trong-nha" }, { label: "Ngoài trời", value: "ngoai-troi" }, { label: "Cả hai", value: "ca-hai" }] },
         { name: "buocDiemAnh", label: "Bước điểm ảnh (mm)", type: "number" },
@@ -207,9 +211,10 @@ export const SanPham: CollectionConfig = {
         if (soLieu.length || (operation === "create" && coChuSo(van))) data.canDuyetVan = true;
         return data;
       },
-      async ({ data, req }) => {
+      async ({ data, originalDoc, req }) => {
         // Hiến pháp II: kiểm nguồn từng hàng đã đối chiếu theo loại nguồn; suy giá trị lọc.
-        const thongSo = (data?.thongSo ?? []) as HangThongSo[];
+        // P7-02: cập nhật một phần (khôi phục từ thùng rác, đổi trạng thái) không mang thongSo → lấy bản đang lưu.
+        const thongSo = (data?.thongSo ?? originalDoc?.thongSo ?? []) as HangThongSo[];
         if (thongSo.some((h) => h.trangThai === "da-doi-chieu")) {
           const hangId = typeof data.thuongHieu === "object" ? data.thuongHieu?.id : data.thuongHieu;
           const hang = hangId ? await req.payload.findByID({ collection: "thuong-hieu", id: hangId, depth: 0, overrideAccess: true, req }) : null;

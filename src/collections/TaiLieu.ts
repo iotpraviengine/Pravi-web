@@ -5,6 +5,7 @@ import { truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { baoVeTaiLieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
 import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
+import { lamMoi, tag } from "../lib/revalidate";
 
 /**
  * Tài liệu (T033) — catalog PDF giữ đường dẫn cũ và tài liệu hãng dùng làm nguồn thông số.
@@ -19,7 +20,13 @@ export const TaiLieu: CollectionConfig = {
   trash: true,
   // Hợp đồng quyền-quan-tri: mọi thay đổi nội dung có lịch sử phiên bản (Codex P3-05 lượt 2).
   versions: { maxPerDoc: 50 },
-  hooks: { beforeChange: [baoVeTaiLieu, xacMinhLaiKhiSua(["tenBan", "file", "sanPham", "hang"])], beforeDelete: [khoaXoaVinhVien] },
+  hooks: {
+    beforeChange: [baoVeTaiLieu, xacMinhLaiKhiSua(["tenBan", "file", "sanPham", "hang"])],
+    beforeDelete: [khoaXoaVinhVien],
+    // P7-06: tài liệu đổi (thùng rác, tệp) làm thông số dẫn nguồn hết/hợp lệ → chỉ mục tìm kiếm (thông số đã đối chiếu) làm mới.
+    afterChange: [() => lamMoi(tag.timKiem)],
+    afterDelete: [() => lamMoi(tag.timKiem)],
+  },
   fields: [
     truongXoaVinhVien,
     { name: "ten", label: "Tên tài liệu", type: "text", required: true },
