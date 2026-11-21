@@ -56,7 +56,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           </div>
           <nav className={s.lienHe} aria-label="Liên hệ nhanh">
             <a href={lh.tel} className={s.nutDau}>
-              <span className={s.anNho}>Gọi </span>
+              <span className={s.anNho}>Gọi{" "}</span>
               {lh.hotline}
             </a>
             <a href={lh.zaloUrl} className={s.nutDau}>
@@ -66,7 +66,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               Nhận báo giá
             </Link>
           </nav>
-          <MenuChinh muc={dh.muc} />
+          <MenuChinh muc={dh.muc} phu={dh.mucChan} />
         </header>
         <div id="noi-dung">{children}</div>
         <footer className={s.chan}>
@@ -86,20 +86,27 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                   </ul>
                 </nav>
               ))}
+              {/* Fable F-03: cột Liên hệ (thay hàng 9 liên kết lặp lại các cột). */}
+              <nav aria-label="Liên hệ">
+                <h2 className={s.tieuDeCot}>
+                  <Link href="/lien-he/">Liên hệ</Link>
+                </h2>
+                <ul>
+                  <li>
+                    <a href={lh.tel}>Hotline {lh.hotline}</a>
+                  </li>
+                  <li>
+                    <a href={lh.zaloUrl}>Zalo</a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${lh.email}`}>{lh.email}</a>
+                  </li>
+                  <li>
+                    <Link href="/bao-gia/">Nhận báo giá</Link>
+                  </li>
+                </ul>
+              </nav>
             </div>
-          ) : null}
-          {tatCa.length ? (
-            <nav aria-label="Các trang chính" className={s.menuChan}>
-              <ul>
-                {tatCa.map((m) =>
-                  m.href ? (
-                    <li key={m.href}>
-                      <a href={m.href}>{m.nhan}</a>
-                    </li>
-                  ) : null,
-                )}
-              </ul>
-            </nav>
           ) : null}
           {dh.chanTrang.length ? (
             <nav aria-label="Chính sách" className={s.chinhSach}>

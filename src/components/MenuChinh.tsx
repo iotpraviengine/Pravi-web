@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { MucHienThi } from "@/lib/dieuHuong";
 
 import { MenuDong } from "./MenuDong";
@@ -27,7 +29,7 @@ export function OTimKiem({ id }: { id: string }) {
  * nhiều cột. Nhỏ hơn: nút "Menu" mở bảng đầy đủ kèm ô tìm kiếm. MenuDong (client) chỉ thêm: đóng khi bấm ra ngoài / Esc,
  * mở một menu con mỗi lúc, đánh dấu trang hiện tại.
  */
-export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
+export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienThi[] }) {
   if (!muc.length) return null;
   return (
     <>
@@ -96,6 +98,21 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
         </summary>
         <div className={s.tamDiDong}>
           <OTimKiem id="tim-di-dong" />
+          {/* Fable F-01: mục chỉ ở chân trang (phương án B) vẫn có lối vào trên điện thoại, kèm nút báo giá. */}
+          {phu.some((m) => m.href) ? (
+            <nav aria-label="Trang khác" className={s.phuDiDong}>
+              {phu.map((m) =>
+                m.href ? (
+                  <a key={m.href} href={m.href} className={s.lkPhu}>
+                    {m.nhan}
+                  </a>
+                ) : null,
+              )}
+            </nav>
+          ) : null}
+          <Link href="/bao-gia/" className={s.nutBaoGiaDiDong}>
+            Nhận báo giá
+          </Link>
           <nav aria-label="Menu chính">
             <ul>
               {muc.map((m) => (
@@ -109,13 +126,21 @@ export function MenuChinh({ muc }: { muc: MucHienThi[] }) {
                   )}
                   {m.con.length ? (
                     <ul className={s.conDiDong}>
-                      {m.con.map((c) => (
+                      {/* Fable F-01: danh sách dài (17 hãng) chỉ hiện 8 mục đầu + "Xem tất cả" để bảng điện thoại không dài 2.000 px. */}
+                      {m.con.slice(0, m.con.length > 8 && m.href ? 8 : m.con.length).map((c) => (
                         <li key={c.href}>
                           <a href={c.href} className={s.lkConDiDong}>
                             {c.nhan}
                           </a>
                         </li>
                       ))}
+                      {m.con.length > 8 && m.href ? (
+                        <li>
+                          <a href={m.href} className={s.lkConDiDong}>
+                            Xem tất cả {m.nhan.toLocaleLowerCase("vi")} →
+                          </a>
+                        </li>
+                      ) : null}
                     </ul>
                   ) : null}
                 </li>

@@ -66,7 +66,7 @@ export default async function TrangChu() {
   const o = (loai: string) => oSp.find((x) => x.loai === loai);
   // Chỉ hiện liên kết khi đích đang sống (tuyến cố định đã dựng hoặc có trong bảng Đường dẫn) — Codex P4-15. Tra theo URL
   // HIỆU LỰC (sau khi áp mặc định) và cùng cách chuẩn hóa với proxy (khoaTra: giải mã, NFC, bỏ / thừa).
-  const dichCT = tc.lienKetCongTrinh || "/du-an-thi-cong/";
+  const dichCT = tc.lienKetCongTrinh || "/cong-trinh/";
   const dichTin = tc.lienKetTinTuc || "/tin-tuc/";
   const dichManLed = tc.lienKetManLed || "/man-hinh-led/";
   const dichDen = tc.lienKetDenSanKhau || "/den-san-khau/";
@@ -635,6 +635,34 @@ export default async function TrangChu() {
                     </li>
                   ) : null,
                 )}
+              </ul>
+            </nav>
+          ) : null}
+          {/* Fable F-02: Dịch vụ (phương án B nằm ở chân trang) có lối vào riêng; chính sách như chân trang trang con. */}
+          {dh.mucChan
+            .filter((m) => m.href && m.con.length)
+            .map((m) => (
+              <nav key={m.href} className="foot__menu foot__menu--phu" aria-label={m.nhan}>
+                <ul>
+                  <li>
+                    <a href={m.href!}>{m.nhan}:</a>
+                  </li>
+                  {m.con.map((c) => (
+                    <li key={c.href}>
+                      <a href={c.href}>{c.nhan}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          {dh.chanTrang.length ? (
+            <nav className="foot__menu foot__menu--phu" aria-label="Chính sách">
+              <ul>
+                {dh.chanTrang.map((c) => (
+                  <li key={c.href}>
+                    <a href={c.href}>{c.nhan}</a>
+                  </li>
+                ))}
               </ul>
             </nav>
           ) : null}

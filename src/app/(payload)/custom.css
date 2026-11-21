@@ -1,1 +1,8 @@
 /* Tùy biến giao diện quản trị (để trống ở T007). */
+
+/* Fable F-12 / V6: xóa vĩnh viễn chỉ qua khối "Xóa vĩnh viễn…" có xác nhận hai bước (T073); nút xóa có sẵn của Payload luôn
+   bị máy chủ chặn, nên ẩn ô "Bỏ qua thùng rác và xóa vĩnh viễn" để khỏi gây hiểu nhầm. */
+[class*="__checkbox"]:has(#delete-forever),
+.checkbox-input:has(#delete-forever) {
+  display: none;
+}

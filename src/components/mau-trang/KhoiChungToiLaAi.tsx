@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { conSoDaXacMinh } from "@/globals/GioiThieuSKV";
 import { hrefSong } from "@/lib/dichSong";
 import { docGioiThieu } from "@/lib/gioiThieu";
 
@@ -9,10 +10,10 @@ import s from "./mau-trang.module.css";
  * Khối "Chúng tôi là ai" (global gioi-thieu-skv). Liên kết chỉ hiện khi trỏ tới trang đang sống (không dẫn tới 404);
  * con số trống thì không hiện.
  */
-export async function KhoiChungToiLaAi({ trangHienTai }: { trangHienTai?: string } = {}) {
+export async function KhoiChungToiLaAi({ trangHienTai, gon = false }: { trangHienTai?: string; gon?: boolean } = {}) {
   const { gt, song } = await docGioiThieu();
   if (!gt.doan) return null;
-  const conSo = (gt.conSo ?? []).filter((c) => c.so && c.nhan);
+  const conSo = (gt.conSo ?? []).filter(conSoDaXacMinh); // chỉ con số đã xác nhận (Codex R-02)
   const lienKet = hrefSong(gt.lienKet, song);
   return (
     <section className={`${s.khoi} ${s.chungToi}`} aria-labelledby="chung-toi-la-ai">
@@ -28,7 +29,8 @@ export async function KhoiChungToiLaAi({ trangHienTai }: { trangHienTai?: string
           ))}
         </dl>
       ) : null}
-      {gt.viecLam?.length ? (
+      {/* Fable F-05: trang dịch vụ con đã tự nói SKV làm gì → bản gọn bỏ 3 ô "chúng tôi làm gì". */}
+      {!gon && gt.viecLam?.length ? (
         <ul className={s.chungToiViec}>
           {gt.viecLam.map((v) => {
             const dich = hrefSong(v.url, song);

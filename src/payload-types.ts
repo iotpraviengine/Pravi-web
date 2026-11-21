@@ -170,6 +170,7 @@ export interface SanPham {
    * Ví dụ: H5, VX1000
    */
   ma?: string | null;
+  timKiem?: string | null;
   thuongHieu: number | ThuongHieu;
   nhom: (number | NhomSanPham)[];
   /**
@@ -371,6 +372,10 @@ export interface Media {
 export interface NhomSanPham {
   id: number;
   ten: string;
+  /**
+   * Tự tính khi lưu: Nhóm cha › Tên nhóm. Đổi tên nhóm cha thì lưu lại nhóm con để cập nhật.
+   */
+  tenDayDu?: string | null;
   moTa?: string | null;
   canDuyetVan?: boolean | null;
   cha?: (number | null) | NhomSanPham;
@@ -1100,6 +1105,7 @@ export interface PayloadMigration {
 export interface SanPhamSelect<T extends boolean = true> {
   ten?: T;
   ma?: T;
+  timKiem?: T;
   thuongHieu?: T;
   nhom?: T;
   nhomChinh?: T;
@@ -1181,6 +1187,7 @@ export interface SanPhamSelect<T extends boolean = true> {
  */
 export interface NhomSanPhamSelect<T extends boolean = true> {
   ten?: T;
+  tenDayDu?: T;
   moTa?: T;
   canDuyetVan?: T;
   cha?: T;
@@ -1798,7 +1805,7 @@ export interface LienHe {
   createdAt?: string | null;
 }
 /**
- * Hiện ở cuối trang nhóm sản phẩm và trang dịch vụ.
+ * Hiện ở cuối mọi trang nhóm (loại thiết bị, hãng, giải pháp) và trang dịch vụ con (bản gọn: chỉ đoạn giới thiệu + khách tiêu biểu).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gioi-thieu-skv".
@@ -1821,12 +1828,15 @@ export interface GioiThieuSkv {
     | null;
   daThiCongCho?: string | null;
   /**
-   * Ví dụ năm thành lập, số dự án đã làm. Chỉ điền số đã xác nhận. Để trống thì khối không hiện phần này.
+   * Ví dụ năm thành lập, số dự án đã làm. Chỉ hiện cho khách khi đã ghi căn cứ, người xác nhận và ngày (Codex R-02). Sửa số hoặc nghĩa mà không ghi ngày mới thì con số đó tự ẩn chờ xác nhận lại.
    */
   conSo?:
     | {
         so: string;
         nhan: string;
+        canCu?: string | null;
+        nguoiXacMinh?: string | null;
+        ngayXacMinh?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -1845,7 +1855,7 @@ export interface DieuHuong {
    */
   nguoiSua?: (number | null) | NguoiDung;
   /**
-   * Thứ tự trên web theo thứ tự ở đây. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó.
+   * Hiện ở đầu trang (trang chủ: chỉ mục cấp 1, không có menu xổ; trang con: có menu xổ; điện thoại: trong nút Menu). Thứ tự trên web theo thứ tự ở đây.
    */
   muc?:
     | {
@@ -1866,7 +1876,7 @@ export interface DieuHuong {
       }[]
     | null;
   /**
-   * Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Trang tổng mục của các mục này vẫn liệt kê menu con.
+   * Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Hiện ở chân trang và cuối bảng Menu trên điện thoại; trang tổng mục của các mục này vẫn liệt kê menu con.
    */
   mucChan?:
     | {
@@ -2032,6 +2042,9 @@ export interface GioiThieuSkvSelect<T extends boolean = true> {
     | {
         so?: T;
         nhan?: T;
+        canCu?: T;
+        nguoiXacMinh?: T;
+        ngayXacMinh?: T;
         id?: T;
       };
   lienKet?: T;

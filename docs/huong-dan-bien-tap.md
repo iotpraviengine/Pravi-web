@@ -29,11 +29,12 @@ Ba quy tắc chung:
 3. **Mô tả, nội dung không ghi thông số.** Số liệu (công suất, độ phân giải…) đưa vào **Bảng thông số**, mỗi dòng chọn
    **nguồn**: tài liệu hãng (PDF đã đối soát) hoặc đường dẫn trên trang hãng. Dòng chưa đối chiếu không hiện cho khách,
    trang ghi "chưa có tài liệu hãng".
-   Mô tả không có số liệu thì hiện ngay khi xuất bản. Có số liệu: lúc tạo mới, hệ thống tự tick **Văn chưa duyệt** (thanh
-   bên) và giấu mô tả cho tới khi bạn bỏ số liệu (xem mục 8); lúc sửa, hệ thống báo con số còn sót và chưa cho lưu.
+   Mô tả không có số liệu thì hiện ngay khi xuất bản. Có chữ số (kể cả mã model): lúc tạo mới, hệ thống tự tick **Văn chưa
+   duyệt** (thanh bên) và giấu mô tả — kiểm lại, bỏ số liệu không nguồn rồi bỏ tick (xem mục 8); lúc sửa, hệ thống báo con số
+   còn sót và chưa cho lưu.
 4. Bấm **Lưu bản nháp**, rồi **Xem trước**: biểu tượng **↗** cạnh nút *Lưu bản nháp*, mở trang `/xem-truoc/…` (chỉ nhân viên
    xem được).
-5. **Xuất bản tài liệu.** Trang có ngay địa chỉ `https://<tên miền>/<Đường dẫn>/`, hiện ở nhóm, menu, tìm kiếm (tìm kiếm
+5. **Xuất bản.** Trang có ngay địa chỉ `https://<tên miền>/<Đường dẫn>/`, hiện ở nhóm, menu, tìm kiếm (tìm kiếm
    cập nhật trong ≤ 1 phút). Mở nhanh: thanh bên, khối **Trang công khai → Mở trang /…/ ↗**.
 
 **Tình trạng kinh doanh (đã chốt 21/11):** mặc định "Chưa xác minh" — trang không hiện nhãn bán. Khi sales xác nhận: chọn "Còn
@@ -107,7 +108,7 @@ gửi lại). **Khách hàng → Yêu cầu báo giá:** đổi **Trạng thái*
 ## 10. Đổi đường dẫn, gỡ trang
 
 - **Đổi đường dẫn** trang đã xuất bản: sửa ô **Đường dẫn** → địa chỉ cũ tự chuyển thẳng (301 một bước) tới địa chỉ mới.
-- **Đề nghị gỡ** (biên tập viên): nhóm **Đề nghị gỡ trang** → lý do + trang thay thế gợi ý → bấm **Xuất bản tài liệu** để
+- **Đề nghị gỡ** (biên tập viên): nhóm **Đề nghị gỡ trang** → lý do + trang thay thế gợi ý → bấm **Xuất bản** để
   gửi. Trang vẫn mở. Đề nghị hiện ở khối "Đề nghị gỡ đang chờ" trên bảng điều khiển. Biên tập viên không tự đưa trang đã
   xuất bản vào thùng rác được (hệ thống báo lỗi) — kể cả khi **xuất bản nhầm hay sản phẩm thử**: gửi đề nghị gỡ, ghi rõ lý
   do, quản trị viên gỡ. Bản nháp chưa từng xuất bản thì tự xóa được (⋮ → Xóa).

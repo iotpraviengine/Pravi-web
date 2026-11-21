@@ -472,6 +472,9 @@ html.js .cp--stage .copy { max-width: 560px; }
 .foot__menu ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 12px; padding: 0; list-style: none; }
 .foot__menu a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; font-size: .85rem; text-decoration: none; }
 .foot__menu a:hover { text-decoration: underline; }
+.foot__menu--phu ul { margin-bottom: 4px; }
+.foot__menu--phu a { font-weight: 500; color: var(--ink-2, rgba(242, 244, 247, .78)); }
+.foot__menu--phu li:first-child a { font-weight: 600; color: var(--ink); }
 
 html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 html.js .rv.in { opacity: 1; transform: none; }

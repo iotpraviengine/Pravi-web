@@ -60,7 +60,8 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
         {noiDung ? <div className="prose" data-van="noi-dung-trang" style={{ marginTop: 24 }} dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
         {/* Trang tổng mục (Dịch vụ, Về SKV, Thương hiệu…): liệt kê trang con theo menu (sườn FR-018). */}
         <DanhSachTrongMuc href={href} tieuDe={t.slug === "thuong-hieu" ? "Các thương hiệu" : "Trong mục này"} />
-        {laDichVu ? <KhoiChungToiLaAi trangHienTai={href} /> : null}
+        {/* Fable F-05: trang tổng /dich-vu/ đã liệt kê dịch vụ 3 lần → không thêm khối; trang dịch vụ con dùng bản gọn. */}
+        {laDichVu && href !== "/dich-vu/" ? <KhoiChungToiLaAi trangHienTai={href} gon /> : null}
         <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
         {laDichVu ? <NutBaoGia nguon={t.slug} loiMoi={`Cần ${t.tieuDe.toLocaleLowerCase("vi")}? Gửi nhu cầu, kỹ thuật SKV khảo sát và báo giá.`} /> : null}
       </article>

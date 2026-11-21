@@ -20,6 +20,13 @@ export const truongDungChung: Field[] = [
     type: "text",
     required: true,
     index: true,
+    // Codex R-05: kiểm bắt buộc CỦA RIÊNG ô này cho phép trống khi đã có tên — trình duyệt không chặn nút Xuất bản; trên máy
+    // chủ hook beforeValidate (chạy trước kiểm này) đã điền slug từ tên, nên giá trị lưu xuống không bao giờ trống.
+    validate: (value: unknown, { data }: { data?: Record<string, unknown> }) => {
+      if (typeof value === "string" && value.trim()) return true;
+      const ten = data?.ten ?? data?.tieuDe;
+      return typeof ten === "string" && ten.trim() ? true : "Cần Đường dẫn (hoặc điền Tên để hệ thống tự tạo).";
+    },
     hooks: {
       // Bài đo Fable V1: để trống thì tự tạo từ tên khi lưu (kể cả bản nháp), không để bản nháp thiếu đường dẫn.
       beforeValidate: [({ value, data, originalDoc }) => {

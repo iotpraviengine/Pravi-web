@@ -5,7 +5,7 @@ import { truongDungChung } from "../fields/truongDungChung";
 import { truongMaSuon, truongSuonDaAp } from "../fields/truongSuon";
 import { truongHoiDap } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
-import { soLieuTrongVan } from "../lib/phatHienSoLieu";
+import { coChuSo, soLieuTrongVan } from "../lib/phatHienSoLieu";
 
 /**
  * Mô tả và SEO nhóm là văn: nhập từ WordPress thì CHƯA duyệt (Codex P3-18). Khách chỉ đọc khi `canDuyetVan` đọc được và
@@ -40,12 +40,32 @@ export const LOAI_NHOM = [
 export const NhomSanPham: CollectionConfig = {
   slug: "nhom-san-pham",
   labels: { singular: "Nhóm sản phẩm", plural: "Nhóm sản phẩm" },
-  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "slug", "cha", "_status"], preview: xemTruoc("nhom-san-pham") },
+  admin: { useAsTitle: "tenDayDu", group: "Nội dung", defaultColumns: ["tenDayDu", "slug", "_status"], listSearchableFields: ["ten", "tenDayDu", "slug"], preview: xemTruoc("nhom-san-pham") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
     { name: "ten", label: "Tên nhóm", type: "text", required: true },
+    // Bài đo Fable V8: ô chọn nhóm hiện "Nhóm cha › Nhóm" để phân biệt các nhóm tên gần giống nhau. Hệ thống tự tính khi lưu.
+    {
+      name: "tenDayDu",
+      label: "Tên kèm nhóm cha (tự tính)",
+      type: "text",
+      index: true,
+      admin: { readOnly: true, position: "sidebar", description: "Tự tính khi lưu: Nhóm cha › Tên nhóm. Đổi tên nhóm cha thì lưu lại nhóm con để cập nhật." },
+      hooks: {
+        beforeChange: [
+          async ({ data, originalDoc, req }) => {
+            const ten = String(data?.ten ?? originalDoc?.ten ?? "");
+            const cha = data?.cha !== undefined ? data.cha : originalDoc?.cha;
+            const idCha = cha && typeof cha === "object" ? (cha as { id: number }).id : cha;
+            if (!idCha) return ten;
+            const c = (await req.payload.findByID({ collection: "nhom-san-pham", id: idCha as number, depth: 0, draft: false, overrideAccess: true, disableErrors: true, req, select: { ten: true } })) as { ten?: string } | null;
+            return c?.ten ? `${c.ten} › ${ten}` : ten;
+          },
+        ],
+      },
+    },
     { name: "moTa", label: "Mô tả (không ghi thông số)", type: "textarea", access: { read: docVanDaDuyet } },
     {
       name: "canDuyetVan",
@@ -94,12 +114,14 @@ export const NhomSanPham: CollectionConfig = {
         if (req.context?.nhapWordPress) return data;
         const lay = (k: string) => (data[k] !== undefined ? data[k] : originalDoc?.[k]);
         const seo = (lay("seo") ?? {}) as { tieuDe?: string | null; moTa?: string | null };
-        const soLieu = soLieuTrongVan(`<p>${lay("moTa") ?? ""}</p><p>${seo.tieuDe ?? ""}</p><p>${seo.moTa ?? ""}</p>`);
+        const van = `<p>${lay("moTa") ?? ""}</p><p>${seo.tieuDe ?? ""}</p><p>${seo.moTa ?? ""}</p>`;
+        const soLieu = soLieuTrongVan(van);
         const duyet = operation === "update" && data.canDuyetVan === false;
         if (duyet && soLieu.length)
           throw new APIError(`Chưa thể duyệt văn nhóm: còn số liệu ${soLieu.slice(0, 5).map((s) => `"${s}"`).join(", ")}.`, 400, null, true);
         // Còn số liệu không nguồn (văn mới, văn sửa, hay hàng thông số bị bỏ) → luôn ẩn văn chờ duyệt, không để lọt ra khách.
-        if (soLieu.length) data.canDuyetVan = true;
+        // Tạo mới có chữ số bất kỳ → chờ duyệt (Codex R-01).
+        if (soLieu.length || (operation === "create" && coChuSo(van))) data.canDuyetVan = true;
         return data;
       },
     ],

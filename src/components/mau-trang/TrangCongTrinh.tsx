@@ -77,7 +77,7 @@ export async function TrangCongTrinh({ doc }: { doc: Record<string, unknown> }) 
               <Link href="/">Trang chủ</Link>
             </li>
             <li>
-              <Link href="/cong-trinh/">Công trình</Link>
+              <Link href="/cong-trinh/">Dự án</Link>
             </li>
             <li aria-current="page">{ct.ten}</li>
           </ol>

@@ -10,7 +10,7 @@ const BIEU_TUONG = /[✅✔⭐★☆\u{1F31F}️]/gu;
 export const sachChu = (s: string) => s.replace(BIEU_TUONG, "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 
 /** Số + đơn vị kỹ thuật (nits, mm, Hz, W, cd/m², V, kg, inch, bit, px, °C…). */
-export const SO_DON_VI = /\d+(?:[.,]\d+)?\s?(?:nits?|cd\/m²|cd\/m2|mm|cm|hz|khz|w\b|kw|v\b|kg|inch|"|bit|px|pixel|điểm ảnh|gbps|mbps|°c|ip\d{2}|k\b|fps|l\b|lít|lumen|mét|m\b)/i;
+export const SO_DON_VI = /\d+(?:[.,]\d+)?\s?(?:nits?|cd\/m²|cd\/m2|mm|cm|hz|khz|w\b|kw|v\b|kg|inch|"|bit|px|pixel|điểm ảnh|gbps|mbps|°c|ip\d{2}|k\b|fps|l\b|lít|lumen|lm\b|lux|mét|m\b)/i;
 /** Dòng "nhãn: số". */
 const NHAN_SO = /[^\s:：][^:：\n]{0,40}[:：]\s*\d[^\n]*/g;
 
@@ -30,6 +30,11 @@ export const coCum = (van: string, giaTri: string) => new RegExp(`(^|[^\\p{L}\\p
 
 /** Giá trị thông số đáng kiểm: có chữ số, không phải một chữ số đơn. */
 export const giaTriDangKiem = (g: string) => /\d/.test(g) && g.length >= 2 && !/^\d$/.test(g);
+
+/** Văn có chữ số bất kỳ (Codex R-01, 21/11): văn TẠO MỚI có số thì chờ người duyệt bỏ cờ — bộ dò đơn vị không bao giờ đủ. */
+export function coChuSo(html: string | null | undefined): boolean {
+  return /\d/.test(vanCuaHtml(html));
+}
 
 export function conSoLieuTrongVan(html: string | null | undefined): boolean {
   return SO_DON_VI.test(vanCuaHtml(html));

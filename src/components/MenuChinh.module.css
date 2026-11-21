@@ -269,7 +269,7 @@
 }
 .conDiDong {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   padding-bottom: 6px !important;
 }
 .lkConDiDong {
@@ -301,4 +301,34 @@
   .diDong {
     display: none;
   }
+}
+
+/* Fable F-01: hàng mục chân trang + nút báo giá trong bảng menu điện thoại. */
+.phuDiDong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+.lkPhu {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+}
+.nutBaoGiaDiDong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 4px 0 8px;
+  border-radius: 999px;
+  background: var(--accent, #d23a1f);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
 }

@@ -23,6 +23,8 @@ import * as migration_20261120_145035_loai_bai from './20261120_145035_loai_bai'
 import * as migration_20261120_153557_mac_dinh_van_moi from './20261120_153557_mac_dinh_van_moi';
 import * as migration_20261121_014631_gioi_thieu_skv from './20261121_014631_gioi_thieu_skv';
 import * as migration_20261121_020438_menu_phuong_an_b from './20261121_020438_menu_phuong_an_b';
+import * as migration_20261121_022748_ra_soat_21_11 from './20261121_022748_ra_soat_21_11';
+import * as migration_20261121_023923_tim_kiem_san_pham from './20261121_023923_tim_kiem_san_pham';
 
 export const migrations = [
   {
@@ -148,6 +150,16 @@ export const migrations = [
   {
     up: migration_20261121_020438_menu_phuong_an_b.up,
     down: migration_20261121_020438_menu_phuong_an_b.down,
-    name: '20261121_020438_menu_phuong_an_b'
+    name: '20261121_020438_menu_phuong_an_b',
+  },
+  {
+    up: migration_20261121_022748_ra_soat_21_11.up,
+    down: migration_20261121_022748_ra_soat_21_11.down,
+    name: '20261121_022748_ra_soat_21_11',
+  },
+  {
+    up: migration_20261121_023923_tim_kiem_san_pham.up,
+    down: migration_20261121_023923_tim_kiem_san_pham.down,
+    name: '20261121_023923_tim_kiem_san_pham'
   },
 ];

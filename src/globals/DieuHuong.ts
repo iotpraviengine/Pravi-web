@@ -59,7 +59,7 @@ export const MUC_CHAN_MAC_DINH: MucMenu[] = [
       { nhan: "Cho thuê màn hình LED", url: "/cho-thue-man-hinh-led/" },
     ],
   },
-  { nhan: "Tin tức", url: "/tin-tuc/", con: [{ nhan: "Hoạt động nội bộ", url: "/hoat-dong-doanh-nghiep/" }] },
+  { nhan: "Tin tức", url: "/tin-tuc/", con: [{ nhan: "Hoạt động doanh nghiệp", url: "/hoat-dong-doanh-nghiep/" }] },
   { nhan: "Liên hệ", url: "/lien-he/" },
 ];
 
@@ -111,7 +111,10 @@ export const DieuHuong: GlobalConfig = {
       type: "array",
       maxRows: 10,
       defaultValue: MENU_MAC_DINH,
-      admin: { description: "Thứ tự trên web theo thứ tự ở đây. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó." },
+      admin: {
+        description: "Hiện ở đầu trang (trang chủ: chỉ mục cấp 1, không có menu xổ; trang con: có menu xổ; điện thoại: trong nút Menu). Thứ tự trên web theo thứ tự ở đây.",
+        components: { RowLabel: "/components/admin/NhanHang#NhanHang" },
+      },
       fields: [
         truongNhan,
         truongUrl,
@@ -123,7 +126,7 @@ export const DieuHuong: GlobalConfig = {
           options: TU_DONG.map((x) => ({ label: x.nhan, value: x.giaTri })),
           admin: { description: "Chọn nguồn tự động thì menu con nhập tay bên dưới bị bỏ qua." },
         },
-        { name: "con", label: "Menu con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
+        { name: "con", label: "Menu con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, admin: { components: { RowLabel: "/components/admin/NhanHang#NhanHang" } }, fields: [truongNhan, truongUrl] },
       ],
     },
     {
@@ -133,13 +136,16 @@ export const DieuHuong: GlobalConfig = {
       type: "array",
       maxRows: 8,
       defaultValue: MUC_CHAN_MAC_DINH,
-      admin: { description: "Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Trang tổng mục của các mục này vẫn liệt kê menu con." },
+      admin: {
+        description: "Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Hiện ở chân trang và đầu bảng Menu trên điện thoại; trang tổng mục của các mục này vẫn liệt kê menu con.",
+        components: { RowLabel: "/components/admin/NhanHang#NhanHang" },
+      },
       fields: [
         truongNhan,
         truongUrl,
-        { name: "con", label: "Mục con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
+        { name: "con", label: "Mục con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, admin: { components: { RowLabel: "/components/admin/NhanHang#NhanHang" } }, fields: [truongNhan, truongUrl] },
       ],
     },
-    { name: "chanTrang", label: "Chân trang: chính sách", labels: { singular: "Liên kết", plural: "Liên kết" }, type: "array", maxRows: 10, defaultValue: CHAN_TRANG_MAC_DINH, fields: [truongNhan, truongUrl] },
+    { name: "chanTrang", label: "Chân trang: chính sách", labels: { singular: "Liên kết", plural: "Liên kết" }, type: "array", maxRows: 10, admin: { components: { RowLabel: "/components/admin/NhanHang#NhanHang" } }, defaultValue: CHAN_TRANG_MAC_DINH, fields: [truongNhan, truongUrl] },
   ],
 };

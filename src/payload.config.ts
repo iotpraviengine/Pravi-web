@@ -43,6 +43,8 @@ export default buildConfig({
   admin: {
     user: NguoiDung.slug,
     meta: { titleSuffix: " — Quản trị SKV" },
+    // Bài đo Fable V11: ngày kiểu Việt Nam (20/11/2026 22:27) thay vì "tháng 11 20 2026, 10:27 PM".
+    dateFormat: "dd/MM/yyyy HH:mm",
     importMap: { baseDir: path.resolve(dirname) },
     // T072: danh sách "Đề nghị gỡ đang chờ" đầu bảng điều khiển.
     components: { beforeDashboard: ["/components/admin/DuyetGo#DuyetGo"] },
@@ -50,6 +52,16 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
+    // Bài đo Fable V11: "Xuất bản tài liệu" / "Ẩn tài liệu" dễ lẫn với mục Tài liệu (PDF).
+    translations: {
+      vi: {
+        version: { publishChanges: "Xuất bản", unpublish: "Ngừng xuất bản", unpublishing: "Đang ngừng xuất bản..." },
+        error: { unPublishingDocument: "Lỗi - Chưa ngừng xuất bản được, thử lại." },
+        // Fable F-10, F-11: nhãn kỹ thuật và câu báo trống khó hiểu.
+        fields: { toggleBlock: "Thu gọn / mở" },
+        general: { noResultsDescription: "Không thấy mục nào. Thử gõ tên hoặc mã khác, hoặc bỏ bớt bộ lọc." },
+      },
+    },
   },
   collections: [SanPham, NhomSanPham, ThuongHieu, TaiLieu, BaiViet, ChuyenMuc, Trang, CongTrinh, YeuCauBaoGia, DemGui, Media, DuongDan, ChuyenHuong, NguoiDung, NhatKy, CongThu],
   globals: [TrangChu, LienHe, GioiThieuSKV, DieuHuong, CauHinh, PhienBanUrl],

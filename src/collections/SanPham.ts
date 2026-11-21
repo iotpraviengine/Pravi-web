@@ -6,7 +6,7 @@ import { truongSuonDaAp } from "../fields/truongSuon";
 import { truongHoiDap, truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { PHIEN_BAN_CO_URL, vongDoiUrl, xemTruoc } from "../hooks/vongDoiUrl";
 import { lamSachHtml } from "../lib/lamSachHtml";
-import { soLieuTrongVan } from "../lib/phatHienSoLieu";
+import { coChuSo, soLieuTrongVan } from "../lib/phatHienSoLieu";
 import { thongSoHopLe } from "../lib/nguonHopLe";
 import { docTaiLieuNguon } from "../lib/taiLieuNguon";
 import { seoCongKhaiSanPham } from "../lib/sanPhamCongKhai";
@@ -50,16 +50,31 @@ const seoChoKhach: FieldHook = (a) => (laKhach(a) ? seoCongKhaiSanPham({ ...(a.s
 // HTML lưu từ CMS qua cùng bộ làm sạch với bộ nhập (Codex P3-04).
 const lamSach: FieldHook = ({ value }) => (typeof value === "string" ? lamSachHtml(value).html : value);
 
+/** Tên + mã viết liền, chữ thường, bỏ gạch/khoảng trắng/ký tự đặc biệt — cùng công thức với migration điền dữ liệu cũ. */
+export const chuoiTimSanPham = (ten: string, ma: string) => `${ten}${ma}`.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
 export const SanPham: CollectionConfig = {
   slug: "san-pham",
   labels: { singular: "Sản phẩm", plural: "Sản phẩm" },
-  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "ma", "thuongHieu", "trangThai", "_status"], listSearchableFields: ["ten", "ma"], preview: xemTruoc("san-pham") },
+  admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "thuongHieu", "trangThai", "_status"], listSearchableFields: ["ten", "ma", "timKiem"], preview: xemTruoc("san-pham") },
   access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
     { name: "ten", label: "Tên sản phẩm", type: "text", required: true },
     { name: "ma", label: "Mã model", type: "text", admin: { description: "Ví dụ: H5, VX1000" } },
+    // Fable F-11: ô tìm trong trang quản trị khớp cả khi gõ thiếu gạch, dấu cách ("dsk2000" ra "DSK-2000"). Tự tính, ẩn.
+    {
+      name: "timKiem",
+      label: "Chuỗi tìm kiếm (tự tính)",
+      type: "text",
+      index: true,
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true },
+      hooks: {
+        beforeChange: [({ data, originalDoc }) => chuoiTimSanPham(String(data?.ten ?? originalDoc?.ten ?? ""), String(data?.ma ?? originalDoc?.ma ?? ""))],
+      },
+    },
     { name: "thuongHieu", label: "Hãng", type: "relationship", relationTo: "thuong-hieu", required: true },
     { name: "nhom", label: "Nhóm sản phẩm", type: "relationship", relationTo: "nhom-san-pham", hasMany: true, required: true, minRows: 1 },
     {
@@ -117,7 +132,7 @@ export const SanPham: CollectionConfig = {
       access: { read: docKhiCoTaiLieu },
       hooks: { afterRead: [chiThongSoHopLe] },
       fields: [
-        { name: "nhom", label: "Nhóm", type: "text" },
+        { name: "nhom", label: "Nhóm thông số (tùy chọn, ví dụ Điện, Kích thước)", type: "text" },
         { name: "ten", label: "Thông số", type: "text", required: true },
         { name: "giaTri", label: "Giá trị", type: "text", required: true },
         { name: "donVi", label: "Đơn vị", type: "text" },
@@ -184,7 +199,8 @@ export const SanPham: CollectionConfig = {
         if (duyet && soLieu.length)
           throw new APIError(`Chưa thể duyệt văn: còn số liệu ${soLieu.slice(0, 5).map((s) => `"${s}"`).join(", ")}. Chuyển số liệu sang bảng thông số có nguồn rồi duyệt lại.`, 400, null, true);
         // Còn số liệu không nguồn (văn mới, văn sửa, hay hàng thông số bị bỏ) → luôn ẩn văn chờ duyệt, không để lọt ra khách.
-        if (soLieu.length) data.canDuyetVan = true;
+        // Tạo mới: có chữ số bất kỳ (kể cả đơn vị bộ dò chưa biết, ví dụ "3000 lm") cũng chờ duyệt — Codex R-01.
+        if (soLieu.length || (operation === "create" && coChuSo(van))) data.canDuyetVan = true;
         return data;
       },
       async ({ data, req }) => {

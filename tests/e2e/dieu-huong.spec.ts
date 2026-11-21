@@ -14,7 +14,8 @@ const laDiDong = (w: number | undefined) => (w ?? 1440) < 1100;
 
 test("mọi liên kết menu trang con và chân trang trả 200, không chuyển hướng", async ({ page, request }) => {
   await page.goto(TRANG_CON);
-  const href = await page.locator("[data-menu] a[href], footer nav a[href]").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))]);
+  // Liên kết trong web (cột Liên hệ ở chân trang còn có tel:, Zalo, mailto — không thuộc phạm vi ca này).
+  const href = (await page.locator("[data-menu] a[href], footer nav a[href]").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))])).filter((h) => !/^(tel:|mailto:|https?:)/.test(h));
   expect(href.length).toBeGreaterThan(15);
   for (const h of href) {
     expect(h, h).toMatch(/^\/[^/]/);
@@ -133,7 +134,7 @@ test("tìm kiếm: ô ở đầu trang, 'h 2' ra NovaStar H2 trước, trang k�
 
 test("báo giá: nút trên trang sản phẩm mở /bao-gia/ điền sẵn model", async ({ page }) => {
   await page.goto("/novastar-h5/");
-  await page.getByRole("link", { name: "Nhận báo giá" }).last().click();
+  await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).last().click();
   await expect(page).toHaveURL(/\/bao-gia\/\?sp=novastar-h5$/);
   await expect(page.getByRole("link", { name: "Novastar H5" })).toHaveAttribute("href", "/novastar-h5/");
   await expect(page.locator("input[name='trangGui']")).toHaveValue("/novastar-h5/");
