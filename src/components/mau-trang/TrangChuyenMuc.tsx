@@ -7,7 +7,7 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { absolute } from "@/lib/site";
 
-import { docDieuHuong } from "@/lib/dieuHuong";
+import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 
 import { layBaiCongKhai, PhanTrang, TheBaiViet } from "./chung";
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
@@ -20,7 +20,7 @@ import s from "./mau-trang.module.css";
 export async function DanhSachBai({ tieuDe, moTa, goc, trang, chuyenMuc }: { tieuDe: string; moTa?: string | null; goc: string; trang: number; chuyenMuc?: number | string }) {
   const [r, dh] = await Promise.all([layBaiCongKhai(chuyenMuc !== undefined ? { chuyenMuc: { in: [chuyenMuc] } } : {}, MOI_TRANG, trang), docDieuHuong()]);
   // Chuyên mục là mục menu cấp 1 (Giải pháp) thì không nằm dưới "Tin tức" trong breadcrumb (sườn FR-018).
-  const laCap1 = dh.muc.some((m) => m.href === goc);
+  const laCap1 = tatCaMuc(dh).some((m) => m.href === goc);
   const soTrang = tongSoTrang(r.tong);
   if (trang < 1 || trang > soTrang) notFound();
   // URL của CHÍNH trang danh sách này (kể cả ?trang=N) — cùng quy tắc với canonical và liên kết phân trang (Codex P5-09).

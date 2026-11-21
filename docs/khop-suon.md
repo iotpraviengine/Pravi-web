@@ -9,7 +9,7 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 | Sườn | Trên web thử | Sửa ở đâu khi sếp chốt khác |
 |---|---|---|
 | Đầu trang: logo · menu cấp 1 · ô tìm kiếm · hotline · Nhận báo giá | Trang con: hàng 1 logo, ô tìm kiếm, gọi, Zalo, Nhận báo giá; hàng 2 menu (≥ 1100 px). Điện thoại: nút Menu, ô tìm kiếm trong bảng. **Ngoại lệ trang chủ**: giữ thanh 5 mục của bản duyệt (FR-017, sườn: "trang chủ làm sau cùng"), chưa có ô tìm kiếm, nút Nhận báo giá cuộn tới form trong trang | — |
-| Menu cấp 1 (PA A): Sản phẩm · Giải pháp · Dịch vụ · Dự án · Thương hiệu · Tài nguyên · Tin tức · Về SKV · Liên hệ | Đúng 9 mục. Menu Sản phẩm xổ nhóm lớn → nhóm nhỏ (lấy từ dữ liệu) | CMS → Cấu hình trang → Điều hướng (menu). PA B: xóa bớt mục |
+| Menu cấp 1 — **chốt 21/11: phương án B + Về SKV** | Đầu trang (cả trang chủ): Sản phẩm · Thương hiệu · Giải pháp · Dự án · Tài nguyên · Về SKV + nút Nhận báo giá. Dịch vụ, Tin tức, Liên hệ xuống chân trang (trang tổng mục vẫn liệt kê mục con). Trang chủ bỏ thanh 5 mục cũ, dùng chung menu CMS | CMS → Cấu hình trang → Điều hướng: "Menu đầu trang" và "Mục chỉ ở chân trang" |
 | Chân trang: công ty, cột Sản phẩm, Giải pháp, Tài nguyên, Về SKV, chính sách, mạng xã hội | Đủ cột và 5 trang chính sách. Mạng xã hội hiện khi global Liên hệ có link (đang trống — cần danh sách kênh chính thức) | CMS → Điều hướng → Chân trang; CMS → Liên hệ → Mạng xã hội |
 | Sản phẩm theo loại thiết bị: 6 nhóm lớn → hub | `/san-pham/` và menu: Màn hình LED · Bộ xử lý hình ảnh & điều khiển (mới) · Linh kiện màn LED · Đèn sân khấu · Thiết bị hiệu ứng · Vật tư tiêu hao; hub Switcher (mới). URL cũ giữ nguyên | `scripts/nhap-wordpress/suon-nhom.json` rồi `npm run nhap:wp -- --nhap suon`, hoặc sửa từng nhóm trong CMS |
 | Mỗi model một nhóm chính (breadcrumb) | `SanPham.nhomChinh` cho 537 sản phẩm theo cột "máy tự xếp" của Bảng 560 SP (1 sửa tay: wpId 12465 → Cabin LED). Breadcrumb: Trang chủ › Sản phẩm › nhóm lớn › hub › model. Trang nhóm LOẠI THIẾT BỊ liệt kê theo nhóm chính (mỗi model đúng một hub — 13 switcher không còn lặp trong Bộ xử lý hình ảnh); trang hãng, ứng dụng vẫn theo danh sách nhóm | Sales/kỹ thuật sửa trường "Nhóm chính" trong CMS — bước `suon` chạy lại KHÔNG ghi đè (xem dưới), trừ khi `--ghi-de` |
@@ -26,6 +26,7 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 - **Xác minh nội dung (mục B)** theo đề xuất: sales xác nhận tình trạng bán, kỹ thuật xác nhận thông số và cấu hình dự án,
   đầu mối hãng xác nhận giấy chứng nhận; chưa xác nhận thì không hiện. Dự án chỉ công bố cấu hình, model đã lắp khi kỹ thuật
   xác nhận và khách cho phép. Còn thiếu dữ liệu: danh sách hãng SKV phân phối chính thức + ảnh giấy.
+- **Menu: phương án B + Về SKV** (xem bảng trên).
 - Bỏ Kystar; gộp 4 URL trùng (xem dưới).
 
 ## Chưa làm — chờ dữ liệu hoặc sếp chốt (không đoán)

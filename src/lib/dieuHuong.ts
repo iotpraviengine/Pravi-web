@@ -7,7 +7,7 @@ import config from "@payload-config";
 import { cacheLife, cacheTag } from "next/cache";
 import { getPayload } from "payload";
 
-import { CHAN_TRANG_MAC_DINH, MENU_MAC_DINH, type LienKet, type MucMenu } from "@/globals/DieuHuong";
+import { CHAN_TRANG_MAC_DINH, MENU_MAC_DINH, MUC_CHAN_MAC_DINH, type LienKet, type MucMenu } from "@/globals/DieuHuong";
 
 import { docCayNhom, nhomCoSanPham, type CayNhom, type NutNhom } from "./cayNhom";
 import { duongDanChuan } from "./chuanHoaUrl";
@@ -17,7 +17,11 @@ import { tag } from "./revalidate";
 export type LkHienThi = { nhan: string; href: string };
 export type MucCon = LkHienThi & { con: LkHienThi[] };
 export type MucHienThi = { nhan: string; href: string | null; con: MucCon[] };
-export type DieuHuongHienThi = { muc: MucHienThi[]; chanTrang: LkHienThi[] };
+/** `muc`: menu đầu trang; `mucChan`: mục chỉ ở chân trang (phương án B: Dịch vụ, Tin tức, Liên hệ). */
+export type DieuHuongHienThi = { muc: MucHienThi[]; mucChan: MucHienThi[]; chanTrang: LkHienThi[] };
+
+/** Mọi mục cấp 1 (đầu trang + chân trang) — dùng khi hỏi "trang này có phải trang tổng mục / mục cấp 1 không". */
+export const tatCaMuc = (dh: DieuHuongHienThi): MucHienThi[] => [...dh.muc, ...dh.mucChan];
 
 /** Nhóm có sản phẩm đang xuất bản (cùng quy tắc với trang nhóm) — nhóm rỗng không lên menu. */
 async function nhomCoHang(payload: Awaited<ReturnType<typeof getPayload>>, cay: CayNhom): Promise<Set<number>> {
@@ -55,27 +59,30 @@ export async function docDieuHuong(): Promise<DieuHuongHienThi> {
   cacheLife("minutes");
   try {
     const payload = await getPayload({ config });
-    const g = (await payload.findGlobal({ slug: "dieu-huong", depth: 0 })) as unknown as { muc?: MucMenu[] | null; chanTrang?: LienKet[] | null };
+    const g = (await payload.findGlobal({ slug: "dieu-huong", depth: 0 })) as unknown as { muc?: MucMenu[] | null; mucChan?: MucMenu[] | null; chanTrang?: LienKet[] | null };
     const muc = g.muc?.length ? g.muc : MENU_MAC_DINH;
+    const mucChan = g.mucChan ?? MUC_CHAN_MAC_DINH;
     const chan = g.chanTrang?.length ? g.chanTrang : CHAN_TRANG_MAC_DINH;
     const cay = await docCayNhom(payload);
     const co = await nhomCoHang(payload, cay);
     const day = muc.map((m) => ({ ...m, conDung: conTuDong(m, cay, co) }));
-    const tatCa = [...day.flatMap((m) => [m.url, ...m.conDung.flatMap((c) => [c.url, ...c.con.map((x) => x.url)])]), ...chan.map((c) => c.url)];
+    const dayChan = mucChan.map((m) => ({ ...m, tuDong: null, conDung: conTuDong({ ...m, tuDong: null }, cay, co) }));
+    const tatCa = [...[...day, ...dayChan].flatMap((m) => [m.url, ...m.conDung.flatMap((c) => [c.url, ...c.con.map((x) => x.url)])]), ...chan.map((c) => c.url)];
     const song = await dichDangSong(payload, tatCa);
     return {
       muc: locMenu(day, song),
+      mucChan: locMenu(dayChan, song),
       chanTrang: chan.map((c) => ({ nhan: c.nhan, href: hrefSong(c.url, song) })).filter((c): c is LkHienThi => c.href !== null),
     };
   } catch (e) {
     // DB tạm lỗi: không có menu còn hơn menu trỏ 404 (trang vẫn có logo, gọi, Zalo, báo giá). Ghi log để lỗi không bị nuốt
     // im lặng (20/11: thiếu migration làm menu biến mất mà không có dòng lỗi nào).
     console.error("docDieuHuong: không đọc được menu —", (e as Error).message?.slice(0, 300));
-    return { muc: [], chanTrang: [] };
+    return { muc: [], mucChan: [], chanTrang: [] };
   }
 }
 
 /** Mục menu ứng với một trang tổng mục (Dịch vụ, Về SKV, Tài nguyên…) — trang đó liệt kê đúng các mục con này. */
 export function mucCuaTrang(dh: DieuHuongHienThi, href: string): MucHienThi | undefined {
-  return dh.muc.find((m) => m.href === href && m.con.length > 0);
+  return tatCaMuc(dh).find((m) => m.href === href && m.con.length > 0);
 }

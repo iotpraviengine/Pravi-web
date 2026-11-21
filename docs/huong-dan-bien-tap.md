@@ -122,7 +122,7 @@ gửi lại). **Khách hàng → Yêu cầu báo giá:** đổi **Trạng thái*
 
 ![Menu](anh-huong-dan/05-menu-dieu-huong.jpg)
 
-**Cấu hình trang → Điều hướng (menu).** Mục cấp 1, menu con nhập tay hoặc **tự động** (Sản phẩm: nhóm lớn → nhóm nhỏ;
+**Cấu hình trang → Điều hướng (menu).** Hai danh sách: **Menu đầu trang** (dùng cho cả trang chủ và trang con) và **Mục chỉ ở chân trang** (đã chốt phương án B: Dịch vụ, Tin tức, Liên hệ). Mục cấp 1, menu con nhập tay hoặc **tự động** (Sản phẩm: nhóm lớn → nhóm nhỏ;
 Giải pháp: nhóm ứng dụng; Thương hiệu: nhóm hãng). Chỉ nhận đường dẫn trong web đang có; trang bị gỡ thì mục tự ẩn.
 **Chân trang: chính sách** — các trang chính sách. **Cấu hình trang → Giới thiệu SKV (Chúng tôi là ai)**: khối ở cuối trang nhóm sản phẩm và trang dịch vụ (đoạn giới thiệu, việc SKV làm, khách tiêu biểu, con số). Chỉ điền con số đã xác nhận; ô trống thì không hiện. Trang tổng mục (Dịch vụ, Về SKV…) liệt kê đúng menu con của mục đó.
 

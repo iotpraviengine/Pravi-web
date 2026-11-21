@@ -18,24 +18,15 @@ export type MucMenu = { nhan: string; url: string; tuDong?: TuDong | null; con?:
 export type LienKet = { nhan: string; url: string };
 
 /**
- * Menu mặc định (FR-018) — theo sườn web SKV mới v5, phương án A cho câu "menu cấp 1" (khung bấm thử cũng theo A).
- * Mục chưa có trang (Kiến thức, Thuật ngữ, Tin đối ngoại…) không đưa vào: menu chỉ nhận trang đang sống.
+ * Menu mặc định — người dùng chốt 21/11: **phương án B** của sườn v5 ("menu gọn kiểu Luxwave": Sản phẩm · Thương hiệu · Giải pháp
+ * · Dự án · Tài nguyên + nút Báo giá) **cộng Về SKV**. Dịch vụ, Tin tức, Liên hệ xuống chân trang (MUC_CHAN_MAC_DINH). Nút
+ * "Nhận báo giá" nằm ở đầu trang (không phải mục menu). Menu chỉ nhận trang đang sống.
  */
 export const MENU_MAC_DINH: MucMenu[] = [
   { nhan: "Sản phẩm", url: "/san-pham/", tuDong: "san-pham" },
-  { nhan: "Giải pháp", url: "/giai-phap/", tuDong: "giai-phap" },
-  {
-    nhan: "Dịch vụ",
-    url: "/dich-vu/",
-    con: [
-      { nhan: "Lắp đặt màn hình LED", url: "/lap-dat-man-hinh-led/" },
-      { nhan: "Lắp đặt đèn sân khấu", url: "/lap-dat-den-san-khau/" },
-      { nhan: "Sửa chữa màn hình LED", url: "/sua-chua-man-hinh-led/" },
-      { nhan: "Cho thuê màn hình LED", url: "/cho-thue-man-hinh-led/" },
-    ],
-  },
-  { nhan: "Dự án", url: "/cong-trinh/" },
   { nhan: "Thương hiệu", url: "/thuong-hieu/", tuDong: "thuong-hieu" },
+  { nhan: "Giải pháp", url: "/giai-phap/", tuDong: "giai-phap" },
+  { nhan: "Dự án", url: "/cong-trinh/" },
   {
     nhan: "Tài nguyên",
     url: "/tai-nguyen/",
@@ -46,11 +37,6 @@ export const MENU_MAC_DINH: MucMenu[] = [
     ],
   },
   {
-    nhan: "Tin tức",
-    url: "/tin-tuc/",
-    con: [{ nhan: "Hoạt động nội bộ", url: "/hoat-dong-doanh-nghiep/" }],
-  },
-  {
     nhan: "Về SKV",
     url: "/ve-skv-lighting/",
     con: [
@@ -59,6 +45,21 @@ export const MENU_MAC_DINH: MucMenu[] = [
       { nhan: "Tuyển dụng", url: "/ve-skv-lighting/tuyen-dung/" },
     ],
   },
+];
+
+/** Mục chỉ ở chân trang (phương án B): vẫn là trang tổng mục, liệt kê mục con như mục menu. */
+export const MUC_CHAN_MAC_DINH: MucMenu[] = [
+  {
+    nhan: "Dịch vụ",
+    url: "/dich-vu/",
+    con: [
+      { nhan: "Lắp đặt màn hình LED", url: "/lap-dat-man-hinh-led/" },
+      { nhan: "Lắp đặt đèn sân khấu", url: "/lap-dat-den-san-khau/" },
+      { nhan: "Sửa chữa màn hình LED", url: "/sua-chua-man-hinh-led/" },
+      { nhan: "Cho thuê màn hình LED", url: "/cho-thue-man-hinh-led/" },
+    ],
+  },
+  { nhan: "Tin tức", url: "/tin-tuc/", con: [{ nhan: "Hoạt động nội bộ", url: "/hoat-dong-doanh-nghiep/" }] },
   { nhan: "Liên hệ", url: "/lien-he/" },
 ];
 
@@ -89,7 +90,7 @@ export const DieuHuong: GlobalConfig = {
     beforeChange: [
       ghiNguoiSua,
       async ({ data, req }) => {
-        const muc = (data.muc ?? []) as MucMenu[];
+        const muc = [...((data.muc ?? []) as MucMenu[]), ...((data.mucChan ?? []) as MucMenu[])];
         const tatCa: LienKet[] = [...muc.flatMap((m) => [m, ...(m.con ?? [])]), ...((data.chanTrang ?? []) as LienKet[])];
         const sai = tatCa.filter((m) => khoaNoiBo(m.url) === null).map((m) => `"${m.nhan}": ${m.url}`);
         if (sai.length) throw new APIError(`Chỉ nhận đường dẫn trong web, bắt đầu bằng "/": ${sai.join("; ")}`, 400, null, true);
@@ -123,6 +124,20 @@ export const DieuHuong: GlobalConfig = {
           admin: { description: "Chọn nguồn tự động thì menu con nhập tay bên dưới bị bỏ qua." },
         },
         { name: "con", label: "Menu con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
+      ],
+    },
+    {
+      name: "mucChan",
+      labels: { singular: "Mục chân trang", plural: "Mục chân trang" },
+      label: "Mục chỉ ở chân trang (không lên menu đầu trang)",
+      type: "array",
+      maxRows: 8,
+      defaultValue: MUC_CHAN_MAC_DINH,
+      admin: { description: "Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Trang tổng mục của các mục này vẫn liệt kê menu con." },
+      fields: [
+        truongNhan,
+        truongUrl,
+        { name: "con", label: "Mục con", labels: { singular: "Mục con", plural: "Mục con" }, type: "array", maxRows: 12, fields: [truongNhan, truongUrl] },
       ],
     },
     { name: "chanTrang", label: "Chân trang: chính sách", labels: { singular: "Liên kết", plural: "Liên kết" }, type: "array", maxRows: 10, defaultValue: CHAN_TRANG_MAC_DINH, fields: [truongNhan, truongUrl] },

@@ -8,7 +8,7 @@ import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
 import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
 import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
-import { docDieuHuong } from "@/lib/dieuHuong";
+import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 /**
@@ -47,7 +47,7 @@ function NutDung({ className, chu = false }: { className: string; chu?: boolean 
 export default async function TrangChu() {
   await connection();
   const payload = await getPayload({ config });
-  const [tc, lh, hangR, { muc: menu }] = await Promise.all([
+  const [tc, lh, hangR, dh] = await Promise.all([
     payload.findGlobal({ slug: "trang-chu", depth: 0 }) as Promise<unknown> as Promise<TrangChuDuLieu>,
     payload.findGlobal({ slug: "lien-he", depth: 0 }) as Promise<unknown> as Promise<LienHeDuLieu>,
     payload.find({ collection: "thuong-hieu", where: { hienTrangChu: { equals: true } }, sort: ["thuTu", "ten"], limit: 24, depth: 1, overrideAccess: false }),
@@ -77,14 +77,13 @@ export default async function TrangChu() {
       return null;
     }
   };
-  // Thanh trên cùng (FR-017): mục trỏ tới trang thật; đích chết thì giữ neo cuộn trong trang như bản duyệt.
-  const MENU_TREN = [
-    { nhan: "Màn hình LED", url: dichManLed, phan: "man-led" },
-    { nhan: "Đèn sân khấu", url: dichDen, phan: "den-san-khau" },
-    { nhan: "Sản phẩm", url: "/san-pham/", phan: "san-pham" },
-    { nhan: "Dự án", url: "/cong-trinh/", phan: "cong-trinh" }, // sườn FR-018 gọi là "Dự án"
-    { nhan: "Liên hệ", url: "/lien-he/", phan: "bao-gia" },
-  ];
+  // Thanh trên cùng: dùng CHUNG menu đầu trang trong CMS (Điều hướng) với trang con — người dùng chốt 21/11 phương án B +
+  // Về SKV. Chỉ cấp 1 (giữ thiết kế bản duyệt); mục có phần tương ứng trong trang thì tô sáng khi cuộn tới (data-phan).
+  const PHAN_THEO_URL: Record<string, string> = { "/san-pham/": "san-pham", "/thuong-hieu/": "doi-tac", "/cong-trinh/": "cong-trinh" };
+  const menu = tatCaMuc(dh);
+  const MENU_TREN = dh.muc
+    .filter((m): m is typeof m & { href: string } => Boolean(m.href))
+    .map((m) => ({ nhan: m.nhan, url: m.href, phan: PHAN_THEO_URL[m.href] ?? "" }));
   const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen,...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
     .filter((u): u is string => Boolean(u) && u!.startsWith("/") && !u!.startsWith("//"))
     .map(khoa)
@@ -139,7 +138,7 @@ export default async function TrangChu() {
         </a>
         <nav className="nav__links" aria-label="Menu chính">
           {MENU_TREN.map((m) => (
-            <a key={m.phan} href={lk(m.url) ?? `#${m.phan}`} data-phan={m.phan}>
+            <a key={m.url} href={m.url} data-phan={m.phan || undefined}>
               {m.nhan}
             </a>
           ))}

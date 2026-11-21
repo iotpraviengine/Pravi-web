@@ -31,7 +31,7 @@ test("menu trang con: mở menu con / nút Menu, Esc đóng và trả focus", as
     await expect(page.locator("nav[aria-label='Menu chính']").first()).toBeHidden();
     await nut.click();
     const tam = page.locator("details[data-menu] nav[aria-label='Menu chính']");
-    await expect(tam.getByRole("link", { name: "Lắp đặt màn hình LED" })).toBeVisible();
+    await expect(tam.getByRole("link", { name: "Lời giới thiệu" })).toBeVisible(); // mục con của Về SKV (phương án B)
     // Không tràn ngang khi mở bảng menu.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.keyboard.press("Escape");
@@ -44,14 +44,14 @@ test("menu trang con: mở menu con / nút Menu, Esc đóng và trả focus", as
     const lk = page.locator("nav[data-menu]").getByRole("link", { name: "Đèn sân khấu", exact: true });
     await expect(lk).toBeVisible();
     // Mở mục khác thì mục trước đóng.
-    await page.locator("nav[data-menu] summary", { hasText: "Dịch vụ" }).click();
+    await page.locator("nav[data-menu] summary", { hasText: "Về SKV" }).click();
     await expect(lk).toBeHidden();
     await page.keyboard.press("Escape");
     await expect(page.locator("nav[data-menu] details[open]")).toHaveCount(0);
-    await expect(page.locator("nav[data-menu] summary", { hasText: "Dịch vụ" })).toBeFocused();
-    // Liên kết trang hiện tại được đánh dấu.
-    await page.goto("/tin-tuc/");
-    await expect(page.locator("nav[data-menu] a[href='/tin-tuc/']")).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("nav[data-menu] summary", { hasText: "Về SKV" })).toBeFocused();
+    // Liên kết trang hiện tại được đánh dấu (Dự án: mục không có menu con).
+    await page.goto("/cong-trinh/");
+    await expect(page.locator("nav[data-menu] a[href='/cong-trinh/']")).toHaveAttribute("aria-current", "page");
   }
 });
 
@@ -68,10 +68,10 @@ test.describe("tắt JavaScript", () => {
   });
 });
 
-test("trang chủ: mục thanh trên cùng trỏ tới trang thật và trả 200", async ({ page, request }) => {
+test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về SKV, chốt 21/11), trỏ tới trang thật và trả 200", async ({ page, request }) => {
   await page.goto("/");
   const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
-  expect(href).toEqual(["/man-hinh-led/", "/den-san-khau/", "/san-pham/", "/cong-trinh/", "/lien-he/"]);
+  expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
   // Chân trang trang chủ có danh sách trang chính.
   await expect(page.locator("footer nav[aria-label='Các trang chính'] a")).toHaveCount(9);

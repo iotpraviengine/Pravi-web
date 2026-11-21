@@ -5,7 +5,7 @@ import type React from "react";
 
 import { MenuChinh, OTimKiem } from "@/components/MenuChinh";
 import { ThanhGoiNhanh } from "@/components/ThanhGoiNhanh";
-import { docDieuHuong } from "@/lib/dieuHuong";
+import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import { docLienHe } from "@/lib/lienHe";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -35,8 +35,11 @@ export const viewport: Viewport = { themeColor: "#000000" };
  */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [lh, dh] = await Promise.all([docLienHe(), docDieuHuong()]);
-  // Chân trang theo sườn: cột Sản phẩm, Giải pháp, Tài nguyên, Về SKV (mục menu có con) + hàng trang chính + chính sách.
-  const cotChan = dh.muc.filter((m) => m.href && m.con.length && ["/san-pham/", "/giai-phap/", "/tai-nguyen/", "/ve-skv-lighting/"].includes(m.href));
+  // Chân trang theo sườn: cột Sản phẩm, Giải pháp, Dịch vụ, Tài nguyên, Tin tức, Về SKV (mục có con, kể cả mục chỉ ở chân
+  // trang của phương án B) + hàng trang chính (đầu trang + chân trang) + chính sách.
+  const tatCa = tatCaMuc(dh);
+  const COT = ["/san-pham/", "/giai-phap/", "/dich-vu/", "/tai-nguyen/", "/tin-tuc/", "/ve-skv-lighting/"];
+  const cotChan = tatCa.filter((m) => m.href && m.con.length && COT.includes(m.href)).sort((a, b) => COT.indexOf(a.href!) - COT.indexOf(b.href!));
   return (
     <html lang="vi" className={face.variable}>
       <body>
@@ -85,10 +88,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               ))}
             </div>
           ) : null}
-          {dh.muc.length ? (
+          {tatCa.length ? (
             <nav aria-label="Các trang chính" className={s.menuChan}>
               <ul>
-                {dh.muc.map((m) =>
+                {tatCa.map((m) =>
                   m.href ? (
                     <li key={m.href}>
                       <a href={m.href}>{m.nhan}</a>

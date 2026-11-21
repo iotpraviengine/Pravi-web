@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
-import { docDieuHuong } from "@/lib/dieuHuong";
+import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import type { CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
@@ -51,7 +51,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const cm = idsCm.map((id) => cm0.find((c) => String(c.id) === String(id))).filter((c): c is (typeof cm0)[number] => Boolean(c));
   // Mục là mục menu cấp 1 (Giải pháp) thì không nằm dưới "Tin tức".
   const dh = await docDieuHuong();
-  const cap1 = cm[0] ? dh.muc.some((m) => m.href === duongDanChuan(cm[0].slug)) : false;
+  const cap1 = cm[0] ? tatCaMuc(dh).some((m) => m.href === duongDanChuan(cm[0].slug)) : false;
   const laTin = !b.loaiBai || ["tin-tuc", "doi-ngoai", "su-kien", "noi-bo"].includes(b.loaiBai);
   const tep = ((tepR?.docs ?? []) as unknown as { id: number | string; ten: string; file?: { url?: string | null } | null }[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const sp = spR?.docs ?? [];

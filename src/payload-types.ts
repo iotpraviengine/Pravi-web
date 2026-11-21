@@ -1865,6 +1865,23 @@ export interface DieuHuong {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Trang tổng mục của các mục này vẫn liệt kê menu con.
+   */
+  mucChan?:
+    | {
+        nhan: string;
+        url: string;
+        con?:
+          | {
+              nhan: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   chanTrang?:
     | {
         nhan: string;
@@ -2034,6 +2051,20 @@ export interface DieuHuongSelect<T extends boolean = true> {
         nhan?: T;
         url?: T;
         tuDong?: T;
+        con?:
+          | T
+          | {
+              nhan?: T;
+              url?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  mucChan?:
+    | T
+    | {
+        nhan?: T;
+        url?: T;
         con?:
           | T
           | {

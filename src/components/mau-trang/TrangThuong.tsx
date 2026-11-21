@@ -5,7 +5,7 @@ import { lamSachHtml } from "@/lib/lamSachHtml";
 
 import { layPayload } from "./chung";
 import type { CauHoi } from "@/fields/xacMinh";
-import { docDieuHuong } from "@/lib/dieuHuong";
+import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
 import { KhoiChungToiLaAi } from "./KhoiChungToiLaAi";
@@ -32,9 +32,9 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
   // Trang cấp 1 nằm trong menu con của một mục (Lắp đặt màn LED dưới Dịch vụ): breadcrumb qua mục đó (sườn FR-018).
   const href = duongDanChuan(t.slug);
   const dh = await docDieuHuong();
-  const mucCha = cha.length ? undefined : dh.muc.find((m) => m.href && m.href !== href && m.con.some((c) => c.href === href));
+  const mucCha = cha.length ? undefined : tatCaMuc(dh).find((m) => m.href && m.href !== href && m.con.some((c) => c.href === href));
   // Dịch vụ: khối nhận báo giá theo ngữ cảnh (Fable S-11).
-  const laDichVu = href === "/dich-vu/" || dh.muc.some((m) => m.href === "/dich-vu/" && m.con.some((c) => c.href === href));
+  const laDichVu = href === "/dich-vu/" || tatCaMuc(dh).some((m) => m.href === "/dich-vu/" && m.con.some((c) => c.href === href));
   return (
     <main className="container">
       <article className="container-narrow section-sm" style={{ paddingInline: 0 }}>
