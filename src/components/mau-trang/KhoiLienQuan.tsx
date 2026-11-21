@@ -33,7 +33,7 @@ export async function duongDanTrangHang(payload: Payload): Promise<Map<string, s
 }
 
 /** Sườn, trang nhóm khối 4 "SKV phân phối": các hãng có sản phẩm trong nhóm, hãng chính trước, kèm số sản phẩm. */
-export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false }: { sp: SpGon[]; tenNhom: string; gon?: boolean }) {
+export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false, tieuDe = "Hãng SKV cung cấp" }: { sp: SpGon[]; tenNhom: string; gon?: boolean; tieuDe?: string }) {
   const dem = new Map<number, number>();
   for (const x of sp) if (x.thuongHieu !== null) dem.set(x.thuongHieu, (dem.get(x.thuongHieu) ?? 0) + 1);
   if (!dem.size) return null;
@@ -51,7 +51,7 @@ export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false }: { sp: SpGo
     return (
       <section className={s.oHang} aria-labelledby="hang-trong-nhom">
         <h2 id="hang-trong-nhom" className={s.tieuDeO}>
-          Hãng SKV cung cấp
+          {tieuDe}
         </h2>
         <ul className={s.dsHangGon}>
           {ds.map((h) => {
@@ -71,7 +71,7 @@ export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false }: { sp: SpGo
   return (
     <section className={s.khoiLon} aria-labelledby="hang-trong-nhom">
       <h2 id="hang-trong-nhom" className={s.tieuDeKhoi}>
-        Hãng SKV cung cấp
+        {tieuDe}
       </h2>
       <p className={s.dongDan}>
         {tenNhom} của {ds.length} hãng. Bấm vào hãng để xem giới thiệu, các dòng và tài liệu.
@@ -136,7 +136,7 @@ export async function KhoiTaiLieuHang({ hangId, tenHang }: { hangId: number; ten
     <section className={s.khoiLon} aria-labelledby="tai-lieu-hang">
       <div className={s.dauKhoi}>
         <h2 id="tai-lieu-hang" className={s.tieuDeKhoi}>
-          Tài liệu {tenHang}
+          Tài liệu và phần mềm {tenHang}
         </h2>
         <a className={s.xemTatCa} href="/tai-nguyen/">
           Thư viện tài liệu <span aria-hidden="true">→</span>
@@ -196,3 +196,35 @@ export async function KhoiDuAnDung({ spIds, tieuDe }: { spIds: number[]; tieuDe:
     </section>
   );
 }
+
+/**
+ * Sườn, trang giải pháp khối 9 "Quy trình 5 bước" (bản trình sếp 21/11): khảo sát → chốt cấu hình, BOQ → duyệt mẫu → thi công →
+ * nghiệm thu, bảo hành. Danh sách thật trong HTML (không dùng schema HowTo).
+ */
+// Mô tả chung cho mọi giải pháp (màn LED, đèn, hiệu ứng) — không thời hạn, không cam kết riêng (Codex 21/11).
+const BUOC = [
+  { ten: "Khảo sát", mo: "Kỹ thuật SKV xem không gian và nhu cầu sử dụng." },
+  { ten: "Chốt cấu hình, BOQ", mo: "Đề xuất thiết bị, bảng khối lượng và báo giá." },
+  { ten: "Duyệt mẫu", mo: "Khách duyệt thiết bị và phương án trước khi đặt hàng." },
+  { ten: "Thi công", mo: "Lắp đặt, đi dây theo phương án đã duyệt." },
+  { ten: "Nghiệm thu, bảo hành", mo: "Chạy thử, bàn giao, hướng dẫn vận hành, bảo hành." },
+];
+
+export function KhoiQuyTrinh() {
+  return (
+    <section className={s.khoiLon} aria-labelledby="quy-trinh">
+      <h2 id="quy-trinh" className={s.tieuDeKhoi}>
+        Quy trình 5 bước
+      </h2>
+      <ol className={s.quyTrinh}>
+        {BUOC.map((b) => (
+          <li key={b.ten}>
+            <h3>{b.ten}</h3>
+            <p>{b.mo}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+

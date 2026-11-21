@@ -59,12 +59,12 @@ async function dung(url: string): Promise<AnhDapUng> {
     return { src: url };
   }
   const duoi = m[3];
-  const dir = path.join(GOC(), rel);
+  const dir = path.join(/*turbopackIgnore: true*/ GOC(), rel);
   if (!dir.startsWith(GOC())) return { src: url };
   const tep = dsTep(dir);
   const goc = `${ten}.${duoi}`;
   if (!tep.has(goc)) return { src: url };
-  const kich = await doKich(path.join(dir, goc));
+  const kich = await doKich(path.join(/*turbopackIgnore: true*/ dir, goc));
   if (!kich) return { src: url };
   const tiLe = kich.w / kich.h;
   const re = new RegExp(`^${thoat(ten)}-(\\d+)x(\\d+)\\.${thoat(duoi)}$`, "i");

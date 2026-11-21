@@ -226,3 +226,104 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+/* Chân trang theo sườn v5 (21/11): khối thương hiệu | 5 cột; hàng dưới: trang khác · chính sách · bản quyền. */
+.chanTren {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+}
+@media (min-width: 1000px) {
+  .chanTren {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2.2fr);
+  }
+}
+.chanHang {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.chanLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: var(--step-lead);
+  font-weight: 600;
+  text-decoration: none;
+}
+.chanLogo img {
+  width: 40px;
+  height: auto;
+}
+.chanCongTy {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--step-body);
+  line-height: 1.45;
+  max-width: 36ch;
+}
+.chanThongTin {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.chanThongTin div {
+  display: grid;
+  gap: 2px;
+}
+.chanThongTin dt {
+  color: var(--text-3);
+}
+.chanThongTin dd {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.45;
+}
+.chanThongTin a {
+  text-decoration: none;
+}
+.chanThongTin a:hover {
+  text-decoration: underline;
+}
+.chanMxh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chanMxh a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--control);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.chanMxh a:hover {
+  background: var(--control-hover);
+}
+.chanDuoi {
+  display: grid;
+  gap: 4px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.chanDuoi .chinhSach ul {
+  margin-bottom: 0;
+}
+.banQuyen {
+  margin: 8px 0 0;
+  color: var(--text-3);
+}
+
+/* Máy tính: 5 cột chân trang trên một hàng (Sản phẩm · Giải pháp · Thương hiệu · Tài nguyên · Về SKV). */
+@media (min-width: 1000px) {
+  .chanTren .cotChan {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

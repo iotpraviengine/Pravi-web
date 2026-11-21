@@ -105,7 +105,8 @@ export function tachTrang(html: string): PhanTrang {
     .join(" | ");
   // Chữ chính: bỏ bảng thông số (kiểm cấu trúc riêng), khu tải về (kiểm riêng), khu liên quan/thay thế (tên sản phẩm
   // khác), breadcrumb.
-  for (const el of main.querySelectorAll('[aria-labelledby="lien-quan"], [aria-labelledby="thay-the"], [aria-labelledby="tai-ve"], nav, script')) el.remove();
+  // Khối "Bài viết liên quan" (21/11): tiêu đề, tóm tắt bài — văn bài viết, không phải thông số sản phẩm.
+  for (const el of main.querySelectorAll('[aria-labelledby="lien-quan"], [aria-labelledby="bai-lien-quan"], [aria-labelledby="thay-the"], [aria-labelledby="tai-ve"], nav, script')) el.remove();
   for (const el of main.querySelectorAll('[aria-labelledby="thong-so"] table')) el.remove();
   // Ô "thông số chính" ở đầu trang (bố cục Luxwave, 21/11): kiểm cấu trúc riêng — mọi hàng phải là hàng đã đối chiếu.
   const thongSoChinh = main.querySelectorAll("[data-thong-so-chinh] li").map((li) => ({

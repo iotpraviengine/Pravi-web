@@ -14,6 +14,7 @@ import type { HangThongSo } from "@/lib/thongSoCongKhai";
 
 import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import { KhoiHoiDap } from "./KhoiHoiDap";
+import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
 
@@ -323,7 +324,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
       {catalog.length ? (
         <section className={`${s.khoi} ${s.dai}`} aria-labelledby="tai-ve">
-          <h2 id="tai-ve">Tài liệu tải về</h2>
+          <h2 id="tai-ve">Tài liệu và phần mềm</h2>
           <ul className={s.dsTaiLieu}>
             {catalog.map((t) => (
               <li key={t.id}>
@@ -349,6 +350,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       <KhoiHoiDap ds={sp.hoiDap} />
+
+      <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
 
       {lienQuanR?.docs.length ? (
         <section className={`${s.khoi} section-sm`} style={{ paddingTop: 0 }} aria-labelledby="lien-quan">

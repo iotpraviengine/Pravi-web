@@ -1472,3 +1472,51 @@ a:hover .chanHang [aria-hidden] {
     height: 24px;
   }
 }
+
+/* Tên nhóm con / dòng là H3 (bản trình sếp: mỗi dòng một H3). */
+h3.tenDong {
+  margin: 0;
+}
+/* Trang giải pháp: quy trình 5 bước — danh sách thật, đánh số bằng <ol>; mỗi bước là ô nền một bậc tông. */
+.quyTrinh {
+  display: grid;
+  gap: clamp(10px, 1.5vw, 16px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: buoc;
+}
+@media (min-width: 760px) {
+  .quyTrinh {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.quyTrinh li {
+  counter-increment: buoc;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+}
+.quyTrinh li::before {
+  content: counter(buoc);
+  color: var(--accent);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.quyTrinh h3 {
+  margin: 0;
+  font-size: var(--step-body);
+  font-weight: 600;
+}
+.quyTrinh p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}

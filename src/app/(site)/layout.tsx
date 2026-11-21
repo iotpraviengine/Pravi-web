@@ -38,8 +38,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   // Chân trang theo sườn: cột Sản phẩm, Giải pháp, Dịch vụ, Tài nguyên, Tin tức, Về SKV (mục có con, kể cả mục chỉ ở chân
   // trang của phương án B) + hàng trang chính (đầu trang + chân trang) + chính sách.
   const tatCa = tatCaMuc(dh);
-  const COT = ["/san-pham/", "/giai-phap/", "/dich-vu/", "/tai-nguyen/", "/tin-tuc/", "/ve-skv-lighting/"];
+  // Sườn v5 (Sơ đồ trang, dòng "Chân trang"; khung bấm thử Khung-web-SKV): khối thương hiệu — tên công ty, mã số thuế, địa chỉ,
+  // hotline, email, mạng xã hội — rồi các cột Sản phẩm · Giải pháp · Thương hiệu · Tài nguyên · Về SKV; chính sách ở hàng cuối.
+  // Mục chỉ ở chân trang của phương án B (Dịch vụ, Tin tức, Liên hệ) thành một hàng liên kết, không bị mất lối vào.
+  const COT = ["/san-pham/", "/giai-phap/", "/thuong-hieu/", "/tai-nguyen/", "/ve-skv-lighting/"];
   const cotChan = tatCa.filter((m) => m.href && m.con.length && COT.includes(m.href)).sort((a, b) => COT.indexOf(a.href!) - COT.indexOf(b.href!));
+  const hangPhu = tatCa.filter((m) => m.href && !COT.includes(m.href));
+  const mxh = (lh.mangXaHoi ?? []).filter((m) => /^https:\/\//.test(m.url));
   return (
     <html lang="vi" className={face.variable}>
       <body>
@@ -77,87 +82,106 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </header>
         <div id="noi-dung">{children}</div>
         <footer className={s.chan}>
-          {cotChan.length ? (
-            <div className={s.cotChan}>
-              {cotChan.map((m) => (
-                <nav key={m.href} aria-label={m.nhan}>
-                  <h2 className={s.tieuDeCot}>
-                    <a href={m.href!}>{m.nhan}</a>
-                  </h2>
-                  <ul>
-                    {m.con.slice(0, 8).map((c) => (
-                      <li key={c.href}>
-                        <a href={c.href}>{c.nhan}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              ))}
-              {/* Fable F-03: cột Liên hệ (thay hàng 9 liên kết lặp lại các cột). */}
-              <nav aria-label="Liên hệ">
-                <h2 className={s.tieuDeCot}>
-                  <Link href="/lien-he/">Liên hệ</Link>
-                </h2>
-                <ul>
-                  <li>
-                    <a href={lh.tel}>Hotline {lh.hotline}</a>
-                  </li>
-                  <li>
-                    <a href={lh.zaloUrl}>Zalo</a>
-                  </li>
-                  <li>
-                    <a href={`mailto:${lh.email}`}>{lh.email}</a>
-                  </li>
-                  <li>
-                    <Link href="/bao-gia/">Nhận báo giá</Link>
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          ) : null}
-          {dh.chanTrang.length ? (
-            <nav aria-label="Chính sách" className={s.chinhSach}>
-              <ul>
-                {dh.chanTrang.map((c) => (
-                  <li key={c.href}>
-                    <a href={c.href}>{c.nhan}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
-          {lh.congTy ? (
-            <p>
-              SKV Lighting là thương hiệu của {lh.congTy}
-              {lh.mst ? ` · MST ${lh.mst}` : ""}
-            </p>
-          ) : null}
-          {lh.truSo || lh.vanPhong ? (
-            <p>
-              {lh.truSo ? `Trụ sở: ${lh.truSo}` : ""}
-              {lh.truSo && lh.vanPhong ? " · " : ""}
-              {lh.vanPhong ? `Văn phòng: ${lh.vanPhong}` : ""}
-            </p>
-          ) : null}
-          <p>
-            Hotline <a href={lh.tel}>{lh.hotline}</a> · Zalo <a href={lh.zaloUrl}>{lh.hotline}</a> · <a href={`mailto:${lh.email}`}>{lh.email}</a> ·{" "}
-            <Link href="/lien-he/">Liên hệ</Link>
-          </p>
-          {/* Sườn: chân trang có mạng xã hội — từ global Liên hệ, chỉ link https (Fable S-12). */}
-          {(lh.mangXaHoi ?? []).filter((m) => /^https:\/\//.test(m.url)).length ? (
-            <p>
-              {(lh.mangXaHoi ?? [])
-                .filter((m) => /^https:\/\//.test(m.url))
-                .map((m, i) => (
-                  <span key={m.url}>
-                    {i ? " · " : ""}
+          <div className={s.chanTren}>
+            <div className={s.chanHang}>
+              <a href="/" className={s.chanLogo} aria-label="SKV Lighting — Trang chủ">
+                <img src="/trang-chu/skv-logo-96.webp" width={48} height={40} alt="" loading="lazy" decoding="async" />
+                <span>SKV Lighting</span>
+              </a>
+              {lh.congTy ? <p className={s.chanCongTy}>{lh.congTy}</p> : null}
+              <dl className={s.chanThongTin}>
+                {lh.mst ? (
+                  <div>
+                    <dt>Mã số thuế</dt>
+                    <dd>{lh.mst}</dd>
+                  </div>
+                ) : null}
+                {lh.truSo ? (
+                  <div>
+                    <dt>Trụ sở</dt>
+                    <dd>{lh.truSo}</dd>
+                  </div>
+                ) : null}
+                {lh.vanPhong ? (
+                  <div>
+                    <dt>Văn phòng</dt>
+                    <dd>{lh.vanPhong}</dd>
+                  </div>
+                ) : null}
+                <div>
+                  <dt>Hotline</dt>
+                  <dd>
+                    <a href={lh.tel}>{lh.hotline}</a>
+                  </dd>
+                </div>
+                {lh.email ? (
+                  <div>
+                    <dt>Email</dt>
+                    <dd>
+                      <a href={`mailto:${lh.email}`}>{lh.email}</a>
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
+              {/* Mạng xã hội từ global Liên hệ, chỉ link https (Fable S-12); Zalo luôn có. */}
+              <ul className={s.chanMxh} aria-label="Mạng xã hội">
+                {mxh.map((m) => (
+                  <li key={m.url}>
                     <a href={m.url} rel="me noopener">
                       {m.ten}
                     </a>
-                  </span>
+                  </li>
                 ))}
-            </p>
-          ) : null}
+                <li>
+                  <a href={lh.zaloUrl}>Zalo</a>
+                </li>
+              </ul>
+            </div>
+            {cotChan.length ? (
+              <div className={s.cotChan}>
+                {cotChan.map((m) => (
+                  <nav key={m.href} aria-label={m.nhan}>
+                    <h2 className={s.tieuDeCot}>
+                      <a href={m.href!}>{m.nhan}</a>
+                    </h2>
+                    <ul>
+                      {m.con.slice(0, 8).map((c) => (
+                        <li key={c.href}>
+                          <a href={c.href}>{c.nhan}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <div className={s.chanDuoi}>
+            <nav aria-label="Trang khác" className={s.chinhSach}>
+              <ul>
+                {hangPhu.map((m) => (
+                  <li key={m.href}>
+                    <a href={m.href!}>{m.nhan}</a>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/bao-gia/">Nhận báo giá</Link>
+                </li>
+              </ul>
+            </nav>
+            {dh.chanTrang.length ? (
+              <nav aria-label="Chính sách" className={s.chinhSach}>
+                <ul>
+                  {dh.chanTrang.map((c) => (
+                    <li key={c.href}>
+                      <a href={c.href}>{c.nhan}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+            <p className={s.banQuyen}>© SKV Lighting</p>
+          </div>
         </footer>
         <ThanhGoiNhanh tel={lh.tel} zalo={lh.zaloUrl} hotline={lh.hotline} />
       </body>
