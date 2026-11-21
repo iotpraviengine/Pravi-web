@@ -1,20 +1,54 @@
 {
   "ci": {
     "collect": {
-      "url": ["http://localhost:8080/"],
+      "url": [
+        "http://localhost:8080/",
+        "http://localhost:8080/novastar-h5/",
+        "http://localhost:8080/pixelhue-p10/",
+        "http://localhost:8080/boe-byh012-ultra-p1-25/",
+        "http://localhost:8080/may-phun-khoi-1000w/",
+        "http://localhost:8080/den-chieu-logo-15w/"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile",
         "throttlingMethod": "simulate",
-        "screenEmulation": { "mobile": true, "width": 390, "height": 844, "deviceScaleFactor": 3 }
+        "screenEmulation": {
+          "mobile": true,
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 3
+        },
+        "chromeFlags": "--headless=new",
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ]
       }
     },
     "assert": {
       "assertions": {
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1, "aggregationMethod": "median" }]
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 2500,
+            "aggregationMethod": "median"
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.1,
+            "aggregationMethod": "median"
+          }
+        ]
       }
     },
-    "upload": { "target": "filesystem", "outputDir": "du-lieu/bao-cao/lighthouse" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "du-lieu/bao-cao/lighthouse"
+    }
   }
 }

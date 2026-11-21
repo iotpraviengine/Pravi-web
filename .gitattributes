@@ -1,0 +1,4 @@
+# Script chạy trên VPS Linux: luôn LF (core.autocrlf=true trên máy sẽ đổi thành CRLF và cron lỗi) — Fable 21/11.
+*.sh text eol=lf
+Caddyfile text eol=lf
+*.yml text eol=lf

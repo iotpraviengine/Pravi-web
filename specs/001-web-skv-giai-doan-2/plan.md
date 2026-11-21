@@ -23,7 +23,7 @@ plugin SEO và search; chuyển hướng tự làm, không dùng plugin redirect
 **Storage**: PostgreSQL 17 (container, mạng Docker nội bộ); ảnh/PDF trên ổ VPS (`/srv/skv-web/uploads` gắn vào
 `/wp-content/uploads`, ảnh mới vào `/media`); sao lưu `pg_dump` + thư mục ảnh lên Drive hằng đêm
 
-**Testing**: Playwright (e2e, không JS, phân quyền qua API), axe-core (WCAG 2.2 AA, quét toàn bộ sitemap ở 390 và 1440 px),
+**Testing**: Playwright (e2e, phân quyền qua API; ca không JS cũ còn chạy nhưng không bắt buộc từ 21/11), axe-core (WCAG 2.2 AA, quét toàn bộ sitemap ở 390 và 1440 px),
 Lighthouse CI (LCP/CLS), Vitest (chuẩn hóa URL, vòng đời URL, kiểm số điện thoại, quy tắc thông số), kịch bản quét URL
 cũ qua Caddy (mã, `Location`, một bước, thực thể, canonical, robots), đối soát uploads (checksum)
 
@@ -58,7 +58,7 @@ kiểm tra mới trong tasks.md (cổng kỹ thuật T009, danh mục URL hợp 
 | II. Thông số chỉ từ tài liệu hãng | Đạt | **Đạt**: hàng thông số có `nguon` thuộc tài liệu hãng + `trangThai`; thông số cũ trong mô tả/tab được tách ra khi nhập; mọi đầu ra đọc qua `thongSoCongKhai()`; có bài kiểm bắt thông số lọt ([data-model.md](data-model.md), quickstart 3) |
 | III. Tiếng Việt trước | Đạt | **Đạt**: chỉ tiếng Việt, nhãn quản trị tiếng Việt, thông báo lỗi tiếng Việt ([contracts/bao-gia-api.md](contracts/bao-gia-api.md)) |
 | IV. Theo thiết kế đã duyệt | Đạt | **Đạt**: trang chủ chuyển nguyên bản "từng cảnh", so ảnh chụp 1440/390 px (quickstart 8) |
-| V. Nhanh, dễ dùng, không phụ thuộc JS | Đạt | **Đạt**: Server Components, form gửi được không JS, axe quét toàn bộ trang ở 390 + 1440 px, Lighthouse, kiểm không JS (quickstart 7) |
+| V. Nhanh, dễ dùng (hiến pháp 2.0.0, 21/11: bỏ yêu cầu không JS) | Đạt | **Đạt**: Server Components, axe quét toàn bộ trang ở 390 + 1440 px, Lighthouse, kiểm không JS (quickstart 7) |
 | VI. Nội dung tách khỏi code | Đạt (chính là mục tiêu) | **Đạt**: mọi nội dung, kể cả chữ trang chủ và thông tin liên hệ, nằm trong Payload |
 | Quy trình: thay đổi máy thật cần xác nhận | Đạt | **Đạt**: môi trường thử noindex, diễn tập ngày chuyển, bước DNS/Caddy chờ xác nhận (research 9) |
 

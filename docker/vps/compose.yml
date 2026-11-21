@@ -1,0 +1,74 @@
+# Web SKV giai đoạn 2 trên VPS (T088) — bản chuẩn bị, CHƯA triển khai (T091 cần người dùng xác nhận).
+# Thư mục trên VPS: /srv/skv-gd2  |  Biến bí mật trong /srv/skv-gd2/.env (chỉ root đọc, không vào git):
+#   POSTGRES_PASSWORD, DATABASE_URL=postgres://skv:<mật khẩu>@postgres:5432/skv, PAYLOAD_SECRET, SMTP_*, MAIL_FROM, MAIL_TO
+#
+# Chạy CẠNH bộ WordPress hiện có (/srv/skv, project "skv"): KHÔNG có Caddy riêng — Caddy của /srv/skv giữ cổng 80/443 và
+# proxy tới `web:3000` qua mạng chung `skv_default` (docker/vps/Caddyfile là các khối cần thêm vào Caddyfile đó).
+# VPS 4 GB RAM, 4 nhân, đang chạy WordPress + MariaDB + Redis → giới hạn RAM chặt; đo thật ở T090 trước khi chép dữ liệu.
+#
+#   install -d -o 1001 -g 1001 media backup          (Codex P8-02: web chạy UID 1001, phải ghi được ./media)
+#   docker compose up -d postgres
+#   docker compose --profile tools run --rm migrate        (payload migrate — trước mỗi lần đổi ảnh web)
+#   docker compose up -d web
+name: skv-gd2
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: skv
+      POSTGRES_USER: skv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?đặt trong .env}
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "work_mem=8MB", "-c", "max_connections=40", "-c", "effective_cache_size=384MB"]
+    mem_limit: 640m
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./backup:/backup
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skv -d skv"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [rieng]
+
+  web:
+    image: skv/web-gd2:${WEB_TAG:?đặt WEB_TAG trong .env}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Codex P8 lượt 2: env_file có thể ghi đè SITE_ENV của ảnh → đặt rõ ở đây, BẮT BUỘC khớp đuôi WEB_TAG (-thu / -chinh).
+      # Kiểm sau mỗi lần đổi: curl -s https://<tên miền>/ | grep -c noindex  (thu: 1, chinh: 0).
+      SITE_ENV: ${SITE_ENV:?đặt thu hoặc chinh, khớp đuôi WEB_TAG}
+      NODE_OPTIONS: --max-old-space-size=768
+      # Caddy chỉ nhận kết nối từ dải IP Cloudflare → tin CF-Connecting-IP cho giới hạn tần suất báo giá (gioiHanTanSuat.ts).
+      TIN_CLOUDFLARE: "1"
+      # Ảnh WordPress đọc chung thư mục của /srv/skv (chỉ đọc); ảnh tải lên mới ghi vào ./media.
+      UPLOADS_DIR: /srv/uploads
+      MEDIA_DIR: /app/media
+    mem_limit: 1g
+    depends_on:
+      postgres: { condition: service_healthy }
+    volumes:
+      - /srv/skv/html/wp-content/uploads:/srv/uploads:ro
+      - ./media:/app/media
+    networks:
+      rieng: {}
+      skv_default:
+        aliases: [web-gd2]
+
+  # Ảnh `--target dung` (đủ node_modules + CLI Payload) chỉ để chạy migration, không chạy thường trực.
+  migrate:
+    image: skv/web-gd2-migrate:${WEB_TAG:?đặt WEB_TAG trong .env}
+    profiles: ["tools"]
+    env_file: .env
+    command: ["npx", "payload", "migrate"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [rieng]
+
+networks:
+  rieng: {}
+  # Mạng mặc định của bộ WordPress (/srv/skv) — nơi Caddy đang chạy.
+  skv_default:
+    external: true

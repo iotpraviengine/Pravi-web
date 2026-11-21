@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import type { CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -95,8 +96,8 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             ...(b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang ? { dateModified: b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang } : {}),
             ...(anh?.url ? { image: absolute(anh.url) } : {}),
             ...(b.tomTat ? { description: b.tomTat } : {}),
-            author: b.nguoiViet ? { "@type": "Person", name: b.nguoiViet } : { "@type": "Organization", name: "SKV Lighting", url: absolute("/") },
-            publisher: { "@type": "Organization", name: "SKV Lighting", url: absolute("/") },
+            author: b.nguoiViet ? { "@type": "Person", name: b.nguoiViet } : thamChieuToChuc,
+            publisher: thamChieuToChuc,
           },
         ]}
       />

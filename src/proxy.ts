@@ -37,11 +37,31 @@ const banChup = new BanChupUrl({
   },
 }, 0);
 
-const HTML_LOI = (tieuDe: string, loiNhan: string) => `<!doctype html>
+/** Nhóm sản phẩm lớn gợi ý trên trang 404/410 (T084) — viết sẵn, không đọc DB (trang lỗi phải chạy cả khi DB lỗi). */
+const GOI_Y_NHOM: [string, string][] = [
+  ["Màn hình LED", "/man-hinh-led/"],
+  ["Bộ xử lý hình ảnh", "/bo-xu-ly-hinh-anh-va-dieu-khien/"],
+  ["Linh kiện màn LED", "/phu-kien-man-led/"],
+  ["Đèn sân khấu", "/den-san-khau/"],
+  ["Thiết bị hiệu ứng", "/thiet-bi-hieu-ung-san-khau/"],
+];
+
+const HTML_LOI = (tieuDe: string, loiNhan: string, goiY = true) => `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${tieuDe} – SKV Lighting</title>
-<style>body{font-family:system-ui,sans-serif;background:#000;color:#f5f5f7;margin:0;padding:4rem 1rem}main{max-width:640px;margin:0 auto}a{color:#f5f5f7}</style>
-</head><body><main><h1>${tieuDe}</h1><p>${loiNhan}</p>
+<style>body{font-family:system-ui,sans-serif;background:#000;color:#f5f5f7;margin:0;padding:4rem 1rem;line-height:1.5}main{max-width:640px;margin:0 auto}
+a{color:#f5f5f7}h2{font-size:1rem;margin:2rem 0 .5rem}form{display:flex;gap:.5rem;flex-wrap:wrap}label{width:100%}
+input{flex:1;min-width:12rem;min-height:44px;padding:0 .75rem;border:1px solid #86868b;border-radius:8px;background:#1d1d1f;color:#f5f5f7;font:inherit}
+button{min-height:44px;padding:0 1.25rem;border:0;border-radius:8px;background:#f5f5f7;color:#000;font:inherit;font-weight:600;cursor:pointer}
+ul{padding-left:1.25rem}li{margin:.35rem 0}li a{display:inline-block;min-height:24px}</style>
+</head><body><main><h1>${tieuDe}</h1><p>${loiNhan}</p>${
+  goiY
+    ? `
+<form action="/tim-kiem/" method="get" role="search"><label for="q">Tìm sản phẩm hoặc bài viết</label>
+<input id="q" name="q" type="search" placeholder="Ví dụ: NovaStar H5, máy phun khói" autocomplete="off"><button type="submit">Tìm</button></form>
+<h2>Nhóm sản phẩm</h2><ul>${GOI_Y_NHOM.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="/san-pham/">Tất cả sản phẩm</a></li></ul>`
+    : ""
+}
 <p>Gọi <a href="tel:0968240789">0968 240 789</a> để được tư vấn, hoặc về <a href="/">trang chủ</a>.</p></main></body></html>`;
 
 function trangLoi(status: 404 | 410 | 503) {
@@ -49,7 +69,7 @@ function trangLoi(status: 404 | 410 | 503) {
     status === 410
       ? HTML_LOI("Nội dung này đã được gỡ", "Trang bạn tìm không còn trên website SKV Lighting.")
       : status === 503
-        ? HTML_LOI("Website đang bận", "Vui lòng thử lại sau ít giây.")
+        ? HTML_LOI("Website đang bận", "Vui lòng thử lại sau ít giây.", false)
         : HTML_LOI("Không tìm thấy trang này", "Trang có thể đã đổi địa chỉ hoặc không tồn tại.");
   return new NextResponse(html, {
     status,
@@ -95,6 +115,8 @@ export async function proxy(request: NextRequest) {
   if (request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
 
   const url = request.nextUrl;
+  // Sitemap cũ của Rank Math (/sitemap_index.xml, /post-sitemap.xml, /product-sitemap2.xml…) → sitemap mới, một bước (Fable 21/11).
+  if (SITEMAP_CU.test(url.pathname)) return NextResponse.redirect(new URL("/sitemap.xml", url), 301);
   const khoa = khoaTra(url.pathname);
   if (khoa === null) return trangLoi(404);
 
@@ -165,7 +187,14 @@ function boHeaderTrang(request: NextRequest) {
   return h;
 }
 
+const SITEMAP_CU = /^\/(?:sitemap_index|[a-z0-9_-]+-sitemap\d*)\.xml$/i;
+
 export const config = {
-  // Bỏ qua tài nguyên nội bộ, trang quản trị, API, tệp gốc WordPress, ảnh mới và tệp có đuôi (contracts/duong-dan.md bước 2).
-  matcher: ["/((?!_next/|api(?:/|$)|admin(?:/|$)|wp-content/|media/|.*\\.[a-z0-9]+$).*)"],
+  // Bỏ qua tài nguyên nội bộ, trang quản trị, API, tệp gốc WordPress, ảnh mới, thư mục tĩnh trong public/ và tệp hệ thống của
+  // Next (robots, sitemap, llms.txt, biểu tượng). Mọi đường dẫn có đuôi KHÁC đi qua bảng URL như trang thường: sống → cho qua,
+  // có chuyển hướng → 301, không có → 404/410 thật. Trước 21/11 mọi tệp có đuôi bị bỏ qua nên /wp-login.php, /xmlrpc.php,
+  // /sitemap_index.xml… trả 200 (Fable rà tổng thể 21/11).
+  matcher: [
+    "/((?!_next/|api(?:/|$)|admin(?:/|$)|wp-content/uploads/|media/|images/|trang-chu/|videos/|(?:robots\\.txt|sitemap\\.xml|llms\\.txt|favicon\\.ico|icon\\.png|apple-icon\\.png)$).*)",
+  ],
 };

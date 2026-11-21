@@ -16,7 +16,6 @@
     "generate:importmap": "payload generate:importmap",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:nojs": "playwright test tests/e2e/khong-js.spec.ts",
     "test:lighthouse": "lhci autorun",
     "quet:a11y": "tsx scripts/quet-a11y/index.ts",
     "quet:url": "tsx scripts/quet-url/index.ts",

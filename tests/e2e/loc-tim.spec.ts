@@ -91,8 +91,8 @@ test.describe("bộ lọc /san-pham/", () => {
   });
 });
 
-test.describe("không JavaScript", () => {
-  test.use({ javaScriptEnabled: false });
+// Bỏ chạy khi tắt JavaScript từ 21/11 (hiến pháp 2.0.0); vẫn kiểm luồng form GET và tìm kiếm với JS bật.
+test.describe("form lọc và tìm kiếm", () => {
   test("chọn nhóm rồi bấm Lọc: URL chia sẻ được, có kết quả, bỏ lọc bằng liên kết", async ({ page }) => {
     await page.goto("/san-pham/");
     await page.locator("#loc-nhom").selectOption("man-hinh-led");
@@ -102,7 +102,7 @@ test.describe("không JavaScript", () => {
     await page.getByRole("link", { name: "Bỏ tất cả" }).click();
     await expect(page).toHaveURL(/\/san-pham\/$/);
   });
-  test("tìm kiếm chạy khi tắt JavaScript", async ({ page }) => {
+  test("trang tìm kiếm có kết quả sản phẩm", async ({ page }) => {
     await page.goto("/tim-kiem/?q=h2");
     await expect(page.locator("#kq-san-pham")).toBeVisible();
   });

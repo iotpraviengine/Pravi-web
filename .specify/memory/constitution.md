@@ -1,5 +1,16 @@
 <!--
-Sync Impact Report
+Sync Impact Report (2026-11-21)
+- Version change: 1.1.0 → 2.0.0 (MAJOR: bỏ một yêu cầu của nguyên tắc V)
+- Nguyên tắc sửa: V. "Nhanh, dễ dùng, không phụ thuộc JavaScript" → "Nhanh, dễ dùng". Bỏ yêu cầu nội dung chính hiện đủ
+  khi trình xem chặn JavaScript và bước "kiểm tra bản chặn JavaScript" ở cổng kiểm tra. Giữ nguyên: WCAG 2.2 AA, vùng chạm,
+  LCP/CLS, giảm chuyển động, gọi/Zalo từ mọi trang.
+- Lý do: người dùng (Mạnh) quyết 2026-11-21: "bỏ nguyên tắc chạy được khi tắt Javascript đi". Trang quản trị và phần lớn
+  khách dùng trình duyệt có JavaScript; giữ yêu cầu này làm chậm việc làm giao diện.
+- Đồng bộ: spec.md (FR-008, US2 kịch bản 3, FR-017 menu), plan.md, quickstart mục 9, tasks.md (T086) ✅. Test không JS
+  cũ vẫn để chạy (đang đạt) nhưng không còn là điều kiện; mẫu trang mới không cần chạy khi tắt JavaScript.
+- TODO còn lại: không
+
+Sync Impact Report (2026-11-19)
 - Version change: 1.0.1 → 1.1.0 (MINOR: thêm quy định về đường dẫn sau ngày phát hành và mục tiêu nghiệm thu)
 - Nguyên tắc sửa: I. Giữ nguyên đường dẫn cũ — tách hai giai đoạn: đợt chuyển từ WordPress (chỉ mục đã duyệt trong
   báo cáo dọn dẹp mới được chuyển hướng) và sau phát hành (đổi slug tự sinh 301 một bước; gỡ trang đã xuất bản do
@@ -58,12 +69,11 @@ Lý do: đợt soát NovaStar H-series ngày 17/11 tìm thấy 37 lỗi sai trê
 - Khi người dùng đưa trang mẫu, chỉ lấy bố cục; giữ font, màu, cách viết của SKV.
 - Ảnh sản phẩm là ảnh thật của SKV hoặc hãng; không dùng ảnh minh họa giả làm sản phẩm.
 
-### V. Nhanh, dễ dùng, không phụ thuộc JavaScript
+### V. Nhanh, dễ dùng
 
 - Đạt WCAG 2.2 AA (axe 0 lỗi trên máy tính và điện thoại), vùng chạm ≥ 44 px trên điện thoại. Trước phát hành MUST
   quét toàn bộ trang công khai ở khổ điện thoại (390 px) và máy tính (1440 px).
 - LCP < 2,5 s và CLS < 0,1 trên 4G; ảnh lớn tải lười, video nén lại trước khi đưa lên.
-- Nội dung chính (chữ, ảnh, liên hệ) MUST hiện đủ khi trình xem chặn JavaScript (xem trước trong Zalo).
 - Hiệu ứng chuyển động MUST có phương án cho người bật giảm chuyển động và có nút dừng nếu chạy quá 5 giây.
 - Gọi điện và Zalo MUST bấm được từ mọi trang trên điện thoại.
 
@@ -91,7 +101,7 @@ Lý do: đợt soát NovaStar H-series ngày 17/11 tìm thấy 37 lỗi sai trê
 
 - Mỗi tính năng đi theo Spec Kit: specify → (clarify) → plan → tasks → implement → converge.
 - Mỗi thay đổi giao diện MUST được chụp kiểm tra ở máy tính (1440 px), máy tính bảng (1024 px) và điện thoại (390 px),
-  chạy axe, kiểm tra bản chặn JavaScript, không lỗi console, không tràn ngang.
+  chạy axe, không lỗi console, không tràn ngang.
 - Việc ra bên ngoài (đưa lên mạng, đổi DNS, xóa dữ liệu, gửi email) MUST được người dùng xác nhận trước.
 - Thay đổi trên máy chủ thật MUST sao lưu cơ sở dữ liệu trước và ghi nhật ký thay đổi.
 - Xóa thì đưa vào thùng rác, không xóa vĩnh viễn, trừ khi người dùng yêu cầu rõ.
@@ -105,4 +115,4 @@ Lý do: đợt soát NovaStar H-series ngày 17/11 tìm thấy 37 lỗi sai trê
 - `/speckit-analyze` và bước kiểm tra trước phát hành MUST đối chiếu với các nguyên tắc I–VI.
 - Hướng dẫn chạy dự án hằng ngày: README.md và AGENTS.md.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-19 | **Last Amended**: 2026-11-19
+**Version**: 2.0.0 | **Ratified**: 2026-11-19 | **Last Amended**: 2026-11-21

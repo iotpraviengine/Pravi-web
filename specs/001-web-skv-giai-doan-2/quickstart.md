@@ -90,13 +90,14 @@ SMTP đã nhận trước khi DB ghi); trường bẫy → không lưu; lần th
 Tìm "H5", "P2.5", "máy khói" → kết quả đúng ở top 3 (dữ liệu kiểm ghi trong `tests/fixtures/tim-kiem.json`). Lọc "Màn hình
 LED" + "ngoài trời" + 3–6 mm → chỉ sản phẩm thỏa cả ba (giá trị lọc suy từ thông số đã đối chiếu); URL lọc chia sẻ được.
 
-## 9. Truy cập, hiệu năng, không JavaScript (hiến pháp V, FR-008, SC-003, SC-005)
+## 9. Truy cập, hiệu năng (hiến pháp V, SC-003, SC-005)
 
 ```bash
 npm run quet:a11y -- --thu 100     # đo thử 100 trang để ước thời gian
 npm run quet:a11y                  # toàn bộ URL trong sitemap ở 390 và 1440 px + mọi mẫu trang ở 1024 px; chạy tiếp được
 npm run test:lighthouse            # điện thoại 4G: LCP < 2,5 s, CLS < 0,1 trên trang chủ và 5 trang sản phẩm
-npm run test:nojs                  # chặn JS: mọi mẫu trang đủ tiêu đề, nội dung, thông số, số điện thoại, form gửi được
+npx playwright test tests/e2e/mau-trang.spec.ts   # mọi mẫu trang: H1, nội dung, liên hệ, không tràn; sitemap, robots, llms.txt, JSON-LD, 404
+# (bỏ `npm run test:nojs` từ 21/11 — hiến pháp 2.0.0 không còn yêu cầu chạy khi tắt JavaScript)
 ```
 
 Mong đợi quét a11y: 0 lỗi WCAG 2.2 AA, 0 lỗi console, không tràn ngang, ở mọi URL.

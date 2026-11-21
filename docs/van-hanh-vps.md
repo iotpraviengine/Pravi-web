@@ -55,3 +55,18 @@ Tài liệu dần đủ ở các bước triển khai (T074–T077, T088). Phầ
   và thời điểm. Khôi phục ở `/admin` → global → thẻ Phiên bản. Khách không đọc được lịch sử và người sửa.
 - Migration `20261120_023606_nguoi_sua_global` chụp **phiên bản gốc** (người sửa trống = hệ thống) của dữ liệu đang có, để
   khôi phục được cấu hình trước lần sửa đầu tiên. Trên VPS: chạy migration TRƯỚC khi cho nhân viên sửa.
+
+## Ảnh Docker và bộ chạy trên VPS (T088, T089 — chuẩn bị 21/11, CHƯA triển khai)
+
+- **Build trên máy tính, không build trên VPS** (4 GB RAM đang chạy WordPress): `bash scripts/dong-anh-docker.sh thu`
+  ra hai ảnh `skv/web-gd2:<commit>-thu` (Next standalone, ~chạy) và `skv/web-gd2-migrate:<commit>-thu` (đủ CLI Payload,
+  chỉ để `payload migrate`). Build đọc DB thử của máy qua BuildKit secret (vài trang ISR được dựng sẵn, tự làm mới sau 1 phút).
+  `NEXT_PUBLIC_SITE_URL` và `SITE_ENV` nhúng lúc build → môi trường thử và chính thức là hai lần build.
+- **Đưa lên VPS:** `docker save … | zstd | ssh … docker load` (Dockerfile ghi lệnh). Không đẩy lên registry công khai.
+- **`docker/vps/compose.yml`** (thư mục `/srv/skv-gd2`): `postgres` (giới hạn 640 MB) + `web` (1 GB, Node heap 768 MB) +
+  `migrate` (profile tools). Không có Caddy riêng: `web` nối vào mạng `skv_default` của bộ WordPress, Caddy ở đó proxy tới
+  `web-gd2:3000`. `TIN_CLOUDFLARE=1` vì Caddy chỉ nhận kết nối từ dải IP Cloudflare.
+- **`docker/vps/Caddyfile`**: khối `(skv_gd2)` + site `moi.skv.lighting` (noindex, chỉ qua Cloudflare, chỗ đặt mật khẩu).
+  Ngày chuyển chỉ đổi `import skv_site` → `import skv_gd2` trong khối `skv.lighting`; quay lui đổi ngược.
+- **Sao lưu** `docker/vps/sao-luu.sh` lúc 2:40 (giữa CSDL WordPress 2:30 và đẩy Drive 3:00), khôi phục theo `docs/khoi-phuc.md`.
+- **Còn phải đo (T090) trước khi chép dữ liệu:** đỉnh RAM khi tối ưu ảnh lạnh, nhập, sao lưu, với WordPress vẫn chạy song song.

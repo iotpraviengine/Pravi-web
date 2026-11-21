@@ -4,6 +4,8 @@ import { getPayload } from "payload";
 
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 
+import { AnhWp } from "@/components/AnhWp";
+
 import s from "./mau-trang.module.css";
 
 /** Phần dùng chung của mẫu trang sản phẩm / nhóm. Dữ liệu liên quan luôn đọc lại với quyền KHÁCH (overrideAccess: false). */
@@ -43,7 +45,7 @@ export function TheSanPham({ sp }: { sp: TheSp }) {
   const hang = sp.thuongHieu && typeof sp.thuongHieu === "object" ? (sp.thuongHieu as { ten?: string; slug?: string }) : null;
   return (
     <a className={s.the} href={duongDanChuan(sp.slug)}>
-      <span className={s.theAnh}>{anh ? <img src={anh.url!} alt="" loading="lazy" decoding="async" /> : null}</span>
+      <span className={s.theAnh}>{anh ? <AnhWp src={anh.url!} alt="" sizes="(min-width: 1024px) 240px, 45vw" /> : null}</span>
       <span className={s.theThan}>
         <h3>{sp.ten}</h3>
         {hang && hang.slug !== "chua-ro-hang" ? <p className={s.theHang}>{hang.ten}</p> : null}
@@ -92,7 +94,7 @@ export function TheBaiViet({ bai }: { bai: TheBai }) {
   return (
     <a className={s.theBai} href={duongDanChuan(bai.slug)}>
       <span className={s.theBaiAnh}>
-        {anh?.url ? <img src={anh.url} alt="" loading="lazy" decoding="async" /> : null}
+        {anh?.url ? <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 400px, 100vw" /> : null}
         {/* Fable X-07: bài nhập từ WordPress đều mang loại mặc định "tin-tuc" → chỉ hiện nhãn khi biên tập đã chọn loại khác. */}
         {bai.loaiBai && bai.loaiBai !== "tin-tuc" && NHAN_LOAI_BAI[bai.loaiBai] ? <span className={s.theBaiNhan}>{NHAN_LOAI_BAI[bai.loaiBai]}</span> : null}
       </span>

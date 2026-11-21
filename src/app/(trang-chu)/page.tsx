@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { getPayload } from "payload";
 
+import { JsonLd } from "@/components/JsonLd";
 import { KhoiDongCanh } from "@/components/trang-chu/KhoiDongCanh";
 import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
@@ -10,6 +11,7 @@ import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
 import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
+import { nutToChuc, nutWebsite } from "@/lib/duLieuCauTruc";
 
 /**
  * Trang chủ "từng cảnh" (T054–T056) — chuyển từ bản duyệt v17 (docs/dau-vao.md). Server Component dựng toàn bộ chữ từ
@@ -127,6 +129,7 @@ export default async function TrangChu() {
 
   return (
     <>
+      <JsonLd nodes={[nutToChuc(lh), nutWebsite()]} />
       <a className="skip" href="#nhan-bao-gia">
         Chuyển đến phần nhận báo giá
       </a>

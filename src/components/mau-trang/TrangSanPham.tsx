@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AnhWp } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
@@ -162,12 +163,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         {/* Bố cục theo trang sản phẩm luxwave.vn (sếp chốt 21/11): ảnh trái · thông tin + báo giá phải. Màu, font SKV. */}
         <div className={s.spHero}>
           <div className={s.spAnh}>
-            <div className={s.anhChinh}>{chinh ? <img src={chinh.url!} alt={sp.ten} fetchPriority="high" decoding="async" /> : <span className={s.chuaCo}>Chưa có ảnh</span>}</div>
+            <div className={s.anhChinh}>{chinh ? <AnhWp src={chinh.url!} alt={sp.ten} sizes="(min-width: 1024px) 520px, calc(100vw - 64px)" uuTien /> : <span className={s.chuaCo}>Chưa có ảnh</span>}</div>
             {anh.length > 1 ? (
               <div className={s.dayAnh}>
                 {anh.slice(1, 9).map((a, i) => (
                   <a key={i} href={a.url!} aria-label={`Ảnh ${i + 2}: ${sp.ten}`}>
-                    <img src={a.url!} alt="" loading="lazy" decoding="async" />
+                    <AnhWp src={a.url!} alt="" sizes="80px" />
                   </a>
                 ))}
               </div>

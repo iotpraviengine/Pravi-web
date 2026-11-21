@@ -55,8 +55,8 @@ hoặc gửi yêu cầu báo giá.
    trong tối đa 2 lần chạm.
 2. **Given** khách điền số điện thoại hợp lệ (di động 10 số hoặc máy bàn 11 số), **When** gửi form báo giá,
    **Then** SKV nhận được yêu cầu kèm loại công trình, diện tích, thời gian cần, và khách thấy lời xác nhận.
-3. **Given** trình xem chặn JavaScript (xem trước trong Zalo), **When** mở trang chủ, **Then** chữ, ảnh và cách liên
-   hệ vẫn hiện đủ.
+3. ~~**Given** trình xem chặn JavaScript, **When** mở trang chủ, **Then** chữ, ảnh và cách liên hệ vẫn hiện đủ.~~
+   *Không áp dụng từ 21/11 (hiến pháp 2.0.0 bỏ yêu cầu chạy khi tắt JavaScript).*
 
 ---
 
@@ -147,7 +147,7 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
 - **FR-006**: Mọi trang MUST có nút gọi 0968 240 789 và Zalo bấm được trên điện thoại.
 - **FR-007**: Form báo giá MUST nhận số di động 10 số hoặc máy bàn 11 số, loại công trình, diện tích (chỉ số),
   thời gian cần; báo lỗi rõ cách nhập; chống gửi rác; lưu lại mọi yêu cầu và gửi thông báo cho SKV.
-- **FR-008**: Nội dung chính của mọi trang MUST hiện đủ khi JavaScript bị chặn.
+- **FR-008**: ~~Nội dung chính của mọi trang MUST hiện đủ khi JavaScript bị chặn.~~ *Không áp dụng từ 21/11 (người dùng bỏ nguyên tắc, hiến pháp 2.0.0).*
 - **FR-009**: Nhân viên MUST thêm, sửa, ẩn, xuất bản sản phẩm, bài viết, công trình, đối tác qua trang quản trị
   không cần sửa code; đổi địa chỉ một trang đã xuất bản MUST tự tạo 301 một bước từ địa chỉ cũ (hiến pháp I, sau phát hành).
 - **FR-010**: Xóa nội dung MUST đưa vào thùng rác, khôi phục được. Gỡ một trang đã xuất bản: biên tập viên đề nghị,
@@ -168,7 +168,7 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
 
 - **FR-017** (bổ sung 20/11): Mọi trang MUST có điều hướng tới các trang con chính. Trang con có thanh menu dùng
   chung theo cấu trúc menu chính của web WordPress (Sản phẩm, Dịch vụ, Giải pháp, Công trình, Tin tức, Về SKV,
-  Liên hệ). Trên điện thoại menu mở bằng một nút. Menu MUST chạy được khi tắt JavaScript và dùng được bằng bàn phím.
+  Liên hệ). Trên điện thoại menu mở bằng một nút. Menu MUST dùng được bằng bàn phím (yêu cầu chạy khi tắt JavaScript bỏ từ 21/11).
   Trang chủ giữ giao diện đã duyệt, nhưng các mục trên thanh trên cùng trỏ tới trang thật, không cuộn trong trang.
   Menu sửa được trong trang quản trị, và chỉ nhận đường dẫn đang sống. `/san-pham/` có danh sách nhóm sản phẩm
   ngay từ bây giờ; bộ lọc (FR-013) làm sau.

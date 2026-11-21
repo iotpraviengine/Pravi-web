@@ -5,3 +5,12 @@ node_modules
 .next
 du-lieu
 test-results
+# Ảnh Docker web (T088): ảnh và tài liệu không vào ảnh — Caddy phục vụ uploads/media từ thư mục trên VPS.
+.git
+media
+_bo
+tests
+docs
+specs
+playwright-report
+*.log
