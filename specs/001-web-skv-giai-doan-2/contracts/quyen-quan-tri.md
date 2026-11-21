@@ -23,6 +23,13 @@ Quyền áp như nhau ở giao diện `/admin`, REST/GraphQL API và Local API (
 | Đổi cấu hình (email gửi, khóa dịch vụ) | ✗ | ✗ | ✓ |
 | Xem nhật ký thay đổi | ✗ | ✓ (nội dung) | ✓ (tất cả) |
 
+**AI biên tập (21/11)** — tài khoản cho công cụ AI, đăng nhập bằng khóa API (`auth.useAPIKey`), không vào trang quản trị:
+tạo/sửa **bản nháp** sản phẩm, nhóm, bài viết và tải ảnh lên (mọi lần lưu phải có `?draft=true`); đọc nội dung như nhân viên.
+Không: xuất bản, thùng rác/khôi phục, đề nghị gỡ, cách gỡ, xóa; ghi Xác minh, tình trạng bán, model thay thế, kỹ thuật duyệt,
+FAQ đã xác minh, thông số "đã đối chiếu", bỏ cờ Văn chưa duyệt; đọc yêu cầu báo giá, người dùng khác, nhật ký; sửa menu, cấu
+hình, giới thiệu, liên hệ; tự sửa hồ sơ/khóa của mình. Thực thi ở `src/hooks/gioiHanAi.ts` + `soanThao`; kiểm ở
+`tests/e2e/quyen-ai.spec.ts`.
+
 - Đăng nhập bằng email + mật khẩu mạnh; khóa tạm sau 5 lần sai; Cloudflare thách thức truy cập `/admin` từ ngoài Việt Nam.
 - Mọi thay đổi nội dung lưu phiên bản (ai sửa, lúc nào) để khôi phục được; nhật ký ghi thêm: đổi slug, đề nghị/duyệt
   gỡ, xóa vĩnh viễn, sửa chuyển hướng, xuất báo giá.

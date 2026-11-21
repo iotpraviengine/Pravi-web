@@ -1,6 +1,7 @@
 import type { CollectionConfig, FieldHook } from "payload";
 
-import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { docDaXuatBan, nhanVien, soanThao } from "../access/quyen";
+import { aiChiSoanNhap, aiKhongXacMinh } from "../hooks/gioiHanAi";
 import { ghiNguoiSuaBo, truongNguoiSua } from "../fields/nguoiSua";
 import { truongDungChung } from "../fields/truongDungChung";
 import { truongHoiDap } from "../fields/xacMinh";
@@ -20,7 +21,7 @@ export const BaiViet: CollectionConfig = {
   slug: "bai-viet",
   labels: { singular: "Bài viết", plural: "Bài viết" },
   admin: { useAsTitle: "tieuDe", group: "Nội dung", defaultColumns: ["tieuDe", "ngayDang", "slug", "_status"], preview: xemTruoc("bai-viet") },
-  access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
+  access: { read: docDaXuatBan, create: soanThao, update: soanThao, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,
   defaultSort: "-ngayDang",
@@ -91,7 +92,10 @@ export const BaiViet: CollectionConfig = {
   ],
   hooks: {
     ...vd,
+    // Tài khoản AI biên tập: chỉ soạn nháp, không đụng phần xác minh (src/hooks/gioiHanAi.ts).
+    beforeOperation: [aiChiSoanNhap, ...vd.beforeOperation],
     beforeChange: [
+      aiKhongXacMinh,
       ...vd.beforeChange,
       ghiNguoiSuaBo,
       ({ data, originalDoc, req }) => {

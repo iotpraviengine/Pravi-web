@@ -25,6 +25,7 @@ import * as migration_20261121_014631_gioi_thieu_skv from './20261121_014631_gio
 import * as migration_20261121_020438_menu_phuong_an_b from './20261121_020438_menu_phuong_an_b';
 import * as migration_20261121_022748_ra_soat_21_11 from './20261121_022748_ra_soat_21_11';
 import * as migration_20261121_023923_tim_kiem_san_pham from './20261121_023923_tim_kiem_san_pham';
+import * as migration_20261121_031645_ai_bien_tap from './20261121_031645_ai_bien_tap';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261121_023923_tim_kiem_san_pham.up,
     down: migration_20261121_023923_tim_kiem_san_pham.down,
-    name: '20261121_023923_tim_kiem_san_pham'
+    name: '20261121_023923_tim_kiem_san_pham',
+  },
+  {
+    up: migration_20261121_031645_ai_bien_tap.up,
+    down: migration_20261121_031645_ai_bien_tap.down,
+    name: '20261121_031645_ai_bien_tap'
   },
 ];

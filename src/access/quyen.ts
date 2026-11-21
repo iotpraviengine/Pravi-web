@@ -9,12 +9,17 @@ type CoVaiTro = { vaiTro?: string | null };
 export const laQuanTri = (req: PayloadRequest) => (req.user as CoVaiTro | null)?.vaiTro === "quan-tri";
 export const laBienTap = (req: PayloadRequest) => (req.user as CoVaiTro | null)?.vaiTro === "bien-tap";
 export const daDangNhap = (req: PayloadRequest) => Boolean(req.user);
+/** Tài khoản AI (21/11): đăng nhập bằng khóa API, chỉ soạn nháp — giới hạn chi tiết ở src/hooks/gioiHanAi.ts. */
+export const laAiBienTap = (req: PayloadRequest) => (req.user as CoVaiTro | null)?.vaiTro === "ai-bien-tap";
 
 /** Chỉ quản trị viên. */
 export const quanTri: Access = ({ req }) => laQuanTri(req);
 
-/** Quản trị viên hoặc biên tập viên. */
+/** Quản trị viên hoặc biên tập viên (KHÔNG gồm AI biên tập). */
 export const nhanVien: Access = ({ req }) => laQuanTri(req) || laBienTap(req);
+
+/** Soạn nội dung: nhân viên + AI biên tập (AI bị giới hạn chỉ nháp bởi hook gioiHanAi). Dùng cho tạo/sửa sản phẩm, nhóm, bài. */
+export const soanThao: Access = ({ req }) => laQuanTri(req) || laBienTap(req) || laAiBienTap(req);
 
 /**
  * Đọc nội dung có bản nháp: nhân viên đọc cả nháp và thùng rác; khách chỉ đọc bản ĐÃ XUẤT BẢN và KHÔNG nằm trong thùng

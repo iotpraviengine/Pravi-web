@@ -132,3 +132,19 @@ Giải pháp: nhóm ứng dụng; Thương hiệu: nhóm hãng). Chỉ nhận đ
 Giấy chứng nhận sắp hết hạn (đầu mối hãng), firmware mới (kỹ thuật), model ngừng bán và khoảng giá (sales), FAQ còn đúng
 không (sales, kỹ thuật), trang lỗi và lượt nhấp giảm (quản trị viên). Ngoài lịch: cập nhật ngay khi giấy hết hiệu lực, hãng
 thu hồi firmware hoặc sales báo ngừng bán.
+
+## 13. Tài khoản cho AI (quản trị viên)
+
+Dùng khi một công cụ AI (viết bài, viết mô tả sản phẩm…) cần nhập nội dung vào web. **Không đưa mật khẩu người thật cho AI.**
+
+1. **Hệ thống → Người dùng → Tạo mới**: email riêng (ví dụ `ai-viet-bai@skv.lighting`), mật khẩu ngẫu nhiên dài (không ai cần
+   dùng), **Vai trò: AI biên tập**. Mỗi công cụ AI một tài khoản.
+2. Tick **Kích hoạt API Key** → hệ thống sinh khóa (nút **Tạo API Key mới** để đổi khóa, khóa cũ mất hiệu lực). Chép khóa vào cấu hình của công cụ AI (tệp `.env` của công cụ), **không gửi qua
+   chat, email**. Công cụ gửi kèm mỗi yêu cầu: `Authorization: nguoi-dung API-Key <khóa>`.
+3. AI biên tập **chỉ soạn nháp** (mọi lần lưu phải kèm `?draft=true`) ở Sản phẩm, Nhóm sản phẩm, Bài viết, và tải ảnh lên. AI
+   **không** xuất bản, không đưa vào thùng rác, không đề nghị gỡ, không ghi phần xác minh (nhóm Xác minh, tình trạng bán, kỹ
+   thuật duyệt, câu hỏi đáp đã xác minh, thông số "đã đối chiếu"), không bỏ tick **Văn chưa duyệt**, không đọc yêu cầu báo giá,
+   người dùng khác, menu, cấu hình, không vào trang quản trị. Máy chủ từ chối mọi yêu cầu vượt quyền.
+4. Bản nháp AI soạn hiện trong danh sách như bản nháp thường, lịch sử phiên bản ghi người sửa là tài khoản AI. Biên tập viên
+   xem trước, sửa, rồi bấm **Xuất bản**.
+5. Lộ khóa hoặc thôi dùng công cụ: mở tài khoản AI → bỏ tick **Kích hoạt API Key** (khóa mất hiệu lực ngay) hoặc xóa tài khoản.

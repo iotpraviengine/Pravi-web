@@ -1,6 +1,7 @@
 import { APIError, type CollectionConfig, type FieldHook } from "payload";
 
-import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { docDaXuatBan, nhanVien, soanThao } from "../access/quyen";
+import { aiChiSoanNhap, aiKhongXacMinh } from "../hooks/gioiHanAi";
 import { truongDungChung } from "../fields/truongDungChung";
 import { truongSuonDaAp } from "../fields/truongSuon";
 import { truongHoiDap, truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
@@ -57,7 +58,7 @@ export const SanPham: CollectionConfig = {
   slug: "san-pham",
   labels: { singular: "Sản phẩm", plural: "Sản phẩm" },
   admin: { useAsTitle: "ten", group: "Nội dung", defaultColumns: ["ten", "thuongHieu", "trangThai", "_status"], listSearchableFields: ["ten", "ma", "timKiem"], preview: xemTruoc("san-pham") },
-  access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
+  access: { read: docDaXuatBan, create: soanThao, update: soanThao, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
@@ -180,7 +181,10 @@ export const SanPham: CollectionConfig = {
   ],
   hooks: {
     ...vd,
+    // Tài khoản AI biên tập: chỉ soạn nháp, không đụng phần xác minh (src/hooks/gioiHanAi.ts).
+    beforeOperation: [aiChiSoanNhap, ...vd.beforeOperation],
     beforeChange: [
+      aiKhongXacMinh,
       ...vd.beforeChange,
       xacMinhLaiKhiSua(["ma", "trangThai", "thayThe"]),
       ({ data, originalDoc, req, operation }) => {

@@ -455,9 +455,13 @@ export interface NhomSanPham {
 export interface NguoiDung {
   id: number;
   ten?: string | null;
-  vaiTro: 'quan-tri' | 'bien-tap';
+  vaiTro: 'quan-tri' | 'bien-tap' | 'ai-bien-tap';
   updatedAt: string;
   createdAt: string;
+  enableAPIKey?: boolean | null;
+  apiKey?: string | null;
+  apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
   email: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
@@ -1604,6 +1608,10 @@ export interface NguoiDungSelect<T extends boolean = true> {
   vaiTro?: T;
   updatedAt?: T;
   createdAt?: T;
+  enableAPIKey?: T;
+  apiKey?: T;
+  apiKeyIndex?: T;
+  hasAPIKey?: T;
   email?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;
@@ -1876,7 +1884,7 @@ export interface DieuHuong {
       }[]
     | null;
   /**
-   * Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Hiện ở chân trang và cuối bảng Menu trên điện thoại; trang tổng mục của các mục này vẫn liệt kê menu con.
+   * Ví dụ Dịch vụ, Tin tức, Liên hệ (phương án B). Hiện ở chân trang và đầu bảng Menu trên điện thoại; trang tổng mục của các mục này vẫn liệt kê menu con.
    */
   mucChan?:
     | {

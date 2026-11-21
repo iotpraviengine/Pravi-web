@@ -1,6 +1,7 @@
 import { APIError, type CollectionConfig, type FieldHook } from "payload";
 
-import { docDaXuatBan, nhanVien } from "../access/quyen";
+import { docDaXuatBan, nhanVien, soanThao } from "../access/quyen";
+import { aiChiSoanNhap, aiKhongXacMinh } from "../hooks/gioiHanAi";
 import { truongDungChung } from "../fields/truongDungChung";
 import { truongMaSuon, truongSuonDaAp } from "../fields/truongSuon";
 import { truongHoiDap } from "../fields/xacMinh";
@@ -41,7 +42,7 @@ export const NhomSanPham: CollectionConfig = {
   slug: "nhom-san-pham",
   labels: { singular: "Nhóm sản phẩm", plural: "Nhóm sản phẩm" },
   admin: { useAsTitle: "tenDayDu", group: "Nội dung", defaultColumns: ["tenDayDu", "slug", "_status"], listSearchableFields: ["ten", "tenDayDu", "slug"], preview: xemTruoc("nhom-san-pham") },
-  access: { read: docDaXuatBan, create: nhanVien, update: nhanVien, delete: nhanVien },
+  access: { read: docDaXuatBan, create: soanThao, update: soanThao, delete: nhanVien },
   versions: PHIEN_BAN_CO_URL,
   trash: true,
   fields: [
@@ -107,7 +108,10 @@ export const NhomSanPham: CollectionConfig = {
   ],
   hooks: {
     ...vd,
+    // Tài khoản AI biên tập: chỉ soạn nháp, không đụng phần xác minh (src/hooks/gioiHanAi.ts).
+    beforeOperation: [aiChiSoanNhap, ...vd.beforeOperation],
     beforeChange: [
+      aiKhongXacMinh,
       ...vd.beforeChange,
       ({ data, originalDoc, req, operation }) => {
         // Cùng quy tắc với sản phẩm: không duyệt được văn còn số liệu; văn đổi mà có số liệu → tự bật cờ.

@@ -1,8 +1,9 @@
 import path from "node:path";
 import type { CollectionConfig } from "payload";
 
-import { congKhaiTruThungRac, nhanVien, quanTri } from "../access/quyen";
+import { congKhaiTruThungRac, nhanVien, quanTri, soanThao } from "../access/quyen";
 import { chanMediaNguon, chanXoaMediaNguon } from "../hooks/baoVeMedia";
+import { aiTaoMedia } from "../hooks/gioiHanAi";
 
 /**
  * Ảnh và tệp (T012). data-model.md: Media.duongDanCu, Media.alt, Media.altTuDong.
@@ -14,7 +15,7 @@ export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Ảnh / tệp", plural: "Ảnh và tệp" },
   admin: { useAsTitle: "alt", group: "Nội dung", defaultColumns: ["filename", "alt", "duongDanCu"] },
-  access: { read: congKhaiTruThungRac, create: nhanVien, update: nhanVien, delete: quanTri },
+  access: { read: congKhaiTruThungRac, create: soanThao, update: nhanVien, delete: quanTri },
   trash: true,
   upload: {
     staticDir: path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.MEDIA_DIR ?? "media"),
@@ -49,7 +50,7 @@ export const Media: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeOperation: [chanMediaNguon],
+    beforeOperation: [aiTaoMedia, chanMediaNguon],
     beforeDelete: [chanXoaMediaNguon],
     afterRead: [
       ({ doc }) => {
