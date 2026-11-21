@@ -14,7 +14,7 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 | Sản phẩm theo loại thiết bị: 6 nhóm lớn → hub | `/san-pham/` và menu: Màn hình LED · Bộ xử lý hình ảnh & điều khiển (mới) · Linh kiện màn LED · Đèn sân khấu · Thiết bị hiệu ứng · Vật tư tiêu hao; hub Switcher (mới). URL cũ giữ nguyên | `scripts/nhap-wordpress/suon-nhom.json` rồi `npm run nhap:wp -- --nhap suon`, hoặc sửa từng nhóm trong CMS |
 | Mỗi model một nhóm chính (breadcrumb) | `SanPham.nhomChinh` cho 537 sản phẩm theo cột "máy tự xếp" của Bảng 560 SP (1 sửa tay: wpId 12465 → Cabin LED). Breadcrumb: Trang chủ › Sản phẩm › nhóm lớn › hub › model. Trang nhóm LOẠI THIẾT BỊ liệt kê theo nhóm chính (mỗi model đúng một hub — 13 switcher không còn lặp trong Bộ xử lý hình ảnh); trang hãng, ứng dụng vẫn theo danh sách nhóm | Sales/kỹ thuật sửa trường "Nhóm chính" trong CMS — bước `suon` chạy lại KHÔNG ghi đè (xem dưới), trừ khi `--ghi-de` |
 | Danh mục ứng dụng cũ → Giải pháp, giữ URL 200 | 7 nhóm (LED phòng họp, hội trường, sân khấu, sự kiện, quảng cáo, karaoke-bar; đèn KTV) loại "Ứng dụng", nằm dưới Giải pháp | `suon-nhom.json` (loai) |
-| Danh mục hãng → Thương hiệu; dòng là con của hãng | 17 nhóm hãng loại "Hãng", nhóm con loại "Dòng"; `/thuong-hieu/` liệt kê các hãng. Sườn có 18 hãng: Kystar không có vì `url-cu.csv` xếp `/kystar/` là "go" (gỡ) — cần sếp quyết lại nếu SKV vẫn phân phối Kystar | `suon-nhom.json` (danh sách `hang`) |
+| Danh mục hãng → Thương hiệu; dòng là con của hãng | 17 nhóm hãng loại "Hãng", nhóm con loại "Dòng"; `/thuong-hieu/` liệt kê các hãng. Sườn có 18 hãng: **bỏ Kystar** (người dùng chốt 21/11) — `/kystar/` và 19 model Kystar đã 301 sang NovaStar từ đợt dọn 1 | `suon-nhom.json` (danh sách `hang`) |
 | Trang tổng mục liệt kê trang con | `/giai-phap/`, `/thuong-hieu/`, `/dich-vu/`, `/ve-skv-lighting/`, `/tai-nguyen/`, `/tin-tuc/` hiện "Trong mục này" theo menu | Menu con trong CMS |
 | Tài nguyên | `/tai-nguyen/` mới: phần mềm và dữ liệu tải về, video, hỏi đáp, catalogue PDF theo hãng (đường dẫn PDF cũ) | Menu con "Tài nguyên" |
 | Báo giá riêng `/bao-gia/` (PA A) | Mới; nút Nhận báo giá ở đầu trang, trang sản phẩm (`?sp=`), cuối mọi trang nhóm và giải pháp, trang dịch vụ (`?nguon=`). URL có tham số noindex. `/lien-he/` giữ form ngắn cho việc chung + dẫn sang `/bao-gia/` | PA B: đổi link nút về `/lien-he/` |
@@ -36,7 +36,7 @@ cũng dựng theo A). Sếp chốt khác thì sửa ở những chỗ ghi trong 
 - **URL trùng chủ đề**: `/du-an-thi-cong/` (chuyên mục cũ) và `/cong-trinh/` (danh sách mới, menu "Dự án" trỏ vào đây);
   `/phu-kien-san-khau/` gộp vào hub "Bàn điều khiển & phụ kiện sân khấu"; danh mục rỗng Skylight, Đèn tạo hiệu ứng, Chớp
   LED — ghi vào bảng URL cũ → đích, chỉ 301 khi sếp duyệt.
-- 23 sản phẩm WordPress chưa nhập (Bảng 560 SP có 560, web thử 537): quyết từng URL.
+- ~~23 sản phẩm WordPress chưa nhập~~ — không phải câu chờ chốt: đó là 23 sản phẩm đã gộp ở đợt dọn 1 (17/11) — 19 model Kystar + 4 màn LED cũ — đã 301 trên web thật và trên web thử (560 − 23 = 537).
 
 ## Rà độc lập (Fable 5.2, 20/11 — Codex hết hạn mức)
 
