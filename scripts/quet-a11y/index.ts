@@ -75,7 +75,7 @@ async function quetMot(trinh: Browser, duong: string, rong: number): Promise<Loi
     if (!r || r.status() >= 400) loi.push({ url: duong, rong, loai: "tai-trang", ma: String(r?.status() ?? 0), muc: "critical", mieuTa: "Trang không tải được", noi: "" });
     await page.waitForTimeout(300);
     // Không quét BÊN TRONG iframe (trình phát YouTube là mã của YouTube, không sửa được); thẻ iframe vẫn được kiểm (frame-title).
-    const kq = await new AxeBuilder({ page }).withTags(THE).options({ iframes: false }).analyze();
+    const kq = await new AxeBuilder({ page }).withTags(THE).exclude(["iframe", "html"]).analyze();
     for (const v of kq.violations)
       for (const n of v.nodes) loi.push({ url: duong, rong, loai: "axe", ma: v.id, muc: v.impact ?? "", mieuTa: v.help, noi: n.target.join(" ").slice(0, 200) });
     const tran = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

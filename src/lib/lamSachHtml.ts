@@ -95,5 +95,6 @@ function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: G
     const laAnh = /href="[^"]+\.(?:jpe?g|png|webp|gif|avif)(?:[?#][^"]*)?"/i.test(thuocTinh);
     return `<a${thuocTinh} aria-label="${laAnh ? "Xem ảnh lớn" : "Xem chi tiết"}">${anh}</a>`;
   });
-  return { html: coNhan, ghi };
+  const boTieuDeRong = coNhan.replace(/<h([1-6])\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/h\1>/gi, "");
+  return { html: boTieuDeRong, ghi };
 }

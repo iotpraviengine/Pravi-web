@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   robots: choIndex ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#0a0c0f" };
 
 /**
  * Khung dùng chung cho các trang ngoài trang chủ (T024, T057). Chạy được khi chặn JavaScript.
@@ -51,15 +51,24 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <img src="/trang-chu/skv-logo.png" width={256} height={212} alt="" />
             <span className={s.tenThuongHieu}>SKV Lighting</span>
           </Link>
-          <div className={s.timMayTinh}>
-            <OTimKiem id="tim-dau-trang" />
-          </div>
+          {/* Máy tính: đầu trang một hàng như trang chủ — tìm kiếm thu thành nút mở ô (details, chạy khi tắt JS). */}
+          <details className={s.timMayTinh}>
+            <summary className={s.nutTimDau} aria-label="Tìm kiếm">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" />
+                <path d="m13 13 4 4" />
+              </svg>
+            </summary>
+            <div className={s.bangTim}>
+              <OTimKiem id="tim-dau-trang" />
+            </div>
+          </details>
           <nav className={s.lienHe} aria-label="Liên hệ nhanh">
             <a href={lh.tel} className={s.nutDau}>
               <span className={s.anNho}>Gọi{" "}</span>
               {lh.hotline}
             </a>
-            <a href={lh.zaloUrl} className={s.nutDau}>
+            <a href={lh.zaloUrl} className={`${s.nutDau} ${s.zaloDau}`}>
               Zalo
             </a>
             <Link href="/bao-gia/" className={`${s.nutDau} ${s.nutChinh}`}>

@@ -14,7 +14,7 @@
   font: inherit;
   color: var(--text);
   background: var(--bg-alt);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius-md); /* Fable U-02 */
 }
 .o:focus-visible {
@@ -61,7 +61,7 @@
 }
 .xong {
   padding: 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius-md); /* Fable U-02 */
   font-size: var(--step-lead);
 }

@@ -4,25 +4,29 @@
 
 :root {
   /* surfaces & text – dark is the default for the whole site */
-  --bg: #000000;
-  --bg-alt: #161617;
-  --card: #1d1d1f;
-  --text: #f5f5f7;
-  --text-2: #a1a1a6;
-  --text-3: #86868b;
-  --line: #424245;
+  --bg: #0a0c0f;
+  --bg-alt: #111419;
+  --card: #14171c;
+  --text: #f2f4f7;
+  --text-2: #a7b0bd;
+  --text-3: #8b94a1;
+  --line: rgba(214, 224, 240, 0.14);
 
   /* brand */
   --brand: #f44025; /* logo colour – decorative only */
-  --accent: #c8321a; /* 5.3:1 on white – buttons & links */
-  --accent-hover: #a92a15;
-  --link: #ff7a5c; /* 8:1 on black */
+  /* Đỏ của trang chủ đã duyệt (21/11, bước 7 của sườn). Chữ trắng trên #d23a1f = 4,81:1; khi rê chuột đậm hơn (6:1) vì
+     #e04528 của trang chủ chỉ 4,16:1 với chữ trắng cỡ thường. */
+  --accent: #d23a1f;
+  --accent-hover: #b8301a;
+  --link: #ff8a70; /* 8:1 on black */
 
-  /* square corners everywhere (buttons stay fully round: one shape, decided once) */
-  --radius-xl: 0;
-  --radius-lg: 0;
-  --radius-md: 0;
-  --radius-sm: 0;
+  /* Hình khối theo trang chủ đã duyệt (21/11): khối lớn 22 px, thẻ / ô nhập 12 px, chi tiết nhỏ 8 px; nút vẫn viên thuốc. */
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  /* Viền ô nhập đủ 3:1 với nền (WCAG 1.4.11); viền thẻ dùng --line mảnh như trang chủ. */
+  --line-control: rgba(214, 224, 240, 0.42);
 
   /* five type steps; every size on the site is one of these */
   --step-small: 0.875rem; /* 14px: notes, labels, legal */
@@ -34,7 +38,7 @@
   --h1-trang: clamp(2rem, 1.45rem + 2vw, 3rem); /* 32-48px */
   --h1-bai: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); /* 36-56px */
   /* Fable U-03: bề mặt cho dải nền khối (cùng màu bề mặt sẵn có). */
-  --dai-nen: #161617;
+  --dai-nen: #111419;
 
   --nav-h: 48px;
   --localnav-h: 52px;
@@ -56,15 +60,15 @@
   --font-sans: var(--font-face), "Segoe UI", system-ui, sans-serif;
 
   /* chrome: translucent bars, controls */
-  --glass: rgba(22, 22, 23, 0.8);
+  --glass: rgba(10, 12, 15, 0.82);
   --glass-line: rgba(255, 255, 255, 0.08);
   --nav-text: #f5f5f7;
   --nav-text-2: rgba(245, 245, 247, 0.8);
   --nav-text-strong: #fff;
-  --text-soft: #d2d2d7;
+  --text-soft: #c9d0da;
   --danger: #ff6b6b;
-  --control: #1d1d1f;
-  --control-hover: #2c2c2e;
+  --control: #1b1f26;
+  --control-hover: #232833;
   --dot: #6e6e73;
   --dot-hover: #a1a1a6;
   --dot-fill: #f5f5f7;
@@ -106,23 +110,23 @@
 /* sections that are always dark: chosen dark blocks, and the bar while it floats over the LED picture */
 .theme-dark,
 .globalnav.is-overlay:not([data-solid="true"]) {
-  --bg: #000000;
-  --bg-alt: #161617;
-  --card: #1d1d1f;
-  --text: #f5f5f7;
-  --text-2: #a1a1a6;
-  --text-3: #86868b;
-  --line: #424245;
-  --link: #ff7a5c;
-  --glass: rgba(22, 22, 23, 0.8);
+  --bg: #0a0c0f;
+  --bg-alt: #111419;
+  --card: #14171c;
+  --text: #f2f4f7;
+  --text-2: #a7b0bd;
+  --text-3: #8b94a1;
+  --line: rgba(214, 224, 240, 0.14);
+  --link: #ff8a70;
+  --glass: rgba(10, 12, 15, 0.82);
   --glass-line: rgba(255, 255, 255, 0.08);
   --nav-text: #f5f5f7;
   --nav-text-2: rgba(245, 245, 247, 0.8);
   --nav-text-strong: #fff;
-  --text-soft: #d2d2d7;
+  --text-soft: #c9d0da;
   --danger: #ff6b6b;
-  --control: #1d1d1f;
-  --control-hover: #2c2c2e;
+  --control: #1b1f26;
+  --control-hover: #232833;
   --dot: #6e6e73;
   --dot-hover: #a1a1a6;
   --dot-fill: #f5f5f7;

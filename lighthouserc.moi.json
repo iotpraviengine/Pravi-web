@@ -1,0 +1,54 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "https://moi.skv.lighting/",
+        "https://moi.skv.lighting/novastar-h5/",
+        "https://moi.skv.lighting/pixelhue-p10/",
+        "https://moi.skv.lighting/boe-byh012-ultra-p1-25/",
+        "https://moi.skv.lighting/may-phun-khoi-1000w/",
+        "https://moi.skv.lighting/den-chieu-logo-15w/"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 3
+        },
+        "chromeFlags": "--headless=new",
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 2500,
+            "aggregationMethod": "median"
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.1,
+            "aggregationMethod": "median"
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "du-lieu/bao-cao/lighthouse-moi"
+    }
+  }
+}

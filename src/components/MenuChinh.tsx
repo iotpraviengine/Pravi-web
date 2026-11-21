@@ -6,9 +6,9 @@ import { MenuDong } from "./MenuDong";
 import s from "./MenuChinh.module.css";
 
 /** Ô tìm kiếm đầu trang (FR-018): form GET tới /tim-kiem/, chạy khi tắt JavaScript. */
-export function OTimKiem({ id }: { id: string }) {
+export function OTimKiem({ id, nhan = "Tìm trên website" }: { id: string; nhan?: string }) {
   return (
-    <form className={s.tim} action="/tim-kiem/" method="get" role="search">
+    <form className={s.tim} action="/tim-kiem/" method="get" role="search" aria-label={nhan}>
       <label className="sr-only" htmlFor={id}>
         Tìm sản phẩm, bài viết
       </label>

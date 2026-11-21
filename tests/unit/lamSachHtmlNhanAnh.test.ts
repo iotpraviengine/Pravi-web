@@ -23,4 +23,10 @@ describe("lamSachHtml — liên kết bọc ảnh không chữ (a11y 21/11)", ()
     expect(mot).toContain('title="Video YouTube"');
     expect(lamSachHtml(mot).html).toBe(mot);
   });
+
+  it("bỏ tiêu đề rỗng (kể cả chỉ có &nbsp; hoặc <br>), giữ tiêu đề có chữ", () => {
+    const ra = lamSachHtml("<h2>&nbsp;</h2><h3><br></h3><h2>Có chữ</h2>").html;
+    expect(ra).toBe("<h2>Có chữ</h2>");
+    expect(lamSachHtml(ra).html).toBe(ra);
+  });
 });

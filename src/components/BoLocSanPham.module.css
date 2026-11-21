@@ -4,6 +4,7 @@
   padding: 20px;
   background: var(--card);
   border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
 .tieuDe {
   margin: 0 0 12px;
@@ -33,7 +34,8 @@
   font-size: var(--step-body);
   color: var(--text);
   background: var(--bg, #fff);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-md);
 }
 .o select:disabled {
   opacity: 0.6;
@@ -66,7 +68,8 @@
   color: var(--text);
   text-decoration: none;
   background: var(--bg, #fff);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-md);
 }
 .dangLoc a:hover,
 .dangLoc a:focus-visible {

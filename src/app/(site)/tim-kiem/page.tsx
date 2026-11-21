@@ -43,7 +43,7 @@ export default async function TimKiem({ searchParams }: Props) {
         </nav>
         <h1 className={s.tenSp}>Tìm kiếm</h1>
         <div className={k.o}>
-          <OTimKiem id="tim-trang" />
+          <OTimKiem id="tim-trang" nhan="Tìm lại" />
         </div>
         {q ? (
           <p className={k.tom} role="status">
