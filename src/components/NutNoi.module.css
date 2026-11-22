@@ -1,0 +1,190 @@
+/* Nút nổi góc phải + hộp Zalo. Màu đặt riêng (trang chủ không nạp globals.css). */
+.noi {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: grid;
+  gap: 10px;
+}
+.nut {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.14s ease-out;
+}
+.nut:active {
+  transform: scale(0.94);
+}
+.nut:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #0068ff;
+}
+.zalo {
+  background: #0068ff;
+}
+.goi {
+  background: #d23a1f;
+}
+.goi svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+@media (max-width: 760px) {
+  .noi {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .nut {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Hộp Zalo: nằm ngay trên cụm nút, bên phải. */
+.hop {
+  position: fixed;
+  inset: auto 16px calc(140px + env(safe-area-inset-bottom)) auto;
+  width: min(320px, calc(100vw - 32px));
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  color: #1d1d1f;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+}
+.hop:popover-open {
+  display: grid;
+  gap: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hop {
+    transition:
+      opacity 0.18s ease-out,
+      transform 0.18s ease-out,
+      overlay 0.18s allow-discrete,
+      display 0.18s allow-discrete;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .hop:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .hop:popover-open {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .hop {
+    inset: auto 12px calc(128px + env(safe-area-inset-bottom)) auto;
+    width: min(320px, calc(100vw - 24px));
+  }
+}
+.hop p {
+  margin: 0;
+}
+.hopDau {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.hopLogo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0068ff;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.hopTen {
+  font-weight: 600;
+}
+.hopSo {
+  color: #6e6e73;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.dong {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6e6e73;
+  cursor: pointer;
+}
+.dong:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+.dong svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.hopLoi {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f5f5f7;
+  text-wrap: pretty;
+}
+.moZalo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 999px;
+  background: #0068ff;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.moZalo:hover {
+  background: #0057d6;
+}
+.goiLai {
+  justify-self: center;
+  padding: 6px 0;
+  color: #1d1d1f;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.moZalo:focus-visible,
+.goiLai:focus-visible,
+.dong:focus-visible {
+  outline: 2px solid #0068ff;
+  outline-offset: 2px;
+}

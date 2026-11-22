@@ -186,24 +186,23 @@ test("P4-13: canvas hotline dùng số từ CMS; form trang chủ có tóm tắt
   await expect(tt).toBeFocused();
 });
 
-test("P4-14: link bỏ qua hiện khi focus; thanh gọi nhanh khi ẩn không nhận Tab", async ({ page }, ti) => {
-  test.skip(ti.project.name !== "dien-thoai", "Thanh gọi nhanh chỉ có trên điện thoại");
+test("P4-14: link bỏ qua hiện khi focus; nút Zalo nổi mở hộp nhắn, Esc đóng", async ({ page }) => {
   await page.goto("/lien-he/");
   await page.keyboard.press("Tab");
   const skip = page.locator(".skip-link");
   await expect(skip).toBeFocused();
   const hop = await skip.boundingBox();
   expect(hop && hop.y >= 0 && hop.height > 10).toBe(true);
-  // Ở đầu trang thanh đang ẩn → inert: link trong thanh không lấy được focus (khi cuộn xuống, thanh hiện và nhận focus bình thường).
-  const thanh = page.locator('aside[aria-label="Gọi hoặc nhắn Zalo cho SKV"]');
-  await expect(thanh).toHaveAttribute("inert", "");
-  const layDuocFocus = await thanh.locator("a").first().evaluate((a: HTMLElement) => {
-    a.focus();
-    return document.activeElement === a;
-  });
-  expect(layDuocFocus).toBe(false);
-  await page.evaluate(() => scrollTo(0, 2000));
-  await expect(thanh).not.toHaveAttribute("inert", "");
+  // Người dùng 22/11: Zalo là nút nổi bên phải, bấm mở hộp có "Mở Zalo chat" (Popover API, không cần JS).
+  const nut = page.getByRole("button", { name: "Nhắn Zalo cho SKV" });
+  await expect(nut).toBeVisible();
+  await nut.click();
+  const hopZalo = page.locator("#hop-zalo");
+  await expect(hopZalo).toBeVisible();
+  await expect(hopZalo.getByRole("link", { name: "Mở Zalo chat" })).toHaveAttribute("href", /^https:\/\/zalo\.me\/\d+$/);
+  await page.keyboard.press("Escape");
+  await expect(hopZalo).toBeHidden();
+  await expect(nut).toBeFocused();
 });
 
 test("P4-21: dừng từ đầu trang rồi cuộn tới sân khấu → chữ và CTA vẫn hiện; chạy lại → video hiệu ứng tiếp tục", async ({ page }) => {

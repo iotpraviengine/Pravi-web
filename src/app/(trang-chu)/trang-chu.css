@@ -340,12 +340,6 @@ html:not(.js) .pitch, html:not(.js) .ribbon { display: none; }
 /* nút liên hệ nổi */
 .float { opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
 html.float-on .float, html:not(.js) .float { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
-.float { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45; display: grid; gap: 10px; }
-.float__btn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font: 700 .8rem/1 var(--font); box-shadow: 0 10px 24px rgba(0, 0, 0, .45); transition: transform .14s var(--ease); }
-.float__btn:active { transform: scale(.94); }
-.float__zalo { background: #0068ff; color: #fff; }
-.float__tel { background: var(--accent); }
-.float__tel svg { width: 22px; height: 22px; fill: #fff; }
 
 /* Không JS: xếp dọc */
 .sc { position: relative; padding: calc(var(--nav-h) + 40px) var(--gutter) 56px; max-width: 1240px; margin: 0 auto; }
@@ -465,16 +459,6 @@ html.js .cp--stage .copy { max-width: 560px; }
 .close2__say { display: grid; gap: 14px; }
 .close2__say h2 { font-size: var(--t-h2s); }
 .close2 .quote { background: var(--surface-2); }
-.foot { padding: 28px var(--gutter) 90px; border-top: 1px solid var(--line); font-size: .78rem; line-height: 1.55; color: #8d97a6; background: var(--canvas); }
-.foot p + p { margin-top: 4px; }
-.foot a { color: var(--ink-soft); }
-/* Chân trang: danh sách trang chính (FR-017). */
-.foot__menu ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 12px; padding: 0; list-style: none; }
-.foot__menu a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; font-size: .85rem; text-decoration: none; }
-.foot__menu a:hover { text-decoration: underline; }
-.foot__menu--phu ul { margin-bottom: 4px; }
-.foot__menu--phu a { font-weight: 500; color: var(--ink-2, rgba(242, 244, 247, .78)); }
-.foot__menu--phu li:first-child a { font-weight: 600; color: var(--ink); }
 
 html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 html.js .rv.in { opacity: 1; transform: none; }
@@ -525,8 +509,6 @@ html.js .net .on { opacity: 1 !important; }
   .canh .promise li { grid-template-columns: 1fr auto; padding: 12px 14px; }
   .flow--work { padding-top: 56px; padding-bottom: 36px; }
   .flow--close { padding-bottom: 56px; }
-  .float { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
-  .float__btn { width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.js .rv { transform: none; transition: opacity .3s linear; }
@@ -550,7 +532,6 @@ html:not(.js) .tile__video, html:not(.js) .hero__video { display: none; }
 @media (max-width: 760px) {
   .canh .nav__brand { min-height: 44px; min-width: 44px; justify-content: center; }
   .canh .nav__cta { min-height: 44px; }
-  .canh .foot a { display: inline-block; padding: 12px 0; }
   .canh .close__mail { display: inline-flex; align-items: center; min-height: 44px; }
   .head-row__end { gap: 10px; }
   .marq__toggle { min-height: 44px; }
@@ -559,8 +540,7 @@ html:not(.js) .tile__video, html:not(.js) .hero__video { display: none; }
 
 /* ===== Chi tiết nhỏ (make-interfaces-feel-better) ===== */
 /* vòng focus ôm đúng hình nút, không ép nút bo tròn thành góc 6px */
-.canh .btn:focus-visible, .canh .float__btn:focus-visible, .canh .marq__toggle:focus-visible, .canh .pitch__chips button:focus-visible { border-radius: 999px; }
-.canh .float__btn:focus-visible { border-radius: 50%; }
+.canh .btn:focus-visible, .canh .marq__toggle:focus-visible, .canh .pitch__chips button:focus-visible { border-radius: 999px; }
 /* viền mờ trong cho ảnh chụp để mép ảnh không lẫn vào nền tối (ảnh tách nền thì không) */
 .marq li::after, .ledwall::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); pointer-events: none; }
 .news img { outline: 1px solid rgba(255, 255, 255, .08); outline-offset: -1px; }
@@ -632,9 +612,6 @@ html.js .hero__cap { display: flex; flex-wrap: wrap; align-items: center; gap: 4
 .promise--close em { margin: 0; justify-self: end; }
 /* chân trang trên điện thoại: email không rớt dòng, vẫn dễ chạm */
 @media (max-width: 760px) {
-  .canh .foot__lh { display: grid; }
-  .canh .foot__sep { display: none; }
-  .canh .foot__lh a { display: inline-block; padding: 10px 0; }
   .canh .ribbon { position: static; display: block; width: fit-content; margin: 0 auto 18px; translate: none; white-space: normal; }   /* điện thoại: ghi chú bản duyệt nằm cuối trang, không đè nội dung */
 }
 

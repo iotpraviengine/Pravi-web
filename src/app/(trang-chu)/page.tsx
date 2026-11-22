@@ -1,15 +1,16 @@
 import config from "@payload-config";
-import Link from "next/link";
 import { connection } from "next/server";
 import { getPayload } from "payload";
 
+import { ChanTrang } from "@/components/ChanTrang";
 import { JsonLd } from "@/components/JsonLd";
+import { NutNoi } from "@/components/NutNoi";
 import { KhoiDongCanh } from "@/components/trang-chu/KhoiDongCanh";
 import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
 import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
 import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
-import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
+import { docDieuHuong } from "@/lib/dieuHuong";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 import { nutToChuc, nutWebsite } from "@/lib/duLieuCauTruc";
 
@@ -82,7 +83,6 @@ export default async function TrangChu() {
   // Thanh trên cùng: dùng CHUNG menu đầu trang trong CMS (Điều hướng) với trang con — người dùng chốt 21/11 phương án B +
   // Về SKV. Chỉ cấp 1 (giữ thiết kế bản duyệt); mục có phần tương ứng trong trang thì tô sáng khi cuộn tới (data-phan).
   const PHAN_THEO_URL: Record<string, string> = { "/san-pham/": "san-pham", "/thuong-hieu/": "doi-tac", "/cong-trinh/": "cong-trinh" };
-  const menu = tatCaMuc(dh);
   const MENU_TREN = dh.muc
     .filter((m): m is typeof m & { href: string } => Boolean(m.href))
     .map((m) => ({ nhan: m.nhan, url: m.href, phan: PHAN_THEO_URL[m.href] ?? "" }));
@@ -613,94 +613,9 @@ export default async function TrangChu() {
         </section>
       </main>
 
-      <aside className="float" aria-label="Liên hệ nhanh">
-        <a className="float__btn float__zalo" href={zalo}>
-          Zalo
-        </a>
-        <a className="float__btn float__tel" href={tel} aria-label={`Gọi ${lh.hotline}`}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
-          </svg>
-        </a>
-      </aside>
-
-      <footer className="foot">
-        <div className="wrap">
-          {menu.length ? (
-            <nav className="foot__menu" aria-label="Các trang chính">
-              <ul>
-                {menu.map((m) =>
-                  m.href ? (
-                    <li key={m.href}>
-                      <a href={m.href}>{m.nhan}</a>
-                    </li>
-                  ) : null,
-                )}
-              </ul>
-            </nav>
-          ) : null}
-          {/* Fable F-02: Dịch vụ (phương án B nằm ở chân trang) có lối vào riêng; chính sách như chân trang trang con. */}
-          {dh.mucChan
-            .filter((m) => m.href && m.con.length)
-            .map((m) => (
-              <nav key={m.href} className="foot__menu foot__menu--phu" aria-label={m.nhan}>
-                <ul>
-                  <li>
-                    <a href={m.href!}>{m.nhan}:</a>
-                  </li>
-                  {m.con.map((c) => (
-                    <li key={c.href}>
-                      <a href={c.href}>{c.nhan}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          {dh.chanTrang.length ? (
-            <nav className="foot__menu foot__menu--phu" aria-label="Chính sách">
-              <ul>
-                {dh.chanTrang.map((c) => (
-                  <li key={c.href}>
-                    <a href={c.href}>{c.nhan}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
-          {lh.congTy ? (
-            <p>
-              SKV Lighting là thương hiệu của {lh.congTy}
-              {lh.mst ? ` · MST ${lh.mst}` : ""}
-            </p>
-          ) : null}
-          <p>
-            {lh.truSo ? `Trụ sở: ${lh.truSo}` : ""}
-            {lh.truSo && lh.vanPhong ? " · " : ""}
-            {lh.vanPhong ? `Văn phòng: ${lh.vanPhong}` : ""}
-          </p>
-          <p className="foot__lh">
-            <span>
-              Hotline <a href={tel}>{lh.hotline}</a>
-            </span>
-            {lh.dienThoai ? (
-              <>
-                <span className="foot__sep"> · </span>
-                <span>
-                  Điện thoại <a href={soTel(lh.dienThoai)}>{lh.dienThoai}</a>
-                </span>
-              </>
-            ) : null}
-            <span className="foot__sep"> · </span>
-            <span>
-              <a href={`mailto:${lh.email}`}>{lh.email}</a>
-            </span>
-            <span className="foot__sep"> · </span>
-            <span>
-              <Link href="/lien-he/">Liên hệ</Link>
-            </span>
-          </p>
-        </div>
-      </footer>
+      {/* Người dùng 22/11: Zalo nổi bên phải có hộp nhắn; chân trang gọn theo bố cục Apple, dùng chung với trang con. */}
+      <NutNoi className="float" tel={tel} hotline={lh.hotline} zalo={lh.zalo} zaloUrl={zalo} />
+      <ChanTrang lh={lh} dh={dh} toi />
       <KhoiDongCanh />
     </>
   );

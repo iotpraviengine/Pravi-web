@@ -74,8 +74,9 @@ test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về
   const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
-  // Chân trang trang chủ có danh sách trang chính.
-  await expect(page.locator("footer nav[aria-label='Các trang chính'] a")).toHaveCount(9);
+  // Chân trang (bố cục Apple, 22/11): mỗi mục cấp 1 là một tiêu đề nhóm; hàng cuối có Sơ đồ trang.
+  await expect(page.locator("footer nav[aria-label='Chân trang'] h2 a")).toHaveCount(9);
+  await expect(page.locator("footer").getByRole("link", { name: "Sơ đồ trang" })).toHaveAttribute("href", "/so-do-trang/");
 });
 
 test("/san-pham/: 6 nhóm lớn theo loại thiết bị (sườn FR-018), đúng định danh tuyến cố định", async ({ page }) => {
@@ -227,4 +228,12 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
     await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
     await expect(page.locator("input[name='trangGui']")).toHaveValue("/lap-dat-man-hinh-led/");
   });
+});
+
+test("sơ đồ trang: 200, có các nhóm của menu và chính sách", async ({ page }) => {
+  const r = await page.goto("/so-do-trang/");
+  expect(r?.status()).toBe(200);
+  await expect(page.locator("h1")).toHaveText("Sơ đồ trang");
+  await expect(page.locator("main h2")).toContainText(["Sản phẩm", "Giải pháp", "Chính sách"]);
+  await expect(page.locator("main").getByRole("link", { name: "Đèn sân khấu", exact: true }).first()).toHaveAttribute("href", "/den-san-khau/");
 });

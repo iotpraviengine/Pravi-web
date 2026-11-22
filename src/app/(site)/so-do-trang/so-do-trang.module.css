@@ -1,0 +1,44 @@
+.trang {
+  padding-block: clamp(40px, 5vw, 72px) 0;
+}
+.dan {
+  margin: 12px auto 0;
+  max-width: 640px;
+}
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 40px 32px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.nhom h2 {
+  margin: 0 0 8px;
+  font-size: var(--step-lead);
+  line-height: 1.25;
+}
+.nhom h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.nhom h2 a:hover {
+  text-decoration: underline;
+}
+.nhom ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nhom ul ul {
+  margin: 0 0 6px 16px;
+  font-size: var(--step-small);
+}
+.nhom li a {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--text-soft, var(--text-2));
+  text-decoration: none;
+}
+.nhom li a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}

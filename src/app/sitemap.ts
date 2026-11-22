@@ -16,7 +16,7 @@ const LOAI = ["san-pham", "bai-viet", "nhom-san-pham", "chuyen-muc", "trang", "c
 type Loai = (typeof LOAI)[number];
 
 /** Trang cố định (không nằm trong bảng đường dẫn). Không gồm /tim-kiem/, /xem-truoc/, /lien-he/da-nhan/ (noindex). */
-const CO_DINH = ["/", "/san-pham/", "/tin-tuc/", "/cong-trinh/", "/tai-nguyen/", "/lien-he/", "/bao-gia/"];
+const CO_DINH = ["/", "/san-pham/", "/tin-tuc/", "/cong-trinh/", "/tai-nguyen/", "/lien-he/", "/bao-gia/", "/so-do-trang/"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
