@@ -29,6 +29,7 @@ import * as migration_20261121_031645_ai_bien_tap from './20261121_031645_ai_bie
 import * as migration_20261121_040811_bao_gia_email_con_ban from './20261121_040811_bao_gia_email_con_ban';
 import * as migration_20261121_164144_email_info from './20261121_164144_email_info';
 import * as migration_20261121_170000_sua_ten_novastar from './20261121_170000_sua_ten_novastar';
+import * as migration_20261122_120000_thong_so_hang from './20261122_120000_thong_so_hang';
 
 export const migrations = [
   {
@@ -185,5 +186,10 @@ export const migrations = [
     up: migration_20261121_170000_sua_ten_novastar.up,
     down: migration_20261121_170000_sua_ten_novastar.down,
     name: '20261121_170000_sua_ten_novastar',
+  },
+  {
+    up: migration_20261122_120000_thong_so_hang.up,
+    down: migration_20261122_120000_thong_so_hang.down,
+    name: '20261122_120000_thong_so_hang',
   },
 ];
