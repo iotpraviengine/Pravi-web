@@ -13,6 +13,7 @@ import { docCayNhom, nhomCoSanPham, type CayNhom, type NutNhom } from "./cayNhom
 import { duongDanChuan } from "./chuanHoaUrl";
 import { dichDangSong, hrefSong } from "./dichSong";
 import { tag } from "./revalidate";
+import { laHangMucThuongHieu, thuTuHang } from "./hangChinhThuc";
 
 export type LkHienThi = { nhan: string; href: string };
 export type MucCon = LkHienThi & { con: LkHienThi[] };
@@ -37,7 +38,12 @@ function conTuDong(m: MucMenu, cay: CayNhom, co: Set<number>): { nhan: string; u
       .filter((n) => n.loaiNhom === "loai-thiet-bi")
       .map((n) => ({ ...lk(n), con: cay.con(n.id).filter((c) => c.loaiNhom === "loai-thiet-bi" && co.has(c.id)).map(lk) }));
   if (m.tuDong === "giai-phap") return goc.filter((n) => n.loaiNhom === "ung-dung").map((n) => ({ ...lk(n), con: [] }));
-  if (m.tuDong === "thuong-hieu") return goc.filter((n) => n.loaiNhom === "hang").map((n) => ({ ...lk(n), con: [] }));
+  // Chỉ 11 hãng của mục Thương hiệu (sườn v5), theo thứ tự sườn.
+  if (m.tuDong === "thuong-hieu")
+    return goc
+      .filter((n) => n.loaiNhom === "hang" && laHangMucThuongHieu(n.slug))
+      .sort((a, b) => thuTuHang(a.slug) - thuTuHang(b.slug))
+      .map((n) => ({ ...lk(n), con: [] }));
   return (m.con ?? []).map((c) => ({ ...c, con: [] }));
 }
 

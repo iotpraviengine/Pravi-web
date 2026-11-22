@@ -7,6 +7,7 @@ import { logoHang } from "@/lib/logoHang";
 import { idCua, layBaiCongKhai, layPayload, TheBaiViet } from "./chung";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
+import { laHangMucThuongHieu } from "@/lib/hangChinhThuc";
 
 /**
  * Các khối liên kết theo sườn (Khung trang, 21/11) dùng chung cho trang nhóm, trang hãng: chỉ hiện khi có dữ liệu thật
@@ -44,7 +45,7 @@ export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false, tieuDe = "H�
   ]);
   // Fable N2: xếp theo số sản phẩm trong nhóm (giảm dần), ẩn hãng chỉ có 1 sản phẩm — ô phản ánh đúng hãng chính của nhóm.
   const ds = (hR.docs as unknown as { id: number; ten: string; slug: string; logoNenToi?: unknown }[])
-    .filter((h) => h.slug !== "chua-ro-hang" && !h.slug.startsWith("hang-thu-") && (dem.get(Number(h.id)) ?? 0) >= 2)
+    .filter((h) => laHangMucThuongHieu(h.slug) && (dem.get(Number(h.id)) ?? 0) >= 2)
     .sort((a, b) => (dem.get(Number(b.id)) ?? 0) - (dem.get(Number(a.id)) ?? 0));
   if (!ds.length) return null;
   if (gon)

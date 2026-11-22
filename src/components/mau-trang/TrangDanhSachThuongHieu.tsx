@@ -11,6 +11,7 @@ import { layPayload } from "./chung";
 import { duongDanTrangHang } from "./KhoiLienQuan";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
+import { laHangMucThuongHieu } from "@/lib/hangChinhThuc";
 
 type Hang = { id: number; ten: string; slug: string; gioiThieu?: string | null; trongTam?: boolean | null; logoNenToi?: unknown };
 
@@ -26,7 +27,8 @@ export async function TrangDanhSachThuongHieu() {
     duongDanTrangHang(payload),
     docCayNhom(payload),
   ]);
-  const ds = (hR.docs as unknown as Hang[]).filter((h) => h.slug !== "chua-ro-hang" && !h.slug.startsWith("hang-thu-"));
+  // Chỉ 11 hãng của mục Thương hiệu (sườn v5, người dùng 22/11).
+  const ds = (hR.docs as unknown as Hang[]).filter((h) => laHangMucThuongHieu(h.slug));
   // Fable N1: số sản phẩm đếm cùng cách với trang hãng (cây nhóm của nhóm loại "hãng"); hãng không có trang thì đếm theo hãng.
   // Fable C1: không hiện ThuongHieu.gioiThieu (văn WordPress chưa duyệt, có câu cam kết) — dòng mô tả dựng từ các dòng sản phẩm thật.
   const nhomHang = [...cay.theoId.values()].filter((n) => n.loaiNhom === "hang");

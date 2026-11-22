@@ -237,3 +237,14 @@ test("sơ đồ trang: 200, có các nhóm của menu và chính sách", async (
   await expect(page.locator("main h2")).toContainText(["Sản phẩm", "Giải pháp", "Chính sách"]);
   await expect(page.locator("main").getByRole("link", { name: "Đèn sân khấu", exact: true }).first()).toHaveAttribute("href", "/den-san-khau/");
 });
+
+test("mục Thương hiệu chỉ có hãng trong sườn v5 (người dùng 22/11)", async ({ page }) => {
+  await page.goto("/lien-he/");
+  const DS = ["Novastar", "G-energy", "Pixelhue", "Ledman", "Yellow River", "MAGNIMAGE", "FILMBASE", "BOE MLED", "GLOSHINE", "DJPOWER", "MUXWAVE"];
+  const ten = await page.locator("footer nav[aria-label='Chân trang'] h2:has-text('Thương hiệu') + ul a").allTextContents();
+  expect(ten.length).toBeGreaterThan(0);
+  for (const t of ten) expect(DS, t).toContain(t.trim());
+  // Thứ tự theo sườn.
+  const viTri = ten.map((t) => DS.indexOf(t.trim()));
+  expect([...viTri].sort((a, b) => a - b)).toEqual(viTri);
+});
