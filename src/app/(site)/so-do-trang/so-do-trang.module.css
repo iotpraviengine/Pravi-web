@@ -1,44 +1,209 @@
+/* Sơ đồ trang — nâng cấp 23/11, đồng bộ trang danh mục và menu: nền sáng, tiêu đề phần lớn, danh mục con đậm vừa, liên kết
+   chi tiết 14–15 px; nhiều nội dung xếp kiểu báo (CSS columns) để dùng hết chiều ngang; vạch phân cách mảnh giữa các phần. */
 .trang {
-  padding-block: clamp(40px, 5vw, 72px) 0;
+  padding-block: clamp(32px, 4vw, 56px) 0;
+}
+.dau {
+  text-align: center;
+}
+.dau :global(.breadcrumb) {
+  justify-content: center;
+}
+.tieuDe {
+  margin: 12px 0 0;
+  font-size: var(--h1-trang, clamp(2rem, 1.45rem + 2vw, 3rem));
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .dan {
+  max-width: 64ch;
   margin: 12px auto 0;
-  max-width: 640px;
+  color: var(--text-soft, var(--text-2));
+  font-size: var(--step-body);
+  text-wrap: pretty;
 }
-.luoi {
+
+/* Mục lục: dính dưới đầu trang khi cuộn, cuộn ngang trên điện thoại. */
+.mucLuc {
+  position: sticky;
+  top: var(--dau-cao, 64px);
+  z-index: 5;
+  margin: clamp(24px, 3vw, 40px) calc(-1 * var(--gutter, 16px)) 0;
+  padding: 10px var(--gutter, 16px);
+  background: var(--bg);
+}
+.mucLuc ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+@media (min-width: 1024px) {
+  .mucLuc ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+  }
+}
+.mucLuc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.mucLuc a span {
+  color: var(--text-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.mucLuc a:hover {
+  color: var(--accent);
+}
+
+/* Phần */
+.phan {
+  scroll-margin-top: calc(var(--dau-cao, 64px) + 72px);
+  padding-block: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+.mucLuc + .phan {
+  border-top: 0;
+}
+.tenPhan {
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  font-size: var(--h2-trang, clamp(1.5rem, 1.05rem + 1.4vw, 2.25rem));
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-align: left;
+}
+.dem {
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ghi {
+  margin: -8px 0 16px;
+  color: var(--text-2);
+}
+.ghi a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Lưới khối (trang chính, thương hiệu) */
+.luoiCot {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 40px 32px;
-  margin-top: clamp(32px, 4vw, 56px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 24px 32px;
 }
-.nhom h2 {
-  margin: 0 0 8px;
-  font-size: var(--step-lead);
-  line-height: 1.25;
+.tenKhoi {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  font-weight: 700;
 }
-.nhom h2 a {
+.tenKhoi a,
+.tenNhom a,
+.tenCon a {
   color: var(--text);
   text-decoration: none;
 }
-.nhom h2 a:hover {
-  text-decoration: underline;
+.tenKhoi a:hover,
+.tenNhom a:hover,
+.tenCon a:hover {
+  color: var(--accent);
 }
-.nhom ul {
+.khoiBai + .khoiBai {
+  margin-top: 28px;
+}
+
+/* Sản phẩm: mỗi nhóm thiết bị một khối; các danh mục con chảy theo cột kiểu báo. */
+.nhomSp + .nhomSp {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+.tenNhom {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+}
+.cotBao {
+  columns: 4 240px;
+  column-gap: 32px;
+}
+.khoiCon {
+  break-inside: avoid-column;
+  margin-bottom: 20px;
+}
+.khoiCon .dsNho {
+  break-inside: auto;
+}
+.tenCon {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  break-after: avoid-column;
+}
+
+/* Danh sách liên kết */
+.ds,
+.dsNho {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.nhom ul ul {
-  margin: 0 0 6px 16px;
-  font-size: var(--step-small);
-}
-.nhom li a {
+.ds a,
+.dsNho a {
   display: inline-block;
-  padding-block: 6px;
-  color: var(--text-soft, var(--text-2));
-  text-decoration: none;
-}
-.nhom li a:hover {
+  padding-block: 5px;
   color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dsNho a {
+  padding-block: 4px;
+  color: var(--text-soft, var(--text-2));
+  font-size: 0.875rem;
+}
+.ds li,
+.dsNho li {
+  break-inside: avoid;
+}
+.ds a:hover,
+.dsNho a:hover {
+  color: var(--accent);
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trang a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (pointer: coarse) {
+  .ds a,
+  .dsNho a {
+    padding-block: 9px;
+  }
+}
+@media (max-width: 640px) {
+  .cotBao {
+    columns: 1;
+  }
 }
