@@ -1,78 +1,261 @@
-import { chuoiLoc, type LuaChon, type ThamSoLoc } from "@/lib/boLocSanPham";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
+
+import { chuoiLoc, coLoc, doiTruong, THAM_SO_LOC, type ChipLoc, type ThamSoLoc, type TruongLoc } from "@/lib/boLocSanPham";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 
 import k from "./BoLocSanPham.module.css";
 
 /**
- * Form lọc sản phẩm (T079): form GET thường — chạy khi tắt JavaScript, URL kết quả chia sẻ được. Mỗi lựa chọn kèm số sản
- * phẩm (tính theo các bộ lọc khác đang bật). Bộ lọc chưa có dữ liệu đã đối chiếu thì ghi rõ thay vì để trống.
+ * Bộ lọc sản phẩm (T079, làm lại 23/11) — dùng chung cho /san-pham/ và trang nhóm. Máy chủ tính mọi thứ (src/lib/boLocSanPham.ts):
+ * ô nào hiện, lựa chọn nào còn sản phẩm, số đếm, chip, kết quả. Thành phần này chỉ đổi URL (router.push, mỗi lần đổi là một
+ * bước lịch sử — Quay lại/Tiến tới dùng được), hiện trạng thái đang tải và gói danh sách kết quả (`children`).
+ * Điện thoại: nút "Bộ lọc" mở tấm lọc gọn, chân tấm có "Xem N kết quả". Không có JavaScript: form GET thường, nút "Áp dụng".
  */
 type Props = {
+  /** Đường dẫn trang (/san-pham/ hoặc đường dẫn nhóm). */
+  goc: string;
   t: ThamSoLoc;
-  luaChon: { nhom: LuaChon[]; hang: LuaChon[]; moiTruong: LuaChon[]; buoc: LuaChon[] };
+  truong: TruongLoc[];
+  chip: ChipLoc[];
+  soKq: number;
+  boDi: string[];
+  /** Thêm vào sau số kết quả, ví dụ "trang 1/2". */
+  phu?: string;
+  children?: ReactNode;
 };
 
-function O({ ten, nhan, giaTri, ds, tatCa, chuaCo }: { ten: string; nhan: string; giaTri: string | null; ds: LuaChon[]; tatCa: string; chuaCo?: string }) {
-  const coDuLieu = ds.some((x) => x.so > 0);
-  const hien = ds.filter((x) => x.so > 0 || x.giaTri === giaTri);
-  const idO = `loc-${ten}`;
-  return (
-    <div className={k.o}>
-      <label htmlFor={idO}>{nhan}</label>
-      <select id={idO} name={ten} defaultValue={giaTri ?? ""} disabled={!coDuLieu && !giaTri} aria-describedby={!coDuLieu && chuaCo ? `${idO}-ghi` : undefined}>
-        {/* Thu gọn 23/11: ô chưa có dữ liệu ghi ngắn ngay trong ô; câu giải thích đầy đủ cho trình đọc màn hình. */}
-        <option value="">{!coDuLieu && chuaCo && !giaTri ? "Chưa có dữ liệu" : tatCa}</option>
-        {hien.map((x) => (
-          <option key={x.giaTri} value={x.giaTri}>
-            {x.nhan} ({dinhDangSo(x.so)})
-          </option>
-        ))}
-      </select>
-      {!coDuLieu && chuaCo ? (
-        <p id={`${idO}-ghi`} className="sr-only">
-          {chuaCo}
-        </p>
-      ) : null}
-    </div>
-  );
-}
+const khongDangKy = () => () => {};
+const RONG: ThamSoLoc = { nhom: null, hang: null, moiTruong: null, buoc: null, trang: 1 };
 
-export function BoLocSanPham({ t, luaChon }: Props) {
-  const chuaCo = "Chưa có sản phẩm nào có thông số này đã đối chiếu tài liệu hãng.";
-  const dangLoc: { khoa: string; nhan: string; bo: Partial<ThamSoLoc> }[] = [];
-  const tim = (ds: LuaChon[], v: string | null) => ds.find((x) => x.giaTri === v)?.nhan ?? v ?? "";
-  if (t.nhom) dangLoc.push({ khoa: "nhom", nhan: tim(luaChon.nhom, t.nhom), bo: { ...t, nhom: null, trang: 1 } });
-  if (t.hang) dangLoc.push({ khoa: "hang", nhan: tim(luaChon.hang, t.hang), bo: { ...t, hang: null, trang: 1 } });
-  if (t.moiTruong) dangLoc.push({ khoa: "moiTruong", nhan: tim(luaChon.moiTruong, t.moiTruong), bo: { ...t, moiTruong: null, trang: 1 } });
-  if (t.buoc) dangLoc.push({ khoa: "buoc", nhan: tim(luaChon.buoc, t.buoc), bo: { ...t, buoc: null, trang: 1 } });
+export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, children }: Props) {
+  const router = useRouter();
+  const [dangTai, batDau] = useTransition();
+  const [moTam, datMoTam] = useState(false);
+  // Đã chạy JavaScript (false khi dựng trên máy chủ): điện thoại mới gói các ô vào tấm lọc.
+  const daSan = useSyncExternalStore(khongDangKy, () => true, () => false);
+  const nutMo = useRef<HTMLButtonElement>(null);
+  const nutDong = useRef<HTMLButtonElement>(null);
+  const idTam = useId();
+  const loc = coLoc(t);
+
+  // Thông báo "đã bỏ điều kiện": giữ qua lần thay URL chuẩn (bản dựng sau không còn gì để bỏ), xóa khi khách đổi tiếp.
+  const [baoBo, datBaoBo] = useState(boDi);
+  const [boDiTruoc, datBoDiTruoc] = useState(boDi);
+  if (boDi !== boDiTruoc) {
+    datBoDiTruoc(boDi);
+    if (boDi.length) datBaoBo(boDi);
+  }
+  const di = (moi: ThamSoLoc) => {
+    datBaoBo([]);
+    batDau(() => router.push(goc + chuoiLoc(moi), { scroll: false }));
+  };
+  const dong = useCallback(() => {
+    datMoTam(false);
+    nutMo.current?.focus();
+  }, []);
+
+  // Khách đổi ô TRƯỚC khi JavaScript chạy xong (máy chậm): onChange chưa gắn — áp lần đổi đó ngay khi trang sẵn sàng.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    for (const f of truong) {
+      const o = form.current?.querySelector<HTMLSelectElement>(`#loc-${f.khoa}`);
+      if (o && o.value !== (o.dataset.giaTri ?? "")) {
+        di(doiTruong(t, f, o.value));
+        break;
+      }
+    }
+    // Chỉ một lần sau khi gắn; các lần sau onChange lo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // URL chuẩn: máy chủ đã bỏ điều kiện lạ / không còn khớp → thay URL (không thêm bước lịch sử), giữ tham số khác.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const chuan = new URLSearchParams(chuoiLoc(t));
+    const lech = [...THAM_SO_LOC, "trang" as const].some((x) => (p.get(x) ?? "") !== (chuan.get(x) ?? "") || p.getAll(x).length > 1);
+    if (!lech) return;
+    for (const x of [...THAM_SO_LOC, "trang"]) p.delete(x);
+    for (const [a, b] of chuan) p.set(a, b);
+    const s = p.toString();
+    router.replace(goc + (s ? `?${s}` : ""), { scroll: false });
+  }, [t, goc, router]);
+
+  // Tấm lọc trên điện thoại: Esc đóng, khóa cuộn trang, trả tiêu điểm về nút mở.
+  useEffect(() => {
+    if (!moTam) return;
+    nutDong.current?.focus();
+    const cu = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const phim = (e: KeyboardEvent) => e.key === "Escape" && dong();
+    window.addEventListener("keydown", phim);
+    return () => {
+      document.body.style.overflow = cu;
+      window.removeEventListener("keydown", phim);
+    };
+  }, [moTam, dong]);
+
+  const trangThai = dangTai
+    ? "Đang cập nhật kết quả…"
+    : loc
+      ? soKq
+        ? `${dinhDangSo(soKq)} sản phẩm phù hợp${phu ? ` · ${phu}` : ""}.`
+        : "Không có sản phẩm thỏa cả các điều kiện đã chọn."
+      : "";
+
+  const chipNoi = (c: ChipLoc) => (
+    <li key={c.khoa}>
+      <a
+        className={k.chip}
+        href={goc + chuoiLoc(c.t)}
+        aria-label={`Bỏ điều kiện ${c.nhan}`}
+        onClick={(e) => {
+          e.preventDefault();
+          di(c.t);
+        }}
+      >
+        {c.nhan}
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+        </svg>
+      </a>
+    </li>
+  );
+
   return (
-    <form className={k.form} action="/san-pham/" method="get" aria-labelledby="loc-tieu-de">
-      <h2 id="loc-tieu-de" className={k.tieuDe}>
-        Lọc sản phẩm
-      </h2>
-      <div className={k.hang}>
-        <O ten="nhom" nhan="Nhóm thiết bị" giaTri={t.nhom} ds={luaChon.nhom} tatCa="Tất cả nhóm" />
-        <O ten="hang" nhan="Hãng" giaTri={t.hang} ds={luaChon.hang} tatCa="Tất cả hãng" />
-        <O ten="moiTruong" nhan="Trong nhà / ngoài trời" giaTri={t.moiTruong} ds={luaChon.moiTruong} tatCa="Tất cả" chuaCo={chuaCo} />
-        <O ten="buoc" nhan="Bước điểm ảnh" giaTri={t.buoc} ds={luaChon.buoc} tatCa="Mọi bước điểm ảnh" chuaCo={chuaCo} />
-        <button type="submit" className="btn btn-primary">
-          Lọc
-        </button>
-      </div>
-      {dangLoc.length ? (
-        <ul className={k.dangLoc} aria-label="Bộ lọc đang bật">
-          {dangLoc.map((d) => (
-            <li key={d.khoa}>
-              <a href={`/san-pham/${chuoiLoc(d.bo)}`} aria-label={`Bỏ lọc ${d.nhan}`}>
-                {d.nhan} <span aria-hidden="true">×</span>
+    <div className={k.vung} data-dang-tai={dangTai || undefined}>
+      <form
+        ref={form}
+        className={`${k.form} ${daSan ? k.daSan : ""}`}
+        action={goc}
+        method="get"
+        aria-labelledby={`${idTam}-tieu-de`}
+        onSubmit={(e) => {
+          e.preventDefault();
+          dong();
+        }}
+      >
+        <div className={k.dauDong}>
+          <h2 id={`${idTam}-tieu-de`} className={k.tieuDe}>
+            Lọc sản phẩm
+          </h2>
+          <button ref={nutMo} type="button" className={k.nutMo} aria-expanded={moTam} aria-controls={`${idTam}-tam`} onClick={() => datMoTam(true)}>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 5h14M6 10h8M8.5 15h3" />
+            </svg>
+            Bộ lọc{chip.length ? ` (${chip.length})` : ""}
+          </button>
+        </div>
+        {moTam ? <div className={k.nen} aria-hidden="true" onClick={dong} /> : null}
+        <div
+          id={`${idTam}-tam`}
+          className={`${k.tam} ${moTam ? k.tamMo : ""}`}
+          role={moTam ? "dialog" : undefined}
+          aria-modal={moTam || undefined}
+          aria-labelledby={moTam ? `${idTam}-tieu-de-tam` : undefined}
+        >
+          <div className={k.dauTam}>
+            <p id={`${idTam}-tieu-de-tam`} className={k.tenTam}>
+              Bộ lọc
+            </p>
+            <button ref={nutDong} type="button" className={k.nutDong} onClick={dong} aria-label="Đóng bộ lọc">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+          </div>
+          <div className={k.cacO}>
+            {truong.map((f) => {
+              const idO = `loc-${f.khoa}`;
+              return (
+                <div key={f.khoa} className={k.o}>
+                  <label htmlFor={idO}>{f.nhan}</label>
+                  <select
+                    // Đổi key khi máy chủ trả giá trị mới: ô về đúng giá trị đã làm sạch (ví dụ Loại rơi khi đổi nhóm).
+                    key={`${f.khoa}:${f.giaTri ?? ""}`}
+                    id={idO}
+                    name={f.ten}
+                    defaultValue={f.giaTri ?? ""}
+                    data-gia-tri={f.giaTri ?? ""}
+                    aria-describedby={f.phu ? `${idO}-phu` : undefined}
+                    onChange={(e) => di(doiTruong(t, f, e.currentTarget.value))}
+                  >
+                    <option value="">{f.tatCa}</option>
+                    {f.ds.map((x) => (
+                      <option key={x.giaTri} value={x.giaTri}>
+                        {x.nhan} ({dinhDangSo(x.so)}{x.boBot ? ", bỏ bớt điều kiện khác" : ""})
+                      </option>
+                    ))}
+                  </select>
+                  {f.phu ? (
+                    <p id={`${idO}-phu`} className={k.phu}>
+                      {f.phu}
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })}
+            <noscript>
+              <button type="submit" className="btn btn-primary">
+                Áp dụng
+              </button>
+            </noscript>
+          </div>
+          <div className={k.chanTam}>
+            {chip.length ? (
+              <button type="button" className={k.nutXoaTam} onClick={() => di(RONG)}>
+                Xóa bộ lọc
+              </button>
+            ) : null}
+            <button type="button" className="btn btn-primary" onClick={dong} disabled={dangTai}>
+              {dangTai ? "Đang cập nhật…" : `Xem ${dinhDangSo(soKq)} kết quả`}
+            </button>
+          </div>
+        </div>
+        {chip.length ? (
+          <ul className={k.dangLoc} aria-label="Điều kiện đang lọc">
+            {chip.map(chipNoi)}
+            <li>
+              <a
+                className={k.xoa}
+                href={goc}
+                onClick={(e) => {
+                  e.preventDefault();
+                  di(RONG);
+                }}
+              >
+                Xóa bộ lọc
               </a>
             </li>
-          ))}
-          <li>
-            <a href="/san-pham/">Bỏ tất cả</a>
-          </li>
-        </ul>
+          </ul>
+        ) : null}
+        <p className={k.trangThai} role="status" aria-live="polite">
+          {trangThai}
+          {!dangTai && baoBo.length ? <span className={k.boDi}> Đã bỏ {baoBo.join(", ")} vì không còn sản phẩm phù hợp với các điều kiện khác.</span> : null}
+        </p>
+        {loc && !soKq && !dangTai && chip.length ? (
+          <p className={k.goiY}>
+            Thử{" "}
+            <a
+              href={goc + chuoiLoc(chip[chip.length - 1].t)}
+              onClick={(e) => {
+                e.preventDefault();
+                di(chip[chip.length - 1].t);
+              }}
+            >
+              bỏ điều kiện “{chip[chip.length - 1].nhan}”
+            </a>{" "}
+            hoặc gọi hotline để kỹ thuật SKV tư vấn.
+          </p>
+        ) : null}
+      </form>
+      {children !== undefined ? (
+        <div className={k.ketQua} aria-busy={dangTai || undefined}>
+          {children}
+        </div>
       ) : null}
-    </form>
+    </div>
   );
 }

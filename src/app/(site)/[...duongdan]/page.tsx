@@ -20,6 +20,7 @@ import { TrangVideo } from "@/components/mau-trang/ve-skv/TrangVideo";
 import { TrangViecLam } from "@/components/mau-trang/ve-skv/TrangViecLam";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from "@/lib/layTrang";
+import { coLoc, docThamSo } from "@/lib/boLocSanPham";
 import { docSoTrang } from "@/lib/phanTrang";
 import { seoCongKhaiSanPham } from "@/lib/sanPhamCongKhai";
 import { siteUrl } from "@/lib/site";
@@ -62,10 +63,12 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const ten = String(d.tieuDe || d.ten || trang.slug);
   const n = trang.loai === "nhom-san-pham" || trang.loai === "chuyen-muc" ? await soTrang(searchParams) : 1;
   const hauTo = n > 1 ? ` – trang ${n}` : "";
+  // Trang nhóm đang lọc (?hang=, ?buoc=…): noindex, không canonical trỏ trang khác — như /san-pham/ (P7-07).
+  const dangLoc = trang.loai === "nhom-san-pham" && coLoc(docThamSo(await searchParams));
   return {
     title: { absolute: seo.tieuDe ? `${seo.tieuDe}${hauTo}` : `${ten}${hauTo} – SKV Lighting` },
     description: seo.moTa ?? undefined,
-    alternates: { canonical: siteUrl + duongDanChuan(trang.slug) + (n > 1 ? `?trang=${n}` : "") },
+    ...(dangLoc ? { robots: { index: false, follow: true } } : { alternates: { canonical: siteUrl + duongDanChuan(trang.slug) + (n > 1 ? `?trang=${n}` : "") } }),
     // Định danh cho trình quét: loai:wpId với tài liệu nhập từ WordPress, loai:payload-<id> với tài liệu tạo mới (SKV-21).
     other: { "skv:id": trang.doc.wpId ? `${trang.loai}:${trang.doc.wpId}` : `${trang.loai}:payload-${trang.doc.id}` },
   };
@@ -89,7 +92,7 @@ async function NoiDung({ params, searchParams }: Props) {
     case "san-pham":
       return <TrangSanPham doc={trang.doc} />;
     case "nhom-san-pham":
-      return <TrangNhomSanPham doc={trang.doc} trang={await soTrang(searchParams)} />;
+      return <TrangNhomSanPham doc={trang.doc} trang={await soTrang(searchParams)} loc={await searchParams} />;
     case "bai-viet":
       return <TrangBaiViet doc={trang.doc} />;
     case "chuyen-muc":

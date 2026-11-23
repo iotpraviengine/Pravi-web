@@ -4,8 +4,8 @@ import Link from "next/link";
 import { BoLocSanPham } from "@/components/BoLocSanPham";
 import { JsonLd } from "@/components/JsonLd";
 import { laySanPhamCongKhai, layPayload, TheSanPham } from "@/components/mau-trang/chung";
-import { apLoc, chuoiLoc, coLoc, demLuaChon, docThamSo, type NguCanh, type SpLoc } from "@/lib/boLocSanPham";
-import { suyBoLoc, type HangThongSo } from "@/lib/thongSoCongKhai";
+import { chuoiLoc, coLoc, docThamSo, sapXep, tinhBoLoc } from "@/lib/boLocSanPham";
+import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import s from "@/components/mau-trang/mau-trang.module.css";
 import { demSanPham, docCayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -45,43 +45,14 @@ export default async function SanPhamPage({ searchParams }: Props) {
   const t0 = docThamSo(await searchParams);
   const payload = await layPayload();
   const cay = await docCayNhom(payload);
-  // Dữ liệu lọc: mọi sản phẩm đã xuất bản (quyền khách), chỉ các trường lọc; hãng có sản phẩm (trừ "chưa rõ hãng").
-  const [spR, hangR] = await Promise.all([
-    payload.find({
-      collection: "san-pham",
-      limit: 0,
-      pagination: false,
-      depth: 0,
-      overrideAccess: false,
-      context: { docBoLoc: true },
-      select: { ten: true, nhomChinh: true, nhom: true, thuongHieu: true, boLoc: true },
-    }),
-    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { ten: true, slug: true }, sort: ["thuTu", "ten"] }), // hãng chính trước (sếp 21/11)
-  ]);
-  const ds = (spR.docs as unknown as SpLoc[]).map((x) => ({ ...x, id: Number(x.id) }));
-  // P7-02: chỉ tin giá trị lọc sau khi suy lại từ thông số CÒN hợp lệ lúc đọc (hook thongSo của khách đã bỏ hàng hết nguồn).
-  const coGiaTri = ds.filter((x) => x.boLoc?.trongNhaNgoaiTroi || x.boLoc?.buocDiemAnh);
-  if (coGiaTri.length) {
-    const r = await payload.find({ collection: "san-pham", where: { id: { in: coGiaTri.map((x) => x.id) } }, limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { thongSo: true, thuongHieu: true } });
-    const moi = new Map((r.docs as unknown as { id: number; thongSo?: HangThongSo[] }[]).map((d) => [Number(d.id), suyBoLoc(d.thongSo)]));
-    for (const x of coGiaTri) x.boLoc = moi.get(x.id) ?? null;
-  }
-  const coSp = new Set(ds.map((x) => (x.thuongHieu && typeof x.thuongHieu === "object" ? Number(x.thuongHieu.id) : Number(x.thuongHieu))));
-  const hangTheoSlug = new Map(
-    (hangR.docs as unknown as { id: number; ten: string; slug: string }[])
-      .filter((h) => h.slug !== "chua-ro-hang" && coSp.has(Number(h.id)))
-      .map((h) => [h.slug, { id: Number(h.id), ten: h.ten }] as const),
-  );
-  const nc: NguCanh = { cay, hangTheoSlug };
-  // P7-08: nhóm, hãng không có trong danh sách (gõ tay, "chưa rõ hãng", hãng thử) → coi như không lọc theo nó.
-  const nhomHopLe = (slug: string | null) => Boolean(slug && [...cay.theoId.values()].some((n) => n.slug === slug && cay.chuoiCha(n.id)[0]?.loaiNhom === "loai-thiet-bi"));
-  const t = { ...t0, nhom: nhomHopLe(t0.nhom) ? t0.nhom : null, hang: t0.hang && hangTheoSlug.has(t0.hang) ? t0.hang : null };
-  const luaChon = demLuaChon(ds, t, nc);
+  // Bộ lọc (làm lại 23/11, src/lib/boLocSanPham.ts): mọi sản phẩm đã xuất bản, lọc và đếm trong bộ nhớ; tham số lạ hoặc không
+  // còn khớp bị bỏ (P7-08), ô chỉ hiện khi hữu ích cho nhóm đang chọn.
+  const { ds, nc } = await docDuLieuLoc(cay, null);
+  const bl = tinhBoLoc(ds, t0, nc);
+  const t = bl.t;
   const dangLoc = coLoc(t);
-  // Kết quả: hãng chính trước (thứ tự hãng như danh sách hãng), rồi theo tên.
-  const hangThu = new Map([...hangTheoSlug.values()].map((h, i) => [h.id, i]));
-  const thuHang = (x: SpLoc) => hangThu.get(x.thuongHieu && typeof x.thuongHieu === "object" ? Number(x.thuongHieu.id) : Number(x.thuongHieu)) ?? hangThu.size;
-  const kq = dangLoc ? apLoc(ds, t, nc).sort((a, b) => thuHang(a) - thuHang(b) || a.ten.localeCompare(b.ten, "vi") || a.id - b.id) : [];
+  // Kết quả: hãng chính trước (thứ tự hãng như ô Hãng), rồi theo nhóm, tên.
+  const kq = dangLoc ? sapXep(bl.kq, nc) : [];
   const soTrangLoc = tongSoTrang(kq.length);
   const idsTrang = kq.slice((t.trang - 1) * MOI_TRANG, t.trang * MOI_TRANG).map((x) => x.id);
   const theTrang = idsTrang.length ? (await laySanPhamCongKhai({ id: { in: idsTrang } }, MOI_TRANG, 1)).docs : [];
@@ -133,17 +104,12 @@ export default async function SanPhamPage({ searchParams }: Props) {
         </p>
       </div>
 
-      <BoLocSanPham t={t} luaChon={luaChon} />
-
+      <BoLocSanPham goc="/san-pham/" t={t} truong={bl.truong} chip={bl.chip} soKq={kq.length} boDi={bl.boDi} phu={soTrangLoc > 1 ? `trang ${t.trang}/${soTrangLoc}` : undefined}>
       {dangLoc ? (
         <section className={s.khoi} aria-labelledby="kq-loc">
           <h2 id="kq-loc" className={k.tieuDe}>
             Kết quả lọc
           </h2>
-          <p className="muted small" role="status" style={{ marginBottom: 16 }}>
-            {kq.length ? `${dinhDangSo(kq.length)} sản phẩm` : "Không có sản phẩm nào thỏa cả các điều kiện đã chọn. Bỏ bớt một điều kiện hoặc gọi hotline để được tư vấn."}
-            {soTrangLoc > 1 ? ` · trang ${t.trang}/${soTrangLoc}` : ""}
-          </p>
           {theSapXep.length ? (
             <div className={s.luoi}>
               {theSapXep.map((x) => (
@@ -235,6 +201,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
           );
         })}
       </ul>
+      </BoLocSanPham>
 
       <section className={k.cuoi} aria-label="Nhận báo giá">
         <p>

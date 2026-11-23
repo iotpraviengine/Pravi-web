@@ -1,12 +1,19 @@
 /**
- * Bộ lọc sản phẩm (T079 — FR-013, quickstart 8): lọc theo nhóm loại thiết bị, hãng, trong nhà / ngoài trời, khoảng bước điểm
- * ảnh. Tham số nằm trên URL (form GET, chạy khi tắt JavaScript, chia sẻ được). Giá trị lọc môi trường và bước điểm ảnh là
- * `SanPham.boLoc`, chỉ suy từ thông số ĐÃ ĐỐI CHIẾU tài liệu hãng (hiến pháp II) — sản phẩm chưa có thì không lọt vào lọc đó.
+ * Bộ lọc sản phẩm dùng chung cho /san-pham/ và trang nhóm (T079 — FR-013; làm lại 23/11: các ô liên kết với nhau).
  *
- * Cách tính: đọc MỘT lần mọi sản phẩm đã xuất bản (quyền khách, chỉ các trường lọc), lọc và đếm trong bộ nhớ, nên số đếm của
- * từng lựa chọn luôn khớp với kết quả khi chọn nó (đếm theo các bộ lọc KHÁC đang bật — kiểu "faceted").
+ * - Phạm vi: /san-pham/ = mọi sản phẩm; trang nhóm = sản phẩm của nhóm đó (đúng quy tắc `dieuKienSanPham`).
+ * - Tham số `nhom` hiện thành hai ô: Nhóm thiết bị (nhóm lớn, chỉ ở /san-pham/) và Loại (nhóm con của nhóm lớn đang chọn,
+ *   hoặc của nhóm đang xem).
+ * - Số đếm kiểu faceted: lựa chọn của ô X đếm trên tập đã áp MỌI điều kiện khác trừ X, nên số đếm luôn bằng số kết quả khi
+ *   chọn nó. Chỉ hiện lựa chọn có sản phẩm; ô chỉ hiện khi nó thật sự chia được tập hiện tại.
+ * - Các ô khác nhau kết hợp AND; mỗi ô một lựa chọn.
+ * - Điều kiện không còn khớp (đổi nhóm làm hãng/bước cũ không còn sản phẩm, đường dẫn cũ) bị bỏ tự động theo thứ tự ưu tiên
+ *   nhóm → hãng → môi trường → bước, kèm danh sách đã bỏ để báo cho khách.
+ * - Lọc trên TOÀN BỘ sản phẩm của phạm vi (đọc một lần, lọc trong bộ nhớ), không chỉ trang hiện tại.
+ * Môi trường và bước điểm ảnh chỉ từ thông số đã đối chiếu tài liệu hãng (src/lib/chuanHoaBoLoc.ts — hiến pháp II).
+ * Tệp này thuần (không đọc DB) để dùng được cả ở máy chủ lẫn trình duyệt.
  */
-import type { CayNhom } from "./cayNhom";
+import type { CayNhom, NutNhom } from "./cayNhom";
 
 export type MoiTruong = "trong-nha" | "ngoai-troi";
 export const MOI_TRUONG: { giaTri: MoiTruong; nhan: string }[] = [
@@ -24,13 +31,16 @@ export const KHOANG_BUOC: { giaTri: string; nhan: string; tu: number; den: numbe
 ];
 
 export type ThamSoLoc = { nhom: string | null; hang: string | null; moiTruong: MoiTruong | null; buoc: string | null; trang: number };
+export const THAM_SO_LOC = ["nhom", "hang", "moiTruong", "buoc"] as const;
+export type KhoaLoc = (typeof THAM_SO_LOC)[number];
 
 const mot = (v: string | string[] | undefined) => (typeof v === "string" ? v : Array.isArray(v) ? v[0] : undefined);
 const SLUG = /^[a-z0-9-]{1,120}$/;
 
-/** Đọc tham số URL. Giá trị lạ bị bỏ qua (coi như không lọc), không báo lỗi. */
+/** Đọc tham số URL. Giá trị sai dạng bị bỏ qua (coi như không lọc), không báo lỗi. */
 export function docThamSo(sp: Record<string, string | string[] | undefined>): ThamSoLoc {
-  const nhom = mot(sp.nhom)?.trim() ?? "";
+  // Form GET không JavaScript gửi hai ô `nhom` (Nhóm thiết bị, Loại): lấy giá trị KHÔNG rỗng cuối cùng (Loại thắng).
+  const nhom = (Array.isArray(sp.nhom) ? sp.nhom.filter((x) => x.trim()).at(-1) : sp.nhom)?.trim() ?? "";
   const hang = mot(sp.hang)?.trim() ?? "";
   const mt = mot(sp.moiTruong)?.trim() ?? "";
   const buoc = mot(sp.buoc)?.trim() ?? "";
@@ -44,9 +54,9 @@ export function docThamSo(sp: Record<string, string | string[] | undefined>): Th
   };
 }
 
-export const coLoc = (t: ThamSoLoc) => Boolean(t.nhom || t.hang || t.moiTruong || t.buoc);
+export const coLoc = (t: Partial<ThamSoLoc>) => Boolean(t.nhom || t.hang || t.moiTruong || t.buoc);
 
-/** Chuỗi truy vấn chuẩn (thứ tự cố định, bỏ ô trống) — dùng cho liên kết phân trang và "bỏ một bộ lọc". */
+/** Chuỗi truy vấn chuẩn (thứ tự cố định, bỏ ô trống, bỏ trang 1) — một URL cho một trạng thái lọc. */
 export function chuoiLoc(t: Partial<ThamSoLoc>): string {
   const p = new URLSearchParams();
   if (t.nhom) p.set("nhom", t.nhom);
@@ -61,26 +71,36 @@ export function chuoiLoc(t: Partial<ThamSoLoc>): string {
 type Ref = number | string | { id: number | string } | null | undefined;
 const id = (x: Ref): number | null => (x === null || x === undefined ? null : Number(typeof x === "object" ? x.id : x));
 
+/** Một sản phẩm ở dạng gọn cho bộ lọc. `buoc`, `moiTruong`: từ thông số đã đối chiếu (suyThuocTinh). */
 export type SpLoc = {
   id: number;
   ten: string;
   nhomChinh?: Ref;
   nhom?: Ref[] | null;
   thuongHieu?: Ref;
-  boLoc?: { trongNhaNgoaiTroi?: "trong-nha" | "ngoai-troi" | "ca-hai" | null; buocDiemAnh?: number | null } | null;
+  buoc?: number[] | null;
+  moiTruong?: "trong-nha" | "ngoai-troi" | "ca-hai" | null;
 };
 
-/** Sản phẩm thuộc nhóm loại thiết bị `ids` (cây con) theo đúng quy tắc của trang nhóm: nhomChinh, chưa có thì theo nhom. */
-export function thuocNhom(sp: SpLoc, ids: Set<number>): boolean {
-  const chinh = id(sp.nhomChinh);
-  if (chinh !== null) return ids.has(chinh);
-  return (sp.nhom ?? []).some((x) => {
+/** Hãng trong ô Hãng. `ids`: các bản ghi thương hiệu gộp chung (cùng tên khi so không phân biệt hoa thường, dấu cách). */
+export type HangLoc = { ids: number[]; ten: string };
+
+/** Ngữ cảnh: cây nhóm, hãng theo slug (đúng thứ tự hiện), phạm vi (id nhóm đang xem; null = /san-pham/). */
+export type NguCanh = { cay: CayNhom; hangTheoSlug: Map<string, HangLoc>; phamVi: number | null };
+
+/** Sản phẩm thuộc nhóm `nid` theo đúng quy tắc trang nhóm (dieuKienSanPham): loại thiết bị theo nhomChinh, còn lại theo nhom. */
+export function thuocNhom(sp: SpLoc, cay: CayNhom, nid: number): boolean {
+  const ids = new Set(cay.conChau(nid));
+  const trongNhom = (sp.nhom ?? []).some((x) => {
     const n = id(x);
     return n !== null && ids.has(n);
   });
+  if (cay.chuoiCha(nid)[0]?.loaiNhom !== "loai-thiet-bi") return trongNhom;
+  const chinh = id(sp.nhomChinh);
+  return chinh !== null ? ids.has(chinh) : trongNhom;
 }
 
-export const hopMoiTruong = (sp: SpLoc, mt: MoiTruong) => sp.boLoc?.trongNhaNgoaiTroi === mt || sp.boLoc?.trongNhaNgoaiTroi === "ca-hai";
+export const hopMoiTruong = (sp: SpLoc, mt: MoiTruong) => sp.moiTruong === mt || sp.moiTruong === "ca-hai";
 
 export function trongKhoang(b: number | null | undefined, giaTri: string): boolean {
   const k = KHOANG_BUOC.find((x) => x.giaTri === giaTri);
@@ -90,45 +110,224 @@ export function trongKhoang(b: number | null | undefined, giaTri: string): boole
   return tren && duoi;
 }
 
-export type NguCanh = { cay: CayNhom; hangTheoSlug: Map<string, { id: number; ten: string }> };
+/** Model nhiều bước điểm ảnh (cabin nhiều phiên bản) khớp khoảng nếu MỘT bước của nó nằm trong khoảng. */
+export const coBuocTrong = (sp: SpLoc, giaTri: string) => (sp.buoc ?? []).some((b) => trongKhoang(b, giaTri));
 
-/** Áp các bộ lọc, trừ bộ lọc `bo` (để đếm lựa chọn của chính bộ lọc đó). */
-export function apLoc(ds: SpLoc[], t: ThamSoLoc, nc: NguCanh, bo?: keyof ThamSoLoc): SpLoc[] {
-  // Như dieuKienSanPham: xét loại của NHÓM GỐC (nhóm con loại "dòng", "hãng" dưới gốc loại thiết bị vẫn lọc theo nhomChinh).
-  const nhomId = t.nhom ? [...nc.cay.theoId.values()].find((n) => n.slug === t.nhom && nc.cay.chuoiCha(n.id)[0]?.loaiNhom === "loai-thiet-bi")?.id : undefined;
-  const ids = nhomId !== undefined ? new Set(nc.cay.conChau(nhomId)) : null;
-  const hangId = t.hang ? (nc.hangTheoSlug.get(t.hang)?.id ?? -1) : null;
+const khongKhac = (n: NutNhom | undefined): n is NutNhom => Boolean(n && n.loaiNhom !== "khac");
+
+/**
+ * Nhóm hợp lệ cho giá trị `nhom` trong phạm vi. /san-pham/: nhóm gốc loại thiết bị hoặc con trực tiếp của nó;
+ * trang nhóm: con trực tiếp của nhóm đang xem. Ngoài phạm vi → undefined (coi như không lọc).
+ */
+export function timNhom(nc: NguCanh, slug: string | null): NutNhom | undefined {
+  if (!slug) return undefined;
+  const n = [...nc.cay.theoId.values()].find((x) => x.slug === slug);
+  if (!khongKhac(n)) return undefined;
+  if (nc.phamVi !== null) return n.cha === nc.phamVi ? n : undefined;
+  if (n.cha === null) return n.loaiNhom === "loai-thiet-bi" ? n : undefined;
+  const cha = nc.cay.theoId.get(n.cha);
+  return cha && cha.cha === null && cha.loaiNhom === "loai-thiet-bi" ? n : undefined;
+}
+
+/** Sản phẩm trong phạm vi (trang nhóm: của nhóm; /san-pham/: tất cả). */
+export const trongPhamVi = (ds: SpLoc[], nc: NguCanh) => (nc.phamVi === null ? ds : ds.filter((sp) => thuocNhom(sp, nc.cay, nc.phamVi!)));
+
+/** Áp các điều kiện (trừ ô `bo`) lên tập đã trong phạm vi. Giá trị không có trong ngữ cảnh → không khớp sản phẩm nào. */
+export function apLoc(ds: SpLoc[], t: Partial<ThamSoLoc>, nc: NguCanh, bo?: KhoaLoc): SpLoc[] {
+  const nhom = bo !== "nhom" && t.nhom ? (timNhom(nc, t.nhom)?.id ?? -1) : null;
+  const hang = bo !== "hang" && t.hang ? new Set(nc.hangTheoSlug.get(t.hang)?.ids ?? []) : null;
   return ds.filter(
     (sp) =>
-      (bo === "nhom" || !t.nhom || (ids !== null && thuocNhom(sp, ids))) &&
-      (bo === "hang" || hangId === null || id(sp.thuongHieu) === hangId) &&
+      (nhom === null || (nhom >= 0 && thuocNhom(sp, nc.cay, nhom))) &&
+      (hang === null || hang.has(id(sp.thuongHieu) ?? -1)) &&
       (bo === "moiTruong" || !t.moiTruong || hopMoiTruong(sp, t.moiTruong)) &&
-      (bo === "buoc" || !t.buoc || trongKhoang(sp.boLoc?.buocDiemAnh, t.buoc)),
+      (bo === "buoc" || !t.buoc || coBuocTrong(sp, t.buoc)),
   );
 }
 
-export type LuaChon = { giaTri: string; nhan: string; so: number };
+/** `boBot`: chọn nó sẽ bỏ bớt điều kiện khác (ô Nhóm, Loại — đổi nhóm luôn được, `so` là số kết quả SAU khi bỏ). */
+export type LuaChon = { giaTri: string; nhan: string; so: number; boBot?: true };
 
-/** Số lượng từng lựa chọn của mỗi bộ lọc, tính theo các bộ lọc khác đang bật. */
-export function demLuaChon(ds: SpLoc[], t: ThamSoLoc, nc: NguCanh): { nhom: LuaChon[]; hang: LuaChon[]; moiTruong: LuaChon[]; buoc: LuaChon[] } {
-  const choNhom = apLoc(ds, t, nc, "nhom");
-  const choHang = apLoc(ds, t, nc, "hang");
-  const choMt = apLoc(ds, t, nc, "moiTruong");
-  const choBuoc = apLoc(ds, t, nc, "buoc");
-  // Nhóm: nhóm lớn loại thiết bị và các nhóm con trực tiếp, theo thứ tự sườn; tên con có tiền tố nhóm lớn để đọc được trong ô chọn.
-  const nhom: LuaChon[] = [];
-  for (const lon of nc.cay.con(null).filter((n) => n.loaiNhom === "loai-thiet-bi")) {
-    const dem = (nid: number) => {
-      const ids = new Set(nc.cay.conChau(nid));
-      return choNhom.filter((sp) => thuocNhom(sp, ids)).length;
-    };
-    nhom.push({ giaTri: lon.slug, nhan: lon.ten, so: dem(lon.id) });
-    for (const c of nc.cay.con(lon.id).filter((x) => x.loaiNhom !== "khac")) nhom.push({ giaTri: c.slug, nhan: `${lon.ten} › ${c.ten}`, so: dem(c.id) });
+/** Một ô lọc như giao diện cần. `ten`: tham số URL; `rong`: giá trị khi chọn "Tất cả" (ô Loại ở /san-pham/ → nhóm lớn). */
+export type TruongLoc = {
+  khoa: "nhom" | "loai" | "hang" | "moiTruong" | "buoc";
+  ten: KhoaLoc;
+  nhan: string;
+  tatCa: string;
+  giaTri: string | null;
+  rong: string | null;
+  ds: LuaChon[];
+  /** Ô thuộc tính thông số: "41/96 sản phẩm có dữ liệu" trên tập đếm của ô. */
+  phu?: string;
+};
+
+export type ChipLoc = { khoa: string; nhan: string; t: ThamSoLoc };
+
+export type KetQuaLoc = {
+  /** Tham số đã làm sạch (bỏ giá trị lạ và điều kiện không còn khớp). */
+  t: ThamSoLoc;
+  /** Nhãn các điều kiện bị bỏ tự động vì không còn sản phẩm. */
+  boDi: string[];
+  /** Sản phẩm thỏa mọi điều kiện (chưa sắp xếp, chưa phân trang). */
+  kq: SpLoc[];
+  /** Tổng sản phẩm trong phạm vi. */
+  tong: number;
+  /** Các ô nên hiện, theo thứ tự. */
+  truong: TruongLoc[];
+  /** Điều kiện đang bật, mỗi cái kèm trạng thái khi bỏ riêng nó. */
+  chip: ChipLoc[];
+};
+
+const nhanKhoang = (g: string) => KHOANG_BUOC.find((k) => k.giaTri === g)?.nhan ?? g;
+const nhanMt = (g: string) => MOI_TRUONG.find((k) => k.giaTri === g)?.nhan ?? g;
+
+/** Làm sạch tham số: giá trị lạ → bỏ im lặng; hợp lệ mà không còn sản phẩm khi ghép các điều kiện ưu tiên hơn → bỏ, báo. */
+export function lamSach(ds: SpLoc[], t0: ThamSoLoc, nc: NguCanh): { t: ThamSoLoc; boDi: string[] } {
+  const t: ThamSoLoc = { nhom: null, hang: null, moiTruong: null, buoc: null, trang: t0.trang };
+  const boDi: string[] = [];
+  const nhanCua: Record<KhoaLoc, (g: string) => string | null> = {
+    nhom: (g) => timNhom(nc, g)?.ten ?? null,
+    hang: (g) => nc.hangTheoSlug.get(g)?.ten ?? null,
+    moiTruong: (g) => nhanMt(g),
+    buoc: (g) => `bước ${nhanKhoang(g).toLocaleLowerCase("vi")}`,
+  };
+  for (const k of THAM_SO_LOC) {
+    const g = t0[k];
+    if (!g) continue;
+    const nhan = nhanCua[k](g);
+    if (nhan === null) continue;
+    if (apLoc(ds, { ...t, [k]: g }, nc).length) Object.assign(t, { [k]: g });
+    else boDi.push(nhan);
   }
-  const hang = [...nc.hangTheoSlug.entries()]
-    // Giữ thứ tự của hangTheoSlug (trang đọc hãng theo thuTu: NovaStar, PixelHue, BOE… trước — sếp 21/11).
-    .map(([slug, h]) => ({ giaTri: slug, nhan: h.ten, so: choHang.filter((sp) => id(sp.thuongHieu) === h.id).length }));
-  const moiTruong = MOI_TRUONG.map((m) => ({ giaTri: m.giaTri, nhan: m.nhan, so: choMt.filter((sp) => hopMoiTruong(sp, m.giaTri)).length }));
-  const buoc = KHOANG_BUOC.map((k) => ({ giaTri: k.giaTri, nhan: k.nhan, so: choBuoc.filter((sp) => trongKhoang(sp.boLoc?.buocDiemAnh, k.giaTri)).length }));
-  return { nhom, hang, moiTruong, buoc };
+  if (boDi.length) t.trang = 1;
+  return { t, boDi };
+}
+
+type TruongTam = TruongLoc & { tap: number };
+
+/** Ô hữu ích: đang chọn; hoặc chia tập đếm thành ≥ 2 phần; nhóm/hãng: một lựa chọn vẫn hữu ích nếu nó loại bớt sản phẩm. */
+function huuIch(f: TruongTam): boolean {
+  if (f.khoa === "nhom" || f.giaTri) return true;
+  const co = f.ds.filter((x) => x.so > 0);
+  // Thông số: một lựa chọn duy nhất chỉ tách "có dữ liệu" khỏi "chưa có" — dễ hiểu sai thành "chỉ có chừng ấy model".
+  if (f.khoa === "moiTruong" || f.khoa === "buoc") return co.length >= 2;
+  return co.length >= 2 || (co.length === 1 && co[0].so < f.tap);
+}
+
+/** Tính toàn bộ bộ lọc cho một lần dựng trang: làm sạch tham số, kết quả, các ô kèm số đếm, chip. */
+export function tinhBoLoc(tatCa: SpLoc[], t0: ThamSoLoc, nc: NguCanh): KetQuaLoc {
+  const ds = trongPhamVi(tatCa, nc);
+  const { t, boDi } = lamSach(ds, t0, nc);
+  const kq = apLoc(ds, t, nc);
+  const nhomChon = timNhom(nc, t.nhom);
+  const truong: TruongTam[] = [];
+
+  const choNhom = apLoc(ds, t, nc, "nhom");
+  // Ô Nhóm, Loại: nhóm không còn sản phẩm với các điều kiện khác vẫn chọn được (đổi nhóm là việc chính) — số hiện là số kết
+  // quả sau khi làm sạch, kèm cờ "bỏ bớt điều kiện". Nhóm rỗng hẳn vẫn bị ẩn.
+  const luaChonNhom = (n: NutNhom): LuaChon => {
+    const so = choNhom.filter((sp) => thuocNhom(sp, nc.cay, n.id)).length;
+    if (so || !coLoc({ ...t, nhom: null })) return { giaTri: n.slug, nhan: n.ten, so };
+    const sau = apLoc(ds, lamSach(ds, { ...t, nhom: n.slug }, nc).t, nc).length;
+    return sau ? { giaTri: n.slug, nhan: n.ten, so: sau, boBot: true } : { giaTri: n.slug, nhan: n.ten, so: 0 };
+  };
+  const dem = (n: NutNhom) => choNhom.filter((sp) => thuocNhom(sp, nc.cay, n.id)).length;
+  // Nhóm lớn đang chọn (ở /san-pham/) hoặc nhóm đang xem: cha của ô Loại.
+  const lon = nc.phamVi === null ? (nhomChon ? (nhomChon.cha === null ? nhomChon : nc.cay.theoId.get(nhomChon.cha)) : undefined) : nc.cay.theoId.get(nc.phamVi);
+  if (nc.phamVi === null) {
+    const ds1 = nc.cay
+      .con(null)
+      .filter((n) => n.loaiNhom === "loai-thiet-bi")
+      .map(luaChonNhom);
+    truong.push({ khoa: "nhom", ten: "nhom", nhan: "Nhóm thiết bị", tatCa: "Tất cả nhóm", giaTri: lon?.slug ?? null, rong: null, ds: ds1, tap: choNhom.length });
+  }
+  if (lon) {
+    const ds2 = nc.cay
+      .con(lon.id)
+      .filter(khongKhac)
+      .map(luaChonNhom);
+    truong.push({
+      khoa: "loai",
+      ten: "nhom",
+      nhan: "Loại",
+      tatCa: "Tất cả loại",
+      giaTri: nhomChon && nhomChon.cha === lon.id ? nhomChon.slug : null,
+      rong: nc.phamVi === null ? lon.slug : null,
+      ds: ds2,
+      tap: nc.phamVi === null ? dem(lon) : choNhom.length,
+    });
+  }
+  const choHang = apLoc(ds, t, nc, "hang");
+  truong.push({
+    khoa: "hang",
+    ten: "hang",
+    nhan: "Hãng",
+    tatCa: "Tất cả hãng",
+    giaTri: t.hang,
+    rong: null,
+    ds: [...nc.hangTheoSlug.entries()].map(([slug, h]) => {
+      const ids = new Set(h.ids);
+      return { giaTri: slug, nhan: h.ten, so: choHang.filter((sp) => ids.has(id(sp.thuongHieu) ?? -1)).length };
+    }),
+    tap: choHang.length,
+  });
+  // Thuộc tính thông số: chỉ khi đã khoanh vào một nhóm (trang nhóm, hoặc đã chọn nhóm ở /san-pham/).
+  if (lon) {
+    const choMt = apLoc(ds, t, nc, "moiTruong");
+    truong.push({
+      khoa: "moiTruong",
+      ten: "moiTruong",
+      nhan: "Trong nhà / ngoài trời",
+      tatCa: "Tất cả",
+      giaTri: t.moiTruong,
+      rong: null,
+      ds: MOI_TRUONG.map((m) => ({ giaTri: m.giaTri, nhan: m.nhan, so: choMt.filter((sp) => hopMoiTruong(sp, m.giaTri)).length })),
+      phu: `${choMt.filter((sp) => sp.moiTruong).length}/${choMt.length} sản phẩm có dữ liệu`,
+      tap: choMt.length,
+    });
+    const choBuoc = apLoc(ds, t, nc, "buoc");
+    truong.push({
+      khoa: "buoc",
+      ten: "buoc",
+      nhan: "Bước điểm ảnh",
+      tatCa: "Mọi bước điểm ảnh",
+      giaTri: t.buoc,
+      rong: null,
+      ds: KHOANG_BUOC.map((k) => ({ giaTri: k.giaTri, nhan: k.nhan, so: choBuoc.filter((sp) => coBuocTrong(sp, k.giaTri)).length })),
+      phu: `${choBuoc.filter((sp) => sp.buoc?.length).length}/${choBuoc.length} sản phẩm có dữ liệu`,
+      tap: choBuoc.length,
+    });
+  }
+  const hien: TruongLoc[] = truong
+    .map((f) => ({ ...f, ds: f.ds.filter((x) => x.so > 0 || x.giaTri === f.giaTri) }))
+    .filter(huuIch)
+    .map((f) => ({ khoa: f.khoa, ten: f.ten, nhan: f.nhan, tatCa: f.tatCa, giaTri: f.giaTri, rong: f.rong, ds: f.ds, ...(f.phu ? { phu: f.phu } : {}) }));
+
+  const chip: ChipLoc[] = [];
+  const goc = { ...t, trang: 1 };
+  if (nhomChon) {
+    if (nc.phamVi === null && nhomChon.cha !== null && lon) {
+      chip.push({ khoa: "nhom", nhan: lon.ten, t: { ...goc, nhom: null } });
+      chip.push({ khoa: "loai", nhan: nhomChon.ten, t: { ...goc, nhom: lon.slug } });
+    } else chip.push({ khoa: nc.phamVi === null ? "nhom" : "loai", nhan: nhomChon.ten, t: { ...goc, nhom: null } });
+  }
+  if (t.hang) chip.push({ khoa: "hang", nhan: nc.hangTheoSlug.get(t.hang)!.ten, t: { ...goc, hang: null } });
+  if (t.moiTruong) chip.push({ khoa: "moiTruong", nhan: nhanMt(t.moiTruong), t: { ...goc, moiTruong: null } });
+  if (t.buoc) chip.push({ khoa: "buoc", nhan: `Bước ${nhanKhoang(t.buoc).toLocaleLowerCase("vi")}`, t: { ...goc, buoc: null } });
+
+  return { t, boDi, kq, tong: ds.length, truong: hien, chip };
+}
+
+/** Trạng thái mới khi đổi một ô (về trang 1). Ô Nhóm thiết bị đổi thì Loại cũ tự rơi (cùng tham số `nhom`). */
+export function doiTruong(t: ThamSoLoc, f: Pick<TruongLoc, "ten" | "rong">, giaTri: string): ThamSoLoc {
+  return { ...t, [f.ten]: giaTri || f.rong, trang: 1 };
+}
+
+/** Thứ tự kết quả: hãng theo thứ tự ô Hãng (hãng chính trước — sếp 21/11), nhóm theo sườn, rồi tên. */
+export function sapXep(ds: SpLoc[], nc: NguCanh): SpLoc[] {
+  const thuHang = new Map<number, number>();
+  [...nc.hangTheoSlug.values()].forEach((h, i) => h.ids.forEach((x) => thuHang.set(x, i)));
+  const th = (x: SpLoc) => thuHang.get(id(x.thuongHieu) ?? -1) ?? thuHang.size;
+  const tn = (x: SpLoc) => nc.cay.theoId.get(id(x.nhomChinh) ?? -1)?.thuTu ?? 1000;
+  return [...ds].sort((a, b) => th(a) - th(b) || tn(a) - tn(b) || a.ten.localeCompare(b.ten, "vi") || a.id - b.id);
 }

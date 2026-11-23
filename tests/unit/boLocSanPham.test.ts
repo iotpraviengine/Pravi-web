@@ -1,22 +1,28 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { apLoc, chuoiLoc, coLoc, demLuaChon, docThamSo, trongKhoang, type NguCanh, type SpLoc } from "../../src/lib/boLocSanPham";
+import { apLoc, chuoiLoc, coLoc, doiTruong, docThamSo, sapXep, tinhBoLoc, trongKhoang, type NguCanh, type SpLoc, type ThamSoLoc } from "../../src/lib/boLocSanPham";
 import type { CayNhom, NutNhom } from "../../src/lib/cayNhom";
 
 vi.mock("@payload-config", () => ({ default: {} }));
 vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
 const { chuanHoaTim, diemTong } = await import("../../src/lib/timKiem");
 
-/** Cây nhóm nhỏ: Màn hình LED (1) › LED ngoài trời (2), LED trong nhà (3); Đèn (4); Giải pháp phòng họp (9, ứng dụng). */
+/**
+ * Cây nhóm nhỏ: Màn hình LED (1) › LED ngoài trời (2), LED trong nhà (3), Dòng COB (5, loại "dòng"); Đèn sân khấu (4) › Đèn
+ * beam (6); Phòng họp (9, ứng dụng); Novastar (10, nhóm hãng) › H-Series (11, dòng); Sản phẩm khác (12, khác).
+ */
 function cay(): CayNhom {
   const ds: NutNhom[] = [
     { id: 1, ten: "Màn hình LED", slug: "man-hinh-led", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 1 },
     { id: 2, ten: "Màn hình LED ngoài trời", slug: "man-hinh-led-ngoai-troi", cha: 1, loaiNhom: "loai-thiet-bi", thuTu: 1 },
     { id: 3, ten: "Màn hình LED trong nhà", slug: "man-hinh-led-trong-nha", cha: 1, loaiNhom: "loai-thiet-bi", thuTu: 2 },
-    { id: 4, ten: "Đèn sân khấu", slug: "den-san-khau", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 2 },
-    { id: 9, ten: "Phòng họp", slug: "man-hinh-led-phong-hop", cha: null, loaiNhom: "ung-dung", thuTu: 1 },
-    // Nhóm con loại "dòng" dưới gốc loại thiết bị (P7-01): lọc theo gốc, như dieuKienSanPham.
     { id: 5, ten: "Dòng COB", slug: "dong-cob", cha: 1, loaiNhom: "dong", thuTu: 3 },
+    { id: 4, ten: "Đèn sân khấu", slug: "den-san-khau", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 2 },
+    { id: 6, ten: "Đèn beam", slug: "den-beam", cha: 4, loaiNhom: "loai-thiet-bi", thuTu: 1 },
+    { id: 9, ten: "Phòng họp", slug: "man-hinh-led-phong-hop", cha: null, loaiNhom: "ung-dung", thuTu: 1 },
+    { id: 10, ten: "Novastar", slug: "novastar", cha: null, loaiNhom: "hang", thuTu: 1 },
+    { id: 11, ten: "H-Series", slug: "h-series", cha: 10, loaiNhom: "dong", thuTu: 1 },
+    { id: 12, ten: "Sản phẩm khác", slug: "san-pham-khac", cha: null, loaiNhom: "khac", thuTu: 9 },
   ];
   const theoId = new Map(ds.map((n) => [n.id, n]));
   const con = (id: number | null) => ds.filter((n) => n.cha === id).sort((a, b) => a.thuTu - b.thuTu);
@@ -33,24 +39,40 @@ function cay(): CayNhom {
   return { theoId, con, conChau, chuoiCha };
 }
 
-const nc: NguCanh = { cay: cay(), hangTheoSlug: new Map([["novastar", { id: 100, ten: "Novastar" }], ["boe", { id: 200, ten: "BOE" }]]) };
+// Hãng 100 và 101 là hai bản ghi cùng tên khác cách viết ("Novastar", "NovaStar") — đã gộp thành một lựa chọn.
+const hang = new Map([
+  ["novastar", { ids: [100, 101], ten: "Novastar" }],
+  ["boe", { ids: [200], ten: "BOE" }],
+  ["yellow-river", { ids: [300], ten: "Yellow River" }],
+]);
+const nc: NguCanh = { cay: cay(), hangTheoSlug: hang, phamVi: null };
+const ncNhom = (phamVi: number): NguCanh => ({ ...nc, phamVi });
 const ds: SpLoc[] = [
-  { id: 1, ten: "LED P4 ngoài trời", nhomChinh: 2, thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: "ngoai-troi", buocDiemAnh: 4 } },
-  { id: 2, ten: "LED P2.5 trong nhà", nhomChinh: 3, thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: "trong-nha", buocDiemAnh: 2.5 } },
-  { id: 3, ten: "LED P6 hai môi trường", nhomChinh: 2, thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: "ca-hai", buocDiemAnh: 6 } },
-  { id: 4, ten: "LED P10 ngoài trời", nhomChinh: 2, thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: "ngoai-troi", buocDiemAnh: 10 } },
-  { id: 5, ten: "Cabin chưa đối chiếu", nhomChinh: 2, thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: null, buocDiemAnh: null } },
-  { id: 6, ten: "Đèn beam", nhomChinh: 4, thuongHieu: 100, boLoc: null },
+  { id: 1, ten: "LED P4 ngoài trời", nhomChinh: 2, thuongHieu: 200, moiTruong: "ngoai-troi", buoc: [4] },
+  { id: 2, ten: "LED P2.5 trong nhà", nhomChinh: 3, thuongHieu: 200, moiTruong: "trong-nha", buoc: [2.5] },
+  { id: 3, ten: "LED P6 hai môi trường", nhomChinh: 2, thuongHieu: 200, moiTruong: "ca-hai", buoc: [6] },
+  { id: 4, ten: "LED P10 ngoài trời", nhomChinh: 2, thuongHieu: 100, moiTruong: "ngoai-troi", buoc: [10] },
+  { id: 5, ten: "Cabin chưa đối chiếu", nhomChinh: 2, thuongHieu: 200, moiTruong: null, buoc: [] },
+  { id: 6, ten: "Đèn beam", nhomChinh: 6, thuongHieu: 300 },
   // Chưa có nhóm chính: thuộc nhóm theo `nhom` (quy tắc trang nhóm); nhóm ứng dụng không làm nó thuộc "Màn hình LED".
-  { id: 7, ten: "LED cũ", nhom: [3, 9], thuongHieu: 200, boLoc: { trongNhaNgoaiTroi: "trong-nha", buocDiemAnh: 3 } },
-  { id: 8, ten: "Cabin COB P1.25", nhomChinh: 5, thuongHieu: 200, boLoc: null },
+  { id: 7, ten: "LED cũ", nhom: [3, 9], thuongHieu: 101, moiTruong: "trong-nha", buoc: [3] },
+  // Cabin nhiều phiên bản: 1,25 / 1,5 / 2,6 mm.
+  { id: 8, ten: "Cabin COB nhiều bước", nhomChinh: 5, thuongHieu: 200, buoc: [1.25, 1.5, 2.6] },
+  { id: 9, ten: "Bộ xử lý H5", nhomChinh: 4, nhom: [10, 11], thuongHieu: 100 },
 ];
+const T = (x: Partial<ThamSoLoc> = {}): ThamSoLoc => ({ nhom: null, hang: null, moiTruong: null, buoc: null, trang: 1, ...x });
+const ids = (xs: SpLoc[]) => xs.map((x) => x.id).sort((a, b) => a - b);
+const o = (r: ReturnType<typeof tinhBoLoc>, khoa: string) => r.truong.find((f) => f.khoa === khoa);
 
 describe("T079 đọc tham số lọc", () => {
   it("giá trị hợp lệ được nhận, giá trị lạ bị bỏ qua", () => {
-    expect(docThamSo({ nhom: "man-hinh-led", hang: "boe", moiTruong: "ngoai-troi", buoc: "3-6", trang: "2" })).toEqual({ nhom: "man-hinh-led", hang: "boe", moiTruong: "ngoai-troi", buoc: "3-6", trang: 2 });
-    expect(docThamSo({ nhom: "<script>", moiTruong: "tren-troi", buoc: "1-100", trang: "-3" })).toEqual({ nhom: null, hang: null, moiTruong: null, buoc: null, trang: 1 });
+    expect(docThamSo({ nhom: "man-hinh-led", hang: "boe", moiTruong: "ngoai-troi", buoc: "3-6", trang: "2" })).toEqual(T({ nhom: "man-hinh-led", hang: "boe", moiTruong: "ngoai-troi", buoc: "3-6", trang: 2 }));
+    expect(docThamSo({ nhom: "<script>", moiTruong: "tren-troi", buoc: "1-100", trang: "-3" })).toEqual(T());
     expect(coLoc(docThamSo({}))).toBe(false);
+  });
+  it("form GET không JavaScript gửi hai ô nhom: Loại (giá trị không rỗng cuối) thắng", () => {
+    expect(docThamSo({ nhom: ["man-hinh-led", "man-hinh-led-trong-nha"] }).nhom).toBe("man-hinh-led-trong-nha");
+    expect(docThamSo({ nhom: ["man-hinh-led", ""] }).nhom).toBe("man-hinh-led");
   });
   it("chuỗi truy vấn có thứ tự cố định, bỏ ô trống và trang 1", () => {
     expect(chuoiLoc({ buoc: "3-6", nhom: "man-hinh-led", trang: 1 })).toBe("?nhom=man-hinh-led&buoc=3-6");
@@ -63,38 +85,132 @@ describe("T079 đọc tham số lọc", () => {
   });
 });
 
-describe("T079 lọc: quickstart 8 — Màn hình LED + ngoài trời + 3–6 mm", () => {
-  it("chỉ sản phẩm thỏa cả ba điều kiện (ca-hai tính là ngoài trời; chưa đối chiếu không lọt)", () => {
-    const kq = apLoc(ds, docThamSo({ nhom: "man-hinh-led", moiTruong: "ngoai-troi", buoc: "3-6" }), nc).map((x) => x.id);
-    expect(kq.sort()).toEqual([1, 3]);
+describe("T079 lọc: AND giữa các ô, toàn bộ dữ liệu", () => {
+  it("quickstart 8: Màn hình LED + ngoài trời + 3–6 mm (ca-hai tính là ngoài trời; chưa đối chiếu không lọt)", () => {
+    expect(ids(apLoc(ds, T({ nhom: "man-hinh-led", moiTruong: "ngoai-troi", buoc: "3-6" }), nc))).toEqual([1, 3]);
   });
-  it("nhóm lớn gồm nhóm con; sản phẩm chưa có nhóm chính theo trường nhóm", () => {
-    expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led" }), nc).map((x) => x.id).sort()).toEqual([1, 2, 3, 4, 5, 7, 8]);
-    expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led-trong-nha" }), nc).map((x) => x.id).sort()).toEqual([2, 7]);
+  it("nhóm lớn gồm nhóm con (kể cả loại 'dòng' — P7-01); sản phẩm chưa có nhóm chính theo trường nhóm", () => {
+    expect(ids(apLoc(ds, T({ nhom: "man-hinh-led" }), nc))).toEqual([1, 2, 3, 4, 5, 7, 8]);
+    expect(ids(apLoc(ds, T({ nhom: "man-hinh-led-trong-nha" }), nc))).toEqual([2, 7]);
   });
-  it("lọc theo hãng; hãng không tồn tại → không có kết quả (không bỏ qua điều kiện)", () => {
-    expect(apLoc(ds, docThamSo({ hang: "novastar" }), nc).map((x) => x.id)).toEqual([6]);
-    expect(apLoc(ds, docThamSo({ hang: "khong-co" }), nc)).toEqual([]);
+  it("hãng gộp các bản ghi trùng tên; hãng lạ → không có kết quả (không bỏ qua điều kiện)", () => {
+    expect(ids(apLoc(ds, T({ hang: "novastar" }), nc))).toEqual([4, 7, 9]);
+    expect(apLoc(ds, T({ hang: "khong-co" }), nc)).toEqual([]);
   });
-  it("P7-01: nhóm con loại 'dòng' dưới gốc loại thiết bị lọc được, số đếm khớp kết quả", () => {
-    expect(apLoc(ds, docThamSo({ nhom: "dong-cob" }), nc).map((x) => x.id)).toEqual([8]);
-    expect(demLuaChon(ds, docThamSo({}), nc).nhom.find((n) => n.giaTri === "dong-cob")?.so).toBe(1);
+  it("model nhiều bước điểm ảnh khớp mọi khoảng chứa một bước của nó", () => {
+    expect(ids(apLoc(ds, T({ buoc: "duoi-2" }), nc))).toEqual([8]);
+    expect(ids(apLoc(ds, T({ buoc: "2-3" }), nc))).toEqual([2, 8]);
   });
-  it("nhóm ứng dụng không dùng làm bộ lọc nhóm thiết bị (giải pháp nằm ở /giai-phap/)", () => {
-    expect(apLoc(ds, docThamSo({ nhom: "man-hinh-led-phong-hop" }), nc)).toEqual([]);
+  it("nhóm ứng dụng, nhóm hãng, nhóm 'khác' không phải giá trị của ô Nhóm thiết bị ở /san-pham/", () => {
+    for (const nhom of ["man-hinh-led-phong-hop", "novastar", "san-pham-khac"]) expect(tinhBoLoc(ds, T({ nhom }), nc).t.nhom, nhom).toBeNull();
   });
 });
 
-describe("T079 số đếm từng lựa chọn khớp với kết quả khi chọn nó", () => {
-  it("mỗi lựa chọn: số đếm = số kết quả khi bật thêm lựa chọn đó", () => {
-    const t = docThamSo({ nhom: "man-hinh-led" });
-    const lc = demLuaChon(ds, t, nc);
-    for (const m of lc.moiTruong) expect(m.so, m.giaTri).toBe(apLoc(ds, { ...t, moiTruong: m.giaTri as "trong-nha" | "ngoai-troi" }, nc).length);
-    for (const b of lc.buoc) expect(b.so, b.giaTri).toBe(apLoc(ds, { ...t, buoc: b.giaTri }, nc).length);
-    for (const h of lc.hang) expect(h.so, h.giaTri).toBe(apLoc(ds, { ...t, hang: h.giaTri }, nc).length);
-    // Đếm nhóm bỏ qua chính bộ lọc nhóm: đổi sang nhóm khác vẫn thấy số của nó.
-    expect(lc.nhom.find((n) => n.giaTri === "den-san-khau")?.so).toBe(1);
-    expect(lc.nhom.find((n) => n.giaTri === "man-hinh-led-trong-nha")?.nhan).toBe("Màn hình LED › Màn hình LED trong nhà");
+describe("T079 số đếm faceted: lựa chọn của ô X đếm với mọi điều kiện trừ X", () => {
+  const kiem = (t: ThamSoLoc, n: NguCanh) => {
+    const r = tinhBoLoc(ds, t, n);
+    for (const f of r.truong)
+      for (const x of f.ds) {
+        const chon = doiTruong(r.t, f, x.giaTri);
+        expect(x.so, `${f.khoa}=${x.giaTri}`).toBe(tinhBoLoc(ds, chon, n).kq.length);
+      }
+  };
+  it("mỗi lựa chọn: số đếm = số kết quả khi chọn nó (nhiều tổ hợp, /san-pham/ và trang nhóm)", () => {
+    for (const t of [T(), T({ nhom: "man-hinh-led" }), T({ nhom: "man-hinh-led", hang: "boe" }), T({ nhom: "man-hinh-led-ngoai-troi", moiTruong: "ngoai-troi" }), T({ hang: "novastar" })]) kiem(t, nc);
+    kiem(T(), ncNhom(1));
+    kiem(T({ hang: "boe", buoc: "3-6" }), ncNhom(1));
+    kiem(T(), ncNhom(10));
+  });
+  it("chỉ hiện lựa chọn có sản phẩm, kèm số", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "den-san-khau" }), nc);
+    expect(o(r, "hang")?.ds.map((x) => x.giaTri)).toEqual(["novastar", "yellow-river"]);
+    for (const f of r.truong) for (const x of f.ds) expect(x.so, `${f.khoa}=${x.giaTri}`).toBeGreaterThan(0);
+  });
+});
+
+describe("T079 ô liên kết theo nhóm", () => {
+  it("/san-pham/ chưa chọn nhóm: chỉ Nhóm thiết bị và Hãng — chưa hiện thuộc tính thông số", () => {
+    const r = tinhBoLoc(ds, T(), nc);
+    expect(r.truong.map((f) => f.khoa)).toEqual(["nhom", "hang"]);
+    expect(o(r, "nhom")?.ds.map((x) => [x.giaTri, x.so])).toEqual([
+      ["man-hinh-led", 7],
+      ["den-san-khau", 2],
+    ]);
+  });
+  it("chọn nhóm: hiện Loại (nhóm con có sản phẩm), Hãng, và thuộc tính có dữ liệu trong nhóm", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "man-hinh-led" }), nc);
+    expect(r.truong.map((f) => f.khoa)).toEqual(["nhom", "loai", "hang", "moiTruong", "buoc"]);
+    expect(o(r, "loai")?.ds.map((x) => x.giaTri)).toEqual(["man-hinh-led-ngoai-troi", "man-hinh-led-trong-nha", "dong-cob"]);
+    expect(o(r, "buoc")?.phu).toBe("6/7 sản phẩm có dữ liệu");
+  });
+  it("nhóm không có dữ liệu bước điểm ảnh / môi trường: không hiện hai ô đó", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "den-san-khau" }), nc);
+    expect(r.truong.map((f) => f.khoa)).not.toContain("buoc");
+    expect(r.truong.map((f) => f.khoa)).not.toContain("moiTruong");
+  });
+  it("ô Loại ở /san-pham/: 'Tất cả loại' trả về nhóm lớn; giá trị Loại hiện đúng ô", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "man-hinh-led-trong-nha" }), nc);
+    expect(o(r, "nhom")?.giaTri).toBe("man-hinh-led");
+    const loai = o(r, "loai")!;
+    expect(loai.giaTri).toBe("man-hinh-led-trong-nha");
+    expect(doiTruong(r.t, loai, "").nhom).toBe("man-hinh-led");
+    expect(doiTruong(r.t, o(r, "nhom")!, "den-san-khau").nhom).toBe("den-san-khau");
+  });
+  it("trang nhóm: Loại là nhóm con của nhóm đang xem; nhóm ngoài phạm vi bị bỏ", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "man-hinh-led-ngoai-troi" }), ncNhom(1));
+    expect(r.tong).toBe(7);
+    expect(r.truong[0].khoa).toBe("loai");
+    expect(ids(r.kq)).toEqual([1, 3, 4, 5]);
+    expect(tinhBoLoc(ds, T({ nhom: "den-beam" }), ncNhom(1)).t.nhom).toBeNull();
+  });
+  it("trang nhóm hãng (theo trường nhom): Loại = dòng của hãng; ô Hãng ẩn vì chỉ một hãng", () => {
+    const r = tinhBoLoc(ds, T(), ncNhom(10));
+    expect(ids(r.kq)).toEqual([9]);
+    expect(r.truong.map((f) => f.khoa)).not.toContain("hang");
+  });
+});
+
+describe("T079 làm sạch: điều kiện không còn khớp bị bỏ và báo", () => {
+  it("đổi nhóm làm hãng, bước cũ không còn sản phẩm → bỏ, báo; điều kiện còn khớp giữ nguyên", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "den-san-khau", hang: "boe", buoc: "3-6" }), nc);
+    expect(r.t).toEqual(T({ nhom: "den-san-khau" }));
+    expect(r.boDi).toEqual(["BOE", "bước 3 đến 6 mm"]);
+    expect(ids(r.kq)).toEqual([6, 9]);
+  });
+  it("đang lọc hãng/bước: ô Nhóm vẫn đưa nhóm khác, số là số kết quả sau khi bỏ bớt điều kiện", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "man-hinh-led", buoc: "3-6" }), nc);
+    const den = o(r, "nhom")?.ds.find((x) => x.giaTri === "den-san-khau");
+    expect(den).toEqual({ giaTri: "den-san-khau", nhan: "Đèn sân khấu", so: 2, boBot: true });
+    expect(tinhBoLoc(ds, doiTruong(r.t, o(r, "nhom")!, "den-san-khau"), nc).kq.length).toBe(2);
+  });
+  it("tổ hợp rỗng: giữ điều kiện ưu tiên hơn (nhóm → hãng → môi trường → bước)", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "man-hinh-led", hang: "novastar", buoc: "duoi-2" }), nc);
+    expect(r.t.hang).toBe("novastar");
+    expect(r.t.buoc).toBeNull();
+    expect(r.boDi).toHaveLength(1);
+  });
+  it("giá trị lạ bị bỏ im lặng; bỏ điều kiện thì về trang 1", () => {
+    const r = tinhBoLoc(ds, T({ hang: "hang-thu-x", trang: 3 }), nc);
+    expect(r.boDi).toEqual([]);
+    expect(r.t).toEqual(T({ trang: 3 }));
+    expect(tinhBoLoc(ds, T({ nhom: "den-san-khau", hang: "boe", trang: 2 }), nc).t.trang).toBe(1);
+  });
+});
+
+describe("T079 chip và thứ tự", () => {
+  it("chip mỗi điều kiện; bỏ Loại về nhóm lớn, bỏ Nhóm bỏ cả Loại", () => {
+    const r = tinhBoLoc(ds, T({ nhom: "man-hinh-led-ngoai-troi", hang: "boe" }), nc);
+    expect(r.chip.map((c) => [c.khoa, c.nhan, chuoiLoc(c.t)])).toEqual([
+      ["nhom", "Màn hình LED", "?hang=boe"],
+      ["loai", "Màn hình LED ngoài trời", "?nhom=man-hinh-led&hang=boe"],
+      ["hang", "BOE", "?nhom=man-hinh-led-ngoai-troi"],
+    ]);
+  });
+  it("hãng theo thứ tự ô Hãng (sản phẩm chưa rõ hãng cuối), rồi nhóm, tên", () => {
+    const x = sapXep([...ds, { id: 20, ten: "A chưa rõ hãng", nhomChinh: 2, thuongHieu: 999 }], nc).map((s) => s.id);
+    // Novastar trước; trong hãng theo thứ tự nhóm chính (7 chưa có nhóm chính → sau cùng của hãng).
+    expect(x.slice(0, 3)).toEqual([4, 9, 7]);
+    expect(x.at(-1)).toBe(20);
   });
 });
 
