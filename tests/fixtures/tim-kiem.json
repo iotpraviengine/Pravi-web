@@ -7,6 +7,11 @@
     { "q": "máy khói", "tenChua": "khói" },
     { "q": "may khoi", "tenChua": "khói" },
     { "q": "P20", "slug": "pixelhue-p20" },
-    { "q": "P2.0", "tenChua": "p2.0" }
+    { "q": "P2.0", "tenChua": "p2.0" },
+    { "q": "H2", "slug": "novastar-h2" },
+    { "q": "KU20", "slug": "novastar-ku20" },
+    { "q": "CVT10", "slug": "novastar-cvt10" },
+    { "q": "vx 1000", "slug": "novastar-vx1000" },
+    { "q": "may phun khoi", "tenChua": "khói" }
   ]
 }
