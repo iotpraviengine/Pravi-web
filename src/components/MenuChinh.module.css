@@ -39,48 +39,32 @@
   white-space: nowrap;
   cursor: pointer;
   list-style: none;
-  transition-property: color, background-color, box-shadow;
+  transition-property: color;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease);
 }
 .muc::-webkit-details-marker {
   display: none;
 }
+/* 23/11: hover, mở bảng, trang đang xem chỉ đổi màu chữ (mũi tên xoay khi mở). Nền, viền, bo góc giữ như lúc thường;
+   không gạch dưới. Focus bàn phím vẫn có viền cam (bên dưới). */
 .muc:hover,
-.tha[open] > .muc {
-  background: var(--bg-alt);
-}
-.tha[open] > .muc {
+.tha[open] > .muc,
+.muc[aria-current="page"],
+.tha[data-dang] > .muc,
+.coCon:has(> .tha[open]) > .mucTen,
+.coCon:has(> .tha[data-dang]) > .mucTen {
   color: var(--accent);
 }
-/* Mục có trang riêng (23/11): tên là liên kết tới trang tổng, mũi tên sát bên mở bảng. Nền, gạch dưới "trang đang xem"
-   đặt trên cả viên (thẻ li) nên tên và mũi tên luôn là một khối thẳng hàng, không lệch nền. */
-.coCon:has(> .mucTen) {
-  border-radius: 999px;
-  transition: background-color var(--dur-fast) var(--ease);
-}
-.coCon:has(> .mucTen):hover,
-.coCon:has(> .mucTen):has(> .tha[open]) {
-  background: var(--bg-alt);
-}
-.mucTen,
-.mucTen:hover,
-.mucTen:focus-visible {
+/* Mục có trang riêng (23/11): tên là liên kết tới trang tổng, mũi tên sát bên mở bảng. */
+.mucTen {
   padding-right: 2px;
-  background: none;
   text-decoration: none;
 }
-.mucMui,
-.mucMui:hover,
-.tha[open] > .mucMui {
+.mucMui {
   justify-content: center;
   min-width: 32px;
   padding: 0 14px 0 4px;
-  background: none;
-}
-.mucTen:hover,
-.coCon:has(> .tha[open]) > .mucTen {
-  color: var(--accent);
 }
 .muc:focus-visible,
 .oHang:focus-visible,
@@ -90,17 +74,6 @@
 .lkDiDong:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-/* Trang đang xem: gạch cam dưới mục cha (MenuDong gắn data-dang), chữ cam ở liên kết con. */
-.muc[aria-current="page"]:not(.mucTen),
-.tha[data-dang] > .muc:not(.mucMui) {
-  box-shadow: inset 0 -2px 0 var(--accent);
-  border-radius: 999px 999px 0 0;
-}
-.coCon:has(> .mucTen[aria-current="page"]),
-.coCon:has(> .tha[data-dang]) {
-  box-shadow: inset 0 -2px 0 var(--accent);
-  border-radius: 999px 999px 0 0;
 }
 .mui {
   width: 12px;
