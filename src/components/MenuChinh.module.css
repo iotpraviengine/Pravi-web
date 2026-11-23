@@ -1,6 +1,7 @@
-/* Menu chính trang con (T099, FR-017) — tông tối, góc vuông, chữ Familjen như khung trang. */
+/* Menu chính trang con — thiết kế lại 23/11 đồng bộ trang danh mục /san-pham/: nền sáng, chữ đậm rõ, cam đỏ SKV chỉ cho
+   điểm nhấn và trạng thái tương tác; viền, bóng, bo góc tiết chế. Bảng xổ có bố cục riêng theo nội dung từng mục. */
 
-/* ---------- máy tính ---------- */
+/* ---------- hàng menu (máy tính) ---------- */
 .ngang {
   display: none;
   flex: 1;
@@ -18,139 +19,324 @@
 .coCon {
   position: relative;
 }
+/* Sản phẩm: bảng neo theo đầu trang (rộng bằng khung nội dung), không theo mục. */
+.coConRong {
+  position: static;
+}
 .muc {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 12px;
-  color: var(--text-2);
-  font-size: var(--step-small);
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   list-style: none;
-  border-radius: 999px;
-  transition-property: color, background-color;
+  transition-property: color, background-color, box-shadow;
   transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease);
 }
 .muc::-webkit-details-marker {
   display: none;
 }
 .muc:hover,
 .tha[open] > .muc {
-  color: var(--text);
   background: var(--bg-alt);
 }
-.muc[aria-current="page"] {
-  color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--brand);
+.tha[open] > .muc {
+  color: var(--accent);
+}
+.muc:focus-visible,
+.oHang:focus-visible,
+.lkCon:focus-visible,
+.lkCap3:focus-visible,
+.dauNhomSp:focus-visible,
+.tatCa:focus-visible,
+.lkDiDong:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Trang đang xem: gạch cam dưới mục cha (MenuDong gắn data-dang), chữ cam ở liên kết con. */
+.muc[aria-current="page"],
+.tha[data-dang] > .muc {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  border-radius: 999px 999px 0 0;
 }
 .mui {
   width: 12px;
   height: 12px;
+  flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   transition: transform var(--dur-fast) var(--ease);
 }
-.tha[open] .mui {
+.tha[open] .mui,
+.nhomDiDong[open] .mui {
   transform: rotate(180deg);
 }
+
+/* ---------- bảng xổ ---------- */
 .bang {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
+  top: calc(100% + 10px);
   z-index: 60;
-  min-width: 248px;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  background: var(--card);
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--bong-noi);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow:
+    0 24px 48px -18px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.05);
 }
+/* Cầu nối vô hình giữa mục cha và bảng: rê chuột xuống không bị hở. */
+.bang::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+.bang.bangNho {
+  left: -6px;
+  width: 280px;
+  padding: 10px;
+}
+.bang.bangGp {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 48px));
+}
+.bang.bangHang {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 48px));
+}
+.bang.bangSp {
+  top: calc(100% - 2px);
+  left: max(var(--gutter, 16px), calc((100% - var(--container, 1360px)) / 2));
+  right: max(var(--gutter, 16px), calc((100% - var(--container, 1360px)) / 2));
+  padding: 24px 28px 20px;
+}
+.bang.bangSp::before {
+  top: -12px;
+  height: 12px;
+}
+
+.danhSach,
+.luoiSp,
+.dsCap3,
+.luoiHang,
+.luoiGp ul,
+.dsDiDong {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Liên kết con chung */
 .lkCon {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
+  border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: var(--step-small);
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.lkCon:hover {
-  background: var(--bg-alt);
-}
-.lkCon[aria-current="page"],
-.lkNhom[aria-current="page"],
-.lkCap3[aria-current="page"] {
-  box-shadow: inset 2px 0 0 var(--brand);
-}
-.danhSach,
-.cot,
-.cap3 {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tatCa {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  color: var(--link);
-  font-size: var(--step-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-.tatCa:hover {
-  background: var(--bg-alt);
-}
-/* Bảng nhiều cột cho Sản phẩm: nhóm lớn (đậm) → nhóm nhỏ. Neo theo hàng menu để không tràn mép phải. */
-.coCon:has(.bangRong) {
-  position: static;
-}
-.bangRong {
-  left: var(--gutter, 16px);
-  right: var(--gutter, 16px);
-  top: 100%;
-  padding: 12px;
-}
-/* Bảng xổ không bao giờ dài quá màn hình: cuộn bên trong (Fable S-05). 120 px ≈ hai hàng đầu trang. */
-.bang {
-  max-height: calc(100dvh - 120px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.cot {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 24px;
-}
-.lkNhom {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-}
-.lkNhom:hover,
+.lkCon:hover,
 .lkCap3:hover {
   background: var(--bg-alt);
+  color: var(--accent);
+}
+.lkCon[aria-current="page"],
+.lkCap3[aria-current="page"],
+.dauNhomSp[aria-current="page"],
+.lkDiDong[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Sản phẩm: 3 cột × 2 hàng nhóm; mỗi nhóm có ảnh nhỏ như thẻ ở trang danh mục, tên đậm, nhóm con nhỏ hơn. */
+.luoiSp {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 32px;
+}
+.dauNhomSp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.dauNhomSp:hover {
+  background: var(--bg-alt);
+  color: var(--accent);
+}
+.thuNho {
+  flex: none;
+  width: 60px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+.thuNho img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thuNhoVat {
+  background: #fff;
+  outline: 1px solid rgba(0, 0, 0, 0.07);
+  outline-offset: -1px;
+}
+.thuNhoVat img {
+  object-fit: contain;
+  padding: 3px;
+}
+.dsCap3 {
+  display: grid;
+  margin: 4px 0 0 68px;
 }
 .lkCap3 {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+/* Thương hiệu: lưới logo 4 cột trên ô nền tối (logo hãng là bản sáng), cùng cỡ hiển thị. */
+.luoiHang {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.oHang {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: #1c2027;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.oHang img {
+  max-width: 100%;
+  max-height: 32px;
+  object-fit: contain;
+}
+.oHang:hover {
+  background: #262b34;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.oHang[aria-current="page"] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.tenHang {
+  color: #f2f4f7;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Giải pháp: nhóm theo bối cảnh dùng, 3 cột có tiêu đề nhóm. */
+.luoiGp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 24px;
+}
+.tieuDeNhom {
+  margin: 0 0 6px;
   padding: 0 12px;
   color: var(--text-2);
-  font-size: var(--step-small);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Chân bảng: "Xem tất cả" màu cam, tách bằng một vạch mảnh. */
+.chanBang {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.bangNho .chanBang {
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.tatCa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
   text-decoration: none;
+}
+.tatCa svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.tatCa:hover {
+  background: var(--bg-alt);
+}
+.tatCa:hover svg {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tha[open] > .bang {
+    animation: hienBang 160ms var(--ease-out);
+  }
+  .tha[open] > .bang.bangGp,
+  .tha[open] > .bang.bangHang {
+    animation-name: hienBangGiua;
+  }
+}
+@keyframes hienBang {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes hienBangGiua {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
 }
 
 /* ---------- ô tìm kiếm ---------- */
@@ -200,11 +386,11 @@
   stroke-width: 1.8;
 }
 .tim:has(.oTim:focus-visible) {
-  outline: 2px solid var(--link);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* ---------- điện thoại / máy tính bảng ---------- */
+/* ---------- điện thoại / máy tính bảng: ngăn kéo ---------- */
 .diDong {
   order: 3;
 }
@@ -213,14 +399,14 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   color: var(--text);
   font-size: var(--step-small);
   font-weight: 600;
   cursor: pointer;
   list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
 }
 .nutMenu::-webkit-details-marker {
   display: none;
@@ -231,103 +417,130 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.bieuDong,
+.diDong[open] .bieuMo {
+  display: none;
+}
+.diDong[open] .bieuDong {
+  display: block;
 }
 .diDong[open] > .nutMenu {
+  border-color: var(--text);
   background: var(--text);
   color: var(--bg);
 }
+/* Đầu trang có backdrop-filter nên `fixed` bên trong bị neo theo đầu trang: neo tuyệt đối ngay dưới đầu trang, cao bằng
+   phần màn hình còn lại (--dau-cao do MenuDong đo). */
 .tamDiDong {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
+  height: calc(100dvh - var(--dau-cao, 60px));
   z-index: 60;
-  max-height: calc(100dvh - 64px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8px var(--gutter, 16px) 96px; /* chừa chỗ thanh gọi/Zalo nổi ở đáy điện thoại */
+  padding: 12px var(--gutter, 16px) calc(120px + env(safe-area-inset-bottom));
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
-.tamDiDong ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+:global(html):has(.diDong[open]) {
+  overflow: hidden;
 }
 .tamDiDong .tim {
-  margin: 8px 0 12px;
+  margin: 4px 0 8px;
 }
-.tamDiDong nav > ul > li {
+.dsDiDong > li {
   border-bottom: 1px solid var(--line);
-  padding: 4px 0;
 }
-.lkDiDong,
-.nhanDiDong {
+.lkDiDong {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
   color: var(--text);
-  font-size: var(--step-body);
+  font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
+  list-style: none;
 }
-.conDiDong {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  padding-bottom: 6px !important;
+.lkDiDong::-webkit-details-marker {
+  display: none;
 }
-.lkConDiDong {
-  display: flex;
-  align-items: center;
+.nhomDiDong[open] > .lkDiDong {
+  color: var(--accent);
+}
+.noiDungDiDong {
+  padding: 0 0 16px;
+}
+.noiDungDiDong .luoiSp {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.noiDungDiDong .dauNhomSp {
   min-height: 44px;
-  color: var(--text-2);
-  font-size: var(--step-small);
-  text-decoration: none;
+  padding: 0;
 }
-.lkDiDong[aria-current="page"],
-.lkConDiDong[aria-current="page"] {
-  color: var(--link);
+.noiDungDiDong .dsCap3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+.noiDungDiDong .lkCap3 {
+  min-height: 44px;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+.noiDungDiDong .luoiHang {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.noiDungDiDong .oHang {
+  height: 56px;
+  padding: 10px 12px;
+}
+.noiDungDiDong .oHang img {
+  max-height: 22px;
+}
+.noiDungDiDong .luoiGp {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.noiDungDiDong .tieuDeNhom,
+.noiDungDiDong .lkCon,
+.noiDungDiDong .tatCa {
+  padding: 0;
+}
+.noiDungDiDong .chanBang {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: 0;
 }
 
-@media (min-width: 1100px) {
-  /* Hàng menu riêng dưới hàng logo · tìm kiếm · liên hệ (khung trang con là lưới 3 cột, xem khung.module.css). */
-  /* Menu nằm giữa hàng đầu trang (một hàng như trang chủ, 21/11). */
-  .ngang {
-    display: block;
-    order: 5;
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .hang {
-    justify-content: center;
-  }
-  .diDong {
-    display: none;
-  }
-}
-
-/* Fable F-01: hàng mục chân trang + nút báo giá trong bảng menu điện thoại. */
 .phuDiDong {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 0;
+  padding: 16px 0 12px;
 }
 .lkPhu {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
+  padding: 0 16px;
   border-radius: 999px;
+  background: var(--bg-alt);
   color: var(--text);
+  font-weight: 500;
   text-decoration: none;
 }
 .nutBaoGiaDiDong {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 52px;
   margin: 4px 0 8px;
   border-radius: 999px;
   background: var(--accent, #d23a1f);
@@ -336,9 +549,25 @@
   text-decoration: none;
 }
 
-/* 1100–1279 px: đầu trang một hàng còn chật — thu khoảng đệm mục menu. */
+@media (min-width: 1100px) {
+  /* Menu nằm giữa hàng đầu trang (một hàng như trang chủ, 21/11). */
+  .ngang {
+    display: block;
+    order: 5;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .diDong {
+    display: none;
+  }
+}
+/* 1100–1279 px: đầu trang một hàng còn chật — thu khoảng đệm mục menu; bảng Sản phẩm 2 cột. */
 @media (min-width: 1100px) and (max-width: 1279px) {
   .muc {
-    padding: 0 8px;
+    padding: 0 9px;
+  }
+  .luoiSp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 20px;
   }
 }

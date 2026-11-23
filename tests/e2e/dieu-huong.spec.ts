@@ -32,6 +32,8 @@ test("menu trang con: mở menu con / nút Menu, Esc đóng và trả focus", as
     await expect(page.locator("nav[aria-label='Menu chính']").first()).toBeHidden();
     await nut.click();
     const tam = page.locator("details[data-menu] nav[aria-label='Menu chính']");
+    // Ngăn kéo (23/11): mỗi mục có con là một nhóm mở rộng — mở "Về SKV" rồi thấy mục con.
+    await tam.locator("summary", { hasText: "Về SKV" }).click();
     await expect(tam.getByRole("link", { name: "Lời giới thiệu" })).toBeVisible(); // mục con của Về SKV (phương án B)
     // Không tràn ngang khi mở bảng menu.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -60,8 +62,10 @@ test.describe("tắt JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("menu vẫn mở và đi tới trang con", async ({ page }) => {
     await page.goto(TRANG_CON);
-    if (laDiDong(page.viewportSize()?.width)) await page.getByText("Menu", { exact: true }).click();
-    else await page.locator("nav[data-menu] summary", { hasText: "Sản phẩm" }).click();
+    if (laDiDong(page.viewportSize()?.width)) {
+      await page.getByText("Menu", { exact: true }).click();
+      await page.locator("details[data-menu] nav[aria-label='Menu chính'] summary", { hasText: "Sản phẩm" }).click();
+    } else await page.locator("nav[data-menu] summary", { hasText: "Sản phẩm" }).click();
     const lk = page.locator("[data-menu]").getByRole("link", { name: "Đèn sân khấu", exact: true }).locator("visible=true").first();
     await lk.click();
     await expect(page).toHaveURL(/\/den-san-khau\/$/);

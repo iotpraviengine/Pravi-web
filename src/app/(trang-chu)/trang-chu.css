@@ -379,7 +379,7 @@ html.js .cp--pitch .copy { max-width: 440px; }
 
 /* 3. đèn sân khấu */
 .stage__img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
-.stage__fx { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+.stage__fx { position: absolute; inset: 0; width: 100%; height: 100%; }
 html.js .cp--stage .copy { max-width: 560px; }
 .cp--stage h2 { font-size: var(--t-h2); }
 

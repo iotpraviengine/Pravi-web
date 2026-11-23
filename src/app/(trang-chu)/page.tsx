@@ -280,7 +280,7 @@ export default async function TrangChu() {
         <section className="sc sc--stage" id="den-san-khau">
           <div className="sc__stage">
             <div className="media" aria-hidden="true">
-              <img className="stage__img" src="/trang-chu/san-khau.webp" width={800} height={600} alt="" />
+              <img className="stage__img" src="/trang-chu/san-khau-den.webp" width={1600} height={1191} alt="" />
               <canvas className="stage__fx" />
             </div>
             <NutDung className="nut-dung nut-dung--canh" />
@@ -297,7 +297,7 @@ export default async function TrangChu() {
               </div>
             </div>
           </div>
-          <img className="tinh tinh--wide" src="/trang-chu/san-khau.webp" width={800} height={600} alt="Giàn đèn moving head và màn LED trên sân khấu hội trường" loading="lazy" />
+          <img className="tinh tinh--wide" src="/trang-chu/san-khau-den.webp" width={1600} height={1191} alt="Giàn đèn beam trên khung truss chiếu xuống sàn diễn trong nhà thi đấu" loading="lazy" />
         </section>
 
         {/* 4 · Sản phẩm còn lại: 2 sản phẩm một khung */}

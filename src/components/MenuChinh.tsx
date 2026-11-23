@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-import type { MucHienThi } from "@/lib/dieuHuong";
+import { ANH_NHOM } from "@/lib/anhNhom";
+import { chuCau } from "@/lib/chuCau";
+import type { MucCon, MucHienThi } from "@/lib/dieuHuong";
 
 import { MenuDong } from "./MenuDong";
 import s from "./MenuChinh.module.css";
@@ -23,11 +25,170 @@ export function OTimKiem({ id, nhan = "Tìm trên website" }: { id: string; nhan
   );
 }
 
+/* ---------- dữ liệu trình bày ---------- */
+
+/** Logo hãng (bản chữ sáng cho nền tối, như ô hãng ở trang Thương hiệu). Hãng chưa có logo thì hiện tên. */
+const LOGO: Record<string, string> = {
+  novastar: "novastar",
+  pixelhue: "pixelhue",
+  "boe-mled": "boe",
+  ledman: "ledman",
+  djpower: "djpower",
+  muxwave: "muxwave",
+  gloshine: "gloshine",
+  "yellow-river": "yellow-river",
+  magnimage: "magnimage",
+  filmbase: "filmbase",
+};
+const slugCua = (href: string) => href.replace(/^\/|\/$/g, "");
+
+/** Giải pháp nhóm theo bối cảnh sử dụng (theo tên mục). Mục không khớp vào "Ứng dụng khác". */
+const BOI_CANH: { ten: string; khop: RegExp }[] = [
+  { ten: "Hội nghị, giáo dục", khop: /hội trường|phòng họp|trường học|hội nghị|giáo dục/i },
+  { ten: "Sân khấu, sự kiện", khop: /sân khấu|sự kiện|biểu diễn|concert/i },
+  { ten: "Quảng cáo, giải trí", khop: /quảng cáo|karaoke|bar|ktv|nhà hàng|showroom|bán lẻ/i },
+];
+function nhomBoiCanh(ds: MucCon[]) {
+  const ra = BOI_CANH.map((b) => ({ ten: b.ten, ds: ds.filter((c) => b.khop.test(c.nhan)) }));
+  const da = new Set(ra.flatMap((g) => g.ds.map((c) => c.href)));
+  const khac = ds.filter((c) => !da.has(c.href));
+  return [...ra, { ten: "Ứng dụng khác", ds: khac }].filter((g) => g.ds.length);
+}
+
+type Kieu = "san-pham" | "thuong-hieu" | "giai-phap" | "danh-sach";
+const kieuCua = (m: MucHienThi): Kieu =>
+  m.href === "/san-pham/" || m.con.some((c) => c.con.length)
+    ? "san-pham"
+    : m.href === "/thuong-hieu/"
+      ? "thuong-hieu"
+      : m.href === "/giai-phap/" && m.con.length > 3
+        ? "giai-phap"
+        : "danh-sach";
+
+const MuiTen = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M3 8h9.5M8.5 4 12.5 8l-4 4" />
+  </svg>
+);
+
+/** Nội dung bảng xổ (dùng chung máy tính và ngăn kéo điện thoại; `diDong` bỏ ảnh nhỏ, bố cục đổi bằng CSS). */
+function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
+  const kieu = kieuCua(m);
+  const tatCa = m.href ? (
+    <a href={m.href} className={s.tatCa}>
+      {kieu === "thuong-hieu" ? "Xem tất cả thương hiệu" : kieu === "san-pham" ? "Xem toàn bộ danh mục sản phẩm" : `Xem mục ${m.nhan}`}
+      <MuiTen />
+    </a>
+  ) : null;
+  const chan = tatCa ? <div className={s.chanBang}>{tatCa}</div> : null;
+
+  if (kieu === "san-pham")
+    return (
+      <>
+        <ul className={s.luoiSp}>
+          {m.con.map((c) => {
+            const a = ANH_NHOM[slugCua(c.href)];
+            return (
+              <li key={c.href} className={s.nhomSp}>
+                <a href={c.href} className={s.dauNhomSp}>
+                  {!diDong ? (
+                    <span className={`${s.thuNho} ${a?.kieu === "vat" ? s.thuNhoVat : ""}`} aria-hidden="true">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
+                      {a ? <img src={a.src} alt="" width={a.w} height={a.h} loading="lazy" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
+                    </span>
+                  ) : null}
+                  <span>{c.nhan}</span>
+                </a>
+                {c.con.length ? (
+                  <ul className={s.dsCap3}>
+                    {c.con.map((x) => (
+                      <li key={x.href}>
+                        <a href={x.href} className={s.lkCap3}>
+                          {chuCau(x.nhan)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+        {chan}
+      </>
+    );
+
+  if (kieu === "thuong-hieu")
+    return (
+      <>
+        <ul className={s.luoiHang}>
+          {m.con.map((c) => {
+            const logo = LOGO[slugCua(c.href)];
+            return (
+              <li key={c.href}>
+                <a href={c.href} className={s.oHang} aria-label={c.nhan} title={c.nhan}>
+                  {logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/
+                    <img src={`/trang-chu/logo/${logo}.png`} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <span className={s.tenHang}>{c.nhan}</span>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        {chan}
+      </>
+    );
+
+  if (kieu === "giai-phap")
+    return (
+      <>
+        <div className={s.luoiGp}>
+          {nhomBoiCanh(m.con).map((g) => (
+            <div key={g.ten} className={s.nhomGp}>
+              <p className={s.tieuDeNhom}>{g.ten}</p>
+              <ul>
+                {g.ds.map((c) => (
+                  <li key={c.href}>
+                    <a href={c.href} className={s.lkCon}>
+                      {c.nhan}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {chan}
+      </>
+    );
+
+  return (
+    <>
+      <ul className={s.danhSach}>
+        {m.con.map((c) => (
+          <li key={c.href}>
+            <a href={c.href} className={s.lkCon}>
+              {c.nhan}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {chan}
+    </>
+  );
+}
+
+const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bangHang, "giai-phap": s.bangGp, "danh-sach": s.bangNho };
+
 /**
- * Menu chính trang con (T099, T104 — FR-017, FR-018). Không cần JavaScript: menu con và menu điện thoại là `<details>`.
- * Máy tính (≥ 1100 px): hàng menu riêng dưới hàng logo/tìm kiếm; mục có cấp 3 (Sản phẩm: nhóm lớn → nhóm nhỏ) mở bảng
- * nhiều cột. Nhỏ hơn: nút "Menu" mở bảng đầy đủ kèm ô tìm kiếm. MenuDong (client) chỉ thêm: đóng khi bấm ra ngoài / Esc,
- * mở một menu con mỗi lúc, đánh dấu trang hiện tại.
+ * Menu chính trang con (T099, T104 — FR-017, FR-018), thiết kế lại 23/11 đồng bộ trang danh mục /san-pham/.
+ * Không cần JavaScript: bảng xổ và ngăn kéo điện thoại là `<details>`. Máy tính (≥ 1100 px) mỗi mục có bố cục theo nội
+ * dung: Sản phẩm rộng bằng khung nội dung (6 nhóm, ảnh nhỏ như trang danh mục), Thương hiệu lưới logo, Giải pháp chia theo
+ * bối cảnh dùng, mục còn lại danh sách gọn. Điện thoại: ngăn kéo, mỗi mục có con là một nhóm mở rộng.
+ * MenuDong (client) thêm: rê chuột mở/đóng có trễ, một bảng mở mỗi lúc, Esc, bấm ra ngoài, phím mũi tên, trang đang xem.
  */
 export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienThi[] }) {
   if (!muc.length) return null;
@@ -44,43 +205,18 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
                   </a>
                 </li>
               );
-            // Cấp 3 (Sản phẩm) hoặc danh sách dài (Thương hiệu: 17 hãng) → bảng rộng nhiều cột, không tràn đáy màn hình (S-05).
-            const nhieuCot = m.con.some((c) => c.con.length) || m.con.length > 8;
+            const kieu = kieuCua(m);
             return (
-              <li key={m.nhan} className={s.coCon}>
-                <details className={s.tha}>
+              <li key={m.nhan} className={`${s.coCon} ${kieu === "san-pham" ? s.coConRong : ""}`} data-tha>
+                <details className={s.tha} data-goc={m.href ?? undefined}>
                   <summary className={s.muc}>
                     {m.nhan}
                     <svg className={s.mui} viewBox="0 0 12 12" aria-hidden="true">
                       <path d="M2.5 4.5 6 8l3.5-3.5" />
                     </svg>
                   </summary>
-                  <div className={`${s.bang} ${nhieuCot ? s.bangRong : ""}`}>
-                    {m.href ? (
-                      <a href={m.href} className={s.tatCa}>
-                        Xem mục {m.nhan} →
-                      </a>
-                    ) : null}
-                    <ul className={nhieuCot ? s.cot : s.danhSach}>
-                      {m.con.map((c) => (
-                        <li key={c.href}>
-                          <a href={c.href} className={c.con.length ? s.lkNhom : s.lkCon}>
-                            {c.nhan}
-                          </a>
-                          {c.con.length ? (
-                            <ul className={s.cap3}>
-                              {c.con.map((x) => (
-                                <li key={x.href}>
-                                  <a href={x.href} className={s.lkCap3}>
-                                    {x.nhan}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
+                  <div className={`${s.bang} ${BANG[kieu]}`}>
+                    <NoiDung m={m} />
                   </div>
                 </details>
               </li>
@@ -91,13 +227,41 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
 
       <details className={s.diDong} data-menu>
         <summary className={s.nutMenu}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
+          <svg className={s.bieuMo} viewBox="0 0 20 20" aria-hidden="true">
             <path d="M3 6h14M3 10h14M3 14h14" />
+          </svg>
+          <svg className={s.bieuDong} viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" />
           </svg>
           Menu
         </summary>
         <div className={s.tamDiDong}>
           <OTimKiem id="tim-di-dong" />
+          <nav aria-label="Menu chính">
+            <ul className={s.dsDiDong}>
+              {muc.map((m) => (
+                <li key={m.nhan}>
+                  {m.con.length ? (
+                    <details className={s.nhomDiDong}>
+                      <summary className={s.lkDiDong}>
+                        {m.nhan}
+                        <svg className={s.mui} viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M2.5 4.5 6 8l3.5-3.5" />
+                        </svg>
+                      </summary>
+                      <div className={`${s.noiDungDiDong} ${BANG[kieuCua(m)]}`}>
+                        <NoiDung m={m} diDong />
+                      </div>
+                    </details>
+                  ) : m.href ? (
+                    <a href={m.href} className={s.lkDiDong}>
+                      {m.nhan}
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </nav>
           {/* Fable F-01: mục chỉ ở chân trang (phương án B) vẫn có lối vào trên điện thoại, kèm nút báo giá. */}
           {phu.some((m) => m.href) ? (
             <nav aria-label="Trang khác" className={s.phuDiDong}>
@@ -113,40 +277,6 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
           <Link href="/bao-gia/" className={s.nutBaoGiaDiDong}>
             Nhận báo giá
           </Link>
-          <nav aria-label="Menu chính">
-            <ul>
-              {muc.map((m) => (
-                <li key={m.nhan}>
-                  {m.href ? (
-                    <a href={m.href} className={s.lkDiDong}>
-                      {m.nhan}
-                    </a>
-                  ) : (
-                    <span className={s.nhanDiDong}>{m.nhan}</span>
-                  )}
-                  {m.con.length ? (
-                    <ul className={s.conDiDong}>
-                      {/* Fable F-01: danh sách dài (17 hãng) chỉ hiện 8 mục đầu + "Xem tất cả" để bảng điện thoại không dài 2.000 px. */}
-                      {m.con.slice(0, m.con.length > 8 && m.href ? 8 : m.con.length).map((c) => (
-                        <li key={c.href}>
-                          <a href={c.href} className={s.lkConDiDong}>
-                            {c.nhan}
-                          </a>
-                        </li>
-                      ))}
-                      {m.con.length > 8 && m.href ? (
-                        <li>
-                          <a href={m.href} className={s.lkConDiDong}>
-                            Xem tất cả {m.nhan.toLocaleLowerCase("vi")} →
-                          </a>
-                        </li>
-                      ) : null}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </details>
       <MenuDong />

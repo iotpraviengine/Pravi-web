@@ -69,6 +69,7 @@ export function khoiDongCanh() {
     });
     if (v) { heroVid.pause(); if (fxVid && fxVid._ready) fxVid.pause(); }
     else { if (!RM) play(heroVid); if (fxTrongKhung && fxVid && fxVid._ready) play(fxVid); }
+    denDung(v);
     kick();   // vẽ lại ngay: khung tĩnh khi dừng, chạy tiếp khi bỏ dừng
     if (marq) marq.classList.toggle('marq--dung', v);
     if (mt) mt.textContent = v ? 'Chạy tiếp' : 'Tạm dừng';
@@ -253,55 +254,28 @@ export function khoiDongCanh() {
   chips.forEach(function (b) { b.addEventListener('click', function () { setPitch(b.getAttribute('data-p'), true); }); });
 
   /* ---------- 3. đèn sân khấu bật dần theo cuộn ---------- */
-  var stSc = $('.sc--stage'), stStage = $('.sc--stage .sc__stage'), stImg = $('.stage__img'), stC = $('.stage__fx'), sctx2 = stC.getContext('2d');
-  var cpStage = $('.cp--stage');
-  // tọa độ trên ảnh gốc 800x600: 5 moving head (thấu kính) và 12 đèn par trên giàn
-  var MH = [[97, 187], [242, 190], [386, 195], [565, 195], [697, 197]];
-  var PAR = [[47, 160], [150, 160], [195, 160], [290, 160], [335, 160], [430, 160], [475, 160], [520, 160], [605, 160], [650, 160], [740, 160], [780, 160]];
-  var PAR_ORDER = PAR.map(function (p, i) { return i; }).sort(function (a, b) { return Math.abs(PAR[a][0] - 410) - Math.abs(PAR[b][0] - 410); });
-  var PAR_COL = ['255,170,90', '255,90,170', '120,170,255'];
-  // cuộn tới thì tự chạy: par bật từ giữa ra (~0,3–2,2 s), moving head bật tia (~2,3–3,9 s), rồi quét mãi
-  var ST_DUR = 4.6, st = { t0: 0, run: false };
-  var stR = null, stP = 0, stTop = 0, stVisible = false;
-  function layoutStage() {
-    var r = stStage.getBoundingClientRect(), w = r.width, h = r.height;
-    if (w / h >= 1.05) stR = cover(4 / 3, w, h);
-    else { var ww = w * 1.9, hh = ww * 0.75; stR = { x: (w - ww) / 2, y: Math.max(40, h - hh - 190), w: ww, h: hh }; }
-    place(stImg, stR, 800, 600);
-    stC.width = Math.round(w * dpr); stC.height = Math.round(h * dpr);
-    stTop = stSc.getBoundingClientRect().top + scrollY;
+  // Video quay đèn thật (Pexels 39472140): den-intro = đèn tắt rồi bật, tia phóng ra từ chính mặt kính;
+  // den-lap = thân đèn trong khói, máy quay trượt chậm, lặp liền mạch (khung đầu = khung cuối của intro).
+  // Cuộn tới: phát intro một lần rồi chuyển sang lặp. Giảm chuyển động: chỉ ảnh tĩnh. Không vẽ thêm tia.
+  var stSc = $('.sc--stage'), cpStage = $('.cp--stage');
+  var denIntro = $('.den__vid--intro'), denLap = $('.den__vid--lap'), denPoster = $('.den__poster');
+  var st = { run: false }, stP = 0, stTop = 0, stVisible = false, denTrong = false;
+  function layoutStage() { stTop = stSc.getBoundingClientRect().top + scrollY; }
+  function stageP() { return st.run ? 1 : 0; }
+  function denHien(el) { [denPoster, denIntro, denLap].forEach(function (x) { x.classList.toggle('hien', x === el); }); }
+  function denChayLap() { loadVid(denLap, function () { denHien(denLap); if (denTrong && !DUNG) play(denLap); }); if (denLap._ready) { denHien(denLap); if (!DUNG) play(denLap); } }
+  function denVao() {
+    denTrong = true; cpStage.classList.add('on');
+    if (RM) return;   // giảm chuyển động: giữ ảnh tĩnh của thân đèn
+    loadVid(denLap);   // tải sẵn vòng lặp để chuyển không hở khung
+    if (st.run) { if (denLap._ready) { denHien(denLap); if (!DUNG) play(denLap); } return; }   // đã bật đèn rồi thì chỉ chạy tiếp vòng lặp
+    st.run = true;
+    loadVid(denIntro, function () { if (!denTrong) return; denIntro.currentTime = 0; denHien(denIntro); if (!DUNG) play(denIntro); else denChayLap(); });
   }
-  function stageP(now) { return !st.run ? 0 : RM ? 1 : clamp((now - st.t0) / 1000 / ST_DUR, 0, 1); }
-  function drawStage(now) {
-    if (!stR) return;
-    var p = stP, c = sctx2, s = stR.w / 800, T = now / 1000;
-    function X(x) { return stR.x + x * s; } function Y(y) { return stR.y + y * s; }
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, stC.width, stC.height); c.globalCompositeOperation = 'lighter';
-    var floor = 500, lit = 0;
-    PAR_ORDER.forEach(function (idx, n) {
-      var k = ramp(p, 0.06 + n * 0.034, 0.1 + n * 0.034); if (k <= 0) return; lit++;
-      var f = PAR[idx], col = PAR_COL[idx % 3], x = X(f[0]), y = Y(f[1]), fx = X(f[0] + (f[0] - 410) * 0.12), fy = Y(floor), hw = 70 * s;
-      var g = c.createLinearGradient(0, y, 0, fy); g.addColorStop(0, 'rgba(' + col + ',' + (0.32 * k) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
-      c.fillStyle = g; c.beginPath(); c.moveTo(x - 6 * s, y); c.lineTo(x + 6 * s, y); c.lineTo(fx + hw, fy); c.lineTo(fx - hw, fy); c.closePath(); c.fill();
-      var gl = c.createRadialGradient(x, y, 0, x, y, 22 * s); gl.addColorStop(0, 'rgba(255,255,255,' + k + ')'); gl.addColorStop(0.3, 'rgba(' + col + ',' + (0.8 * k) + ')'); gl.addColorStop(1, 'rgba(' + col + ',0)');
-      c.fillStyle = gl; c.beginPath(); c.arc(x, y, 22 * s, 0, 6.283); c.fill();
-    });
-    MH.forEach(function (f, i) {
-      var k = ramp(p, 0.5 + i * 0.06, 0.55 + i * 0.06); if (k <= 0) return; lit++;
-      var x = X(f[0]), y = Y(f[1]), ang = (i - 2) * 0.22 + (RM ? 0 : Math.sin(T * 0.7 + i * 1.3) * 0.32), len = (floor - f[1] + 40) * s / Math.cos(ang);
-      var ex = x + Math.sin(ang) * len, ey = y + Math.cos(ang) * len, hw = 16 * s, nx = Math.cos(ang), ny = -Math.sin(ang);
-      var g = c.createLinearGradient(x, y, ex, ey); g.addColorStop(0, 'rgba(235,245,255,' + (0.55 * k) + ')'); g.addColorStop(1, 'rgba(180,215,255,' + (0.06 * k) + ')');
-      c.fillStyle = g; c.beginPath(); c.moveTo(x - nx * 3 * s, y - ny * 3 * s); c.lineTo(x + nx * 3 * s, y + ny * 3 * s); c.lineTo(ex + nx * hw, ey + ny * hw); c.lineTo(ex - nx * hw, ey - ny * hw); c.closePath(); c.fill();
-      var gl = c.createRadialGradient(x, y, 0, x, y, 30 * s); gl.addColorStop(0, 'rgba(255,255,255,' + k + ')'); gl.addColorStop(1, 'rgba(200,225,255,0)');
-      c.fillStyle = gl; c.beginPath(); c.arc(x, y, 30 * s, 0, 6.283); c.fill();
-      var gs = c.createRadialGradient(ex, ey, 0, ex, ey, 40 * s); gs.addColorStop(0, 'rgba(220,235,255,' + (0.35 * k) + ')'); gs.addColorStop(1, 'rgba(220,235,255,0)');
-      c.fillStyle = gs; c.beginPath(); c.ellipse(ex, ey, 40 * s, 12 * s, 0, 0, 6.283); c.fill();
-    });
-    c.globalCompositeOperation = 'source-over';
-    var b = 0.2 + 0.4 * ramp(p, 0.06, 0.8) + 0.28 * ramp(p, 0.82, 0.95);
-    stImg.style.filter = 'brightness(' + b.toFixed(3) + ') saturate(' + (0.7 + 0.5 * ramp(p, 0.3, 0.95)).toFixed(3) + ') contrast(1.08)';
-    cpStage.classList.toggle('on', st.run);   // chữ hiện ngay khi cảnh chạy, đèn bật dần phía sau
-  }
+  function denRa() { denTrong = false; [denIntro, denLap].forEach(function (v) { if (v._ready) v.pause(); }); }
+  function denDung(v) { if (v) { if (denIntro._ready) denIntro.pause(); if (denLap._ready) denLap.pause(); } else if (denTrong && !RM) { if (denIntro.classList.contains('hien')) play(denIntro); else if (denLap._ready && st.run) play(denLap); } }
+  denIntro.addEventListener('ended', denChayLap);
+  function drawStage() { cpStage.classList.toggle('on', st.run || RM); }   // giữ tên cho vòng lặp chung; video tự chạy, không vẽ khung nào
 
   /* ---------- 4. khung sản phẩm ---------- */
   var tProc = $('.tile--proc'), net = $('.net--mini'), nsvg = $('.net--mini .net__lines'), hub = $('.net--mini .net__hub'), hubImg = $('.net--mini .net__hub img');
@@ -432,8 +406,7 @@ export function khoiDongCanh() {
     raf = 0; var more = false;
     if (pix.run) { pix.t = (now - pix.t0) / 1000; if (pix.t > 1.7) { pix.run = false; pix.done = true; } drawPix(); cpPitch.classList.toggle('on', pix.t > 0.9 || pix.done); if (splitEl) splitEl.classList.toggle('on', pix.t > 1.2 || pix.done); more = more || pix.run; }
     if (stVisible) {
-      if (DUNG) { stP = st.run ? 1 : 0; drawStage(0); }   // dừng: một khung tĩnh (đèn đã bật đủ nếu cảnh đã chạy), chữ + CTA vẫn hiện
-      else { stP = stageP(now); drawStage(now); more = more || !RM; }
+      stP = stageP(); drawStage();   // video tự chạy; vòng lặp chỉ cập nhật chữ, không giữ khung hình chạy liên tục
     }
     if (np.run) { np.t = (now - np.t0) / 1000; if (np.t > 2.8) { np.run = false; np.done = true; } drawNet(); more = more || np.run; }
     if (snow.on && !DUNG) { snow.step(now); more = true; }
@@ -464,8 +437,9 @@ export function khoiDongCanh() {
   watch(pitchSc, function () { if (pix.run || pix.done) return; pix.run = true; pix.t0 = performance.now(); kick(); },
     function () { pix.run = false; pix.done = false; pix.t = 0; dotsKey = ''; drawPix(); cpPitch.classList.remove('on'); if (splitEl) splitEl.classList.remove('on'); }, 0.5);
   // thấy là vẽ (đèn tắt); lọt quá nửa thì bắt đầu bật; ra khỏi màn hình thì tắt hết để lần sau chạy lại
-  watch(stSc, function () { stVisible = true; kick(); }, function () { stVisible = false; st.run = false; stP = 0; drawStage(performance.now()); }, 0.01);
-  watch(stSc, function () { if (!st.run) { st.run = true; st.t0 = performance.now(); } stVisible = true; kick(); }, null, 0.5);
+  // lọt màn hình thì tải sẵn; lọt quá nửa thì bật đèn (intro) rồi lặp; ra hẳn khỏi màn hình thì dừng video
+  watch(stSc, function () { stVisible = true; loadVid(denIntro); kick(); }, function () { stVisible = false; denRa(); }, 0.01);
+  watch(stSc, function () { stVisible = true; denVao(); kick(); }, null, 0.5);
   watch(tProc, function () { if (np.run || np.done) return; np.run = true; np.t0 = performance.now(); kick(); },
     function () { np.run = false; np.done = false; np.t = 0; drawNet(); }, 0.45);
   if ('IntersectionObserver' in window) { var pre = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadVid(fxVid); pre.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' }); pre.observe(tFx); }
@@ -562,7 +536,7 @@ export function khoiDongCanh() {
     vw = innerWidth; vh = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
     layoutHero();
     var pr = dotsC.getBoundingClientRect(); dotsC.width = Math.round(pr.width * dpr); dotsC.height = Math.round(pr.height * dpr); dotsKey = ''; drawPix();
-    layoutStage(); stP = stageP(performance.now()); drawStage(performance.now());
+    layoutStage(); stP = stageP(); drawStage();
     buildNet(); drawMiniLed(); snow.layout(); bub.layout(); if (RM) { snow.draw(); bub.draw(); } drawLed(); navNow(); floatNow(); navBg();
   }
   var lastW = 0;
@@ -572,3 +546,4 @@ export function khoiDongCanh() {
   layout(); lastW = innerWidth;
   setPitch(2.5); setDist(3, true); drawNet();
 }
+                                  
