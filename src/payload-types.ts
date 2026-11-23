@@ -214,6 +214,10 @@ export interface SanPham {
   };
   catalog?: (number | TaiLieu)[] | null;
   lienQuan?: (number | SanPham)[] | null;
+  /**
+   * Thiết bị hay dùng cùng máy này. Trống thì trang ẩn mục.
+   */
+  dungKem?: (number | SanPham)[] | null;
   seo?: {
     tieuDe?: string | null;
     moTa?: string | null;
@@ -1142,6 +1146,7 @@ export interface SanPhamSelect<T extends boolean = true> {
       };
   catalog?: T;
   lienQuan?: T;
+  dungKem?: T;
   seo?:
     | T
     | {

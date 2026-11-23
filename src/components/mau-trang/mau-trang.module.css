@@ -1949,3 +1949,68 @@ main > .nhomKhac {
 .chungToiDoan {
   color: var(--text-soft);
 }
+
+/* Form trang sản phẩm (slide 7, 23/11). Điểm chính: ô số liệu lớn (giá trị trước, tên dưới), khác bảng thông số bên dưới. */
+.khoi .spThongSoChinh {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--khoang-luoi, 16px);
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 0;
+}
+.khoi .spThongSoChinh li {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 20px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  text-align: left;
+}
+.khoi .spThongSoChinh svg {
+  display: none;
+}
+.khoi .spThongSoGiaTri {
+  font-size: var(--step-lead);
+  line-height: 1.25;
+  color: var(--text);
+}
+.khoi .spThongSoTen {
+  font-size: var(--step-small);
+}
+/* Video: ảnh xem trước dẫn sang YouTube (không nhúng khung phát, trang nhẹ). */
+.dsVideo {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--khoang-luoi, 16px);
+  max-width: 1120px;
+}
+.dsVideo a {
+  display: grid;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.dsVideo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  outline-offset: -1px;
+}
+.dsVideo a:hover span {
+  text-decoration: underline;
+}
+.khoi > .dsTaiLieu {
+  max-width: 960px;
+  margin-inline: auto;
+}

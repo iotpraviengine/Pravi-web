@@ -113,7 +113,29 @@ test.describe("thông số chưa đối chiếu không lọt", () => {
             loi.push(`${sp.slug}: mã ${res.status}`);
             continue;
           }
-          loi.push(...kiemTrang(k, cam, tachTrang(await res.text()), giaTriHienThi));
+          // Người dùng 23/11: "cứ đưa dữ liệu sản phẩm từ bên SKV sang, không để trống" → phần chữ cho người đọc (bảng thông số,
+          // điểm chính, giới thiệu) được hiện dữ liệu SKV chưa đối chiếu, có dòng ghi nguồn SKV. Phần cho máy (title, mô tả SEO,
+          // JSON-LD gồm additionalProperty) vẫn không được mang số liệu chưa đối chiếu.
+          // Sản phẩm có hàng đối chiếu: bảng, ô điểm chính và dòng nguồn vẫn phải khớp đúng hàng đối chiếu (không trộn dữ liệu SKV).
+          const t = tachTrang(await res.text());
+          const coDoiChieu = (sp.thongSo ?? []).some((h) => h.trangThai === "da-doi-chieu");
+          loi.push(
+            ...kiemTrang(
+              k,
+              cam,
+              {
+                ...t,
+                chuChinh: "",
+                thuocTinh: "",
+                coVan: false,
+                taiVe: [],
+                bangThongSo: coDoiChieu ? t.bangThongSo : [],
+                thongSoChinh: coDoiChieu ? t.thongSoChinh : [],
+                nguon: coDoiChieu ? t.nguon : "",
+              },
+              giaTriHienThi,
+            ),
+          );
         }
       }),
     );

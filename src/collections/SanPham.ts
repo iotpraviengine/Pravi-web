@@ -168,6 +168,8 @@ export const SanPham: CollectionConfig = {
     },
     { name: "catalog", label: "Catalog / tài liệu tải về", type: "relationship", relationTo: "tai-lieu", hasMany: true },
     { name: "lienQuan", label: "Sản phẩm liên quan", type: "relationship", relationTo: "san-pham", hasMany: true },
+    // Form trang sản phẩm (slide 7): mục "Dùng kèm với" — thiết bị thường đi cùng (card nhận, bộ xử lý, nguồn…). Lưu ở bảng rels sẵn có.
+    { name: "dungKem", label: "Dùng kèm với", type: "relationship", relationTo: "san-pham", hasMany: true, admin: { description: "Thiết bị hay dùng cùng máy này. Trống thì trang ẩn mục." } },
     {
       name: "seo",
       label: "SEO",
