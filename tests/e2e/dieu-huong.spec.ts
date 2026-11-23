@@ -78,8 +78,8 @@ test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về
   const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
-  // Chân trang (thiết kế lại 23/11): 6 nhóm điều hướng có tiêu đề + cột Liên hệ bấm được; hàng cuối có Sơ đồ trang.
-  await expect(page.locator("footer nav[aria-label='Chân trang'] details > summary")).toHaveCount(6);
+  // Chân trang (tinh giản 23/11): 3 nhóm điều hướng (Sản phẩm, Khám phá, Về SKV) + cột liên hệ bấm được; hàng cuối có Sơ đồ trang.
+  await expect(page.locator("footer nav[aria-label='Chân trang'] details > summary")).toHaveCount(3);
   await expect(page.locator("footer a[href^='tel:']").first()).toBeVisible();
   await expect(page.locator("footer a[href^='mailto:']")).toHaveCount(1);
   await expect(page.locator("footer a[href^='https://zalo.me/']")).toHaveCount(1);
@@ -249,8 +249,8 @@ test("sơ đồ trang: 200, có các nhóm của menu và chính sách", async (
 test("mục Thương hiệu chỉ có hãng trong sườn v5 (người dùng 22/11)", async ({ page }) => {
   await page.goto("/lien-he/");
   const DS = ["Novastar", "G-energy", "Pixelhue", "Ledman", "Yellow River", "MAGNIMAGE", "FILMBASE", "BOE MLED", "GLOSHINE", "DJPOWER", "MUXWAVE"];
-  // Chân trang 23/11: một số hãng ưu tiên + liên kết "Tất cả … thương hiệu" (bỏ dòng đó khi so).
-  const ten = (await page.locator("footer nav[aria-label='Chân trang'] details:has(summary:has-text('Thương hiệu')) ul a").allTextContents()).filter((t) => !/^Tất cả/.test(t.trim()));
+  // Menu Thương hiệu (lưới logo, tên hãng ở aria-label); chân trang tinh giản 23/11 không còn danh sách hãng.
+  const ten = await page.locator("nav[data-menu] details[data-goc='/thuong-hieu/'] ul a").evaluateAll((as) => as.map((a) => a.getAttribute("aria-label") ?? a.textContent ?? ""));
   expect(ten.length).toBeGreaterThan(0);
   for (const t of ten) expect(DS, t).toContain(t.trim());
   // Thứ tự theo sườn.

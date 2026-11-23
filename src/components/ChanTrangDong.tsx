@@ -12,7 +12,9 @@ export function ChanTrangDong() {
     const ds = () => [...document.querySelectorAll<HTMLDetailsElement>("footer details[data-chan-nhom]")];
     const datLai = () => ds().forEach((d) => (d.open = !mq.matches));
     const chan = (e: Event) => {
-      if (!mq.matches && (e.target as Element).closest("footer details[data-chan-nhom] > summary")) e.preventDefault();
+      const t = e.target as Element;
+      // Máy tính: tiêu đề nhóm không thu gọn được; liên kết nằm trong tiêu đề (vd. "Sản phẩm") vẫn bấm được.
+      if (!mq.matches && !t.closest("a") && t.closest("footer details[data-chan-nhom] > summary")) e.preventDefault();
     };
     datLai();
     mq.addEventListener("change", datLai);
