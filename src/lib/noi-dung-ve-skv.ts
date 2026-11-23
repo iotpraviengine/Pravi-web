@@ -15,6 +15,8 @@
 
 /* ---------- mô tả một dòng cho bảng menu "Tài nguyên" và "Về SKV" (cũng dùng ở trang tổng mục) ---------- */
 export const MO_TA_MUC: Record<string, string> = {
+  "/tin-tuc/": "Tin sản phẩm, dự án và kiến thức kỹ thuật",
+  "/hoat-dong-doanh-nghiep/": "Tin nội bộ, sự kiện và hoạt động của SKV", // cùng câu với thẻ trên trang Về SKV
   "/download-3/": "Catalogue, thông số, hướng dẫn theo từng sản phẩm",
   "/video/": "Kênh YouTube của SKV: sản phẩm, công trình, hướng dẫn",
   "/faq/": "Báo giá, hàng chính hãng, tài liệu, địa chỉ văn phòng",

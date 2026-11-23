@@ -56,7 +56,7 @@ export function TheSanPham({ sp }: { sp: TheSp }) {
 
 /* ---------- Bài viết, phân trang (Phase 5) ---------- */
 
-export type TheBai = { id: number | string; tieuDe: string; slug: string; ngayDang?: string | null; tomTat?: string | null; anhDaiDien?: unknown; loaiBai?: string | null };
+export type TheBai = { id: number | string; tieuDe: string; slug: string; ngayDang?: string | null; tomTat?: string | null; anhDaiDien?: unknown; loaiBai?: string | null; chuyenMuc?: unknown };
 
 /** Nhãn loại bài trên thẻ (kiểu luxwave.vn: "TIN TỨC", "KIẾN THỨC LED"…). */
 export const NHAN_LOAI_BAI: Record<string, string> = { "tin-tuc": "Tin tức", "doi-ngoai": "Tin đối ngoại", "su-kien": "Sự kiện", "noi-bo": "Hoạt động doanh nghiệp", "kien-thuc": "Kiến thức", "so-sanh": "So sánh", "du-an": "Dự án" };
@@ -82,7 +82,7 @@ export async function layBaiCongKhai(where: Record<string, unknown>, limit: numb
     sort: ["-ngayDang", "-id"],
     depth: 1,
     overrideAccess: false,
-    select: { tieuDe: true, slug: true, ngayDang: true, tomTat: true, anhDaiDien: true, loaiBai: true },
+    select: { tieuDe: true, slug: true, ngayDang: true, tomTat: true, anhDaiDien: true, loaiBai: true, chuyenMuc: true },
   });
   return { docs: r.docs as unknown as TheBai[], tong: r.totalDocs };
 }
@@ -115,9 +115,10 @@ export function TheBaiViet({ bai, cap = "h2" }: { bai: TheBai; cap?: "h2" | "h3"
 }
 
 /** Phân trang ?trang=N bằng liên kết thường (chạy khi tắt JavaScript). `goc` là đường dẫn chuẩn của danh sách. */
-export function PhanTrang({ goc, trang, soTrang }: { goc: string; trang: number; soTrang: number }) {
+export function PhanTrang({ goc, trang, soTrang, neo }: { goc: string; trang: number; soTrang: number; neo?: string }) {
   if (soTrang <= 1) return null;
-  const lienKet = (k: number) => goc + (k > 1 ? `?trang=${k}` : "");
+  // `neo` (23/11): chuyển trang thì về thẳng đầu danh sách (ví dụ #bai-viet), không phải đầu trang.
+  const lienKet = (k: number) => goc + (k > 1 ? `?trang=${k}` : "") + (neo ? `#${neo}` : "");
   // Danh sách dài: hiện trang đầu, cuối và lân cận trang hiện tại.
   const hien = Array.from({ length: soTrang }, (_, i) => i + 1).filter((k) => k === 1 || k === soTrang || Math.abs(k - trang) <= 2);
   return (

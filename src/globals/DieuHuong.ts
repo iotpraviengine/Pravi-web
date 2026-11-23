@@ -42,12 +42,12 @@ export const MENU_MAC_DINH: MucMenu[] = [
     ],
   },
   { nhan: "Dự án", url: "/cong-trinh/" },
-  // Người dùng 23/11: Tin tức lên menu đầu trang (trước chỉ ở chân trang).
-  { nhan: "Tin tức", url: "/tin-tuc/" },
   {
     nhan: "Tài nguyên",
     url: "/tai-nguyen/",
+    // Người dùng 23/11: Tin tức là mục con đầu tiên của Tài nguyên (không đứng riêng trên thanh điều hướng).
     con: [
+      { nhan: "Tin tức", url: "/tin-tuc/" },
       { nhan: "Phần mềm, dữ liệu tải về", url: "/download-3/" },
       { nhan: "Video", url: "/video/" },
       { nhan: "Hỏi đáp", url: "/faq/" },
@@ -59,6 +59,7 @@ export const MENU_MAC_DINH: MucMenu[] = [
     con: [
       { nhan: "Lời giới thiệu", url: "/ve-skv-lighting/loi-gioi-thieu/" },
       { nhan: "Đội ngũ", url: "/doi-ngu-nhan-su/" },
+      { nhan: "Hoạt động doanh nghiệp", url: "/hoat-dong-doanh-nghiep/" },
       { nhan: "Tuyển dụng", url: "/ve-skv-lighting/tuyen-dung/" },
     ],
   },

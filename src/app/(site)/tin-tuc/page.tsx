@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 
-import { layPayload } from "@/components/mau-trang/chung";
 import { DanhSachBai } from "@/components/mau-trang/TrangChuyenMuc";
-import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docSoTrang } from "@/lib/phanTrang";
 import { siteUrl } from "@/lib/site";
 
@@ -28,21 +26,7 @@ export const instant = false;
 
 export default async function TinTuc({ searchParams }: Props) {
   const trang = await trangSo(searchParams);
-  const payload = await layPayload();
-  const cm = (await payload.find({ collection: "chuyen-muc", limit: 20, depth: 0, sort: ["thuTu", "ten"], overrideAccess: false, select: { ten: true, slug: true } })).docs as unknown as {
-    id: number | string;
-    ten: string;
-    slug: string;
-  }[];
-  // Fable X-06: đầu trang theo Luxwave — nhãn, tiêu đề, đoạn dẫn, hàng chuyên mục, rồi lưới thẻ (bỏ dải nút cũ phía trên).
   return (
-    <DanhSachBai
-      tieuDe="Tin tức"
-      nhan="SKV Lighting"
-      moTa="Tin sản phẩm, dự án và hoạt động của SKV Lighting về màn hình LED, đèn sân khấu, bộ xử lý hình ảnh và thiết bị hiệu ứng."
-      goc="/tin-tuc/"
-      trang={trang}
-      lienKetMuc={cm.map((c) => ({ ten: c.ten, href: duongDanChuan(c.slug) }))}
-    />
+    <DanhSachBai tieuDe="Tin tức" moTa="Tin sản phẩm, dự án và kiến thức kỹ thuật từ SKV Lighting." goc="/tin-tuc/" trang={trang} />
   );
 }

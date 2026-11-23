@@ -89,7 +89,9 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
     await expect(page.locator("main [class*='luoi'] > a")).toHaveCount(60);
     expect((await request.get("/hoat-dong-doanh-nghiep/?trang=2")).status()).toBe(200);
     expect((await request.get("/hoat-dong-doanh-nghiep/?trang=3", { maxRedirects: 0 })).status()).toBe(404);
-    await expect(page.locator('nav[aria-label="Vị trí trang"] a[href="/tin-tuc/"]')).toHaveCount(1);
+    // 23/11: Hoạt động doanh nghiệp nằm trong menu Về SKV → breadcrumb Trang chủ › Về SKV › Hoạt động doanh nghiệp.
+    await expect(page.locator('nav[aria-label="Vị trí trang"] a[href="/ve-skv-lighting/"]')).toHaveCount(1);
+    await expect(page.locator('nav[aria-label="Chuyên mục"] a[aria-current="page"]')).toHaveText("Hoạt động doanh nghiệp");
   });
 
   test("/tin-tuc/: mọi bài, mới nhất trước, phân trang tới trang cuối; ?trang sai → 404", async ({ page, request }) => {
@@ -104,7 +106,7 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
     const ngay = await page.locator("main time").evaluateAll((ts) => ts.map((t) => t.getAttribute("datetime")!));
     expect(ngay.length).toBe(60);
     expect([...ngay].sort().reverse()).toEqual(ngay); // mới nhất trước
-    await expect(page.locator('nav[aria-label="Chuyên mục"] a[href="/hoat-dong-doanh-nghiep/"]')).toHaveCount(1);
+    await expect(page.locator('nav[aria-label="Chuyên mục"] a[href^="/hoat-dong-doanh-nghiep/"]')).toHaveCount(1);
   });
 
   test("/cong-trinh/: thẻ trỏ tới bài dự án gốc (đích sống), không hiện ghi chú nội bộ “Chờ sếp điền”", async ({ page, request }) => {
