@@ -70,23 +70,9 @@ const kieuCua = (m: MucHienThi): Kieu =>
           ? "gioi-thieu"
           : "danh-sach";
 
-const MuiTen = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M3 8h9.5M8.5 4 12.5 8l-4 4" />
-  </svg>
-);
-
 /** Nội dung bảng xổ (dùng chung máy tính và ngăn kéo điện thoại; `diDong` bỏ ảnh nhỏ, bố cục đổi bằng CSS). */
 function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
   const kieu = kieuCua(m);
-  const tatCa = m.href ? (
-    <a href={m.href} className={s.tatCa}>
-      {kieu === "thuong-hieu" ? "Xem tất cả thương hiệu" : kieu === "san-pham" ? "Xem toàn bộ danh mục sản phẩm" : `Xem mục ${m.nhan}`}
-      <MuiTen />
-    </a>
-  ) : null;
-  const chan = tatCa ? <div className={s.chanBang}>{tatCa}</div> : null;
-
   if (kieu === "san-pham")
     return (
       <>
@@ -119,7 +105,6 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
             );
           })}
         </ul>
-        {chan}
       </>
     );
 
@@ -143,7 +128,6 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
             );
           })}
         </ul>
-        {chan}
       </>
     );
 
@@ -166,7 +150,6 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
             </div>
           ))}
         </div>
-        {chan}
       </>
     );
 
@@ -185,7 +168,6 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
               </li>
             ))}
           </ul>
-          {chan}
         </div>
         {coAnh ? (
           <figure className={s.gtAnh}>
@@ -209,7 +191,6 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
           </li>
         ))}
       </ul>
-      {chan}
     </>
   );
 }
@@ -221,6 +202,8 @@ const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bang
  * Không cần JavaScript: bảng xổ và ngăn kéo điện thoại là `<details>`. Máy tính (≥ 1100 px) mỗi mục có bố cục theo nội
  * dung: Sản phẩm rộng bằng khung nội dung (6 nhóm, ảnh nhỏ như trang danh mục), Thương hiệu lưới logo, Giải pháp chia theo
  * bối cảnh dùng, mục còn lại danh sách gọn. Điện thoại: ngăn kéo, mỗi mục có con là một nhóm mở rộng.
+ * Mục có trang riêng (23/11): bấm tên là tới trang tổng của mục; mũi tên bên cạnh (hoặc rê chuột) mở bảng xổ, nên bảng
+ * không còn nút "Xem tất cả".
  * MenuDong (client) thêm: rê chuột mở/đóng có trễ, một bảng mở mỗi lúc, Esc, bấm ra ngoài, phím mũi tên, trang đang xem.
  */
 export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienThi[] }) {
@@ -241,9 +224,14 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
             const kieu = kieuCua(m);
             return (
               <li key={m.nhan} className={`${s.coCon} ${kieu === "san-pham" ? s.coConRong : ""}`} data-tha>
-                <details className={s.tha} data-goc={m.href ?? undefined}>
-                  <summary className={s.muc}>
+                {m.href ? (
+                  <a href={m.href} className={`${s.muc} ${s.mucTen}`} data-ten-muc>
                     {m.nhan}
+                  </a>
+                ) : null}
+                <details className={s.tha} data-goc={m.href ?? undefined}>
+                  <summary className={`${s.muc} ${m.href ? s.mucMui : ""}`}>
+                    {m.href ? <span className="sr-only">Mở danh sách {m.nhan}</span> : m.nhan}
                     <svg className={s.mui} viewBox="0 0 12 12" aria-hidden="true">
                       <path d="M2.5 4.5 6 8l3.5-3.5" />
                     </svg>
@@ -273,11 +261,16 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
           <nav aria-label="Menu chính">
             <ul className={s.dsDiDong}>
               {muc.map((m) => (
-                <li key={m.nhan}>
+                <li key={m.nhan} className={m.con.length && m.href ? s.coConDiDong : undefined}>
+                  {m.con.length && m.href ? (
+                    <a href={m.href} className={s.lkDiDong}>
+                      {m.nhan}
+                    </a>
+                  ) : null}
                   {m.con.length ? (
                     <details className={s.nhomDiDong}>
-                      <summary className={s.lkDiDong}>
-                        {m.nhan}
+                      <summary className={`${s.lkDiDong} ${m.href ? s.muiDiDong : ""}`}>
+                        {m.href ? <span className="sr-only">Mở danh sách {m.nhan}</span> : m.nhan}
                         <svg className={s.mui} viewBox="0 0 12 12" aria-hidden="true">
                           <path d="M2.5 4.5 6 8l3.5-3.5" />
                         </svg>

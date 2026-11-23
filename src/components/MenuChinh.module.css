@@ -18,6 +18,8 @@
 }
 .coCon {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 /* Sản phẩm: bảng neo theo đầu trang (rộng bằng khung nội dung), không theo mục. */
 .coConRong {
@@ -51,19 +53,41 @@
 .tha[open] > .muc {
   color: var(--accent);
 }
+/* Mục có trang riêng (23/11): tên là liên kết tới trang tổng, mũi tên sát bên mở bảng; hai phần ghép thành một viên. */
+.mucTen {
+  padding-right: 4px;
+  border-radius: 999px 0 0 999px;
+}
+.mucMui {
+  justify-content: center;
+  min-width: 32px;
+  padding: 0 12px 0 6px;
+  border-radius: 0 999px 999px 0;
+}
+.coCon:hover > .mucTen,
+.coCon:hover > .tha > .mucMui,
+.coCon:has(> .tha[open]) > .mucTen {
+  background: var(--bg-alt);
+}
+.coCon:has(> .tha[open]) > .mucTen {
+  color: var(--accent);
+}
+.mucTen:hover {
+  color: var(--accent);
+}
 .muc:focus-visible,
 .oHang:focus-visible,
 .lkCon:focus-visible,
 .lkCap3:focus-visible,
 .dauNhomSp:focus-visible,
-.tatCa:focus-visible,
 .lkDiDong:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 /* Trang đang xem: gạch cam dưới mục cha (MenuDong gắn data-dang), chữ cam ở liên kết con. */
 .muc[aria-current="page"],
-.tha[data-dang] > .muc {
+.tha[data-dang] > .muc:not(.mucMui),
+.coCon:has(> .tha[data-dang]) > .mucTen {
   box-shadow: inset 0 -2px 0 var(--accent);
   border-radius: 999px 999px 0 0;
 }
@@ -335,10 +359,6 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.gioiThieu .chanBang {
-  margin-top: auto;
-  padding-top: 4px;
-}
 .gtAnh {
   display: flex;
   flex-direction: column;
@@ -357,45 +377,6 @@
 .gtAnh figcaption {
   color: var(--text-2);
   font-size: 0.8125rem;
-}
-
-/* Chân bảng: "Xem tất cả" màu cam, tách bằng một vạch mảnh. */
-.chanBang {
-  margin-top: 16px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-.bangNho .chanBang {
-  margin-top: 6px;
-  padding-top: 4px;
-}
-.tatCa {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  color: var(--accent);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.tatCa svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform var(--dur-fast) var(--ease);
-}
-.tatCa:hover {
-  background: var(--bg-alt);
-}
-.tatCa:hover svg {
-  transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -555,6 +536,23 @@
 .nhomDiDong[open] > .lkDiDong {
   color: var(--accent);
 }
+/* Ngăn kéo (23/11): tên mục tới trang tổng, ô mũi tên 56 px ở mép phải mở nhóm con ngay bên dưới. */
+.coConDiDong {
+  position: relative;
+}
+.coConDiDong > .lkDiDong {
+  padding-right: 56px;
+}
+.muiDiDong {
+  position: absolute;
+  top: 0;
+  right: 0;
+  justify-content: center;
+  width: 56px;
+}
+.coConDiDong:has(> .nhomDiDong[open]) > .lkDiDong {
+  color: var(--accent);
+}
 .noiDungDiDong {
   padding: 0 0 16px;
 }
@@ -590,8 +588,7 @@
   gap: 12px;
 }
 .noiDungDiDong .tieuDeNhom,
-.noiDungDiDong .lkCon,
-.noiDungDiDong .tatCa {
+.noiDungDiDong .lkCon {
   padding: 0;
 }
 .noiDungDiDong .lkMoTa {
@@ -606,11 +603,6 @@
 .noiDungDiDong .lkMoTa:hover,
 .noiDungDiDong .lkMoTa[aria-current="page"] {
   background: none;
-}
-.noiDungDiDong .chanBang {
-  margin-top: 8px;
-  padding-top: 0;
-  border-top: 0;
 }
 
 .phuDiDong {

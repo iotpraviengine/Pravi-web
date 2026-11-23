@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * - Esc đóng menu đang mở và trả focus về nút của nó;
  * - máy tính có chuột (23/11): rê vào mục cha mở sau 80 ms, rời ra đóng sau 220 ms (đi chéo xuống bảng không bị đóng);
  *   cú bấm ngay sau khi rê mở không làm đóng bảng;
- * - phím ↓ trên mục cha mở bảng và vào liên kết đầu; ↑/↓ đi giữa các liên kết trong bảng;
+ * - phím ↓ trên mục cha (tên hoặc mũi tên) mở bảng và vào liên kết đầu; ↑/↓ đi giữa các liên kết trong bảng;
  * - đánh dấu `aria-current="page"` cho liên kết trùng trang đang xem và `data-dang` cho mục cha chứa nó;
  * - đặt --dau-cao (chiều cao đầu trang) cho ngăn kéo điện thoại.
  */
@@ -48,6 +48,16 @@ export function MenuDong() {
         return;
       }
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      // Tên mục (liên kết tới trang tổng, 23/11): ↓ mở bảng của mục đó và vào liên kết đầu.
+      if (t.hasAttribute("data-ten-muc") && e.key === "ArrowDown") {
+        const bang = t.parentElement?.querySelector<HTMLDetailsElement>(":scope > details");
+        const dau = bang && lienKet(bang)[0];
+        if (!bang || !dau) return;
+        e.preventDefault();
+        bang.open = true;
+        dau.focus();
+        return;
+      }
       const d = t.closest<HTMLDetailsElement>("nav[data-menu] details");
       if (!d) return;
       const lk = lienKet(d);
