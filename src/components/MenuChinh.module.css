@@ -111,6 +111,13 @@
   width: 280px;
   padding: 10px;
 }
+/* Tài nguyên, Về SKV (23/11): bảng vừa nội dung, neo mép phải của mục (hai mục ở nửa phải hàng menu → không tràn màn hình). */
+.bang.bangGt {
+  right: -6px;
+  width: max-content;
+  max-width: min(600px, calc(100vw - 48px));
+  padding: 12px;
+}
 .bang.bangGp {
   left: 50%;
   transform: translateX(-50%);
@@ -276,6 +283,80 @@
   color: var(--text-2);
   font-size: 0.8125rem;
   font-weight: 700;
+}
+
+/* Tài nguyên, Về SKV: mỗi mục là tên đậm + một dòng mô tả; Về SKV có thêm ảnh đội ngũ bên phải. */
+.gioiThieu {
+  display: grid;
+  gap: 12px;
+}
+.gioiThieuAnh {
+  grid-template-columns: minmax(0, 330px) 220px;
+  align-items: stretch;
+}
+.gtCot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lkMoTa {
+  display: grid;
+  gap: 2px;
+  width: 330px;
+  max-width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.lkMoTaTen {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.lkMoTaVan {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.lkMoTa:hover {
+  background: var(--bg-alt);
+}
+.lkMoTa:hover .lkMoTaTen,
+.lkMoTa[aria-current="page"] .lkMoTaTen {
+  color: var(--accent);
+}
+.lkMoTa[aria-current="page"] {
+  background: var(--bg-alt);
+}
+.lkMoTa:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gioiThieu .chanBang {
+  margin-top: auto;
+  padding-top: 4px;
+}
+.gtAnh {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+.gtAnh img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+}
+.gtAnh figcaption {
+  color: var(--text-2);
+  font-size: 0.8125rem;
 }
 
 /* Chân bảng: "Xem tất cả" màu cam, tách bằng một vạch mảnh. */
@@ -512,6 +593,19 @@
 .noiDungDiDong .lkCon,
 .noiDungDiDong .tatCa {
   padding: 0;
+}
+.noiDungDiDong .lkMoTa {
+  width: auto;
+  min-height: 52px;
+  padding: 8px 0;
+}
+.noiDungDiDong .lkMoTaTen {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.noiDungDiDong .lkMoTa:hover,
+.noiDungDiDong .lkMoTa[aria-current="page"] {
+  background: none;
 }
 .noiDungDiDong .chanBang {
   margin-top: 8px;

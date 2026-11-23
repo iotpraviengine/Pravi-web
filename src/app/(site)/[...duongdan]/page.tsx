@@ -9,6 +9,15 @@ import { TrangNhomSanPham } from "@/components/mau-trang/TrangNhomSanPham";
 import { TrangSanPham } from "@/components/mau-trang/TrangSanPham";
 import { TrangDanhSachThuongHieu } from "@/components/mau-trang/TrangDanhSachThuongHieu";
 import { TrangThuong } from "@/components/mau-trang/TrangThuong";
+import { TrangDoiNgu } from "@/components/mau-trang/ve-skv/TrangDoiNgu";
+import { TrangDuLieuTai } from "@/components/mau-trang/ve-skv/TrangDuLieuTai";
+import { TrangHoiDap } from "@/components/mau-trang/ve-skv/TrangHoiDap";
+import { TrangLoiGioiThieu } from "@/components/mau-trang/ve-skv/TrangLoiGioiThieu";
+import { TrangTaiVe } from "@/components/mau-trang/ve-skv/TrangTaiVe";
+import { TrangTuyenDung } from "@/components/mau-trang/ve-skv/TrangTuyenDung";
+import { TrangVeSkv } from "@/components/mau-trang/ve-skv/TrangVeSkv";
+import { TrangVideo } from "@/components/mau-trang/ve-skv/TrangVideo";
+import { TrangViecLam } from "@/components/mau-trang/ve-skv/TrangViecLam";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from "@/lib/layTrang";
 import { docSoTrang } from "@/lib/phanTrang";
@@ -88,6 +97,29 @@ async function NoiDung({ params, searchParams }: Props) {
     case "trang":
       // /thuong-hieu/ (trang WordPress cũ): mẫu tổng mục thương hiệu theo sườn, dựng từ dữ liệu hãng (21/11).
       if (trang.slug === "thuong-hieu") return <TrangDanhSachThuongHieu />;
+      // Mục Về SKV và Tài nguyên (23/11): mẫu riêng, chữ từ src/lib/noi-dung-ve-skv.ts (không dựng `noiDung` CMS).
+      switch (trang.slug) {
+        case "ve-skv-lighting":
+          return <TrangVeSkv />;
+        case "ve-skv-lighting/loi-gioi-thieu":
+          return <TrangLoiGioiThieu />;
+        case "doi-ngu-nhan-su":
+          return <TrangDoiNgu />;
+        case "ve-skv-lighting/tuyen-dung":
+          return <TrangTuyenDung />;
+        case "ve-skv-lighting/tuyen-dung/thiet-ke-do-hoa":
+          return <TrangViecLam />;
+        case "download-3":
+          return <TrangTaiVe />;
+        case "tai-du-lieu-phu-kien-man-led":
+        case "tai-du-lieu-den-san-khau":
+        case "tai-thiet-bi-hieu-ung":
+          return <TrangDuLieuTai doc={trang.doc} />;
+        case "video":
+          return <TrangVideo />;
+        case "faq":
+          return <TrangHoiDap doc={trang.doc} />;
+      }
       return <TrangThuong doc={trang.doc} />;
     case "cong-trinh":
       return <TrangCongTrinh doc={trang.doc} />;

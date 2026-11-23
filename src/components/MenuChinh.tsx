@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ANH_NHOM } from "@/lib/anhNhom";
 import { chuCau } from "@/lib/chuCau";
 import type { MucCon, MucHienThi } from "@/lib/dieuHuong";
+import { ANH_DOI_NGU, MO_TA_MUC } from "@/lib/noi-dung-ve-skv";
 
 import { MenuDong } from "./MenuDong";
 import s from "./MenuChinh.module.css";
@@ -55,7 +56,9 @@ function nhomBoiCanh(ds: MucCon[]) {
   return [...ra, { ten: "Ứng dụng khác", ds: khac }].filter((g) => g.ds.length);
 }
 
-type Kieu = "san-pham" | "thuong-hieu" | "giai-phap" | "danh-sach";
+type Kieu = "san-pham" | "thuong-hieu" | "giai-phap" | "gioi-thieu" | "danh-sach";
+/** Tài nguyên và Về SKV (23/11): bảng có mô tả một dòng cho mỗi mục; Về SKV thêm ảnh thật của đội ngũ. */
+const MUC_GIOI_THIEU = new Set(["/tai-nguyen/", "/ve-skv-lighting/"]);
 const kieuCua = (m: MucHienThi): Kieu =>
   m.href === "/san-pham/" || m.con.some((c) => c.con.length)
     ? "san-pham"
@@ -63,7 +66,9 @@ const kieuCua = (m: MucHienThi): Kieu =>
       ? "thuong-hieu"
       : m.href === "/giai-phap/" && m.con.length > 3
         ? "giai-phap"
-        : "danh-sach";
+        : m.href && MUC_GIOI_THIEU.has(m.href)
+          ? "gioi-thieu"
+          : "danh-sach";
 
 const MuiTen = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -165,6 +170,34 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
       </>
     );
 
+  if (kieu === "gioi-thieu") {
+    const coAnh = !diDong && m.href === "/ve-skv-lighting/";
+    return (
+      <div className={`${s.gioiThieu} ${coAnh ? s.gioiThieuAnh : ""}`}>
+        <div className={s.gtCot}>
+          <ul className={s.danhSach}>
+            {m.con.map((c) => (
+              <li key={c.href}>
+                <a href={c.href} className={s.lkMoTa}>
+                  <span className={s.lkMoTaTen}>{c.nhan}</span>
+                  {MO_TA_MUC[c.href] ? <span className={s.lkMoTaVan}>{MO_TA_MUC[c.href]}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {chan}
+        </div>
+        {coAnh ? (
+          <figure className={s.gtAnh}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
+            <img src={ANH_DOI_NGU.src} width={ANH_DOI_NGU.w} height={ANH_DOI_NGU.h} alt={ANH_DOI_NGU.alt} loading="lazy" decoding="async" />
+            <figcaption>Đội ngũ SKV tại triển lãm</figcaption>
+          </figure>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <>
       <ul className={s.danhSach}>
@@ -181,7 +214,7 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
   );
 }
 
-const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bangHang, "giai-phap": s.bangGp, "danh-sach": s.bangNho };
+const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bangHang, "giai-phap": s.bangGp, "gioi-thieu": s.bangGt, "danh-sach": s.bangNho };
 
 /**
  * Menu chính trang con (T099, T104 — FR-017, FR-018), thiết kế lại 23/11 đồng bộ trang danh mục /san-pham/.

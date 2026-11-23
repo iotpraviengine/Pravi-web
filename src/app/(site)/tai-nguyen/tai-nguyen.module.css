@@ -1,48 +1,209 @@
-/* /tai-nguyen/ (T106). */
-.thuVien {
-  padding-bottom: 64px;
+/* /tai-nguyen/ (T106, thiết kế lại 23/11). Hệ chữ, khoảng cách, nút dùng chung ở ve-skv.module.css; ở đây chỉ phần riêng:
+   các mục con có ảnh và thư viện tài liệu dạng hàng (tên + thông tin bên trái, nút tải bên phải). */
+
+/* ---------- trong mục này (cột phải phần mở đầu): ba hàng ảnh vuông nhỏ + tên + một dòng ---------- */
+.trongMuc .tenNhom {
+  margin-bottom: 12px;
 }
-.thuVien h2 {
-  margin: 0 0 16px;
-  font-size: var(--step-lead);
-}
-.nhom {
-  margin-bottom: 24px;
-}
-.nhom h3 {
-  margin: 0 0 8px;
-  font-size: var(--step-small);
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.nhom ul {
+.muc {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.nhom a {
-  display: flex;
+.mucLk {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0 4px;
-  min-height: 48px;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
+  gap: 20px;
+  height: 100%;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
   color: var(--text);
   text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
 }
-.nhom a:hover {
-  background: var(--bg-alt);
+.mucLk:hover {
+  background: var(--control);
 }
-.ban {
+.mucLk:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.mucAnh {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--control);
+}
+.mucAnh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mucChu {
+  display: grid;
+  gap: 6px;
+}
+.mucTen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mucLk:hover .mucTen {
+  color: var(--accent);
+}
+.mucVan {
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* ---------- thư viện ---------- */
+.dauThuVien {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  gap: 16px var(--khoang-luoi);
+  margin-bottom: 28px;
+}
+.dauThuVien h2 {
+  margin: 0;
+}
+.danThuVien {
+  max-width: 60ch;
+  margin: 0;
   color: var(--text-2);
+  line-height: 1.6;
 }
-.loai {
-  margin-left: auto;
-  color: var(--text-3);
+.nhom + .nhom {
+  margin-top: clamp(40px, 4.4vw, 64px);
+}
+.tenNhom {
+  margin: 0 0 12px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.ds {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Hàng tài liệu: nền xen kẽ một bậc tông (không kẻ), cả hàng bấm được để tải (liên kết "Tải PDF" phủ hàng). */
+.hang {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.hang:hover {
+  background: var(--control);
+}
+.ten {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.tenTl {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.phu {
+  color: var(--text-2);
   font-size: var(--step-small);
+}
+.sp {
+  position: relative;
+  z-index: 1;
+  color: var(--text-2);
+  font-size: var(--step-small);
+}
+.sp a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-control);
+  text-underline-offset: 3px;
+}
+.sp a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.tai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.tai::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.hang .tai::after {
+  border-radius: var(--radius-md);
+}
+.tai svg {
+  color: var(--accent);
+}
+.hang:hover .tai {
+  background: var(--text);
+  color: var(--bg);
+}
+.hang:hover .tai svg {
+  color: inherit;
+}
+.tai:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.tai svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 999px) {
+  .mucLk {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .dauThuVien {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 599px) {
+  .hang {
+    grid-template-columns: 1fr;
+    padding: 14px 16px;
+  }
+  .tai {
+    justify-self: start;
+  }
 }
