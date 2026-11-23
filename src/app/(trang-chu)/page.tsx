@@ -86,7 +86,7 @@ export default async function TrangChu() {
   const MENU_TREN = dh.muc
     .filter((m): m is typeof m & { href: string } => Boolean(m.href))
     .map((m) => ({ nhan: m.nhan, url: m.href, phan: PHAN_THEO_URL[m.href] ?? "" }));
-  const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen,...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
+  const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen, "/san-pham/", "/bao-gia/",...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
     .filter((u): u is string => Boolean(u) && u!.startsWith("/") && !u!.startsWith("//"))
     .map(khoa)
     .filter((k): k is string => k !== null);
@@ -103,6 +103,9 @@ export default async function TrangChu() {
   };
   const lkCT = lk(dichCT);
   const lkTin = lk(dichTin);
+  // Nút báo giá và gọi theo kiểu web mới (người dùng 23/11): "Nhận báo giá" mở trang /bao-gia/ như các trang con.
+  const lkSp = lk("/san-pham/");
+  const lkBaoGia = lk("/bao-gia/") ?? "/bao-gia/";
 
   const dongCongTrinh = (ds: typeof congTrinh, nguoc = false) => (
     <ul className={`marq__row${nguoc ? " marq__row--rev" : ""}`}>
@@ -148,7 +151,7 @@ export default async function TrangChu() {
         </nav>
         {/* Người dùng 21/11: bỏ số điện thoại ở thanh trên (hotline vẫn ở khối liên hệ cuối trang). */}
         <div className="nav__end">
-          <a className="btn btn--primary nav__cta" href="#nhan-bao-gia">
+          <a className="btn btn--primary nav__cta" href={lkBaoGia}>
             Nhận báo giá
           </a>
         </div>
@@ -189,11 +192,13 @@ export default async function TrangChu() {
                 </h1>
                 {tc.doanDau ? <p className="hero__lead">{tc.doanDau}</p> : null}
                 <div className="actions">
-                  <a className="btn btn--primary" href="#nhan-bao-gia">
+                  {lkSp ? (
+                    <a className="btn btn--primary" href={lkSp}>
+                      Xem sản phẩm
+                    </a>
+                  ) : null}
+                  <a className={`btn ${lkSp ? "btn--ghost" : "btn--primary"}`} href={lkBaoGia}>
                     Nhận báo giá
-                  </a>
-                  <a className="btn btn--ghost" href={tel}>
-                    Gọi {lh.hotline}
                   </a>
                 </div>
               </div>
@@ -545,6 +550,9 @@ export default async function TrangChu() {
                   </ul>
                 ) : null}
                 <p className="close__links">
+                  <a className="btn btn--primary" href={lkBaoGia}>
+                    Nhận báo giá
+                  </a>
                   <a className="btn btn--ghost" href={tel}>
                     Gọi {lh.hotline}
                   </a>

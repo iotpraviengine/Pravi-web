@@ -61,14 +61,13 @@ test("trang chủ: đủ cảnh, không lỗi console, không tràn ngang", asyn
   await page.screenshot({ path: `du-lieu/bao-cao/trang-chu-${ti.project.name}.png` });
 });
 
-test("gọi và Zalo trong tối đa 2 lần chạm từ đầu trang", async ({ page }) => {
+test("đầu trang: Xem sản phẩm + Nhận báo giá (mở /bao-gia/); cuối trang: Nhận báo giá · Gọi · Nhắn Zalo", async ({ page }) => {
   await page.goto("/");
-  // Chạm 1: nút gọi ở đầu trang (luôn có).
-  const goi = page.locator('a[href^="tel:"]:visible').first();
-  await expect(goi).toBeVisible();
-  // Zalo: chạm "Nhận báo giá" (1) → khung liên hệ có "Nhắn Zalo" (2).
-  await page.locator('.hero__copy a[href="#nhan-bao-gia"]').click();
-  await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toBeVisible();
+  await expect(page.locator(".hero__copy .actions a")).toHaveText(["Xem sản phẩm", "Nhận báo giá"]);
+  await expect(page.locator('.hero__copy a[href="/bao-gia/"]')).toBeVisible();
+  await expect(page.locator('.nav__cta[href="/bao-gia/"]')).toBeVisible();
+  await expect(page.locator("#bao-gia .close__links a.btn")).toHaveText(["Nhận báo giá", /^Gọi /, "Nhắn Zalo"]);
+  await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toHaveCount(1);
 });
 
 test("tắt JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo, form gửi được", async ({ browser }) => {
