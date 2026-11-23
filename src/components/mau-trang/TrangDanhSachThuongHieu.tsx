@@ -17,8 +17,8 @@ type Hang = { id: number; ten: string; slug: string; gioiThieu?: string | null; 
 
 /**
  * Trang "Thương hiệu" (/thuong-hieu/, 21/11) — thay nội dung WordPress cũ (một cột ảnh và logo xếp dọc, lệch trái).
- * Sườn: trang tổng mục — giới thiệu mục, thẻ dẫn tới từng hãng, nhận báo giá. Hãng trọng tâm (sếp 21/11: NovaStar, PixelHue,
- * BOE, rồi LedMan, DJPower, Muxwave) là khối lớn như ô trang chủ; hãng còn lại xếp lưới gọn. Chỉ hãng đang có sản phẩm.
+ * Sườn: trang tổng mục — giới thiệu mục, thẻ dẫn tới từng hãng, nhận báo giá. Mọi hãng chung một lưới thẻ cùng cỡ
+ * (người dùng 23/11, bỏ chia trọng tâm / khác). Chỉ hãng đang có sản phẩm.
  */
 export async function TrangDanhSachThuongHieu() {
   const payload = await layPayload();
@@ -43,8 +43,6 @@ export async function TrangDanhSachThuongHieu() {
     }),
   );
   const coSp = ds.map((h, i) => ({ ...h, so: thongTin[i].so, mo: thongTin[i].mo, href: dd.get(h.slug) ?? null })).filter((h) => h.so > 0);
-  const lon = coSp.filter((h) => h.trongTam);
-  const nho = coSp.filter((h) => !h.trongTam);
   const tongSp = coSp.reduce((t, h) => t + h.so, 0);
 
   return (
@@ -77,30 +75,13 @@ export async function TrangDanhSachThuongHieu() {
         </p>
       </div>
 
-      {lon.length ? (
-        <section className={s.khoiLon} aria-labelledby="hang-trong-tam">
-          <h2 id="hang-trong-tam" className={s.tieuDeKhoi}>
-            Hãng trọng tâm
-          </h2>
+      {/* Người dùng 23/11: một danh sách chung, không tách "hãng trọng tâm" / "hãng khác"; thứ tự theo thuTu trong CMS. */}
+      {coSp.length ? (
+        <section className={s.khoiLon} aria-label="Danh sách hãng">
           <ul className={s.luoiHangLon}>
-            {lon.map((h) => (
+            {coSp.map((h) => (
               <li key={h.id}>
                 <TheHang h={h} lon />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {nho.length ? (
-        <section className={s.khoiLon} aria-labelledby="hang-khac">
-          <h2 id="hang-khac" className={s.tieuDeKhoi}>
-            Các hãng khác
-          </h2>
-          <ul className={s.luoiHangNho}>
-            {nho.map((h) => (
-              <li key={h.id}>
-                <TheHang h={h} />
               </li>
             ))}
           </ul>
