@@ -78,8 +78,11 @@ test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về
   const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
-  // Chân trang (bố cục Apple, 22/11): mỗi mục cấp 1 là một tiêu đề nhóm; hàng cuối có Sơ đồ trang.
-  await expect(page.locator("footer nav[aria-label='Chân trang'] h2 a")).toHaveCount(9);
+  // Chân trang (thiết kế lại 23/11): 6 nhóm điều hướng có tiêu đề + cột Liên hệ bấm được; hàng cuối có Sơ đồ trang.
+  await expect(page.locator("footer nav[aria-label='Chân trang'] details > summary")).toHaveCount(6);
+  await expect(page.locator("footer a[href^='tel:']").first()).toBeVisible();
+  await expect(page.locator("footer a[href^='mailto:']")).toHaveCount(1);
+  await expect(page.locator("footer a[href^='https://zalo.me/']")).toHaveCount(1);
   await expect(page.locator("footer").getByRole("link", { name: "Sơ đồ trang" })).toHaveAttribute("href", "/so-do-trang/");
 });
 
@@ -246,7 +249,8 @@ test("sơ đồ trang: 200, có các nhóm của menu và chính sách", async (
 test("mục Thương hiệu chỉ có hãng trong sườn v5 (người dùng 22/11)", async ({ page }) => {
   await page.goto("/lien-he/");
   const DS = ["Novastar", "G-energy", "Pixelhue", "Ledman", "Yellow River", "MAGNIMAGE", "FILMBASE", "BOE MLED", "GLOSHINE", "DJPOWER", "MUXWAVE"];
-  const ten = await page.locator("footer nav[aria-label='Chân trang'] h2:has-text('Thương hiệu') + ul a").allTextContents();
+  // Chân trang 23/11: một số hãng ưu tiên + liên kết "Tất cả … thương hiệu" (bỏ dòng đó khi so).
+  const ten = (await page.locator("footer nav[aria-label='Chân trang'] details:has(summary:has-text('Thương hiệu')) ul a").allTextContents()).filter((t) => !/^Tất cả/.test(t.trim()));
   expect(ten.length).toBeGreaterThan(0);
   for (const t of ten) expect(DS, t).toContain(t.trim());
   // Thứ tự theo sườn.

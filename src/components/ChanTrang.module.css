@@ -1,55 +1,60 @@
-/* Chân trang theo bố cục chân trang Apple (người dùng 22/11). Màu đặt riêng ở đây vì trang chủ không nạp globals.css:
-   nền sáng ở trang con, .toi cho trang chủ nền tối. Chữ liên kết 14 px, tiêu đề nhóm 14 px đậm, dòng pháp lý 13 px. */
+/* Chân trang — thiết kế lại 23/11: nền than đậm, chữ sáng dịu, cam đỏ cho điểm nhấn và tương tác. Màu đặt riêng (trang chủ
+   không nạp globals.css). Liên kết 15 px, tiêu đề nhóm 15 px đậm trắng, pháp lý 13–14 px. */
 .chan {
-  --c-nen: #f5f5f7;
-  --c-chu: #1d1d1f;
-  --c-chu-2: #424245;
-  --c-chu-3: #5c5c61; /* 6:1 trên #f5f5f7 */
+  --c-nen: #111418;
+  --c-chu: #f2f4f7;
+  --c-chu-2: #c3cad4; /* ≈ 11:1 trên nền */
+  --c-chu-3: #9aa3af; /* ≈ 6.8:1 */
+  --c-vach: rgba(255, 255, 255, 0.1);
+  --c-nhan: #ff8a70; /* cam đỏ sáng cho chữ trên nền tối */
+  --c-nut: #d23a1f;
   margin-top: clamp(72px, 9vw, 128px);
-  padding: clamp(40px, 5vw, 56px) max(var(--gutter, 16px), calc((100% - var(--container, 1200px)) / 2))
-    calc(96px + env(safe-area-inset-bottom));
+  padding: clamp(48px, 5vw, 72px) max(var(--gutter, 16px), calc((100% - var(--container, 1360px)) / 2)) calc(32px + env(safe-area-inset-bottom));
   background: var(--c-nen);
   color: var(--c-chu-2);
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-.toi {
-  --c-nen: #0a0c0f;
-  --c-chu: #f2f4f7;
-  --c-chu-2: #c9d0da;
-  --c-chu-3: #9aa3b0;
-  margin-top: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 .chan a {
   color: inherit;
   text-decoration: none;
+  transition: color var(--dur-fast, 0.2s) ease;
 }
 .chan a:hover {
   color: var(--c-chu);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+.chan a:focus-visible,
+.chan summary:focus-visible {
+  outline: 2px solid var(--c-nhan);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 .chan ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.chan svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-/* 5 cột (máy tính), 3 cột (máy tính bảng), 2 cột (điện thoại). */
-.luoi {
+/* ---------- Phần trên: 3 cột điều hướng + cột Liên hệ ---------- */
+.tren {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 24px;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 1.15fr);
+  gap: clamp(32px, 4vw, 64px);
 }
-@media (min-width: 761px) {
-  .luoi {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1000px) {
-  .luoi {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
+.dieuHuong {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(20px, 3vw, 40px);
+  grid-row: 1;
+  grid-column: 1;
 }
 .cot {
   display: grid;
@@ -57,94 +62,296 @@
   gap: 28px;
 }
 .tieuDe {
-  margin: 0 0 6px;
-  font-size: inherit;
-  font-weight: 600;
-  line-height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
   color: var(--c-chu);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: default;
 }
-.tieuDe a {
-  display: inline-block;
-  padding-block: 5px;
+.tieuDe::-webkit-details-marker {
+  display: none;
+}
+.mui {
+  display: none;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
 }
 .nhom li a {
   display: inline-block;
   padding-block: 5px;
-  text-wrap: pretty;
+}
+.nhom li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .xemHet {
-  color: var(--c-chu) !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--c-nhan) !important;
   font-weight: 600;
 }
-@media (pointer: coarse) {
-  .tieuDe a,
-  .nhom li a {
-    padding-block: 9px;
-  }
+.xemHet svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+.xemHet:hover svg {
+  transform: translateX(3px);
 }
 
-/* Dòng liên hệ (như "More ways to shop" của Apple). */
+/* Cột Liên hệ: một khối nền nhạt hơn, hotline lớn. */
 .lienHe {
-  margin: clamp(32px, 4vw, 48px) 0 0;
-  color: var(--c-chu-3);
-  text-wrap: pretty;
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
 }
-.lienHe a {
-  color: var(--c-chu-2);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.tieuDeLh {
+  margin: 0;
+  color: var(--c-chu);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.hotline {
+  display: grid;
+  gap: 2px;
+}
+.soLon {
+  color: var(--c-chu);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
-
-.duoi {
-  display: grid;
-  gap: 16px;
-  /* Không kẻ đường ngang (taste): tách bằng khoảng trống. */
-  margin-top: 28px;
-  font-size: 0.8125rem;
+.hotline:hover .soLon {
+  color: var(--c-nhan);
+}
+.nhanNho {
+  display: block;
   color: var(--c-chu-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
-.congTy p {
+.kenh {
+  display: grid;
+  gap: 4px;
+}
+.kenh a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 10px;
+  margin-inline: -10px;
+  border-radius: 10px;
+  color: var(--c-chu);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kenh a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.kenh svg {
+  width: 20px;
+  height: 20px;
+  margin-inline: 6px;
+  color: var(--c-chu-2);
+}
+.oZalo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0068ff;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+.nutBaoGia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 999px;
+  background: var(--c-nut);
+  color: #fff !important;
+  font-weight: 600;
+}
+.nutBaoGia:hover {
+  background: #b8301a;
+}
+.lienHe > .xemHet {
+  justify-self: center;
+}
+
+/* ---------- Phần giữa: thông tin doanh nghiệp ---------- */
+.giua {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(40px, 4vw, 56px);
+  padding-top: clamp(28px, 3vw, 36px);
+  border-top: 1px solid var(--c-vach);
+}
+.tenCty {
+  margin: 0 0 14px;
+  color: var(--c-chu-2);
+  font-size: 0.9375rem;
+}
+.tenCty strong {
+  color: var(--c-chu);
+  font-weight: 600;
+}
+.ttCty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px clamp(20px, 3vw, 48px);
   margin: 0;
-  text-wrap: pretty;
+  font-size: 0.875rem;
 }
-.congTy p + p {
-  margin-top: 4px;
+.ttCty div {
+  display: grid;
+  gap: 2px;
 }
-.hangCuoi {
+.ttCty dt {
+  color: var(--c-chu-3);
+  font-size: 0.8125rem;
+}
+.ttCty dd {
+  margin: 0;
+  color: var(--c-chu-2);
+  max-width: 44ch;
+}
+.mxh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mxh a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Phần cuối: bản quyền + chính sách ---------- */
+.duoi {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 28px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--c-vach);
+  color: var(--c-chu-3);
+  font-size: 0.8125rem;
 }
 .banQuyen {
   margin: 0;
 }
-.chinhSach,
-.mxh {
+.chinhSach {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
 }
-.mxh {
-  margin-left: auto !important;
-}
-.chinhSach a,
-.mxh a {
+.chinhSach a {
   display: inline-block;
   padding-block: 8px;
-  color: var(--c-chu-2);
+  color: var(--c-chu-3);
 }
+.chinhSach a:hover {
+  color: var(--c-chu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Máy tính bảng ---------- */
+@media (max-width: 1099px) {
+  .tren {
+    grid-template-columns: 1fr;
+  }
+  .lienHe {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .tieuDeLh,
+  .kenh {
+    grid-column: 1 / -1;
+  }
+  .kenh {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .dieuHuong {
+    grid-row: 2;
+  }
+  .ttCty {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ttCty div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Điện thoại: Liên hệ lên đầu, nhóm điều hướng thu gọn ---------- */
 @media (max-width: 760px) {
-  .hangCuoi {
-    display: grid;
-    gap: 4px;
-  }
-  .mxh {
-    margin-left: 0 !important;
-  }
-  /* Chừa chỗ cho hai nút nổi (48 + 10 + 48 px) để dòng cuối không bị che. */
   .chan {
-    padding-bottom: calc(136px + env(safe-area-inset-bottom));
+    padding-bottom: calc(136px + env(safe-area-inset-bottom)); /* chừa chỗ hai nút nổi */
+  }
+  .lienHe {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .dieuHuong {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .cot {
+    gap: 0;
+  }
+  .nhom {
+    border-bottom: 1px solid var(--c-vach);
+  }
+  .tieuDe {
+    min-height: 56px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .mui {
+    display: block;
+  }
+  .nhom[open] .mui {
+    transform: rotate(180deg);
+  }
+  .nhom ul {
+    padding-bottom: 14px;
+  }
+  .nhom li a {
+    padding-block: 10px;
+  }
+  .ttCty {
+    grid-template-columns: 1fr;
+  }
+  .duoi {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
