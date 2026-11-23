@@ -378,21 +378,10 @@ html.js .cp--pitch .copy { max-width: 440px; }
 .cp--pitch h2 { font-size: var(--t-h2); }
 
 /* 3. đèn sân khấu */
-/* Video đèn thật: ảnh tĩnh, intro (bật đèn), vòng lặp xếp chồng; chỉ lớp có .hien được thấy, đổi lớp bằng mờ dần ngắn */
-.den { background: #050608; }
-.den picture { display: contents; }
-.den__poster, .den__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% 50%; opacity: 0; transition: opacity .45s cubic-bezier(.16, 1, .3, 1); }
-.den .hien { opacity: 1; }
-.den__vid--lap.hien { transition-duration: 0s; }   /* khung đầu vòng lặp trùng khung cuối intro: thay ngay, không nháy */
-.scrim--den { background: linear-gradient(to right, rgba(5, 6, 8, .86) 0%, rgba(5, 6, 8, .55) 30%, rgba(5, 6, 8, 0) 56%), linear-gradient(to top, rgba(5, 6, 8, .7) 0%, rgba(5, 6, 8, 0) 40%); }
-html.js .cp--stage .copy { max-width: 520px; }
+.stage__img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
+.stage__fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+html.js .cp--stage .copy { max-width: 560px; }
 .cp--stage h2 { font-size: var(--t-h2); }
-@media (max-width: 760px) {
-  html.js .sc .den { bottom: 30%; }   /* điện thoại: đèn chiếm phần trên, chữ nằm dưới trên nền tối */
-  .den__poster, .den__vid { object-position: 50% 40%; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
-  .scrim--den { background: linear-gradient(to top, rgba(5, 6, 8, .96) 0%, rgba(5, 6, 8, .8) 34%, rgba(5, 6, 8, 0) 56%); }
-}
-@media (prefers-reduced-motion: reduce) { .den__vid { display: none; } .den__poster, .den__vid { transition: none; } }
 
 /* phần cuộn thường */
 /* Mọi phần cùng một khung: mép trái/phải = lề của thanh menu và chữ đầu trang (--gutter),

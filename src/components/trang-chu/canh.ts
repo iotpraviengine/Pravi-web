@@ -254,29 +254,89 @@ export function khoiDongCanh() {
   chips.forEach(function (b) { b.addEventListener('click', function () { setPitch(b.getAttribute('data-p'), true); }); });
 
   /* ---------- 3. đèn sân khấu bật dần theo cuộn ---------- */
-  // Video quay đèn thật (Pexels 39472140): den-intro = đèn tắt rồi bật, tia phóng ra từ chính mặt kính;
-  // den-lap = thân đèn trong khói, máy quay trượt chậm, lặp liền mạch (khung đầu = khung cuối của intro).
-  // Cuộn tới: phát intro một lần rồi chuyển sang lặp. Giảm chuyển động: chỉ ảnh tĩnh. Không vẽ thêm tia.
-  var stSc = $('.sc--stage'), cpStage = $('.cp--stage');
-  var denIntro = $('.den__vid--intro'), denLap = $('.den__vid--lap'), denPoster = $('.den__poster');
-  var st = { run: false }, stP = 0, stTop = 0, stVisible = false, denTrong = false;
-  function layoutStage() { stTop = stSc.getBoundingClientRect().top + scrollY; }
-  function stageP() { return st.run ? 1 : 0; }
-  function khiSan(v, cb) { if (v._ready) { cb(); return; } loadVid(v); v.addEventListener('loadeddata', cb, { once: true }); }   // loadVid bỏ qua cb nếu video đang tải dở
-  function denHien(el) { [denPoster, denIntro, denLap].forEach(function (x) { x.classList.toggle('hien', x === el); }); }
-  function denChayLap() { khiSan(denLap, function () { if (!denTrong || !st.run) return; denLap.currentTime = 0; denHien(denLap); if (!DUNG) play(denLap); }); }
-  function denVao() {
-    denTrong = true; cpStage.classList.add('on');
-    if (RM || st.run) return;   // giảm chuyển động: giữ ảnh tĩnh của thân đèn
-    st.run = true;
-    loadVid(denLap);   // tải sẵn vòng lặp để chuyển không hở khung
-    khiSan(denIntro, function () { if (!denTrong) return; denIntro.currentTime = 0; denHien(denIntro); if (!DUNG) play(denIntro); });
+  // Ảnh chụp thật (Pexels 2177814, đã cắt chữ thương hiệu bên trái), chụp lúc đèn đang bật.
+  // Cuộn tới chỉ để BẮT ĐẦU: cảnh tự chạy theo thời gian (~5,2 s), một lần mỗi lần tải trang, xong giữ cảnh sáng.
+  // Nền tối nhẹ (vẫn thấy giàn), rồi từng cụm đèn "mở" lại tia thật của ảnh bằng mặt nạ mềm + vệt sáng trên sàn;
+  // vùng quanh cụm sáng lên, cuối cùng cả ảnh về độ sáng gốc. Ra khỏi màn hình thì dừng đếm thời gian, không vẽ.
+  var stSc = $('.sc--stage'), stStage = $('.sc--stage .sc__stage'), stImg = $('.stage__img'), stC = $('.stage__fx'), sctx2 = stC.getContext('2d');
+  var cpStage = $('.cp--stage');
+  var SW = 2120, SH = 1578, SX0 = 140;   // khung ảnh sau khi cắt, đơn vị px ảnh gốc 2400x1578
+  function sx(x) { return (x - SX0) / SW; } function sy(y) { return y / SH; }
+  // 17 đèn beam trên giàn: [x tại đèn (y 1018), x chân tia trên sàn (y 1468)]
+  var BEAM = [[709, 607], [761, 685], [812, 753], [875, 814], [923, 888], [979, 954], [1101, 1033], [1149, 1120], [1197, 1168], [1252, 1252],
+    [1351, 1392], [1465, 1467], [1524, 1524], [1567, 1625], [1636, 1687], [1683, 1744], [1739, 1833]];
+  // cụm: [chỉ số đèn, thời điểm bật (tỉ lệ thời lượng), vùng nền quanh cụm]
+  var CUM = [
+    { d: [8, 7, 9, 6, 10], t: 0.06, nen: [[1060, 960], [1420, 960], [1440, 1500], [1000, 1500]] },
+    { d: [3, 2, 4, 1, 5, 0], t: 0.24, nen: [[660, 960], [1010, 960], [990, 1500], [560, 1500]] },
+    { d: [13, 12, 14, 11, 15, 16], t: 0.38, nen: [[1430, 960], [1790, 960], [1880, 1500], [1440, 1500]] }
+  ];
+  var WEDGE = [[[0, 870], [210, 860], [960, 1480], [720, 1578], [0, 1578]], [[2400, 850], [2190, 860], [1440, 1480], [1690, 1578], [2400, 1578]]];   // hai chùm tia xiên hai bên
+  var DUR = 5.2, st = { t: 0, run: false, done: false, last: 0 };
+  var stR = null, stP = 0, stTop = 0, stVisible = false, stMask = d.createElement('canvas'), mctx = stMask.getContext('2d');
+  function layoutStage() {
+    var r = stStage.getBoundingClientRect(), w = r.width, h = r.height, A = SW / SH;
+    // chỉ lấy phần dưới ảnh (giàn truss, tia, sàn diễn: y 38%–100%), bỏ bớt trần
+    if (w / h >= 1.05) { var hh = Math.max(h / 0.62, w / A), ww = hh * A; stR = { x: (w - ww) / 2, y: h - hh, w: ww, h: hh }; }
+    else { var hh2 = h, ww2 = hh2 * A; stR = { x: (w - ww2) / 2, y: h * 0.68 - hh2, w: ww2, h: hh2 }; }   // điện thoại: cảnh ở 68% trên, chữ nằm dưới
+    place(stImg, stR, 1600, Math.round(1600 / A));
+    stC.width = Math.round(w * dpr); stC.height = Math.round(h * dpr);
+    stMask.width = stC.width; stMask.height = stC.height;
+    stTop = stSc.getBoundingClientRect().top + scrollY;
   }
-  // ra hẳn khỏi màn hình: dừng, về ảnh tĩnh; lần sau cuộn tới đèn lại bật từ đầu
-  function denRa() { denTrong = false; st.run = false; [denIntro, denLap].forEach(function (v) { if (v._ready) v.pause(); }); denHien(denPoster); }
-  function denDung(v) { if (v) { if (denIntro._ready) denIntro.pause(); if (denLap._ready) denLap.pause(); } else if (denTrong && !RM) { if (denIntro.classList.contains('hien')) play(denIntro); else if (denLap._ready && st.run) play(denLap); } }
-  denIntro.addEventListener('ended', denChayLap);
-  function drawStage() { cpStage.classList.toggle('on', st.run || RM); }   // giữ tên cho vòng lặp chung; video tự chạy, không vẽ khung nào
+  // thời gian chỉ chạy khi khối đang trong màn hình và không bấm dừng
+  function stageP(now) {
+    if (RM || st.done) return 1;
+    if (st.run && stVisible && !DUNG) { if (st.last) st.t += Math.min(0.1, (now - st.last) / 1000); st.last = now; } else st.last = 0;
+    var p = clamp(st.t / DUR, 0, 1); if (p >= 1) st.done = true; return p;
+  }
+  function denVao() { if (!st.run) { st.run = true; st.last = 0; } }   // chỉ kích hoạt, phần còn lại tự chạy theo thời gian
+  function denRa() { st.last = 0; if (st.run && !st.done) { st.done = true; stP = 1; drawStage(); } }   // lướt qua giữa chừng: quay lại sẽ thấy cảnh đã sáng đủ, không vẽ khi khuất
+  function denDung(v) { if (v && st.run) st.done = true; }   // bấm dừng giữa chừng: hiện ngay cảnh đã sáng đủ
+  function drawStage() {
+    if (!stR) return;
+    var p = stP, c = sctx2, m = mctx;
+    cpStage.classList.toggle('on', st.run || RM);   // chữ hiện ngay khi cảnh bắt đầu
+    // nền: tối nhẹ (vẫn thấy giàn) rồi về đúng ảnh chụp khi đủ đèn
+    var base = 0.27 + 0.73 * ease(ramp(p, 0.42, 0.96));
+    stImg.style.filter = p >= 1 ? 'none' : 'brightness(' + base.toFixed(3) + ') saturate(' + (0.5 + 0.5 * ramp(p, 0.3, 0.96)).toFixed(3) + ')';
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, stC.width, stC.height);
+    if (p >= 1 || !stImg.complete || !stImg.naturalWidth) return;   // xong: ảnh gốc hiện đủ, canvas trống
+    function X(x) { return (stR.x + sx(x) * stR.w) * dpr; } function Y(y) { return (stR.y + sy(y) * stR.h) * dpr; }
+    function poly(pts) { m.beginPath(); pts.forEach(function (q, i) { if (i) m.lineTo(X(q[0]), Y(q[1])); else m.moveTo(X(q[0]), Y(q[1])); }); m.closePath(); m.fill(); }
+    var sc = stR.w / SW * dpr;
+    m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, stMask.width, stMask.height);
+    var flash = [];
+    // vùng nền quanh cụm sáng lên trước (mờ, rộng) — ánh sáng dội ra phông và giàn
+    m.filter = 'blur(' + Math.max(6, 40 * sc).toFixed(1) + 'px)';
+    CUM.forEach(function (g) { var k = ramp(p, g.t + 0.02, g.t + 0.2); if (k > 0) { m.fillStyle = 'rgba(255,255,255,' + (0.4 * k) + ')'; poly(g.nen); } });
+    // từng tia: rìa mềm, đi từ đúng thấu kính xuống vệt sáng trên sàn
+    m.filter = 'blur(' + Math.max(2, 7 * sc).toFixed(1) + 'px)';
+    CUM.forEach(function (g) {
+      g.d.forEach(function (idx, n) {
+        var t0 = g.t + n * 0.022, k = ramp(p, t0, t0 + 0.06); if (k <= 0) return;
+        var b = BEAM[idx];
+        m.fillStyle = 'rgba(255,255,255,' + k + ')';
+        poly([[b[0] - 12, 1004], [b[0] + 12, 1004], [b[1] + 30, 1480], [b[1] - 30, 1480]]);
+        var kf = ramp(p, t0 + 0.03, t0 + 0.1);   // vệt sáng trên sàn đến ngay sau tia
+        if (kf > 0) { m.fillStyle = 'rgba(255,255,255,' + kf + ')'; m.beginPath(); m.ellipse(X(b[1]), Y(1476), 58 * sc, 20 * sc, 0, 0, 6.283); m.fill(); }
+        flash.push([b[0], ramp(p, t0, t0 + 0.015) * (1 - ramp(p, t0 + 0.04, t0 + 0.12))]);
+      });
+    });
+    WEDGE.forEach(function (wg, i) { var k = ramp(p, 0.56 + i * 0.06, 0.7 + i * 0.06); if (k > 0) { m.fillStyle = 'rgba(255,255,255,' + k + ')'; poly(wg); } });
+    m.filter = 'none'; m.globalCompositeOperation = 'source-in';
+    m.drawImage(stImg, stR.x * dpr, stR.y * dpr, stR.w * dpr, stR.h * dpr);   // canvas lấy điểm ảnh gốc, không theo filter CSS
+    c.drawImage(stMask, 0, 0);
+    // chớp nhẹ ở thấu kính đúng lúc mỗi đèn bật (nhỏ, ngắn)
+    c.globalCompositeOperation = 'lighter';
+    flash.forEach(function (f) {
+      if (f[1] <= 0.01) return;
+      var x = X(f[0]), y = Y(1012), r = 34 * sc;
+      var gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(235,248,255,' + (0.55 * f[1]) + ')'); gr.addColorStop(1, 'rgba(200,230,255,0)');
+      c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+    });
+    c.globalCompositeOperation = 'source-over';
+  }
 
   /* ---------- 4. khung sản phẩm ---------- */
   var tProc = $('.tile--proc'), net = $('.net--mini'), nsvg = $('.net--mini .net__lines'), hub = $('.net--mini .net__hub'), hubImg = $('.net--mini .net__hub img');
@@ -407,7 +467,7 @@ export function khoiDongCanh() {
     raf = 0; var more = false;
     if (pix.run) { pix.t = (now - pix.t0) / 1000; if (pix.t > 1.7) { pix.run = false; pix.done = true; } drawPix(); cpPitch.classList.toggle('on', pix.t > 0.9 || pix.done); if (splitEl) splitEl.classList.toggle('on', pix.t > 1.2 || pix.done); more = more || pix.run; }
     if (stVisible) {
-      stP = stageP(); drawStage();   // video tự chạy; vòng lặp chỉ cập nhật chữ, không giữ khung hình chạy liên tục
+      stP = stageP(now); drawStage(); more = more || (st.run && !st.done);   // chỉ xin khung hình khi cảnh đang chạy
     }
     if (np.run) { np.t = (now - np.t0) / 1000; if (np.t > 2.8) { np.run = false; np.done = true; } drawNet(); more = more || np.run; }
     if (snow.on && !DUNG) { snow.step(now); more = true; }
@@ -439,8 +499,9 @@ export function khoiDongCanh() {
     function () { pix.run = false; pix.done = false; pix.t = 0; dotsKey = ''; drawPix(); cpPitch.classList.remove('on'); if (splitEl) splitEl.classList.remove('on'); }, 0.5);
   // thấy là vẽ (đèn tắt); lọt quá nửa thì bắt đầu bật; ra khỏi màn hình thì tắt hết để lần sau chạy lại
   // lọt màn hình thì tải sẵn; lọt quá nửa thì bật đèn (intro) rồi lặp; ra hẳn khỏi màn hình thì dừng video
-  watch(stSc, function () { stVisible = true; loadVid(denIntro); kick(); }, function () { stVisible = false; denRa(); }, 0.01);
-  watch(stSc, function () { stVisible = true; denVao(); kick(); }, null, 0.5);
+  // lọt màn hình thì vẽ (tối nhẹ); lọt 40% thì bắt đầu bật đèn; ra hẳn thì ngừng đếm (chạy tiếp khi quay lại)
+  watch(stSc, function () { stVisible = true; kick(); }, function () { stVisible = false; denRa(); }, 0.01);
+  watch(stSc, function () { stVisible = true; denVao(); kick(); }, null, 0.4);
   watch(tProc, function () { if (np.run || np.done) return; np.run = true; np.t0 = performance.now(); kick(); },
     function () { np.run = false; np.done = false; np.t = 0; drawNet(); }, 0.45);
   if ('IntersectionObserver' in window) { var pre = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadVid(fxVid); pre.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' }); pre.observe(tFx); }
@@ -537,7 +598,7 @@ export function khoiDongCanh() {
     vw = innerWidth; vh = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
     layoutHero();
     var pr = dotsC.getBoundingClientRect(); dotsC.width = Math.round(pr.width * dpr); dotsC.height = Math.round(pr.height * dpr); dotsKey = ''; drawPix();
-    layoutStage(); stP = stageP(); drawStage();
+    layoutStage(); stP = stageP(performance.now()); drawStage();
     buildNet(); drawMiniLed(); snow.layout(); bub.layout(); if (RM) { snow.draw(); bub.draw(); } drawLed(); navNow(); floatNow(); navBg();
   }
   var lastW = 0;
