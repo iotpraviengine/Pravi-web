@@ -1,0 +1,129 @@
+"use client";
+
+import { useRef, useState } from "react";
+
+import s from "./ThuVienAnh.module.css";
+
+export type AnhTv = {
+  src: string;
+  srcSet?: string;
+  width?: number;
+  height?: number;
+  nho: string;
+};
+
+/**
+ * Thư viện ảnh sản phẩm (23/11): ảnh chính + dải thumbnail; bấm thumbnail đổi ảnh chính, bấm ảnh chính xem lớn (hộp thoại,
+ * mũi tên ←/→ chuyển ảnh, Esc đóng). Tắt JavaScript: ảnh đầu hiện sẵn, thumbnail là liên kết mở ảnh.
+ */
+export function ThuVienAnh({ anh, ten }: { anh: AnhTv[]; ten: string }) {
+  const [i, setI] = useState(0);
+  const hop = useRef<HTMLDialogElement>(null);
+  if (!anh.length) return null;
+  const a = anh[i];
+  const qua = (d: number) => setI((x) => (x + d + anh.length) % anh.length);
+  return (
+    <div className={s.tv}>
+      <button
+        type="button"
+        className={s.chinh}
+        onClick={() => hop.current?.showModal()}
+        aria-label={`Xem ảnh lớn: ${ten}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh WordPress phục vụ tĩnh, có srcset */}
+        <img
+          src={a.src}
+          srcSet={a.srcSet}
+          sizes="(min-width: 1024px) 560px, calc(100vw - 32px)"
+          width={a.width}
+          height={a.height}
+          alt={ten}
+          fetchPriority={i === 0 ? "high" : undefined}
+          decoding="async"
+        />
+        <span className={s.phongTo} aria-hidden="true">
+          <svg viewBox="0 0 20 20">
+            <path d="M8.5 3.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM16.5 16.5l-4.4-4.4M8.5 6.5v4M6.5 8.5h4" />
+          </svg>
+        </span>
+      </button>
+      {anh.length > 1 ? (
+        <ul className={s.day} aria-label="Ảnh sản phẩm">
+          {anh.map((x, k) => (
+            <li key={x.src}>
+              <a
+                href={x.src}
+                className={k === i ? s.dangChon : undefined}
+                aria-label={`Ảnh ${k + 1}/${anh.length}`}
+                aria-current={k === i ? "true" : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setI(k);
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail nhỏ */}
+                <img
+                  src={x.nho}
+                  alt=""
+                  width={72}
+                  height={72}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <dialog
+        ref={hop}
+        className={s.hop}
+        onClick={(e) => e.target === hop.current && hop.current?.close()}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") qua(1);
+          if (e.key === "ArrowLeft") qua(-1);
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh lớn */}
+        <img src={a.src} alt={ten} />
+        {anh.length > 1 ? (
+          <>
+            <button
+              type="button"
+              className={`${s.dieuHuong} ${s.truoc}`}
+              onClick={() => qua(-1)}
+              aria-label="Ảnh trước"
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M12.5 4 6.5 10l6 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={`${s.dieuHuong} ${s.sau}`}
+              onClick={() => qua(1)}
+              aria-label="Ảnh sau"
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7.5 4 6 6-6 6" />
+              </svg>
+            </button>
+            <p className={s.dem}>
+              {i + 1}/{anh.length}
+            </p>
+          </>
+        ) : null}
+        <button
+          type="button"
+          className={s.dong}
+          onClick={() => hop.current?.close()}
+          aria-label="Đóng"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" />
+          </svg>
+        </button>
+      </dialog>
+    </div>
+  );
+}

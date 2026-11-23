@@ -2077,3 +2077,193 @@ main > .nhomKhac {
   max-height: none;
   object-fit: cover;
 }
+
+/* ===== Trang chi tiết sản phẩm — rà lại 23/11: gọn, ít khoảng trống, thông tin chính trong màn đầu. ===== */
+.spTrang .khoi,
+.spTrang .khoiThongSo {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.spTrang .spHero {
+  margin-top: 8px;
+  gap: clamp(20px, 3vw, 48px);
+}
+@media (min-width: 960px) {
+  .spTrang .spHero {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+  .spTrang .spAnh {
+    top: calc(var(--dau-cao, 64px) + 16px);
+  }
+}
+.spTrang .spAnh {
+  max-width: 560px;
+  width: 100%;
+  justify-self: center;
+}
+.spTrang .spTen {
+  margin-top: 4px;
+}
+.spTrang .spThongSoChinh {
+  margin-top: 16px;
+}
+.spTrang .spCta {
+  margin-top: 18px;
+}
+/* Tiêu đề khối căn trái khi đặt trong lưới hai cột (video · tài liệu). */
+.tieuDeTrai {
+  margin: 0 0 14px;
+  font-size: var(--h2-trang, 1.75rem);
+  text-align: left !important;
+}
+.vdTl {
+  display: grid;
+  gap: 32px clamp(24px, 4vw, 56px);
+  align-items: start;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+@media (min-width: 900px) {
+  .vdTlHai {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.dsVideo2,
+.dsTaiLieu2 {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vdTl:not(.vdTlHai) .dsVideo2 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.theVideo {
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.anhVideo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #000;
+}
+.anhVideo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
+}
+.nutPhat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.nutPhat svg {
+  width: 64px;
+  height: 64px;
+  padding: 18px 16px 18px 20px;
+  border-radius: 50%;
+  background: rgba(210, 58, 31, 0.92);
+  fill: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+.theVideo:hover .nutPhat svg {
+  transform: scale(1.06);
+}
+.theVideo:hover .anhVideo img {
+  transform: scale(1.02);
+}
+.theVideo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-lg);
+}
+.tenVideo {
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nguonVideo {
+  color: var(--text-2);
+  font-size: var(--step-small);
+}
+.dsTaiLieu2 li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+}
+.tenTl {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.tenTl span {
+  color: var(--text-2);
+  font-size: var(--step-small);
+  font-weight: 400;
+}
+.nutTl {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--step-small);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.nutTl:hover {
+  color: var(--accent);
+}
+.nutTl:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Bảng thông số trên điện thoại: tên và giá trị xếp hai dòng, không tràn ngang. */
+@media (max-width: 560px) {
+  .spTrang .bangThongSo th,
+  .spTrang .bangThongSo td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .spTrang .bangThongSo tr {
+    display: block;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .spTrang .bangThongSo th {
+    font-size: var(--step-small);
+  }
+  .spTrang .bangThongSo td {
+    margin-top: 2px;
+    font-weight: 600;
+  }
+}
+
+/* Tiêu đề trong trang sản phẩm (tên phụ kiện, câu hỏi FAQ, mục Tổng quan): chia dòng cân, không để một chữ lẻ. */
+.spTrang :is(h2, h3) {
+  text-wrap: balance;
+}

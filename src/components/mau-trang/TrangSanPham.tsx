@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { parse } from "node-html-parser";
 
-import { AnhWp } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
+import { anhDapUng } from "@/lib/anhWp";
 import { lamSachHtml } from "@/lib/lamSachHtml";
+import { tieuDeVideo } from "@/lib/tieuDeVideo";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docLienHe } from "@/lib/lienHe";
 import { thongSoHopLe } from "@/lib/nguonHopLe";
@@ -13,11 +13,13 @@ import { CHUA_CO_TAI_LIEU, giaTriHienThi, seoCongKhaiSanPham } from "@/lib/sanPh
 import { absolute } from "@/lib/site";
 import { urlThuocHang, type HangThongSo } from "@/lib/thongSoCongKhai";
 
-import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
+import { NutBaoGia } from "./NutBaoGia";
+import { ThuVienAnh, type AnhTv } from "./ThuVienAnh";
 import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
@@ -158,7 +160,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     .slice(0, 5)
     .map(({ h }) => h);
   const anh = (sp.anh ?? []).filter((a): a is AnhCongKhai => Boolean(a && typeof a === "object" && (a as AnhCongKhai).url));
-  const chinh = anhDau(anh);
   const hienNoiDung = !sp.canDuyetVan;
   const moTa = seoCongKhaiSanPham({ ten: sp.ten, seo: sp.seo, canDuyetVan: sp.canDuyetVan, thuongHieu: hang ?? null, nhom }).moTa;
   // Alt/nhãn ảnh dùng tên sản phẩm: alt cũ của WordPress có thể mang thông số chưa đối chiếu (Codex P3-02).
@@ -206,10 +207,26 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     daDem += truoc.length;
   }
   const soDongSau = bangSau.reduce((t, g) => t + g.hang.length, 0);
+  // Thư viện ảnh (tối đa 12 ảnh): srcset WordPress cho ảnh chính, cỡ nhỏ nhất làm thumbnail.
+  const anhTv: AnhTv[] = await Promise.all(
+    anh.slice(0, 12).map(async (a) => {
+      const d = await anhDapUng(a.url!);
+      // Thumbnail hiện 64px: lấy cỡ nhỏ nhất ≥ 128px (nét trên màn hình 2x), không có thì dùng ảnh chính.
+      const ban = (d.srcSet ?? "")
+        .split(",")
+        .map((x) => x.trim().split(/\s+/))
+        .map(([u, w]) => ({ u, w: parseInt(w ?? "", 10) || 0 }))
+        .filter((x) => x.u && x.w >= 128)
+        .sort((x, y) => x.w - y.w);
+      const nho = ban[0]?.u || d.src;
+      return { ...d, nho };
+    }),
+  );
+  const tenVideo = await Promise.all(video.map((id) => tieuDeVideo(id)));
   const url = absolute(duongDanChuan(sp.slug));
 
   return (
-    <main className="container">
+    <main className={`container ${s.spTrang}`}>
       <JsonLd
         nodes={[
           {
@@ -251,16 +268,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         {/* Bố cục theo trang sản phẩm luxwave.vn (sếp chốt 21/11): ảnh trái · thông tin + báo giá phải. Màu, font SKV. */}
         <div className={s.spHero}>
           <div className={s.spAnh}>
-            <div className={s.anhChinh}>{chinh ? <AnhWp src={chinh.url!} alt={sp.ten} sizes="(min-width: 1024px) 520px, calc(100vw - 64px)" uuTien /> : <span className={s.chuaCo}>Chưa có ảnh</span>}</div>
-            {anh.length > 1 ? (
-              <div className={s.dayAnh}>
-                {anh.slice(1, 9).map((a, i) => (
-                  <a key={i} href={a.url!} aria-label={`Ảnh ${i + 2}: ${sp.ten}`}>
-                    <AnhWp src={a.url!} alt="" sizes="80px" />
-                  </a>
-                ))}
-              </div>
-            ) : null}
+            {anhTv.length ? <ThuVienAnh anh={anhTv} ten={sp.ten} /> : <div className={s.anhChinh}><span className={s.chuaCo}>Chưa có ảnh</span></div>}
           </div>
 
           <div className={s.spThongTin}>
@@ -296,9 +304,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               </ul>
             ) : null}
 
-            <p className={s.spGia}>
-              <strong>Giá:</strong> liên hệ để nhận báo giá theo cấu hình và số lượng.
-            </p>
             <div className={s.spCta}>
               {/* Sườn FR-018: nút báo giá mở /bao-gia/ điền sẵn model; Zalo ngay cạnh. */}
               <a className={s.spNutChinh} href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>
@@ -416,8 +421,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
             {thongSoSkv.length ? (
               <p className={s.nguon} data-nguon="skv">
-                Thông số do SKV Lighting tổng hợp, chưa đối chiếu tài liệu hãng. Cần thông số chính xác cho dự án, gọi{" "}
-                <a href={lh.tel}>{lh.hotline}</a>.
+                Thông số do SKV Lighting tổng hợp, chưa đối chiếu tài liệu hãng. Cần thông số chính xác cho dự án, hãy{" "}
+                <a href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>gửi yêu cầu báo giá</a>.
               </p>
             ) : null}
           </>
@@ -432,51 +437,75 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         )}
       </section>
 
-      {video.length ? (
-        <section className={s.khoi} aria-labelledby="video">
-          <h2 id="video">Video</h2>
-          <ul className={s.dsVideo}>
-            {video.map((id) => (
-              <li key={id}>
-                <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">
-                  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} width={480} height={360} alt={`Video ${sp.ten} trên YouTube`} loading="lazy" decoding="async" />
-                  <span>Xem trên YouTube</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {catalog.length || tlHang.length ? (
-        <section className={`${s.khoi} ${s.dai}`} aria-labelledby="tai-ve">
-          <h2 id="tai-ve">Tài liệu, phần mềm</h2>
-          <ul className={s.dsTaiLieu}>
-            {catalog.map((t) => (
-              <li key={t.id}>
-                <a href={(t.file as { url: string }).url}>{t.ten} (PDF)</a>
-              </li>
-            ))}
-            {tlHang.map((t) => (
-              <li key={t.id}>
-                <a href={t.urlHang!} rel="noopener">
-                  {t.ten}
-                </a>
-                <span className="muted small">
-                  {" "}
-                  · trên web hãng{t.tenBan ? ` · ${t.tenBan}` : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {/* Video và tài liệu (23/11): đặt cạnh nhau khi cả hai đều có (xếp dọc trên điện thoại); thẻ video 16:9 có nút phát và
+          tên video lấy từ YouTube; tài liệu là danh sách gọn có nút mở/tải. */}
+      {video.length || catalog.length || tlHang.length ? (
+        <div className={`${s.khoi} ${s.vdTl} ${video.length && (catalog.length || tlHang.length) ? s.vdTlHai : ""}`}>
+          {video.length ? (
+            <section aria-labelledby="video">
+              <h2 id="video" className={s.tieuDeTrai}>
+                Video
+              </h2>
+              <ul className={s.dsVideo2}>
+                {video.map((id, k) => (
+                  <li key={id}>
+                    <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener" className={s.theVideo}>
+                      <span className={s.anhVideo}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bìa YouTube */}
+                        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} width={480} height={360} alt="" loading="lazy" decoding="async" />
+                        <span className={s.nutPhat} aria-hidden="true">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M8 5.5v13l10.5-6.5z" />
+                          </svg>
+                        </span>
+                      </span>
+                      <span className={s.tenVideo}>{tenVideo[k] ?? `Video ${sp.ten}${video.length > 1 ? ` (${k + 1})` : ""}`}</span>
+                      <span className={s.nguonVideo}>YouTube</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {catalog.length || tlHang.length ? (
+            <section aria-labelledby="tai-ve">
+              <h2 id="tai-ve" className={s.tieuDeTrai}>
+                Tài liệu, phần mềm
+              </h2>
+              <ul className={s.dsTaiLieu2}>
+                {catalog.map((t) => (
+                  <li key={t.id}>
+                    <span className={s.tenTl}>
+                      {t.ten}
+                      <span>PDF{t.tenBan ? ` · ${t.tenBan}` : ""}</span>
+                    </span>
+                    <a href={(t.file as { url: string }).url} className={s.nutTl} download>
+                      Tải về
+                    </a>
+                  </li>
+                ))}
+                {tlHang.map((t) => (
+                  <li key={t.id}>
+                    <span className={s.tenTl}>
+                      {t.ten}
+                      <span>Trên web hãng{t.tenBan ? ` · ${t.tenBan}` : ""}</span>
+                    </span>
+                    <a href={t.urlHang!} className={s.nutTl} target="_blank" rel="noopener">
+                      Mở
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
       ) : null}
 
       {dungKemR?.docs.length ? (
         <section className={s.khoi} aria-labelledby="dung-kem">
           <h2 id="dung-kem">Dùng kèm với</h2>
           <div className={s.luoi}>
-            {dungKemR.docs.map((x) => (
+            {dungKemR.docs.slice(0, 4).map((x) => (
               <TheSanPham key={x.id} sp={x} />
             ))}
           </div>
@@ -516,12 +545,14 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         <section className={s.khoi} aria-labelledby="lien-quan">
           <h2 id="lien-quan">Sản phẩm liên quan</h2>
           <div className={s.luoi}>
-            {lienQuanR.docs.map((x) => (
+            {lienQuanR.docs.slice(0, 4).map((x) => (
               <TheSanPham key={x.id} sp={x} />
             ))}
           </div>
         </section>
       ) : null}
+
+      <NutBaoGia nguon={sp.slug} sanPham loiMoi={`Cần tư vấn cấu hình hoặc báo giá ${sp.ten}? Gửi yêu cầu, kỹ thuật SKV gọi lại.`} />
     </main>
   );
 }
