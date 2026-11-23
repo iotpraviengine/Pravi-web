@@ -173,7 +173,7 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
           <figure className={s.gtAnh}>
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
             <img src={ANH_DOI_NGU.src} width={ANH_DOI_NGU.w} height={ANH_DOI_NGU.h} alt={ANH_DOI_NGU.alt} loading="lazy" decoding="async" />
-            <figcaption>Đội ngũ SKV tại triển lãm</figcaption>
+            <figcaption>Tập thể SKV Lighting</figcaption>
           </figure>
         ) : null}
       </div>

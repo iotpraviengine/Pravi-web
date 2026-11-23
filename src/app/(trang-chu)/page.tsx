@@ -6,9 +6,9 @@ import { ChanTrang } from "@/components/ChanTrang";
 import { JsonLd } from "@/components/JsonLd";
 import { NutNoi } from "@/components/NutNoi";
 import { KhoiDongCanh } from "@/components/trang-chu/KhoiDongCanh";
+import { ANH_NHOM } from "@/lib/anhNhom";
 import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
-import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
 import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
 import { docDieuHuong } from "@/lib/dieuHuong";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
@@ -17,7 +17,10 @@ import { nutToChuc, nutWebsite } from "@/lib/duLieuCauTruc";
 /**
  * Trang chủ "từng cảnh" (T054–T056) — chuyển từ bản duyệt v17 (docs/dau-vao.md). Server Component dựng toàn bộ chữ từ
  * global TrangChu / LienHe và đối tác từ ThuongHieu `hienTrangChu`; KhoiDongCanh (client) chạy canvas/video.
- * Không JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo, và form gửi thẳng tới /api/bao-gia (303 → /lien-he/da-nhan/).
+ * Không JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo/báo giá.
+ * Sắp lại 23/11 (người dùng): mở đầu → 6 nhóm sản phẩm → màn LED (mô phỏng) → đèn sân khấu → công trình tiêu biểu → đối tác
+ * → liên hệ ngắn. Form đầy đủ ở /bao-gia/; tin tức và quy trình ở trang riêng; bộ xử lý, hiệu ứng, tuyết, bong bóng gộp
+ * vào lưới nhóm sản phẩm.
  * Chờ dữ liệu trên máy chủ rồi mới gửi HTML (không Suspense) — nội dung có sẵn khi tắt JavaScript.
  */
 export const instant = false;
@@ -28,11 +31,6 @@ const LOGO_BAN_DUYET: Record<string, string> = Object.fromEntries(
 );
 
 type HangTC = { id: number; ten: string; slug: string; logoNenToi?: { url?: string | null } | number | null };
-
-const ngayVi = (iso: string) => {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${d.getUTCFullYear()}`;
-};
 
 /** Nút dừng hiệu ứng chuyển động (dùng chung trạng thái với nút dừng video đầu trang) — WCAG 2.2.2, Codex P4-12. */
 function NutDung({ className, chu = false }: { className: string; chu?: boolean }) {
@@ -62,15 +60,11 @@ export default async function TrangChu() {
     .map((h) => ({ ten: h.ten, logo: (h.logoNenToi && typeof h.logoNenToi === "object" ? h.logoNenToi.url : null) || LOGO_BAN_DUYET[h.slug] }))
     .filter((h): h is { ten: string; logo: string } => Boolean(h.logo));
   const congTrinh = tc.congTrinh ?? [];
-  const nuaDau = congTrinh.slice(0, Math.ceil(congTrinh.length / 2));
-  const nuaSau = congTrinh.slice(Math.ceil(congTrinh.length / 2));
-  const camKet = (tc.camKet ?? []).filter((c) => c.noiDung && c.noiDung.trim());
-  const oSp = tc.oSanPham ?? [];
-  const o = (loai: string) => oSp.find((x) => x.loai === loai);
+  // Sáu nhóm sản phẩm chính: lấy từ menu Sản phẩm trong CMS (cùng nguồn với menu và trang /san-pham/), ảnh theo ANH_NHOM.
+  const nhomSp = (dh.muc.find((m) => m.href === "/san-pham/")?.con ?? []).slice(0, 6);
   // Chỉ hiện liên kết khi đích đang sống (tuyến cố định đã dựng hoặc có trong bảng Đường dẫn) — Codex P4-15. Tra theo URL
   // HIỆU LỰC (sau khi áp mặc định) và cùng cách chuẩn hóa với proxy (khoaTra: giải mã, NFC, bỏ / thừa).
   const dichCT = tc.lienKetCongTrinh || "/cong-trinh/";
-  const dichTin = tc.lienKetTinTuc || "/tin-tuc/";
   const dichManLed = tc.lienKetManLed || "/man-hinh-led/";
   const dichDen = tc.lienKetDenSanKhau || "/den-san-khau/";
   const khoa = (u: string) => {
@@ -86,7 +80,7 @@ export default async function TrangChu() {
   const MENU_TREN = dh.muc
     .filter((m): m is typeof m & { href: string } => Boolean(m.href))
     .map((m) => ({ nhan: m.nhan, url: m.href, phan: PHAN_THEO_URL[m.href] ?? "" }));
-  const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen,...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
+  const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichManLed, dichDen, "/san-pham/", "/bao-gia/", ...nhomSp.map((n) => n.href), ...congTrinh.map((c) => c.url)]
     .filter((u): u is string => Boolean(u) && u!.startsWith("/") && !u!.startsWith("//"))
     .map(khoa)
     .filter((k): k is string => k !== null);
@@ -102,36 +96,16 @@ export default async function TrangChu() {
     return k !== null && song.has(k) ? duongDanChuan(k) : null;
   };
   const lkCT = lk(dichCT);
-  const lkTin = lk(dichTin);
-
-  const dongCongTrinh = (ds: typeof congTrinh, nguoc = false) => (
-    <ul className={`marq__row${nguoc ? " marq__row--rev" : ""}`}>
-      {[...ds, ...ds].map((c, i) => {
-        const lap = i >= ds.length;
-        return (
-          <li key={i} aria-hidden={lap || undefined}>
-            {lk(c.url) || lkCT ? (
-              <a className="marq__a" href={(lk(c.url) || lkCT)!} tabIndex={lap ? -1 : undefined}>
-                <img src={c.anh} width={560} height={420} alt="" loading="lazy" />
-                <span>{c.ten}</span>
-              </a>
-            ) : (
-              <div className="marq__a">
-                <img src={c.anh} width={560} height={420} alt="" loading="lazy" />
-                <span>{c.ten}</span>
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
+  const lkSp = lk("/san-pham/");
+  const lkBaoGia = lk("/bao-gia/") ?? "/bao-gia/";
+  // Công trình tiêu biểu: 4 công trình đầu trong CMS, ảnh lớn, đứng yên (thay dải ảnh chạy ngang).
+  const ctTieuBieu = congTrinh.filter((c) => c.anh).slice(0, 4);
 
   return (
     <>
       <JsonLd nodes={[nutToChuc(lh), nutWebsite()]} />
-      <a className="skip" href="#nhan-bao-gia">
-        Chuyển đến phần nhận báo giá
+      <a className="skip" href="#bao-gia">
+        Chuyển đến phần liên hệ
       </a>
 
       <header className="nav">
@@ -148,14 +122,14 @@ export default async function TrangChu() {
         </nav>
         {/* Người dùng 21/11: bỏ số điện thoại ở thanh trên (hotline vẫn ở khối liên hệ cuối trang). */}
         <div className="nav__end">
-          <a className="btn btn--primary nav__cta" href="#nhan-bao-gia">
+          <a className="btn btn--primary nav__cta" href={lkBaoGia}>
             Nhận báo giá
           </a>
         </div>
       </header>
 
       <main id="main">
-        {/* 1 · SKV cung cấp gì: video màn LED chạy liên tục */}
+        {/* 1 · Mở đầu: video màn LED, một tiêu đề, một câu, hai nút */}
         <section className="sc sc--hero" id="man-led">
           <div className="sc__stage">
             <div className="media" aria-hidden="true">
@@ -168,17 +142,9 @@ export default async function TrangChu() {
                 <path className="i-chay" d="M8 5l11 7-11 7z" />
               </svg>
             </button>
-            {tc.chuThichCongTrinh ? (
-              <a className="hero__cap" href="#cong-trinh">
-                <span>Đã thi công cho</span>
-                <b>{tc.chuThichCongTrinh}</b>
-                <i>Xem công trình ›</i>
-              </a>
-            ) : null}
             <div className="cp cp--hero on">
               <div className="scrim scrim--hero" />
               <div className="copy hero__copy">
-                {tc.dongNho ? <p className="hero__eyebrow">{tc.dongNho}</p> : null}
                 <h1 className="hero__h1">
                   {tc.tieuDe}{" "}
                   {tc.tieuDeNhan ? (
@@ -189,11 +155,13 @@ export default async function TrangChu() {
                 </h1>
                 {tc.doanDau ? <p className="hero__lead">{tc.doanDau}</p> : null}
                 <div className="actions">
-                  <a className="btn btn--primary" href="#nhan-bao-gia">
+                  {lkSp ? (
+                    <a className="btn btn--primary" href={lkSp}>
+                      Xem sản phẩm
+                    </a>
+                  ) : null}
+                  <a className={`btn ${lkSp ? "btn--ghost" : "btn--primary"}`} href={lkBaoGia}>
                     Nhận báo giá
-                  </a>
-                  <a className="btn btn--ghost" href={tel}>
-                    Gọi {lh.hotline}
                   </a>
                 </div>
               </div>
@@ -202,7 +170,44 @@ export default async function TrangChu() {
           <img className="tinh tinh--wide" src="/trang-chu/hoi-truong-poster.webp" width={1920} height={1080} alt="Hội trường có màn hình LED lớn đang chiếu cảnh dưới biển" loading="lazy" />
         </section>
 
-        {/* 2 · Soi điểm ảnh */}
+        {/* 2 · Sáu nhóm sản phẩm: ảnh + tên, tới danh mục (gộp bộ xử lý, hiệu ứng, tuyết, bong bóng) */}
+        {nhomSp.length ? (
+          <section className="flow flow--nhom" id="san-pham" aria-labelledby="tieu-de-san-pham">
+            <div className="wrap head-row rv">
+              <h2 id="tieu-de-san-pham">Sản phẩm</h2>
+              {lkSp ? (
+                <a className="more" href={lkSp}>
+                  Tất cả sản phẩm ›
+                </a>
+              ) : null}
+            </div>
+            <ul className="wrap nhom rv">
+              {nhomSp.map((n) => {
+                const a = ANH_NHOM[n.href.replace(/^\/|\/$/g, "")];
+                const dich = lk(n.href);
+                const ben = (
+                  <>
+                    <span className={`nhom__anh${a?.kieu === "vat" ? " nhom__anh--vat" : ""}`}>
+                      {a ? <img src={a.src} width={a.w} height={a.h} alt="" loading="lazy" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
+                    </span>
+                    <span className="nhom__ten">{n.nhan}</span>
+                    {n.con.length ? (
+                      <span className="nhom__con">
+                        {n.con
+                          .slice(0, 3)
+                          .map((c) => c.nhan)
+                          .join(" · ")}
+                      </span>
+                    ) : null}
+                  </>
+                );
+                return <li key={n.href}>{dich ? <a href={dich}>{ben}</a> : <div className="nhom__o">{ben}</div>}</li>;
+              })}
+            </ul>
+          </section>
+        ) : null}
+
+        {/* 3 · Màn hình LED: mô phỏng điểm ảnh, gọn; phần giải thích dài trong "Tìm hiểu thêm" */}
         <section className="sc sc--pitch" id="diem-anh">
           <div className="sc__stage">
             <div className="media" aria-hidden="true">
@@ -215,7 +220,7 @@ export default async function TrangChu() {
             <div className="cp cp--pitch">
               <div className="scrim scrim--col" />
               <div className="copy">
-                <h2>Soi từng điểm ảnh.</h2>
+                <h2>Màn hình LED</h2>
                 <div className="pitch" role="group" aria-labelledby="pitch-tieu-de">
                   <p className="pitch__title" id="pitch-tieu-de">
                     Kéo để đổi bước điểm ảnh
@@ -236,31 +241,34 @@ export default async function TrangChu() {
                       P5
                     </button>
                   </div>
-                  <p className="pitch__title dist__title" id="dist-tieu-de">
-                    Lùi ra xa để xem
-                  </p>
-                  <div className="pitch__read dist__read" aria-live="polite">
-                    <b className="pitch__p dist__m">3 m</b>
-                    <span className="pitch__note dist__note">P2.5 ở 3 m: vẫn thấy hạt. Lùi tới 5 m là mịn. Xem đẹp từ 5–7,5 m.</span>
-                  </div>
-                  <input className="pitch__range dist__range" type="range" min="0" max="100" step="1" defaultValue="37" aria-labelledby="dist-tieu-de" aria-valuetext="3 m" />
-                  <div className="pitch__chips dist__chips">
-                    <button type="button" data-d="1">
-                      1 m
-                    </button>
-                    <button type="button" data-d="3" aria-pressed="true">
-                      3 m
-                    </button>
-                    <button type="button" data-d="8">
-                      8 m
-                    </button>
-                    <button type="button" data-d="20">
-                      20 m
-                    </button>
-                  </div>
-                  <p className="pitch__fine">
-                    Mô phỏng theo đúng số điểm ảnh của màn 4 × 2,25 m, không phải ảnh chụp. Hạt nhòa theo quy tắc khoảng cách xem: gần nhất 1 m mỗi mm bước điểm ảnh, xem đẹp 2–3 m mỗi mm.
-                  </p>
+                  <details className="pitch__them">
+                    <summary>Tìm hiểu thêm</summary>
+                    <p className="pitch__title dist__title" id="dist-tieu-de">
+                      Lùi ra xa để xem
+                    </p>
+                    <div className="pitch__read dist__read" aria-live="polite">
+                      <b className="pitch__p dist__m">3 m</b>
+                      <span className="pitch__note dist__note">P2.5 ở 3 m: vẫn thấy hạt. Lùi tới 5 m là mịn. Xem đẹp từ 5–7,5 m.</span>
+                    </div>
+                    <input className="pitch__range dist__range" type="range" min="0" max="100" step="1" defaultValue="37" aria-labelledby="dist-tieu-de" aria-valuetext="3 m" />
+                    <div className="pitch__chips dist__chips">
+                      <button type="button" data-d="1">
+                        1 m
+                      </button>
+                      <button type="button" data-d="3" aria-pressed="true">
+                        3 m
+                      </button>
+                      <button type="button" data-d="8">
+                        8 m
+                      </button>
+                      <button type="button" data-d="20">
+                        20 m
+                      </button>
+                    </div>
+                    <p className="pitch__fine">
+                      Mô phỏng theo đúng số điểm ảnh của màn 4 × 2,25 m, không phải ảnh chụp. Hạt nhòa theo quy tắc khoảng cách xem: gần nhất 1 m mỗi mm bước điểm ảnh, xem đẹp 2–3 m mỗi mm.
+                    </p>
+                  </details>
                 </div>
                 {lk(dichManLed) ? (
                   <a className="more" href={lk(dichManLed)!}>
@@ -276,7 +284,7 @@ export default async function TrangChu() {
           </figure>
         </section>
 
-        {/* 3 · Đèn sân khấu: cuộn tới đâu đèn bật tới đó */}
+        {/* 4 · Đèn sân khấu: cuộn tới thì đèn tự bật (~5 s, một lần), xong giữ cảnh sáng */}
         <section className="sc sc--stage" id="den-san-khau">
           <div className="sc__stage">
             <div className="media" aria-hidden="true">
@@ -288,7 +296,6 @@ export default async function TrangChu() {
               <div className="scrim scrim--hero" />
               <div className="copy">
                 <h2>Đèn sân khấu</h2>
-                <p>Moving head, beam, par cho hội trường, sân khấu và sự kiện. SKV cung cấp và lắp đặt trọn gói.</p>
                 {lk(dichDen) ? (
                   <a className="more" href={lk(dichDen)!}>
                     Xem đèn sân khấu ›
@@ -300,170 +307,40 @@ export default async function TrangChu() {
           <img className="tinh tinh--wide" src="/trang-chu/san-khau-den.webp" width={1600} height={1191} alt="Giàn đèn beam trên khung truss chiếu xuống sàn diễn trong nhà thi đấu" loading="lazy" />
         </section>
 
-        {/* 4 · Sản phẩm còn lại: 2 sản phẩm một khung */}
-        <section className="flow flow--tiles" id="san-pham">
-          <h2 className="sr-only">Sản phẩm khác</h2>
-          <div className="wrap nut-dung__hang">
-            <NutDung className="nut-dung nut-dung--chu" chu />
-          </div>
-          <div className="wrap tiles">
-            {o("xu-ly") ? (
-              <article className="tile tile--proc rv">
-                <div className="tile__head">
-                  <h3>{o("xu-ly")!.tieuDe}</h3>
-                  {o("xu-ly")!.mieuTa ? <p>{o("xu-ly")!.mieuTa}</p> : null}
-                  {lk(o("xu-ly")!.url) ? (
-                    <a className="more" href={lk(o("xu-ly")!.url)!}>
-                      {o("xu-ly")!.nhan}
-                    </a>
-                  ) : null}
-                </div>
-                <div className="net net--mini" role="img" aria-label="PixelHue Q8 nhận tín hiệu từ camera, máy tính, media server và xuất ra màn LED, máy chiếu, màn giám sát">
-                  <svg className="net__lines" aria-hidden="true" />
-                  <ul className="net__col net__in" aria-hidden="true">
-                    <li className="node">
-                      <span className="node__ico">
-                        <svg viewBox="0 0 48 48">
-                          <rect x="5" y="14" width="26" height="20" rx="3" />
-                          <path d="M31 21l11-6v18l-11-6z" />
-                          <circle cx="18" cy="24" r="5" />
-                        </svg>
-                      </span>
-                      <b>Camera</b>
-                    </li>
-                    <li className="node">
-                      <span className="node__ico">
-                        <svg viewBox="0 0 48 48">
-                          <rect x="9" y="11" width="30" height="20" rx="2" />
-                          <path d="M4 36h40l-3 3H7z" />
-                        </svg>
-                      </span>
-                      <b>Máy tính</b>
-                    </li>
-                    <li className="node">
-                      <span className="node__ico">
-                        <svg viewBox="0 0 48 48">
-                          <rect x="8" y="8" width="32" height="10" rx="2" />
-                          <rect x="8" y="20" width="32" height="10" rx="2" />
-                          <rect x="8" y="32" width="32" height="8" rx="2" />
-                          <path d="M14 13h6M14 25h6" />
-                        </svg>
-                      </span>
-                      <b>Media server</b>
-                    </li>
-                  </ul>
-                  <div className="net__hub">
-                    <img src="/trang-chu/q8.webp" width={486} height={321} alt="" />
-                    <span>PixelHue Q8</span>
-                  </div>
-                  <ul className="net__col net__out" aria-hidden="true">
-                    <li className="node node--led">
-                      <canvas className="node__led" />
-                      <b>Màn LED</b>
-                    </li>
-                    <li className="node">
-                      <span className="node__ico">
-                        <svg viewBox="0 0 48 48">
-                          <rect x="4" y="16" width="40" height="18" rx="4" />
-                          <circle cx="32" cy="25" r="5" />
-                          <path d="M10 34v4M38 34v4" />
-                        </svg>
-                      </span>
-                      <b>Máy chiếu</b>
-                    </li>
-                    <li className="node">
-                      <span className="node__ico">
-                        <svg viewBox="0 0 48 48">
-                          <rect x="5" y="9" width="38" height="24" rx="2" />
-                          <path d="M5 21h38M24 9v24M18 40h12M24 33v7" />
-                        </svg>
-                      </span>
-                      <b>Màn giám sát</b>
-                    </li>
-                  </ul>
-                </div>
-              </article>
-            ) : null}
-            {o("hieu-ung") ? (
-              <article className="tile tile--fx rv">
-                <div className="tile__head">
-                  <h3>{o("hieu-ung")!.tieuDe}</h3>
-                  {o("hieu-ung")!.mieuTa ? <p>{o("hieu-ung")!.mieuTa}</p> : null}
-                  {lk(o("hieu-ung")!.url) ? (
-                    <a className="more" href={lk(o("hieu-ung")!.url)!}>
-                      {o("hieu-ung")!.nhan}
-                    </a>
-                  ) : null}
-                </div>
-                <div className="tile__media">
-                  <img className="tile__poster" src="/trang-chu/hieu-ung-poster.webp" alt="" loading="lazy" />
-                  <video className="tile__video" muted playsInline preload="none" data-src="/trang-chu/hieu-ung.mp4" data-src-m="/trang-chu/hieu-ung-m.mp4" aria-hidden="true" />
-                </div>
-              </article>
-            ) : null}
-            {o("tuyet") ? (
-              <article className="tile tile--snow rv">
-                <div className="tile__head">
-                  <h3>{o("tuyet")!.tieuDe}</h3>
-                  {o("tuyet")!.mieuTa ? <p>{o("tuyet")!.mieuTa}</p> : null}
-                  {lk(o("tuyet")!.url) ? (
-                    <a className="more" href={lk(o("tuyet")!.url)!}>
-                      {o("tuyet")!.nhan}
-                    </a>
-                  ) : null}
-                </div>
-                <div className="tile__media tile__media--snow">
-                  <img className="snow__machine" src="/trang-chu/may-tuyet.webp" width={1100} height={807} alt="Máy phun tuyết SKV-SM2000-D" loading="lazy" />
-                  <canvas className="snow__flakes" aria-hidden="true" />
-                </div>
-              </article>
-            ) : null}
-            {o("bong-bong") ? (
-              <article className="tile tile--bubble rv">
-                <div className="tile__head">
-                  <h3>{o("bong-bong")!.tieuDe}</h3>
-                  {o("bong-bong")!.mieuTa ? <p>{o("bong-bong")!.mieuTa}</p> : null}
-                  {lk(o("bong-bong")!.url) ? (
-                    <a className="more" href={lk(o("bong-bong")!.url)!}>
-                      {o("bong-bong")!.nhan}
-                    </a>
-                  ) : null}
-                </div>
-                <div className="tile__media tile__media--bubble">
-                  <img className="bubble__machine" src="/trang-chu/may-bong-bong.webp" width={398} height={319} alt="Máy phun bong bóng SKV-BB02" loading="lazy" />
-                  <canvas className="bubbles" aria-hidden="true" />
-                </div>
-              </article>
-            ) : null}
-          </div>
-        </section>
-
-        {/* 5 · Công trình đã làm */}
-        <section className="flow flow--work" id="cong-trinh">
-          <div className="wrap head-row rv">
-            <h2>Công trình SKV đã làm</h2>
-            <div className="head-row__end">
-              <button type="button" className="marq__toggle">
-                Tạm dừng
-              </button>
-              {lkCT ? (
-                <a className="more" href={lkCT}>
-                  Xem tất cả dự án ›
-                </a>
-              ) : null}
+        {/* 5 · Công trình tiêu biểu: 4 công trình, ảnh lớn, đứng yên */}
+        {ctTieuBieu.length ? (
+          <section className="flow flow--work" id="cong-trinh" aria-labelledby="tieu-de-cong-trinh">
+            <div className="wrap head-row rv">
+              <h2 id="tieu-de-cong-trinh">Công trình tiêu biểu</h2>
             </div>
-          </div>
-          <div className="marq rv" role="group" aria-label="Ảnh các công trình SKV đã thi công">
-            {dongCongTrinh(nuaDau)}
-            {dongCongTrinh(nuaSau, true)}
-          </div>
-        </section>
+            <ul className="wrap ct rv">
+              {ctTieuBieu.map((c, i) => {
+                const dich = lk(c.url) || lkCT;
+                const ben = (
+                  <>
+                    <img src={c.anh} width={560} height={420} alt="" loading="lazy" decoding="async" />
+                    <span>{c.ten}</span>
+                  </>
+                );
+                return <li key={i}>{dich ? <a href={dich}>{ben}</a> : <div className="ct__o">{ben}</div>}</li>;
+              })}
+            </ul>
+            {lkCT ? (
+              <div className="wrap ct__chan rv">
+                <a className="btn btn--ghost" href={lkCT}>
+                  Xem tất cả công trình
+                </a>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
-        <section className="flow flow--news" id="doi-tac">
-          <div className="wrap grid2">
-            <div className="panel rv">
-              <h2>Đối tác chính thức</h2>
-              <ul className="logos">
+        {/* 6 · Đối tác: một hàng logo */}
+        {doiTac.length ? (
+          <section className="flow flow--doi-tac" id="doi-tac" aria-labelledby="tieu-de-doi-tac">
+            <div className="wrap rv">
+              <h2 id="tieu-de-doi-tac">Đối tác chính thức</h2>
+              <ul className="logos logos--hang">
                 {doiTac.map((h) => (
                   <li key={h.ten}>
                     <img src={h.logo} alt={h.ten} loading="lazy" />
@@ -471,144 +348,27 @@ export default async function TrangChu() {
                 ))}
               </ul>
             </div>
-            <div className="panel rv">
-              <div className="head-row">
-                <h2>Tin tức mới</h2>
-                {lkTin ? (
-                  <a className="more" href={lkTin}>
-                    Tất cả tin ›
-                  </a>
-                ) : null}
-              </div>
-              <ul className="news">
-                {(tc.tinNoiBat ?? []).map((t, i) => (
-                  <li key={i}>
-                    {(() => {
-                      const ben = (
-                        <>
-                          {t.anh ? <img src={t.anh} width={800} height={481} alt="" loading="lazy" /> : null}
-                          <span>
-                            <b>{t.tieuDe}</b>
-                            <time dateTime={t.ngay.slice(0, 10)}>
-                              {ngayVi(t.ngay)}
-                              {t.nhan ? ` · ${t.nhan}` : ""}
-                            </time>
-                          </span>
-                        </>
-                      );
-                      const dich = lk(t.url) || lkTin;
-                      return dich ? <a href={dich}>{ben}</a> : <div className="news__muc">{ben}</div>;
-                    })()}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
-        <section className="flow flow--steps" id="quy-trinh">
-          <div className="wrap panel panel--wide rv">
-            <h2>Làm việc với SKV</h2>
-            <ol className="steps steps--short">
-              {(tc.buoc ?? []).map((b, i) => (
-                <li key={i}>
-                  <b>{b.ten}</b>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="flow flow--close" id="bao-gia">
-          <div className="wrap panel close2">
-            <a className="ledwall rv" href={tel} aria-label={`Gọi hotline SKV ${lh.hotline}`} data-hotline={lh.hotline}>
-              <div className="ledwall__in">
-                <img src="/trang-chu/hoi-truong-poster.webp" width={1920} height={1080} alt="" loading="lazy" />
-                <canvas className="ledwall__c" aria-hidden="true" />
-              </div>
-              <span className="ledwall__goi" aria-hidden="true">
-                Bấm để gọi
-              </span>
-            </a>
-            <div className="close2__side rv">
-              <div className="close2__say">
-                <h2>{tc.tieuDeBaoGia || "Bắt đầu dự án của bạn."}</h2>
-                {tc.doanBaoGia ? <p>{tc.doanBaoGia}</p> : null}
-                {camKet.length ? (
-                  <ul className="promise promise--close" aria-label="SKV cam kết">
-                    {camKet.map((c, i) => (
-                      <li key={i}>
-                        <b>{c.ten}</b>
-                        <em>{c.noiDung}</em>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <p className="close__links">
-                  <a className="btn btn--ghost" href={tel}>
-                    Gọi {lh.hotline}
-                  </a>
-                  <a className="btn btn--ghost" href={zalo}>
-                    Nhắn Zalo
-                  </a>
-                  <a className="close__mail" href={`mailto:${lh.email}`}>
-                    {lh.email}
-                  </a>
-                </p>
-              </div>
-              {/* Gửi được không JavaScript: POST thẳng tới API (303 → trang đã nhận; sai → trang form 422). */}
-              <form className="quote" id="nhan-bao-gia" method="post" action="/api/bao-gia" noValidate>
-                <div className="quote__tomtat" role="alert" tabIndex={-1} hidden />
-                <label className="f f--full">
-                  <span>
-                    Số điện thoại hoặc Zalo <i aria-hidden="true">*</i>
-                  </span>
-                  <input name="soDienThoai" type="tel" inputMode="tel" autoComplete="tel" required placeholder="09xx xxx xxx" aria-describedby="phone-msg" />
-                </label>
-                <p className="f__msg" id="phone-msg" hidden>
-                  Số chưa đúng. Nhập số di động 10 số (ví dụ 0912&nbsp;345&nbsp;678) hoặc số bàn có mã vùng.
-                </p>
-                <label className="f">
-                  <span>Loại công trình</span>
-                  <select name="loaiCongTrinh" defaultValue="">
-                    <option value="">Chọn…</option>
-                    {LOAI_CONG_TRINH.map((v) => (
-                      <option key={v}>{v}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="f">
-                  <span>Diện tích màn, m²</span>
-                  <input name="dienTich" inputMode="decimal" placeholder="Ví dụ 12" pattern="[0-9]+([.,][0-9]+)?" aria-describedby="m2-msg" />
-                </label>
-                <p className="f__msg" id="m2-msg" hidden>
-                  Chỉ nhập số, ví dụ 12 hoặc 7,5.
-                </p>
-                <label className="f f--full">
-                  <span>Khi nào cần</span>
-                  <select name="khiNaoCan" defaultValue="">
-                    <option value="">Chọn…</option>
-                    {KHI_NAO_CAN.map((v) => (
-                      <option key={v}>{v}</option>
-                    ))}
-                  </select>
-                </label>
-                <input type="hidden" name="trangGui" value="/" />
-                <div className="sr-only" aria-hidden="true">
-                  <label>
-                    Để trống ô này
-                    <input name="website" tabIndex={-1} autoComplete="off" />
-                  </label>
-                </div>
-                <button className="btn btn--primary f--full" type="submit">
-                  Nhận báo giá
-                </button>
-                <p className="quote__done" hidden role="status">
-                  Đã nhận. Kỹ thuật SKV sẽ gọi lại cho bạn.
-                </p>
-                <p className="f__msg quote__loi" role="alert" hidden />
-              </form>
+        {/* 7 · Liên hệ ngắn: gọi, Zalo, nhận báo giá (form đầy đủ ở /bao-gia/) */}
+        <section className="flow flow--close" id="bao-gia" aria-labelledby="tieu-de-lien-he">
+          <div className="wrap lien-he rv">
+            <div className="lien-he__chu">
+              <h2 id="tieu-de-lien-he">{tc.tieuDeBaoGia || "Bắt đầu dự án của bạn."}</h2>
+              <p>{tc.doanBaoGia || "Gọi hotline, nhắn Zalo hoặc gửi yêu cầu để nhận báo giá."}</p>
             </div>
+            <p className="lien-he__nut">
+              <a className="btn btn--primary" href={lkBaoGia}>
+                Nhận báo giá
+              </a>
+              <a className="btn btn--ghost" href={tel}>
+                Gọi {lh.hotline}
+              </a>
+              <a className="btn btn--ghost" href={zalo}>
+                Nhắn Zalo
+              </a>
+            </p>
           </div>
         </section>
       </main>

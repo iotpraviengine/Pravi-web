@@ -24,7 +24,8 @@ export const MO_TA_MUC: Record<string, string> = {
 };
 
 /** Ảnh có thật của SKV (gian hàng triển lãm) — bảng menu Về SKV, trang tổng mục, trang đội ngũ. */
-export const ANH_DOI_NGU = { src: "/images/home/team.webp", w: 800, h: 533, alt: "Đội ngũ SKV Lighting tại gian hàng triển lãm" };
+// Ảnh tập thể SKV (người dùng 23/11: ảnh đại diện cho tập thể công ty, chụp tại văn phòng ngày Quốc tế Đàn ông).
+export const ANH_DOI_NGU = { src: "/images/ve-skv/tap-the-skv.webp", w: 1600, h: 900, alt: "Tập thể nhân viên SKV Lighting chụp ảnh chung tại công ty" };
 export const ANH_GIAN_HANG = { src: "/images/home/booth.webp", w: 800, h: 513, alt: "Gian hàng SKV Lighting tại triển lãm, màn LED và thiết bị PixelHue, NovaStar" };
 export const ANH_SAN_KHAU = { src: "/images/home/stage.webp", w: 800, h: 534, alt: "Sân khấu triển lãm NPSE Show 2026 với màn LED và đèn moving head" };
 export const ANH_CONG_TRINH = {

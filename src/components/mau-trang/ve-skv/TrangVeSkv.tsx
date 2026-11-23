@@ -101,7 +101,7 @@ export async function TrangVeSkv() {
         tieuDe={TONG_MUC.tieuDe}
         dan={TONG_MUC.dan}
         anh={ANH_DOI_NGU}
-        chuThich="Đội ngũ SKV tại gian hàng triển lãm"
+        chuThich="Tập thể SKV Lighting"
       >
         <Link prefetch={false} className="btn btn-primary" href="/bao-gia/?nguon=ve-skv-lighting">
           Nhận báo giá

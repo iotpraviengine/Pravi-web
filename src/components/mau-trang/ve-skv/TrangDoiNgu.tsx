@@ -3,7 +3,7 @@ import { ANH_DOI_NGU, DOI_NGU_DAN } from "@/lib/noi-dung-ve-skv";
 import { KetThuc, Khoi, LuoiNhanSu, MoDau, VanHoa } from "./chung";
 import v from "./ve-skv.module.css";
 
-/** /doi-ngu-nhan-su/ (23/11): mở đầu với ảnh đội ngũ ở triển lãm, lưới nhân sự có tên và chức danh, văn hóa, mời ứng tuyển. */
+/** /doi-ngu-nhan-su/ (23/11): mở đầu với ảnh tập thể công ty, lưới nhân sự có tên và chức danh, văn hóa, mời ứng tuyển. */
 export async function TrangDoiNgu() {
   return (
     <main className={`container ${v.trang}`}>
@@ -16,7 +16,7 @@ export async function TrangDoiNgu() {
           tieuDe="Đội ngũ nhân sự"
           dan={DOI_NGU_DAN}
           anh={ANH_DOI_NGU}
-          chuThich="Đội ngũ SKV tại gian hàng triển lãm"
+          chuThich="Tập thể SKV Lighting"
         />
         <Khoi id="thanh-vien" tieuDe="Các thành viên của SKV">
           <LuoiNhanSu lon />

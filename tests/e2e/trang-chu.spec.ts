@@ -1,6 +1,7 @@
 /**
  * T059 — Trang chủ "từng cảnh" ở 1440 / 1024 / 390 px: đủ các cảnh của bản duyệt, 0 lỗi console, không tràn ngang,
- * gọi/Zalo ≤ 2 chạm, chạy được khi tắt JavaScript, form gửi được. So hình với bản duyệt làm bằng mắt (ảnh chụp lưu ở
+ * gọi/Zalo ≤ 2 chạm, chạy được khi tắt JavaScript. Sắp lại 23/11: mở đầu → 6 nhóm sản phẩm → màn LED → đèn → công trình
+ * → đối tác → liên hệ ngắn (form đầy đủ ở /bao-gia/). So hình với bản duyệt làm bằng mắt (ảnh chụp lưu ở
  * du-lieu/bao-cao/trang-chu-<khổ>.png).
  */
 import nextEnv from "@next/env";
@@ -35,7 +36,7 @@ async function suaGlobalTam(slug: string, sua: Record<string, unknown>) {
   };
 }
 
-const CANH = ["#man-led", "#diem-anh", "#den-san-khau", "#san-pham", "#cong-trinh", "#doi-tac", "#quy-trinh", "#bao-gia"];
+const CANH = ["#man-led", "#san-pham", "#diem-anh", "#den-san-khau", "#cong-trinh", "#doi-tac", "#bao-gia"];
 
 test("trang chủ: đủ cảnh, không lỗi console, không tràn ngang", async ({ page }, ti) => {
   const loi: string[] = [];
@@ -44,6 +45,11 @@ test("trang chủ: đủ cảnh, không lỗi console, không tràn ngang", asyn
   const r = await page.goto("/");
   expect(r?.status()).toBe(200);
   for (const c of CANH) await expect(page.locator(c)).toHaveCount(1);
+  // Đúng thứ tự người dùng duyệt 23/11; tin tức, quy trình, form không còn trên trang chủ.
+  expect(await page.$$eval("main > section", (ds) => ds.map((d) => `#${d.id}`))).toEqual(CANH);
+  await expect(page.locator("#quy-trinh, form#nhan-bao-gia, .news, .marq")).toHaveCount(0);
+  await expect(page.locator("#san-pham .nhom li")).toHaveCount(6);
+  await expect(page.locator("#cong-trinh .ct li")).toHaveCount(4);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Sống động");
   await expect(page.locator("#doi-tac .logos img")).toHaveCount(10);
   // cuộn hết trang để các cảnh chạy (canvas, video, ảnh lười)
@@ -61,40 +67,30 @@ test("trang chủ: đủ cảnh, không lỗi console, không tràn ngang", asyn
   await page.screenshot({ path: `du-lieu/bao-cao/trang-chu-${ti.project.name}.png` });
 });
 
-test("gọi và Zalo trong tối đa 2 lần chạm từ đầu trang", async ({ page }) => {
+test("mở đầu: hai nút Xem sản phẩm / Nhận báo giá; liên hệ cuối trang có gọi, Zalo, báo giá", async ({ page }) => {
   await page.goto("/");
-  // Chạm 1: nút gọi ở đầu trang (luôn có).
-  const goi = page.locator('a[href^="tel:"]:visible').first();
-  await expect(goi).toBeVisible();
-  // Zalo: chạm "Nhận báo giá" (1) → khung liên hệ có "Nhắn Zalo" (2).
-  await page.locator('.hero__copy a[href="#nhan-bao-gia"]').click();
-  await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toBeVisible();
+  await expect(page.locator(".hero__copy .actions a")).toHaveText(["Xem sản phẩm", "Nhận báo giá"]);
+  await expect(page.locator('.hero__copy a[href="/bao-gia/"]')).toBeVisible();
+  await expect(page.locator('#bao-gia a[href="/bao-gia/"]')).toHaveCount(1);
+  await expect(page.locator('#bao-gia a[href^="tel:"]')).toHaveCount(1);
+  await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toHaveCount(1);
+  // Mỗi ô nhóm sản phẩm tới danh mục tương ứng.
+  const nhom = await page.$$eval("#san-pham .nhom a", (as) => as.map((a) => a.getAttribute("href")));
+  expect(nhom.length).toBe(6);
+  for (const h of nhom) expect(h).toMatch(/^\/[a-z0-9-]+\/$/);
 });
 
-test("tắt JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo, form gửi được", async ({ browser }) => {
+test("tắt JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo/báo giá", async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator('#bao-gia a[href^="tel:"]').first()).toBeVisible();
   await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toBeVisible();
-  await expect(page.locator("form#nhan-bao-gia")).toHaveAttribute("action", "/api/bao-gia");
-  await expect(page.locator("form#nhan-bao-gia")).toHaveAttribute("method", "post");
+  await expect(page.locator('#bao-gia a[href="/bao-gia/"]')).toBeVisible();
+  // Bản tĩnh: màn LED hiện ảnh so sánh ba bước điểm ảnh thay cho núm kéo.
+  await expect(page.locator("#diem-anh figure.tinh img")).toBeVisible();
   await ctx.close();
-});
-
-test("form trang chủ (có JS): số sai báo lỗi cạnh ô; đúng → “Đã nhận”", async ({ page }, ti) => {
-  test.skip(ti.project.name !== "may-tinh", "Gửi thật — chạy một lần");
-  // IP giả riêng cho mỗi lần chạy (Caddy máy tính tin X-Forwarded-For mạng riêng): không dính giới hạn 5 lần/10 phút của lần chạy trước.
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `198.51.100.${1 + Math.floor(Math.random() * 250)}` });
-  await page.goto("/#nhan-bao-gia");
-  await page.waitForFunction(() => Boolean((window as unknown as { skvSoi?: unknown }).skvSoi));
-  await page.fill('form#nhan-bao-gia input[name="soDienThoai"]', "abc");
-  await page.click("form#nhan-bao-gia button[type=submit]");
-  await expect(page.locator("#phone-msg")).toBeVisible();
-  await page.fill('form#nhan-bao-gia input[name="soDienThoai"]', `09${String(Date.now()).slice(-8)}`);
-  await page.click("form#nhan-bao-gia button[type=submit]");
-  await expect(page.locator(".quote__done")).toBeVisible();
 });
 
 /* ---------- hồi quy rà soát Codex Phase 4 ---------- */
@@ -136,55 +132,23 @@ test("P4-15: URL trong CMS mang query lạ → CTA dùng đường dẫn chuẩn
   }
 });
 
-test("P4-12: nút dừng hiệu ứng điều khiển chung mọi chuyển động; tắt JS thì dải ảnh đứng yên", async ({ page, browser }) => {
+test("P4-12: nút dừng hiệu ứng điều khiển chung mọi chuyển động", async ({ page }) => {
   await page.goto("/");
-  const nut = page.locator(".nut-dung--chu");
-  await nut.scrollIntoViewIfNeeded();
-  // Sơ đồ phải đang THỰC SỰ chuyển động trước khi bấm dừng (Codex P4-21 lượt 3).
-  await page.locator(".tile--proc").scrollIntoViewIfNeeded();
-  const xung = page.locator(".net.live .net__lines .pulse").first();
-  await expect(xung).toHaveCount(1, { timeout: 10_000 });
-  const ttXung = () => xung.evaluate((e) => ({ ten: getComputedStyle(e).animationName, tt: getComputedStyle(e).animationPlayState }));
-  expect(await ttXung()).toEqual({ ten: "chay", tt: "running" });
+  await choKhoiDong(page);
   const icon = (sel: string) => page.locator(sel).evaluate((b) => ({ dung: getComputedStyle(b.querySelector(".i-dung")!).display, chay: getComputedStyle(b.querySelector(".i-chay")!).display }));
-  expect(await icon(".nut-dung--chu")).toEqual({ dung: "inline", chay: "none" });
-  await nut.evaluate((b: HTMLButtonElement) => b.click()); // không cuộn: sơ đồ vẫn trong khung, còn .live
+  expect(await icon(".hero__pause")).toEqual({ dung: "inline", chay: "none" });
+  await page.locator(".hero__pause").click();
   await expect(page.locator("html")).toHaveClass(/dung-hieu-ung/);
-  expect(await ttXung()).toEqual({ ten: "chay", tt: "paused" });
-  for (const s of [".hero__pause", ".nut-dung--canh", ".nut-dung--chu"]) expect(await icon(s), s).toEqual({ dung: "none", chay: "inline" });
+  expect(await page.locator(".hero__video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  for (const s of [".hero__pause", ".nut-dung--canh"]) expect(await icon(s), s).toEqual({ dung: "none", chay: "inline" });
   await expect(page.locator(".hero__pause")).toHaveAttribute("aria-label", "Chạy lại hiệu ứng chuyển động");
   await expect(page.locator(".nut-dung--canh")).toHaveAttribute("aria-label", "Chạy lại hiệu ứng chuyển động");
-  await expect(nut).toContainText("Chạy lại hiệu ứng"); // chữ nhìn thấy khớp hành động
-  expect(await page.locator(".marq__row").first().evaluate((e) => getComputedStyle(e).animationPlayState)).toBe("paused");
-  await nut.click();
+  await page.locator(".nut-dung--canh").evaluate((b: HTMLButtonElement) => b.click());
   await expect(page.locator("html")).not.toHaveClass(/dung-hieu-ung/);
-  await expect(nut).toContainText("Dừng hiệu ứng");
-  const ctx = await browser.newContext({ javaScriptEnabled: false });
-  const p2 = await ctx.newPage();
-  await p2.goto("/");
-  expect(await p2.locator(".marq__row").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
-  await expect(p2.locator(".marq__toggle")).toBeHidden();
-  await ctx.close();
+  await expect(page.locator(".hero__pause")).toHaveAttribute("aria-label", "Dừng hiệu ứng chuyển động");
 });
 
 const choKhoiDong = (page: import("@playwright/test").Page) => page.waitForFunction(() => Boolean((window as unknown as { skvSoi?: unknown }).skvSoi));
-
-test("P4-13: canvas hotline dùng số từ CMS; form trang chủ có tóm tắt lỗi cho nhiều ô", async ({ page }) => {
-  await page.goto("/#nhan-bao-gia");
-  await choKhoiDong(page); // canh.ts tải bất đồng bộ — chờ gắn xong trình xử lý form
-  const tel = await page.locator(".ledwall").getAttribute("href");
-  const so = await page.locator(".ledwall").getAttribute("data-hotline");
-  expect(so && tel && tel.replace(/\D/g, "") === so.replace(/\D/g, "")).toBe(true);
-  await page.fill('form#nhan-bao-gia input[name="soDienThoai"]', "abc");
-  await page.fill('form#nhan-bao-gia input[name="dienTich"]', "1");
-  await page.evaluate(() => ((document.querySelector('form#nhan-bao-gia input[name="dienTich"]') as HTMLInputElement).value = "1,2,3"));
-  // Gửi bằng Enter: rời ô diện tích sai làm dòng báo lỗi hiện ra và đẩy nút gửi xuống (hành vi của bản duyệt).
-  await page.press('form#nhan-bao-gia input[name="dienTich"]', "Enter");
-  const tt = page.locator(".quote__tomtat");
-  await expect(tt).toBeVisible();
-  await expect(tt).toContainText("Còn 2 chỗ cần sửa");
-  await expect(tt).toBeFocused();
-});
 
 test("P4-14: link bỏ qua hiện khi focus; nút Zalo nổi mở hộp nhắn, Esc đóng", async ({ page }) => {
   await page.goto("/lien-he/");
@@ -205,7 +169,7 @@ test("P4-14: link bỏ qua hiện khi focus; nút Zalo nổi mở hộp nhắn, 
   await expect(nut).toBeFocused();
 });
 
-test("P4-21: dừng từ đầu trang rồi cuộn tới sân khấu → chữ và CTA vẫn hiện; chạy lại → video hiệu ứng tiếp tục", async ({ page }) => {
+test("P4-21: dừng từ đầu trang rồi cuộn tới sân khấu → chữ và CTA vẫn hiện; chạy lại → video đầu trang tiếp tục", async ({ page }) => {
   await page.goto("/");
   await choKhoiDong(page);
   await page.locator(".hero__pause").click();
@@ -219,20 +183,10 @@ test("P4-21: dừng từ đầu trang rồi cuộn tới sân khấu → chữ v
   await page.evaluate((yy) => scrollTo(0, yy), dich);
   await expect(page.locator(".cp--stage")).toHaveClass(/\bon\b/);
   await expect(page.locator(".cp--stage a").first()).toBeVisible();
-  // Bỏ dừng ngay tại khối video hiệu ứng: video chạy tiếp mà không cần cuộn ra vào.
-  await page.locator(".tile--fx").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  // Bấm mà KHÔNG cuộn (như dùng bàn phím/trình đọc màn hình): trên điện thoại nút nằm xa khối video, click của Playwright
-  // sẽ cuộn video ra khỏi màn hình (khi đó video dừng là đúng).
-  const bam = () => page.locator(".nut-dung--chu").evaluate((b: HTMLButtonElement) => b.click());
-  await bam();
+  // Bấm chạy lại ngay tại cảnh sân khấu (không cuộn): bỏ dừng chung, video đầu trang phát lại.
+  await page.locator(".nut-dung--canh").evaluate((b: HTMLButtonElement) => b.click());
   await expect(page.locator("html")).not.toHaveClass(/dung-hieu-ung/);
-  await expect.poll(() => page.locator(".tile__video").evaluate((v: HTMLVideoElement) => v.readyState >= 2), { timeout: 15_000 }).toBe(true);
-  await expect.poll(() => page.locator(".tile__video").evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 5_000 }).toBe(true);
-  await bam();
-  await expect.poll(() => page.locator(".tile__video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await bam();
-  await expect.poll(() => page.locator(".tile__video").evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 5_000 }).toBe(true);
+  await expect.poll(() => page.locator(".hero__video").evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 5_000 }).toBe(true);
 });
 
 test("P4-10: chunk JavaScript không tải được → trang ở bản tĩnh, mọi khối nội dung hiện", async ({ page }) => {
@@ -242,7 +196,7 @@ test("P4-10: chunk JavaScript không tải được → trang ở bản tĩnh, m
   expect(await page.locator("html").getAttribute("class")).not.toMatch(/\bjs\b/);
   const an = await page.$$eval(".rv", (ds) => ds.filter((d) => getComputedStyle(d).opacity === "0" || getComputedStyle(d).visibility === "hidden").length);
   expect(an, "không khối .rv nào bị ẩn").toBe(0);
-  await expect(page.locator("#bao-gia form")).toBeVisible();
+  await expect(page.locator('#bao-gia a[href="/bao-gia/"]')).toBeVisible();
 });
 
 test("P4-10: chunk tải được nhưng khởi tạo hiệu ứng lỗi → về bản tĩnh; tải bình thường thì lớp js có ngay từ HTML đầu (không nhảy bố cục)", async ({ page }) => {
@@ -292,7 +246,7 @@ test("P4-10: chunk treo (không error, không load) → bản tĩnh trong hạn 
   await expect.poll(() => page.locator("html").getAttribute("class"), { timeout: 20_000, intervals: [1_000] }).not.toMatch(/\bjs\b/);
   const soAn = () => page.$$eval(".rv", (ds) => ds.filter((d) => Number(getComputedStyle(d).opacity) < 1 || getComputedStyle(d).visibility === "hidden").length);
   await expect.poll(soAn, { timeout: 5_000 }).toBe(0);
-  await expect(page.locator("#bao-gia form")).toBeVisible();
+  await expect(page.locator('#bao-gia a[href="/bao-gia/"]')).toBeVisible();
 });
 
 test("P4-20: khung 3D đo đúng kích thước trước khung hình đầu", async ({ page }) => {
@@ -311,30 +265,6 @@ test("P4-20: khung 3D đo đúng kích thước trước khung hình đầu", as
   expect(Math.abs(kq.bw - kq.w)).toBeLessThanOrEqual(1);
   expect(Math.abs(kq.bh - kq.hh)).toBeLessThanOrEqual(1);
   expect(Math.abs(kq.aspect - kq.ty)).toBeLessThan(0.01);
-});
-
-test("P4-13: canvas vẽ đúng hotline trong CMS (số thử khác mặc định)", async ({ page }, ti) => {
-  test.skip(ti.project.name !== "may-tinh" || !CHO_SUA_CMS, "Sửa CMS — chạy một lần, chỉ trên bản thử của máy");
-  const SO_THU = "0901 234 567";
-  const khoiPhuc = await suaGlobalTam("lien-he", { hotline: SO_THU });
-  try {
-    await page.addInitScript(() => {
-      const w = window as unknown as { __chuVe: string[] };
-      w.__chuVe = [];
-      const goc = CanvasRenderingContext2D.prototype.fillText;
-      CanvasRenderingContext2D.prototype.fillText = function (txt: string, ...rest: [number, number, number?]) {
-        w.__chuVe.push(String(txt));
-        return goc.call(this, txt, ...rest);
-      };
-    });
-    await page.goto("/");
-    await choKhoiDong(page);
-    await page.locator(".ledwall").scrollIntoViewIfNeeded();
-    await expect.poll(() => page.evaluate(() => (window as unknown as { __chuVe: string[] }).__chuVe), { timeout: 10_000 }).toContain(SO_THU);
-    expect(await page.evaluate(() => (window as unknown as { __chuVe: string[] }).__chuVe)).not.toContain("0968 240 789");
-  } finally {
-    await khoiPhuc();
-  }
 });
 
 test("P4-14: menu ngang trên điện thoại có vùng chạm ≥ 44 px", async ({ page }, ti) => {
