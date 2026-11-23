@@ -262,17 +262,18 @@ export function khoiDongCanh() {
   var st = { run: false }, stP = 0, stTop = 0, stVisible = false, denTrong = false;
   function layoutStage() { stTop = stSc.getBoundingClientRect().top + scrollY; }
   function stageP() { return st.run ? 1 : 0; }
+  function khiSan(v, cb) { if (v._ready) { cb(); return; } loadVid(v); v.addEventListener('loadeddata', cb, { once: true }); }   // loadVid bỏ qua cb nếu video đang tải dở
   function denHien(el) { [denPoster, denIntro, denLap].forEach(function (x) { x.classList.toggle('hien', x === el); }); }
-  function denChayLap() { loadVid(denLap, function () { denHien(denLap); if (denTrong && !DUNG) play(denLap); }); if (denLap._ready) { denHien(denLap); if (!DUNG) play(denLap); } }
+  function denChayLap() { khiSan(denLap, function () { if (!denTrong || !st.run) return; denLap.currentTime = 0; denHien(denLap); if (!DUNG) play(denLap); }); }
   function denVao() {
     denTrong = true; cpStage.classList.add('on');
-    if (RM) return;   // giảm chuyển động: giữ ảnh tĩnh của thân đèn
-    loadVid(denLap);   // tải sẵn vòng lặp để chuyển không hở khung
-    if (st.run) { if (denLap._ready) { denHien(denLap); if (!DUNG) play(denLap); } return; }   // đã bật đèn rồi thì chỉ chạy tiếp vòng lặp
+    if (RM || st.run) return;   // giảm chuyển động: giữ ảnh tĩnh của thân đèn
     st.run = true;
-    loadVid(denIntro, function () { if (!denTrong) return; denIntro.currentTime = 0; denHien(denIntro); if (!DUNG) play(denIntro); else denChayLap(); });
+    loadVid(denLap);   // tải sẵn vòng lặp để chuyển không hở khung
+    khiSan(denIntro, function () { if (!denTrong) return; denIntro.currentTime = 0; denHien(denIntro); if (!DUNG) play(denIntro); });
   }
-  function denRa() { denTrong = false; [denIntro, denLap].forEach(function (v) { if (v._ready) v.pause(); }); }
+  // ra hẳn khỏi màn hình: dừng, về ảnh tĩnh; lần sau cuộn tới đèn lại bật từ đầu
+  function denRa() { denTrong = false; st.run = false; [denIntro, denLap].forEach(function (v) { if (v._ready) v.pause(); }); denHien(denPoster); }
   function denDung(v) { if (v) { if (denIntro._ready) denIntro.pause(); if (denLap._ready) denLap.pause(); } else if (denTrong && !RM) { if (denIntro.classList.contains('hien')) play(denIntro); else if (denLap._ready && st.run) play(denLap); } }
   denIntro.addEventListener('ended', denChayLap);
   function drawStage() { cpStage.classList.toggle('on', st.run || RM); }   // giữ tên cho vòng lặp chung; video tự chạy, không vẽ khung nào
@@ -546,4 +547,3 @@ export function khoiDongCanh() {
   layout(); lastW = innerWidth;
   setPitch(2.5); setDist(3, true); drawNet();
 }
-                                  

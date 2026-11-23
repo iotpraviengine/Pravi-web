@@ -279,16 +279,21 @@ export default async function TrangChu() {
         {/* 3 · Đèn sân khấu: cuộn tới đâu đèn bật tới đó */}
         <section className="sc sc--stage" id="den-san-khau">
           <div className="sc__stage">
-            <div className="media" aria-hidden="true">
-              <img className="stage__img" src="/trang-chu/san-khau-den.webp" width={1600} height={1191} alt="" />
-              <canvas className="stage__fx" />
+            {/* Video quay đèn moving head thật (Pexels 39472140, minh họa cấp nhóm, không phải model SKV cụ thể) */}
+            <div className="media den" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 760px)" srcSet="/trang-chu/den-poster-dt.webp" />
+                <img className="den__poster hien" src="/trang-chu/den-poster-pc.webp" width={1600} height={900} alt="" />
+              </picture>
+              <video className="den__vid den__vid--intro" muted playsInline preload="none" data-src="/trang-chu/den-intro-pc.mp4" data-src-m="/trang-chu/den-intro-dt.mp4" />
+              <video className="den__vid den__vid--lap" muted playsInline loop preload="none" data-src="/trang-chu/den-lap-pc.mp4" data-src-m="/trang-chu/den-lap-dt.mp4" />
             </div>
             <NutDung className="nut-dung nut-dung--canh" />
             <div className="cp cp--stage">
-              <div className="scrim scrim--hero" />
+              <div className="scrim scrim--den" />
               <div className="copy">
-                <h2>Bật đèn, sân khấu rực sáng.</h2>
-                <p>Moving head, beam, par. Lắp đặt trọn gói.</p>
+                <h2>Đèn sân khấu</h2>
+                <p>Moving head, beam, par cho hội trường, sân khấu và sự kiện. SKV cung cấp và lắp đặt trọn gói.</p>
                 {lk(dichDen) ? (
                   <a className="more" href={lk(dichDen)!}>
                     Xem đèn sân khấu ›
@@ -297,7 +302,7 @@ export default async function TrangChu() {
               </div>
             </div>
           </div>
-          <img className="tinh tinh--wide" src="/trang-chu/san-khau-den.webp" width={1600} height={1191} alt="Giàn đèn beam trên khung truss chiếu xuống sàn diễn trong nhà thi đấu" loading="lazy" />
+          <img className="tinh tinh--wide" src="/trang-chu/den-poster-pc.webp" width={1600} height={900} alt="Đèn moving head treo trên giàn, trong khói sân khấu" loading="lazy" />
         </section>
 
         {/* 4 · Sản phẩm còn lại: 2 sản phẩm một khung */}
