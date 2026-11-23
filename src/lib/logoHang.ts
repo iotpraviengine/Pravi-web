@@ -2,7 +2,7 @@
  * Logo hãng cho nền tối: logo tải lên trong CMS (ThuongHieu.logoNenToi) trước, rồi logo của bản duyệt trang chủ
  * (public/trang-chu/logo/<slug>.png — 10 hãng đối tác). Không có thì trả null, nơi hiển thị viết tên hãng bằng chữ.
  */
-const LOGO_BAN_DUYET = new Set(["boe", "novastar", "pixelhue", "ledman", "muxwave", "gloshine", "yellow-river", "djpower", "magnimage", "filmbase"]);
+const LOGO_BAN_DUYET = new Set(["boe", "g-energy", "novastar", "pixelhue", "ledman", "muxwave", "gloshine", "yellow-river", "djpower", "magnimage", "filmbase"]);
 
 export function logoHang(slug: string, logoNenToi?: unknown): string | null {
   if (logoNenToi && typeof logoNenToi === "object" && "url" in logoNenToi && typeof (logoNenToi as { url?: unknown }).url === "string") {

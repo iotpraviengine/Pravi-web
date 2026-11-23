@@ -31,6 +31,7 @@ export function OTimKiem({ id, nhan = "Tìm trên website" }: { id: string; nhan
 /** Logo hãng (bản chữ sáng cho nền tối, như ô hãng ở trang Thương hiệu). Hãng chưa có logo thì hiện tên. */
 const LOGO: Record<string, string> = {
   novastar: "novastar",
+  "g-energy": "g-energy",
   pixelhue: "pixelhue",
   "boe-mled": "boe",
   ledman: "ledman",
