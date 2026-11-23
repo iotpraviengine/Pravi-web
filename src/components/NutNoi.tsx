@@ -1,3 +1,5 @@
+import QRCode from "qrcode";
+
 import s from "./NutNoi.module.css";
 
 /**
@@ -5,9 +7,13 @@ import s from "./NutNoi.module.css";
  * - Zalo: bấm mở hộp nhỏ ngay trên nút, có nút "Mở Zalo chat" và số hotline. Dùng Popover API của trình duyệt, nên không
  *   cần JavaScript: Esc hoặc bấm ra ngoài là đóng, focus quay về nút.
  * - Gọi: link tel: thẳng.
+ * - Mã QR Zalo (23/11, người dùng: "mở ra là hiện zalo công ty luôn"): trên máy tính hộp hiện QR của zalo.me/<số Zalo>,
+ *   quét bằng Zalo trên điện thoại là vào thẳng khung chat SKV. Điện thoại (không có chuột) ẩn QR, bấm nút là mở app Zalo.
+ *   QR vẽ sẵn ở máy chủ thành SVG (không tải ảnh ngoài, không cần JavaScript).
  * Trang chủ truyền `className="float"` để giữ cách ẩn/hiện của bản duyệt (hiện sau khi qua màn đầu).
  */
-export function NutNoi({ tel, hotline, zalo, zaloUrl, className }: { tel: string; hotline: string; zalo: string; zaloUrl: string; className?: string }) {
+export async function NutNoi({ tel, hotline, zalo, zaloUrl, className }: { tel: string; hotline: string; zalo: string; zaloUrl: string; className?: string }) {
+  const qr = await QRCode.toString(zaloUrl, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#1d1d1f", light: "#ffffff" } }).catch(() => "");
   return (
     <>
       <aside className={`${s.noi} ${className ?? ""}`} aria-label="Liên hệ nhanh">
@@ -38,6 +44,12 @@ export function NutNoi({ tel, hotline, zalo, zaloUrl, className }: { tel: string
           </button>
         </div>
         <p className={s.hopLoi}>Chào bạn, SKV có thể giúp gì? Gửi kích thước màn, ảnh mặt bằng hoặc mã máy bạn cần hỏi.</p>
+        {qr ? (
+          <figure className={s.qr}>
+            <span className={s.qrAnh} role="img" aria-label={`Mã QR Zalo SKV Lighting ${zalo}`} dangerouslySetInnerHTML={{ __html: qr }} />
+            <figcaption>Mở Zalo trên điện thoại, quét mã để chat ngay với SKV</figcaption>
+          </figure>
+        ) : null}
         <a className={s.moZalo} href={zaloUrl} target="_blank" rel="noopener">
           Mở Zalo chat
         </a>
