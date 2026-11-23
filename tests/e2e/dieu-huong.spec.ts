@@ -184,8 +184,9 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
     await page.goto("/san-pham/");
     const the = page.locator("li", { has: page.locator("h2", { hasText: "Bộ xử lý hình ảnh & điều khiển" }) });
     const so = (s: string) => Number(s.replace(/\D/g, ""));
-    const lon = so((await the.getByText(/sản phẩm$/).textContent())!);
-    const hub = await the.locator("ul a span").allInnerTexts();
+    // Dòng số lượng dưới tên nhóm (bắt đầu bằng số); nút "Xem tất cả … sản phẩm" không tính.
+    const lon = so((await the.getByText(/^[\d.]+ sản phẩm$/).textContent())!);
+    const hub = await the.locator("ul a span:nth-of-type(2)").allInnerTexts(); // span thứ hai = số sản phẩm của nhóm con
     expect(hub.reduce((a, b) => a + so(b), 0)).toBe(lon);
   });
 

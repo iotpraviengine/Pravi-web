@@ -24,6 +24,28 @@ import k from "./san-pham.module.css";
  */
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+/**
+ * Ảnh đại diện từng nhóm lớn (theo slug): ảnh thật đã dùng trên trang chủ bản duyệt (công trình, sân khấu, máy) và một ảnh
+ * cắt từ ảnh sản phẩm DJPOWER cho Vật tư tiêu hao (tạm, nên thay bằng ảnh chụp thật). `vat`: ảnh vật trên nền trắng, hiện
+ * trọn (contain); `anh`: ảnh cảnh, phủ kín khung (cover). Nhóm mới chưa có ảnh thì hiện ô tên nhóm, không vỡ bố cục.
+ */
+const ANH_NHOM: Record<string, { src: string; w: number; h: number; kieu: "anh" | "vat"; viTri?: string }> = {
+  "man-hinh-led": { src: "/trang-chu/hoi-truong-poster.webp", w: 1920, h: 1080, kieu: "anh", viTri: "50% 45%" },
+  "bo-xu-ly-hinh-anh-va-dieu-khien": { src: "/trang-chu/q8.webp", w: 486, h: 321, kieu: "vat" },
+  "phu-kien-man-led": { src: "/trang-chu/ct/7.webp", w: 560, h: 420, kieu: "anh", viTri: "50% 40%" },
+  "den-san-khau": { src: "/trang-chu/san-khau.webp", w: 800, h: 600, kieu: "anh", viTri: "50% 22%" },
+  "thiet-bi-hieu-ung-san-khau": { src: "/trang-chu/hieu-ung-poster.webp", w: 2360, h: 1080, kieu: "anh", viTri: "50% 50%" },
+  "thiet-bi-phu-tro": { src: "/trang-chu/vat-tu-dung-dich.webp", w: 640, h: 560, kieu: "vat" },
+};
+
+/** Tên nhóm viết hoa mọi chữ ("Dung Dịch Tạo Khói", dữ liệu web cũ) → viết hoa chữ đầu như các nhóm khác; giữ từ viết tắt (LED, CO2). */
+const chuCau = (t: string) => {
+  const tu = t.split(" ");
+  const hoaDau = (w: string) => /^\p{Lu}\p{Ll}+$/u.test(w);
+  const moiChuHoa = tu.filter((w) => /\p{L}/u.test(w)).every((w) => hoaDau(w) || /^[\p{Lu}\d]+$/u.test(w));
+  return tu.length > 1 && moiChuHoa && tu.filter(hoaDau).length > 1 ? tu.map((w, i) => (i > 0 && hoaDau(w) ? w.toLocaleLowerCase("vi") : w)).join(" ") : t;
+};
+
 const MO_TA = "Màn hình LED, bộ xử lý hình ảnh, linh kiện màn LED, đèn sân khấu, thiết bị hiệu ứng và vật tư SKV Lighting cung cấp, chia theo loại thiết bị.";
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -183,30 +205,61 @@ export default async function SanPhamPage({ searchParams }: Props) {
         </section>
       ) : null}
 
-      <ul className={k.luoiLoai} aria-label="Nhóm sản phẩm" hidden={dangLoc}>
-        {nhomLon.map((n) => (
-          <li key={n.id} className={k.the}>
-            <h2 className={k.tenNhom}>
-              <a href={duongDanChuan(n.slug)}>{n.ten}</a>
-            </h2>
-            <p className={k.dem}>{dinhDangSo(n.so)} sản phẩm</p>
-            {n.hub.length ? (
-              <ul className={s.nhomCon} aria-label={`Nhóm nhỏ của ${n.ten}`}>
-                {n.hub.map((c) => (
-                  <li key={c.id}>
-                    <a href={duongDanChuan(c.slug)}>
-                      {c.ten} <span className={s.demNhom}>{dinhDangSo(c.so)}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </li>
-        ))}
+      {/* Thiết kế lại 23/11: ảnh thiết bị + tên nhóm làm trọng tâm. Lưới 12 cột, hàng so le 7/5 – 5/7 – 7/5: nhóm có nhiều
+          nhóm con nằm ô rộng (danh sách hai cột) để hai ô trong một hàng có lượng nội dung tương đương, không ô nào trống. */}
+      <ul className={k.danhMuc} aria-label="Nhóm sản phẩm" hidden={dangLoc}>
+        {nhomLon.map((n, i) => {
+          const a = ANH_NHOM[n.slug];
+          const rong = i % 4 === 0 || i % 4 === 3;
+          const id = `nhom-${n.slug}`;
+          return (
+            <li key={n.id} className={`${k.the} ${rong ? k.theRong : k.theHep}`}>
+              <a href={duongDanChuan(n.slug)} className={`${k.anh} ${a?.kieu === "vat" ? k.anhVat : ""}`} tabIndex={-1} aria-hidden="true">
+                {a ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/, cỡ đã biết
+                  <img src={a.src} width={a.w} height={a.h} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} />
+                ) : (
+                  <span className={k.chuaAnh}>{n.ten}</span>
+                )}
+              </a>
+              <div className={k.than}>
+                <div className={k.dauThe}>
+                  <h2 id={id} className={k.tenNhom}>
+                    <a href={duongDanChuan(n.slug)}>{n.ten}</a>
+                  </h2>
+                  <p className={k.dem}>{dinhDangSo(n.so)} sản phẩm</p>
+                </div>
+                {n.hub.length ? (
+                  <ul className={`${k.dsCon} ${n.hub.length > 3 ? k.dsConHaiCot : ""}`} aria-label={`Nhóm nhỏ của ${n.ten}`}>
+                    {n.hub.map((c) => (
+                      <li key={c.id}>
+                        <a href={duongDanChuan(c.slug)}>
+                          <span className={k.tenCon}>{chuCau(c.ten)}</span>
+                          <span className={k.soCon}>{dinhDangSo(c.so)}</span>
+                          <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M6 3.5 10.5 8 6 12.5" />
+                          </svg>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <a className={k.xemHet} href={duongDanChuan(n.slug)} aria-describedby={id}>
+                  Xem tất cả {dinhDangSo(n.so)} sản phẩm
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 8h9.5M8.5 4 12.5 8l-4 4" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       <section className={k.cuoi} aria-label="Nhận báo giá">
-        <p>Chưa chắc chọn thiết bị nào? Gửi nhu cầu, SKV tư vấn cấu hình và báo giá.</p>
+        <p>
+          <strong>Chưa chắc chọn thiết bị nào?</strong> Gửi nhu cầu, SKV tư vấn cấu hình và báo giá.
+        </p>
         <Link className="btn btn-primary" href="/bao-gia/?nguon=san-pham">
           Nhận báo giá
         </Link>

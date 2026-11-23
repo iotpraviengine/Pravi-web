@@ -20,7 +20,8 @@ function O({ ten, nhan, giaTri, ds, tatCa, chuaCo }: { ten: string; nhan: string
     <div className={k.o}>
       <label htmlFor={idO}>{nhan}</label>
       <select id={idO} name={ten} defaultValue={giaTri ?? ""} disabled={!coDuLieu && !giaTri} aria-describedby={!coDuLieu && chuaCo ? `${idO}-ghi` : undefined}>
-        <option value="">{tatCa}</option>
+        {/* Thu gọn 23/11: ô chưa có dữ liệu ghi ngắn ngay trong ô; câu giải thích đầy đủ cho trình đọc màn hình. */}
+        <option value="">{!coDuLieu && chuaCo && !giaTri ? "Chưa có dữ liệu" : tatCa}</option>
         {hien.map((x) => (
           <option key={x.giaTri} value={x.giaTri}>
             {x.nhan} ({dinhDangSo(x.so)})
@@ -28,7 +29,7 @@ function O({ ten, nhan, giaTri, ds, tatCa, chuaCo }: { ten: string; nhan: string
         ))}
       </select>
       {!coDuLieu && chuaCo ? (
-        <p id={`${idO}-ghi`} className={k.ghi}>
+        <p id={`${idO}-ghi`} className="sr-only">
           {chuaCo}
         </p>
       ) : null}
