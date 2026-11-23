@@ -53,26 +53,33 @@
 .tha[open] > .muc {
   color: var(--accent);
 }
-/* Mục có trang riêng (23/11): tên là liên kết tới trang tổng, mũi tên sát bên mở bảng; hai phần ghép thành một viên. */
-.mucTen {
-  padding-right: 4px;
-  border-radius: 999px 0 0 999px;
+/* Mục có trang riêng (23/11): tên là liên kết tới trang tổng, mũi tên sát bên mở bảng. Nền, gạch dưới "trang đang xem"
+   đặt trên cả viên (thẻ li) nên tên và mũi tên luôn là một khối thẳng hàng, không lệch nền. */
+.coCon:has(> .mucTen) {
+  border-radius: 999px;
+  transition: background-color var(--dur-fast) var(--ease);
 }
-.mucMui {
-  justify-content: center;
-  min-width: 32px;
-  padding: 0 12px 0 6px;
-  border-radius: 0 999px 999px 0;
-}
-.coCon:hover > .mucTen,
-.coCon:hover > .tha > .mucMui,
-.coCon:has(> .tha[open]) > .mucTen {
+.coCon:has(> .mucTen):hover,
+.coCon:has(> .mucTen):has(> .tha[open]) {
   background: var(--bg-alt);
 }
-.coCon:has(> .tha[open]) > .mucTen {
-  color: var(--accent);
+.mucTen,
+.mucTen:hover,
+.mucTen:focus-visible {
+  padding-right: 2px;
+  background: none;
+  text-decoration: none;
 }
-.mucTen:hover {
+.mucMui,
+.mucMui:hover,
+.tha[open] > .mucMui {
+  justify-content: center;
+  min-width: 32px;
+  padding: 0 14px 0 4px;
+  background: none;
+}
+.mucTen:hover,
+.coCon:has(> .tha[open]) > .mucTen {
   color: var(--accent);
 }
 .muc:focus-visible,
@@ -85,9 +92,13 @@
   outline-offset: 2px;
 }
 /* Trang đang xem: gạch cam dưới mục cha (MenuDong gắn data-dang), chữ cam ở liên kết con. */
-.muc[aria-current="page"],
-.tha[data-dang] > .muc:not(.mucMui),
-.coCon:has(> .tha[data-dang]) > .mucTen {
+.muc[aria-current="page"]:not(.mucTen),
+.tha[data-dang] > .muc:not(.mucMui) {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  border-radius: 999px 999px 0 0;
+}
+.coCon:has(> .mucTen[aria-current="page"]),
+.coCon:has(> .tha[data-dang]) {
   box-shadow: inset 0 -2px 0 var(--accent);
   border-radius: 999px 999px 0 0;
 }
