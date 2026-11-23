@@ -68,7 +68,7 @@ export default async function CongTrinhPage({ searchParams }: Props) {
           {r.totalDocs ? `${dinhDangSo(r.totalDocs)} công trình` : "Chưa có công trình."}
           {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
         </p>
-        <div className={s.luoi}>
+        <div className={`${s.luoi} ${s.luoiCongTrinh}`}>
           {ds.map((ct) => {
             const dich = dichCongTrinh(ct, baiSong);
             const anh = anhDau(ct.anh);

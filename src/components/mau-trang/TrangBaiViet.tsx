@@ -6,11 +6,13 @@ import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import type { CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
+import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
 import { chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheBaiViet, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
 import { KhoiHoiDap } from "./KhoiHoiDap";
+import { MoRong } from "./MoRong";
 import s from "./mau-trang.module.css";
 
 type Bai = {
@@ -60,7 +62,8 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
   // Bài theo luxwave.vn (sếp chốt 21/11): mỗi H2 có neo để làm mục lục "Trên trang" ở cột phải (máy tính).
   const mucLuc: { id: string; ten: string }[] = [];
-  const htmlSach = b.noiDung ? lamSachHtml(b.noiDung).html : "";
+  // 23/11: dựng đoạn kiểu WordPress, bỏ link thô / dòng rao / "Xem nhiều hơn"; giữ bảng, cấp tiêu đề, video (tắt tự phát).
+  const htmlSach = b.noiDung ? chuanHoaNoiDungCu(lamSachHtml(b.noiDung).html, { layDoanDau: false, haCap: false, giuVideo: true }).html : "";
   // Fable X-08: giữ id sẵn có (link chia sẻ #ftoc-heading-… vẫn nhảy đúng); id mới không trùng bất kỳ id nào trong bài.
   const daDung = new Set<string>([...htmlSach.matchAll(/\sid="([^"]+)"/gi)].map((m) => m[1]));
   const noiDung = htmlSach.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
@@ -154,7 +157,11 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
               <img src={anh.url} alt={anh.alt || ""} decoding="async" />
             </p>
           ) : null}
-          {noiDung ? <div className="prose" data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+          {noiDung ? (
+            <MoRong thuGonDuoc={false}>
+              <div className="prose" data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} />
+            </MoRong>
+          ) : null}
 
           {tep.length ? (
             <section className={s.khoi} aria-labelledby="tep-dinh-kem">

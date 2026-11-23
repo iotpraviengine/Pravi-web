@@ -107,12 +107,13 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
     await expect(page.locator('nav[aria-label="Chuyên mục"] a[href="/hoat-dong-doanh-nghiep/"]')).toHaveCount(1);
   });
 
-  test("/cong-trinh/: thẻ trỏ tới bài dự án gốc (đích sống), ô trống hiện “Chờ sếp điền”", async ({ page, request }) => {
+  test("/cong-trinh/: thẻ trỏ tới bài dự án gốc (đích sống), không hiện ghi chú nội bộ “Chờ sếp điền”", async ({ page, request }) => {
     await page.goto("/cong-trinh/");
     await expect(page.locator('meta[name="skv:id"]')).toHaveAttribute("content", "tuyen-co-dinh:cong-trinh");
     await expect(page.getByText("43 công trình")).toBeVisible();
     await expect(page.locator('a[href="/lap-dat-man-hinh-led-hoi-truong-leyard-gxy2-5-tai-dien-bien/"]')).toHaveCount(1);
-    await expect(page.getByText("Chờ sếp điền").first()).toBeVisible();
+    // Người dùng 23/11: bỏ thông báo nội bộ khỏi giao diện khách — ô thiếu dữ liệu thì ẩn.
+    await expect(page.getByText("Chờ sếp điền")).toHaveCount(0);
     const ds = await page.locator("main [class*='luoi'] > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
     expect(ds.length).toBe(43);
     for (const href of ds.slice(0, 10)) expect(await maCuoi(request, href), href).toBe(200);

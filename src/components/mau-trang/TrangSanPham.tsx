@@ -14,7 +14,10 @@ import { absolute } from "@/lib/site";
 import { urlThuocHang, type HangThongSo } from "@/lib/thongSoCongKhai";
 
 import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
+import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
+
 import { KhoiHoiDap } from "./KhoiHoiDap";
+import { MoRong } from "./MoRong";
 import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
@@ -170,20 +173,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   // Nội dung đặt dưới mục "Giới thiệu" (h2): tiêu đề bên trong hạ một bậc (h1/h2 → h3…) để dàn ý trang không nhảy cấp.
   // Văn SKV chưa duyệt: bỏ bảng (thông số đã có ở mục Thông số kỹ thuật, bảng cũ hay lệch tài liệu hãng).
   const noiDungLam = noiDungNguon ? lamSachHtml(noiDungNguon).html : "";
-  const boBangCu = (h: string) => {
-    const goc = parse(h);
-    goc.querySelectorAll("table").forEach((t) => t.remove());
-    goc.querySelectorAll("h1,h2,h3,h4,h5").forEach((t) => {
-      if (/thông số|thong so|specification/i.test(t.textContent)) t.remove();
-    });
-    return goc.toString();
-  };
-  const noiDungSach = coChu(noiDungLam)
-    ? (hienNoiDung ? noiDungLam : boBangCu(noiDungLam))
-        .replace(/<(\/?)h4(\s|>)/gi, "<$1h5$2")
-        .replace(/<(\/?)h3(\s|>)/gi, "<$1h4$2")
-        .replace(/<(\/?)h[12](\s|>)/gi, "<$1h3$2")
-    : "";
+  // Chuẩn hoá nội dung cũ (23/11): bỏ link thô, dòng rao, khối quảng cáo cuối bài, bảng thông số cũ (khi chưa duyệt);
+  // đoạn mở đầu đủ nghĩa lên làm mô tả ngắn (khi chưa có mô tả đã duyệt). Dữ liệu trong CSDL giữ nguyên.
+  const chuan = coChu(noiDungLam) ? chuanHoaNoiDungCu(noiDungLam, { boBang: !hienNoiDung, layDoanDau: !moTaNganSach }) : { html: "", doanDau: "" };
+  const noiDungSach = chuan.html;
   // Chưa có hàng đối chiếu tài liệu hãng → hiện thông số SKV đã đăng (ghi rõ nguồn là SKV, chưa đối chiếu).
   // Bỏ dòng tiêu đề bảng lẫn vào dữ liệu cũ ("Hạng mục | Thông số") và dòng giá.
   const thongSoSkv = congKhai.length
@@ -200,6 +193,19 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     if (cuoi && cuoi.nhom === n) cuoi.hang.push(h);
     else nhomBang.push({ nhom: n, hang: [h] });
   }
+  // Bảng dài: hiện trước 8 dòng (theo thứ tự tài liệu), phần còn lại trong "Xem đầy đủ thông số".
+  const SO_DONG_DAU = 8;
+  const bangDau: typeof nhomBang = [];
+  const bangSau: typeof nhomBang = [];
+  let daDem = 0;
+  for (const g of nhomBang) {
+    const truoc = g.hang.slice(0, Math.max(0, SO_DONG_DAU - daDem));
+    const sau = g.hang.slice(truoc.length);
+    if (truoc.length) bangDau.push({ nhom: g.nhom, hang: truoc });
+    if (sau.length) bangSau.push({ nhom: truoc.length ? null : g.nhom, hang: sau });
+    daDem += truoc.length;
+  }
+  const soDongSau = bangSau.reduce((t, g) => t + g.hang.length, 0);
   const url = absolute(duongDanChuan(sp.slug));
 
   return (
@@ -271,10 +277,23 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             {sp.trangThai === "ngung-ban" ? <p className={s.nhanNgung}>Đã ngừng kinh doanh</p> : null}
             {moTaNganSach ? (
               <div className={s.spTagline} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} />
-            ) : tomTat ? (
+            ) : chuan.doanDau || tomTat ? (
               <p className={s.spTagline} data-tom-tat="">
-                {tomTat}
+                {chuan.doanDau || tomTat}
               </p>
+            ) : null}
+            {thongSoChinh.length ? (
+              <ul className={s.spThongSoChinh} aria-label="Thông số chính" data-thong-so-chinh="">
+                {thongSoChinh.slice(0, 4).map((h, i) => (
+                  <li key={i}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m3 8.5 3 3 7-7" />
+                    </svg>
+                    <span className={s.spThongSoTen} data-k="ten">{h.ten}</span>
+                    <span className={s.spThongSoGiaTri} data-k="gia-tri">{giaTriHienThi(h).replace(/\s*\(.*$/, "") || giaTriHienThi(h)}</span>
+                  </li>
+                ))}
+              </ul>
             ) : null}
 
             <p className={s.spGia}>
@@ -304,13 +323,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         <ul>
           {(
             [
-              thongSoChinh.length ? ["#diem-chinh", "Điểm chính"] : null,
+              noiDungSach ? ["#gioi-thieu", "Tổng quan"] : null,
               ["#thong-so", "Thông số"],
               video.length ? ["#video", "Video"] : null,
               catalog.length || tlHang.length ? ["#tai-ve", "Tài liệu"] : null,
               dungKemR?.docs.length ? ["#dung-kem", "Dùng kèm"] : null,
               duAn.length ? ["#du-an-da-dung", "Dự án"] : null,
-              noiDungSach ? ["#gioi-thieu", "Giới thiệu"] : null,
             ].filter(Boolean) as [string, string][]
           ).map(([href, nhan]) => (
             <li key={href}>
@@ -329,20 +347,14 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         </section>
       ) : null}
 
-      {thongSoChinh.length ? (
-        <section className={s.khoi} aria-labelledby="diem-chinh">
-          <h2 id="diem-chinh">Điểm chính</h2>
-          <ul className={s.spThongSoChinh} data-thong-so-chinh="">
-            {thongSoChinh.map((h, i) => (
-              <li key={i}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="m3 8.5 3 3 7-7" />
-                </svg>
-                <span className={s.spThongSoTen} data-k="ten">{h.ten}</span>
-                <span className={s.spThongSoGiaTri} data-k="gia-tri">{giaTriHienThi(h).replace(/\s*\(.*$/, "") || giaTriHienThi(h)}</span>
-              </li>
-            ))}
-          </ul>
+      {noiDungSach ? (
+        <section className={s.khoi} aria-labelledby="gioi-thieu">
+          <h2 id="gioi-thieu">Tổng quan {sp.ten}</h2>
+          <div className="container-narrow" style={{ paddingInline: 0 }}>
+            <MoRong nhan="tổng quan">
+              <div className="prose" data-van="noi-dung" dangerouslySetInnerHTML={{ __html: noiDungSach }} />
+            </MoRong>
+          </div>
         </section>
       ) : null}
 
@@ -350,7 +362,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         <h2 id="thong-so">Thông số kỹ thuật {sp.ten}</h2>
         {bangHien.length ? (
           <>
-            {nhomBang.map((g, i) => (
+            {bangDau.map((g, i) => (
               <table key={i} className={s.bangThongSo}>
                 {g.nhom ? <caption>{g.nhom}</caption> : null}
                 <tbody>
@@ -363,6 +375,26 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </tbody>
               </table>
             ))}
+            {soDongSau ? (
+              <details className={s.bangDayDu}>
+                <summary>
+                  Xem đầy đủ thông số <span>({soDongSau} dòng nữa)</span>
+                </summary>
+                {bangSau.map((g, i) => (
+                  <table key={i} className={s.bangThongSo}>
+                    {g.nhom ? <caption>{g.nhom}</caption> : null}
+                    <tbody>
+                      {g.hang.map((h, j) => (
+                        <tr key={j}>
+                          <th scope="row">{h.ten}</th>
+                          <td>{giaTriHienThi(h)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ))}
+              </details>
+            ) : null}
             {nguon.length || nguonUrl.length ? (
               <p className={s.nguon} data-nguon="">
                 Theo tài liệu hãng:{" "}
@@ -477,13 +509,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       <KhoiHoiDap ds={sp.hoiDap} />
-
-      {noiDungSach ? (
-        <section className={s.khoi} aria-labelledby="gioi-thieu">
-          <h2 id="gioi-thieu">Giới thiệu {sp.ten}</h2>
-          <div className="prose container-narrow" data-van="noi-dung" style={{ paddingInline: 0 }} dangerouslySetInnerHTML={{ __html: noiDungSach }} />
-        </section>
-      ) : null}
 
       <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
 

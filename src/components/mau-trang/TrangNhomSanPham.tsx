@@ -18,6 +18,7 @@ import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } 
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiChungToiLaAi } from "./KhoiChungToiLaAi";
 import { KhoiHoiDap } from "./KhoiHoiDap";
+import { MoRong } from "./MoRong";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 
@@ -147,29 +148,6 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
         </div>
       </div>
 
-      {ndGp?.cauHinh?.length ? (
-        <section className={s.khoiLon} aria-labelledby="cau-hinh">
-          <h2 id="cau-hinh" className={s.tieuDeKhoi}>
-            Cấu hình điển hình
-          </h2>
-          <ul className={s.luoiCauHinh}>
-            {ndGp.cauHinh.map((c) => (
-              <li key={c.ten}>
-                <h3>{c.ten}</h3>
-                {c.moTa ? <p>{c.moTa}</p> : null}
-                {c.thietBi?.length ? (
-                  <ul className={s.dsThietBi}>
-                    {c.thietBi.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
       {dong.length ? (
         <section className={s.khoiLon} aria-labelledby="dong-san-pham">
           <h2 id="dong-san-pham" className={s.tieuDeKhoi}>
@@ -198,45 +176,6 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
         </section>
       ) : null}
 
-      {!laHang && nd?.cachChon?.length ? (
-        <section className={s.khoiLon} aria-labelledby="cach-chon">
-          <h2 id="cach-chon" className={s.tieuDeKhoi}>
-            Cách chọn {thuongDau(n.ten)}
-          </h2>
-          <ul className={s.luoiChon}>
-            {nd.cachChon.map((m) => (
-              <li key={m.tieuDe}>
-                <h3>{m.tieuDe}</h3>
-                <p>{m.noiDung}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {coGiay ? (
-        <section className={s.phanPhoi} aria-labelledby="phan-phoi">
-          <div>
-            <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
-              Phân phối chính hãng {th!.ten}
-            </h2>
-            <p style={{ margin: "8px 0 0" }}>
-              {[th!.hoSoPhanPhoi?.donViCap && `Cấp bởi ${th!.hoSoPhanPhoi.donViCap}`, th!.hoSoPhanPhoi?.phamVi, th!.hoSoPhanPhoi?.hieuLucDen && `hiệu lực đến ${ngayVN(th!.hoSoPhanPhoi.hieuLucDen)}`]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            {th!.hoSoPhanPhoi?.anhGiay?.length ? (
-              <div className={s.giayHang}>
-                {th!.hoSoPhanPhoi.anhGiay
-                  .filter((a) => a?.url)
-                  .map((a) => (
-                    <img key={a.url!} src={a.url!} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
-                  ))}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
       {cungCap.filter((c) => c.so > 0).length > 1 ? (
         <nav className={`${s.nhomKhac} ${s.dai}`} aria-label="Nhóm khác">
           <span>Nhóm khác:</span>
@@ -293,8 +232,50 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </nav>
         ) : null}
       </section>
-      <KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"} />
-      {laGiaiPhap ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} tieuDe="Thương hiệu phù hợp" /> : null}
+      {/* Thiết kế lại 23/11: danh sách sản phẩm lên trước; hướng dẫn chọn, cấu hình, sai lầm thường gặp gom sau danh sách,
+          dài thì thu gọn ("Xem thêm"). */}
+      {ndGp?.cauHinh?.length || (!laHang && nd?.cachChon?.length) || ndGp?.luuY?.length ? (
+        <div className={s.vungHuongDan}>
+          <MoRong cao={720} nhan="hướng dẫn">
+      {ndGp?.cauHinh?.length ? (
+        <section className={s.khoiLon} aria-labelledby="cau-hinh">
+          <h2 id="cau-hinh" className={s.tieuDeKhoi}>
+            Cấu hình điển hình
+          </h2>
+          <ul className={s.luoiCauHinh}>
+            {ndGp.cauHinh.map((c) => (
+              <li key={c.ten}>
+                <h3>{c.ten}</h3>
+                {c.moTa ? <p>{c.moTa}</p> : null}
+                {c.thietBi?.length ? (
+                  <ul className={s.dsThietBi}>
+                    {c.thietBi.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {!laHang && nd?.cachChon?.length ? (
+        <section className={s.khoiLon} aria-labelledby="cach-chon">
+          <h2 id="cach-chon" className={s.tieuDeKhoi}>
+            Cách chọn {thuongDau(n.ten)}
+          </h2>
+          <ul className={s.luoiChon}>
+            {nd.cachChon.map((m) => (
+              <li key={m.tieuDe}>
+                <h3>{m.tieuDe}</h3>
+                <p>{m.noiDung}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {ndGp?.luuY?.length ? (
         <section className={s.khoiLon} aria-labelledby="luu-y">
           <h2 id="luu-y" className={s.tieuDeKhoi}>
@@ -307,6 +288,34 @@ export async function TrangNhomSanPham({ doc, trang = 1 }: { doc: Record<string,
           </ul>
         </section>
       ) : null}
+          </MoRong>
+        </div>
+      ) : null}
+      {coGiay ? (
+        <section className={s.phanPhoi} aria-labelledby="phan-phoi">
+          <div>
+            <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
+              Phân phối chính hãng {th!.ten}
+            </h2>
+            <p style={{ margin: "8px 0 0" }}>
+              {[th!.hoSoPhanPhoi?.donViCap && `Cấp bởi ${th!.hoSoPhanPhoi.donViCap}`, th!.hoSoPhanPhoi?.phamVi, th!.hoSoPhanPhoi?.hieuLucDen && `hiệu lực đến ${ngayVN(th!.hoSoPhanPhoi.hieuLucDen)}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            {th!.hoSoPhanPhoi?.anhGiay?.length ? (
+              <div className={s.giayHang}>
+                {th!.hoSoPhanPhoi.anhGiay
+                  .filter((a) => a?.url)
+                  .map((a) => (
+                    <img key={a.url!} src={a.url!} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
+                  ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+      <KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"} />
+      {laGiaiPhap ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} tieuDe="Thương hiệu phù hợp" /> : null}
       {laGiaiPhap ? <KhoiQuyTrinh /> : null}
       <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${thuongDau(n.ten)}`} />
       {laHang && th ? <KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} /> : null}

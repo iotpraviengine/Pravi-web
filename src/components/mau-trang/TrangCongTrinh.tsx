@@ -9,7 +9,6 @@ import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, TheSanPham, type
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
-export const CHO_SEP_DIEN = "Chờ sếp điền";
 
 const NHAN_KHONG_GIAN: Record<string, string> = {
   "hoi-truong": "Hội trường",
@@ -40,23 +39,25 @@ export type CongTrinhCongKhai = {
   noiDung?: string | null;
 };
 
-/** Ba ô số liệu công trình: để trống thì hiện "Chờ sếp điền" (data-model CongTrinh). */
+/**
+ * Ô số liệu công trình (bước điểm ảnh, diện tích, năm). 23/11: ô thiếu dữ liệu thì ẨN (trước đây hiện "Chờ sếp điền" — là
+ * ghi chú nội bộ, không cho khách thấy); không ô nào có dữ liệu thì không hiện khối.
+ */
 export function SoLieuCongTrinh({ ct }: { ct: CongTrinhCongKhai }) {
-  const o = (v: string | null) => v ?? CHO_SEP_DIEN;
+  const o = [
+    { ten: "Bước điểm ảnh", gt: ct.buocDiemAnh || null },
+    { ten: "Diện tích màn", gt: typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : null },
+    { ten: "Năm", gt: typeof ct.nam === "number" ? String(ct.nam) : null },
+  ].filter((x): x is { ten: string; gt: string } => Boolean(x.gt));
+  if (!o.length) return null;
   return (
     <dl className={s.thongTin}>
-      <div>
-        <dt>Bước điểm ảnh</dt>
-        <dd>{o(ct.buocDiemAnh || null)}</dd>
-      </div>
-      <div>
-        <dt>Diện tích màn</dt>
-        <dd>{o(typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : null)}</dd>
-      </div>
-      <div>
-        <dt>Năm</dt>
-        <dd>{o(typeof ct.nam === "number" ? String(ct.nam) : null)}</dd>
-      </div>
+      {o.map((x) => (
+        <div key={x.ten}>
+          <dt>{x.ten}</dt>
+          <dd>{x.gt}</dd>
+        </div>
+      ))}
     </dl>
   );
 }

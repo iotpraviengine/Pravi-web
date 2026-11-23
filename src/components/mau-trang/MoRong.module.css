@@ -1,0 +1,92 @@
+/* Khối "Xem thêm / Thu gọn" + xem ảnh lớn (23/11). */
+.khung {
+  scroll-margin-top: calc(var(--dau-cao, 64px) + 16px);
+}
+.noiDung {
+  position: relative;
+}
+.thu {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+}
+.noiDung img {
+  cursor: zoom-in;
+}
+.nut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--line-control, #ccc);
+  border-radius: 999px;
+  background: var(--bg, #fff);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nut:hover {
+  border-color: var(--text);
+}
+.nut:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.nut svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.2s ease;
+}
+.lat {
+  transform: rotate(180deg);
+}
+.hop {
+  max-width: min(1100px, 94vw);
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0d10;
+  overflow: visible;
+}
+.hop::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+.hop img {
+  display: block;
+  max-width: min(1100px, 94vw);
+  max-height: 90dvh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.dong {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+.dong svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}

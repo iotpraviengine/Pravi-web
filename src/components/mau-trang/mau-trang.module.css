@@ -2014,3 +2014,66 @@ main > .nhomKhac {
   max-width: 960px;
   margin-inline: auto;
 }
+
+/* Bảng thông số dài (23/11): 8 dòng đầu hiện sẵn, phần còn lại mở bằng "Xem đầy đủ thông số". */
+.bangDayDu {
+  max-width: 960px;
+  margin: 8px auto 0;
+}
+.bangDayDu > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-control);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.bangDayDu > summary::-webkit-details-marker {
+  display: none;
+}
+.bangDayDu > summary span {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.bangDayDu > summary:hover {
+  border-color: var(--text);
+}
+.bangDayDu[open] > summary {
+  margin-bottom: 8px;
+}
+/* Ảnh trong nội dung cũ: vừa khung, bo nhẹ, không tràn trên điện thoại. */
+.khoi :global([data-van="noi-dung"]) img {
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+.khoi :global([data-van="noi-dung"]) table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+/* Vùng hướng dẫn sau danh sách sản phẩm (trang nhóm, 23/11). */
+.vungHuongDan {
+  margin-top: var(--khoang-khoi, 56px);
+}
+/* Danh sách công trình (23/11): ảnh thực tế phủ kín khung 4:3, không viền trắng như ảnh sản phẩm. */
+.luoiCongTrinh .theAnh {
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  background: var(--bg-alt);
+}
+.luoiCongTrinh .theAnh img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
