@@ -32,6 +32,7 @@ import * as migration_20261121_170000_sua_ten_novastar from './20261121_170000_s
 import * as migration_20261122_120000_thong_so_hang from './20261122_120000_thong_so_hang';
 import * as migration_20261123_090000_dung_kem from './20261123_090000_dung_kem';
 import * as migration_20261123_100000_nhom_chinh_vat_tu from './20261123_100000_nhom_chinh_vat_tu';
+import * as migration_20261123_150000_tin_tuc_len_menu from './20261123_150000_tin_tuc_len_menu';
 
 export const migrations = [
   {
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261123_100000_nhom_chinh_vat_tu.up,
     down: migration_20261123_100000_nhom_chinh_vat_tu.down,
     name: '20261123_100000_nhom_chinh_vat_tu',
+  },
+  {
+    up: migration_20261123_150000_tin_tuc_len_menu.up,
+    down: migration_20261123_150000_tin_tuc_len_menu.down,
+    name: '20261123_150000_tin_tuc_len_menu',
   },
 ];

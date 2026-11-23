@@ -76,7 +76,8 @@ test.describe("tắt JavaScript", () => {
 test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về SKV, chốt 21/11), trỏ tới trang thật và trả 200", async ({ page, request }) => {
   await page.goto("/");
   const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
-  expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
+  // Người dùng 23/11: Tin tức lên menu đầu trang, sau Dự án.
+  expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tin-tuc/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
   // Chân trang (tinh giản 23/11): 3 nhóm điều hướng (Sản phẩm, Khám phá, Về SKV) + cột liên hệ bấm được; hàng cuối có Sơ đồ trang.
   await expect(page.locator("footer nav[aria-label='Chân trang'] details > summary")).toHaveCount(3);

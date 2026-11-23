@@ -42,6 +42,8 @@ export const MENU_MAC_DINH: MucMenu[] = [
     ],
   },
   { nhan: "Dự án", url: "/cong-trinh/" },
+  // Người dùng 23/11: Tin tức lên menu đầu trang (trước chỉ ở chân trang).
+  { nhan: "Tin tức", url: "/tin-tuc/" },
   {
     nhan: "Tài nguyên",
     url: "/tai-nguyen/",
@@ -74,7 +76,6 @@ export const MUC_CHAN_MAC_DINH: MucMenu[] = [
       { nhan: "Cho thuê màn hình LED", url: "/cho-thue-man-hinh-led/" },
     ],
   },
-  { nhan: "Tin tức", url: "/tin-tuc/", con: [{ nhan: "Hoạt động doanh nghiệp", url: "/hoat-dong-doanh-nghiep/" }] },
   { nhan: "Liên hệ", url: "/lien-he/" },
 ];
 
