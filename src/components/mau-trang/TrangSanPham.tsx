@@ -512,7 +512,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         <section className={s.khoi} aria-labelledby="dung-kem">
           <h2 id="dung-kem">Dùng kèm với</h2>
           <div className={`${s.luoi} ${m.luoiSp}`}>
-            {dungKemR.docs.slice(0, 6).map((x) => (
+            {dungKemR.docs.slice(0, dungKemR.docs.length >= 6 ? 6 : Math.min(dungKemR.docs.length, 3)).map((x) => (
               <TheSanPham key={x.id} sp={x} />
             ))}
           </div>
