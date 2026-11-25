@@ -101,7 +101,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
           },
         ]}
       />
-      <div className={s.dau}>
+      <div className={`${s.dau} ${k.dauGon}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>

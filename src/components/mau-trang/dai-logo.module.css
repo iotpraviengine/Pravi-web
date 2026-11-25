@@ -1,11 +1,10 @@
-/* Dải logo thương hiệu chạy ngang (/san-pham/, 25/11). Thấp (~76 px), nền tối vì logo là bản chữ sáng, mép hai bên mờ dần. */
+/* Dải logo thương hiệu chạy ngang (/san-pham/). Người dùng 25/11: nền sáng hòa với trang (không khung viên thuốc, không nền
+   tối), logo màu gốc bản cho nền sáng; hai mép mờ dần về đúng màu nền trang (mask trong suốt, không phủ màu). Thấp (64 px). */
 .dai {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: #16191f;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
 .ray {
   display: flex;
@@ -23,11 +22,10 @@
 .o {
   display: grid;
   place-items: center;
-  height: 76px;
-  padding: 0 clamp(24px, 3vw, 40px);
+  height: 64px;
+  padding: 0 clamp(22px, 2.8vw, 36px);
   border-radius: var(--radius-md);
   text-decoration: none;
-  opacity: 0.86;
   transition: opacity var(--dur-fast) var(--ease);
 }
 .o img {
@@ -35,16 +33,18 @@
   max-width: none;
   object-fit: contain;
 }
-.o:hover {
+.ds:hover .o {
+  opacity: 0.55;
+}
+.ds:hover .o:hover {
   opacity: 1;
 }
 .o:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -6px;
-  opacity: 1;
+  outline-offset: -4px;
 }
 .ten {
-  color: #f2f4f7;
+  color: var(--text);
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -91,7 +91,7 @@
 }
 @media (max-width: 680px) {
   .o {
-    height: 64px;
-    padding: 0 20px;
+    height: 56px;
+    padding: 0 18px;
   }
 }
