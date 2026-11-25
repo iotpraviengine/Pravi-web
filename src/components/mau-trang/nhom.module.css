@@ -281,8 +281,27 @@
   font-size: 0.875rem;
   line-height: 1.5;
 }
-.oBaoGia a:first-of-type {
+.nutBaoGia {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 980px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.nutBaoGia:hover {
+  background: var(--accent-hover);
+}
+.nutBaoGia:focus-visible,
+.oBaoGiaTel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .oBaoGiaTel {
   display: inline-flex;
@@ -306,4 +325,59 @@
   .luoiLoai {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Trang sản phẩm (25/11): nội dung trong cột trái — tiêu đề khối căn trái, cỡ vừa; bảng thông số trong ô nền nhạt bo góc thay
+   dải nền tràn hai mép; khoảng cách giữa khối đều. */
+.spChinh {
+  display: grid;
+  gap: clamp(36px, 4vw, 56px);
+  min-width: 0;
+}
+.spChinh > section,
+.spChinh > div {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.spChinh h2 {
+  margin: 0 0 16px !important;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) !important;
+  text-align: left !important;
+}
+.spChinh .oThongSo {
+  padding: clamp(18px, 2.4vw, 28px) !important;
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+.spChinh .oThongSo table {
+  max-width: none;
+  margin-inline: 0;
+}
+.oHangSp {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  background: #1c2027;
+  color: #f2f4f7;
+  text-decoration: none;
+}
+.oHangSp img {
+  max-width: 70%;
+  max-height: 36px;
+  object-fit: contain;
+  object-position: left center;
+}
+.oHangSp span {
+  font-size: 0.875rem;
+  color: #c9cfd8;
+}
+.oHangSp:hover span {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.oHangSp:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

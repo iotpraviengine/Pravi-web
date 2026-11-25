@@ -24,6 +24,7 @@ import { MoRong } from "./MoRong";
 import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 import m from "./nhom.module.css";
+import { CotDanhMuc } from "./CotDanhMuc";
 
 /**
  * Mẫu trang nhóm sản phẩm (T044, FR-018): breadcrumb theo cây sườn (Sản phẩm / Giải pháp / Thương hiệu → nhóm cha),
@@ -64,21 +65,6 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // ra nhóm con, kèm số sản phẩm) + ô hãng trong nhóm + ô báo giá. Trang giải pháp giữ một cột.
   const goc = cay.chuoiCha(n.id)[0] ?? cay.theoId.get(n.id);
   const coCot = !laGiaiPhapSom(cay, n.id) && goc?.loaiNhom === "loai-thiet-bi";
-  const cayDm = coCot
-    ? await Promise.all(
-        cay
-          .con(null)
-          .filter((g) => g.loaiNhom === "loai-thiet-bi")
-          .map(async (g) => ({
-            ...g,
-            so: await demSanPham(payload, cay, g.id),
-            con:
-              g.id === goc?.id
-                ? (await Promise.all(cay.con(g.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) })))).filter((c) => c.so > 0)
-                : [],
-          })),
-      ).then((ds) => ds.filter((g) => g.so > 0))
-    : [];
   // Luxwave "Nhóm khác": các nhóm cùng cấp (cùng nhóm cha) có sản phẩm — nhóm lá không có nhóm con thì vẫn chuyển nhanh được.
   const cha = cay.theoId.get(n.id)?.cha ?? null;
   const cungCap = cha === null ? [] : await Promise.all(cay.con(cha).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: c.id === n.id ? 1 : await demSanPham(payload, cay, c.id) })));
@@ -280,46 +266,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </div>
 
         {coCot ? (
-          <aside className={m.cot} aria-label="Danh mục và hãng">
-            <nav className={m.cay} aria-labelledby="cay-dm">
-              <h2 id="cay-dm" className={m.tieuDeCot}>
-                Danh mục sản phẩm
-              </h2>
-              <ul>
-                {cayDm.map((g) => (
-                  <li key={g.id}>
-                    <a href={duongDanChuan(g.slug)} className={m.cayLk} aria-current={g.id === n.id ? "page" : undefined} data-mo={g.con.length ? "" : undefined}>
-                      <span>{g.ten}</span>
-                      <span className={m.caySo}>{dinhDangSo(g.so)}</span>
-                    </a>
-                    {g.con.length ? (
-                      <ul className={m.cayCon}>
-                        {g.con.map((c) => (
-                          <li key={c.id}>
-                            <a href={duongDanChuan(c.slug)} className={m.cayLkCon} aria-current={c.id === n.id ? "page" : undefined}>
-                              <span>{c.ten}</span>
-                              <span className={m.caySo}>{dinhDangSo(c.so)}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            {coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null}
-            <div className={m.oBaoGia}>
-              <p className={m.oBaoGiaTieuDe}>Cần tư vấn cấu hình?</p>
-              <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt; kỹ thuật SKV tư vấn cấu hình và báo giá.</p>
-              <a className={s.spNutChinh} href={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`}>
-                Nhận báo giá <span aria-hidden="true">→</span>
-              </a>
-              <a className={m.oBaoGiaTel} href={lh.tel}>
-                Gọi {lh.hotline}
-              </a>
-            </div>
-          </aside>
+          <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} nguon={`nguon=${encodeURIComponent(n.slug)}`} lh={lh} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
         ) : null}
       </div>
       {/* Thiết kế lại 23/11: danh sách sản phẩm lên trước; hướng dẫn chọn, cấu hình, sai lầm thường gặp gom sau danh sách,

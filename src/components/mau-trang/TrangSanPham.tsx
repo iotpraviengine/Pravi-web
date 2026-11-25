@@ -23,6 +23,9 @@ import { ThuVienAnh, type AnhTv } from "./ThuVienAnh";
 import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
+import m from "./nhom.module.css";
+import { CotDanhMuc } from "./CotDanhMuc";
+import { logoHang } from "@/lib/logoHang";
 
 /**
  * Mẫu trang sản phẩm (T043) — hiến pháp II:
@@ -223,6 +226,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     }),
   );
   const tenVideo = await Promise.all(video.map((id) => tieuDeVideo(id)));
+  // 25/11 (bố cục kiểu Nam Long AV): cột phải — cây danh mục mở nhánh của nhóm chính, ô hãng, ô báo giá.
+  const nhanhGoc = cay.theoId.has(idChinh) ? (cay.chuoiCha(idChinh)[0] ?? cay.theoId.get(idChinh)) : undefined;
+  const idMo = nhanhGoc?.loaiNhom === "loai-thiet-bi" ? nhanhGoc.id : null;
+  const logoSp = coHang ? logoHang(hang!.slug, (hang as { logoNenToi?: unknown }).logoNenToi) : null;
   const url = absolute(duongDanChuan(sp.slug));
 
   return (
@@ -323,6 +330,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         </div>
       </div>
 
+      <div className={m.boCuc}>
+      <div className={m.spChinh}>
       {/* Mục neo: chỉ các mục có nội dung, đúng thứ tự form. */}
       <nav className={s.spMucLuc} aria-label="Mục lục sản phẩm">
         <ul>
@@ -355,15 +364,13 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       {noiDungSach ? (
         <section className={s.khoi} aria-labelledby="gioi-thieu">
           <h2 id="gioi-thieu">Tổng quan {sp.ten}</h2>
-          <div className="container-narrow" style={{ paddingInline: 0 }}>
-            <MoRong nhan="tổng quan">
-              <div className="prose" data-van="noi-dung" dangerouslySetInnerHTML={{ __html: noiDungSach }} />
-            </MoRong>
-          </div>
+          <MoRong nhan="tổng quan">
+            <div className="prose" data-van="noi-dung" dangerouslySetInnerHTML={{ __html: noiDungSach }} />
+          </MoRong>
         </section>
       ) : null}
 
-      <section className={`${s.khoiThongSo} ${s.dai}`} aria-labelledby="thong-so">
+      <section className={`${s.khoiThongSo} ${m.oThongSo}`} aria-labelledby="thong-so">
         <h2 id="thong-so">Thông số kỹ thuật {sp.ten}</h2>
         {bangHien.length ? (
           <>
@@ -504,8 +511,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       {dungKemR?.docs.length ? (
         <section className={s.khoi} aria-labelledby="dung-kem">
           <h2 id="dung-kem">Dùng kèm với</h2>
-          <div className={s.luoi}>
-            {dungKemR.docs.slice(0, 4).map((x) => (
+          <div className={`${s.luoi} ${m.luoiSp}`}>
+            {dungKemR.docs.slice(0, 6).map((x) => (
               <TheSanPham key={x.id} sp={x} />
             ))}
           </div>
@@ -538,6 +545,24 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       <KhoiHoiDap ds={sp.hoiDap} />
+      </div>
+      <CotDanhMuc
+        cay={cay}
+        idMo={idMo}
+        idDangXem={cay.theoId.has(idChinh) ? idChinh : null}
+        nguon={`sp=${encodeURIComponent(sp.slug)}`}
+        lh={lh}
+        giua={
+          coHang && nhomHang ? (
+            <a className={m.oHangSp} href={duongDanChuan(nhomHang.slug)}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- logo hãng tĩnh */}
+              {logoSp ? <img src={logoSp} alt={hang!.ten} loading="lazy" decoding="async" /> : <strong>{hang!.ten}</strong>}
+              <span>Xem sản phẩm {hang!.ten} →</span>
+            </a>
+          ) : null
+        }
+      />
+      </div>
 
       <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
 
