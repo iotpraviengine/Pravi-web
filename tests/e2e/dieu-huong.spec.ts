@@ -124,8 +124,10 @@ test("trang tổng mục liệt kê trang con: Giải pháp, Thương hiệu, D�
     await page.goto(u);
     return page.locator("section[aria-labelledby='trong-muc'] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   };
-  // Sếp chốt 21/11: Hội trường, Phòng họp, Trường học lên trước.
-  expect((await con("/giai-phap/")).slice(0, 3)).toEqual(["/man-hinh-led-hoi-truong/", "/man-hinh-led-phong-hop/", "/giai-phap-man-hinh-led-truong-hoc/"]);
+  // Sếp chốt 21/11: Hội trường, Phòng họp, Trường học lên trước. 25/11: /giai-phap/ là lưới ảnh "Theo không gian sử dụng".
+  await page.goto("/giai-phap/");
+  const gp = await page.locator("section[aria-labelledby='khong-gian'] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  expect(gp.slice(0, 3)).toEqual(["/man-hinh-led-hoi-truong/", "/man-hinh-led-phong-hop/", "/giai-phap-man-hinh-led-truong-hoc/"]);
   // /thuong-hieu/ là mẫu tổng mục thương hiệu riêng (21/11): ô hãng dẫn tới trang hãng.
   await page.goto("/thuong-hieu/");
   expect(await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toContain("/novastar/");

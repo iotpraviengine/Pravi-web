@@ -16,6 +16,7 @@ import { TrangLoiGioiThieu } from "@/components/mau-trang/ve-skv/TrangLoiGioiThi
 import { TrangTaiVe } from "@/components/mau-trang/ve-skv/TrangTaiVe";
 import { TrangTuyenDung } from "@/components/mau-trang/ve-skv/TrangTuyenDung";
 import { TrangVeSkv } from "@/components/mau-trang/ve-skv/TrangVeSkv";
+import { TrangGiaiPhapTong } from "@/components/mau-trang/TrangGiaiPhapTong";
 import { TrangVideo } from "@/components/mau-trang/ve-skv/TrangVideo";
 import { TrangViecLam } from "@/components/mau-trang/ve-skv/TrangViecLam";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -96,6 +97,8 @@ async function NoiDung({ params, searchParams }: Props) {
     case "bai-viet":
       return <TrangBaiViet doc={trang.doc} />;
     case "chuyen-muc":
+      // /giai-phap/ (25/11): trang tổng giải pháp riêng — lưới ảnh không gian sử dụng + bài tư vấn.
+      if (trang.slug === "giai-phap") return <TrangGiaiPhapTong doc={trang.doc} />;
       return <TrangChuyenMuc doc={trang.doc} trang={await soTrang(searchParams)} />;
     case "trang":
       // /thuong-hieu/ (trang WordPress cũ): mẫu tổng mục thương hiệu theo sườn, dựng từ dữ liệu hãng (21/11).

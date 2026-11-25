@@ -1,0 +1,168 @@
+import Link from "next/link";
+
+import { AnhWp } from "@/components/AnhWp";
+import { JsonLd } from "@/components/JsonLd";
+import { duongDanChuan } from "@/lib/chuanHoaUrl";
+import { docDieuHuong, mucCuaTrang } from "@/lib/dieuHuong";
+import { absolute } from "@/lib/site";
+
+import { chuThuong, layBaiCongKhai, ngayVN, type AnhCongKhai, type TheBai } from "./chung";
+import g from "./giai-phap-tong.module.css";
+
+/**
+ * /giai-phap/ (25/11, người dùng; tham khảo cách Nam Long AV chia giải pháp theo ứng dụng): đầu trang gọn (Trang chủ › Giải
+ * pháp, tiêu đề, một câu), lưới ảnh 8 không gian sử dụng (mục con của "Giải pháp" trong menu — trang nhóm ứng dụng có cấu
+ * hình gợi ý và công trình), rồi "Tư vấn và hướng dẫn": bài của chuyên mục Giải pháp, 6 bài đầu, còn lại trong "Xem thêm".
+ * Ảnh: ảnh công trình / sân khấu SKV trong public/images (ít chữ chèn). Tên bài chỉ chuẩn hóa khi hiển thị (bỏ nhãn "[Tư vấn]",
+ * viết hoa từng từ → viết hoa chữ đầu, "Led" → "LED"); dữ liệu bài giữ nguyên.
+ */
+
+/** Tên ngắn, phạm vi (phân biệt nhóm gần nhau, vd Sân khấu ↔ Sự kiện), ảnh — theo đường dẫn trang nhóm. */
+const KHONG_GIAN: Record<string, { ten: string; phamVi: string; anh: string; w: number; h: number; viTri?: string }> = {
+  "/man-hinh-led-hoi-truong/": { ten: "Hội trường", phamVi: "Hội trường, phòng lễ nhiều hàng ghế", anh: "/images/solutions/hoi-truong.webp", w: 800, h: 600 },
+  "/man-hinh-led-phong-hop/": { ten: "Phòng họp", phamVi: "Phòng họp, họp trực tuyến", anh: "/images/solutions/phong-hop.webp", w: 800, h: 600 },
+  "/giai-phap-man-hinh-led-truong-hoc/": { ten: "Trường học", phamVi: "Hội trường, sân trường, lớp học", anh: "/images/solutions/truong-hoc-co-quan.webp", w: 800, h: 450 },
+  "/man-hinh-led-san-khau/": {
+    ten: "Sân khấu",
+    phamVi: "Sân khấu biểu diễn lắp cố định",
+    anh: "/images/projects/skv-lighting-cung-cap-lap-dat-man-hinh-led-va-den-san-khau-tai-trung-tam-van-hoa-tinh-dien-bien/0.webp",
+    w: 1400,
+    h: 788,
+  },
+  "/man-hinh-led-su-kien/": { ten: "Sự kiện", phamVi: "Sự kiện, triển lãm dựng tạm rồi tháo", anh: "/images/solutions/san-khau-su-kien.webp", w: 800, h: 534, viTri: "50% 40%" },
+  "/man-hinh-led-quang-cao/": { ten: "Quảng cáo", phamVi: "Biển quảng cáo trong nhà, ngoài trời", anh: "/images/solutions/quang-cao-ngoai-troi-3.webp", w: 809, h: 609 },
+  "/man-hinh-led-karaoke-bar/": { ten: "Karaoke, bar", phamVi: "Màn LED phòng hát, sân khấu DJ", anh: "/images/solutions/bar-karaoke-3.webp", w: 512, h: 341 },
+  "/den-karaoke-ktv/": { ten: "Đèn karaoke – KTV", phamVi: "Đèn đổi màu, laser cho phòng hát", anh: "/images/solutions/bar-karaoke.webp", w: 800, h: 1067, viTri: "50% 30%" },
+};
+
+/** Tên bài: bỏ nhãn đầu "[Tư vấn]", câu viết hoa từng từ → viết hoa chữ đầu (giữ từ viết tắt), "Led" → "LED". */
+export function tieuDeGon(t: string): string {
+  let s = t.replace(/^\s*\[[^\]]{1,20}\]\s*/, "").trim();
+  const tu = s.split(/(\s+)/);
+  const chu = tu.filter((w) => /\p{L}/u.test(w));
+  const hoaDau = (w: string) => /^\p{Lu}\p{Ll}+$/u.test(w);
+  if (chu.length > 2 && chu.slice(1).filter(hoaDau).length >= Math.ceil((chu.length - 1) * 0.6)) {
+    let dau = true;
+    s = tu
+      .map((w) => {
+        if (!/\p{L}/u.test(w)) return w;
+        const giu = dau || !hoaDau(w);
+        dau = false;
+        return giu ? w : w.toLocaleLowerCase("vi");
+      })
+      .join("");
+  }
+  return s.replace(/\bLed\b/g, "LED").replace(/\bled\b/g, "LED");
+}
+
+function TheBaiGp({ bai }: { bai: TheBai }) {
+  const anh = bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null;
+  const tieuDe = tieuDeGon(bai.tieuDe);
+  const trich = bai.tomTat ? chuThuong(bai.tomTat) : "";
+  return (
+    <li>
+      <a className={g.bai} href={duongDanChuan(bai.slug)}>
+        <span className={g.baiAnh}>{anh?.url ? <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 420px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
+        <span className={g.baiTen}>{tieuDe}</span>
+        {trich ? <span className={g.baiTrich}>{trich}</span> : null}
+        {bai.ngayDang ? (
+          <time className={g.baiNgay} dateTime={bai.ngayDang}>
+            {ngayVN(bai.ngayDang)}
+          </time>
+        ) : null}
+      </a>
+    </li>
+  );
+}
+
+export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> }) {
+  const c = doc as unknown as { id: number | string; ten: string; slug: string };
+  const goc = duongDanChuan(c.slug);
+  const [dh, r] = await Promise.all([docDieuHuong(), layBaiCongKhai({ chuyenMuc: { in: [c.id] } }, 60, 1)]);
+  const muc = mucCuaTrang(dh, goc);
+  const kg = (muc?.con ?? []).map((x) => ({ href: x.href, ...(KHONG_GIAN[x.href] ?? { ten: x.nhan, phamVi: "", anh: "", w: 4, h: 3 }) }));
+  // Bài đã là một ô không gian (Trường học chưa có nhóm ứng dụng, ô dẫn thẳng tới bài tư vấn) thì không lặp ở danh sách bài.
+  const daCo = new Set(kg.map((x) => x.href));
+  const bai = r.docs.filter((b) => !daCo.has(duongDanChuan(b.slug)));
+  const DAU = 6;
+  const url = absolute(goc);
+  return (
+    <main className={`container ${g.trang}`}>
+      <JsonLd
+        nodes={[
+          {
+            "@type": "CollectionPage",
+            "@id": `${url}#giai-phap`,
+            name: "Giải pháp",
+            url,
+            mainEntity: { "@type": "ItemList", numberOfItems: kg.length, itemListElement: kg.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.ten, url: absolute(x.href) })) },
+          },
+        ]}
+      />
+      <nav aria-label="Vị trí trang">
+        <ol className="breadcrumb">
+          <li>
+            <Link href="/" prefetch={false}>
+              Trang chủ
+            </Link>
+          </li>
+          <li aria-current="page">Giải pháp</li>
+        </ol>
+      </nav>
+      <header className={g.dau}>
+        <h1 className={g.tieuDe}>Giải pháp</h1>
+        <p className={g.moTa}>Chọn không gian sử dụng để xem cấu hình màn LED, đèn gợi ý và công trình SKV đã làm.</p>
+      </header>
+
+      {kg.length ? (
+        <section className={g.khoi} aria-labelledby="khong-gian">
+          <h2 id="khong-gian" className={g.tenKhoi}>
+            Theo không gian sử dụng
+          </h2>
+          <ul className={g.luoi}>
+            {kg.map((x) => (
+              <li key={x.href}>
+                <a className={g.o} href={x.href}>
+                  <span className={g.oAnh} aria-hidden="true">
+                    {x.anh ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/
+                      <img src={x.anh} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" style={x.viTri ? { objectPosition: x.viTri } : undefined} />
+                    ) : null}
+                  </span>
+                  <span className={g.oTen}>{x.ten}</span>
+                  {x.phamVi ? <span className={g.oPhamVi}>{x.phamVi}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {bai.length ? (
+        <section className={g.khoi} aria-labelledby="tu-van">
+          <div className={g.dauKhoi}>
+            <h2 id="tu-van" className={g.tenKhoi}>
+              Tư vấn và hướng dẫn
+            </h2>
+            <span className={g.dem}>{bai.length} bài</span>
+          </div>
+          <ul className={g.luoiBai}>
+            {bai.slice(0, DAU).map((b) => (
+              <TheBaiGp key={b.id} bai={b} />
+            ))}
+          </ul>
+          {bai.length > DAU ? (
+            <details className={g.xemThem}>
+              <summary>Xem thêm {bai.length - DAU} bài</summary>
+              <ul className={g.luoiBai}>
+                {bai.slice(DAU).map((b) => (
+                  <TheBaiGp key={b.id} bai={b} />
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </section>
+      ) : null}
+    </main>
+  );
+}
