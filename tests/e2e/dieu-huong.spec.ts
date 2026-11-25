@@ -148,11 +148,11 @@ test("tìm kiếm: ô ở đầu trang, 'h 2' ra NovaStar H2 trước, trang k�
   await expect(page.getByRole("status")).toContainText("Không tìm thấy");
 });
 
-test("trang sản phẩm không còn nút báo giá / gọi (25/11); /bao-gia/?sp= vẫn điền sẵn model", async ({ page }) => {
+test("trang sản phẩm: nút Nhận báo giá mở /bao-gia/ điền sẵn model; không còn link gọi (25/11)", async ({ page }) => {
   await page.goto("/novastar-h5/");
-  await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveCount(0);
   await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
-  await page.goto("/bao-gia/?sp=novastar-h5");
+  await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).first().click();
+  await expect(page).toHaveURL(/\/bao-gia\/\?sp=novastar-h5$/);
   await expect(page.getByRole("link", { name: "Novastar H5" })).toHaveAttribute("href", "/novastar-h5/");
   await expect(page.locator("input[name='trangGui']")).toHaveValue("/novastar-h5/");
   // Tham số lạ không lọt vào form.
@@ -233,7 +233,8 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
   test("S-09, S-10, S-11: nhóm mới có mô tả; /bao-gia/?… noindex; không còn nút báo giá (25/11)", async ({ page }) => {
     await page.goto("/switcher/");
     await expect(page.locator("meta[name='description']")).toHaveAttribute("content", /Switcher/);
-    await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveCount(0);
+    // Trang nhóm: nút báo giá (cột phải) theo ngữ cảnh nhóm.
+    for (const lk of await page.locator("main").getByRole("link", { name: /Nhận báo giá/ }).all()) await expect(lk).toHaveAttribute("href", "/bao-gia/?nguon=switcher");
     await page.goto("/lap-dat-man-hinh-led/");
     await expect(page.locator("nav[aria-label='Vị trí trang'] li").nth(1)).toHaveText("Dịch vụ");
     await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveCount(0);

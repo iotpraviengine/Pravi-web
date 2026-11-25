@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { demSanPham, type CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
-import type { LienHeHienThi } from "@/lib/lienHe";
 
 import { layPayload } from "./chung";
 import m from "./nhom.module.css";
@@ -13,7 +12,7 @@ import m from "./nhom.module.css";
  * (6 nhóm lớn có số sản phẩm; nhánh `idMo` mở ra nhóm con, mục `idDangXem` được đánh dấu), chỗ chèn ô riêng của trang
  * (`giua`: ô hãng), ô báo giá + gọi. Trên điện thoại cây ẩn (menu đầu trang đã đủ), các ô còn lại xuống dưới nội dung.
  */
-export async function CotDanhMuc({ cay, idMo, idDangXem, lh, giua }: { cay: CayNhom; idMo: number | null; idDangXem: number | null; lh: LienHeHienThi; giua?: ReactNode }) {
+export async function CotDanhMuc({ cay, idMo, idDangXem, baoGia, giua }: { cay: CayNhom; idMo: number | null; idDangXem: number | null; baoGia: string; giua?: ReactNode }) {
   const payload = await layPayload();
   const cayDm = (
     await Promise.all(
@@ -60,12 +59,12 @@ export async function CotDanhMuc({ cay, idMo, idDangXem, lh, giua }: { cay: CayN
         </ul>
       </nav>
       {giua}
-      {/* 25/11 (người dùng): bỏ nút "Nhận báo giá" và nút gọi; còn lời mời nhắn Zalo. */}
+      {/* 25/11 (người dùng): không còn nút gọi / số điện thoại; giữ nút "Nhận báo giá". */}
       <div className={m.oBaoGia}>
         <p className={m.oBaoGiaTieuDe}>Cần tư vấn cấu hình?</p>
-        <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt qua Zalo; kỹ thuật SKV tư vấn cấu hình.</p>
-        <a className={m.nutBaoGia} href={lh.zaloUrl}>
-          Nhắn Zalo <span aria-hidden="true">→</span>
+        <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt; kỹ thuật SKV tư vấn cấu hình và báo giá.</p>
+        <a className={m.nutBaoGia} href={baoGia}>
+          Nhận báo giá <span aria-hidden="true">→</span>
         </a>
       </div>
     </aside>

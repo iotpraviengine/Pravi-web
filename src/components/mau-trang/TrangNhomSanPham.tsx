@@ -8,7 +8,6 @@ import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
-import { docLienHe } from "@/lib/lienHe";
 import { absolute } from "@/lib/site";
 
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
@@ -59,7 +58,6 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
       : laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang, ["thuongHieu.thuTu", "nhomChinh.thuTu", "ten", "id"]),
   ]);
   const viTri = viTriNhom(cay, n.id);
-  const lh = await docLienHe();
   // 25/11 (bố cục kiểu Nam Long AV): trang nhóm sản phẩm có cột phải — cây "Danh mục sản phẩm" (6 nhóm lớn, nhánh đang xem mở
   // ra nhóm con, kèm số sản phẩm) + ô hãng trong nhóm + ô báo giá. Trang giải pháp giữ một cột.
   const goc = cay.chuoiCha(n.id)[0] ?? cay.theoId.get(n.id);
@@ -257,7 +255,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </div>
 
         {coCot ? (
-          <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} lh={lh} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
+          <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} baoGia={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
         ) : null}
       </div>
       {/* Thiết kế lại 23/11: danh sách sản phẩm lên trước; hướng dẫn chọn, cấu hình, sai lầm thường gặp gom sau danh sách,

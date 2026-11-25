@@ -311,9 +311,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
 
             <div className={s.spCta}>
-              {/* 25/11 (người dùng): bỏ nút "Nhận báo giá" và số hotline; giữ Zalo tư vấn. */}
-              <a className={s.spNutChinh} href={lh.zaloUrl}>
-                Zalo tư vấn <span aria-hidden="true">→</span>
+              {/* 25/11 (người dùng): không còn số hotline; nút chính "Nhận báo giá" mở /bao-gia/ điền sẵn model. */}
+              <a className={s.spNutChinh} href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>
+                Nhận báo giá <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -540,7 +540,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         cay={cay}
         idMo={idMo}
         idDangXem={cay.theoId.has(idChinh) ? idChinh : null}
-        lh={lh}
+        baoGia={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}
         giua={
           coHang && nhomHang ? (
             <a className={m.oHangSp} href={duongDanChuan(nhomHang.slug)}>

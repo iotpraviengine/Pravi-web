@@ -141,8 +141,8 @@ test.describe("rà soát Codex Phase 3", () => {
     await page.goto("/novastar-h5/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator('[aria-labelledby="thong-so"] table').first()).toBeVisible();
-    // 25/11 (người dùng): không còn nút "Nhận báo giá" và hotline; nút chính là Zalo tư vấn.
-    await expect(page.locator("main").getByRole("link", { name: /Zalo tư vấn/ })).toHaveAttribute("href", /zalo\.me\//);
+    // 25/11 (người dùng): nút chính "Nhận báo giá" (→ /bao-gia/?sp=), không còn hotline.
+    await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" }).first()).toHaveAttribute("href", "/bao-gia/?sp=novastar-h5");
     await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
     await ctx.close();
   });
