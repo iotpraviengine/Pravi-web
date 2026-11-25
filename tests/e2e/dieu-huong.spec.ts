@@ -192,9 +192,9 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
     await page.goto("/san-pham/");
     const the = page.locator("li", { has: page.locator("h2", { hasText: "Bộ xử lý hình ảnh & điều khiển" }) });
     const so = (s: string) => Number(s.replace(/\D/g, ""));
-    // Dòng số lượng dưới tên nhóm (bắt đầu bằng số); nút "Xem tất cả … sản phẩm" không tính.
-    const lon = so((await the.getByText(/^[\d.]+ sản phẩm$/).textContent())!);
-    const hub = await the.locator("ul a span:nth-of-type(2)").allInnerTexts(); // span thứ hai = số sản phẩm của nhóm con
+    // Số sản phẩm của nhóm ở đầu khối (thẻ p); số của từng ô nhóm con mang data-so (bố cục 25/11).
+    const lon = so((await the.locator("p", { hasText: /^[\d.]+ sản phẩm$/ }).first().textContent())!);
+    const hub = await the.locator("ul a [data-so]").allInnerTexts();
     expect(hub.reduce((a, b) => a + so(b), 0)).toBe(lon);
   });
 

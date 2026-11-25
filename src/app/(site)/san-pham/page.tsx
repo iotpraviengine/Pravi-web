@@ -3,11 +3,11 @@ import Link from "next/link";
 
 import { BoLocSanPham } from "@/components/BoLocSanPham";
 import { JsonLd } from "@/components/JsonLd";
-import { laySanPhamCongKhai, layPayload, TheSanPham } from "@/components/mau-trang/chung";
+import { anhDau, laySanPhamCongKhai, layPayload, TheSanPham } from "@/components/mau-trang/chung";
 import { chuoiLoc, coLoc, docThamSo, sapXep, tinhBoLoc } from "@/lib/boLocSanPham";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import s from "@/components/mau-trang/mau-trang.module.css";
-import { demSanPham, docCayNhom } from "@/lib/cayNhom";
+import { demSanPham, dieuKienSanPham, docCayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
@@ -65,7 +65,19 @@ export default async function SanPhamPage({ searchParams }: Props) {
       .map(async (n) => ({
         ...n,
         so: await demSanPham(payload, cay, n.id),
-        hub: (await Promise.all(cay.con(n.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) })))).filter((c) => c.so > 0),
+        // 25/11 (bố cục kiểu Nam Long AV): mỗi nhóm con là một ô có ảnh — ảnh sản phẩm đầu tiên của nhóm con.
+        hub: (
+          await Promise.all(
+            cay
+              .con(n.id)
+              .filter((c) => c.loaiNhom !== "khac")
+              .map(async (c) => ({
+                ...c,
+                so: await demSanPham(payload, cay, c.id),
+                anh: anhDau((await laySanPhamCongKhai(dieuKienSanPham(cay, c.id), 1, 1, ["ten", "id"])).docs[0]?.anh)?.url ?? null,
+              })),
+          )
+        ).filter((c) => c.so > 0),
       })),
   );
   const nhomLon = lon.filter((n) => n.so > 0);
@@ -151,52 +163,63 @@ export default async function SanPhamPage({ searchParams }: Props) {
         </section>
       ) : null}
 
-      {/* Thiết kế lại 23/11: ảnh thiết bị + tên nhóm làm trọng tâm. Lưới 12 cột, hàng so le 7/5 – 5/7 – 7/5: nhóm có nhiều
-          nhóm con nằm ô rộng (danh sách hai cột) để hai ô trong một hàng có lượng nội dung tương đương, không ô nào trống. */}
+      {/* Thiết kế lại 25/11 theo trang sản phẩm Nam Long AV (người dùng: gọn, đẹp hơn): hàng chuyển nhanh tới từng nhóm, rồi mỗi
+          nhóm một khối — tên nhóm + số sản phẩm + "Xem tất cả", bên dưới lưới ô nhóm con (ảnh sản phẩm, tên, số sản phẩm). */}
+      {!dangLoc && nhomLon.length > 1 ? (
+        <nav className={k.nhay} aria-label="Chuyển tới nhóm">
+          <ul>
+            {nhomLon.map((n) => {
+              const a = ANH_NHOM[n.slug];
+              return (
+                <li key={n.id}>
+                  <a href={`#nhom-${n.slug}`} className={k.nhayLk}>
+                    <span className={`${k.nhayAnh} ${a?.kieu === "vat" ? k.nhayAnhVat : ""}`} aria-hidden="true">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
+                      {a ? <img src={a.src} width={a.w} height={a.h} alt="" loading="eager" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
+                    </span>
+                    <span className={k.nhayTen}>{n.ten}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      ) : null}
+
       <ul className={k.danhMuc} aria-label="Nhóm sản phẩm" hidden={dangLoc}>
-        {nhomLon.map((n, i) => {
-          const a = ANH_NHOM[n.slug];
-          const rong = i % 4 === 0 || i % 4 === 3;
+        {nhomLon.map((n) => {
           const id = `nhom-${n.slug}`;
+          const o = n.hub.length ? n.hub : [{ id: n.id, ten: n.ten, slug: n.slug, so: n.so, anh: null as string | null }];
           return (
-            <li key={n.id} className={`${k.the} ${rong ? k.theRong : k.theHep}`}>
-              <a href={duongDanChuan(n.slug)} className={`${k.anh} ${a?.kieu === "vat" ? k.anhVat : ""}`} tabIndex={-1} aria-hidden="true">
-                {a ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/, cỡ đã biết
-                  <img src={a.src} width={a.w} height={a.h} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} />
-                ) : (
-                  <span className={k.chuaAnh}>{n.ten}</span>
-                )}
-              </a>
-              <div className={k.than}>
-                <div className={k.dauThe}>
-                  <h2 id={id} className={k.tenNhom}>
-                    <a href={duongDanChuan(n.slug)}>{n.ten}</a>
-                  </h2>
-                  <p className={k.dem}>{dinhDangSo(n.so)} sản phẩm</p>
-                </div>
-                {n.hub.length ? (
-                  <ul className={`${k.dsCon} ${n.hub.length > 3 ? k.dsConHaiCot : ""}`} aria-label={`Nhóm nhỏ của ${n.ten}`}>
-                    {n.hub.map((c) => (
-                      <li key={c.id}>
-                        <a href={duongDanChuan(c.slug)}>
-                          <span className={k.tenCon}>{chuCau(c.ten)}</span>
-                          <span className={k.soCon}>{dinhDangSo(c.so)}</span>
-                          <svg viewBox="0 0 16 16" aria-hidden="true">
-                            <path d="M6 3.5 10.5 8 6 12.5" />
-                          </svg>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <a className={k.xemHet} href={duongDanChuan(n.slug)} aria-describedby={id}>
-                  Xem tất cả {dinhDangSo(n.so)} sản phẩm
+            <li key={n.id} id={id} className={k.khoiNhom}>
+              <div className={k.dauKhoi}>
+                <h2 id={`${id}-ten`} className={k.tenNhom}>
+                  <a href={duongDanChuan(n.slug)}>{n.ten}</a>
+                </h2>
+                <p className={k.dem}>{dinhDangSo(n.so)} sản phẩm</p>
+                <a className={k.xemHet} href={duongDanChuan(n.slug)} aria-describedby={`${id}-ten`}>
+                  Xem tất cả
                   <svg viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M3 8h9.5M8.5 4 12.5 8l-4 4" />
                   </svg>
                 </a>
               </div>
+              <ul className={k.luoiO} aria-label={`Nhóm nhỏ của ${n.ten}`}>
+                {o.map((c) => (
+                  <li key={c.id}>
+                    <a href={duongDanChuan(c.slug)} className={k.o}>
+                      <span className={k.oAnh} aria-hidden="true">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh sản phẩm từ thư viện */}
+                        {c.anh ? <img src={c.anh} alt="" loading="lazy" decoding="async" /> : <span className={k.oChu}>{chuCau(c.ten)}</span>}
+                      </span>
+                      <span className={k.oTen}>{chuCau(c.ten)}</span>
+                      <span className={k.oSo} data-so>
+                        {dinhDangSo(c.so)} sản phẩm
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </li>
           );
         })}
