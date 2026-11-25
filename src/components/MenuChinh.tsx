@@ -71,12 +71,54 @@ const kieuCua = (m: MucHienThi): Kieu =>
           ? "gioi-thieu"
           : "danh-sach";
 
+function LuoiLogo({ ds, cls }: { ds: MucCon[]; cls: string }) {
+  return (
+    <ul className={cls}>
+      {ds.map((c) => {
+        const logo = LOGO[slugCua(c.href)];
+        return (
+          <li key={c.href}>
+            <a href={c.href} className={s.oHang} aria-label={c.nhan} title={c.nhan}>
+              {logo ? (
+                // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/
+                <img src={`/trang-chu/logo/${logo}.png`} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span className={s.tenHang}>{c.nhan}</span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Cột "Thương hiệu" ở mép trái bảng Sản phẩm (người dùng 25/11, theo kiểu menu Nam Long AV): lưới logo hãng hai cột, cuối
+ * cột dẫn tới trang tổng /thuong-hieu/. Mục Thương hiệu vẫn nằm trong global Điều hướng (breadcrumb trang hãng, trang tổng
+ * mục dựa vào nó) — chỉ không còn là mục riêng trên thanh menu.
+ */
+function CotHang({ hang }: { hang: MucHienThi }) {
+  return (
+    <div className={s.cotHang}>
+      <p className={s.tieuDeNhom}>{hang.nhan}</p>
+      <LuoiLogo ds={hang.con} cls={s.luoiHangCot} />
+      {hang.href ? (
+        <a href={hang.href} className={s.lkTatCaHang}>
+          Tất cả thương hiệu <span aria-hidden="true">→</span>
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
 /** Nội dung bảng xổ (dùng chung máy tính và ngăn kéo điện thoại; `diDong` bỏ ảnh nhỏ, bố cục đổi bằng CSS). */
-function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
+function NoiDung({ m, diDong = false, hang }: { m: MucHienThi; diDong?: boolean; hang?: MucHienThi }) {
   const kieu = kieuCua(m);
   if (kieu === "san-pham")
     return (
-      <>
+      <div className={hang ? s.spVaHang : undefined}>
+        {hang ? <CotHang hang={hang} /> : null}
         <ul className={s.luoiSp}>
           {m.con.map((c) => {
             const a = ANH_NHOM[slugCua(c.href)];
@@ -106,31 +148,10 @@ function NoiDung({ m, diDong = false }: { m: MucHienThi; diDong?: boolean }) {
             );
           })}
         </ul>
-      </>
+      </div>
     );
 
-  if (kieu === "thuong-hieu")
-    return (
-      <>
-        <ul className={s.luoiHang}>
-          {m.con.map((c) => {
-            const logo = LOGO[slugCua(c.href)];
-            return (
-              <li key={c.href}>
-                <a href={c.href} className={s.oHang} aria-label={c.nhan} title={c.nhan}>
-                  {logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/
-                    <img src={`/trang-chu/logo/${logo}.png`} alt="" loading="lazy" decoding="async" />
-                  ) : (
-                    <span className={s.tenHang}>{c.nhan}</span>
-                  )}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </>
-    );
+  if (kieu === "thuong-hieu") return <LuoiLogo ds={m.con} cls={s.luoiHang} />;
 
   if (kieu === "giai-phap")
     return (
@@ -201,7 +222,7 @@ const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bang
 /**
  * Menu chính trang con (T099, T104 — FR-017, FR-018), thiết kế lại 23/11 đồng bộ trang danh mục /san-pham/.
  * Không cần JavaScript: bảng xổ và ngăn kéo điện thoại là `<details>`. Máy tính (≥ 1100 px) mỗi mục có bố cục theo nội
- * dung: Sản phẩm rộng bằng khung nội dung (6 nhóm, ảnh nhỏ như trang danh mục), Thương hiệu lưới logo, Giải pháp chia theo
+ * dung: Sản phẩm rộng bằng khung nội dung (cột logo hãng bên trái + 6 nhóm, ảnh nhỏ như trang danh mục), Giải pháp chia theo
  * bối cảnh dùng, mục còn lại danh sách gọn. Điện thoại: ngăn kéo, mỗi mục có con là một nhóm mở rộng.
  * Mục có trang riêng (23/11): bấm tên là tới trang tổng của mục; mũi tên bên cạnh (hoặc rê chuột) mở bảng xổ, nên bảng
  * không còn nút "Xem tất cả".
@@ -209,11 +230,14 @@ const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bang
  */
 export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienThi[] }) {
   if (!muc.length) return null;
+  // 25/11: Thương hiệu gộp vào bảng Sản phẩm (cột logo bên trái); chỉ gộp khi có mục Sản phẩm để nhận.
+  const hang = muc.some((m) => kieuCua(m) === "san-pham") ? muc.find((m) => kieuCua(m) === "thuong-hieu" && m.con.length) : undefined;
+  const hien = hang ? muc.filter((m) => m !== hang) : muc;
   return (
     <>
       <nav className={s.ngang} aria-label="Menu chính" data-menu>
         <ul className={s.hang}>
-          {muc.map((m) => {
+          {hien.map((m) => {
             if (!m.con.length)
               return (
                 <li key={m.nhan}>
@@ -238,7 +262,7 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
                     </svg>
                   </summary>
                   <div className={`${s.bang} ${BANG[kieu]}`}>
-                    <NoiDung m={m} />
+                    <NoiDung m={m} hang={kieu === "san-pham" ? hang : undefined} />
                   </div>
                 </details>
               </li>
@@ -261,7 +285,7 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
           <OTimKiem id="tim-di-dong" />
           <nav aria-label="Menu chính">
             <ul className={s.dsDiDong}>
-              {muc.map((m) => (
+              {hien.map((m) => (
                 <li key={m.nhan} className={m.con.length && m.href ? s.coConDiDong : undefined}>
                   {m.con.length && m.href ? (
                     <a href={m.href} className={s.lkDiDong}>
@@ -277,7 +301,7 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
                         </svg>
                       </summary>
                       <div className={`${s.noiDungDiDong} ${BANG[kieuCua(m)]}`}>
-                        <NoiDung m={m} diDong />
+                        <NoiDung m={m} diDong hang={kieuCua(m) === "san-pham" ? hang : undefined} />
                       </div>
                     </details>
                   ) : m.href ? (

@@ -83,8 +83,9 @@ export default async function TrangChu() {
   // Thanh trên cùng: dùng CHUNG menu đầu trang trong CMS (Điều hướng) với trang con — người dùng chốt 21/11 phương án B +
   // Về SKV. Chỉ cấp 1 (giữ thiết kế bản duyệt); mục có phần tương ứng trong trang thì tô sáng khi cuộn tới (data-phan).
   const PHAN_THEO_URL: Record<string, string> = { "/san-pham/": "san-pham", "/thuong-hieu/": "doi-tac", "/cong-trinh/": "cong-trinh" };
+  // 25/11: Thương hiệu gộp vào bảng Sản phẩm của menu trang con, không còn là mục riêng trên thanh menu.
   const MENU_TREN = dh.muc
-    .filter((m): m is typeof m & { href: string } => Boolean(m.href))
+    .filter((m): m is typeof m & { href: string } => Boolean(m.href) && m.href !== "/thuong-hieu/")
     .map((m) => ({ nhan: m.nhan, url: m.href, phan: PHAN_THEO_URL[m.href] ?? "" }));
   const ungVien = [...MENU_TREN.map((m) => m.url), dichCT, dichTin, dichManLed, dichDen, "/san-pham/", "/bao-gia/",...oSp.map((x) => x.url), ...congTrinh.map((c) => c.url), ...(tc.tinNoiBat ?? []).map((t) => t.url)]
     .filter((u): u is string => Boolean(u) && u!.startsWith("/") && !u!.startsWith("//"))

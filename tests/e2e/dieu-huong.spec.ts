@@ -76,8 +76,8 @@ test.describe("tắt JavaScript", () => {
 test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về SKV, chốt 21/11), trỏ tới trang thật và trả 200", async ({ page, request }) => {
   await page.goto("/");
   const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
-  // Người dùng 23/11: Tin tức là mục con của Tài nguyên, không đứng riêng trên thanh điều hướng.
-  expect(href).toEqual(["/san-pham/", "/thuong-hieu/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
+  // Người dùng 23/11: Tin tức là mục con của Tài nguyên. 25/11: Thương hiệu gộp vào bảng Sản phẩm, không đứng riêng.
+  expect(href).toEqual(["/san-pham/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
   // Chân trang (tinh giản 23/11): 3 nhóm điều hướng (Sản phẩm, Khám phá, Về SKV) + cột liên hệ bấm được; hàng cuối có Sơ đồ trang.
   await expect(page.locator("footer nav[aria-label='Chân trang'] details > summary")).toHaveCount(3);
@@ -201,7 +201,7 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
   test("S-05, S-06: bảng xổ nằm trong màn hình; Tab ra khỏi bảng thì bảng đóng", async ({ page }, ti) => {
     test.skip((page.viewportSize()?.width ?? 1440) < 1100, "menu ngang chỉ có ở ≥ 1100 px");
     await page.goto(TRANG_CON);
-    await page.locator("nav[data-menu] summary", { hasText: "Thương hiệu" }).click();
+    await page.locator("nav[data-menu] summary", { hasText: "Giải pháp" }).click();
     const bang = page.locator("nav[data-menu] details[open] > div");
     const r = (await bang.boundingBox())!;
     expect(r.y + r.height).toBeLessThanOrEqual(page.viewportSize()!.height);
@@ -209,7 +209,7 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
     await cuoi.scrollIntoViewIfNeeded();
     await expect(cuoi).toBeInViewport();
     // Tab qua hết các liên kết trong bảng → focus ra ngoài → bảng đóng.
-    await page.locator("nav[data-menu] summary", { hasText: "Thương hiệu" }).focus();
+    await page.locator("nav[data-menu] summary", { hasText: "Giải pháp" }).focus();
     const soLk = await bang.locator("a").count();
     for (let i = 0; i <= soLk; i++) await page.keyboard.press("Tab");
     await expect(page.locator("nav[data-menu] details[open]")).toHaveCount(0);
@@ -247,11 +247,13 @@ test("sơ đồ trang: 200, có các nhóm của menu và chính sách", async (
   await expect(page.locator("main").getByRole("link", { name: "Đèn sân khấu", exact: true }).first()).toHaveAttribute("href", "/den-san-khau/");
 });
 
-test("mục Thương hiệu chỉ có hãng trong sườn v5 (người dùng 22/11)", async ({ page }) => {
+test("bảng Sản phẩm có cột Thương hiệu chỉ gồm hãng trong sườn v5; không còn mục Thương hiệu riêng (25/11)", async ({ page }) => {
   await page.goto("/lien-he/");
+  await expect(page.locator("nav[data-menu] > ul > li", { hasText: /^Thương hiệu/ })).toHaveCount(0);
+  await expect(page.locator("nav[data-menu] details[data-goc='/san-pham/'] a[href='/thuong-hieu/']")).toHaveCount(1);
   const DS = ["Novastar", "G-energy", "Pixelhue", "Ledman", "Yellow River", "MAGNIMAGE", "FILMBASE", "BOE MLED", "GLOSHINE", "DJPOWER", "MUXWAVE"];
-  // Menu Thương hiệu (lưới logo, tên hãng ở aria-label); chân trang tinh giản 23/11 không còn danh sách hãng.
-  const ten = await page.locator("nav[data-menu] details[data-goc='/thuong-hieu/'] ul a").evaluateAll((as) => as.map((a) => a.getAttribute("aria-label") ?? a.textContent ?? ""));
+  // Cột Thương hiệu trong bảng Sản phẩm (lưới logo, tên hãng ở aria-label).
+  const ten = await page.locator("nav[data-menu] details[data-goc='/san-pham/'] ul a[aria-label]").evaluateAll((as) => as.map((a) => a.getAttribute("aria-label") ?? a.textContent ?? ""));
   expect(ten.length).toBeGreaterThan(0);
   for (const t of ten) expect(DS, t).toContain(t.trim());
   // Thứ tự theo sườn.
