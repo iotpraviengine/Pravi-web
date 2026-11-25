@@ -1,0 +1,309 @@
+/* Trang nhóm sản phẩm — bố cục 25/11 theo trang danh mục Nam Long AV (người dùng: trang nhóm "bị lặp lại rất xấu").
+   Đầu trang gọn (giữ căn giữa theo yêu cầu 21/11) → thân hai cột trên máy tính: bên trái hàng "Các loại" / chip nhóm cùng
+   cấp + danh sách sản phẩm, bên phải cột danh mục (cây có số sản phẩm), ô hãng, ô báo giá. Điện thoại: một cột, cột phải
+   xuống dưới danh sách. Token màu, cỡ chữ từ globals.css. */
+
+.dau {
+  padding-bottom: clamp(20px, 2.4vw, 32px);
+}
+.dauMot {
+  display: block;
+}
+.ten {
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+}
+.moTa {
+  max-width: 68ch;
+  font-size: 1rem;
+}
+.cta {
+  margin-top: clamp(18px, 2vw, 24px);
+}
+
+/* Thân hai cột */
+.boCuc {
+  display: grid;
+  gap: clamp(28px, 3vw, 40px);
+  align-items: start;
+}
+@media (min-width: 1100px) {
+  .boCuc {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+.chinh {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 28px);
+  min-width: 0;
+}
+
+/* Hàng ô "Các loại …" */
+.khoiLoai {
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+.tieuDeNho {
+  margin: 0 0 14px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.luoiLoai {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.oLoai {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 10px 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.oLoai:hover {
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.28);
+}
+.oLoai:hover .oLoaiTen {
+  color: var(--accent);
+}
+.oLoai:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.oLoaiAnh {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.oLoaiAnh img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+.oLoaiTen {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+  transition: color var(--dur-fast) var(--ease);
+}
+.oLoaiSo {
+  color: var(--text-2);
+  font-size: var(--step-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chip nhóm cùng cấp: một hàng gọn, cuộn ngang khi chật. */
+.chipNhom ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.chipNhom a,
+.chipNhom span[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.chipNhom a:hover {
+  background: var(--control-hover, var(--bg-alt));
+  color: var(--accent);
+}
+.chipNhom span[aria-current] {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+.chipNhom a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Khối sản phẩm trong cột trái: đầu khối một hàng, căn trái (tên + số), như thanh "Hiển thị … kết quả" của Nam Long. */
+.khoiSp {
+  padding-top: 0;
+}
+.khoiSp > div:first-child {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  text-align: left;
+}
+.khoiSp > div:first-child h2 {
+  text-align: left;
+  font-size: 1.25rem;
+}
+
+/* Lưới sản phẩm trong cột trái: 3 cột trên máy tính (cột phải chiếm 300 px). */
+@media (min-width: 1100px) {
+  .boCuc .luoiSp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Cột phải */
+.cot {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1100px) {
+  .cot {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+.cay {
+  padding: 16px 12px 12px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+.tieuDeCot {
+  margin: 0 0 8px;
+  padding: 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+}
+.cay ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cayLk,
+.cayLkCon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cayLkCon {
+  min-height: 36px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.cayLk:hover,
+.cayLkCon:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+.cayLk[aria-current="page"],
+.cayLkCon[aria-current="page"],
+.cayLk[data-mo] {
+  color: var(--accent);
+}
+.cayLk[aria-current="page"],
+.cayLkCon[aria-current="page"] {
+  background: var(--bg);
+}
+.cayLk:focus-visible,
+.cayLkCon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.caySo {
+  flex: none;
+  color: var(--text-3, var(--text-2));
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.cayCon {
+  margin: 2px 0 6px 10px !important;
+  padding-left: 8px !important;
+  border-left: 1px solid var(--line);
+}
+
+/* Ô hãng (KhoiHangTrongNhom gọn) trong cột: thu khoảng đệm, logo nhỏ hơn. */
+.cot :global(.theme-dark) {
+  padding: 16px;
+  gap: 12px;
+}
+.cot :global(.theme-dark) h2 {
+  font-size: 1rem;
+}
+
+.oBaoGia {
+  display: grid;
+  gap: 10px;
+  padding: 18px 16px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+.oBaoGiaTieuDe {
+  margin: 0;
+  font-weight: 700;
+}
+.oBaoGiaVan {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.oBaoGia a:first-of-type {
+  justify-content: center;
+}
+.oBaoGiaTel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.oBaoGiaTel:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 1099px) {
+  .cay {
+    display: none; /* điện thoại, máy tính bảng: menu đầu trang và chip đã đủ, không lặp cây danh mục */
+  }
+}
+@media (max-width: 680px) {
+  .luoiLoai {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
