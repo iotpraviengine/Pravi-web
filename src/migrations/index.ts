@@ -35,6 +35,7 @@ import * as migration_20261123_100000_nhom_chinh_vat_tu from './20261123_100000_
 import * as migration_20261123_150000_tin_tuc_len_menu from './20261123_150000_tin_tuc_len_menu';
 import * as migration_20261123_160000_tin_tuc_vao_tai_nguyen from './20261123_160000_tin_tuc_vao_tai_nguyen';
 import * as migration_20261125_100000_lien_ket_hong_va_hang from './20261125_100000_lien_ket_hong_va_hang';
+import * as migration_20261125_120000_hang_module_boe from './20261125_120000_hang_module_boe';
 
 export const migrations = [
   {
@@ -221,5 +222,10 @@ export const migrations = [
     up: migration_20261125_100000_lien_ket_hong_va_hang.up,
     down: migration_20261125_100000_lien_ket_hong_va_hang.down,
     name: '20261125_100000_lien_ket_hong_va_hang',
+  },
+  {
+    up: migration_20261125_120000_hang_module_boe.up,
+    down: migration_20261125_120000_hang_module_boe.down,
+    name: '20261125_120000_hang_module_boe',
   },
 ];
