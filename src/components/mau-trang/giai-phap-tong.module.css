@@ -212,3 +212,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Breadcrumb căn trái cùng trục với tiêu đề (quy tắc chung căn giữa breadcrumb trang danh sách). */
+.trang :global(.breadcrumb) {
+  justify-content: flex-start;
+}

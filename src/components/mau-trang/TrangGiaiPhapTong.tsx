@@ -52,6 +52,8 @@ export function tieuDeGon(t: string): string {
       })
       .join("");
   }
+  // Sau dấu gạch nối hai vế ("Tòa nhà - Cao ốc"): vế sau viết thường chữ đầu (từ viết tắt như LED, SKV giữ nguyên).
+  s = s.replace(/([-–]\s+)(\p{Lu})(\p{Ll})/gu, (_m, a: string, b: string, c: string) => a + b.toLocaleLowerCase("vi") + c);
   return s.replace(/\bLed\b/g, "LED").replace(/\bled\b/g, "LED");
 }
 
