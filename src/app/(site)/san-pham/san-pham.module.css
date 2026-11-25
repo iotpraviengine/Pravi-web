@@ -13,7 +13,10 @@
 
 /* Hàng chuyển nhanh tới từng nhóm (ảnh nhỏ + tên), cuộn ngang trên điện thoại. */
 .nhay {
+  min-width: 0;
   margin: clamp(24px, 3vw, 36px) 0 0;
+  /* Hàng cuộn ngang trên điện thoại không được nới rộng khung bộ lọc (khung là ô lưới, cỡ theo nội dung). */
+  contain: inline-size;
 }
 .nhay ul {
   display: grid;
@@ -73,6 +76,8 @@
 /* Khối nhóm */
 .danhMuc {
   display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: row dense;
   gap: clamp(20px, 2.4vw, 28px);
   margin: clamp(28px, 3.4vw, 44px) 0 0;
   padding: 0;
@@ -82,6 +87,7 @@
   display: none;
 }
 .khoiNhom {
+  grid-column: 1 / -1;
   padding: clamp(18px, 2.4vw, 28px);
   border-radius: var(--radius-xl);
   background: var(--bg-alt);
@@ -145,6 +151,27 @@
 }
 .xemHet:hover svg {
   transform: translateX(3px);
+}
+
+/* Khối hẹp (≤ 3 nhóm con): 4/12 cột, ba ô một hàng, tên nhóm nhỏ hơn; "Xem tất cả" xuống dòng dưới tên khi chật. */
+@media (min-width: 1024px) {
+  .khoiHep {
+    grid-column: span 4;
+  }
+  .khoiHep .luoiO {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .khoiHep .tenNhom {
+    flex-basis: 100%;
+    font-size: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
+  }
+  .khoiHep .o {
+    padding: 10px 8px 12px;
+  }
+  .khoiHep .oTen {
+    font-size: 0.875rem;
+  }
 }
 
 /* Ô nhóm con: nền trắng, ảnh sản phẩm hiện trọn, tên đậm, số sản phẩm nhạt. */

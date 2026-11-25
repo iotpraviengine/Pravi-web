@@ -191,7 +191,8 @@ export default async function SanPhamPage({ searchParams }: Props) {
           const id = `nhom-${n.slug}`;
           const o = n.hub.length ? n.hub : [{ id: n.id, ten: n.ten, slug: n.slug, so: n.so, anh: null as string | null }];
           return (
-            <li key={n.id} id={id} className={k.khoiNhom}>
+            // Nhóm ít nhóm con (≤ 3) xếp ba khối một hàng trên máy tính, không để nửa khối trống.
+            <li key={n.id} id={id} className={`${k.khoiNhom} ${o.length <= 3 ? k.khoiHep : ""}`}>
               <div className={k.dauKhoi}>
                 <h2 id={`${id}-ten`} className={k.tenNhom}>
                   <a href={duongDanChuan(n.slug)}>{n.ten}</a>
