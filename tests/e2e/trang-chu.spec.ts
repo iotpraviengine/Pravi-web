@@ -61,13 +61,13 @@ test("trang chủ: đủ cảnh, không lỗi console, không tràn ngang", asyn
   await page.screenshot({ path: `du-lieu/bao-cao/trang-chu-${ti.project.name}.png` });
 });
 
-test("đầu trang: Xem sản phẩm + Nhận báo giá (mở /bao-gia/); cuối trang: Nhận báo giá · Gọi · Nhắn Zalo", async ({ page }) => {
+test("đầu trang: Xem sản phẩm; cuối trang: Nhắn Zalo — không còn nút Nhận báo giá, nút gọi (25/11)", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".hero__copy .actions a")).toHaveText(["Xem sản phẩm", "Nhận báo giá"]);
-  await expect(page.locator('.hero__copy a[href="/bao-gia/"]')).toBeVisible();
-  await expect(page.locator('.nav__cta[href="/bao-gia/"]')).toBeVisible();
-  await expect(page.locator("#bao-gia .close__links a.btn")).toHaveText(["Nhận báo giá", /^Gọi /, "Nhắn Zalo"]);
-  await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toHaveCount(1);
+  await expect(page.locator(".hero__copy .actions a")).toHaveText(["Xem sản phẩm"]);
+  await expect(page.locator('.nav__cta')).toHaveCount(0);
+  await expect(page.locator("#bao-gia .close__links a.btn")).toHaveText(["Nhắn Zalo"]);
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Nhận báo giá/ })).toHaveCount(0);
 });
 
 test("tắt JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo, form gửi được", async ({ browser }) => {
@@ -75,7 +75,6 @@ test("tắt JavaScript: đủ chữ, ảnh tĩnh, gọi/Zalo, form gửi đượ
   const page = await ctx.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator('#bao-gia a[href^="tel:"]').first()).toBeVisible();
   await expect(page.locator('#bao-gia a[href^="https://zalo.me/"]')).toBeVisible();
   await expect(page.locator("form#nhan-bao-gia")).toHaveAttribute("action", "/api/bao-gia");
   await expect(page.locator("form#nhan-bao-gia")).toHaveAttribute("method", "post");
@@ -168,12 +167,11 @@ test("P4-12: nút dừng hiệu ứng điều khiển chung mọi chuyển độ
 
 const choKhoiDong = (page: import("@playwright/test").Page) => page.waitForFunction(() => Boolean((window as unknown as { skvSoi?: unknown }).skvSoi));
 
-test("P4-13: canvas hotline dùng số từ CMS; form trang chủ có tóm tắt lỗi cho nhiều ô", async ({ page }) => {
+test("P4-13: màn LED cuối trang không còn số / link gọi (25/11); form trang chủ có tóm tắt lỗi cho nhiều ô", async ({ page }) => {
   await page.goto("/#nhan-bao-gia");
   await choKhoiDong(page); // canh.ts tải bất đồng bộ — chờ gắn xong trình xử lý form
-  const tel = await page.locator(".ledwall").getAttribute("href");
-  const so = await page.locator(".ledwall").getAttribute("data-hotline");
-  expect(so && tel && tel.replace(/\D/g, "") === so.replace(/\D/g, "")).toBe(true);
+  await expect(page.locator(".ledwall")).not.toHaveAttribute("href", /.+/);
+  await expect(page.locator(".ledwall")).toHaveAttribute("data-dong1", "SKV LIGHTING");
   await page.fill('form#nhan-bao-gia input[name="soDienThoai"]', "abc");
   await page.fill('form#nhan-bao-gia input[name="dienTich"]', "1");
   await page.evaluate(() => ((document.querySelector('form#nhan-bao-gia input[name="dienTich"]') as HTMLInputElement).value = "1,2,3"));
@@ -312,7 +310,7 @@ test("P4-20: khung 3D đo đúng kích thước trước khung hình đầu", as
   expect(Math.abs(kq.aspect - kq.ty)).toBeLessThan(0.01);
 });
 
-test("P4-13: canvas vẽ đúng hotline trong CMS (số thử khác mặc định)", async ({ page }, ti) => {
+test("P4-13: canvas không vẽ hotline (25/11, người dùng bỏ số điện thoại) — đổi hotline trong CMS không hiện lên màn LED", async ({ page }, ti) => {
   test.skip(ti.project.name !== "may-tinh" || !CHO_SUA_CMS, "Sửa CMS — chạy một lần, chỉ trên bản thử của máy");
   const SO_THU = "0901 234 567";
   const khoiPhuc = await suaGlobalTam("lien-he", { hotline: SO_THU });
@@ -329,7 +327,8 @@ test("P4-13: canvas vẽ đúng hotline trong CMS (số thử khác mặc địn
     await page.goto("/");
     await choKhoiDong(page);
     await page.locator(".ledwall").scrollIntoViewIfNeeded();
-    await expect.poll(() => page.evaluate(() => (window as unknown as { __chuVe: string[] }).__chuVe), { timeout: 10_000 }).toContain(SO_THU);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __chuVe: string[] }).__chuVe), { timeout: 10_000 }).toContain("SKV LIGHTING");
+    expect(await page.evaluate(() => (window as unknown as { __chuVe: string[] }).__chuVe)).not.toContain(SO_THU);
     expect(await page.evaluate(() => (window as unknown as { __chuVe: string[] }).__chuVe)).not.toContain("0968 240 789");
   } finally {
     await khoiPhuc();

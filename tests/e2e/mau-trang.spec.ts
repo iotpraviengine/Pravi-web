@@ -48,8 +48,13 @@ async function kiemTrang(page: import("@playwright/test").Page, duong: string) {
   // Ảnh trong nội dung chính có nguồn thật.
   const anhKhongNguon = await page.locator("main img").evaluateAll((im) => im.filter((i) => !(i as HTMLImageElement).getAttribute("src") && !(i as HTMLImageElement).getAttribute("srcset")).length);
   expect(anhKhongNguon, duong).toBe(0);
-  // Luôn có đường liên hệ: điện thoại hoặc báo giá.
-  expect(await page.locator('a[href^="tel:"], a[href^="/bao-gia/"], a[href="#nhan-bao-gia"], form[action="/api/bao-gia"]').count(), duong).toBeGreaterThan(0);
+  // Luôn có đường liên hệ: Zalo (25/11, người dùng: bỏ nút "Nhận báo giá" và nút số điện thoại) hoặc form.
+  expect(await page.locator('a[href*="zalo.me/"], form[action="/api/bao-gia"]').count(), duong).toBeGreaterThan(0);
+  // Không còn nút "Nhận báo giá" và link gọi điện (trừ trang Liên hệ / Báo giá giữ số dạng chữ).
+  if (!/^\/(lien-he|bao-gia)\//.test(duong)) {
+    expect(await page.locator('a[href^="tel:"]:visible').count(), `${duong} còn link gọi`).toBe(0);
+    expect(await page.getByRole("link", { name: /Nhận báo giá/ }).count(), `${duong} còn nút báo giá`).toBe(0);
+  }
   // Không tràn ngang.
   const tran = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(tran, duong).toBeLessThanOrEqual(1);
