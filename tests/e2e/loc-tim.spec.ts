@@ -39,7 +39,13 @@ const KQ = 'section[aria-labelledby="kq-loc"]';
 const ex = expect.configure({ timeout: 20_000 });
 /** Chọn trong một ô; trên điện thoại các ô nằm trong tấm lọc → mở tấm trước. */
 async function chon(page: Page, id: string, giaTri: string) {
-  if (!(await page.locator(id).isVisible())) await page.getByRole("button", { name: /^Bộ lọc/ }).click();
+  // Điện thoại: trước khi trang chạy JavaScript các ô hiện thẳng (chế độ không JS); chạy xong thì ô gói vào tấm lọc đóng và
+  // nút "Bộ lọc" mới hiện. Chờ nút hiện (đã hydrate) rồi mới mở tấm — tránh chọn trúng lúc ô sắp bị gói lại (25/11).
+  if ((page.viewportSize()?.width ?? 1440) < 768) {
+    const nut = page.getByRole("button", { name: /^Bộ lọc/ });
+    await ex(nut).toBeVisible();
+    if (!(await page.locator(id).isVisible())) await nut.click();
+  }
   await page.locator(id).selectOption(giaTri);
 }
 /** Đóng tấm lọc (điện thoại) để bấm được chip phía sau. */
@@ -168,13 +174,14 @@ test.describe("bộ lọc: ô liên kết, chip, URL", () => {
     await chon(page, "#loc-loai", "cabin-led");
     await ex(page).toHaveURL(/nhom=cabin-led$/);
     await page.reload();
-    await expect(page.locator("#loc-loai")).toHaveValue("cabin-led");
+    await ex(page.locator("#loc-loai")).toHaveValue("cabin-led");
+    // Quay lại / Tiến tới: URL đổi ngay, ô chọn theo sau khi bản dựng của URL đó về (máy chậm có thể vài giây).
     await page.goBack();
     await ex(page).toHaveURL(/nhom=phu-kien-man-led$/);
-    await expect(page.locator("#loc-loai")).toHaveValue("");
+    await ex(page.locator("#loc-loai")).toHaveValue("");
     await page.goForward();
     await ex(page).toHaveURL(/nhom=cabin-led$/);
-    await expect(page.locator("#loc-loai")).toHaveValue("cabin-led");
+    await ex(page.locator("#loc-loai")).toHaveValue("cabin-led");
   });
 
   test("điện thoại: nút Bộ lọc mở tấm lọc, 'Xem N kết quả' đóng tấm", async ({ page }) => {
