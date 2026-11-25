@@ -81,12 +81,6 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
             <span>SKV Lighting</span>
           </Link>
           <p className={s.cau}>{GIOI_THIEU}</p>
-          <a href={soTel(lh.hotline)} className={s.hotline} aria-label={`Gọi hotline ${lh.hotline}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
-            </svg>
-            {lh.hotline}
-          </a>
           {lh.email ? (
             <a href={`mailto:${lh.email}`} className={s.email}>
               {lh.email}
@@ -96,10 +90,6 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
             <a href={linkZalo(lh.zalo)} target="_blank" rel="noopener">
               Zalo
             </a>
-            <span aria-hidden="true">·</span>
-            <Link href="/bao-gia/" prefetch={false} className={s.baoGia}>
-              Nhận báo giá
-            </Link>
           </p>
           {mxh.length ? (
             <ul className={s.mxh} aria-label="Mạng xã hội">
@@ -144,6 +134,8 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
         <p>
           <strong>{lh.congTy ?? "SKV Lighting"}</strong>
           {lh.mst ? <span> · Mã số thuế {lh.mst}</span> : null}
+          {/* 25/11 (người dùng): số điện thoại chỉ còn dạng chữ trong thông tin doanh nghiệp, không còn nút gọi. */}
+          {lh.hotline ? <span> · Điện thoại {lh.hotline}</span> : null}
         </p>
         {lh.truSo ? <p>Trụ sở: {lh.truSo}</p> : null}
         {lh.vanPhong ? <p>Văn phòng: {lh.vanPhong}</p> : null}

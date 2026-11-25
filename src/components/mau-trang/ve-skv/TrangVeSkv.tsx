@@ -103,10 +103,7 @@ export async function TrangVeSkv() {
         anh={ANH_DOI_NGU}
         chuThich="Tập thể SKV Lighting"
       >
-        <Link prefetch={false} className="btn btn-primary" href="/bao-gia/?nguon=ve-skv-lighting">
-          Nhận báo giá
-        </Link>
-        <Link prefetch={false} className="btn btn-secondary" href="/cong-trinh/">
+        <Link prefetch={false} className="btn btn-primary" href="/cong-trinh/">
           Xem dự án
         </Link>
       </MoDau>
@@ -187,12 +184,8 @@ export async function TrangVeSkv() {
 
       <KetThuc
         tieuDe="Cần tư vấn thiết bị hay thi công?"
-        van="Gửi nhu cầu, kỹ thuật SKV khảo sát và báo giá. Hoặc xem các công trình SKV đã làm."
-        chinh={{
-          nhan: "Nhận báo giá",
-          href: "/bao-gia/?nguon=ve-skv-lighting",
-        }}
-        phu={{ nhan: "Xem dự án", href: "/cong-trinh/" }}
+        van="Nhắn Zalo hoặc gửi email cho SKV, kỹ thuật SKV khảo sát và tư vấn. Hoặc xem các công trình SKV đã làm."
+        chinh={{ nhan: "Xem dự án", href: "/cong-trinh/" }}
       />
     </main>
   );

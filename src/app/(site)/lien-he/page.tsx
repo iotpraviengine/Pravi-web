@@ -20,8 +20,7 @@ export default async function LienHe() {
       {/* Người dùng 21/11: đầu trang căn giữa như các trang con khác; form và thông tin bên dưới vẫn hai cột. */}
       <h1 className="headline center">Liên hệ SKV Lighting</h1>
       <p className="lead center" style={{ marginTop: 12, maxWidth: 680, marginInline: "auto" }}>
-        Gọi hotline, nhắn Zalo hoặc gửi vài thông tin bên dưới. Kỹ thuật SKV gọi lại để hỏi thêm. Cần báo giá thiết bị hay công trình,
-        dùng trang <Link href="/bao-gia/">Nhận báo giá</Link>.
+        Gọi hotline, nhắn Zalo hoặc gửi vài thông tin bên dưới. Kỹ thuật SKV gọi lại để hỏi thêm.
       </p>
       <div className="grid grid-2" style={{ marginTop: 32, alignItems: "start" }}>
         <section aria-labelledby="gui-thong-tin">

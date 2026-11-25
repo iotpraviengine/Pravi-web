@@ -21,7 +21,6 @@ import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } 
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
-import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 import m from "./nhom.module.css";
 import { CotDanhMuc } from "./CotDanhMuc";
@@ -156,14 +155,6 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           <div className={m.dauChu}>
             <h1 className={`${s.tenSp} ${m.ten}`}>{n.ten}</h1>
             {gioiThieu ? <p className={`${laHang ? s.dongDanLon : s.moTaNhom} ${m.moTa}`}>{gioiThieu}</p> : null}
-            <div className={`${s.nhomCta} ${m.cta}`}>
-              <a className={s.spNutChinh} href={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`}>
-                Nhận báo giá <span aria-hidden="true">→</span>
-              </a>
-              <a className={s.spNutPhu} href={lh.tel}>
-                {lh.hotline}
-              </a>
-            </div>
           </div>
           {laHang ? (
             <div className={`${s.oLogo} theme-dark`}>
@@ -266,7 +257,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </div>
 
         {coCot ? (
-          <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} nguon={`nguon=${encodeURIComponent(n.slug)}`} lh={lh} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
+          <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} lh={lh} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
         ) : null}
       </div>
       {/* Thiết kế lại 23/11: danh sách sản phẩm lên trước; hướng dẫn chọn, cấu hình, sai lầm thường gặp gom sau danh sách,
@@ -357,7 +348,6 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
       <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${thuongDau(n.ten)}`} />
       {laHang && th ? <KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} /> : null}
       <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
-      <NutBaoGia nguon={n.slug} loiMoi={`Cần tư vấn cấu hình và báo giá ${n.ten}? Gửi nhu cầu, kỹ thuật SKV gọi lại.`} />
     </main>
   );
 }

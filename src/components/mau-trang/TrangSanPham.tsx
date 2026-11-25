@@ -18,7 +18,6 @@ import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
-import { NutBaoGia } from "./NutBaoGia";
 import { ThuVienAnh, type AnhTv } from "./ThuVienAnh";
 import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
@@ -312,20 +311,11 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
 
             <div className={s.spCta}>
-              {/* Sườn FR-018: nút báo giá mở /bao-gia/ điền sẵn model; Zalo ngay cạnh. */}
-              <a className={s.spNutChinh} href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>
-                Nhận báo giá <span aria-hidden="true">→</span>
-              </a>
-              <a className={s.spNutPhu} href={lh.zaloUrl}>
-                Zalo tư vấn
+              {/* 25/11 (người dùng): bỏ nút "Nhận báo giá" và số hotline; giữ Zalo tư vấn. */}
+              <a className={s.spNutChinh} href={lh.zaloUrl}>
+                Zalo tư vấn <span aria-hidden="true">→</span>
               </a>
             </div>
-            <p className={s.spHotline}>
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M5.6 9.3a11.7 11.7 0 0 0 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2.9.3 1.8.5 2.8.5.4 0 .8.3.8.8v2.7c0 .4-.4.8-.8.8A13.3 13.3 0 0 1 2.7 4.1c0-.4.4-.8.8-.8h2.7c.5 0 .8.4.8.8 0 1 .2 1.9.5 2.8.1.3 0 .6-.2.8z" />
-              </svg>
-              Hotline <a href={lh.tel}>{lh.hotline}</a>
-            </p>
           </div>
         </div>
       </div>
@@ -429,16 +419,16 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             {thongSoSkv.length ? (
               <p className={s.nguon} data-nguon="skv">
                 Thông số do SKV Lighting tổng hợp, chưa đối chiếu tài liệu hãng. Cần thông số chính xác cho dự án, hãy{" "}
-                <a href={`/bao-gia/?sp=${encodeURIComponent(sp.slug)}`}>gửi yêu cầu báo giá</a>.
+                <a href={lh.zaloUrl}>nhắn Zalo cho SKV</a>.
               </p>
             ) : null}
           </>
         ) : (
           // Rà /impeccable 21/11: trạng thái trống là một ô gọn có nút gọi, không còn dòng chữ 14 px giữa dải nền rộng.
           <div className={s.chuaCoTL}>
-            <p>{CHUA_CO_TAI_LIEU}. Gọi {lh.hotline} để nhận thông số chính hãng.</p>
-            <a className={s.spNutPhu} href={lh.tel}>
-              Gọi {lh.hotline}
+            <p>{CHUA_CO_TAI_LIEU}. Nhắn Zalo cho SKV để nhận thông số chính hãng.</p>
+            <a className={s.spNutPhu} href={lh.zaloUrl}>
+              Nhắn Zalo
             </a>
           </div>
         )}
@@ -550,7 +540,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         cay={cay}
         idMo={idMo}
         idDangXem={cay.theoId.has(idChinh) ? idChinh : null}
-        nguon={`sp=${encodeURIComponent(sp.slug)}`}
         lh={lh}
         giua={
           coHang && nhomHang ? (
@@ -577,7 +566,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         </section>
       ) : null}
 
-      <NutBaoGia nguon={sp.slug} sanPham loiMoi={`Cần tư vấn cấu hình hoặc báo giá ${sp.ten}? Gửi yêu cầu, kỹ thuật SKV gọi lại.`} />
     </main>
   );
 }

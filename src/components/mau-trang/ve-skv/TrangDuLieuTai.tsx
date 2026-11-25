@@ -201,14 +201,13 @@ export async function TrangDuLieuTai({
               </ul>
             </section>
           ))}
-          <OKetQuaRong tel={lh.tel} hotline={lh.hotline} loai="sản phẩm" />
+          <OKetQuaRong zaloUrl={lh.zaloUrl} loai="sản phẩm" />
         </div>
       </article>
       <KetThuc
         tieuDe="Cần tư vấn chọn thiết bị?"
-        van="Gửi nhu cầu cho SKV: kỹ thuật tư vấn cấu hình, gửi tài liệu và báo giá."
-        chinh={{ nhan: "Nhận báo giá", href: `/bao-gia/?nguon=${t.slug}` }}
-        phu={{ nhan: "Thư viện tài liệu PDF", href: "/tai-nguyen/#thu-vien" }}
+        van="Nhắn Zalo hoặc gửi email cho SKV: kỹ thuật tư vấn cấu hình và gửi tài liệu."
+        chinh={{ nhan: "Thư viện tài liệu PDF", href: "/tai-nguyen/#thu-vien" }}
       />
     </main>
   );

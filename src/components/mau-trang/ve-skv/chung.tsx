@@ -353,7 +353,8 @@ export function VanHoa({
 }
 
 /**
- * Lời mời cuối trang: tiêu đề, một câu, nút chính và nút phụ, hotline + email từ global lien-he (luôn có tel: trên trang).
+ * Lời mời cuối trang: tiêu đề, một câu, nút (tùy chọn), Zalo + email từ global lien-he. 25/11 (người dùng): không còn nút
+ * "Nhận báo giá" và số điện thoại ở khối kêu gọi.
  */
 export async function KetThuc({
   tieuDe,
@@ -363,7 +364,7 @@ export async function KetThuc({
 }: {
   tieuDe: string;
   van: string;
-  chinh: { nhan: string; href: string };
+  chinh?: { nhan: string; href: string };
   phu?: { nhan: string; href: string };
 }) {
   const lh = await docLienHe();
@@ -374,24 +375,22 @@ export async function KetThuc({
           {tieuDe}
         </h2>
         <p>{van}</p>
-        <div className={v.hanhDong}>
-          <a className="btn btn-primary" href={chinh.href}>
-            {chinh.nhan}
-          </a>
-          {phu ? (
-            <a className="btn btn-secondary" href={phu.href}>
-              {phu.nhan}
-            </a>
-          ) : null}
-        </div>
+        {chinh || phu ? (
+          <div className={v.hanhDong}>
+            {chinh ? (
+              <a className="btn btn-primary" href={chinh.href}>
+                {chinh.nhan}
+              </a>
+            ) : null}
+            {phu ? (
+              <a className="btn btn-secondary" href={phu.href}>
+                {phu.nhan}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       <dl className={v.ketLienHe}>
-        <div>
-          <dt>Hotline</dt>
-          <dd>
-            <a href={lh.tel}>{lh.hotline}</a>
-          </dd>
-        </div>
         <div>
           <dt>Zalo</dt>
           <dd>

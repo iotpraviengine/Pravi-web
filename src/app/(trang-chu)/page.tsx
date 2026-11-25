@@ -6,7 +6,7 @@ import { ChanTrang } from "@/components/ChanTrang";
 import { JsonLd } from "@/components/JsonLd";
 import { NutNoi } from "@/components/NutNoi";
 import { KhoiDongCanh } from "@/components/trang-chu/KhoiDongCanh";
-import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
+import { linkZalo, type LienHeDuLieu } from "@/globals/LienHe";
 import type { TrangChuDuLieu } from "@/globals/TrangChu";
 import { KHI_NAO_CAN, LOAI_CONG_TRINH } from "@/lib/kiemSoDienThoai";
 import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
@@ -56,7 +56,6 @@ export default async function TrangChu() {
     payload.find({ collection: "thuong-hieu", where: { hienTrangChu: { equals: true } }, sort: ["thuTu", "ten"], limit: 24, depth: 1, overrideAccess: false }),
     docDieuHuong(),
   ]);
-  const tel = soTel(lh.hotline);
   const zalo = linkZalo(lh.zalo);
   const doiTac = (hangR.docs as unknown as HangTC[])
     .map((h) => ({ ten: h.ten, logo: (h.logoNenToi && typeof h.logoNenToi === "object" ? h.logoNenToi.url : null) || LOGO_BAN_DUYET[h.slug] }))
@@ -104,9 +103,7 @@ export default async function TrangChu() {
   };
   const lkCT = lk(dichCT);
   const lkTin = lk(dichTin);
-  // Nút báo giá và gọi theo kiểu web mới (người dùng 23/11): "Nhận báo giá" mở trang /bao-gia/ như các trang con.
   const lkSp = lk("/san-pham/");
-  const lkBaoGia = lk("/bao-gia/") ?? "/bao-gia/";
 
   const dongCongTrinh = (ds: typeof congTrinh, nguoc = false) => (
     <ul className={`marq__row${nguoc ? " marq__row--rev" : ""}`}>
@@ -135,7 +132,7 @@ export default async function TrangChu() {
     <>
       <JsonLd nodes={[nutToChuc(lh), nutWebsite()]} />
       <a className="skip" href="#nhan-bao-gia">
-        Chuyển đến phần nhận báo giá
+        Chuyển đến phần liên hệ
       </a>
 
       <header className="nav">
@@ -150,12 +147,7 @@ export default async function TrangChu() {
             </a>
           ))}
         </nav>
-        {/* Người dùng 21/11: bỏ số điện thoại ở thanh trên (hotline vẫn ở khối liên hệ cuối trang). */}
-        <div className="nav__end">
-          <a className="btn btn--primary nav__cta" href={lkBaoGia}>
-            Nhận báo giá
-          </a>
-        </div>
+        {/* 25/11 (người dùng): bỏ nút "Nhận báo giá" và mọi nút số điện thoại trên toàn site. */}
       </header>
 
       <main id="main">
@@ -198,9 +190,6 @@ export default async function TrangChu() {
                       Xem sản phẩm
                     </a>
                   ) : null}
-                  <a className={`btn ${lkSp ? "btn--ghost" : "btn--primary"}`} href={lkBaoGia}>
-                    Nhận báo giá
-                  </a>
                 </div>
               </div>
             </div>
@@ -527,15 +516,12 @@ export default async function TrangChu() {
 
         <section className="flow flow--close" id="bao-gia">
           <div className="wrap panel close2">
-            <a className="ledwall rv" href={tel} aria-label={`Gọi hotline SKV ${lh.hotline}`} data-hotline={lh.hotline}>
+            <div className="ledwall rv" aria-hidden="true" data-dong1="SKV LIGHTING" data-dong2="LED · ĐÈN · HIỆU ỨNG">
               <div className="ledwall__in">
                 <img src="/trang-chu/hoi-truong-poster.webp" width={1920} height={1080} alt="" loading="lazy" />
                 <canvas className="ledwall__c" aria-hidden="true" />
               </div>
-              <span className="ledwall__goi" aria-hidden="true">
-                Bấm để gọi
-              </span>
-            </a>
+            </div>
             <div className="close2__side rv">
               <div className="close2__say">
                 <h2>{tc.tieuDeBaoGia || "Bắt đầu dự án của bạn."}</h2>
@@ -551,13 +537,7 @@ export default async function TrangChu() {
                   </ul>
                 ) : null}
                 <p className="close__links">
-                  <a className="btn btn--primary" href={lkBaoGia}>
-                    Nhận báo giá
-                  </a>
-                  <a className="btn btn--ghost" href={tel}>
-                    Gọi {lh.hotline}
-                  </a>
-                  <a className="btn btn--ghost" href={zalo}>
+                  <a className="btn btn--primary" href={zalo}>
                     Nhắn Zalo
                   </a>
                   <a className="close__mail" href={`mailto:${lh.email}`}>
@@ -610,7 +590,7 @@ export default async function TrangChu() {
                   </label>
                 </div>
                 <button className="btn btn--primary f--full" type="submit">
-                  Nhận báo giá
+                  Gửi yêu cầu tư vấn
                 </button>
                 <p className="quote__done" hidden role="status">
                   Đã nhận. Kỹ thuật SKV sẽ gọi lại cho bạn.
@@ -623,7 +603,7 @@ export default async function TrangChu() {
       </main>
 
       {/* Người dùng 22/11: Zalo nổi bên phải có hộp nhắn; chân trang gọn theo bố cục Apple, dùng chung với trang con. */}
-      <NutNoi className="float" tel={tel} hotline={lh.hotline} zalo={lh.zalo} zaloUrl={zalo} />
+      <NutNoi className="float" zalo={lh.zalo} zaloUrl={zalo} />
       <ChanTrang lh={lh} dh={dh} toi />
       <KhoiDongCanh />
     </>

@@ -325,9 +325,6 @@ export function MenuChinh({ muc, phu = [] }: { muc: MucHienThi[]; phu?: MucHienT
               )}
             </nav>
           ) : null}
-          <Link href="/bao-gia/" className={s.nutBaoGiaDiDong}>
-            Nhận báo giá
-          </Link>
         </div>
       </details>
       <MenuDong />

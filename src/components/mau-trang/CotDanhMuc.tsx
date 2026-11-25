@@ -13,7 +13,7 @@ import m from "./nhom.module.css";
  * (6 nhóm lớn có số sản phẩm; nhánh `idMo` mở ra nhóm con, mục `idDangXem` được đánh dấu), chỗ chèn ô riêng của trang
  * (`giua`: ô hãng), ô báo giá + gọi. Trên điện thoại cây ẩn (menu đầu trang đã đủ), các ô còn lại xuống dưới nội dung.
  */
-export async function CotDanhMuc({ cay, idMo, idDangXem, nguon, lh, giua }: { cay: CayNhom; idMo: number | null; idDangXem: number | null; nguon: string; lh: LienHeHienThi; giua?: ReactNode }) {
+export async function CotDanhMuc({ cay, idMo, idDangXem, lh, giua }: { cay: CayNhom; idMo: number | null; idDangXem: number | null; lh: LienHeHienThi; giua?: ReactNode }) {
   const payload = await layPayload();
   const cayDm = (
     await Promise.all(
@@ -60,17 +60,12 @@ export async function CotDanhMuc({ cay, idMo, idDangXem, nguon, lh, giua }: { ca
         </ul>
       </nav>
       {giua}
+      {/* 25/11 (người dùng): bỏ nút "Nhận báo giá" và nút gọi; còn lời mời nhắn Zalo. */}
       <div className={m.oBaoGia}>
         <p className={m.oBaoGiaTieuDe}>Cần tư vấn cấu hình?</p>
-        <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt; kỹ thuật SKV tư vấn cấu hình và báo giá.</p>
-        <a className={m.nutBaoGia} href={`/bao-gia/?${nguon}`}>
-          Nhận báo giá <span aria-hidden="true">→</span>
-        </a>
-        <a className={m.oBaoGiaTel} href={lh.tel}>
-          Gọi {lh.hotline}
-        </a>
-        <a className={m.oBaoGiaTel} href={lh.zaloUrl}>
-          Nhắn Zalo
+        <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt qua Zalo; kỹ thuật SKV tư vấn cấu hình.</p>
+        <a className={m.nutBaoGia} href={lh.zaloUrl}>
+          Nhắn Zalo <span aria-hidden="true">→</span>
         </a>
       </div>
     </aside>

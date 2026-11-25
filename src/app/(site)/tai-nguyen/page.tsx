@@ -254,15 +254,14 @@ export default async function TaiNguyen() {
               </ul>
             </section>
           ))}
-          <OKetQuaRong tel={lh.tel} hotline={lh.hotline} />
+          <OKetQuaRong zaloUrl={lh.zaloUrl} />
         </div>
       </section>
 
       <KetThuc
-        tieuDe="Cần tài liệu hay báo giá thiết bị?"
-        van="Gửi tên thiết bị cho SKV: kỹ thuật gửi tài liệu nếu có, tư vấn cấu hình và báo giá."
-        chinh={{ nhan: "Nhận báo giá", href: "/bao-gia/?nguon=tai-nguyen" }}
-        phu={{ nhan: "Xem hỏi đáp", href: "/faq/" }}
+        tieuDe="Cần tài liệu thiết bị?"
+        van="Nhắn Zalo tên thiết bị cho SKV: kỹ thuật gửi tài liệu nếu có và tư vấn cấu hình."
+        chinh={{ nhan: "Xem hỏi đáp", href: "/faq/" }}
       />
     </main>
   );

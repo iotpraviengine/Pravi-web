@@ -60,7 +60,7 @@ export function TrangViecLam() {
               <div>
                 <dt>Phòng nhân sự</dt>
                 <dd>
-                  <a href={lh.tel}>{lh.dienThoai}</a>
+                  {lh.dienThoai}
                 </dd>
               </div>
               <div>

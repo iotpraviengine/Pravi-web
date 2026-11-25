@@ -68,9 +68,8 @@ export async function TrangVideo() {
 
       <KetThuc
         tieuDe="Muốn xem thiết bị tận nơi?"
-        van="Gửi nhu cầu, SKV tư vấn thiết bị và báo giá. Hoặc xem ảnh các công trình SKV đã thi công."
-        chinh={{ nhan: "Nhận báo giá", href: "/bao-gia/?nguon=video" }}
-        phu={{ nhan: "Xem dự án", href: "/cong-trinh/" }}
+        van="Nhắn Zalo cho SKV để được tư vấn thiết bị, hoặc xem ảnh các công trình SKV đã thi công."
+        chinh={{ nhan: "Xem dự án", href: "/cong-trinh/" }}
       />
     </main>
   );

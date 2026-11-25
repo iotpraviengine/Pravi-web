@@ -48,7 +48,7 @@ export async function TrangHoiDap({ doc }: { doc: Record<string, unknown> }) {
     if (c.hoi.includes("báo giá"))
       return {
         ...c,
-        dap: `Gửi yêu cầu ở trang Nhận báo giá, gọi hotline ${lh.hotline}${lh.dienThoai ? ` hoặc ${lh.dienThoai}` : ""}, hoặc nhắn Zalo. Kỹ thuật SKV khảo sát nhu cầu rồi báo giá.`,
+        dap: "Nhắn Zalo, gửi email hoặc để lại thông tin ở trang Liên hệ. Kỹ thuật SKV khảo sát nhu cầu rồi báo giá.",
       };
     if (c.hoi.includes("Văn phòng"))
       return {
@@ -158,9 +158,8 @@ export async function TrangHoiDap({ doc }: { doc: Record<string, unknown> }) {
       </div>
       <KetThuc
         tieuDe="Còn câu hỏi khác?"
-        van="Gọi hotline hoặc nhắn Zalo cho SKV. Cần báo giá thì gửi yêu cầu kèm nhu cầu của bạn."
-        chinh={{ nhan: "Nhận báo giá", href: "/bao-gia/?nguon=faq" }}
-        phu={{ nhan: "Trang liên hệ", href: "/lien-he/" }}
+        van="Nhắn Zalo, gửi email hoặc để lại thông tin ở trang Liên hệ, kỹ thuật SKV trả lời bạn."
+        chinh={{ nhan: "Trang liên hệ", href: "/lien-he/" }}
       />
     </main>
   );

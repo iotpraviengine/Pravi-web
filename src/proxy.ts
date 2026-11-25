@@ -62,7 +62,7 @@ ul{padding-left:1.25rem}li{margin:.35rem 0}li a{display:inline-block;min-height:
 <h2>Nhóm sản phẩm</h2><ul>${GOI_Y_NHOM.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="/san-pham/">Tất cả sản phẩm</a></li></ul>`
     : ""
 }
-<p>Gọi <a href="tel:0968240789">0968 240 789</a> để được tư vấn, hoặc về <a href="/">trang chủ</a>.</p></main></body></html>`;
+<p>Xem <a href="/san-pham/">sản phẩm</a>, <a href="/lien-he/">liên hệ SKV</a> hoặc về <a href="/">trang chủ</a>.</p></main></body></html>`;
 
 function trangLoi(status: 404 | 410 | 503) {
   const html =

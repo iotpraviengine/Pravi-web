@@ -10,7 +10,6 @@ import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
 import { KhoiChungToiLaAi } from "./KhoiChungToiLaAi";
 import { KhoiHoiDap } from "./KhoiHoiDap";
-import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 
 /**
@@ -63,7 +62,6 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
         {/* Fable F-05: trang tổng /dich-vu/ đã liệt kê dịch vụ 3 lần → không thêm khối; trang dịch vụ con dùng bản gọn. */}
         {laDichVu && href !== "/dich-vu/" ? <KhoiChungToiLaAi trangHienTai={href} gon /> : null}
         <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
-        {laDichVu ? <NutBaoGia nguon={t.slug} loiMoi={`Cần ${t.tieuDe.toLocaleLowerCase("vi")}? Gửi nhu cầu, kỹ thuật SKV khảo sát và báo giá.`} /> : null}
       </article>
     </main>
   );

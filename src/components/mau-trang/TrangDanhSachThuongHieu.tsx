@@ -9,7 +9,6 @@ import { demSanPham, docCayNhom } from "@/lib/cayNhom";
 
 import { layPayload } from "./chung";
 import { duongDanTrangHang } from "./KhoiLienQuan";
-import { NutBaoGia } from "./NutBaoGia";
 import s from "./mau-trang.module.css";
 import { laHangMucThuongHieu } from "@/lib/hangChinhThuc";
 
@@ -88,7 +87,6 @@ export async function TrangDanhSachThuongHieu() {
         </section>
       ) : null}
 
-      <NutBaoGia nguon="thuong-hieu" loiMoi="Chưa biết chọn hãng nào cho công trình? Gửi nhu cầu, kỹ thuật SKV tư vấn cấu hình và báo giá." />
     </main>
   );
 }

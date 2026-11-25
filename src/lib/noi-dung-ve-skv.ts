@@ -288,7 +288,7 @@ export const HOI_DAP_TINH: { nhom: string; id: string; cau: CauHoiTinh[] }[] = [
       {
         hoi: "Làm sao để nhận báo giá?",
         dap: "", // ghép hotline, Zalo lúc dựng trang
-        lienKet: [{ nhan: "Gửi yêu cầu báo giá", href: "/bao-gia/" }],
+        lienKet: [{ nhan: "Trang liên hệ", href: "/lien-he/" }],
       },
       { hoi: "Văn phòng SKV ở đâu?", dap: "" /* ghép địa chỉ từ global lien-he */, lienKet: [{ nhan: "Trang liên hệ", href: "/lien-he/" }] },
     ],

@@ -438,7 +438,7 @@ export function khoiDongCanh() {
   var tSnow = $('.tile--snow'), snowImg = $('.snow__machine'), snow = new Particles($('.tile__media--snow'), $('.snow__flakes'), 'snow');
   var tBub = $('.tile--bubble'), bubbleImg = $('.bubble__machine'), bub = new Particles($('.tile__media--bubble'), $('.bubbles'), 'bubble');
 
-  /* ---------- màn LED hotline ở cuối trang ---------- */
+  /* ---------- màn LED ở cuối trang (25/11, người dùng: bỏ số điện thoại — chữ lấy từ data-dong1 / data-dong2) ---------- */
   var ledC = $('.ledwall__c');
   function drawLed() {
     var r = ledC.getBoundingClientRect(); if (!r.width) return;
@@ -448,9 +448,11 @@ export function khoiDongCanh() {
     x.fillStyle = '#000'; x.fillRect(0, 0, cols, rows); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
     var fam = '"Familjen Grotesk", Arial, sans-serif';
     function fit(txt, wt, hMax) { var sz = Math.round(hMax); x.font = wt + ' ' + sz + 'px ' + fam; while (sz > 6 && x.measureText(txt).width > cols * 0.88) { sz--; x.font = wt + ' ' + sz + 'px ' + fam; } }
-    fit('HOTLINE SKV', 600, rows * 0.13); x.fillText('HOTLINE SKV', cols / 2, rows * 0.3);
-    var soHotline = (ledC.closest('.ledwall') && ledC.closest('.ledwall').getAttribute('data-hotline')) || '0968 240 789';   // từ global LienHe (Codex P4-13)
-    fit(soHotline, 700, rows * 0.3); x.fillText(soHotline, cols / 2, rows * 0.58);
+    var tuong = ledC.closest('.ledwall');
+    var dong1 = (tuong && tuong.getAttribute('data-dong1')) || 'SKV LIGHTING';
+    var dong2 = (tuong && tuong.getAttribute('data-dong2')) || 'LED · ĐÈN · HIỆU ỨNG';
+    fit(dong1, 600, rows * 0.13); x.fillText(dong1, cols / 2, rows * 0.3);
+    fit(dong2, 700, rows * 0.22); x.fillText(dong2, cols / 2, rows * 0.58);
     x.fillStyle = '#d23a1f'; x.fillRect(cols * 0.42, rows * 0.8, cols * 0.16, Math.max(1, rows * 0.03));
     var px = x.getImageData(0, 0, cols, rows).data, c = ledC.getContext('2d');
     c.fillStyle = '#06070a'; c.fillRect(0, 0, ledC.width, ledC.height);

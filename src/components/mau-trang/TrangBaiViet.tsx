@@ -184,9 +184,6 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
               ))}
             </p>
           ) : null}
-          <p className={s.baiCta}>
-            Cần tư vấn cấu hình cho dự án? <a href={`/bao-gia/?nguon=${encodeURIComponent(b.slug)}`}>Nhận báo giá →</a>
-          </p>
         </div>
         {mucLuc.length > 1 ? (
           <aside className={s.baiMucLuc} aria-label="Trên trang">

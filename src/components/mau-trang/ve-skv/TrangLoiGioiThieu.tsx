@@ -100,11 +100,7 @@ export async function TrangLoiGioiThieu() {
       <KetThuc
         tieuDe="Liên hệ tư vấn"
         van="Liên hệ để được tư vấn miễn phí về sản phẩm cũng như dịch vụ của SKV, hoặc xem các công trình SKV đã thi công."
-        chinh={{
-          nhan: "Nhận báo giá",
-          href: "/bao-gia/?nguon=ve-skv-lighting/loi-gioi-thieu",
-        }}
-        phu={{ nhan: "Xem dự án", href: "/cong-trinh/" }}
+        chinh={{ nhan: "Xem dự án", href: "/cong-trinh/" }}
       />
     </main>
   );

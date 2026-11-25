@@ -127,9 +127,6 @@ export function TrangTuyenDung() {
             <a className="btn btn-primary" href={`mailto:${td.lienHe.email}`}>
               Gửi CV qua email
             </a>
-            <a className="btn btn-secondary" href={td.lienHe.tel}>
-              Gọi phòng nhân sự
-            </a>
           </div>
         </div>
         <dl className={v.ketLienHe}>
@@ -142,7 +139,7 @@ export function TrangTuyenDung() {
           <div>
             <dt>Phòng nhân sự</dt>
             <dd>
-              <a href={td.lienHe.tel}>{td.lienHe.dienThoai}</a>
+              {td.lienHe.dienThoai}
             </dd>
           </div>
         </dl>

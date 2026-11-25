@@ -58,7 +58,6 @@ export default async function SoDoTrang() {
     { ten: "Tin tức", href: "/tin-tuc/" },
     { ten: "Tài nguyên", href: "/tai-nguyen/" },
     { ten: "Liên hệ", href: "/lien-he/" },
-    { ten: "Nhận báo giá", href: "/bao-gia/" },
   ];
   const khac = trangKhac.filter((t) => t.href !== "/thuong-hieu/");
   const phan = [

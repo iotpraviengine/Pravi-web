@@ -58,9 +58,8 @@ export async function TrangTaiVe() {
 
       <KetThuc
         tieuDe="Không thấy dữ liệu bạn cần?"
-        van="Gọi hoặc nhắn Zalo cho SKV, ghi tên và mã thiết bị; kỹ thuật SKV gửi tài liệu nếu có."
-        chinh={{ nhan: "Nhận báo giá", href: "/bao-gia/?nguon=download-3" }}
-        phu={{ nhan: "Hỏi đáp", href: "/faq/" }}
+        van="Nhắn Zalo cho SKV, ghi tên và mã thiết bị; kỹ thuật SKV gửi tài liệu nếu có."
+        chinh={{ nhan: "Hỏi đáp", href: "/faq/" }}
       />
     </main>
   );

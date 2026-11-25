@@ -213,14 +213,6 @@ export default async function SanPhamPage({ searchParams }: Props) {
         })}
       </ul>
 
-      <section className={k.cuoi} aria-label="Nhận báo giá">
-        <p>
-          <strong>Chưa chắc chọn thiết bị nào?</strong> Gửi nhu cầu, SKV tư vấn cấu hình và báo giá.
-        </p>
-        <Link className="btn btn-primary" href="/bao-gia/?nguon=san-pham">
-          Nhận báo giá
-        </Link>
-      </section>
     </main>
   );
 }

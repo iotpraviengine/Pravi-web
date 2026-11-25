@@ -30,7 +30,6 @@ export async function TrangDoiNgu() {
           nhan: "Xem vị trí đang tuyển",
           href: "/ve-skv-lighting/tuyen-dung/",
         }}
-        phu={{ nhan: "Nhận báo giá", href: "/bao-gia/?nguon=doi-ngu-nhan-su" }}
       />
     </main>
   );

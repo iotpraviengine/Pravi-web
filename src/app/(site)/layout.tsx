@@ -67,15 +67,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <a href={lh.zaloUrl} className={`${s.nutDau} ${s.zaloDau}`}>
               Zalo
             </a>
-            <Link href="/bao-gia/" className={`${s.nutDau} ${s.nutChinh}`}>
-              Nhận báo giá
-            </Link>
           </nav>
           <MenuChinh muc={dh.muc} phu={dh.mucChan} />
         </header>
         <div id="noi-dung">{children}</div>
         <ChanTrang lh={lh} dh={dh} />
-        <NutNoi tel={lh.tel} hotline={lh.hotline} zalo={lh.zalo} zaloUrl={lh.zaloUrl} />
+        <NutNoi zalo={lh.zalo} zaloUrl={lh.zaloUrl} />
       </body>
     </html>
   );
