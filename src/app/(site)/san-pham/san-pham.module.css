@@ -1,6 +1,6 @@
-/* /san-pham/ — thiết kế lại 25/11 theo trang sản phẩm Nam Long AV (người dùng: gọn gàng, đẹp hơn bản lưới so le 23/11).
-   Hàng chuyển nhanh 6 nhóm → mỗi nhóm một khối nền nhạt: đầu khối (tên nhóm, số sản phẩm, Xem tất cả) + lưới ô nhóm con
-   trắng (ảnh sản phẩm hiện trọn, tên, số sản phẩm). Cam đỏ SKV chỉ ở chỗ bấm. Token màu, cỡ chữ từ globals.css. */
+/* /san-pham/ — bản 25/11 (chiều) theo /san-pham của Nam Long AV: đầu trang chỉ tiêu đề, dải logo thương hiệu chạy ngang
+   ngay dưới, rồi 6 khu vực nhóm thiết bị. Mỗi khu vực: tiêu đề + số + "Xem tất cả" cùng hàng; các ô nhóm con ảnh lớn 4:3,
+   tên 19–20 px, số sản phẩm nhỏ. Không khung trang trí; vạch mảnh ngăn khu vực. Token màu, cỡ chữ từ globals.css. */
 
 .khoi {
   padding: 24px 0 48px;
@@ -10,76 +10,15 @@
   font-size: var(--step-lead);
   font-weight: 600;
 }
-
-/* Hàng chuyển nhanh tới từng nhóm (ảnh nhỏ + tên), cuộn ngang trên điện thoại. */
-.nhay {
-  min-width: 0;
-  margin: clamp(24px, 3vw, 36px) 0 0;
-  /* Hàng cuộn ngang trên điện thoại không được nới rộng khung bộ lọc (khung là ô lưới, cỡ theo nội dung). */
-  contain: inline-size;
-}
-.nhay ul {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.nhayLk {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 100%;
-  padding: 8px 8px 12px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-alt);
-  color: var(--text);
-  font-weight: 600;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-.nhayLk:hover {
-  background: var(--control-hover, var(--bg-alt));
-  color: var(--accent);
-}
-.nhayLk:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.nhayAnh {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--bg);
-}
-.nhayAnh img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.nhayAnhVat {
-  background: #fff;
-}
-.nhayAnhVat img {
-  object-fit: contain;
-  padding: 6px;
-}
-.nhayTen {
-  padding: 0 4px;
-  font-size: 0.9375rem;
-  text-wrap: balance;
+.tieuDeTrang {
+  margin-bottom: clamp(20px, 2.4vw, 28px);
 }
 
-/* Khối nhóm */
+/* Khu vực nhóm */
 .danhMuc {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: row dense;
-  gap: clamp(20px, 2.4vw, 28px);
-  margin: clamp(28px, 3.4vw, 44px) 0 0;
+  gap: clamp(40px, 4.4vw, 64px);
+  margin: clamp(36px, 4vw, 56px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -87,10 +26,6 @@
   display: none;
 }
 .khoiNhom {
-  grid-column: 1 / -1;
-  padding: clamp(18px, 2.4vw, 28px);
-  border-radius: var(--radius-xl);
-  background: var(--bg-alt);
   scroll-margin-top: 96px;
 }
 .dauKhoi {
@@ -98,14 +33,16 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 14px;
-  margin-bottom: clamp(14px, 1.8vw, 20px);
+  margin-bottom: clamp(16px, 2vw, 22px);
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line);
 }
 .tenNhom {
   margin: 0;
-  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 .tenNhom a {
@@ -153,130 +90,97 @@
   transform: translateX(3px);
 }
 
-/* Khối hẹp (≤ 3 nhóm con): 4/12 cột, ba ô một hàng, tên nhóm nhỏ hơn; "Xem tất cả" xuống dòng dưới tên khi chật. */
-@media (min-width: 1024px) {
-  .khoiHep {
-    grid-column: span 4;
-  }
-  .khoiHep .luoiO {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .khoiHep .tenNhom {
-    flex-basis: 100%;
-    font-size: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
-  }
-  .khoiHep .o {
-    padding: 10px 8px 12px;
-  }
-  .khoiHep .oTen {
-    font-size: 0.875rem;
-  }
-}
-
-/* Ô nhóm con: nền trắng, ảnh sản phẩm hiện trọn, tên đậm, số sản phẩm nhạt. */
+/* Ô nhóm con: ảnh lớn chiếm phần lớn ô (4:3), tên dưới ảnh, số nhỏ. 3 ô (nhóm có 3 nhóm con) hoặc 4 ô một hàng trên máy tính. */
 .luoiO {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 32px) clamp(14px, 1.6vw, 24px);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.luoiO[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .o {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  height: 100%;
-  padding: 12px 12px 14px;
-  border-radius: var(--radius-lg);
-  background: var(--bg);
   color: var(--text);
   text-decoration: none;
-  transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
-}
-.o:hover {
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.28);
-}
-.o:hover .oTen {
-  color: var(--accent);
 }
 .o:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.o:active {
-  transform: scale(0.985);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
 }
 .oAnh {
-  display: grid;
-  place-items: center;
+  display: block;
   aspect-ratio: 4 / 3;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: #fff;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
 }
 .oAnh img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+/* Ảnh vật (máy chụp nền trắng) và ảnh sản phẩm thay thế: hiện trọn trên nền trắng, viền rất nhạt. */
+.oAnhVat {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.oAnhVat img {
   object-fit: contain;
-  padding: 6px;
-  mix-blend-mode: multiply;
+  padding: 8px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .o:hover .oAnh img {
+    transform: scale(1.035);
+  }
+}
+.o:hover .oTen {
+  color: var(--accent);
 }
 .oChu {
-  padding: 12px;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
   color: var(--text-2);
   font-weight: 600;
   text-align: center;
 }
 .oTen {
-  font-size: 0.9375rem;
+  font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
   font-weight: 600;
   line-height: 1.3;
-  text-align: center;
   text-wrap: balance;
   transition: color var(--dur-fast) var(--ease);
 }
 .oSo {
   color: var(--text-2);
   font-size: var(--step-small);
-  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1023px) {
-  .nhay ul {
+  .luoiO,
+  .luoiO[data-n="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 680px) {
-  .nhay ul {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(-1 * var(--gutter, 16px));
-    padding-inline: var(--gutter, 16px);
-    scrollbar-width: none;
-  }
-  .nhay li {
-    flex: 0 0 136px;
-    scroll-snap-align: start;
-  }
-  .luoiO {
+  .luoiO,
+  .luoiO[data-n="3"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 20px 12px;
   }
-  .khoiNhom {
-    margin-inline: calc(-1 * var(--gutter, 16px) + 8px);
-    border-radius: var(--radius-lg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .o,
-  .o:active {
-    transition: none;
-    transform: none;
+  .oAnh {
+    margin-bottom: 8px;
   }
 }
 
@@ -287,7 +191,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
-  margin: clamp(48px, 5vw, 72px) 0 32px;
+  margin: clamp(56px, 6vw, 88px) 0 32px;
   padding: clamp(20px, 3vw, 32px);
   border-radius: var(--radius-xl);
   background: var(--bg-alt);

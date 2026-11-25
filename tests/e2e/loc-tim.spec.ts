@@ -62,12 +62,14 @@ test.describe("bộ lọc /san-pham/", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });
 
-  test("chưa chọn nhóm: thẻ nhóm là chính, bộ lọc chỉ có Nhóm thiết bị và Hãng", async ({ page }) => {
+  test("trang tổng (25/11): dải thương hiệu + nhóm thiết bị, không có bộ lọc; đường dẫn lọc vẫn có bộ lọc Nhóm và Hãng", async ({ page }) => {
     await page.goto("/san-pham/");
     await expect(page.getByRole("list", { name: "Nhóm sản phẩm" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Thương hiệu SKV cung cấp" })).toBeVisible();
+    await expect(page.locator("#loc-nhom")).toHaveCount(0);
+    await page.goto("/san-pham/?nhom=den-san-khau");
     await expect(page.locator("#loc-nhom")).toBeVisible();
     await expect(page.locator("#loc-hang")).toBeVisible();
-    for (const id of ["#loc-loai", "#loc-moiTruong", "#loc-buoc"]) await expect(page.locator(id)).toHaveCount(0);
   });
 
   test("số đếm của lựa chọn = số kết quả khi chọn nó; hãng: mọi thẻ đúng hãng", async ({ page }) => {
@@ -98,11 +100,10 @@ test.describe("bộ lọc /san-pham/", () => {
   });
 
   test("hãng chính đứng đầu ô Hãng và đầu kết quả (sếp 21/11)", async ({ page }) => {
-    await page.goto("/san-pham/");
+    // Trang tổng không còn bộ lọc (25/11): kiểm thứ tự hãng ở nhóm có cả NovaStar và PixelHue.
+    await page.goto("/san-pham/?nhom=bo-xu-ly-hinh-anh-va-dieu-khien");
     const hang = (await luaChon(page, "#loc-hang")).map((o) => o.giaTri);
     expect(hang.slice(0, 2)).toEqual(["novastar", "pixelhue"]);
-    expect(hang.indexOf("boe-mled") === -1 ? hang.indexOf("boe") : hang.indexOf("boe-mled")).toBe(2);
-    await page.goto("/san-pham/?nhom=bo-xu-ly-hinh-anh-va-dieu-khien");
     await expect(page.locator(`${KQ} a p`).first()).toHaveText(/novastar/i);
   });
 
@@ -130,7 +131,7 @@ test.describe("bộ lọc /san-pham/", () => {
 
 test.describe("bộ lọc: ô liên kết, chip, URL", () => {
   test("chọn nhóm: kết quả hiện ngay kèm số, URL đổi; chip bỏ từng điều kiện; Xóa bộ lọc về trang tổng", async ({ page }) => {
-    await page.goto("/san-pham/");
+    await page.goto("/san-pham/?nhom=den-san-khau");
     await chon(page, "#loc-nhom", "man-hinh-led");
     await ex(page).toHaveURL(/\/san-pham\/\?nhom=man-hinh-led$/);
     await ex(trangThai(page)).toContainText("sản phẩm phù hợp");
@@ -161,7 +162,7 @@ test.describe("bộ lọc: ô liên kết, chip, URL", () => {
   });
 
   test("tải lại, Quay lại, Tiến tới giữ đúng trạng thái lọc", async ({ page }) => {
-    await page.goto("/san-pham/");
+    await page.goto("/san-pham/?nhom=den-san-khau");
     await chon(page, "#loc-nhom", "phu-kien-man-led");
     await ex(page).toHaveURL(/nhom=phu-kien-man-led$/);
     await chon(page, "#loc-loai", "cabin-led");

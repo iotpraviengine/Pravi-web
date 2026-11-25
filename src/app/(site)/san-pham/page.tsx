@@ -12,7 +12,8 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { absolute, siteUrl } from "@/lib/site";
-import { ANH_NHOM } from "@/lib/anhNhom";
+import { ANH_NHOM_CON } from "@/lib/anhNhom";
+import { DaiLogoChay } from "@/components/mau-trang/DaiLogoChay";
 import { chuCau } from "@/lib/chuCau";
 
 import k from "./san-pham.module.css";
@@ -109,15 +110,14 @@ export default async function SanPhamPage({ searchParams }: Props) {
             <li aria-current="page">Sản phẩm</li>
           </ol>
         </nav>
-        <h1 className={s.tenSp}>Sản phẩm</h1>
-        <p className={s.moTaNhom}>
-          Thiết bị SKV Lighting cung cấp, chia theo loại thiết bị. Tìm theo hãng ở mục <Link href="/thuong-hieu/">Thương hiệu</Link>, theo không gian sử dụng ở mục{" "}
-          <Link href="/giai-phap/">Giải pháp</Link>.
-        </p>
+        <h1 className={`${s.tenSp} ${k.tieuDeTrang}`}>{dangLoc ? "Lọc sản phẩm" : "Sản phẩm"}</h1>
       </div>
 
-      <BoLocSanPham goc="/san-pham/" t={t} truong={bl.truong} chip={bl.chip} soKq={kq.length} boDi={bl.boDi} phu={soTrangLoc > 1 ? `trang ${t.trang}/${soTrangLoc}` : undefined}>
+      {/* 25/11 (người dùng): trang tổng dành chỗ cho dải thương hiệu và các nhóm thiết bị; bộ lọc chuyên sâu ở trang nhóm.
+          Đường dẫn lọc cũ (/san-pham/?nhom=…) vẫn chạy: khi đang lọc mới hiện bộ lọc và kết quả. */}
+      {!dangLoc ? <DaiLogoChay /> : null}
       {dangLoc ? (
+      <BoLocSanPham goc="/san-pham/" t={t} truong={bl.truong} chip={bl.chip} soKq={kq.length} boDi={bl.boDi} phu={soTrangLoc > 1 ? `trang ${t.trang}/${soTrangLoc}` : undefined}>
         <section className={s.khoi} aria-labelledby="kq-loc">
           <h2 id="kq-loc" className={k.tieuDe}>
             Kết quả lọc
@@ -161,38 +161,17 @@ export default async function SanPhamPage({ searchParams }: Props) {
             </nav>
           ) : null}
         </section>
+      </BoLocSanPham>
       ) : null}
 
-      {/* Thiết kế lại 25/11 theo trang sản phẩm Nam Long AV (người dùng: gọn, đẹp hơn): hàng chuyển nhanh tới từng nhóm, rồi mỗi
-          nhóm một khối — tên nhóm + số sản phẩm + "Xem tất cả", bên dưới lưới ô nhóm con (ảnh sản phẩm, tên, số sản phẩm). */}
-      {!dangLoc && nhomLon.length > 1 ? (
-        <nav className={k.nhay} aria-label="Chuyển tới nhóm">
-          <ul>
-            {nhomLon.map((n) => {
-              const a = ANH_NHOM[n.slug];
-              return (
-                <li key={n.id}>
-                  <a href={`#nhom-${n.slug}`} className={k.nhayLk}>
-                    <span className={`${k.nhayAnh} ${a?.kieu === "vat" ? k.nhayAnhVat : ""}`} aria-hidden="true">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
-                      {a ? <img src={a.src} width={a.w} height={a.h} alt="" loading="eager" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
-                    </span>
-                    <span className={k.nhayTen}>{n.ten}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      ) : null}
-
+      {/* 25/11 (người dùng, theo /san-pham Nam Long AV): mỗi nhóm một khu vực — tiêu đề + số sản phẩm + "Xem tất cả" cùng hàng,
+          bên dưới các ô nhóm con ảnh lớn (ảnh thật trong dự án; thiếu thì ảnh sản phẩm đầu tiên), tên rõ, số sản phẩm nhỏ. */}
       <ul className={k.danhMuc} aria-label="Nhóm sản phẩm" hidden={dangLoc}>
         {nhomLon.map((n) => {
           const id = `nhom-${n.slug}`;
           const o = n.hub.length ? n.hub : [{ id: n.id, ten: n.ten, slug: n.slug, so: n.so, anh: null as string | null }];
           return (
-            // Nhóm ít nhóm con (≤ 3) xếp ba khối một hàng trên máy tính, không để nửa khối trống.
-            <li key={n.id} id={id} className={`${k.khoiNhom} ${o.length <= 3 ? k.khoiHep : ""}`}>
+            <li key={n.id} id={id} className={k.khoiNhom}>
               <div className={k.dauKhoi}>
                 <h2 id={`${id}-ten`} className={k.tenNhom}>
                   <a href={duongDanChuan(n.slug)}>{n.ten}</a>
@@ -205,27 +184,34 @@ export default async function SanPhamPage({ searchParams }: Props) {
                   </svg>
                 </a>
               </div>
-              <ul className={k.luoiO} aria-label={`Nhóm nhỏ của ${n.ten}`}>
-                {o.map((c) => (
-                  <li key={c.id}>
-                    <a href={duongDanChuan(c.slug)} className={k.o}>
-                      <span className={k.oAnh} aria-hidden="true">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh sản phẩm từ thư viện */}
-                        {c.anh ? <img src={c.anh} alt="" loading="lazy" decoding="async" /> : <span className={k.oChu}>{chuCau(c.ten)}</span>}
-                      </span>
-                      <span className={k.oTen}>{chuCau(c.ten)}</span>
-                      <span className={k.oSo} data-so>
-                        {dinhDangSo(c.so)} sản phẩm
-                      </span>
-                    </a>
-                  </li>
-                ))}
+              <ul className={k.luoiO} data-n={o.length <= 3 ? 3 : 4} aria-label={`Nhóm nhỏ của ${n.ten}`}>
+                {o.map((c) => {
+                  const a = ANH_NHOM_CON[c.slug];
+                  const src = a?.src ?? c.anh;
+                  return (
+                    <li key={c.id}>
+                      <a href={duongDanChuan(c.slug)} className={k.o}>
+                        <span className={`${k.oAnh} ${!a || a.kieu === "vat" ? k.oAnhVat : ""}`} aria-hidden="true">
+                          {src ? (
+                            // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ hoặc thư viện
+                            <img src={src} alt="" width={a?.w} height={a?.h} loading="lazy" decoding="async" style={a?.viTri ? { objectPosition: a.viTri } : undefined} />
+                          ) : (
+                            <span className={k.oChu}>{chuCau(c.ten)}</span>
+                          )}
+                        </span>
+                        <span className={k.oTen}>{chuCau(c.ten)}</span>
+                        <span className={k.oSo} data-so>
+                          {dinhDangSo(c.so)} sản phẩm
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           );
         })}
       </ul>
-      </BoLocSanPham>
 
       <section className={k.cuoi} aria-label="Nhận báo giá">
         <p>
