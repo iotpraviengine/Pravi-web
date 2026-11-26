@@ -143,9 +143,12 @@ Bảng màu trung tính kiểu showroom, một màu nhấn đỏ dùng tiết ki
 - **Headline** (600, 28–44 px, 1.08, -0.025em): tiêu đề phần (H2). Điện thoại 24 px.
 - **Title** (600, 18 px, 1.35): tên công trình, tên bài, tên nhóm thiết bị. Điện thoại 14–15 px trong lưới dày.
 - **Body** (400, 17 px, 1.55): văn thân, tối đa 52–65 ký tự mỗi dòng. Điện thoại 15–16 px cho mô tả phần.
+- **Body đọc** (400, 19 px từ 640 px, 20 px từ 1024 px): riêng thân bài viết (trang để đọc lâu), cột đọc 640 px, khoảng 77 ký tự mỗi dòng. Điện thoại giữ 17 px. Người dùng chốt 26/11.
 - **Label** (400, 13–14 px): ngày, số lượng, chú thích. Không nhỏ hơn 13 px.
 
 ### Named Rules
+**The Reading Column Rule.** Trang bài viết: tiêu đề, chữ, ảnh, bảng, khối lưu ý, FAQ cùng một cột đọc 640 px, thẳng mép trái và phải; mục lục 224 px bên phải, khung căn giữa màn hình. Ảnh không kéo giãn quá cỡ gốc.
+
 **The Balanced Head Rule.** Tiêu đề dùng `text-wrap: balance`, đoạn văn dùng `text-wrap: pretty`; không chữ in hoa toàn bộ, không giãn chữ cho tiêu đề.
 
 ## Layout

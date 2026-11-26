@@ -14,7 +14,7 @@
       "display": { "displayName": "Display", "purpose": "Chỉ H1 đầu trang." },
       "headline": { "displayName": "Headline", "purpose": "Tiêu đề phần (H2)." },
       "title": { "displayName": "Title", "purpose": "Tên công trình, bài, nhóm thiết bị." },
-      "body": { "displayName": "Body", "purpose": "Văn thân." },
+      "body": { "displayName": "Body", "purpose": "Văn thân (17 px). Thân bài viết trên máy tính 19–20 px, cột đọc 640 px (chốt 26/11)." },
       "label": { "displayName": "Label", "purpose": "Ngày, số lượng, chú thích; không dưới 13 px." }
     },
     "shadows": [
