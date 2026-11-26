@@ -9,7 +9,7 @@ xác nhận trong ngày chuyển. Ghi nhật ký từng bước vào `vps-skv/KH
 |---|---|
 | Mọi URL cũ trong sitemap WordPress mở được trên moi (200 hoặc 301 → 200) | Đạt: 1.457/1.457 |
 | Sản phẩm, bài viết khớp | Sản phẩm 537/537; bài 862/865 (3 bài mới, sẽ vào ở lần nhập cuối) |
-| Email báo giá gửi được (SMTP + email nhận) | Đã cấu hình 26/11, gửi thử: xem nhật ký |
+| Email báo giá gửi được (SMTP + email nhận sales@skv.lighting, giống form WordPress) | Đã cấu hình 26/11, 2 email thử gửi thành công; chờ người giữ hộp sales@ xác nhận đã nhận |
 | Google Tag Manager `GTM-NW53C6BK` chỉ bật ở site chính | Đã có trong code (d1b3c18) |
 | Sao lưu hằng đêm web mới lên Drive + diễn tập khôi phục | Cron 02:40, chạy thử + khôi phục khớp số bản ghi 26/11 |
 | `/feed/` không 404 | Chuyển hướng về /tin-tuc/ (migration 20261126_120000) |
@@ -42,7 +42,7 @@ Dự kiến 60–90 phút. Báo nhân viên **ngừng sửa bài trên cả hai 
    snippet `skv_gd2` nếu chưa có). `caddy validate` rồi `caddy reload`.
 7. **Xóa cache Cloudflare** (Purge Everything) cho skv.lighting.
 8. **Kiểm sau chuyển trên tên miền chính, qua Cloudflare** (T096): trang chủ, 5 sản phẩm, 5 bài, /lien-he/, /bao-gia/ (gửi một
-   yêu cầu thử, email về info@), sitemap (không hreflang en/zh), robots chặn `/admin`, không trang nào noindex, GTM có trong
+   yêu cầu thử, email về sales@), sitemap (không hreflang en/zh), robots chặn `/admin`, không trang nào noindex, GTM có trong
    mã trang và Tag Assistant thấy lượt xem; quét toàn bộ URL cũ. Ghi `docs/ket-qua-sau-chuyen.md`.
 9. **Search Console**: gửi lại sitemap mới; theo dõi hằng tuần 8 tuần (T097), báo người dùng khi lượt nhấp tuần nào < 80 % mốc.
 10. **WordPress giữ chỉ đọc vài tuần** (container vẫn chạy nhưng không nhận tên miền), sau đó mới tắt.
