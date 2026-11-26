@@ -544,23 +544,31 @@ a:hover .oAnh img {
   }
 
   /* Người dùng 26/11: điện thoại phải thấy nhiều thông tin mà ít cuộn (trang 6.069 px → gọn lại). */
-  /* Đầu trang: video 16:9 thành dải trên cùng, chữ nằm dưới trên nền tối — video ngang không bị cắt/phóng 2 lần. */
+  /* Đầu trang: video 16:9 là một khung ảnh trong lề trang (bo góc như ô ảnh bên dưới), chữ nằm dưới trên nền sáng của
+     trang — không còn mảng nền tối chắn ngang (người dùng 26/11). Video ngang không bị cắt/phóng. */
   .hero {
     min-height: 0;
     display: block;
+    background: transparent;
+    color: var(--text);
   }
   .nen {
     position: relative;
     inset: auto;
+    display: block;
+    width: calc(100% - 2 * var(--gutter));
     height: auto;
+    margin: 12px var(--gutter) 0;
     aspect-ratio: 16 / 9;
     object-position: 50% 50%;
+    border-radius: 8px;
+    background: var(--toi);
   }
   .hero::after {
     display: none;
   }
   .heroKhung {
-    padding: 20px var(--gutter) 28px;
+    padding: 20px var(--gutter) 0;
   }
   .heroH1 {
     font-size: 1.75rem;
@@ -569,13 +577,26 @@ a:hover .oAnh img {
   .heroDan {
     margin-top: 8px;
     font-size: 15px;
+    color: var(--text-2);
   }
-  .hanh {
+  .hero .hanh {
     margin-top: 16px;
   }
+  .hero .nutSang {
+    min-height: 48px;
+    background: var(--text);
+    color: #fff;
+  }
+  .hero .nutSang:hover {
+    background: var(--accent);
+  }
+  .hero .lkTrang {
+    color: var(--accent);
+  }
+  /* Nút dừng nằm trong góc phải trên của khung video, không đè chữ. */
   .nutDung {
-    top: 12px;
-    right: 12px;
+    top: 22px;
+    right: calc(var(--gutter) + 10px);
     bottom: auto;
     width: 44px;
     height: 44px;
