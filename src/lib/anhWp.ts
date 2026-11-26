@@ -102,3 +102,39 @@ export function anhDapUng(url: string): Promise<AnhDapUng> {
   }
   return p;
 }
+
+/**
+ * Nhận ảnh "banner" cam của SKV (nền cam, chữ quảng cáo) để đưa ảnh chụp sạch lên đầu thư viện (critique 26/11, P2).
+ * Thu ảnh về 64×64, đếm tỷ lệ điểm cam bão hòa (đỏ > 200, xanh lá 60–150, lam < 80): banner ≥ 9%, ảnh chụp ≈ 0%.
+ * Không đọc được tệp thì coi là không phải banner. Nhớ kết quả trong bộ nhớ tiến trình.
+ */
+const banner = new Map<string, Promise<boolean>>();
+export function laBannerCam(url: string): Promise<boolean> {
+  let p = banner.get(url);
+  if (p) return p;
+  p = (async () => {
+    const m = /^\/wp-content\/uploads\/(.+\.(?:jpe?g|png|webp))$/i.exec(url.split(/[?#]/)[0]);
+    if (!m) return false;
+    let rel: string;
+    try {
+      rel = decodeURIComponent(m[1]);
+    } catch {
+      return false;
+    }
+    const file = path.join(/*turbopackIgnore: true*/ GOC(), rel);
+    if (!file.startsWith(GOC()) || !existsSync(file)) return false;
+    try {
+      const { data, info } = await sharp(file).resize(64, 64, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      let cam = 0;
+      for (let i = 0; i < data.length; i += info.channels) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        if (r > 200 && g > 60 && g < 150 && b < 80) cam++;
+      }
+      return cam / (info.width * info.height) >= 0.05;
+    } catch {
+      return false;
+    }
+  })();
+  banner.set(url, p);
+  return p;
+}

@@ -75,6 +75,10 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         .docs[0] as unknown as (Parameters<typeof phanPhoiHien>[0] & { id: number; ten: string; slug: string; gioiThieu?: string | null; logoNenToi?: unknown; hoiDap?: CauHoi[] | null; hoSoPhanPhoi?: { donViCap?: string | null; phamVi?: string | null; hieuLucDen?: string | null; anhGiay?: { url?: string | null; alt?: string | null }[] | null } | null }) | undefined)
     : undefined;
   const coGiay = th ? phanPhoiHien(th) : false;
+  // Người dùng 26/11: hãng có vai trò "nhà phân phối chính thức" thì hiện mục phân phối, không cần giấy đã xác minh;
+  // chi tiết giấy (đơn vị cấp, hiệu lực, ảnh) vẫn chỉ hiện khi có giấy đã xác minh.
+  const thX = th as { vaiTro?: string | null; huyHieu?: string | null } | undefined;
+  const coPhanPhoiHang = coGiay || thX?.vaiTro === "nha-phan-phoi-chinh-thuc";
   const con = conDem.filter((c) => c.so > 0);
   // Khối liên kết theo sườn (21/11): mọi sản phẩm công khai của nhóm (id + hãng) để tìm hãng, bài, dự án liên quan.
   const spGon = await sanPhamGon(payload, dieuKienSanPham(cay, n.id));
@@ -317,18 +321,20 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </MoRong>
         </div>
       ) : null}
-      {coGiay ? (
+      {coPhanPhoiHang ? (
         <section className={s.phanPhoi} aria-labelledby="phan-phoi">
           <div>
             <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
-              Phân phối chính hãng {th!.ten}
+              {thX?.huyHieu?.trim() || "Phân phối chính hãng"} {th!.ten}
             </h2>
+            {coGiay ? (
             <p style={{ margin: "8px 0 0" }}>
               {[th!.hoSoPhanPhoi?.donViCap && `Cấp bởi ${th!.hoSoPhanPhoi.donViCap}`, th!.hoSoPhanPhoi?.phamVi, th!.hoSoPhanPhoi?.hieuLucDen && `hiệu lực đến ${ngayVN(th!.hoSoPhanPhoi.hieuLucDen)}`]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
-            {th!.hoSoPhanPhoi?.anhGiay?.length ? (
+            ) : null}
+            {coGiay && th!.hoSoPhanPhoi?.anhGiay?.length ? (
               <div className={s.giayHang}>
                 {th!.hoSoPhanPhoi.anhGiay
                   .filter((a) => a?.url)

@@ -34,7 +34,7 @@ export function ThuVienAnh({ anh, ten }: { anh: AnhTv[]; ten: string }) {
         <img
           src={a.src}
           srcSet={a.srcSet}
-          sizes="(min-width: 1024px) 560px, calc(100vw - 32px)"
+          sizes="(min-width: 1024px) 720px, calc(100vw - 32px)"
           width={a.width}
           height={a.height}
           alt={ten}
