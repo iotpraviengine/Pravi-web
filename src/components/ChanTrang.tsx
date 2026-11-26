@@ -48,13 +48,20 @@ function Nhom({ ten, href, ds, id }: { ten: string; href?: string | null; ds: (L
   if (!co.length) return null;
   return (
     <details className={s.nhom} open data-chan-nhom>
+      {/* Tiêu đề nhóm chỉ là chữ: liên kết nằm trong <summary> là phần tử bấm lồng nhau (axe nested-interactive) và trên
+          điện thoại chạm vào tên sẽ chuyển trang thay vì mở nhóm. Liên kết trang nhóm thành mục đầu của danh sách (26/11). */}
       <summary className={s.tieuDe} id={id}>
-        {href ? <a href={href}>{ten}</a> : ten}
+        {ten}
         <svg className={s.mui} viewBox="0 0 12 12" aria-hidden="true">
           <path d="M2.5 4.5 6 8l3.5-3.5" />
         </svg>
       </summary>
       <ul aria-labelledby={id}>
+        {href ? (
+          <li>
+            <a href={href}>Tất cả {ten.toLocaleLowerCase("vi")}</a>
+          </li>
+        ) : null}
         {co.map((x) => (
           <li key={x.href}>
             <a href={x.href}>{x.nhan}</a>

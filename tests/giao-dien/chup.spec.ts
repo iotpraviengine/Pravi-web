@@ -24,18 +24,13 @@ const TRANG: { ten: string; url: string }[] = [
 ];
 
 /**
- * Lỗi axe đã biết (tìm ra ở lần chạy đầu 26/11), chưa sửa: vẫn ghi vào báo cáo nhưng không làm hỏng lần chạy, để bộ chụp
+ * Lỗi axe đã biết, chưa sửa: vẫn ghi vào báo cáo nhưng không làm hỏng lần chạy, để bộ chụp
  * chỉ báo đỏ khi có lỗi MỚI. Sửa xong lỗi nào thì xoá dòng đó.
  */
-const LOI_DA_BIET: { id: string; noi: string; ghiChu: string }[] = [
-  { id: "nested-interactive", noi: "#chan-san-pham", ghiChu: "Chân trang: liên kết 'Sản phẩm' nằm trong nút gập nhóm" },
-  { id: "target-size", noi: "#chan-san-pham", ghiChu: "Chân trang: liên kết 'Sản phẩm' trong nút gập cao 22,5 px" },
-  { id: "color-contrast", noi: "lkDo", ghiChu: "Trang chủ: liên kết đỏ #d23a1f trên nền #f5f5f7 = 4,41:1 (cần 4,5)" },
-  { id: "color-contrast", noi: "eyebrow", ghiChu: "Bài viết: nhãn đỏ #d23a1f trên nền #f5f5f7 = 4,41:1" },
-];
-/** Trang đã biết có nhãn chữ 11–12 px (bài viết: "Tin tức", "Trên trang", "Bài trước/sau", "Đọc thêm"), chưa sửa. */
-const CHU_NHO_DA_BIET = new Set(["bai-viet"]);
-const daBiet =(id: string, target: string) => LOI_DA_BIET.some((l) => l.id === id && target.includes(l.noi));
+const LOI_DA_BIET: { id: string; noi: string; ghiChu: string }[] = [];
+/** Trang được miễn kiểm chữ < 13 px (ghi lý do). Rỗng: 4 lỗi tìm ra 26/11 đã sửa. */
+const CHU_NHO_DA_BIET = new Set<string>([]);
+const daBiet = (id: string, target: string) => LOI_DA_BIET.some((l) => l.id === id && target.includes(l.noi));
 
 const laDienThoai =(page: Page) => (page.viewportSize()?.width ?? 1440) < 640;
 
