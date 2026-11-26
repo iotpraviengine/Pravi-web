@@ -542,9 +542,180 @@ a:hover .oAnh img {
   .pp ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Người dùng 26/11: điện thoại phải thấy nhiều thông tin mà ít cuộn (trang 6.069 px → gọn lại). */
+  /* Đầu trang: video 16:9 thành dải trên cùng, chữ nằm dưới trên nền tối — video ngang không bị cắt/phóng 2 lần. */
+  .hero {
+    min-height: 0;
+    display: block;
+  }
+  .nen {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-position: 50% 50%;
+  }
+  .hero::after {
+    display: none;
+  }
+  .heroKhung {
+    padding: 20px var(--gutter) 28px;
+  }
+  .heroH1 {
+    font-size: 1.75rem;
+    text-shadow: none;
+  }
+  .heroDan {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .hanh {
+    margin-top: 16px;
+  }
+  .nutDung {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Khoảng cách và tiêu đề phần */
+  .phan {
+    padding-top: 44px;
+  }
+  .phanDau {
+    padding-top: 32px;
+  }
+  .dauPhan {
+    margin-bottom: 16px;
+    gap: 4px 16px;
+  }
+  .dauPhan h2,
+  .pp h2,
+  .ket h2 {
+    font-size: 1.5rem;
+  }
+  .dauPhan p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  /* Không gian: hơn hai ô mỗi màn */
+  .kg {
+    grid-auto-columns: 42%;
+    gap: 10px;
+  }
+  .nhan {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+  }
+  .nhan b {
+    font-size: 16px;
+  }
+  .nhan span {
+    font-size: 13px;
+  }
+
+  /* Công trình: ảnh nhỏ hơn */
+  .ctBa {
+    gap: 12px;
+  }
+  .theCt {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .theCt .oAnh {
+    aspect-ratio: 3 / 2;
+  }
+  .theCt b {
+    font-size: 15px;
+  }
+  .theCt > span > span {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+
+  /* Thiết bị: 3 cột */
+  .tb {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+  .tb b {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .tb a > span:last-child {
+    font-size: 13px;
+  }
+
+  /* Phân phối: khung gọn, logo 3 cột, logo không tràn ô */
+  .pp {
+    gap: 20px;
+    padding: 24px 20px;
+  }
+  .pp p {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .pp .ppLk {
+    margin-top: 8px;
+  }
+  .pp ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pp li {
+    height: 44px;
+  }
+  .pp img,
+  .pp li.chinh img {
+    max-height: 26px;
+    max-width: 100%;
+  }
+
+  /* Kiến thức: ảnh nhỏ hơn */
+  .tin {
+    gap: 14px;
+  }
+  .tin a {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 2px 12px;
+  }
+  .tin b {
+    font-size: 15px;
+  }
+  .tin time {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+
+  /* Kết: bỏ ảnh trang trí, giữ lời mời và nút */
+  .ket {
+    margin-top: 48px;
+  }
+  .ketKhung {
+    padding-block: 36px 40px;
+    gap: 0;
+  }
+  .ketKhung > .oAnh {
+    display: none;
+  }
+  .ket p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .ket .hanh {
+    margin-top: 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nut:active {
+    transform: none;
+  }
   a:hover .oAnh img,
   .lk:hover::after {
     transform: none;

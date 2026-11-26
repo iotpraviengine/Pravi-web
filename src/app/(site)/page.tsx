@@ -201,7 +201,7 @@ export default async function TrangChu() {
             <h1 id="tc-h1" className={s.heroH1}>
               Màn hình LED, lắp đặt trọn gói
             </h1>
-            <p className={s.heroDan}>Phân phối chính hãng NovaStar, độc quyền BOE. Thi công cho hội trường, phòng họp, sân khấu.</p>
+            <p className={s.heroDan}>Phân phối chính hãng NovaStar, BOE. Thi công cho hội trường, phòng họp, sân khấu.</p>
             <div className={s.hanh}>
               {congTrinh.length ? (
                 <a className={`${s.nut} ${s.nutSang}`} href="#cong-trinh">
@@ -321,7 +321,7 @@ export default async function TrangChu() {
             <div className={s.pp}>
               <div>
                 <h2 id="tc-pp">Phân phối chính hãng, hỗ trợ kỹ thuật tận nơi</h2>
-                <p>SKV là nhà phân phối chính hãng NovaStar và độc quyền BOE. Thiết bị có nguồn gốc rõ, cấu hình do kỹ thuật SKV tính và lắp đặt.</p>
+                <p>SKV là nhà phân phối chính hãng NovaStar và BOE. Thiết bị có nguồn gốc rõ, cấu hình do kỹ thuật SKV tính và lắp đặt.</p>
                 {lkThuongHieu ? (
                   <p className={s.ppLk}>
                     <a className={`${s.lk} ${s.lkDo}`} href={lkThuongHieu}>
