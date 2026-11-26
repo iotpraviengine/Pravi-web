@@ -37,6 +37,7 @@ import * as migration_20261123_160000_tin_tuc_vao_tai_nguyen from './20261123_16
 import * as migration_20261125_100000_lien_ket_hong_va_hang from './20261125_100000_lien_ket_hong_va_hang';
 import * as migration_20261125_120000_hang_module_boe from './20261125_120000_hang_module_boe';
 import * as migration_20261126_120000_feed_ve_tin_tuc from './20261126_120000_feed_ve_tin_tuc';
+import * as migration_20261126_130000_email_nhan_bao_gia from './20261126_130000_email_nhan_bao_gia';
 
 export const migrations = [
   {
@@ -233,5 +234,10 @@ export const migrations = [
     up: migration_20261126_120000_feed_ve_tin_tuc.up,
     down: migration_20261126_120000_feed_ve_tin_tuc.down,
     name: '20261126_120000_feed_ve_tin_tuc',
+  },
+  {
+    up: migration_20261126_130000_email_nhan_bao_gia.up,
+    down: migration_20261126_130000_email_nhan_bao_gia.down,
+    name: '20261126_130000_email_nhan_bao_gia',
   },
 ];
