@@ -176,7 +176,6 @@ export default async function SanPhamPage({ searchParams }: Props) {
                 <h2 id={`${id}-ten`} className={k.tenNhom}>
                   <a href={duongDanChuan(n.slug)}>{n.ten}</a>
                 </h2>
-                <p className={k.dem}>{dinhDangSo(n.so)} sản phẩm</p>
                 <a className={k.xemHet} href={duongDanChuan(n.slug)} aria-describedby={`${id}-ten`}>
                   Xem tất cả
                   <svg viewBox="0 0 16 16" aria-hidden="true">
