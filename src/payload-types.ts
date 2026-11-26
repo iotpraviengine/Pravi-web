@@ -208,6 +208,17 @@ export interface SanPham {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Tối đa 6 ô ngắn, chỉ tóm điều có trong tài liệu hãng; chọn tài liệu nguồn cho từng ô. Trống thì trang ẩn mục.
+   */
+  diemNoiBat?:
+    | {
+        tieuDe: string;
+        moTa?: string | null;
+        nguonTaiLieu: number | TaiLieu;
+        id?: string | null;
+      }[]
+    | null;
   boLoc?: {
     trongNhaNgoaiTroi?: ('trong-nha' | 'ngoai-troi' | 'ca-hai') | null;
     buocDiemAnh?: number | null;
@@ -1181,6 +1192,14 @@ export interface SanPhamSelect<T extends boolean = true> {
         trangThai?: T;
         id?: T;
       };
+  diemNoiBat?:
+    | T
+    | {
+        tieuDe?: T;
+        moTa?: T;
+        nguonTaiLieu?: T;
+        id?: T;
+      };
   boLoc?:
     | T
     | {
@@ -1823,7 +1842,7 @@ export interface TrangChu {
       }[]
     | null;
   /**
-   * Ảnh + tên công trình chạy ngang. Khi có trang công trình (Phase 5) thì gắn đường dẫn.
+   * Trang chủ hiện tối đa 6 mục, theo thứ tự. Mỗi mục cần đường dẫn tới bài dự án hoặc trang công trình đang xuất bản; tên và loại không gian lấy từ bản ghi Công trình (ô Tên ở đây chỉ để nhận biết). Không mục nào khớp thì trang chủ dùng 6 công trình mặc định.
    */
   congTrinh?:
     | {

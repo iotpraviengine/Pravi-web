@@ -8,7 +8,7 @@ import { useEffect } from "react";
  *  - [data-sp-dau]: đặt --p (0 → 1) theo độ cuộn qua đầu trang, CSS dùng cho các lớp trôi.
  *  - [data-sp-thanh]: thêm data-ro khi đầu trang khuất (hiện ảnh nhỏ + tên), gạch chân mục đang đọc.
  *  - [data-hien]: hiện dần một lần khi cuộn tới.
- *  - [data-loc-ts]: lọc dòng bảng thông số theo chữ gõ.
+ *  - [data-loc-ts]: lọc dòng bảng thông số theo chữ gõ (ẩn cả nhóm [data-nhom-ts] không còn dòng nào).
  */
 export function CuonSp() {
   useEffect(() => {
@@ -102,6 +102,8 @@ export function CuonSp() {
             if (ok) con++;
           });
           (t as HTMLElement).hidden = con === 0;
+          const n_ = t.closest<HTMLElement>("[data-nhom-ts]");
+          if (n_) n_.hidden = con === 0;
           n += con;
         });
         if (dem) dem.textContent = q ? (n ? `${n} dòng khớp` : "Không có dòng nào khớp") : "";

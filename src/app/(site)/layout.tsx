@@ -34,9 +34,9 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
  * - Nút nổi góc phải (Zalo mở hộp nhắn, Gọi) trên mọi kích thước màn hình, vùng chạm ≥ 48 px.
  * - Liên hệ đọc từ global LienHe (có bộ nhớ đệm, làm mới khi sửa).
  * - Menu chính (FR-017) đọc từ global Điều hướng; chân trang (ChanTrang) xếp các mục cấp 1 thành 5 cột có tiêu đề.
- * Trang chủ dùng root layout riêng (bản duyệt "từng cảnh").
+ * Trang chủ (bản thử 2, 26/11) cũng nằm trong khung này: src/app/(site)/page.tsx.
  */
-// Người dùng 21/11: trang con nền sáng ("để nền sáng đi cho dễ chỉnh"); trang chủ giữ nền tối đã duyệt.
+// Người dùng 21/11: trang con nền sáng ("để nền sáng đi cho dễ chỉnh"); từ 26/11 trang chủ cũng nền sáng.
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [lh, dh] = await Promise.all([docLienHe(), docDieuHuong()]);
   // Người dùng 22/11: chân trang gọn theo bố cục Apple, dùng chung với trang chủ (ChanTrang); Zalo thành nút nổi có hộp nhắn.

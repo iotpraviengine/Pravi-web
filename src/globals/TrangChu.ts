@@ -9,6 +9,16 @@ import { lamMoi, tag } from "../lib/revalidate";
  * trang, các ô "Chờ sếp điền" (gọi lại sau, bảo hành, hậu mãi). Mặc định lấy đúng chữ của bản duyệt "từng cảnh" (v17,
  * `Thiết kế web SKV\scrollcraft\builds\skv-trang-chu\canh-rieng.html`). Ảnh/video của bản duyệt nằm ở public/trang-chu.
  */
+/** 6 công trình của bản thử trang chủ đã duyệt (26/11): ảnh cắt tay ở public/trang-chu/cong-trinh, đường dẫn là bài dự án thật. */
+export const CONG_TRINH_MAC_DINH: { ten: string; anh: string; url: string }[] = [
+  { ten: "Sea Stars Hạ Long", anh: "/trang-chu/cong-trinh/sea-stars.webp", url: "/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/" },
+  { ten: "Học viện Quốc phòng", anh: "/trang-chu/cong-trinh/hvqp.webp", url: "/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/" },
+  { ten: "Bộ Y tế", anh: "/trang-chu/cong-trinh/bo-y-te.webp", url: "/lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi/" },
+  { ten: "TT Văn hóa tỉnh Ninh Bình", anh: "/trang-chu/cong-trinh/ninh-binh.webp", url: "/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/" },
+  { ten: "Bến xe Mỹ Đình", anh: "/trang-chu/cong-trinh/my-dinh.webp", url: "/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/" },
+  { ten: "Nhà thi đấu huyện Thanh Trì", anh: "/trang-chu/cong-trinh/thanh-tri.webp", url: "/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/" },
+];
+
 const lienKet = [
   { name: "nhan", label: "Chữ liên kết", type: "text" as const, required: true },
   { name: "url", label: "Đường dẫn (vd /man-hinh-led/)", type: "text" as const, required: true },
@@ -98,25 +108,13 @@ export const TrangChu: GlobalConfig = {
     {
       name: "congTrinh",
       labels: { singular: "Công trình", plural: "Công trình" },
-      label: "Băng ảnh công trình",
+      label: "Công trình trên trang chủ",
       type: "array",
-      admin: { description: "Ảnh + tên công trình chạy ngang. Khi có trang công trình (Phase 5) thì gắn đường dẫn." },
-      defaultValue: [
-        "TT Văn hóa tỉnh Ninh Bình",
-        "Bộ Y tế",
-        "Trường quay Bình Minh",
-        "Học viện Quốc phòng",
-        "Khách sạn Sea Stars Hạ Long",
-        "Bến xe Mỹ Đình",
-        "TT Văn hóa tỉnh Điện Biên",
-        "TT Văn hóa huyện Việt Yên",
-        "BIDV Quang Minh",
-        "Nhà hàng Phương Đông",
-        "Trường THCS Phượng Cách",
-        "Học viện Chính sách và Phát triển",
-        "Trung tâm Tổ chức sự kiện TP Vinh",
-        "Nhà thi đấu huyện Thanh Trì",
-      ].map((ten, i) => ({ ten, anh: `/trang-chu/ct/${i}.webp` })),
+      admin: {
+        description:
+          "Trang chủ hiện tối đa 6 mục, theo thứ tự. Mỗi mục cần đường dẫn tới bài dự án hoặc trang công trình đang xuất bản; tên và loại không gian lấy từ bản ghi Công trình (ô Tên ở đây chỉ để nhận biết). Không mục nào khớp thì trang chủ dùng 6 công trình mặc định.",
+      },
+      defaultValue: CONG_TRINH_MAC_DINH,
       fields: [
         { name: "ten", label: "Tên công trình", type: "text", required: true },
         { name: "anh", label: "Ảnh (đường dẫn)", type: "text", required: true },

@@ -152,6 +152,22 @@ export const SanPham: CollectionConfig = {
         },
       ],
     },
+    // Mẫu trang chi tiết 26/11 (bản H2 đã duyệt): mục "Đặc điểm nổi bật" — vài ô ngắn tóm từ tài liệu hãng. Không có trường
+    // nào khác giữ nội dung này, nên trống thì trang ẩn mục. Mỗi ô bắt buộc có nguồn; trang chỉ hiện ô có nguồn còn hợp lệ
+    // (cùng quy tắc với bảng thông số: tài liệu của đúng hãng, loại datasheet/catalog/hướng dẫn, truy nguyên được).
+    {
+      name: "diemNoiBat",
+      label: "Đặc điểm nổi bật",
+      labels: { singular: "Đặc điểm", plural: "Đặc điểm" },
+      type: "array",
+      maxRows: 6,
+      admin: { description: "Tối đa 6 ô ngắn, chỉ tóm điều có trong tài liệu hãng; chọn tài liệu nguồn cho từng ô. Trống thì trang ẩn mục." },
+      fields: [
+        { name: "tieuDe", label: "Tiêu đề ngắn", type: "text", required: true, maxLength: 60 },
+        { name: "moTa", label: "Mô tả (một, hai câu)", type: "textarea", maxLength: 260 },
+        { name: "nguonTaiLieu", label: "Nguồn: tài liệu hãng", type: "relationship", relationTo: "tai-lieu", required: true },
+      ],
+    },
     {
       name: "boLoc",
       label: "Giá trị lọc (tự suy từ thông số đã đối chiếu)",

@@ -75,7 +75,8 @@ test.describe("tắt JavaScript", () => {
 
 test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về SKV, chốt 21/11), trỏ tới trang thật và trả 200", async ({ page, request }) => {
   await page.goto("/");
-  const href = await page.locator(".nav__links a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  // Trang chủ mới (26/11) dùng đầu trang chung của site.
+  const href = await page.locator('header nav[class*="ngang"] a[class*="_muc"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   // Người dùng 23/11: Tin tức là mục con của Tài nguyên. 25/11: Thương hiệu gộp vào bảng Sản phẩm, không đứng riêng.
   expect(href).toEqual(["/san-pham/", "/giai-phap/", "/cong-trinh/", "/tai-nguyen/", "/ve-skv-lighting/"]);
   for (const h of href) expect((await request.get(h, { maxRedirects: 0 })).status(), h).toBe(200);
@@ -198,9 +199,10 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
     const the = page.locator("li", { has: page.locator("h2", { hasText: "Bộ xử lý hình ảnh & điều khiển" }) });
     const so = (s: string) => Number(s.replace(/\D/g, ""));
     // Số sản phẩm của nhóm ở đầu khối (thẻ p); số của từng ô nhóm con mang data-so (bố cục 25/11).
-    const lon = so((await the.locator("p", { hasText: /^[\d.]+ sản phẩm$/ }).first().textContent())!);
-    const hub = await the.locator("ul a [data-so]").allInnerTexts();
-    expect(hub.reduce((a, b) => a + so(b), 0)).toBe(lon);
+    // 26/11 người dùng bỏ số lượng cạnh tiêu đề nhóm ở /san-pham/: chỉ còn kiểm nhóm có mặt và có ô nhóm con.
+    await expect(the.first()).toBeVisible();
+    expect(await the.locator("ul a").count()).toBeGreaterThan(0);
+    void so;
   });
 
   test("S-05, S-06: bảng xổ nằm trong màn hình; Tab ra khỏi bảng thì bảng đóng", async ({ page }, ti) => {

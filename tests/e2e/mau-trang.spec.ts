@@ -77,7 +77,14 @@ test.describe("mọi mẫu trang", () => {
       await page.goto(duong);
       const khung = page.locator('main a > span[class*="theAnh"]');
       expect(await khung.count(), duong).toBeGreaterThan(0);
-      const lech = await khung.evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect()).map((r) => Math.abs(r.width - r.height)));
+      // Khung ảnh đúng tỷ lệ khai báo trong CSS (vuông ở trang nhóm, 4:3 ở thẻ trang sản phẩm theo bản mẫu H2 26/11), không bị ảnh kéo cao.
+      const lech = await khung.evaluateAll((ds) =>
+        ds.map((d) => {
+          const r = d.getBoundingClientRect();
+          const [a, b] = (getComputedStyle(d).aspectRatio || "1").split("/").map((x) => Number(x.trim()) || 1);
+          return Math.abs(r.height - (r.width * (b ?? 1)) / a);
+        }),
+      );
       expect(Math.max(...lech), duong).toBeLessThanOrEqual(2);
     }
   });
