@@ -52,7 +52,7 @@ const KHONG_GIAN: { loai: string; ten: string; anh: string; dich: string[] }[] =
 /** Ảnh ô nhóm thiết bị của bản thử (ảnh công trình / sân khấu SKV có sẵn trong public). */
 const ANH_NHOM: Record<string, string> = {
   "man-hinh-led": "/trang-chu/hoi-truong-poster.webp",
-  "bo-xu-ly-hinh-anh-va-dieu-khien": "/images/mau/h2/ban-lam-viec.webp",
+  "bo-xu-ly-hinh-anh-va-dieu-khien": "/trang-chu/bo-xu-ly-h2.webp", // NovaStar H2 tại văn phòng SKV (ảnh bản mẫu, chép vào public 26/11)
   "phu-kien-man-led": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/3.webp",
   "den-san-khau": "/images/home/stage-light.webp",
   "thiet-bi-hieu-ung-san-khau": "/images/home/effects.webp",
