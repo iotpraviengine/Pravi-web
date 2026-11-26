@@ -219,6 +219,17 @@ export interface SanPham {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Chọn 4–6 thông số quyết định việc chọn máy này; giá trị chép đúng từ tài liệu hãng chọn làm nguồn. Trống thì trang tự chọn từ bảng thông số đã đối chiếu.
+   */
+  thongSoNoiBat?:
+    | {
+        ten: string;
+        giaTri: string;
+        nguonTaiLieu: number | TaiLieu;
+        id?: string | null;
+      }[]
+    | null;
   boLoc?: {
     trongNhaNgoaiTroi?: ('trong-nha' | 'ngoai-troi' | 'ca-hai') | null;
     buocDiemAnh?: number | null;
@@ -1197,6 +1208,14 @@ export interface SanPhamSelect<T extends boolean = true> {
     | {
         tieuDe?: T;
         moTa?: T;
+        nguonTaiLieu?: T;
+        id?: T;
+      };
+  thongSoNoiBat?:
+    | T
+    | {
+        ten?: T;
+        giaTri?: T;
         nguonTaiLieu?: T;
         id?: T;
       };

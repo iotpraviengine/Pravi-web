@@ -177,3 +177,29 @@
     right: 6px;
   }
 }
+
+/* Màn hẹp (≤860px, người dùng 26/11): một ảnh chính thấp (tối đa 60vw), bỏ dải ảnh nhỏ, góc ảnh ghi số ảnh. */
+.soAnh {
+  display: none;
+}
+@media (max-width: 860px) {
+  .chinh {
+    max-height: 60vw;
+  }
+  .tv[data-js] .day {
+    display: none;
+  }
+  .tv[data-js] .soAnh {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+}

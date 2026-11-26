@@ -14,7 +14,7 @@ const DAC_DIEM: [string, string][] = [
 ];
 
 export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  const sp = (await payload.find({ collection: "san-pham", where: { and: [{ slug: { equals: "novastar-h2" } }, { _status: { equals: "published" } }] }, limit: 1, depth: 0, req, overrideAccess: true })).docs[0] as
+  const sp = (await payload.find({ collection: "san-pham", where: { and: [{ slug: { equals: "novastar-h2" } }, { _status: { equals: "published" } }] }, limit: 1, depth: 0, req, overrideAccess: true, select: { diemNoiBat: true } })).docs[0] as
     | { id: number; diemNoiBat?: unknown[] | null }
     | undefined;
   const tl = (await payload.find({ collection: "tai-lieu", where: { ten: { equals: "NovaStar H2 Video Wall Splicer Specifications" } }, limit: 1, depth: 0, req, overrideAccess: true })).docs[0] as

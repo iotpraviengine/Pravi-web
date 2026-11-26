@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 
 import { AnhWp } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
@@ -25,6 +26,7 @@ import { MoRong } from "./MoRong";
 import { ThuVienAnh, type AnhTv } from "./ThuVienAnh";
 import { VideoSp } from "./VideoSp";
 import { CuonSp } from "./CuonSp";
+import { GapSp } from "./GapSp";
 import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import sp2 from "./trang-sp.module.css";
@@ -75,11 +77,19 @@ type DocSp = {
   canDuyetVan?: boolean | null;
   thongSo?: HangThongSo[] | null;
   diemNoiBat?: { id?: string | null; tieuDe: string; moTa?: string | null; nguonTaiLieu?: Ref }[] | null;
+  thongSoNoiBat?: { id?: string | null; ten: string; giaTri: string; nguonTaiLieu?: Ref }[] | null;
   catalog?: Ref[];
   lienQuan?: Ref[];
   dungKem?: Ref[];
   seo?: { moTa?: string | null } | null;
 };
+
+/**
+ * Gập phần dài trên màn hẹp (người dùng 26/11): chạy ngay sau mỗi <details data-gap> khi trình duyệt đọc HTML, trước lần vẽ
+ * đầu — dưới 861px gập khối lại (trừ khi #neo trên đường dẫn nằm trong khối). Máy tính và tắt JavaScript: khối mở sẵn.
+ * Chuyển trang phía client và bấm liên kết #neo do GapSp lo.
+ */
+const GAP_JS = `(function(){var d=document.currentScript&&document.currentScript.previousElementSibling;if(!d||d.tagName!=="DETAILS")return;d.setAttribute("data-gap-da","");if(!matchMedia("(max-width: 860px)").matches)return;var h=location.hash.slice(1),t=null;try{t=h?document.getElementById(decodeURIComponent(h)):null}catch(e){}if(!(t&&d.contains(t)))d.removeAttribute("open")})()`;
 
 type TaiLieuCk = { id: number | string; ten: string; tenBan?: string | null; urlHang?: string | null; file?: { url?: string | null } | number | null };
 
@@ -96,6 +106,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     ? await thongSoHopLe(payload, ddGoc.map((d, i) => ({ ten: d.tieuDe, giaTri: String(i), nguonTaiLieu: d.nguonTaiLieu as HangThongSo["nguonTaiLieu"], trangThai: "da-doi-chieu" as const })), sp.thuongHieu)
     : null;
   const diemNoiBat = (ddKiem?.hang ?? []).map((h) => ddGoc[Number(h.giaTri)]).filter(Boolean);
+  // Thông số nổi bật chọn tay (bảng "Thông số chính" trên điện thoại): cùng quy tắc nguồn với bảng thông số.
+  const tsnbGoc = (sp.thongSoNoiBat ?? [])
+    .filter((h) => h?.ten?.trim() && h?.giaTri?.trim())
+    .map((h) => ({ ten: h.ten.trim(), giaTri: h.giaTri.trim(), nguonTaiLieu: h.nguonTaiLieu as HangThongSo["nguonTaiLieu"], trangThai: "da-doi-chieu" as const }));
+  const tsnbKq = tsnbGoc.length ? await thongSoHopLe(payload, tsnbGoc, sp.thuongHieu) : null;
+  const thongSoNoiBat = tsnbKq?.hang ?? [];
+  // Nguồn của bảng "Thông số chính" chọn tay: tài liệu hãng của hàng đầu tiên còn hợp lệ.
+  const idTlTsnb = thongSoNoiBat[0] ? String(typeof thongSoNoiBat[0].nguonTaiLieu === "object" && thongSoNoiBat[0].nguonTaiLieu ? (thongSoNoiBat[0].nguonTaiLieu as { id: number | string }).id : thongSoNoiBat[0].nguonTaiLieu) : "";
+  const tlTsnb = idTlTsnb ? tsnbKq?.taiLieu.get(idTlTsnb) : undefined;
   const idNhom = idsCua(sp.nhom);
   const idLienQuan = idsCua(sp.lienQuan).filter((x) => String(x) !== String(sp.id));
 
@@ -109,7 +128,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     idLienQuan.length
       ? laySanPhamCongKhai({ id: { in: idLienQuan } }, 8)
       : idNhom.length
-        ? laySanPhamCongKhai({ and: [{ nhom: { in: idNhom.slice(0, 1) } }, { id: { not_equals: sp.id } }] }, 4)
+        ? laySanPhamCongKhai({ and: [{ nhom: { in: idNhom.slice(0, 1) } }, { id: { not_equals: sp.id } }] }, 6)
         : null,
     idDungKem.length ? laySanPhamCongKhai({ id: { in: idDungKem } }, 8) : null,
     // Tài liệu hãng gắn với sản phẩm (datasheet, catalog… có đường dẫn trên web hãng) — mục "Tài liệu, phần mềm".
@@ -196,7 +215,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       daLoai.add(loaiTs);
       return true;
     })
-    .slice(0, 4)
+    .slice(0, 6)
     .map(({ h }) => h);
   const anh = (sp.anh ?? []).filter((a): a is AnhCongKhai => Boolean(a && typeof a === "object" && (a as AnhCongKhai).url));
   const hienNoiDung = !sp.canDuyetVan;
@@ -294,8 +313,33 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const baoGia = `/bao-gia/?sp=${encodeURIComponent(sp.slug)}`;
   // Thẻ sản phẩm dưới cùng: bỏ thẻ không có ảnh (ô xám trống làm dải trông dở dang).
   const coAnhThe = (x: { anh?: unknown }) => Array.isArray(x.anh) && x.anh.some((a) => a && typeof a === "object" && (a as { url?: string }).url);
-  const dungKem = (dungKemR?.docs ?? []).filter(coAnhThe).slice(0, 4);
-  const lienQuan = (lienQuanR?.docs ?? []).filter(coAnhThe).slice(0, 4);
+  // Tối đa 6 thẻ (điện thoại: một hàng vuốt ngang); máy tính vẫn hiện 4 thẻ đầu (CSS ẩn thẻ 5–6).
+  // Máy tính giữ đúng 4 thẻ như trước; thẻ thêm (tới 6) chỉ hiện ở hàng vuốt trên màn hẹp (lớp chiHep).
+  const dkCo = (dungKemR?.docs ?? []).filter(coAnhThe);
+  const dungKem = dkCo.slice(0, 6);
+  const soDkMay = Math.min(4, dkCo.length);
+  // Liên quan theo nhóm (không chọn tay): trước đây lấy 4 rồi lọc ảnh — máy tính giữ đúng các thẻ đó, thẻ thêm xếp sau.
+  const lqDocs = lienQuanR?.docs ?? [];
+  const lqMay = (idLienQuan.length ? lqDocs : lqDocs.slice(0, 4)).filter(coAnhThe).slice(0, 4);
+  const lqThem = (idLienQuan.length ? lqDocs.filter(coAnhThe).slice(4) : lqDocs.slice(4).filter(coAnhThe)).slice(0, 6 - lqMay.length);
+  const lienQuan = [...lqMay, ...lqThem];
+  const soLqMay = lqMay.length;
+  // Bảng "Thông số chính" (chỉ hiện trên màn hẹp, thay các ô số lớn): dòng chọn tay có nguồn, không có thì dùng bộ tự chọn.
+  const bangChinh = thongSoNoiBat.length
+    ? thongSoNoiBat.map((h) => ({ ten: h.ten, giaTri: h.giaTri }))
+    : thongSoChinh.length >= 2
+      ? thongSoChinh.map((h) => ({ ten: h.ten, giaTri: giaTriHienThi(h) }))
+      : [];
+  const gap = (khoa: string, tieuDe: string, noi: ReactNode, dai = false) => (
+    <Fragment key={khoa}>
+      {/* GAP_JS bỏ "open" trên màn hẹp trước khi React gắn vào trang — bỏ qua cảnh báo lệch thuộc tính khi hydrate. */}
+      <details open data-gap="" className={sp2.gap} suppressHydrationWarning>
+        <summary className={dai ? `container ${sp2.khung} ${sp2.gapTieu}` : sp2.gapTieu}>{tieuDe}</summary>
+        {noi}
+      </details>
+      <script dangerouslySetInnerHTML={{ __html: GAP_JS }} />
+    </Fragment>
+  );
   // Logo hãng (nền sáng) cạnh loại thiết bị ở đầu trang; không có logo thì ghi tên hãng.
   // Logo hãng nền sáng: ảnh trong CMS, không có thì logo tĩnh public/images/brands/logos/<hãng>-light.png (như dải logo).
   const slugLogo = coHang ? hang!.slug.replace(/-mled$/, "") : "";
@@ -342,11 +386,11 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       </table>
     </div>
   );
-  const theSp = (x: TheSp) => {
+  const theSp = (x: TheSp, chiHep = false) => {
     const a = anhDau(x.anh);
     const h = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
     return (
-      <li key={x.id}>
+      <li key={x.id} className={chiHep ? sp2.chiHep : undefined}>
         <a href={duongDanChuan(x.slug)}>
           <span className={sp2.theAnh}>{a ? <AnhWp src={a.url!} alt="" sizes="(min-width: 1024px) 280px, 45vw" /> : null}</span>
           <div>
@@ -401,7 +445,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           </ol>
         </nav>
         <section className={sp2.dau} data-sp-dau="" aria-labelledby="ten-sp">
-          <div className={sp2.thongTin} data-lop="chu">
+          <div className={`${sp2.thongTin} ${sp2.tren}`} data-lop="chu">
             {viTri.length || coHang ? (
               <p className={sp2.hangSp}>
                 {coHang && logoHang?.url ? (
@@ -438,6 +482,19 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 {chuan.doanDau || tomTat}
               </p>
             ) : null}
+          </div>
+          {/* Ảnh đứng giữa hai khối chữ trong DOM: điện thoại đọc tên → câu giới thiệu → ảnh → thông số chính → nút (thứ tự Tab
+              trùng thứ tự nhìn); máy tính lưới đặt ảnh sang trái, hai khối chữ chồng ở cột phải như cũ. */}
+          <div className={sp2.anh} data-lop="anh">
+            {anhTv.length ? (
+              <ThuVienAnh anh={anhTv} ten={sp.ten} />
+            ) : (
+              <div className={sp2.chuaAnh}>
+                <span>Chưa có ảnh</span>
+              </div>
+            )}
+          </div>
+          <div className={`${sp2.thongTin} ${sp2.duoi}`} data-lop="chu">
             {thongSoChinh.length >= 2 ? (
               <ul className={sp2.chinh} aria-label="Thông số chính" data-thong-so-chinh="">
                 {thongSoChinh.slice(0, 4).map((h, i) => (
@@ -448,8 +505,26 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 ))}
               </ul>
             ) : null}
+            {bangChinh.length >= 2 ? (
+              <table className={sp2.bangChinh} data-thong-so-chinh="">
+                <caption>Thông số chính</caption>
+                <tbody>
+                  {bangChinh.map((h, i) => (
+                    <tr key={i}>
+                      <th scope="row">{h.ten}</th>
+                      <td>{h.giaTri}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
+            {thongSoNoiBat.length >= 2 && tlTsnb ? (
+              <p className={`${sp2.nguonDau} ${sp2.nguonChinh}`}>
+                {`Thông số chính theo tài liệu ${tlTsnb.ten}${tlTsnb.tenBan && /^v?\d/i.test(tlTsnb.tenBan) ? `, ${tlTsnb.tenBan}` : ""}`}
+              </p>
+            ) : null}
             {bangHien.length ? (
-              <p className={sp2.nguonDau}>
+              <p className={`${sp2.nguonDau} ${thongSoNoiBat.length >= 2 && tlTsnb ? sp2.anHep : ""}`}>
                 <a href="#thong-so">
                   {congKhai.length && nguon[0]
                     ? `Thông số theo tài liệu ${coHang ? hang!.ten : "hãng"}${nguon[0].tenBan && /^v?\d/i.test(nguon[0].tenBan) ? `, ${nguon[0].tenBan}` : ""}`
@@ -491,15 +566,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               </p>
             ) : null}
           </div>
-          <div className={sp2.anh} data-lop="anh">
-            {anhTv.length ? (
-              <ThuVienAnh anh={anhTv} ten={sp.ten} />
-            ) : (
-              <div className={sp2.chuaAnh}>
-                <span>Chưa có ảnh</span>
-              </div>
-            )}
-          </div>
         </section>
       </div>
 
@@ -530,6 +596,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       ) : null}
 
       <CuonSp />
+      <GapSp />
       <div className={`container ${sp2.khung}`}>
         {sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="thay-the">
@@ -538,6 +605,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           </section>
         ) : null}
 
+        {/* 3–4. Đặc điểm nổi bật + Giới thiệu: màn hẹp gộp vào một khối gập "Giới thiệu và tính năng". */}
+        {diemNoiBat.length || noiDungSach
+          ? gap(
+              "gioi-thieu",
+              "Giới thiệu và tính năng",
+              <>
         {/* 3. Đặc điểm nổi bật: ô ngắn nhập trong CMS, mỗi ô có nguồn tài liệu hãng còn hợp lệ. */}
         {diemNoiBat.length ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="dac-diem">
@@ -573,8 +646,14 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             </div>
           </section>
         ) : null}
+              </>,
+            )
+          : null}
 
         {/* 5. Thông số kỹ thuật: tiêu đề + nguồn trái, ô tìm phải; mỗi nhóm một hàng (tên nhóm trái, bảng phải). */}
+        {gap(
+          "thong-so",
+          "Thông số đầy đủ",
         <section data-hien="" className={sp2.phan} aria-labelledby="thong-so">
           <div className={sp2.tsDau}>
             <div>
@@ -632,11 +711,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               {CHUA_CO_TAI_LIEU}. <a href={lh.zaloUrl}>Nhắn Zalo cho SKV</a> để nhận thông số chính hãng.
             </p>
           )}
-        </section>
+        </section>,
+        )}
       </div>
 
       {/* 6. Video: dải tối riêng; video đầu lớn (bấm phát tại chỗ, tắt JS thì mở YouTube), video khác dạng liên kết. */}
-      {video.length ? (
+      {video.length
+        ? gap(
+            "video",
+            "Video",
         <section data-hien="" className={`theme-dark ${sp2.vidDai}`} aria-labelledby="video">
           <div className={`container ${sp2.khung} ${sp2.vidLuoi}`}>
             <VideoSp id={video[0]} ten={tenVideo[0] ?? `Video ${sp.ten}`} lop={sp2.vid} lopNut={sp2.nutPhat} />
@@ -661,12 +744,17 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               ) : null}
             </div>
           </div>
-        </section>
-      ) : null}
+        </section>,
+            true,
+          )
+        : null}
 
       <div className={`container ${sp2.khung}`}>
         {/* 7. Catalogue và tài liệu: một hàng mỗi tệp, nhãn loại tệp, nút tải/mở. */}
-        {coTaiLieu ? (
+        {coTaiLieu
+          ? gap(
+              "tai-ve",
+              "Tài liệu và phần mềm",
           <section data-hien="" className={sp2.phan} aria-labelledby="tai-ve">
             <h2 id="tai-ve">{catalog.length ? "Catalogue và tài liệu" : "Tài liệu"}</h2>
             <ul className={sp2.tl}>
@@ -687,8 +775,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </li>
               ))}
             </ul>
-          </section>
-        ) : null}
+          </section>,
+            )
+          : null}
 
         {duAn.length ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="du-an-da-dung">
@@ -710,14 +799,14 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         {dungKem.length ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="dung-kem">
             <h2 id="dung-kem">Dùng kèm với</h2>
-            <ul className={sp2.kem}>{dungKem.map(theSp)}</ul>
+            <ul className={sp2.kem}>{dungKem.map((x, i) => theSp(x, i >= soDkMay))}</ul>
           </section>
         ) : null}
 
         {lienQuan.length ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="lien-quan">
             <h2 id="lien-quan">Sản phẩm liên quan</h2>
-            <ul className={sp2.kem}>{lienQuan.map(theSp)}</ul>
+            <ul className={sp2.kem}>{lienQuan.map((x, i) => theSp(x, i >= soLqMay))}</ul>
           </section>
         ) : null}
 

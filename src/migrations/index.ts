@@ -38,6 +38,7 @@ import * as migration_20261125_100000_lien_ket_hong_va_hang from './20261125_100
 import * as migration_20261125_120000_hang_module_boe from './20261125_120000_hang_module_boe';
 import * as migration_20261126_074159_mau_bai_viet_chung from './20261126_074159_mau_bai_viet_chung';
 import * as migration_20261126_082350_san_pham_diem_noi_bat from './20261126_082350_san_pham_diem_noi_bat';
+import * as migration_20261126_095640_san_pham_thong_so_noi_bat from './20261126_095640_san_pham_thong_so_noi_bat';
 import * as migration_20261126_120000_feed_ve_tin_tuc from './20261126_120000_feed_ve_tin_tuc';
 import * as migration_20261126_130000_email_nhan_bao_gia from './20261126_130000_email_nhan_bao_gia';
 import * as migration_20261126_160000_diem_noi_bat_h2 from './20261126_160000_diem_noi_bat_h2';
@@ -244,6 +245,11 @@ export const migrations = [
     name: '20261126_082350_san_pham_diem_noi_bat',
   },
   {
+    up: migration_20261126_095640_san_pham_thong_so_noi_bat.up,
+    down: migration_20261126_095640_san_pham_thong_so_noi_bat.down,
+    name: '20261126_095640_san_pham_thong_so_noi_bat',
+  },
+  {
     up: migration_20261126_120000_feed_ve_tin_tuc.up,
     down: migration_20261126_120000_feed_ve_tin_tuc.down,
     name: '20261126_120000_feed_ve_tin_tuc',
@@ -251,7 +257,7 @@ export const migrations = [
   {
     up: migration_20261126_130000_email_nhan_bao_gia.up,
     down: migration_20261126_130000_email_nhan_bao_gia.down,
-    name: '20261126_130000_email_nhan_bao_gia'
+    name: '20261126_130000_email_nhan_bao_gia',
   },
   {
     up: migration_20261126_160000_diem_noi_bat_h2.up,

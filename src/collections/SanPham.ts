@@ -168,6 +168,24 @@ export const SanPham: CollectionConfig = {
         { name: "nguonTaiLieu", label: "Nguồn: tài liệu hãng", type: "relationship", relationTo: "tai-lieu", required: true },
       ],
     },
+    // Bảng "Thông số chính" đầu trang trên điện thoại (người dùng 26/11): 4–6 dòng chọn tay theo loại máy, giá trị chép từ
+    // tài liệu hãng làm nguồn. Trang chỉ hiện dòng có nguồn còn hợp lệ (cùng quy tắc bảng thông số); trống thì tự chọn.
+    {
+      name: "thongSoNoiBat",
+      label: "Thông số nổi bật (chọn theo từng loại máy)",
+      labels: { singular: "Dòng", plural: "Dòng" },
+      type: "array",
+      maxRows: 6,
+      admin: {
+        description:
+          "Chọn 4–6 thông số quyết định việc chọn máy này; giá trị chép đúng từ tài liệu hãng chọn làm nguồn. Trống thì trang tự chọn từ bảng thông số đã đối chiếu.",
+      },
+      fields: [
+        { name: "ten", label: "Thông số", type: "text", required: true, maxLength: 60 },
+        { name: "giaTri", label: "Giá trị", type: "text", required: true, maxLength: 160 },
+        { name: "nguonTaiLieu", label: "Nguồn: tài liệu hãng", type: "relationship", relationTo: "tai-lieu", required: true },
+      ],
+    },
     {
       name: "boLoc",
       label: "Giá trị lọc (tự suy từ thông số đã đối chiếu)",
