@@ -128,7 +128,7 @@ test.describe("sitemap, robots, llms.txt (T082)", () => {
       expect(r.status(), p).toBe(301);
       expect(new URL(r.headers().location, "http://x").pathname, p).toBe("/sitemap.xml");
     }
-    for (const p of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico", "/icon.png", "/trang-chu/skv-logo.png"]) {
+    for (const p of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico", "/icon.png", "/apple-icon.png", "/images/brand/skv-logo-cam.svg", "/images/brand/skv-logo-trang.svg"]) {
       expect((await request.get(p, { maxRedirects: 0 })).status(), p).toBe(200);
     }
   });

@@ -110,7 +110,7 @@ export function khoiDongCanh() {
   var SCR_W = 4000, SCR_H = 2250;   // mm
   var dist = 3;                      // mét
   var CLOSE = [760, 1700];          // chỗ mắt nhìn khi đứng sát: dòng chữ nhỏ
-  var logoImg = new Image(); logoImg.src = '/trang-chu/skv-logo.png'; logoImg.onload = function () { dotsKey = ''; drawPix(); d.dispatchEvent(new Event('soi-anh')); };
+  var logoImg = new Image(); logoImg.src = '/images/brand/skv-logo-cam.png'; logoImg.onload = function () { dotsKey = ''; drawPix(); d.dispatchEvent(new Event('soi-anh')); };
   var cont = d.createElement('canvas'), cctx = cont.getContext('2d'), lay = d.createElement('canvas'), lctx = lay.getContext('2d');
   // Không gian quanh màn: ảnh hội trường thật SKV đã lắp (ảnh đầu trang). Khung màn trong ảnh (tỉ lệ, từ nguon/man-hinh.json)
   // được khớp đúng vào màn mô phỏng, nên lùi ra xa là thấy màn đang treo trong hội trường.

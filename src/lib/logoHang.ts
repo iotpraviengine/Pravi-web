@@ -9,6 +9,6 @@ export function logoHang(slug: string, logoNenToi?: unknown): string | null {
     return (logoNenToi as { url: string }).url;
   }
   const goc = slug.replace(/-mled$/, "");
-  if (goc === "skv") return "/trang-chu/skv-logo-96.webp";
+  if (goc === "skv") return "/images/brand/skv-logo-trang.svg"; // logo elip mới (26/11), bản trắng cho nền tối
   return LOGO_BAN_DUYET.has(goc) ? `/trang-chu/logo/${goc}.png` : null;
 }

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: "SKV Lighting cung cấp và thi công màn hình LED, đèn sân khấu, bộ xử lý hình ảnh, thiết bị hiệu ứng cho hội trường, sân khấu và sự kiện trên toàn quốc.",
   alternates: { canonical: siteUrl },
   robots: choIndex ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: "/trang-chu/skv-logo.png" },
+  icons: { icon: "/icon.png" }, // logo elip mới (26/11) — src/app/icon.png, favicon.ico
   other: { "skv:id": "tuyen-co-dinh:trang-chu" }, // định danh cho trình quét URL (kế nhiệm trang:99, quyet-dinh.json)
 };
 

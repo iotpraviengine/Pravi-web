@@ -54,7 +54,7 @@ a{color:#f5f5f7}h2{font-size:1rem;margin:2rem 0 .5rem}form{display:flex;gap:.5re
 input{flex:1;min-width:12rem;min-height:44px;padding:0 .75rem;border:1px solid #86868b;border-radius:8px;background:#1d1d1f;color:#f5f5f7;font:inherit}
 button{min-height:44px;padding:0 1.25rem;border:0;border-radius:8px;background:#f5f5f7;color:#000;font:inherit;font-weight:600;cursor:pointer}
 ul{padding-left:1.25rem}li{margin:.35rem 0}li a{display:inline-block;min-height:24px}</style>
-</head><body><main><h1>${tieuDe}</h1><p>${loiNhan}</p>${
+</head><body><main><a href="/" aria-label="SKV Lighting — Trang chủ" style="display:inline-block;margin-bottom:2rem"><img src="/images/brand/skv-logo-trang.svg" width="64" height="40" alt=""></a><h1>${tieuDe}</h1><p>${loiNhan}</p>${
   goiY
     ? `
 <form action="/tim-kiem/" method="get" role="search"><label for="q">Tìm sản phẩm hoặc bài viết</label>

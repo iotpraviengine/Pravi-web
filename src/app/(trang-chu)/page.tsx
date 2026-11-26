@@ -137,7 +137,7 @@ export default async function TrangChu() {
 
       <header className="nav">
         <a className="nav__brand" href="#man-led" aria-label="SKV Lighting, về đầu trang">
-          <img src="/trang-chu/skv-logo.png" width={256} height={212} alt="" />
+          <img src="/images/brand/skv-logo-trang.svg" width={1487} height={925} alt="" style={{ width: "auto", height: 34 }} />
           <span>SKV Lighting</span>
         </a>
         <nav className="nav__links" aria-label="Menu chính">

@@ -77,7 +77,7 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
         <section className={s.thuongHieu} aria-label="SKV Lighting">
           <Link href="/" prefetch={false} className={s.logo}>
             {/* eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/ */}
-            <img src="/trang-chu/skv-logo-96.webp" width={96} height={80} alt="" loading="lazy" decoding="async" />
+            <img src="/images/brand/skv-logo-trang.svg" width={1487} height={925} alt="" loading="lazy" decoding="async" />
             <span>SKV Lighting</span>
           </Link>
           <p className={s.cau}>{GIOI_THIEU}</p>
