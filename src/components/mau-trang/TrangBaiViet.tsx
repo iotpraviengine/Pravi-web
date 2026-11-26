@@ -51,6 +51,36 @@ const chuCai = (ten: string) =>
     .map((t) => t[0]!.toUpperCase())
     .join("");
 
+/** Thẻ không có thẻ đóng — bỏ qua khi đếm cặp thẻ. */
+const THE_RONG = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+const canBangThe = (h: string) => {
+  let mo = 0;
+  for (const m of h.matchAll(/<(\/)?([a-z][a-z0-9]*)\b[^>]*?(\/)?>/gi)) {
+    if (THE_RONG.test(m[2]) || m[3]) continue;
+    mo += m[1] ? -1 : 1;
+    if (mo < 0) return false;
+  }
+  return mo === 0;
+};
+const CHI_ANH = /^(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*<\/a>)?$/i;
+const RIA = /^(?:\s|&nbsp;|<br\s*\/?>)+|(?:\s|&nbsp;|<br\s*\/?>)+$/gi;
+/**
+ * Bài soạn kiểu WordPress lưu một <p> chứa nhiều đoạn cách nhau bằng dòng trống, ảnh nằm lẫn trong chữ → trình duyệt
+ * dồn thành một khối, ảnh dính sát chữ. Chỉ ở khâu hiển thị (không sửa CSDL): tách mỗi đoạn thành <p> riêng, ảnh đứng
+ * riêng thành <figure class="anh-bai">, bỏ khoảng trắng/&nbsp;/<br> đầu và cuối đoạn. Thẻ mở vắt qua dòng trống thì giữ nguyên.
+ */
+function tachDoan(html: string) {
+  return html.replace(/<p(\s[^>]*)?>([\s\S]*?)<\/p>/gi, (goc, thuocTinh: string | undefined, ben: string) => {
+    const manh = ben
+      .split(/(?:\r?\n[ \t]*){2,}/)
+      .map((x) => x.replace(RIA, ""))
+      .filter(Boolean);
+    if (!manh.length) return "";
+    if (!manh.every(canBangThe)) return goc;
+    return manh.map((x) => (CHI_ANH.test(x) ? `<figure class="anh-bai">${x}</figure>` : `<p${thuocTinh ?? ""}>${x}</p>`)).join("\n");
+  });
+}
+
 /**
  * Mẫu bài viết chung (26/11) — chuyển từ khung bài viết Luxwave (ArticleDetail.tsx, thứ tự khối khóa):
  * breadcrumb → hero (chuyên mục, tiêu đề, mô tả ngắn, ngày/tác giả) → thân bài [nội dung | mục lục 14rem]:
@@ -85,7 +115,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const mucLuc: { id: string; ten: string }[] = [];
   const htmlSach = b.noiDung ? chuanHoaNoiDungCu(lamSachHtml(b.noiDung).html, { layDoanDau: false, haCap: false, giuVideo: true }).html : "";
   const daDung = new Set<string>([...htmlSach.matchAll(/\sid="([^"]+)"/gi)].map((m) => m[1]));
-  const noiDung = htmlSach
+  const noiDung = tachDoan(htmlSach)
     .replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
       const ten = chuThuong(ben);
       const idCu = (thuocTinh ?? "").match(/\sid="([^"]+)"/i)?.[1];
@@ -109,6 +139,8 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   // Mục lục: H2 của bài + các khối cấu trúc có thật (Luxwave tối ưu #2: nhảy tới FAQ / lưu ý).
   const mucLucDu = [...mucLuc, ...(luuY.length ? [{ id: "luu-y", ten: "Lưu ý" }] : []), ...(faq.length ? [{ id: "cau-hoi", ten: "Câu hỏi thường gặp" }] : [])];
   const coMucLuc = mucLucDu.length >= 3;
+  // Một khung chung cho vị trí trang, đầu bài và thân bài → mép trái tiêu đề, chữ, ảnh thẳng nhau; khung căn giữa màn hình.
+  const khungBai = `${s.khung} ${s.khungBai} ${coMucLuc ? s.coMucLuc : ""}`;
 
   // Bài liên quan: chọn tay trước; trống thì cùng chuyên mục. Bài trước/sau: theo ngày đăng.
   const lienQuan: TheBai[] = lqChonR?.docs.length
@@ -155,7 +187,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         ]}
       />
 
-      <div className={`${s.khung} ${s.vitri}`}>
+      <div className={`${khungBai} ${s.vitri}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
@@ -180,7 +212,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
       <article>
         <header className={s.hero}>
-          <div className={s.khung}>
+          <div className={khungBai}>
             <p className={s.chuyenMuc}>{cm[0] ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}</p>
             <h1 className={s.tieuDe}>{b.tieuDe}</h1>
             {tomTatSach ? <p className={s.dan}>{tomTatSach}</p> : null}
@@ -211,7 +243,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         </header>
 
         <section className={s.than}>
-          <div className={`${s.khung} ${coMucLuc ? "" : s.khungHep}`}>
+          <div className={khungBai}>
             <div className={`${s.luoi} ${coMucLuc ? s.coMucLuc : ""}`}>
               <div className={s.prose}>
                 {traLoi ? (
@@ -402,7 +434,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
       {lienQuan.length ? (
         <section className={s.lienQuan} aria-labelledby="bai-lien-quan">
-          <div className={s.khung}>
+          <div className={`${s.khung} ${s.khungRong}`}>
             <header>
               <p className={s.eyebrow}>Đọc thêm</p>
               <h2 id="bai-lien-quan">Bài viết liên quan</h2>

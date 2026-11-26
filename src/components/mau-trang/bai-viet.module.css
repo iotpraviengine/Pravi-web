@@ -10,7 +10,11 @@
   --lx-red: var(--accent, #d23a1f);
 }
 
-/* Container size "page" = 1440px, lề 20/24/32/40 như Luxwave */
+/* Khung trang, lề 20/24/32/40 như Luxwave. Bề rộng tính từ CỘT ĐỌC (26/11): cột đọc 640 px, mục lục 224 px, khe 64 px.
+   Familjen Grotesk hẹp (~0,415em mỗi ký tự) nên máy tính dùng chữ thân 20 px → khoảng 77 ký tự mỗi dòng.
+   Vị trí trang, đầu bài, thân bài dùng chung .khungBai nên thẳng mép trái và căn giữa màn hình
+   (trước đây khung 1440 px → cột chữ 1072 px, ~150 ký tự/dòng, ảnh gốc 800 px hẹp hơn chữ). */
+.trang { --cot-doc: 640px; --cot-muc-luc: 224px; --khe-cot: 64px; }
 .khung {
   width: 100%;
   max-width: 1440px;
@@ -20,7 +24,11 @@
 @media (min-width: 640px) { .khung { padding-inline: 24px; } }
 @media (min-width: 1024px) { .khung { padding-inline: 32px; } }
 @media (min-width: 1280px) { .khung { padding-inline: 40px; } }
-.khungHep { max-width: 768px; }
+.khungBai { max-width: calc(var(--cot-doc) + 80px); }
+.khungRong { max-width: calc(var(--cot-doc) + var(--khe-cot) + var(--cot-muc-luc) + 80px); }
+@media (min-width: 1024px) {
+  .khungBai.coMucLuc { max-width: calc(var(--cot-doc) + var(--khe-cot) + var(--cot-muc-luc) + 80px); }
+}
 
 /* Breadcrumb — pt-5/6 pb-2 */
 .vitri { padding-block: 20px 8px; }
@@ -57,13 +65,13 @@
 @media (min-width: 1024px) { .than { padding-block: 64px; } }
 .luoi { display: grid; gap: 40px; }
 @media (min-width: 1024px) {
-  .luoi.coMucLuc { grid-template-columns: minmax(0, 1fr) 14rem; gap: 64px; }
+  .luoi.coMucLuc { grid-template-columns: minmax(0, var(--cot-doc)) var(--cot-muc-luc); gap: var(--khe-cot); }
 }
 .ray { display: none; }
 @media (min-width: 1024px) { .luoi.coMucLuc .ray { display: block; } }
 
 /* AnchorTOC — sticky top-24, nhãn 11px, viền trái, mục đang đọc viền đỏ */
-.mucLuc { position: sticky; top: 96px; }
+.mucLuc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; overscroll-behavior: contain; }
 .nhanNho { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--lx-muted); }
 .mucLuc ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; border-left: 1px solid var(--lx-line); }
 .mucLuc a { display: block; margin-left: -1px; padding: 4px 0 4px 16px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.45; color: var(--lx-muted); text-decoration: none; transition: color 0.2s; }
@@ -88,7 +96,7 @@
 @media (min-width: 1024px) { .traLoi { padding: 32px; margin-bottom: 32px; } }
 .traLoi .nhanNho { color: var(--lx-red); }
 .traLoi > p:not(.nhanNho) { margin: 12px 0 0; font-size: 16px; font-weight: 500; line-height: 1.625; color: var(--lx-ink); }
-@media (min-width: 1024px) { .traLoi > p:not(.nhanNho) { font-size: 18px; } }
+@media (min-width: 1024px) { .traLoi > p:not(.nhanNho) { font-size: 20px; } }
 .traLoi ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px; color: var(--lx-body); }
 @media (min-width: 1024px) { .traLoi ul { font-size: 16px; } }
 .traLoi li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.625; }
@@ -97,15 +105,21 @@
 /* Ảnh đầu bài (figure intro) — my-8/10, rounded-lg, chú thích 14px */
 .anhDau { margin: 32px 0; }
 @media (min-width: 1024px) { .anhDau { margin: 40px 0; } }
-.anhDau img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--lx-line); background: var(--lx-subtle); }
+.anhDau img { display: block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--lx-line); background: var(--lx-subtle); }
 .anhDau figcaption { margin-top: 12px; font-size: 14px; line-height: 1.625; color: var(--lx-muted); }
 
 /* .prose-article */
-.prose { min-width: 0; color: var(--lx-body); font-size: 17px; line-height: 1.625; }
+.prose { min-width: 0; max-width: var(--cot-doc); color: var(--lx-body); font-size: 17px; line-height: 1.625; }
+@media (min-width: 640px) { .prose { font-size: 19px; } }
+@media (min-width: 1024px) { .prose { font-size: 20px; } }
 .prose > * + * { margin-top: 24px; }
+/* Các khối trong nội dung CMS: cùng nhịp 24 px, không thụt đầu dòng (:where để không đè lề riêng của h2/h3/figure). */
+.prose :where([data-van="noi-dung-bai"] > *) { margin-block: 24px 0; text-indent: 0; }
+.prose :where([data-van="noi-dung-bai"] > :first-child) { margin-top: 0; }
 .prose :global(h2) { margin: 48px 0 16px; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; color: var(--lx-ink); scroll-margin-top: 96px; }
 .prose :global(h3) { margin: 40px 0 12px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--lx-ink); scroll-margin-top: 96px; }
-.prose :global(h4) { margin: 32px 0 8px; font-size: 17px; font-weight: 600; color: var(--lx-ink); }
+@media (min-width: 1024px) { .prose :global(h3) { font-size: 22px; } }
+.prose :global(h4) { margin: 32px 0 8px; font-size: 1em; font-weight: 600; color: var(--lx-ink); }
 .prose :global(p) { margin-bottom: 0; }
 .prose :global(strong), .prose :global(b) { font-weight: 600; color: var(--lx-ink); }
 .prose :global(a) { color: var(--lx-red); text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--lx-red) 30%, transparent); }
@@ -119,7 +133,8 @@
 .prose :global(img) { display: block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--lx-line); }
 .prose :global(figure) { margin-inline: 0; margin-block: 32px; }
 @media (min-width: 1024px) { .prose :global(figure) { margin-block: 40px; } }
-.prose :global(figure img) { width: 100%; }
+/* Ảnh không phóng quá cỡ gốc: ảnh lớn co bằng cột, ảnh nhỏ nằm sát mép trái cùng chữ. */
+.prose :global(figure a) { display: block; width: fit-content; max-width: 100%; }
 .prose :global(figcaption) { margin-top: 12px; font-size: 14px; line-height: 1.625; color: var(--lx-muted); }
 .prose :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 8px; }
 /* Bảng — như MarkdownTable: khung bo, đầu bảng nền ink chữ trắng, cuộn ngang trong khung */
