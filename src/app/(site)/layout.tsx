@@ -3,6 +3,8 @@ import { Familjen_Grotesk } from "next/font/google";
 import Link from "next/link";
 import type React from "react";
 
+import { Gtm } from "@/components/Gtm";
+
 import { MenuChinh, OTimKiem } from "@/components/MenuChinh";
 import { ChanTrang } from "@/components/ChanTrang";
 import { NutNoi } from "@/components/NutNoi";
@@ -41,6 +43,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <html lang="vi" className={face.variable} data-theme="light">
       <body className={s.than}>
+        {choIndex ? <Gtm /> : null}
         <a href="#noi-dung" className="skip-link">
           Bỏ qua tới nội dung chính
         </a>

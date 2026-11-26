@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk } from "next/font/google";
 import type React from "react";
 
+import { Gtm } from "@/components/Gtm";
+
 import { siteUrl } from "@/lib/site";
 import "./trang-chu.css";
 
@@ -36,7 +38,10 @@ export default function LayoutTrangChu({ children }: { children: React.ReactNode
             → bỏ lớp `js`, trang về bản tĩnh đầy đủ và GIỮ bản tĩnh (không bật lại muộn). Tắt JS: không chạy → bản tĩnh. */}
         <script dangerouslySetInnerHTML={{ __html: GIAM_SAT }} />
       </head>
-      <body className="canh">{children}</body>
+      <body className="canh">
+        {choIndex ? <Gtm /> : null}
+        {children}
+      </body>
     </html>
   );
 }
