@@ -135,6 +135,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(dichVoiQuery(kq.den, url), 301);
   }
 
+  // Danh mục WooCommerce cũ (26/11, đối chiếu Search Console): WordPress bỏ tiền tố danh mục, mọi /danh-muc-san-pham/…/<tên>/
+  // về /<tên>/ (vd /danh-muc-san-pham/thiet-bi-hieu-ung-san-khau/may-phun-tuyet/ → /may-phun-tuyet/). Chuyển hướng lưu sẵn cho
+  // đường dẫn cụ thể (bảng chuyen-huong) đã xử lý ở trên và được ưu tiên.
+  const dmCu = DANH_MUC_CU.exec(url.pathname);
+  if (dmCu) return NextResponse.redirect(dichVoiQuery(`/${dmCu[1].toLowerCase()}/`, url), 301);
+
   if (laTuyenCoDinhDaDung(khoa)) {
     // Danh sách cố định (/tin-tuc/, /cong-trinh/): ?trang sai dạng hoặc vượt số trang → 404 thật, kể cả trước khi 301.
     if (TUYEN_CO_DINH_PHAN_TRANG.includes(khoa)) {
@@ -188,6 +194,7 @@ function boHeaderTrang(request: NextRequest) {
 }
 
 const SITEMAP_CU = /^\/(?:sitemap_index|[a-z0-9_-]+-sitemap\d*)\.xml$/i;
+const DANH_MUC_CU = /^\/danh-muc-san-pham\/(?:[a-z0-9-]+\/)*([a-z0-9-]+)\/?$/i;
 
 export const config = {
   // Bỏ qua tài nguyên nội bộ, trang quản trị, API, tệp gốc WordPress, ảnh mới, thư mục tĩnh trong public/ và tệp hệ thống của
