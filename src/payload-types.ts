@@ -536,7 +536,50 @@ export interface BaiViet {
   kyThuatDuyet?: string | null;
   ngayCapNhatNoiDung?: string | null;
   anhDaiDien?: (number | null) | Media;
+  /**
+   * Hiện dưới ảnh đầu bài. Mô tả ảnh cho người khiếm thị nhập ở trường Alt của ảnh trong thư viện.
+   */
+  chuThichAnh?: string | null;
   tomTat?: string | null;
+  /**
+   * Khối đầu thân bài: 1 đoạn 40–90 chữ trả lời thẳng câu hỏi của bài + vài ý chính. Để trống nếu bài không cần.
+   */
+  traLoiNhanh?: {
+    doan?: string | null;
+    yChinh?:
+      | {
+          y: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Hiện thành khối riêng sau nội dung bài. Muốn đặt khối giữa bài: trong Nội dung (HTML) dùng <aside class="luu-y">…</aside> (hoặc canh-bao, meo, khuyen-nghi).
+   */
+  khoiLuuY?:
+    | {
+        loai: 'luu-y' | 'canh-bao' | 'meo' | 'khuyen-nghi';
+        tieuDe?: string | null;
+        noiDung: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Tài liệu hãng, tiêu chuẩn, bài nghiên cứu đã dùng để viết bài. Chỉ ghi nguồn có thật, mở được.
+   */
+  nguonThamKhao?:
+    | {
+        ten: string;
+        loai?: ('datasheet' | 'nha-san-xuat' | 'tieu-chuan' | 'nghien-cuu' | 'tin-tuc') | null;
+        url: string;
+        ghiChu?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Chọn tối đa 6 bài. Để trống: trang tự lấy bài cùng chuyên mục.
+   */
+  baiLienQuan?: (number | BaiViet)[] | null;
   noiDung?: string | null;
   tepDinhKem?: (number | TaiLieu)[] | null;
   sanPhamLienQuan?: (number | SanPham)[] | null;
@@ -1337,7 +1380,37 @@ export interface BaiVietSelect<T extends boolean = true> {
   kyThuatDuyet?: T;
   ngayCapNhatNoiDung?: T;
   anhDaiDien?: T;
+  chuThichAnh?: T;
   tomTat?: T;
+  traLoiNhanh?:
+    | T
+    | {
+        doan?: T;
+        yChinh?:
+          | T
+          | {
+              y?: T;
+              id?: T;
+            };
+      };
+  khoiLuuY?:
+    | T
+    | {
+        loai?: T;
+        tieuDe?: T;
+        noiDung?: T;
+        id?: T;
+      };
+  nguonThamKhao?:
+    | T
+    | {
+        ten?: T;
+        loai?: T;
+        url?: T;
+        ghiChu?: T;
+        id?: T;
+      };
+  baiLienQuan?: T;
   noiDung?: T;
   tepDinhKem?: T;
   sanPhamLienQuan?: T;

@@ -61,6 +61,8 @@ function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: G
       th: ["colspan", "rowspan", "scope"],
       "*": ["id"],
     },
+    // Mẫu bài viết chung (26/11): khối lưu ý giữa bài — <aside class="luu-y|canh-bao|meo|khuyen-nghi">.
+    allowedClasses: { aside: ["luu-y", "canh-bao", "meo", "khuyen-nghi"] },
     allowedIframeHostnames: ["www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "player.vimeo.com", "www.google.com"],
     exclusiveFilter: (frame) => frame.tag === "iframe" && !NHUNG_CHO_PHEP.test(frame.attribs.src ?? ""),
     transformTags: {

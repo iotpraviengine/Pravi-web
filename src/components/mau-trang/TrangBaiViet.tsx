@@ -3,18 +3,19 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
-import type { CauHoi } from "@/fields/xacMinh";
+import { cauHoiCongKhai, type CauHoi } from "@/fields/xacMinh";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
-import { chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheBaiViet, TheSanPham, type AnhCongKhai, type Ref } from "./chung";
-import { KhoiHoiDap } from "./KhoiHoiDap";
-import { MoRong } from "./MoRong";
-import s from "./mau-trang.module.css";
+import { chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, type AnhCongKhai, type Ref, type TheBai } from "./chung";
+import { MucLucBai } from "./MucLucBai";
+import s from "./bai-viet.module.css";
 
+type LuuY = { id?: string; loai: "luu-y" | "canh-bao" | "meo" | "khuyen-nghi"; tieuDe?: string | null; noiDung: string };
+type Nguon = { id?: string; ten: string; url: string; loai?: string | null; ghiChu?: string | null };
 type Bai = {
   id: number | string;
   tieuDe: string;
@@ -24,6 +25,7 @@ type Bai = {
   tomTat?: string | null;
   noiDung?: string | null;
   anhDaiDien?: unknown;
+  chuThichAnh?: string | null;
   chuyenMuc?: Ref[] | null;
   mucChinh?: Ref;
   loaiBai?: string | null;
@@ -32,64 +34,108 @@ type Bai = {
   ngayCapNhatNoiDung?: string | null;
   tepDinhKem?: Ref[] | null;
   sanPhamLienQuan?: Ref[] | null;
+  traLoiNhanh?: { doan?: string | null; yChinh?: { id?: string; y: string }[] | null } | null;
+  khoiLuuY?: LuuY[] | null;
+  nguonThamKhao?: Nguon[] | null;
+  baiLienQuan?: Ref[] | null;
+  hoiDap?: CauHoi[] | null;
 };
 
+const NHAN_LUU_Y: Record<LuuY["loai"], string> = { "luu-y": "Lưu ý", "canh-bao": "Cảnh báo", meo: "Mẹo", "khuyen-nghi": "Khuyến nghị" };
+const NHAN_NGUON: Record<string, string> = { datasheet: "Datasheet", "nha-san-xuat": "Nhà sản xuất", "tieu-chuan": "Tiêu chuẩn", "nghien-cuu": "Nghiên cứu", "tin-tuc": "Tin tức" };
+const chuCai = (ten: string) =>
+  ten
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(-2)
+    .map((t) => t[0]!.toUpperCase())
+    .join("");
+
 /**
- * Mẫu trang bài viết (T068). Nội dung đọc từ phiên bản đã xuất bản proxy xác thực; mọi dữ liệu LIÊN QUAN (chuyên mục, tệp
- * đính kèm, sản phẩm) đọc lại với quyền KHÁCH — bản nháp hay tài liệu trong thùng rác không lọt ra trang.
- * Khối "Sản phẩm liên quan" ẩn khi trống.
+ * Mẫu bài viết chung (26/11) — chuyển từ khung bài viết Luxwave (ArticleDetail.tsx, thứ tự khối khóa):
+ * breadcrumb → hero (chuyên mục, tiêu đề, mô tả ngắn, ngày/tác giả) → thân bài [nội dung | mục lục 14rem]:
+ * trả lời nhanh → mục lục điện thoại → ảnh đầu bài → nội dung → khối lưu ý → FAQ → nguồn → tài liệu, sản phẩm →
+ * chia sẻ → tác giả → bài trước/sau → bài liên quan (nền xám).
+ * Mọi khối tùy chọn: trống dữ liệu thì không hiện cả tiêu đề. Bài cũ (chỉ có nội dung HTML) vẫn hiển thị đúng.
+ * Dữ liệu liên quan (chuyên mục, tệp, sản phẩm, bài) đọc với quyền KHÁCH — bản nháp/thùng rác không lọt ra trang.
  */
 export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const b = doc as unknown as Bai;
   const payload = await layPayload();
-  // Mục hiển thị chính đứng đầu (T114): breadcrumb theo nó; chưa chọn thì theo chuyên mục đầu như trước.
   const idsCm = [...new Set([...idsCua([b.mucChinh]), ...idsCua(b.chuyenMuc)])];
   const idsTep = idsCua(b.tepDinhKem);
   const idsSp = idsCua(b.sanPhamLienQuan);
-  const [cmR, tepR, spR] = await Promise.all([
+  const idsLq = idsCua(b.baiLienQuan).filter((x) => String(x) !== String(b.id));
+  const [cmR, tepR, spR, lqChonR] = await Promise.all([
     idsCm.length ? payload.find({ collection: "chuyen-muc", where: { id: { in: idsCm } }, limit: 10, depth: 0, overrideAccess: false, select: { ten: true, slug: true } }) : null,
     idsTep.length ? payload.find({ collection: "tai-lieu", where: { id: { in: idsTep } }, limit: 50, depth: 1, overrideAccess: false, select: { ten: true, file: true } }) : null,
     idsSp.length ? laySanPhamCongKhai({ id: { in: idsSp } }, 12) : null,
+    idsLq.length ? layBaiCongKhai({ id: { in: idsLq } }, 6) : null,
   ]);
   const cm0 = (cmR?.docs ?? []) as unknown as { id: number | string; ten: string; slug: string }[];
   const cm = idsCm.map((id) => cm0.find((c) => String(c.id) === String(id))).filter((c): c is (typeof cm0)[number] => Boolean(c));
-  // Mục là mục menu cấp 1 (Giải pháp) thì không nằm dưới "Tin tức".
   const dh = await docDieuHuong();
   const cap1 = cm[0] ? tatCaMuc(dh).some((m) => m.href === duongDanChuan(cm[0].slug)) : false;
   const laTin = !b.loaiBai || ["tin-tuc", "doi-ngoai", "su-kien", "noi-bo"].includes(b.loaiBai);
   const tep = ((tepR?.docs ?? []) as unknown as { id: number | string; ten: string; file?: { url?: string | null } | null }[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const sp = spR?.docs ?? [];
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
-  // Bài theo luxwave.vn (sếp chốt 21/11): mỗi H2 có neo để làm mục lục "Trên trang" ở cột phải (máy tính).
+
+  // Mục lục tự sinh từ H2 (giữ id sẵn có để link chia sẻ cũ vẫn nhảy đúng; id mới không trùng id nào trong bài).
   const mucLuc: { id: string; ten: string }[] = [];
-  // 23/11: dựng đoạn kiểu WordPress, bỏ link thô / dòng rao / "Xem nhiều hơn"; giữ bảng, cấp tiêu đề, video (tắt tự phát).
   const htmlSach = b.noiDung ? chuanHoaNoiDungCu(lamSachHtml(b.noiDung).html, { layDoanDau: false, haCap: false, giuVideo: true }).html : "";
-  // Fable X-08: giữ id sẵn có (link chia sẻ #ftoc-heading-… vẫn nhảy đúng); id mới không trùng bất kỳ id nào trong bài.
   const daDung = new Set<string>([...htmlSach.matchAll(/\sid="([^"]+)"/gi)].map((m) => m[1]));
-  const noiDung = htmlSach.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
-    // Fable X-02: chữ mục lục giải mã thực thể (&amp; → &) trước khi hiện và trước khi tạo neo.
-    const ten = chuThuong(ben);
-    const idCu = (thuocTinh ?? "").match(/\sid="([^"]+)"/i)?.[1];
-    let id = idCu;
-    if (!id) {
-      id = taoSlug(ten) || `muc-${mucLuc.length + 1}`;
-      while (daDung.has(id)) id += "-2";
-      daDung.add(id);
-    }
-    if (ten) mucLuc.push({ id, ten });
-    return idCu ? `<h2${thuocTinh}>${ben}</h2>` : `<h2${thuocTinh ?? ""} id="${id}">${ben}</h2>`;
-  });
-  const phutDoc = Math.max(1, Math.round(noiDung.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
-  const lienQuan = cm[0] ? await layBaiCongKhai({ and: [{ chuyenMuc: { in: [cm[0].id] } }, { id: { not_equals: b.id } }] }, 3) : null;
+  const noiDung = htmlSach
+    .replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
+      const ten = chuThuong(ben);
+      const idCu = (thuocTinh ?? "").match(/\sid="([^"]+)"/i)?.[1];
+      let id = idCu;
+      if (!id) {
+        id = taoSlug(ten) || `muc-${mucLuc.length + 1}`;
+        while (daDung.has(id)) id += "-2";
+        daDung.add(id);
+      }
+      if (ten) mucLuc.push({ id, ten });
+      return idCu ? `<h2${thuocTinh}>${ben}</h2>` : `<h2${thuocTinh ?? ""} id="${id}">${ben}</h2>`;
+    })
+    // Bảng cuộn ngang trong khung (không tràn trang trên điện thoại).
+    .replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="bang-cuon">${t}</div>`);
+
+  const traLoi = b.traLoiNhanh?.doan?.trim() ? b.traLoiNhanh : null;
+  const yChinh = (traLoi?.yChinh ?? []).map((x) => x.y?.trim()).filter(Boolean) as string[];
+  const luuY = (b.khoiLuuY ?? []).filter((k) => k.noiDung?.trim());
+  const nguon = (b.nguonThamKhao ?? []).filter((n) => n.ten?.trim() && /^https?:\/\//i.test(n.url ?? ""));
+  const faq = cauHoiCongKhai(b.hoiDap);
+  // Mục lục: H2 của bài + các khối cấu trúc có thật (Luxwave tối ưu #2: nhảy tới FAQ / lưu ý).
+  const mucLucDu = [...mucLuc, ...(luuY.length ? [{ id: "luu-y", ten: "Lưu ý" }] : []), ...(faq.length ? [{ id: "cau-hoi", ten: "Câu hỏi thường gặp" }] : [])];
+  const coMucLuc = mucLucDu.length >= 3;
+
+  // Bài liên quan: chọn tay trước; trống thì cùng chuyên mục. Bài trước/sau: theo ngày đăng.
+  const lienQuan: TheBai[] = lqChonR?.docs.length
+    ? idsLq.map((id) => lqChonR.docs.find((x) => String(x.id) === String(id))).filter((x): x is TheBai => Boolean(x))
+    : cm[0]
+      ? (await layBaiCongKhai({ and: [{ chuyenMuc: { in: [cm[0].id] } }, { id: { not_equals: b.id } }] }, 3)).docs
+      : // Bài cũ không gắn chuyên mục: lấy bài mới cùng loại bài.
+        (await layBaiCongKhai({ and: [{ loaiBai: { equals: b.loaiBai || "tin-tuc" } }, { id: { not_equals: b.id } }] }, 3)).docs;
+  const [truocR, sauR] = b.ngayDang
+    ? await Promise.all([
+        layBaiCongKhai({ and: [{ ngayDang: { less_than: b.ngayDang } }, { id: { not_equals: b.id } }] }, 1),
+        payload.find({ collection: "bai-viet", where: { and: [{ ngayDang: { greater_than: b.ngayDang } }, { id: { not_equals: b.id } }] }, sort: ["ngayDang", "id"], limit: 1, depth: 0, overrideAccess: false, select: { tieuDe: true, slug: true } }),
+      ])
+    : [null, null];
+  const truoc = truocR?.docs[0] as { tieuDe: string; slug: string } | undefined;
+  const sau = sauR?.docs[0] as unknown as { tieuDe: string; slug: string } | undefined;
+
   const tomTatSach = b.tomTat ? chuThuong(b.tomTat) : "";
   const url = absolute(duongDanChuan(b.slug));
+  const nhanMuc = cm[0]?.ten ?? NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? "Tin tức";
+  const ngayCapNhat = b.ngayCapNhatNoiDung && b.ngayCapNhatNoiDung !== b.ngayDang ? b.ngayCapNhatNoiDung : null;
 
   return (
-    <main className={`container ${s.baiMain}`}>
+    <main className={s.trang}>
       <JsonLd
         nodes={[
           {
-            // Sườn "Cho máy đọc": NewsArticle cho tin thật; Article cho kiến thức, so sánh, bài dự án.
             "@type": laTin ? "NewsArticle" : "Article",
             "@id": `${url}#bai`,
             headline: b.tieuDe,
@@ -101,123 +147,283 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             ...(b.tomTat ? { description: b.tomTat } : {}),
             author: b.nguoiViet ? { "@type": "Person", name: b.nguoiViet } : thamChieuToChuc,
             publisher: thamChieuToChuc,
+            ...(nguon.length ? { citation: nguon.map((n) => ({ "@type": "CreativeWork", name: n.ten, url: n.url })) } : {}),
           },
+          ...(faq.length
+            ? [{ "@type": "FAQPage", mainEntity: faq.map((c) => ({ "@type": "Question", name: c.hoi, acceptedAnswer: { "@type": "Answer", text: c.dap } })) }]
+            : []),
         ]}
       />
-      {/* Đầu bài nền tối theo luxwave.vn: nhãn loại · tiêu đề · đoạn dẫn · ngày, cập nhật, thời gian đọc, người viết. */}
-      <nav aria-label="Vị trí trang" className={s.baiViTri}>
-        <ol className="breadcrumb">
-          <li>
-            <Link href="/" prefetch={false}>Trang chủ</Link>
-          </li>
-          {cap1 ? null : (
-            <li>
-              <Link href="/tin-tuc/">Tin tức</Link>
-            </li>
-          )}
-          {cm[0] ? (
-            <li>
-              <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
-            </li>
-          ) : null}
-        </ol>
-      </nav>
-      <article>
-      <header className={s.baiDau}>
-        <h1 className={s.baiTieuDe}>{b.tieuDe}</h1>
-        {tomTatSach ? <p className={s.baiDan}>{tomTatSach}</p> : null}
-        {/* Loại bài nằm trong dòng ngày giờ, không làm nhãn chữ hoa trên tiêu đề (/impeccable cấm eyebrow, rà 21/11). */}
-        <p className={s.baiMeta}>
-          <span>{NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? cm[0]?.ten ?? "Tin tức"}</span>
-          {b.ngayDang ? <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time> : null}
-          {b.ngayCapNhatNoiDung ? <span>cập nhật {ngayVN(b.ngayCapNhatNoiDung)}</span> : null}
-          {noiDung ? <span>{phutDoc} phút đọc</span> : null}
-          {b.nguoiViet ? <span data-tac-gia="">Người viết: {b.nguoiViet}</span> : null}
-          {b.kyThuatDuyet ? <span>Kỹ thuật duyệt: {b.kyThuatDuyet}</span> : null}
-        </p>
-      </header>
 
-      <div className={s.baiKhung}>
-        <div className={s.baiThan}>
-          {/* Fable X-09: điện thoại không có cột mục lục → khối gập "Trên trang" (chạy khi tắt JS). */}
-          {mucLuc.length > 1 ? (
-            <details className={s.baiMucLucNho}>
-              <summary>Trên trang ({mucLuc.length} mục)</summary>
-              <ol>
-                {mucLuc.map((m) => (
-                  <li key={m.id}>
-                    <a href={`#${m.id}`}>{m.ten}</a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          ) : null}
-          {anh?.url ? (
-            <p className={s.baiAnh}>
-              <img src={anh.url} alt={anh.alt || ""} decoding="async" />
-            </p>
-          ) : null}
-          {noiDung ? (
-            <MoRong thuGonDuoc={false}>
-              <div className="prose" data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} />
-            </MoRong>
-          ) : null}
-
-          {tep.length ? (
-            <section className={s.khoi} aria-labelledby="tep-dinh-kem">
-              <h2 id="tep-dinh-kem">Tài liệu tải về</h2>
-              <ul className={s.dsTaiLieu}>
-                {tep.map((t) => (
-                  <li key={t.id}>
-                    <a href={t.file!.url!}>{t.ten} (PDF)</a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          {cm.length > 1 ? (
-            <p className={s.baiChuyenMuc} aria-label="Chuyên mục">
-              {cm.map((c) => (
-                <a key={c.id} href={duongDanChuan(c.slug)}>
-                  {c.ten}
-                </a>
-              ))}
-            </p>
-          ) : null}
-        </div>
-        {mucLuc.length > 1 ? (
-          <aside className={s.baiMucLuc} aria-label="Trên trang">
-            <p>Trên trang</p>
-            <ol>
-              {mucLuc.map((m) => (
-                <li key={m.id}>
-                  <a href={`#${m.id}`}>{m.ten}</a>
-                </li>
-              ))}
-            </ol>
-          </aside>
-        ) : null}
+      <div className={`${s.khung} ${s.vitri}`}>
+        <nav aria-label="Vị trí trang">
+          <ol className="breadcrumb">
+            <li>
+              <Link href="/" prefetch={false}>
+                Trang chủ
+              </Link>
+            </li>
+            {cap1 ? null : (
+              <li>
+                <Link href="/tin-tuc/">Tin tức</Link>
+              </li>
+            )}
+            {cm[0] ? (
+              <li>
+                <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
+              </li>
+            ) : null}
+            <li aria-current="page">{b.tieuDe}</li>
+          </ol>
+        </nav>
       </div>
-      </article>
 
-      {sp.length ? (
-        <section className={`${s.khoi} section-sm`} aria-labelledby="sp-lien-quan">
-          <h2 id="sp-lien-quan">{laTin ? "Sản phẩm nhắc tới" : "Sản phẩm liên quan"}</h2>
-          <div className={s.luoi}>
-            {sp.map((x) => (
-              <TheSanPham key={x.id} sp={x} />
-            ))}
+      <article>
+        <header className={s.hero}>
+          <div className={s.khung}>
+            <p className={s.chuyenMuc}>{cm[0] ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}</p>
+            <h1 className={s.tieuDe}>{b.tieuDe}</h1>
+            {tomTatSach ? <p className={s.dan}>{tomTatSach}</p> : null}
+            <div className={s.meta}>
+              {b.ngayDang ? (
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
+                  {ngayCapNhat ? <span className={s.phu}>· cập nhật {ngayVN(ngayCapNhat)}</span> : null}
+                </span>
+              ) : null}
+              {b.nguoiViet ? (
+                <span data-tac-gia="">
+                  <span className={s.chuCai} aria-hidden="true">
+                    {chuCai(b.nguoiViet)}
+                  </span>
+                  {b.nguoiViet}
+                  {b.kyThuatDuyet ? <span className={s.phu}>· kỹ thuật duyệt: {b.kyThuatDuyet}</span> : null}
+                </span>
+              ) : b.kyThuatDuyet ? (
+                <span>Kỹ thuật duyệt: {b.kyThuatDuyet}</span>
+              ) : null}
+            </div>
+          </div>
+        </header>
+
+        <section className={s.than}>
+          <div className={`${s.khung} ${coMucLuc ? "" : s.khungHep}`}>
+            <div className={`${s.luoi} ${coMucLuc ? s.coMucLuc : ""}`}>
+              <div className={s.prose}>
+                {traLoi ? (
+                  <aside className={`${s.traLoi} answer-box`} aria-label="Trả lời nhanh">
+                    <p className={s.nhanNho}>Tóm tắt</p>
+                    <p>{traLoi.doan}</p>
+                    {yChinh.length ? (
+                      <ul>
+                        {yChinh.map((y, i) => (
+                          <li key={i}>{y}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </aside>
+                ) : null}
+
+                {coMucLuc ? (
+                  <details className={s.mucLucDt}>
+                    <summary>Trên trang</summary>
+                    <ol>
+                      {mucLucDu.map((m) => (
+                        <li key={m.id}>
+                          <a href={`#${m.id}`}>{m.ten}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                ) : null}
+
+                {anh?.url ? (
+                  <figure className={s.anhDau}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
+                    <img src={anh.url} alt={anh.alt || ""} decoding="async" />
+                    {b.chuThichAnh?.trim() ? <figcaption>{b.chuThichAnh}</figcaption> : null}
+                  </figure>
+                ) : null}
+
+                {noiDung ? <div data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+
+                {luuY.length ? (
+                  <section className={s.khoi} aria-labelledby="luu-y">
+                    <p className={s.eyebrow}>Lưu ý</p>
+                    <h2 id="luu-y" className={s.h2}>
+                      Cần lưu ý
+                    </h2>
+                    <ul className={s.dsLuuY}>
+                      {luuY.map((k, i) => (
+                        <li key={k.id ?? i} className={s.oLuuY} data-loai={k.loai}>
+                          <b>{k.tieuDe?.trim() || NHAN_LUU_Y[k.loai]}</b>
+                          <span>{k.noiDung}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
+
+                {faq.length ? (
+                  <section className={s.khoi} aria-labelledby="cau-hoi">
+                    <p className={s.eyebrow}>FAQ</p>
+                    <h2 id="cau-hoi" className={s.h2}>
+                      Câu hỏi thường gặp
+                    </h2>
+                    <div className={s.faq}>
+                      {faq.map((c, i) => (
+                        <details key={c.id ?? i}>
+                          <summary>{c.hoi}</summary>
+                          <p>{c.dap}</p>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
+                {nguon.length ? (
+                  <section className={s.nguon} aria-label="Nguồn tham khảo">
+                    <p className={s.nhanNho}>Nguồn tham khảo</p>
+                    <ol>
+                      {nguon.map((n, i) => (
+                        <li key={n.id ?? i}>
+                          <span className={s.so}>{i + 1}.</span>
+                          {n.loai && NHAN_NGUON[n.loai] ? <span className={s.loai}>{NHAN_NGUON[n.loai]}</span> : null}
+                          <span>
+                            <a href={n.url} target="_blank" rel={n.loai === "tin-tuc" ? "noopener noreferrer nofollow" : "noopener noreferrer"}>
+                              <span>{n.ten}</span>
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              </svg>
+                            </a>
+                            {n.ghiChu?.trim() ? <span className={s.ghiChu}>{n.ghiChu}</span> : null}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ) : null}
+
+                {tep.length ? (
+                  <section className={s.khoiNgan} aria-labelledby="tep-dinh-kem">
+                    <h2 id="tep-dinh-kem">Tài liệu tải về</h2>
+                    <ul className={s.dsKhung}>
+                      {tep.map((t) => (
+                        <li key={t.id}>
+                          <a href={t.file!.url!}>
+                            <span>
+                              <span className={s.nhanNho}>PDF</span>
+                              <b>{t.ten}</b>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
+
+                {sp.length ? (
+                  <section className={s.khoiNgan} aria-labelledby="sp-lien-quan">
+                    <h2 id="sp-lien-quan">{laTin ? "Sản phẩm nhắc tới" : "Sản phẩm liên quan"}</h2>
+                    <ul className={s.dsKhung}>
+                      {sp.map((x) => {
+                        const hang = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string }).ten : null;
+                        return (
+                          <li key={x.id}>
+                            <a href={duongDanChuan(x.slug)}>
+                              <span>
+                                {hang ? <span className={s.nhanNho}>{hang}</span> : null}
+                                <b>{x.ten}</b>
+                              </span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ) : null}
+
+                <div className={s.chiaSe}>
+                  <span>Chia sẻ:</span>
+                  <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
+                    Facebook
+                  </a>
+                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </div>
+
+                {b.nguoiViet ? (
+                  <aside className={s.tacGia} aria-label={`Bài viết bởi ${b.nguoiViet}`}>
+                    <span className={s.vong} aria-hidden="true">
+                      {chuCai(b.nguoiViet)}
+                    </span>
+                    <div>
+                      <p className={s.nhanNho}>Bài viết bởi</p>
+                      <p className={s.ten}>{b.nguoiViet}</p>
+                      {b.kyThuatDuyet ? <p className={s.phu}>Kỹ thuật duyệt: {b.kyThuatDuyet}</p> : null}
+                    </div>
+                  </aside>
+                ) : null}
+
+                {truoc || sau ? (
+                  <nav className={s.truocSau} aria-label="Bài trước, bài sau">
+                    {truoc ? (
+                      <a href={duongDanChuan(truoc.slug)}>
+                        <span className={s.nhanNho}>Bài trước</span>
+                        <b>{truoc.tieuDe}</b>
+                      </a>
+                    ) : (
+                      <span />
+                    )}
+                    {sau ? (
+                      <a href={duongDanChuan(sau.slug)} className={s.sau}>
+                        <span className={s.nhanNho}>Bài sau</span>
+                        <b>{sau.tieuDe}</b>
+                      </a>
+                    ) : null}
+                  </nav>
+                ) : null}
+              </div>
+
+              {coMucLuc ? (
+                <aside className={s.ray}>
+                  <MucLucBai muc={mucLucDu} />
+                </aside>
+              ) : null}
+            </div>
           </div>
         </section>
-      ) : null}
-      <KhoiHoiDap ds={(doc as { hoiDap?: CauHoi[] | null }).hoiDap} />
-      {lienQuan?.docs.length ? (
-        <section className={`${s.khoi} section-sm ${s.dai}`} aria-labelledby="bai-lien-quan">
-          <h2 id="bai-lien-quan">Bài liên quan</h2>
-          <div className={s.luoiBai}>
-            {lienQuan.docs.map((x) => (
-              <TheBaiViet key={x.id} bai={x} />
-            ))}
+      </article>
+
+      {lienQuan.length ? (
+        <section className={s.lienQuan} aria-labelledby="bai-lien-quan">
+          <div className={s.khung}>
+            <header>
+              <p className={s.eyebrow}>Đọc thêm</p>
+              <h2 id="bai-lien-quan">Bài viết liên quan</h2>
+            </header>
+            <ul>
+              {lienQuan.slice(0, 3).map((x) => {
+                const a = x.anhDaiDien && typeof x.anhDaiDien === "object" ? (x.anhDaiDien as AnhCongKhai) : null;
+                return (
+                  <li key={x.id}>
+                    <a href={duongDanChuan(x.slug)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
+                      {a?.url ? <img src={a.url} alt="" loading="lazy" decoding="async" /> : null}
+                      <span className={s.chu}>
+                        <b>{x.tieuDe}</b>
+                        {x.ngayDang ? <time dateTime={x.ngayDang}>{ngayVN(x.ngayDang)}</time> : null}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       ) : null}
