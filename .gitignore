@@ -51,6 +51,8 @@ next-env.d.ts
 # kết quả kiểm thử
 /test-results/
 /playwright-report/
+/bao-cao-giao-dien/
+/tests/giao-dien/anh-chuan/
 /.lighthouseci/
 
 # Bản chạy trên máy (docker/local): mật khẩu ngẫu nhiên và ảnh tải lên

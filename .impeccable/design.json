@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T20:30:00+07:00",
+  "title": "Design System: SKV Lighting",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Đỏ SKV", "canonical": "#d23a1f" },
+      "ink": { "role": "neutral", "displayName": "Mực", "canonical": "#1d1d1f" },
+      "paper": { "role": "neutral", "displayName": "Giấy", "canonical": "#ffffff" },
+      "paper-alt": { "role": "neutral", "displayName": "Giấy xám", "canonical": "#f5f5f7" },
+      "stage-dark": { "role": "neutral", "displayName": "Sân khấu tối", "canonical": "#0b0c0e" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Chỉ H1 đầu trang." },
+      "headline": { "displayName": "Headline", "purpose": "Tiêu đề phần (H2)." },
+      "title": { "displayName": "Title", "purpose": "Tên công trình, bài, nhóm thiết bị." },
+      "body": { "displayName": "Body", "purpose": "Văn thân." },
+      "label": { "displayName": "Label", "purpose": "Ngày, số lượng, chú thích; không dưới 13 px." }
+    },
+    "shadows": [
+      { "name": "bong-noi", "value": "0 12px 32px rgba(0, 0, 0, 0.12)", "purpose": "Chỉ cho thứ nổi trên nội dung: nút Zalo nổi, menu mở." }
+    ],
+    "motion": [
+      { "name": "em", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Rê chuột ô ảnh (0,6 s), mũi tên liên kết (0,3 s), nút (0,2 s)." }
+    ],
+    "breakpoints": [
+      { "name": "dien-thoai", "value": "max-width: 639px" },
+      { "name": "may-tinh-bang", "value": "max-width: 1023px" },
+      { "name": "dau-trang-day-du", "value": "min-width: 1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nút chính (nền sáng)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hành động chính trên nền sáng.",
+      "html": "<a class=\"ds-nut\" href=\"#\">Xem công trình</a>",
+      "css": ".ds-nut { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #1d1d1f; color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s cubic-bezier(.22,1,.36,1), transform .2s; } .ds-nut:hover { background: #d23a1f; } .ds-nut:focus-visible { outline: 2px solid #d23a1f; outline-offset: 3px; } .ds-nut:active { transform: scale(.97); }"
+    },
+    {
+      "name": "Nút trên nền tối",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Hành động chính đè video hoặc trong khối kết.",
+      "html": "<div style=\"background:#0b0c0e;padding:24px\"><a class=\"ds-nut-sang\" href=\"#\">Nhắn Zalo cho SKV</a></div>",
+      "css": ".ds-nut-sang { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #fff; color: #1d1d1f; font-weight: 600; text-decoration: none; } .ds-nut-sang:hover { background: #e9e9ee; } .ds-nut-sang:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Liên kết mũi tên",
+      "kind": "custom",
+      "refersTo": "link-arrow",
+      "description": "Dẫn tới trang tổng của một phần.",
+      "html": "<a class=\"ds-lk\" href=\"#\">Tất cả sản phẩm</a>",
+      "css": ".ds-lk { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #d23a1f; font-weight: 600; text-decoration: none; } .ds-lk::after { content: '→'; transition: transform .3s cubic-bezier(.22,1,.36,1); } .ds-lk:hover::after { transform: translateX(4px); } .ds-lk:focus-visible { outline: 2px solid #d23a1f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Thẻ công trình",
+      "kind": "card",
+      "refersTo": "image-tile",
+      "description": "Ảnh 3:2 bo 6 px, tên 600, dòng phụ xám.",
+      "html": "<a class=\"ds-the\" href=\"#\"><span class=\"ds-anh\"></span><b>Màn hình LED P2.5 hội trường UBND</b><span>Hội trường · 2024</span></a>",
+      "css": ".ds-the { display: grid; gap: 10px; width: 260px; color: #1d1d1f; text-decoration: none; } .ds-anh { display: block; aspect-ratio: 3/2; border-radius: 6px; background: #f5f5f7; } .ds-the b { font-size: 18px; line-height: 1.35; font-weight: 600; } .ds-the span:last-child { font-size: 14px; color: #6e6e73; } .ds-the:hover b, .ds-the:focus-visible b { color: #d23a1f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Phòng trưng bày kỹ thuật",
+    "overview": "Trang web là một showroom sáng và sạch, nơi ảnh công trình thật là nhân vật chính. Khách chủ yếu xem trên điện thoại; khi đẹp và nhiều thông tin xung đột trên điện thoại, thông tin thắng.",
+    "keyCharacteristics": [
+      "Nền sáng, phẳng, phân lớp bằng tông.",
+      "Ảnh công trình thật, bo góc nhẹ.",
+      "Một phông Familjen Grotesk, đậm 600 cho tiêu đề.",
+      "Đỏ SKV chỉ cho liên kết và trạng thái.",
+      "Điện thoại dày thông tin, ít cuộn."
+    ],
+    "rules": [
+      { "name": "The No Dark Slab Rule", "body": "Không đặt mảng nền tối cả chiều ngang chỉ để chứa chữ trên trang nền sáng.", "section": "colors" },
+      { "name": "The Red On Grey Rule", "body": "Chữ đỏ trên nền paper-alt dùng link, không dùng accent (4,41:1).", "section": "colors" },
+      { "name": "The Red Points The Way Rule", "body": "Đỏ SKV dưới 5% diện tích màn hình, chỉ để chỉ hướng.", "section": "colors" },
+      { "name": "The First Screen Rule", "body": "Màn đầu 390×844 thấy đầu trang và tiêu đề phần kế tiếp.", "section": "layout" },
+      { "name": "The Scroll Budget Rule", "body": "Trang chủ 390 px không dài quá khoảng 4.200 px (trừ chân trang).", "section": "layout" },
+      { "name": "The Landscape Media Rule", "body": "Video/ảnh ngang không bị cắt vào khung dọc trên điện thoại.", "section": "layout" },
+      { "name": "The Flat Page Rule", "body": "Thẻ và ô ảnh không bóng đổ, không viền.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do kiểm mọi thay đổi giao diện bằng ảnh chụp ở 360 và 390 px (npm run chup:giao-dien) trước khi báo xong.",
+      "Do giữ vùng bấm tối thiểu 44×44 px trên điện thoại.",
+      "Do dùng ảnh rộng ít nhất gấp 2 bề ngang ô hiển thị.",
+      "Do ưu tiên mật độ trên điện thoại: dải cuộn 42%, lưới 3 cột, danh sách ảnh trái 96–104 px.",
+      "Do để máy tính giữ nguyên khi sửa riêng cho điện thoại."
+    ],
+    "donts": [
+      "Don't đặt mảng nền tối cả chiều ngang không có hình giữa các phần nền sáng.",
+      "Don't cắt video/ảnh ngang vào khung dọc trên điện thoại.",
+      "Don't dùng đỏ SKV làm nền khối, viền hay chữ tiêu đề đứng yên.",
+      "Don't thêm bóng đổ hay viền cho thẻ nội dung.",
+      "Don't để chữ dưới 13 px, hoặc chữ trắng đè lên vùng video sáng mà không có lớp tối.",
+      "Don't để trang tràn ngang ở 360 px."
+    ]
+  }
+}

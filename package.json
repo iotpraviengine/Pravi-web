@@ -16,6 +16,8 @@
     "generate:importmap": "payload generate:importmap",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "chup:giao-dien": "playwright test -c playwright.giao-dien.config.ts",
+    "chup:giao-dien:cap-nhat": "playwright test -c playwright.giao-dien.config.ts --update-snapshots",
     "test:lighthouse": "lhci autorun",
     "quet:a11y": "tsx scripts/quet-a11y/index.ts",
     "quet:url": "tsx scripts/quet-url/index.ts",
