@@ -13,7 +13,7 @@ xác nhận trong ngày chuyển. Ghi nhật ký từng bước vào `vps-skv/KH
 | Google Tag Manager `GTM-NW53C6BK` chỉ bật ở site chính | Đã có trong code (d1b3c18) |
 | Sao lưu hằng đêm web mới lên Drive + diễn tập khôi phục | Cron 02:40, chạy thử + khôi phục khớp số bản ghi 26/11 |
 | `/feed/` không 404 | Chuyển hướng về /tin-tuc/ (migration 20261126_120000) |
-| Số liệu Search Console 8 tuần (mốc SC-002) → `docs/so-lieu-truoc-chuyen.md` | **Chưa**: cần người có quyền Search Console xuất hoặc cấp quyền |
+| Số liệu Search Console (mốc SC-002) → `docs/so-lieu-truoc-chuyen.md` | Có mốc 7 ngày (17–23/11); nên xuất thêm bản 3 tháng ngay trước ngày chuyển |
 | Người dùng chốt giao diện các trang chính (trang chủ, hub, bài viết) | **Chưa**: mới chốt trang sản phẩm |
 | Kiểm Lighthouse điện thoại + quét khả năng truy cập toàn site (T085, T087) | **Chưa** |
 
