@@ -24,13 +24,15 @@ type Props = {
   boDi: string[];
   /** Thêm vào sau số kết quả, ví dụ "trang 1/2". */
   phu?: string;
+  /** Trang hãng (27/11): một hàng gọn trên máy tính (không dải nền, ô chọn hẹp), điện thoại như cũ. */
+  gon?: boolean;
   children?: ReactNode;
 };
 
 const khongDangKy = () => () => {};
 const RONG: ThamSoLoc = { nhom: null, hang: null, moiTruong: null, buoc: null, trang: 1 };
 
-export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, children }: Props) {
+export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -128,7 +130,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, children }
     <div className={k.vung} data-dang-tai={dangTai || undefined}>
       <form
         ref={form}
-        className={`${k.form} ${daSan ? k.daSan : ""}`}
+        className={`${k.form} ${daSan ? k.daSan : ""} ${gon ? k.gon : ""}`}
         action={goc}
         method="get"
         aria-labelledby={`${idTam}-tieu-de`}

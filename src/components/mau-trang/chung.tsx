@@ -40,12 +40,20 @@ export async function laySanPhamCongKhai(where: Record<string, unknown>, limit: 
   return { docs: r.docs as unknown as TheSp[], tong: r.totalDocs };
 }
 
-export function TheSanPham({ sp }: { sp: TheSp }) {
-  const anh = anhDau(sp.anh);
+/**
+ * Thẻ sản phẩm. `anhChon` (trang hãng, 27/11): ảnh thiết bị đã chọn (chonAnhThietBi) đặt trong khung 4:3 nền trắng, phóng để
+ * thiết bị chiếm cỡ đều nhau giữa các thẻ; không truyền thì giữ thẻ vuông như các trang khác.
+ */
+export function TheSanPham({ sp, anhChon }: { sp: TheSp; anhChon?: { url: string; bienDoi?: string; phu?: boolean } | null }) {
+  const anh = anhChon ?? anhDau(sp.anh);
   const hang = sp.thuongHieu && typeof sp.thuongHieu === "object" ? (sp.thuongHieu as { ten?: string; slug?: string }) : null;
   return (
-    <a className={s.the} href={duongDanChuan(sp.slug)}>
-      <span className={s.theAnh}>{anh ? <AnhWp src={anh.url!} alt="" sizes="(min-width: 1024px) 240px, 45vw" /> : null}</span>
+    <a className={`${s.the} ${anhChon ? s.theDeu : ""}`} href={duongDanChuan(sp.slug)}>
+      <span className={s.theAnh}>
+        {anh?.url ? (
+          <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 240px, 45vw" style={anhChon?.bienDoi ? { transform: anhChon.bienDoi } : anhChon?.phu ? { objectFit: "cover" } : undefined} />
+        ) : null}
+      </span>
       <span className={s.theThan}>
         <h3>{sp.ten}</h3>
         {hang && hang.slug !== "chua-ro-hang" ? <p className={s.theHang}>{hang.ten}</p> : null}

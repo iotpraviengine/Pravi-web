@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { anhDapUng } from "@/lib/anhWp";
 
 /**
@@ -10,6 +12,7 @@ export async function AnhWp({
   sizes,
   uuTien,
   className,
+  style,
 }: {
   src: string;
   alt: string;
@@ -17,6 +20,7 @@ export async function AnhWp({
   /** Ảnh LCP: tải ngay, ưu tiên cao. Mặc định tải lười. */
   uuTien?: boolean;
   className?: string;
+  style?: CSSProperties;
 }) {
   const a = await anhDapUng(src);
   return (
@@ -29,6 +33,7 @@ export async function AnhWp({
       height={a.height}
       alt={alt}
       className={className}
+      style={style}
       decoding="async"
       {...(uuTien ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
     />

@@ -13,7 +13,10 @@ import { absolute } from "@/lib/site";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { demSanPham, dieuKienSanPham, docCayNhom, viTriNhom } from "@/lib/cayNhom";
 
-import { logoHang } from "@/lib/logoHang";
+import { existsSync } from "node:fs";
+import path from "node:path";
+
+import { chonAnhThietBi } from "@/lib/anhThietBi";
 import { noiDungGiaiPhap, noiDungNhom } from "@/lib/noiDungTrang";
 
 import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
@@ -21,6 +24,7 @@ import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTai
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
 import s from "./mau-trang.module.css";
+import h from "./hang.module.css";
 import m from "./nhom.module.css";
 import { CotDanhMuc } from "./CotDanhMuc";
 
@@ -86,7 +90,16 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // Trang hãng, khối "Dòng sản phẩm": mỗi nhóm con kèm 3 model đầu (ảnh model đầu làm ảnh thẻ).
   // Trang hãng ("Dòng sản phẩm") và trang nhóm có nhóm con ("Các loại …", bản trình sếp): mỗi nhóm con kèm 3 model đầu.
   const dong = await Promise.all(con.map(async (c) => ({ ...c, mau: (await laySanPhamCongKhai(dieuKienSanPham(cay, c.id), 3, 1, ["ten", "id"])).docs })));
-  const logo = laHang ? logoHang(n.slug, th?.logoNenToi) : null;
+  // Trang hãng (27/11): logo bản nền sáng (CMS logoNenSang, không có thì public/images/brands/logos/<hãng>-light.png) —
+  // giữ đúng màu hãng, không đặt trong ô nền đen. Ảnh thiết bị cho thẻ: chọn ảnh nền sáng, phóng đều (chonAnhThietBi).
+  const slugLogo = (th?.slug ?? n.slug).replace(/-mled$/, "");
+  const logoSang = laHang
+    ? (anhDau([(th as { logoNenSang?: unknown } | undefined)?.logoNenSang])?.url ??
+      (/^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? `/images/brands/logos/${slugLogo}-light.png` : null))
+    : null;
+  const urlsAnh = (anh: unknown) => (Array.isArray(anh) ? anh : []).map((a) => (a && typeof a === "object" ? (a as { url?: string | null }).url : null)).filter((u): u is string => Boolean(u));
+  const anhSp = laHang ? await Promise.all(spR.docs.map((x) => chonAnhThietBi(urlsAnh(x.anh)))) : [];
+  const anhDong = laHang ? await Promise.all(dong.map((d) => chonAnhThietBi(d.mau.flatMap((x) => urlsAnh(x.anh))))) : [];
   // Fable C1: ThuongHieu.gioiThieu là văn WordPress chưa duyệt (có câu "độc quyền", "hàng đầu thế giới") — không hiện. Trang
   // hãng dùng mô tả nhóm đã duyệt; chưa có thì một dòng dựng từ các dòng sản phẩm thật, không cam kết.
   const dongTen = con.map((c) => c.ten.replace(new RegExp(`\\s*${n.ten.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "i"), "").trim());
@@ -107,8 +120,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const luoiSp = (
     <>
       <div className={`${s.luoi} ${m.luoiSp}`}>
-        {spR.docs.map((x) => (
-          <TheSanPham key={x.id} sp={x} />
+        {spR.docs.map((x, i) => (
+          <TheSanPham key={x.id} sp={x} anhChon={laHang ? anhSp[i] : undefined} />
         ))}
       </div>
       {dangLoc && bl.kq.length > 0 && !spR.docs.length ? (
@@ -137,7 +150,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           },
         ]}
       />
-      <div className={`${s.dau} ${m.dau}`}>
+      <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
@@ -153,28 +166,70 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </nav>
         {/* 25/11: đầu trang gọn, căn trái (bỏ khối căn giữa cao). Trang hãng: ô logo + số liệu bên phải; trang nhóm sản phẩm:
             ô hãng chuyển sang cột phải. */}
-        <div className={laHang || (coHangPhai && !coCot) ? s.hangDau : m.dauMot}>
+        {laHang ? (
+          <div className={h.dau}>
+            {logoSang ? (
+              <span className={h.logo}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng */}
+                <img src={logoSang} alt={`Logo ${n.ten}`} decoding="async" />
+              </span>
+            ) : null}
+            <div className={logoSang ? h.chu : undefined}>
+              <h1 className={h.ten}>{n.ten}</h1>
+              {gioiThieu ? <p className={h.moTa}>{gioiThieu}</p> : null}
+              <p className={h.soLieu}>
+                <span>
+                  <b>{dinhDangSo(spR.tong)}</b> sản phẩm{con.length ? <> · <b>{dinhDangSo(con.length)}</b> dòng</> : null}
+                </span>
+                {coPhanPhoiHang ? (
+                  <span className={h.phanPhoi}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12.5 10 17 19 7" />
+                    </svg>
+                    {thX?.huyHieu?.trim() || "Phân phối chính hãng"} {th!.ten}
+                  </span>
+                ) : null}
+              </p>
+            </div>
+          </div>
+        ) : (
+        <div className={coHangPhai && !coCot ? s.hangDau : m.dauMot}>
           <div className={m.dauChu}>
             <h1 className={`${s.tenSp} ${m.ten}`}>{n.ten}</h1>
             {gioiThieu ? <p className={`${laHang ? s.dongDanLon : s.moTaNhom} ${m.moTa}`}>{gioiThieu}</p> : null}
           </div>
-          {laHang ? (
-            <div className={`${s.oLogo} theme-dark`}>
-              {logo ? <img src={logo} alt={`Logo ${n.ten}`} decoding="async" /> : <span className={s.tenHangChu}>{n.ten}</span>}
-              <p className={s.soLieuHang}>
-                {dinhDangSo(spR.tong)} sản phẩm{con.length ? ` · ${dinhDangSo(con.length)} dòng` : ""}
-              </p>
-            </div>
-          ) : coHangPhai && !coCot ? (
-            <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon />
-          ) : null}
+          {coHangPhai && !coCot ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null}
         </div>
+        )}
       </div>
 
       <div className={coCot ? m.boCuc : undefined}>
         <div className={m.chinh}>
           {/* Nhóm có nhóm con: hàng ô "Các loại …" (ảnh, tên, số sản phẩm) như trang danh mục Nam Long. */}
-          {dong.length ? (
+          {dong.length && laHang ? (
+            <section className={h.dong} aria-labelledby="dong-san-pham">
+              <h2 id="dong-san-pham" className={h.dongTieu}>
+                Dòng sản phẩm {n.ten}
+              </h2>
+              <ul className={h.luoiDong}>
+                {dong.map((d, i) => {
+                  const a = anhDong[i];
+                  return (
+                    <li key={d.id}>
+                      <a className={h.oDong} href={duongDanChuan(d.slug)}>
+                        <span className={h.khungAnh} aria-hidden="true">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- ảnh WordPress tĩnh */}
+                          {a?.url ? <img src={a.url} alt="" loading="lazy" decoding="async" style={a.bienDoi ? { transform: a.bienDoi } : a.phu ? { objectFit: "cover" } : undefined} /> : null}
+                        </span>
+                        <span className={h.oDongTen}>{d.ten}</span>
+                        <span className={h.oDongSo}>{dinhDangSo(d.so)} sản phẩm</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : dong.length ? (
             <section className={m.khoiLoai} aria-labelledby="dong-san-pham">
               <h2 id="dong-san-pham" className={m.tieuDeNho}>
                 {laHang ? `Dòng sản phẩm ${n.ten}` : `Các loại ${thuongDau(n.ten)}`}
@@ -213,7 +268,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
             </nav>
           ) : null}
 
-      <section id="san-pham" className={`${s.khoi} ${m.khoiSp}`} aria-label={`Sản phẩm thuộc ${n.ten}`}>
+      <section id="san-pham" className={`${s.khoi} ${m.khoiSp} ${laHang ? h.khoiSp : ""}`} aria-label={`Sản phẩm thuộc ${n.ten}`}>
         <div className={s.dauKhoi}>
           <h2 className={s.tieuDeKhoi}>Sản phẩm {laHang ? n.ten : thuongDau(n.ten)}</h2>
           <span className={s.demKhoi}>
@@ -222,7 +277,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </span>
         </div>
         {bl.truong.length || dangLoc ? (
-          <BoLocSanPham goc={duongDanChuan(n.slug)} t={bl.t} truong={bl.truong} chip={bl.chip} soKq={bl.kq.length} boDi={bl.boDi}>
+          <BoLocSanPham goc={duongDanChuan(n.slug)} t={bl.t} truong={bl.truong} chip={bl.chip} soKq={bl.kq.length} boDi={bl.boDi} gon={laHang}>
             {luoiSp}
           </BoLocSanPham>
         ) : (
@@ -321,7 +376,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </MoRong>
         </div>
       ) : null}
-      {coPhanPhoiHang ? (
+      {/* Trang hãng 27/11: dòng "Phân phối chính hãng" đã ở đầu trang — khối cuối chỉ hiện khi có chi tiết giấy đã xác minh. */}
+      {coPhanPhoiHang && (coGiay || !laHang) ? (
         <section className={s.phanPhoi} aria-labelledby="phan-phoi">
           <div>
             <h2 id="phan-phoi" style={{ margin: 0, fontSize: "var(--step-lead)" }}>
