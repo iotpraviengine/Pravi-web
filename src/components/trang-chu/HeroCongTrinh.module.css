@@ -1,0 +1,143 @@
+/* Đầu trang chủ ảnh công trình (27/11). Ảnh máy tính: màn ~6–67 % bề ngang, tường gỗ trơn ~67,5–94 % (sau đó là dải lam gỗ
+   sẫm). Dùng font, màu, nút chung của trang chủ; không thẻ nổi, không khung đen, không phủ tối. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.anh {
+  display: block;
+}
+.anh img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.h1 {
+  font-size: clamp(2.125rem, 1.3rem + 2.2vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.phu {
+  margin-top: 14px;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.hanh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.ghi {
+  font-size: 13px;
+}
+.hero .nutChinh {
+  background: #1d1d1f;
+  color: #fff;
+}
+.hero .nutChinh:hover {
+  background: #000;
+}
+.hero .lkPhu {
+  color: #1d1d1f;
+}
+.nutChinh:focus-visible,
+.lkPhu:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ≥ 1200px: ảnh tràn ngang, khung giữ đúng tỷ lệ ảnh (vị trí chữ khớp vùng tường); cột chữ 69,5–93,5 % bề ngang.
+   Cỡ chữ, đệm nút, khoảng cách hai liên kết co theo bề ngang để hai liên kết luôn cùng một hàng (ở 1200px còn dư ~55px). */
+@media (min-width: 1200px) {
+  .hero {
+    height: min(calc(100svh - 60px), calc(100vw / 1.719), 980px);
+  }
+  .anh {
+    position: absolute;
+    inset: 0;
+  }
+  .chu {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    gap: clamp(16px, 1.7vw, 28px);
+    padding: 0 6.5% 0 69.5%;
+    color: #1d1d1f;
+  }
+  /* lớp sáng mờ cục bộ sau chữ, làm dịu thớ gỗ — không phủ tối */
+  .chu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(19% 34% at 81.5% 50%, rgba(248, 241, 232, 0.5) 0%, rgba(248, 241, 232, 0.2) 60%, rgba(248, 241, 232, 0) 100%);
+    pointer-events: none;
+  }
+  .h1 {
+    font-size: min(2.7vw, 3.25rem);
+  }
+  .phu {
+    margin-top: 10px;
+    font-size: clamp(15px, 1.15vw, 20px);
+    color: #3a3a3c;
+  }
+  .hero .hanh {
+    flex-wrap: nowrap;
+    gap: clamp(14px, 1.4vw, 24px);
+  }
+  .hero .nutChinh,
+  .hero .lkPhu {
+    font-size: clamp(14px, 1.08vw, 16px);
+    white-space: nowrap;
+  }
+  .hero .nutChinh {
+    min-height: clamp(42px, 3.4vw, 52px);
+    padding-inline: clamp(16px, 1.6vw, 26px);
+  }
+  .ghi {
+    margin-top: -12px;
+    font-size: clamp(12px, 0.9vw, 13px);
+    color: #48484a;
+  }
+}
+
+/* < 1200px: cột tường quá hẹp → ảnh ở trên (đúng tỷ lệ, đủ bốn cạnh màn), cả cụm chữ xuống dưới. */
+@media (max-width: 1199px) {
+  .anh img {
+    aspect-ratio: 2400 / 1395;
+  }
+  .chu {
+    display: grid;
+    gap: 20px;
+    padding: 24px max(var(--gutter), calc((100vw - var(--rong)) / 2)) 12px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .phu,
+  .ghi {
+    color: var(--text-2);
+  }
+  .ghi {
+    margin-top: -6px;
+  }
+  /* phần ngay sau đầu trang: bớt khoảng trắng dưới dòng chú thích, vẫn tách rõ hai phần */
+  .hero + section {
+    padding-top: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .anh img {
+    aspect-ratio: 4 / 3;
+  }
+  .h1 {
+    font-size: 2.125rem;
+  }
+}

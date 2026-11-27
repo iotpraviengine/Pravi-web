@@ -1,6 +1,6 @@
 /**
- * Trang chủ mới (26/11, theo bản mẫu người dùng duyệt /images/mau/thu2/trang-chu.html): video đầu trang, không gian,
- * công trình 3 cột, thiết bị, hãng phân phối, kiến thức, khối kết Zalo. Không nút báo giá, không nút gọi.
+ * Trang chủ mới (26/11, theo bản mẫu người dùng duyệt /images/mau/thu2/trang-chu.html): đầu trang ảnh công trình (thay video
+ * 27/11), không gian, công trình 3 cột, thiết bị, hãng phân phối, kiến thức, khối kết Zalo. Không nút báo giá, không nút gọi.
  */
 import { expect, test } from "@playwright/test";
 
@@ -18,7 +18,7 @@ test("trang chủ: đủ khối, không lỗi console, không tràn ngang", asyn
   page.on("pageerror", (e) => loi.push(e.message));
   const r = await page.goto("/");
   expect(r?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Màn hình LED, lắp đặt trọn gói");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Màn hình LED cho mọi không gian");
   for (const t of KHOI) await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
   const tran = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(tran, "tràn ngang").toBeLessThanOrEqual(0);
@@ -41,14 +41,27 @@ test("mọi liên kết nội bộ trên trang chủ đều tới trang có th�
   for (const u of ds) expect((await request.get(u)).status(), u).toBeLessThan(400);
 });
 
-test("giảm chuyển động: video đầu trang không tự chạy", async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: "reduce" });
-  const page = await ctx.newPage();
-  await page.goto("/");
-  await page.waitForTimeout(1500);
-  const chay = await page.locator("main video").first().evaluate((v: HTMLVideoElement) => !v.paused);
-  expect(chay).toBe(false);
-  await ctx.close();
+test("đầu trang: ảnh công trình tải được, không video tự chạy; hai liên kết cùng hàng, không chạm màn LED", async ({ page }) => {
+  for (const [w, h] of [[1920, 1080], [1440, 900], [1280, 720], [1200, 800], [1024, 768], [390, 844], [360, 800]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/");
+    const hero = page.locator("main section").first();
+    await expect(hero.locator("video")).toHaveCount(0);
+    const anh = hero.locator("img").first();
+    await expect(anh).toBeVisible();
+    expect(await anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), `ảnh ${w}`).toBe(true);
+    const nut = await hero.getByRole("link", { name: "Xem công trình" }).boundingBox();
+    const lk = await hero.getByRole("link", { name: "Sản phẩm" }).boundingBox();
+    expect(Math.abs(nut!.y + nut!.height / 2 - (lk!.y + lk!.height / 2)), `cùng hàng ${w}`).toBeLessThan(3);
+    if (w >= 1200) {
+      // chữ nằm trên mảng tường gỗ: bên phải màn (màn ~6–67 % bề ngang ảnh), trước dải lam (~94 %)
+      const khung = (await hero.boundingBox())!;
+      const h1 = (await hero.locator("h1").boundingBox())!;
+      expect(Math.min(h1.x, nut!.x), `chạm màn ${w}`).toBeGreaterThan(khung.x + 0.67 * khung.width);
+      expect(Math.max(h1.x + h1.width, lk!.x + lk!.width), `quá tường ${w}`).toBeLessThan(khung.x + 0.94 * khung.width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `tràn ngang ${w}`).toBeLessThanOrEqual(0);
+  }
 });
 
 test("tắt JavaScript: đủ tiêu đề và liên kết Zalo", async ({ browser }) => {
