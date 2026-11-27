@@ -149,13 +149,15 @@ test("tìm kiếm: ô ở đầu trang, 'h 2' ra NovaStar H2 trước, trang k�
   await expect(page.getByRole("status")).toContainText("Không tìm thấy");
 });
 
-test("trang sản phẩm: nút Nhận báo giá mở /bao-gia/ điền sẵn model; không còn link gọi (25/11)", async ({ page }) => {
+test("trang sản phẩm: MỘT nút Yêu cầu báo giá, mở /bao-gia/ điền sẵn tên/mã; không link gọi (quyết định A 27/11)", async ({ page }) => {
   await page.goto("/novastar-h5/");
   await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
-  await page.locator("main").getByRole("link", { name: "Nhận báo giá" }).first().click();
+  await expect(page.locator('main a[href^="/bao-gia/"]')).toHaveCount(1);
+  await page.locator("main").getByRole("link", { name: "Yêu cầu báo giá" }).click();
   await expect(page).toHaveURL(/\/bao-gia\/\?sp=novastar-h5$/);
   await expect(page.getByRole("link", { name: "Novastar H5" })).toHaveAttribute("href", "/novastar-h5/");
   await expect(page.locator("input[name='trangGui']")).toHaveValue("/novastar-h5/");
+  await expect(page.locator("input[name='sanPham']")).toHaveValue(/H5/);
   // Tham số lạ không lọt vào form.
   await page.goto("/bao-gia/?sp=../../x&nguon=https://example.com");
   await expect(page.locator("input[name='trangGui']")).toHaveValue("/bao-gia/");
@@ -235,11 +237,15 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
   test("S-09, S-10, S-11: nhóm mới có mô tả; /bao-gia/?… noindex; không còn nút báo giá (25/11)", async ({ page }) => {
     await page.goto("/switcher/");
     await expect(page.locator("meta[name='description']")).toHaveAttribute("content", /Switcher/);
-    // Trang nhóm: nút báo giá (cột phải) theo ngữ cảnh nhóm.
-    for (const lk of await page.locator("main").getByRole("link", { name: /Nhận báo giá/ }).all()) await expect(lk).toHaveAttribute("href", "/bao-gia/?nguon=switcher");
+    // Trang nhóm: đúng một nút "Yêu cầu báo giá" (cột phải) theo ngữ cảnh nhóm (quyết định A 27/11).
+    await expect(page.locator('main a[href^="/bao-gia/"]')).toHaveCount(1);
+    await expect(page.locator("main").getByRole("link", { name: /Yêu cầu báo giá/ })).toHaveAttribute("href", "/bao-gia/?nguon=switcher");
+    // Trang tổng Sản phẩm: không nút báo giá.
+    await page.goto("/san-pham/");
+    await expect(page.locator('main a[href^="/bao-gia/"]')).toHaveCount(0);
     await page.goto("/lap-dat-man-hinh-led/");
     await expect(page.locator("nav[aria-label='Vị trí trang'] li").nth(1)).toHaveText("Dịch vụ");
-    await expect(page.locator("main").getByRole("link", { name: "Nhận báo giá" })).toHaveCount(0);
+    await expect(page.locator('main a[href^="/bao-gia/"]')).toHaveCount(0);
     await page.goto("/bao-gia/?nguon=lap-dat-man-hinh-led");
     await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
     await expect(page.locator("input[name='trangGui']")).toHaveValue("/lap-dat-man-hinh-led/");

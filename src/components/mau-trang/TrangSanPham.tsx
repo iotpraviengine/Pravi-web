@@ -535,9 +535,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               </p>
             ) : null}
             <div className={sp2.hanhDong} data-sp-moc="">
-              {/* 25/11 (người dùng): không số hotline; nút chính "Nhận báo giá" mở /bao-gia/ điền sẵn model. */}
+              {/* Người dùng 27/11 (quyết định A): nút "Yêu cầu báo giá" DUY NHẤT của trang, mở /bao-gia/ điền sẵn tên + mã model.
+                  Không số điện thoại cạnh nút, không nút trên thanh bám, không khối kêu gọi cuối trang. */}
               <a className={sp2.nut} href={baoGia}>
-                Nhận báo giá <span aria-hidden="true">→</span>
+                Yêu cầu báo giá <span aria-hidden="true">→</span>
               </a>
               {coTaiLieu ? (
                 <a className={`${sp2.nut} ${sp2.vien}`} href="#tai-ve">
@@ -569,7 +570,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         </section>
       </div>
 
-      {/* 2. Thanh mục bám: ảnh nhỏ + tên và nút báo giá hiện khi đầu trang đã khuất (một nút báo giá trong tầm nhìn). */}
+      {/* 2. Thanh mục bám: ảnh nhỏ + tên hiện khi đầu trang đã khuất. Không nút báo giá (người dùng 27/11: một nút duy nhất ở đầu trang). */}
       {mucLucSp.length > 1 ? (
         <nav className={sp2.thanh} aria-label="Trên trang" data-sp-thanh="">
           <div className={`container ${sp2.khung}`}>
@@ -585,12 +586,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </li>
               ))}
             </ul>
-            <a className={sp2.nutNho} href={baoGia} aria-label={`Nhận báo giá ${sp.ten}`}>
-              <span className={sp2.chuDai}>Nhận báo giá</span>
-              <span className={sp2.chuNgan} aria-hidden="true">
-                Báo giá
-              </span>
-            </a>
           </div>
         </nav>
       ) : null}
@@ -812,21 +807,6 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
         <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
 
-        {/* 9. Hàng kết: nền tối, tên máy và bước tiếp theo. */}
-        <aside className={`theme-dark ${sp2.ket}`} aria-label="Bước tiếp theo">
-          <div>
-            <p className={sp2.ketTen}>{sp.ten}</p>
-            <p className={sp2.ketDan}>Gửi kích thước màn, không gian hoặc số lượng cần dùng, SKV đề xuất cấu hình và báo giá.</p>
-          </div>
-          <div className={sp2.hanhDong}>
-            <a className={`${sp2.nut} ${sp2.sang}`} href={baoGia}>
-              Nhận báo giá <span aria-hidden="true">→</span>
-            </a>
-            <a className={sp2.lk} href={lh.zaloUrl}>
-              Hoặc nhắn Zalo
-            </a>
-          </div>
-        </aside>
       </div>
     </main>
   );

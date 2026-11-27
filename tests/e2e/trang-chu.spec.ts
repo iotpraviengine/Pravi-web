@@ -25,10 +25,11 @@ test("trang chủ: đủ khối, không lỗi console, không tràn ngang", asyn
   expect(loi.filter((x) => !/net::ERR_ABORTED|media resource/i.test(x))).toEqual([]);
 });
 
-test("không nút Nhận báo giá, không nút gọi; khối kết có Zalo và trang Liên hệ", async ({ page }) => {
+test("không nút báo giá, không nút gọi; khối kết có Zalo và trang Liên hệ", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /Nhận báo giá/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /báo giá/i })).toHaveCount(0);
+  await expect(page.locator('a[href^="/bao-gia/"]')).toHaveCount(0);
   await expect(page.locator('main a[href^="https://zalo.me/"]').first()).toBeVisible();
   await expect(page.locator('main a[href="/lien-he/"]').first()).toBeVisible();
 });

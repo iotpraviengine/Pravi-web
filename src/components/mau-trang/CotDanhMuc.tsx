@@ -59,12 +59,12 @@ export async function CotDanhMuc({ cay, idMo, idDangXem, baoGia, giua }: { cay: 
         </ul>
       </nav>
       {giua}
-      {/* 25/11 (người dùng): không còn nút gọi / số điện thoại; giữ nút "Nhận báo giá". */}
+      {/* Người dùng 27/11 (quyết định A): nút "Yêu cầu báo giá" duy nhất của trang nhóm; không nút gọi / số điện thoại. */}
       <div className={m.oBaoGia}>
         <p className={m.oBaoGiaTieuDe}>Cần tư vấn cấu hình?</p>
         <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt; kỹ thuật SKV tư vấn cấu hình và báo giá.</p>
         <a className={m.nutBaoGia} href={baoGia}>
-          Nhận báo giá <span aria-hidden="true">→</span>
+          Yêu cầu báo giá <span aria-hidden="true">→</span>
         </a>
       </div>
     </aside>

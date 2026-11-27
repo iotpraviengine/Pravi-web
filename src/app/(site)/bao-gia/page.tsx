@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const sp = await searchParams;
   const coThamSo = sp.sp !== undefined || sp.nguon !== undefined;
   return {
-    title: "Nhận báo giá",
+    title: "Yêu cầu báo giá",
     description: "Gửi nhu cầu màn hình LED, đèn sân khấu, thiết bị hiệu ứng để kỹ thuật SKV Lighting gọi lại tư vấn cấu hình và báo giá.",
     alternates: { canonical: `${siteUrl}/bao-gia/` },
     ...(coThamSo ? { robots: { index: false, follow: true } } : {}),
@@ -37,12 +37,17 @@ const mot = (v: string | string[] | undefined) => (typeof v === "string" ? v.sli
 export default async function BaoGia({ searchParams }: Props) {
   const sp = await searchParams;
   const [lh, payload] = await Promise.all([docLienHe(), layPayload()]);
-  let model: { ten: string; href: string } | null = null;
+  // Người dùng 27/11: nút ở trang chi tiết tự điền tên + mã sản phẩm vào ô Model ("NovaStar H2 (H2)" nếu tên chưa chứa mã).
+  let model: { ten: string; href: string; dien: string } | null = null;
   const slugSp = mot(sp.sp);
   if (slugSp && /^[a-z0-9-]{1,200}$/.test(slugSp)) {
-    const r = await payload.find({ collection: "san-pham", where: { slug: { equals: slugSp } }, limit: 1, depth: 0, overrideAccess: false, select: { ten: true, slug: true } });
-    const d = r.docs[0] as unknown as { ten: string; slug: string } | undefined;
-    if (d) model = { ten: d.ten, href: duongDanChuan(d.slug) };
+    const r = await payload.find({ collection: "san-pham", where: { slug: { equals: slugSp } }, limit: 1, depth: 0, overrideAccess: false, select: { ten: true, slug: true, ma: true } });
+    const d = r.docs[0] as unknown as { ten: string; slug: string; ma?: string | null } | undefined;
+    if (d) {
+      const ma = (d.ma ?? "").trim();
+      const coMa = ma && !d.ten.toLowerCase().includes(ma.toLowerCase());
+      model = { ten: d.ten, href: duongDanChuan(d.slug), dien: coMa ? `${d.ten} (${ma})` : d.ten };
+    }
   }
   const nguon = mot(sp.nguon);
   const dichNguon = nguon ? hrefSong(`/${nguon.replace(/^\/+|\/+$/g, "")}/`, await dichDangSong(payload, [`/${nguon.replace(/^\/+|\/+$/g, "")}/`])) : null;
@@ -56,7 +61,7 @@ export default async function BaoGia({ searchParams }: Props) {
           <li>
             <Link href="/">Trang chủ</Link>
           </li>
-          <li aria-current="page">Nhận báo giá</li>
+          <li aria-current="page">Yêu cầu báo giá</li>
         </ol>
       </nav>
       <div className={s.cot}>
@@ -70,7 +75,7 @@ export default async function BaoGia({ searchParams }: Props) {
         )}
 
         <section aria-label="Gửi yêu cầu" className={s.khoiForm}>
-          <FormBaoGia trangGui={trangGui} hotline={lh.hotline} nguCanh={model ? { loai: "thiet-bi", model: model.ten } : { loai: "cong-trinh" }} />
+          <FormBaoGia trangGui={trangGui} hotline={lh.hotline} nguCanh={model ? { loai: "thiet-bi", model: model.dien } : { loai: "cong-trinh" }} />
         </section>
 
         <section aria-labelledby="can-ngay" className={s.lienHe}>

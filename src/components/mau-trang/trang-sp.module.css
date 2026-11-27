@@ -337,34 +337,6 @@
 .thanh ul a[aria-current]::after {
   transform: scaleX(1);
 }
-.thanh .nutNho {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  margin-left: 28px;
-  min-height: 40px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color 0.2s,
-    transform 0.35s var(--ease),
-    opacity 0.35s var(--ease);
-}
-.thanh .nutNho:hover {
-  background: var(--accent-hover);
-}
-/* Chỉ một nút báo giá trong tầm nhìn: nút trên thanh hiện khi nút ở đầu trang đã khuất. */
-.thanh:not([data-ro]) .nutNho {
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-}
 .thanhTen {
   display: flex;
   align-items: center;
@@ -392,9 +364,6 @@
   max-width: 420px;
   margin-right: 28px;
   opacity: 1;
-}
-.chuNgan {
-  display: none;
 }
 
 /* ---------- các phần: tiêu đề trên, cùng lề trái ---------- */
@@ -893,35 +862,6 @@ a.vid::before {
   overflow-wrap: anywhere;
 }
 
-/* 9. Hàng kết: nền tối */
-.ket {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
-  margin-top: var(--kc-phan);
-  padding: 32px 36px;
-  border-radius: 12px;
-  background: #0b0c0e;
-  color: var(--text);
-}
-.ketTen {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.ketDan {
-  margin: 6px 0 0;
-  max-width: 56ch;
-  color: var(--text-2);
-}
-.ket .lk {
-  color: #fff;
-}
-
 /* ===== Chuyển động (giữ từ bản 26/11): vào trang và hiện dần từng phần; giảm chuyển động thì bỏ. ===== */
 @keyframes spMoAnh {
   from { clip-path: inset(18% 0 0 0); opacity: 0; }
@@ -1005,9 +945,6 @@ a.vid::before {
   .thanh b {
     display: none;
   }
-  .thanh .nutNho {
-    margin-left: 16px;
-  }
   .thanh[data-ro] .thanhTen {
     max-width: 0;
     margin-right: 0;
@@ -1042,17 +979,8 @@ a.vid::before {
   .chinh b {
     font-size: 20px;
   }
-  .thanh .nutNho {
-    padding: 0 14px;
-  }
   .thanh ul {
     gap: 18px;
-  }
-  .chuDai {
-    display: none;
-  }
-  .chuNgan {
-    display: inline;
   }
   .dd,
   .tl {
@@ -1075,9 +1003,6 @@ a.vid::before {
     width: 44px;
     height: 54px;
   }
-  .ket {
-    padding: 24px 20px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nut,
@@ -1087,7 +1012,6 @@ a.vid::before {
   .theAnh img,
   .nutPhat,
   .thanhTen,
-  .thanh .nutNho,
   .thanh ul a::after,
   .trang [data-hien] > * {
     transition: none;
@@ -1343,12 +1267,6 @@ a.vid::before {
   }
   .kem h3 {
     font-size: 15px;
-  }
-  .ket {
-    padding: 20px 16px;
-  }
-  .ketTen {
-    font-size: 20px;
   }
 }
 /* Dưới ~400px: bảng thông số đầy đủ xếp nhãn trên, giá trị dưới. */
