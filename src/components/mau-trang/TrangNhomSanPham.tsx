@@ -95,6 +95,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const slugLogo = (th?.slug ?? n.slug).replace(/-mled$/, "");
   const logoSang = laHang
     ? (anhDau([(th as { logoNenSang?: unknown } | undefined)?.logoNenSang])?.url ??
+      (slugLogo === "skv" ? "/images/brand/skv-logo-cam.svg" : null) ??
       (/^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? `/images/brands/logos/${slugLogo}-light.png` : null))
     : null;
   const urlsAnh = (anh: unknown) => (Array.isArray(anh) ? anh : []).map((a) => (a && typeof a === "object" ? (a as { url?: string | null }).url : null)).filter((u): u is string => Boolean(u));
