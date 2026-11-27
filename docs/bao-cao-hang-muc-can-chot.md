@@ -2,7 +2,7 @@
 
 *Lập 26/11/2026, cập nhật 27/11/2026 theo góp ý. Bản PDF để trình: `docs/hang-muc-can-chot-website-SKV.pdf` (trang 1–3 là phần trình duyệt, từ trang 4 là phụ lục).*
 
-**Bản đang trình duyệt:** https://moi.skv.lighting/, phiên bản **e8e46b2**, đưa lên 27/11/2026 lúc 09:48. Bản thử, đặt noindex. Mọi link bên dưới đều mở bản này.
+**Bản đang trình duyệt:** https://moi.skv.lighting/, phiên bản **b989910**, đưa lên 27/11/2026 lúc 11:52 (trước đó e8e46b2 lúc 09:48). Bản thử, đặt noindex. Mọi link bên dưới đều mở bản này.
 
 **Mục tiêu:** chốt cấu trúc, giao diện và nội dung chính vào **thứ Hai 30/11**, kiểm tra cuối vào **thứ Năm 3/12**, sau đó chuẩn bị ra mắt. Dữ liệu web cũ đã được nhập (537 sản phẩm, 862 bài viết, 43 công trình, số kiểm 27/11 trên moi). Đội đang rà độ đầy đủ và độ chính xác. Nhiều nội dung còn chờ xác nhận.
 
@@ -46,6 +46,7 @@ Các vai trò dưới đây để trống, sếp điền tên: duyệt thông s�
 |---|---|---|
 | Giao diện chung | [mọi trang](https://moi.skv.lighting/) | Chờ duyệt |
 | Tổng Sản phẩm | [/san-pham/](https://moi.skv.lighting/san-pham/) | Đã duyệt: người dùng, 26/11, phiên bản 99a9044 và a95736e. Chờ sếp xác nhận |
+| Trang hãng | [NovaStar](https://moi.skv.lighting/novastar/) · [Ledman](https://moi.skv.lighting/ledman/) | Chờ duyệt. Mẫu mới (người dùng duyệt đưa lên moi 27/11, b989910): đầu trang một hàng (logo nền sáng, tên, mô tả, số sản phẩm và dòng, dòng phân phối); dòng sản phẩm 5 ô bằng nhau; ảnh thiết bị tự chọn, cùng cỡ, tránh banner, ảnh hộp, bản vẽ, ảnh model khác; bộ lọc gọn một hàng. Áp dụng 17 hãng |
 | Nhóm sản phẩm | [/man-hinh-led/](https://moi.skv.lighting/man-hinh-led/) | Chờ duyệt (bố cục Luxwave sếp chọn 21/11) |
 | Chi tiết sản phẩm | [NovaStar H2](https://moi.skv.lighting/novastar-h2/) · [VC16 Pro](https://moi.skv.lighting/novastar-vc16-pro/) | Đã duyệt mẫu H2: người dùng, 26/11, phiên bản 9791820; bản điện thoại e835110. **Nội dung:** mô tả, nội dung và thông số lấy từ web cũ **đang hiển thị** (quyết định 23/11 "không để trống"), kèm nhãn "Thông số SKV tổng hợp, chưa đối chiếu tài liệu hãng". Văn của khoảng 537 sản phẩm chưa ai duyệt |
 | Giải pháp | [tổng](https://moi.skv.lighting/giai-phap/) · [Hội trường](https://moi.skv.lighting/man-hinh-led-hoi-truong/) | Chờ duyệt; mỗi trang mới có 1 cấu hình mẫu |
@@ -135,3 +136,18 @@ Sườn v5, tab "Cần chốt": cột "Sếp chọn" của 30 câu vẫn trống
 - Mô tả sản phẩm **không bị ẩn**: đang hiện kèm nhãn "chưa đối chiếu".
 - Hai sản phẩm thử chỉ có trên bản thử ở máy nội bộ, không có trên moi.
 - "Đã chuyển xong dữ liệu" đổi thành "đã nhập, đang rà soát".
+
+## Phụ lục 4. Dữ liệu trang hãng: việc cần quyết (nội bộ, không đưa vào PDF gửi sếp)
+
+Nguồn: `Dựng mô phỏng/anh-duyet/trang-hang-novastar/anh-can-bo-sung-cac-hang.md` (27/11). Chưa sửa dữ liệu.
+
+**Ảnh bắt buộc bổ sung** (máy chỉ có banner, không có ảnh thiết bị): Ledman 9 · FilmBase 3 · DJPOWER 3 · NovaStar 2 (ET1S-500G, DH7512) · Muxwave 2 · Lemass 2 · BOE 1 · Leyard 1 · SKV 1.
+
+**Nên bổ sung ảnh nền trắng** (máy chỉ có ảnh chụp ở showroom): Yellow River 34/43 · NovaStar 33 · SKV 16. Các hãng khác ít hơn, xem file nguồn.
+
+**Câu hỏi dữ liệu, người dùng chưa quyết:**
+- Nhãn "Nhà phân phối độc quyền BOE" trên trang hãng BOE. Câu này đã đưa vào mục 1 và mục 5 của PDF gửi sếp để sếp xác nhận.
+- Các hãng chưa có tệp logo: Lemass, Glux, UAD, CZCL, Leyard.
+- 74 sản phẩm chưa gắn hãng.
+
+**Nút báo giá (kiểm trên moi b989910, 27/11):** có một nút "Yêu cầu báo giá" ở trang chi tiết sản phẩm và trang nhóm sản phẩm. Không có ở /san-pham/, trang chủ, giải pháp (62a5d86).
