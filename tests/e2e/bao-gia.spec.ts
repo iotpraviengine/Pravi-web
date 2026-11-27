@@ -526,6 +526,10 @@ test.describe("form báo giá", () => {
     await page.fill("#o-moTa", "Cần 4 bộ cho hội trường.");
     await page.click('form[action="/api/bao-gia"] button[type=submit]');
     await expect(page.getByRole("status")).toContainText("Đã nhận");
+    // GA4 (27/11): đúng một sự kiện gui_bao_gia khi máy chủ đã nhận; không chứa họ tên, số điện thoại, email.
+    const ev = await page.evaluate(() => ((window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer ?? []).filter((x) => x.event === "gui_bao_gia"));
+    expect(ev).toEqual([{ event: "gui_bao_gia", loai_form: "thiet-bi", trang_gui: "/novastar-h5/", san_pham: "Novastar H5" }]);
+    expect(JSON.stringify(ev)).not.toMatch(new RegExp(`${sdt}|anh\\.thu|Anh Thử`));
     const r = await fetch(`${GOC}/api/yeu-cau-bao-gia?where[soDienThoai][equals]=${sdt}&depth=0`, { headers: { Authorization: `JWT ${qt.token}` } });
     const d = ((await r.json()) as { docs: Record<string, unknown>[] }).docs[0];
     expect(d).toMatchObject({ hoTen: "Anh Thử", sanPham: "Novastar H5", soLuong: 4, moTa: "Cần 4 bộ cho hội trường.", emailKhach: "anh.thu@congty.vn", trangGui: "/novastar-h5/" });

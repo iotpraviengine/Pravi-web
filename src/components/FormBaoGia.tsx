@@ -65,7 +65,18 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
     try {
       const r = await fetch("/api/bao-gia", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(duLieu) });
       const j = (await r.json()) as { ok: boolean; thongBao?: string; loi?: string | Record<string, string> };
-      if (r.ok && j.ok) setXong(j.thongBao ?? "Đã nhận. Kỹ thuật SKV sẽ gọi lại cho bạn.");
+      if (r.ok && j.ok) {
+        // GA4 qua GTM-NW53C6BK (27/11): sự kiện gui_bao_gia khi máy chủ đã nhận. Không gửi họ tên, số điện thoại, email.
+        // GTM chỉ nạp ở site chính (SITE_ENV=chinh); bản thử chỉ ghi vào mảng dataLayer.
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        (w.dataLayer = w.dataLayer || []).push({
+          event: "gui_bao_gia",
+          loai_form: nguCanh?.loai ?? "chung",
+          trang_gui: trangGui,
+          san_pham: nguCanh?.loai === "thiet-bi" ? nguCanh.model : undefined,
+        });
+        setXong(j.thongBao ?? "Đã nhận. Kỹ thuật SKV sẽ gọi lại cho bạn.");
+      }
       else if (j.loi && typeof j.loi === "object") {
         setLoi(j.loi);
         requestAnimationFrame(() => tomTat.current?.focus());
