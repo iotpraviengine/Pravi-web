@@ -34,8 +34,8 @@ Các vai trò dưới đây để trống, sếp điền tên: duyệt thông s�
 | A3 | Menu đầu trang | 7 mục và nút Zalo. Đề xuất giữ nguyên | [Trang chủ](https://moi.skv.lighting/) |
 | A4 | Nút báo giá | **Hướng đã thống nhất 27/11:** một nút "Yêu cầu báo giá" ở trang **chi tiết sản phẩm** và trang **nhóm sản phẩm**. **Không** đặt ở trang tổng Sản phẩm. Không nút số điện thoại, không thanh nút dính trên điện thoại. Đội đang áp dụng; bản trình duyệt vẫn ghi "Nhận báo giá" | [Chi tiết](https://moi.skv.lighting/novastar-h2/) · [Nhóm](https://moi.skv.lighting/man-hinh-led/) · [Tổng](https://moi.skv.lighting/san-pham/) |
 | A5 | Năng lực, số liệu, cam kết | Chỉ giữ câu được xác nhận ở Phụ lục 1. Câu "Chưa xác nhận" thì hỏi lại, không tự gỡ | [Về SKV](https://moi.skv.lighting/ve-skv-lighting/) |
-| A6 | Trang chủ | Video công trình, không có dải thống kê đen. Bản máy tính theo bản mẫu người dùng duyệt 26/11. Bản điện thoại sửa 26/11, chưa ai duyệt | [Trang chủ](https://moi.skv.lighting/) |
-| A7 | Ảnh và video trang chủ | Ảnh "Phòng họp" là cảnh đang thi công; 5/7 ảnh nhỏ; video 3,4 giây. Sếp gửi ảnh hoặc giao đội tự chọn | [Trang chủ](https://moi.skv.lighting/) |
+| A6 | Trang chủ | **27/11 (moi 4a7e627):** đầu trang thay video bằng ảnh công trình thật — phòng họp lớn Bắc Ninh, BOE GOB P1.25 (ảnh làm sạch người và đồ thi công, giữ kích thước công trình). Tiêu đề "Màn hình LED cho mọi không gian", dòng phụ "Tư vấn · Cung cấp · Lắp đặt", "Xem công trình" → /cong-trinh/ (chưa có bài riêng cho công trình này). Các khối dưới giữ nguyên. Chờ sếp duyệt | [Trang chủ](https://moi.skv.lighting/) |
+| A7 | Ảnh trang chủ | Đầu trang đã dùng ảnh công trình thật (27/11). Ô "Phòng họp" ở khối Không gian vẫn là cảnh đang thi công; 5/7 ảnh nhỏ. Sếp gửi ảnh hoặc giao đội tự chọn | [Trang chủ](https://moi.skv.lighting/) |
 | A8 | Mẫu bài viết | Bố cục Luxwave, cột đọc 640 px, chữ 19–20 px (người dùng chốt 26/11). Form CMS đủ khối; 0/862 bài có dữ liệu cho các khối này | [Bài mẫu](https://moi.skv.lighting/nhieu-nguon-hinh-chuyen-canh-man-hinh-led-sao-cho-muot/) |
 
 ## B. Mẫu giao diện từng loại trang
@@ -91,7 +91,6 @@ Mỗi dòng chọn **Xác nhận đúng / Cần sửa / Chưa xác nhận**. Dò
 | Email info@skv.lighting · nhận báo giá sales@skv.lighting | Chân trang, form |
 | Mạng xã hội chính thức | Đang trống, sếp gửi |
 | "Thành lập 2018", "11 hãng"; ảnh đội ngũ năm 2021 | Về SKV, Đội ngũ |
-| "Phân phối chính hãng NovaStar, BOE" | Trang chủ |
 | "MLED Technology ủy quyền phân phối chính thức và độc quyền tại Việt Nam" | Thương hiệu |
 | "Gửi lại trong ngày làm việc" | Trang chủ |
 | "Cam kết sản phẩm chính hãng, bảo hành 12–24 tháng"; nội dung giao hàng, thanh toán, bảo mật, hướng dẫn mua hàng (bản cũ) | Các trang chính sách |
@@ -106,7 +105,8 @@ Mỗi dòng chọn **Xác nhận đúng / Cần sửa / Chưa xác nhận**. Dò
 | Liên kết nội bộ (76 ở menu và chân trang, 1.503 trên 21 trang) | Không có liên kết hỏng | 26/11 · máy a436869 |
 | Tràn ngang, chữ ≥ 13 px, axe (10 trang × 360/390/1440 px) | 30/30 đạt | 26/11 · máy a436869 |
 | Bài viết màn rộng: chữ và ảnh cùng mép | Đạt ở 2560/1920/1440/1024/390 px | 26/11 máy · 27/11 moi |
-| Trang chủ ở 390 px | Cao 3.990 px, không tràn ngang | 27/11 · moi e8e46b2 |
+| Trang chủ ở 390 px | Không tràn ngang; hai liên kết đầu trang cùng hàng ở 360/390 px | 27/11 · moi 4a7e627 |
+| Đầu trang chủ (ảnh công trình) | Hai liên kết cùng hàng, chữ không chạm màn LED, không tràn ngang: quét 340–1920 px bước 10 px; 15/15 test trang chủ đạt | 27/11 · máy 4a7e627 |
 | Khối Luxwave trong bài viết | 0/862 bài có dữ liệu | 26/11 · máy |
 
 **Đội tự xử lý:**
@@ -129,6 +129,7 @@ Mỗi dòng chọn **Xác nhận đúng / Cần sửa / Chưa xác nhận**. Dò
 | 25/11 | Người dùng | Thương hiệu đặt trong menu Sản phẩm; gỡ mọi nút số điện thoại |
 | 26/11 | Người dùng | Trang chủ theo bản mẫu; mẫu H2; /san-pham/ bỏ số tổng; trang chủ điện thoại gọn, bỏ "độc quyền BOE"; bài viết chữ 19–20 px, cột 640 px |
 | 27/11 | Người dùng | Nút "Yêu cầu báo giá" chỉ ở chi tiết và nhóm sản phẩm |
+| 27/11 | Người dùng | Đầu trang chủ dùng ảnh công trình thật Bắc Ninh thay video (bản A1 làm sạch, giữ kích thước công trình); "Xem công trình" → /cong-trinh/ |
 
 Sườn v5, tab "Cần chốt": cột "Sếp chọn" của 30 câu vẫn trống.
 
