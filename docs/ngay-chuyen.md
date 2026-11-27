@@ -11,7 +11,7 @@ xác nhận trong ngày chuyển. Ghi nhật ký từng bước vào `vps-skv/KH
 | Sản phẩm, bài viết khớp | Sản phẩm 537/537; bài 862/865 (3 bài mới, sẽ vào ở lần nhập cuối) |
 | Email báo giá gửi được (SMTP + email nhận sales@skv.lighting, giống form WordPress) | Đã cấu hình 26/11, 2 email thử gửi thành công; chờ người giữ hộp sales@ xác nhận đã nhận |
 | Google Tag Manager `GTM-NW53C6BK` chỉ bật ở site chính | Đã có trong code (d1b3c18) |
-| GA4 `G-K0ZK43WPM6` đo được trên web mới (GA4 nằm trong `GTM-NW53C6BK`) | Đạt 27/11: GA4 xuất bản trong `GTM-NW53C6BK` (v7, v8), thẻ loại "Thẻ Google" (loại "Google Analytics" làm đếm 2 page_view), 6 sự kiện click_goi, click_mess, click_zalo, click_form, tren_5giay, tren_1phut; đã gỡ mu-plugin `GTM-PGXL67R` trên WordPress; web mới có GA4 khi SITE_ENV=chinh. Còn thiếu: form /bao-gia/ của web mới chưa có sự kiện (click_form chỉ bắt Contact Form 7); nếu cần thì đẩy dataLayer `gui_bao_gia` khi gửi thành công |
+| GA4 `G-K0ZK43WPM6` đo được trên web mới (GA4 nằm trong `GTM-NW53C6BK`) | Đạt 27/11: GA4 xuất bản trong `GTM-NW53C6BK` (v7, v8), thẻ loại "Thẻ Google" (loại "Google Analytics" làm đếm 2 page_view), 6 sự kiện click_goi, click_mess, click_zalo, click_form, tren_5giay, tren_1phut; đã gỡ mu-plugin `GTM-PGXL67R` trên WordPress; web mới có GA4 khi SITE_ENV=chinh. Form /bao-gia/ của web mới: đẩy dataLayer `gui_bao_gia` (loai_form, trang_gui, san_pham; không thông tin cá nhân) khi gửi thành công (fe42b8a, test T113), GTM v9 có trigger + thẻ GA4 Event `gui_bao_gia`. Chỉ kiểm thật được sau khi web mới chạy SITE_ENV=chinh: thêm vào bước kiểm sau chuyển |
 | Sao lưu hằng đêm web mới lên Drive + diễn tập khôi phục | Cron 02:40, chạy thử + khôi phục khớp số bản ghi 26/11 |
 | `/feed/` không 404 | Chuyển hướng về /tin-tuc/ (migration 20261126_120000) |
 | Số liệu Search Console (mốc SC-002) → `docs/so-lieu-truoc-chuyen.md` | Có mốc 7 ngày (17–23/11); nên xuất thêm bản 3 tháng ngay trước ngày chuyển |
@@ -44,7 +44,7 @@ Dự kiến 60–90 phút. Báo nhân viên **ngừng sửa bài trên cả hai 
 7. **Xóa cache Cloudflare** (Purge Everything) cho skv.lighting.
 8. **Kiểm sau chuyển trên tên miền chính, qua Cloudflare** (T096): trang chủ, 5 sản phẩm, 5 bài, /lien-he/, /bao-gia/ (gửi một
    yêu cầu thử, email về sales@), sitemap (không hreflang en/zh), robots chặn `/admin`, không trang nào noindex, GTM có trong
-   mã trang và Tag Assistant thấy lượt xem; quét toàn bộ URL cũ. Ghi `docs/ket-qua-sau-chuyen.md`.
+   mã trang và Tag Assistant thấy lượt xem, GA4 Realtime thấy sự kiện `gui_bao_gia` từ yêu cầu thử; quét toàn bộ URL cũ. Ghi `docs/ket-qua-sau-chuyen.md`.
 9. **Search Console**: gửi lại sitemap mới; theo dõi hằng tuần 8 tuần (T097), báo người dùng khi lượt nhấp tuần nào < 80 % mốc.
 10. **WordPress giữ chỉ đọc vài tuần** (container vẫn chạy nhưng không nhận tên miền), sau đó mới tắt.
 
