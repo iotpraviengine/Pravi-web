@@ -2,216 +2,142 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Các hạng mục kính trình duyệt – Website SKV</title>
+<title>Các hạng mục trình duyệt website SKV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 17mm 17mm 16mm; }
+  @page { size: A4; margin: 16mm 16mm 15mm; }
   * { box-sizing: border-box; }
-  body { font-family: Inter, -apple-system, "SF Pro Text", "Segoe UI", sans-serif; color: #1d1d1f; font-size: 9.4pt; line-height: 1.33; margin: 0; }
-  h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 3pt; line-height: 1.12; }
-  .phu { color: #6e6e73; font-size: 8.8pt; margin: 0 0 12pt; }
-  h2 { font-size: 13pt; font-weight: 700; margin: 16pt 0 6pt; padding-top: 8pt; border-top: 1px solid #d2d2d7; }
-  h2.dau { border-top: 0; padding-top: 0; margin-top: 0; }
-  h3 { font-size: 10.5pt; margin: 10pt 0 4pt; }
+  body { font-family: Inter, -apple-system, "SF Pro Text", "Segoe UI", sans-serif; color: #1d1d1f; font-size: 9.4pt; line-height: 1.34; margin: 0; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 6pt; line-height: 1.1; }
+  h2 { font-size: 12.5pt; font-weight: 700; margin: 16pt 0 6pt; padding-top: 8pt; border-top: 1px solid #d2d2d7; break-after: avoid; }
+  h2 .so { color: #f44025; margin-right: 4pt; }
   p { margin: 0 0 5pt; }
   a { color: #c8321a; text-decoration: none; }
-  .ban { background: #f5f5f7; padding: 7pt 9pt; border-radius: 4pt; margin: 0 0 10pt; font-size: 9pt; }
-  ol.can { margin: 2pt 0 6pt 15pt; padding: 0; } ol.can li { margin-bottom: 2pt; }
+  .mo { font-size: 10pt; margin-bottom: 4pt; }
+  .xem { color: #6e6e73; font-size: 8.8pt; }
   table { width: 100%; border-collapse: collapse; font-size: 8.9pt; margin-top: 3pt; }
   th { text-align: left; font-weight: 600; color: #6e6e73; font-size: 8pt; padding: 0 5pt 4pt 0; border-bottom: 1px solid #1d1d1f; }
-  td { padding: 3.6pt 5pt 3.6pt 0; border-bottom: 1px solid #d2d2d7; vertical-align: top; }
+  td { padding: 4pt 5pt 4pt 0; border-bottom: 1px solid #d2d2d7; vertical-align: top; }
   tr { break-inside: avoid; }
   .o { display: inline-block; width: 8.5pt; height: 8.5pt; border: 1.1px solid #1d1d1f; border-radius: 2px; vertical-align: -1pt; margin-right: 3pt; }
-  td.ck { white-space: nowrap; width: 74pt; font-size: 8.6pt; line-height: 1.55; }
-  td.ck3 { white-space: nowrap; width: 96pt; font-size: 8.4pt; line-height: 1.55; }
-  .ma { color: #f44025; font-weight: 700; }
-  .xam { color: #6e6e73; }
-  .nho { font-size: 8.2pt; color: #6e6e73; }
-  .tt { font-weight: 600; }
-  .dien { border-bottom: 1px dotted #86868b; display: inline-block; min-width: 90pt; height: 10pt; }
-  .hai { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
-  .hai h3 { margin-top: 2pt; }
-  ul.gon { margin: 2pt 0 0 13pt; padding: 0; } ul.gon li { margin-bottom: 2.5pt; }
-  .ngat { break-before: page; }
-  .ky { display: grid; grid-template-columns: 1fr 1fr; gap: 24pt; margin-top: 14pt; font-size: 9pt; }
+  .ck { white-space: nowrap; width: 92pt; font-size: 8.6pt; line-height: 1.6; }
+  .ke { display: block; border-bottom: 1px dotted #86868b; height: 11pt; margin-top: 2pt; }
+  .chu { width: 66pt; color: #6e6e73; font-size: 8.4pt; }
+  .tag { display: table; font-size: 7.4pt; font-weight: 700; letter-spacing: .04em; color: #f44025; border: 1px solid #f44025; border-radius: 3pt; padding: 0 3pt; margin-top: 3pt; }
+  .ten { font-weight: 700; }
+  .ad { color: #6e6e73; font-size: 8.3pt; margin-top: 2pt; }
+  ol.phan { margin: 0; padding-left: 13pt; } ol.phan li { margin-bottom: 1pt; }
+  .gy { display: grid; grid-template-columns: 1fr; gap: 3pt; margin-top: 6pt; font-size: 9pt; }
+  .ky { display: grid; grid-template-columns: 1fr 1fr; gap: 24pt; margin-top: 16pt; font-size: 9pt; }
   .ky div { border-top: 1px solid #1d1d1f; padding-top: 3pt; color: #6e6e73; }
-  .pl { color: #6e6e73; font-weight: 600; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .ngat { break-before: page; }
+  .ck3 { white-space: nowrap; font-size: 8.4pt; }
+  .ck3 span.o { margin-left: 6pt; } .ck3 span.o:first-child { margin-left: 0; }
 </style>
 </head>
 <body>
 
-<h1>Các hạng mục kính trình duyệt<br>để hoàn thiện website SKV</h1>
-<p class="phu">Lập 26/11/2026, cập nhật 27/11/2026 · Phần trình duyệt: trang 1–3 · Phụ lục: trang 4 trở đi</p>
+<h1>Các hạng mục trình duyệt website SKV</h1>
+<p class="mo">Kính trình anh/chị duyệt các mẫu giao diện và xác nhận nội dung dưới đây. Mẫu nào được duyệt sẽ áp dụng cho mọi trang cùng loại trên toàn website.</p>
+<p class="xem">Xem bản thử tại <a href="https://moi.skv.lighting/">moi.skv.lighting</a> (cập nhật 27/11/2026). Các link trong tài liệu bấm được. Xem trên máy tính và trên điện thoại.</p>
 
-<div class="ban"><b>Bản đang trình duyệt:</b> <a href="https://moi.skv.lighting/">moi.skv.lighting</a>, phiên bản <b>e8e46b2</b>, đưa lên ngày 27/11/2026 lúc 09:48. Mọi link trong tài liệu mở bản này. Đây là bản thử, không hiện trên Google. Nếu trình duyệt còn bản cũ, nhấn Ctrl+F5 để tải lại.</div>
-
-<p><b>Mục tiêu:</b> chốt cấu trúc, giao diện và nội dung chính ngày <b>thứ Hai 30/11</b>, kiểm tra cuối ngày <b>thứ Năm 3/12</b>, rồi chuẩn bị ra mắt. Website đã nhập dữ liệu cũ (537 sản phẩm, 862 bài viết, 43 công trình) và đang rà soát độ đầy đủ, độ chính xác. Nhiều nội dung còn chờ xác nhận, liệt kê bên dưới.</p>
-
-<h2 class="dau" style="margin-top:8pt">Các nội dung kính trình duyệt</h2>
-<ol class="can">
-  <li>Duyệt 8 quyết định ở <b>mục A</b>, mỗi quyết định có link xem trực tiếp.</li>
-  <li>Duyệt mẫu giao diện từng loại trang ở <b>mục B</b>, xem trên máy tính và điện thoại.</li>
-  <li>Xác nhận thông tin công ty và các câu cam kết ở <b>Phụ lục 1</b>, mỗi dòng chọn <i>Xác nhận đúng / Cần sửa / Chưa xác nhận</i>.</li>
-  <li>Giao người phụ trách và duyệt lịch bên dưới.</li>
-</ol>
-
-<h3>Lịch chốt và người phụ trách</h3>
+<h2><span class="so">1</span>Phân phối chính hãng và phân phối độc quyền</h2>
+<p>Đề nghị anh/chị đánh dấu cách ghi cho từng hãng và gửi bản chụp giấy tờ xác nhận tương ứng.</p>
 <table>
-  <thead><tr><th style="width:20%">Ngày</th><th>Việc</th><th style="width:30%">Người thực hiện</th></tr></thead>
+  <thead><tr><th>Hãng (đang có trên website)</th><th style="width:20%">Ghi "phân phối chính hãng"</th><th style="width:20%">Ghi "phân phối độc quyền"</th><th style="width:24%">Bản chụp giấy tờ</th></tr></thead>
   <tbody>
-    <tr><td class="tt">T6 27/11</td><td>Gửi tài liệu này kèm link xem mẫu</td><td>Đầu mối đội web: <span class="dien"></span></td></tr>
-    <tr><td class="tt">T2 30/11</td><td><b>Họp chốt mẫu giao diện</b> (mục A, B). <b>Hạn bổ sung nội dung:</b> thông tin công ty, danh sách hãng có giấy, ảnh công trình, mạng xã hội, vị trí tuyển dụng</td><td>Sếp duyệt; các bộ phận gửi nội dung</td></tr>
-    <tr><td class="tt">T3 1/12 – T4 2/12</td><td>Áp mẫu đã duyệt cho mọi trang cùng loại; nhập nội dung đã xác nhận; gỡ câu chưa xác nhận</td><td>Đội web</td></tr>
-    <tr><td class="tt">T5 3/12</td><td><b>Kiểm tra cuối</b> theo danh sách "Bắt buộc trước ra mắt" (trang 3)</td><td>Đội web + kỹ thuật + sales</td></tr>
-    <tr><td class="tt">Sau 3/12</td><td>Sếp chọn ngày chuyển web khi đủ điều kiện bắt buộc</td><td>Người ký chuyển web: <span class="dien"></span></td></tr>
-  </tbody>
-</table>
-<table style="margin-top:8pt">
-  <thead><tr><th style="width:52%">Vai trò cần giao</th><th>Người phụ trách (sếp điền)</th></tr></thead>
-  <tbody>
-    <tr><td>Duyệt thông số sản phẩm (kỹ thuật)</td><td><span class="dien"></span></td></tr>
-    <tr><td>Xác nhận tình trạng bán, nội dung dịch vụ (sales)</td><td><span class="dien"></span></td></tr>
-    <tr><td>Giữ và xác minh giấy phân phối của hãng</td><td><span class="dien"></span></td></tr>
-    <tr><td>Nhận đơn báo giá, hộp thư sales@skv.lighting</td><td><span class="dien"></span></td></tr>
-    <tr><td>Ký cho chuyển web chính thức</td><td><span class="dien"></span></td></tr>
+    <tr><td>NovaStar</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>PixelHue</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>BOE</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>Ledman</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>DJPower</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>Muxwave</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>Gloshine</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>Yellow River</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>Magnimage</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>FilmBase</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>G-energy</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
+    <tr><td>Hãng khác: ______________</td><td><span class="o"></span></td><td><span class="o"></span></td><td><span class="o"></span>Đã gửi</td></tr>
   </tbody>
 </table>
 
-<h2 class="ngat dau">A. Quyết định kính trình duyệt</h2>
+<h2><span class="so">2</span>Menu đầu trang</h2>
 <table>
-  <thead><tr><th style="width:4%"></th><th style="width:17%">Hạng mục</th><th>Hiện trạng trên bản trình duyệt và đề xuất</th><th>Duyệt</th></tr></thead>
+  <thead><tr><th style="width:18%">Mục</th><th>Mục con chính đang hiển thị</th></tr></thead>
   <tbody>
-    <tr><td class="ma">A1</td><td><b>Thông tin công ty</b></td><td>Tên, MST, địa chỉ, hotline, email đang hiện ở chân trang và trang <a href="https://moi.skv.lighting/lien-he/">Liên hệ</a> nhưng chưa ai xác nhận. Mạng xã hội đang trống. <b>Đề xuất:</b> một bộ thông tin dùng chung toàn site. Xác nhận từng dòng ở Phụ lục 1.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td class="ma">A2</td><td><b>"Phân phối chính hãng" / "độc quyền"</b></td><td><a href="https://moi.skv.lighting/">Trang chủ</a> đã bỏ "độc quyền BOE". Trang <a href="https://moi.skv.lighting/thuong-hieu/">Thương hiệu</a> còn câu "MLED Technology ủy quyền phân phối chính thức và độc quyền tại Việt Nam". Chưa có giấy nào được xác minh. <b>Đề xuất:</b> bỏ chữ "độc quyền" trừ khi giấy ghi rõ; sếp gửi danh sách hãng kèm giấy.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td class="ma">A3</td><td><b>Menu đầu trang</b></td><td>7 mục: Sản phẩm (gồm Thương hiệu) · Giải pháp · Dự án · Tài nguyên (gồm Tin tức) · Về SKV · Dịch vụ · Liên hệ, cùng nút Zalo. Đã khớp sườn v5, cột "Sếp chọn" trong sườn còn trống. <b>Đề xuất:</b> giữ nguyên.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td class="ma">A4</td><td><b>Nút báo giá</b></td><td><b>Hướng đã thống nhất (27/11):</b> một nút "Yêu cầu báo giá" ở trang <b>chi tiết sản phẩm</b> (vd <a href="https://moi.skv.lighting/novastar-h2/">NovaStar H2</a>) và trang <b>nhóm sản phẩm</b> (vd <a href="https://moi.skv.lighting/man-hinh-led/">Màn hình LED</a>). <b>Không</b> đặt ở trang tổng <a href="https://moi.skv.lighting/san-pham/">Sản phẩm</a>. Không có nút số điện thoại, không có thanh nút dính trên điện thoại. Các trang khác dùng Zalo. Đội đang áp dụng; bản trình duyệt hiện vẫn ghi "Nhận báo giá".</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td class="ma">A5</td><td><b>Năng lực, số liệu, cam kết</b></td><td>Đang hiện: "Thành lập 2018", "11 hãng" (<a href="https://moi.skv.lighting/ve-skv-lighting/">Về SKV</a>); ảnh đội ngũ năm 2021; "bảo hành 12–24 tháng" (<a href="https://moi.skv.lighting/chinh-sach-bao-hanh-doi-tra/">Chính sách bảo hành</a>); "gửi lại trong ngày làm việc" (trang chủ). <b>Đề xuất:</b> chỉ giữ câu được xác nhận ở Phụ lục 1. Câu đánh dấu "Chưa xác nhận" thì hỏi lại, không tự gỡ.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td class="ma">A6</td><td><b>Trang chủ</b></td><td><a href="https://moi.skv.lighting/">Trang chủ</a>: video công trình LED SKV ở đầu trang, không có dải thống kê đen. Bản máy tính theo bản mẫu người dùng duyệt 26/11. Bản điện thoại sửa ngày 26/11 (video khung ngang trọn hình, khối công trình gọn), chưa ai duyệt. <b>Đề xuất:</b> chốt cả hai bản.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td class="ma">A7</td><td><b>Ảnh và video trang chủ</b></td><td>Ô "Phòng họp" là ảnh thợ đang thi công; 5/7 ảnh ô không gian nhỏ, kém nét trên điện thoại; video đầu trang dài 3,4 giây. <b>Đề xuất:</b> thay bằng ảnh bàn giao cỡ lớn.</td><td class="ck"><span class="o"></span>Sếp gửi ảnh<br><span class="o"></span>Đội tự chọn</td></tr>
-    <tr><td class="ma">A8</td><td><b>Mẫu bài viết</b></td><td><a href="https://moi.skv.lighting/nhieu-nguon-hinh-chuyen-canh-man-hinh-led-sao-cho-muot/">Bài mẫu</a> theo bố cục Luxwave: cột đọc 640 px và mục lục bên phải; chữ 19–20 px trên máy tính (người dùng chốt 26/11). Form CMS đã có các khối trả lời nhanh, lưu ý, FAQ, nguồn tham khảo; khối thiếu dữ liệu thì ẩn. Chưa bài nào có dữ liệu cho các khối này (kiểm 26/11 trên 862 bài). <b>Đề xuất:</b> duyệt bố cục; đội làm 1 bài mẫu đầy đủ khối.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
+    <tr><td class="ten">Sản phẩm</td><td>Tất cả thương hiệu · Màn hình LED · Bộ xử lý hình ảnh &amp; điều khiển · Linh kiện màn LED · Đèn sân khấu · Thiết bị hiệu ứng · Vật tư tiêu hao. Dưới mỗi nhóm có các nhóm con, ví dụ Màn hình LED trong nhà, ngoài trời, trong suốt.</td></tr>
+    <tr><td class="ten">Giải pháp</td><td>Màn hình LED hội trường · phòng họp · trường học · sân khấu · sự kiện · quảng cáo · karaoke, bar · Đèn karaoke – KTV</td></tr>
+    <tr><td class="ten">Dự án</td><td>Danh sách công trình đã thi công</td></tr>
+    <tr><td class="ten">Tài nguyên</td><td>Tin tức · Phần mềm, dữ liệu tải về · Video · Hỏi đáp</td></tr>
+    <tr><td class="ten">Về SKV</td><td>Lời giới thiệu · Đội ngũ · Hoạt động doanh nghiệp · Tuyển dụng</td></tr>
+    <tr><td class="ten">Bên phải</td><td>Tìm kiếm · Zalo. Menu trên điện thoại có thêm Dịch vụ và Liên hệ.</td></tr>
   </tbody>
 </table>
+<div class="gy"><div><b>Đề xuất:</b> giữ nguyên.&nbsp;&nbsp;&nbsp;<span class="o"></span>Đồng ý&nbsp;&nbsp;&nbsp;<span class="o"></span>Cần chỉnh: <span class="ke" style="display:inline-block;width:62%"></span></div></div>
 
-<h2>B. Mẫu giao diện từng loại trang</h2>
-<p class="nho">Xem trên máy tính, rồi thu cửa sổ hẹp hoặc mở trên điện thoại. "Đã duyệt" ghi rõ người, ngày, phiên bản. "Chờ duyệt" là đã làm nhưng chưa ai duyệt.</p>
+<h2><span class="so">3</span>Nút "Yêu cầu báo giá": hiện trạng</h2>
 <table>
-  <thead><tr><th style="width:19%">Loại trang · link mẫu</th><th>Trạng thái và đề xuất</th><th>Duyệt</th></tr></thead>
+  <thead><tr><th style="width:22%">Loại trang</th><th style="width:40%">Vị trí</th><th>Cách hoạt động</th></tr></thead>
   <tbody>
-    <tr><td><b>Giao diện chung</b><br><a href="https://moi.skv.lighting/">mọi trang</a></td><td><span class="tt">Chờ duyệt.</span> Nền sáng, font Familjen Grotesk, màu đỏ SKV; đầu trang một hàng, không có hotline; chân trang gọn, nút Zalo nổi.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Tổng Sản phẩm</b><br><a href="https://moi.skv.lighting/san-pham/">/san-pham/</a></td><td><span class="tt">Đã duyệt</span>: người dùng, 26/11, phiên bản 99a9044 và a95736e. Bỏ số tổng cạnh tiêu đề nhóm, giữ số ở danh mục con, ô nhóm con là khung trắng.</td><td class="ck xam">Sếp xác nhận:<br><span class="o"></span>Đồng ý</td></tr>
-    <tr><td><b>Nhóm sản phẩm</b><br><a href="https://moi.skv.lighting/man-hinh-led/">/man-hinh-led/</a></td><td><span class="tt">Chờ duyệt.</span> Bố cục Luxwave (sếp chọn 21/11): bộ lọc, hãng, cách chọn, bài viết. Trang dài trên điện thoại; đội sẽ rút gọn.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Chi tiết sản phẩm</b><br><a href="https://moi.skv.lighting/novastar-h2/">NovaStar H2</a> · <a href="https://moi.skv.lighting/novastar-vc16-pro/">VC16 Pro</a></td><td><span class="tt">Đã duyệt mẫu H2</span>: người dùng, 26/11, phiên bản 9791820; bản điện thoại gọn e835110. <b>Nội dung:</b> mô tả, nội dung và thông số lấy từ web cũ <b>đang hiển thị</b> (quyết định 23/11 "không để trống"), kèm nhãn "Thông số SKV tổng hợp, chưa đối chiếu tài liệu hãng". Văn mô tả của khoảng 537 sản phẩm chưa ai duyệt, có thể còn số liệu không nguồn → kỹ thuật cần duyệt (Phụ lục 2).</td><td class="ck xam">Sếp xác nhận:<br><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Giải pháp</b><br><a href="https://moi.skv.lighting/giai-phap/">tổng</a> · <a href="https://moi.skv.lighting/man-hinh-led-hoi-truong/">Hội trường</a></td><td><span class="tt">Chờ duyệt.</span> 8 không gian, Hội trường, Phòng họp, Trường học đứng đầu (sếp 21/11). Mỗi trang mới có 1 cấu hình mẫu. Đội sẽ thêm nút Zalo cuối trang.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<br><span class="xam">Số cấu hình: ___</span></td></tr>
-    <tr><td><b>Công trình</b><br><a href="https://moi.skv.lighting/cong-trinh/">danh sách</a> · <a href="https://moi.skv.lighting/skv-thi-cong-man-hinh-led-hoi-truong-tai-kcn-quang-minh-ha-noi/">chi tiết</a></td><td><span class="tt">Chờ duyệt.</span> 43 công trình. Trang chi tiết đang dùng mẫu bài viết, chưa có ô "thiết bị đã dùng" (đội sẽ thêm).</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Tin tức, bài viết</b><br><a href="https://moi.skv.lighting/tin-tuc/">/tin-tuc/</a></td><td><span class="tt">Chờ duyệt.</span> 862 bài, chưa phân loại sang Kiến thức hay Dự án. Mẫu bài viết: xem A8.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Tài nguyên</b><br><a href="https://moi.skv.lighting/tai-nguyen/">/tai-nguyen/</a></td><td><span class="tt">Chờ duyệt.</span> Tài liệu tải về lọc theo loại và hãng; video ít (3 video); hỏi đáp 11 câu.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Về SKV, Dịch vụ, Tuyển dụng</b><br><a href="https://moi.skv.lighting/ve-skv-lighting/">Về SKV</a> · <a href="https://moi.skv.lighting/dich-vu/">Dịch vụ</a> · <a href="https://moi.skv.lighting/ve-skv-lighting/tuyen-dung/">Tuyển dụng</a></td><td><span class="tt">Chờ duyệt.</span> Số liệu và ảnh đội ngũ cần xác nhận (A5). Trang Dịch vụ là nội dung cũ, có lỗi chính tả. Tuyển dụng có 3 vị trí, nhân sự cần gửi danh sách đang tuyển.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
-    <tr><td><b>Liên hệ, báo giá, chính sách</b><br><a href="https://moi.skv.lighting/lien-he/">Liên hệ</a> · <a href="https://moi.skv.lighting/bao-gia/">Báo giá</a></td><td><span class="tt">Chờ duyệt.</span> Form chỉ bắt buộc họ tên và số điện thoại (sếp 21/11). Các trang chính sách là nội dung cũ, có câu cam kết (Phụ lục 1).</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh</td></tr>
+    <tr><td class="ten">Chi tiết sản phẩm<br><a href="https://moi.skv.lighting/novastar-h2/">ví dụ NovaStar H2</a></td><td>Ngay dưới bảng "Thông số chính", cạnh nút "Tải catalogue". Máy tính: bên phải ảnh sản phẩm, thấy ngay khi mở trang. Điện thoại: dưới ảnh và bảng thông số chính.</td><td rowspan="2">Mở trang <a href="https://moi.skv.lighting/bao-gia/?sp=novastar-h2">Yêu cầu báo giá</a>, tên sản phẩm hoặc nhóm được điền sẵn. Bắt buộc họ tên và số điện thoại hoặc Zalo. Thông tin dự án và email không bắt buộc. Yêu cầu gửi về SKV, kỹ thuật SKV gọi lại.</td></tr>
+    <tr><td class="ten">Nhóm sản phẩm<br><a href="https://moi.skv.lighting/man-hinh-led/">ví dụ Màn hình LED</a></td><td>Khối "Cần tư vấn cấu hình?". Máy tính: cột bên phải. Điện thoại: sau danh sách sản phẩm.</td></tr>
+    <tr><td class="ten">Các trang khác</td><td colspan="2">Không có nút báo giá. Trang chủ và các trang còn lại dùng nút "Nhắn Zalo" và link trang Liên hệ. Không có nút gọi điện.</td></tr>
   </tbody>
 </table>
 
-<h2>C. Điều kiện ra mắt</h2>
-<div class="hai">
-  <div>
-    <h3>Bắt buộc hoàn thành trước ra mắt</h3>
-    <table>
-      <tbody>
-        <tr><td><b>Form báo giá gửi và nhận thành công</b>: người giữ hộp sales@ xác nhận đã nhận thư. Hiện trạng: 2 thư thử gửi đi thành công ngày 26/11 (11:37, 11:40), chưa ai xác nhận đã nhận.</td></tr>
-        <tr><td><b>Không còn sản phẩm thử nghiệm trên bản công khai.</b> Kiểm 27/11 trên moi: 2 sản phẩm thử không có (404, không có trong sitemap). Kiểm lại lần cuối ngày 3/12 trên bản chính thức.</td></tr>
-        <tr><td><b>Thông tin công ty đúng</b>: Phụ lục 1 được xác nhận.</td></tr>
-        <tr><td><b>Không còn câu chưa xác nhận</b> về "độc quyền", năng lực, số liệu, bảo hành.</td></tr>
-        <tr><td><b>Giao diện các trang chính được duyệt</b>: mục A6, A8 và mục B.</td></tr>
-        <tr><td><b>Mọi URL cũ của web hiện tại mở được</b> (kiểm 26/11: 1.457/1.457 đạt) và không có liên kết hỏng ở menu, chân trang.</td></tr>
-        <tr><td><b>Đo được lượt truy cập (GA4)</b> trên web mới. Hiện trạng: <b>chưa đạt</b>, cần quyền quản trị Google Tag Manager.</td></tr>
-        <tr><td><b>Sao lưu hằng đêm và khôi phục thử</b> trên web mới. Hiện trạng: đã chạy thử ngày 26/11, khôi phục khớp số bản ghi.</td></tr>
-        <tr><td><b>Kiểm tốc độ trên điện thoại và kiểm khả năng truy cập</b> toàn site. Hiện trạng: chưa làm.</td></tr>
-        <tr><td><b>Có người ký cho chuyển web</b> và có kế hoạch quay lại web cũ.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div>
-    <h3>Bổ sung sau ra mắt (không chặn ra mắt)</h3>
-    <ul class="gon">
-      <li>Kỹ thuật duyệt dần văn mô tả và thông số của khoảng 537 sản phẩm, ưu tiên hãng chính (NovaStar, PixelHue, BOE). Trong lúc chờ, dữ liệu cũ vẫn hiện kèm nhãn "chưa đối chiếu tài liệu hãng". Nếu sếp muốn ẩn phần chưa duyệt thì cần quyết trước ra mắt.</li>
-      <li>Bổ sung khối trả lời nhanh, lưu ý, FAQ, nguồn tham khảo cho 862 bài cũ; phân loại bài sang Kiến thức hoặc Dự án.</li>
-      <li>Thêm cấu hình mẫu cho trang giải pháp; khoảng 20 trang giải pháp mới, bài so sánh, thuật ngữ.</li>
-      <li>Thêm video; ảnh đội ngũ mới; khối hỗ trợ kỹ thuật NovaStar/PixelHue.</li>
-      <li>Rút gọn trang nhóm và Tin tức trên điện thoại.</li>
-      <li>Câu hỏi để sau: có công bố khoảng giá trên trang giải pháp không; bản tiếng Anh; công cụ tính và hỏi đáp AI.</li>
-    </ul>
-  </div>
-</div>
+<h2><span class="so">4</span>Mẫu giao diện từng loại trang</h2>
+<p class="xem">Các phần ghi theo đúng thứ tự hiển thị trên trang mẫu hiện tại. Tất cả các mẫu đều <b>chờ duyệt</b>.</p>
+<table>
+  <thead><tr><th style="width:25%">Loại trang · link mẫu</th><th>Các phần, theo thứ tự hiển thị</th><th>Duyệt</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ten">Trang chủ</span><br><a href="https://moi.skv.lighting/">moi.skv.lighting</a><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Video công trình màn hình LED SKV, tiêu đề "Màn hình LED, lắp đặt trọn gói", nút "Xem công trình", "Sản phẩm"</li><li>Bạn làm cho không gian nào? 7 ô không gian, vuốt ngang</li><li>Công trình SKV đã bàn giao: 6 công trình</li><li>Thiết bị SKV cung cấp: 6 nhóm sản phẩm</li><li>Phân phối chính hãng, hỗ trợ kỹ thuật tận nơi: logo các hãng</li><li>Kiến thức trước khi làm màn: 3 bài mới</li><li>Khối cuối: lời mời gửi kích thước, nút "Nhắn Zalo cho SKV", "Trang liên hệ"</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span><span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang tổng Sản phẩm</span><br><a href="https://moi.skv.lighting/san-pham/">/san-pham/</a><div class="ad">Áp dụng: 1 trang</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề "Sản phẩm"</li><li>6 nhóm lớn. Mỗi nhóm có link "Xem tất cả" và các ô nhóm con (ảnh, tên, số sản phẩm). Tiêu đề nhóm lớn không ghi số tổng</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang nhóm sản phẩm</span><br><a href="https://moi.skv.lighting/man-hinh-led/">Màn hình LED</a><div class="ad">Áp dụng: mọi nhóm lớn và nhóm con trong menu Sản phẩm</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề và đoạn giới thiệu nhóm</li><li>Các loại (ô nhóm con)</li><li>Danh sách sản phẩm, có bộ lọc theo loại và hãng</li><li>Danh mục sản phẩm · Hãng SKV cung cấp · khối "Cần tư vấn cấu hình?" có nút báo giá (cột phải trên máy tính)</li><li>Cách chọn (vd: chọn P theo hàng ghế, kích thước, trong nhà/ngoài trời…)</li><li>Bài viết về nhóm sản phẩm</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span><span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang chi tiết sản phẩm</span><br><a href="https://moi.skv.lighting/novastar-h2/">NovaStar H2</a> · <a href="https://moi.skv.lighting/novastar-vc16-pro/">VC16 Pro</a><div class="ad">Áp dụng: 537 sản phẩm</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tên, hãng, mô tả ngắn</li><li>Ảnh sản phẩm (nhiều ảnh) · bảng "Thông số chính" · nút "Yêu cầu báo giá", "Tải catalogue" · dòng "SKV Lighting là nhà phân phối chính hãng …"</li><li>Thanh mục: Đặc điểm · Giới thiệu · Thông số · Video · Tài liệu · Dùng kèm</li><li>Giới thiệu và tính năng</li><li>Thông số đầy đủ</li><li>Video</li><li>Tài liệu và phần mềm</li><li>Dùng kèm với · Sản phẩm liên quan · Bài viết liên quan</li></ol>Trên điện thoại, các mục 4–7 gập lại, chạm để mở.</td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span><span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang tổng Thương hiệu</span><br><a href="https://moi.skv.lighting/thuong-hieu/">/thuong-hieu/</a><div class="ad">Áp dụng: 1 trang</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề "Các hãng SKV cung cấp" và số sản phẩm</li><li>Danh sách 11 hãng: tên, giới thiệu ngắn, số sản phẩm</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang hãng</span><br><a href="https://moi.skv.lighting/novastar/">NovaStar</a><div class="ad">Áp dụng: 11 trang hãng</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tên hãng, giới thiệu ngắn, số sản phẩm và số dòng</li><li>Dòng sản phẩm của hãng</li><li>Sản phẩm của hãng, có bộ lọc</li><li>Nhà phân phối chính hãng (thông tin phân phối)</li><li>Tin và bài viết về hãng</li><li>Tài liệu và phần mềm của hãng</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang tổng Giải pháp</span><br><a href="https://moi.skv.lighting/giai-phap/">/giai-phap/</a><div class="ad">Áp dụng: 1 trang</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề và câu dẫn</li><li>Theo không gian sử dụng: 8 ô (Hội trường, Phòng họp, Trường học, Sân khấu, Sự kiện, Quảng cáo, Karaoke/bar, Đèn karaoke – KTV)</li><li>Tư vấn và hướng dẫn: bài viết liên quan</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang chi tiết giải pháp</span><br><a href="https://moi.skv.lighting/man-hinh-led-hoi-truong/">Hội trường</a><div class="ad">Áp dụng: 8 trang giải pháp</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề và giới thiệu</li><li>Sản phẩm phù hợp</li><li>Cấu hình điển hình</li><li>Sai lầm thường gặp</li><li>Quy trình 5 bước: khảo sát → chốt cấu hình → duyệt mẫu → thi công → nghiệm thu, bảo hành</li><li>Bài viết về giải pháp</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span><span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang danh sách Dự án</span><br><a href="https://moi.skv.lighting/cong-trinh/">/cong-trinh/</a><div class="ad">Áp dụng: 1 trang</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề "Dự án đã thi công", số công trình (43)</li><li>Thẻ công trình: ảnh, tên, địa điểm, loại không gian</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang chi tiết Dự án</span><br><a href="https://moi.skv.lighting/skv-thi-cong-man-hinh-led-hoi-truong-tai-kcn-quang-minh-ha-noi/">KCN Quang Minh</a><div class="ad">Áp dụng: 43 dự án</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề, tóm tắt, ngày đăng</li><li>Nội dung bài dự án (chữ, ảnh)</li><li>Sản phẩm nhắc tới</li><li>Bài viết liên quan</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang danh sách Tin tức</span><br><a href="https://moi.skv.lighting/tin-tuc/">/tin-tuc/</a><div class="ad">Áp dụng: Tin tức và các trang chuyên mục</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề và câu dẫn</li><li>Thẻ lọc chuyên mục: Tất cả · Giải pháp · Hoạt động doanh nghiệp · Tin khác</li><li>Lưới bài viết (ảnh, chuyên mục, tiêu đề, tóm tắt, ngày), 25 bài mỗi trang, có phân trang</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang chi tiết bài viết</span><br><a href="https://moi.skv.lighting/nhieu-nguon-hinh-chuyen-canh-man-hinh-led-sao-cho-muot/">ví dụ bài viết</a><div class="ad">Áp dụng: mọi bài viết</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Đầu bài nền tối: chuyên mục, tiêu đề, tóm tắt, ngày đăng</li><li>Thân bài: chữ và ảnh trong một cột đọc · mục lục "Trên trang" bên phải (trên điện thoại gập ở đầu bài)</li><li>Các khối trả lời nhanh, lưu ý, câu hỏi thường gặp, nguồn tham khảo: chỉ hiện ở bài có nhập nội dung</li><li>Chia sẻ · Bài trước / Bài sau</li><li>Bài viết liên quan</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span><span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang Tài nguyên</span><br><a href="https://moi.skv.lighting/tai-nguyen/">/tai-nguyen/</a><div class="ad">Áp dụng: 1 trang</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề, câu dẫn, ô tìm tài liệu</li><li>Trong mục này: Tin tức · Phần mềm, dữ liệu tải về · Video · Hỏi đáp</li><li>Thư viện tài liệu PDF, lọc theo loại và hãng</li><li>Catalogue · Datasheet · Hướng dẫn sử dụng</li><li>Cần tài liệu thiết bị? (liên hệ)</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang Về SKV</span><br><a href="https://moi.skv.lighting/ve-skv-lighting/">/ve-skv-lighting/</a><div class="ad">Áp dụng: 1 trang</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề, ảnh tập thể, các ô: thành lập, mã số thuế, số hãng, trụ sở</li><li>SKV Lighting làm gì</li><li>Tìm hiểu về SKV: lời giới thiệu, đội ngũ, hoạt động, tuyển dụng</li><li>Thương hiệu SKV cung cấp</li><li>Hoạt động gần đây</li><li>Cần tư vấn? Nút Zalo, email, xem dự án</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang Tuyển dụng</span><br><a href="https://moi.skv.lighting/ve-skv-lighting/tuyen-dung/">/tuyen-dung/</a><div class="ad">Áp dụng: trang tuyển dụng và trang từng vị trí</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Về công ty</li><li>SKV qua video</li><li>Tại sao chọn SKV? · Lợi ích khi gia nhập SKV</li><li>Vị trí đang tuyển</li><li>Gửi CV cho SKV</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang Liên hệ và Yêu cầu báo giá</span><br><a href="https://moi.skv.lighting/lien-he/">Liên hệ</a> · <a href="https://moi.skv.lighting/bao-gia/">Báo giá</a><div class="ad">Áp dụng: 2 trang, dùng chung một form</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Form: họ tên*, số điện thoại hoặc Zalo*, nhu cầu, thông tin dự án (không bắt buộc), email (không bắt buộc)</li><li>Thông tin liên hệ trực tiếp: điện thoại, Zalo, email, địa chỉ</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+    <tr><td><span class="ten">Trang nội dung</span><br><a href="https://moi.skv.lighting/dich-vu/">Dịch vụ</a> · <a href="https://moi.skv.lighting/chinh-sach-bao-hanh-doi-tra/">Chính sách bảo hành</a><div class="ad">Áp dụng: Dịch vụ và các trang chính sách</div><div class="tag">CHỜ DUYỆT</div></td><td><ol class="phan"><li>Tiêu đề</li><li>Nội dung chữ (bản từ website hiện tại)</li><li>Trang Dịch vụ có thêm "Trong mục này": các trang dịch vụ con</li></ol></td><td class="ck"><span class="o"></span>Đồng ý<br><span class="o"></span>Cần chỉnh<span class="ke"></span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="so">5</span>Thông tin doanh nghiệp đang công bố</h2>
+<p>Mỗi dòng chọn một ô. Dòng nào chọn "Chưa xác nhận" thì giữ nguyên và hỏi lại sau.</p>
+<table>
+  <thead><tr><th>Nội dung</th><th style="width:15%">Đang hiện ở</th><th style="width:36%">Xác nhận</th><th style="width:14%">Ghi chú</th></tr></thead>
+  <tbody>
+    <tr><td>Công ty Cổ phần Phát triển Đầu tư Thương mại và Dịch vụ Hồ Gia · MST 0108234451</td><td>Chân trang, Liên hệ, Về SKV</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Trụ sở: Số 2, ngách 20, ngõ 77 Phố Lụa, Vạn Phúc, Hà Đông, Hà Nội</td><td>Chân trang, Liên hệ</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Văn phòng: Vinhomes Ocean Park 3, Hưng Yên</td><td>Chân trang</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Hotline / Zalo 0968 240 789</td><td>Chân trang, Liên hệ, Báo giá</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Điện thoại bàn 024 6686 3633</td><td>Liên hệ</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Số 0902 163 816</td><td>Hướng dẫn mua hàng</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Email info@skv.lighting · email nhận báo giá sales@skv.lighting</td><td>Chân trang, form</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Mạng xã hội chính thức</td><td>Chưa có</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td>Kênh: </td></tr>
+    <tr><td>Năng lực: "Thành lập 2018", "11 hãng"</td><td>Về SKV</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Đội ngũ: ảnh và chức danh (theo thẻ nhân sự năm 2021)</td><td>Đội ngũ</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>"Phân phối chính hãng NovaStar, BOE"</td><td>Trang chủ</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>"SKV Lighting được BOE MLED Technology ủy quyền phân phối chính thức và độc quyền tại Việt Nam"</td><td>Thương hiệu</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>"Kỹ thuật SKV … gửi lại trong ngày làm việc"</td><td>Trang chủ, khối cuối</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>"Cam kết sản phẩm chính hãng, bảo hành 12–24 tháng"</td><td>Chính sách bảo hành</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+    <tr><td>Nội dung các trang giao hàng, thanh toán, bảo mật, hướng dẫn mua hàng</td><td>Các trang chính sách</td><td class="ck3"><span class="o"></span>Xác nhận đúng <span class="o"></span>Cần sửa <span class="o"></span>Chưa xác nhận</td><td></td></tr>
+  </tbody>
+</table>
 
 <div class="ky">
   <div>Người duyệt</div>
   <div>Ngày duyệt</div>
 </div>
-
-<h2 class="ngat dau"><span class="pl">Phụ lục 1</span><br>Thông tin công ty và câu cam kết đang hiện trên bản trình duyệt</h2>
-<p>Mỗi dòng chọn một ô. <b>Chưa xác nhận</b> nghĩa là chưa xem hoặc chưa đủ căn cứ. Dòng đó giữ nguyên hiện trạng và sẽ hỏi lại trước ngày kiểm tra cuối 3/12. Không dòng nào bị gỡ chỉ vì để trống.</p>
-<table>
-  <thead><tr><th>Nội dung</th><th style="width:22%">Đang hiện ở</th><th style="width:22%">Xác nhận</th><th style="width:18%">Ghi chú / sửa thành</th></tr></thead>
-  <tbody>
-    <tr><td>Công ty Cổ phần Phát triển Đầu tư Thương mại và Dịch vụ Hồ Gia · MST 0108234451</td><td>Chân trang, Liên hệ, Về SKV</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Trụ sở: Số 2, ngách 20, ngõ 77 Phố Lụa, Vạn Phúc, Hà Đông, Hà Nội</td><td>Chân trang, Liên hệ</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Văn phòng: Vinhomes Ocean Park 3, Hưng Yên</td><td>Chân trang</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Hotline / Zalo 0968 240 789</td><td>Chân trang, Liên hệ, Báo giá</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Điện thoại bàn 024 6686 3633</td><td>Liên hệ</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Số 0902 163 816</td><td>Chỉ ở Hướng dẫn mua hàng</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Email info@skv.lighting · nhận báo giá sales@skv.lighting</td><td>Chân trang, form</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Mạng xã hội chính thức</td><td>Đang trống</td><td class="ck3 xam">Sếp gửi danh sách</td><td></td></tr>
-    <tr><td>"Thành lập 2018" · "11 hãng"</td><td>Về SKV</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Ảnh và chức danh đội ngũ (năm 2021)</td><td>Đội ngũ</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>"Phân phối chính hãng NovaStar, BOE"</td><td>Trang chủ</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>"MLED Technology ủy quyền phân phối chính thức và độc quyền tại Việt Nam"</td><td>Thương hiệu</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>"Gửi lại trong ngày làm việc"</td><td>Trang chủ, khối cuối</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>"Cam kết sản phẩm chính hãng, bảo hành 12–24 tháng"</td><td>Chính sách bảo hành</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-    <tr><td>Nội dung giao hàng, thanh toán, bảo mật, hướng dẫn mua hàng (bản cũ)</td><td>4 trang chính sách</td><td class="ck3"><span class="o"></span>Xác nhận đúng<br><span class="o"></span>Cần sửa<br><span class="o"></span>Chưa xác nhận</td><td></td></tr>
-  </tbody>
-</table>
-
-<h2 class="ngat dau"><span class="pl">Phụ lục 2</span><br>Số liệu, kết quả kiểm tra và việc đội tự xử lý</h2>
-<h3>Số liệu và kết quả kiểm tra (ngày · phạm vi · bản)</h3>
-<table>
-  <thead><tr><th>Nội dung</th><th style="width:30%">Kết quả</th><th style="width:30%">Ngày · bản kiểm</th></tr></thead>
-  <tbody>
-    <tr><td>Sản phẩm, bài viết, công trình công khai</td><td>537 sản phẩm · 862 bài viết · 43 công trình</td><td>27/11 · moi, e8e46b2</td></tr>
-    <tr><td>Tài liệu tải về (bản ghi tài liệu)</td><td>241 trên moi; 571 trên bản thử máy nội bộ. Đang đối soát vì sao lệch.</td><td>26–27/11 · moi e8e46b2 và máy a436869</td></tr>
-    <tr><td>URL cũ của web hiện tại mở được trên moi</td><td>1.457/1.457 (200 hoặc chuyển hướng về 200)</td><td>26/11 · moi</td></tr>
-    <tr><td>Liên kết nội bộ: 76 ở menu và chân trang, 1.503 trên 21 trang chính</td><td>Không có liên kết hỏng</td><td>26/11 · bản thử máy a436869</td></tr>
-    <tr><td>Tràn ngang và chữ ≥ 13 px trên 10 trang chính, cỡ 360/390/1440 px; kiểm truy cập tự động (axe)</td><td>Đạt 30/30 sau khi sửa 4 lỗi</td><td>26/11 · bản thử máy a436869</td></tr>
-    <tr><td>Bài viết trên màn rộng: chữ và ảnh cùng mép, cột 640 px</td><td>Đạt ở 2560/1920/1440/1024/390 px</td><td>26/11 máy · 27/11 moi (2560 px)</td></tr>
-    <tr><td>Trang chủ trên điện thoại 390 px</td><td>Dài 3.990 px, không tràn ngang</td><td>27/11 · moi e8e46b2</td></tr>
-    <tr><td>Văn mô tả sản phẩm chưa duyệt</td><td>Khoảng 537 sản phẩm nhập từ web cũ, đang hiển thị kèm nhãn</td><td>Rà soát 21/11, kiểm hiển thị 27/11 trên moi</td></tr>
-    <tr><td>Khối Luxwave trong bài viết (trả lời nhanh, lưu ý, FAQ, nguồn)</td><td>0/862 bài có dữ liệu</td><td>26/11 · bản thử máy</td></tr>
-  </tbody>
-</table>
-<h3>Đội triển khai tự xử lý (không cần sếp quyết)</h3>
-<ul class="gon">
-  <li>Đổi nút thành "Yêu cầu báo giá" theo A4; gỡ nút ở các trang không thuộc phạm vi đã thống nhất.</li>
-  <li>Sửa trang báo lỗi 404 (thiếu đầu trang và chân trang); tiêu đề lặp hoặc sai ở Dịch vụ, Hỏi đáp, Tuyển dụng, các trang chính sách; lỗi chính tả trang Dịch vụ.</li>
-  <li>Sửa liên kết sai dạng trong thân bài; số đếm thương hiệu lệch ở sơ đồ trang (17 so với 11).</li>
-  <li>Thêm nút Zalo cuối trang giải pháp; ô "thiết bị đã dùng" ở trang công trình; 1 bài viết mẫu đầy đủ khối.</li>
-  <li>Rút gọn trang nhóm và Tin tức trên điện thoại; chạy bộ kiểm giao diện tự động sau mỗi lần sửa.</li>
-</ul>
-
-<h2><span class="pl">Phụ lục 3</span><br>Nhật ký quyết định đã ghi lại</h2>
-<table>
-  <thead><tr><th style="width:12%">Ngày</th><th style="width:18%">Người chốt</th><th>Nội dung</th></tr></thead>
-  <tbody>
-    <tr><td>19/11</td><td>Người dùng</td><td>Duyệt các quyết định giữ hoặc chuyển URL cũ</td></tr>
-    <tr><td>20/11</td><td>Người dùng</td><td>Giữ tên sản phẩm như web cũ; khớp theo sườn v5, sếp chốt thì chỉnh sau</td></tr>
-    <tr><td>21/11</td><td>Người dùng</td><td>Cách xác minh: sales xác nhận tình trạng bán, kỹ thuật xác nhận thông số, đầu mối hãng xác nhận giấy</td></tr>
-    <tr><td>21/11</td><td>Sếp (qua người dùng)</td><td>Bố cục theo luxwave.vn; form chỉ bắt buộc họ tên và số điện thoại; giải pháp Hội trường, Phòng họp, Trường học lên trước; hãng chính NovaStar, PixelHue, BOE</td></tr>
-    <tr><td>21–22/11</td><td>Người dùng</td><td>Bỏ số điện thoại ở đầu trang; trang con nền sáng; chân trang gọn, nút Zalo nổi</td></tr>
-    <tr><td>23/11</td><td>Người dùng</td><td>Đưa dữ liệu sản phẩm của SKV sang, không để trống; Tin tức nằm trong Tài nguyên</td></tr>
-    <tr><td>25/11</td><td>Người dùng</td><td>Thương hiệu nằm trong menu Sản phẩm; gỡ mọi nút số điện thoại</td></tr>
-    <tr><td>26/11</td><td>Người dùng</td><td>Trang chủ theo bản mẫu (video công trình); trang sản phẩm mẫu H2; /san-pham/ bỏ số cạnh tiêu đề nhóm; trang chủ điện thoại gọn, bỏ "độc quyền BOE"; bài viết chữ 19–20 px, cột đọc 640 px</td></tr>
-    <tr><td>27/11</td><td>Người dùng</td><td>Nút "Yêu cầu báo giá" chỉ ở chi tiết và nhóm sản phẩm; không ở trang tổng Sản phẩm; không có nút số điện thoại</td></tr>
-  </tbody>
-</table>
-<p class="nho" style="margin-top:6pt">Sườn web v5, tab "Cần chốt": cột "Sếp chọn" của 30 câu vẫn trống. Bản Markdown đầy đủ cho đội: docs/bao-cao-hang-muc-can-chot.md.</p>
 
 </body>
 </html>
