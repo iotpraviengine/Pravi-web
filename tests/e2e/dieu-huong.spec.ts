@@ -95,7 +95,8 @@ test("/san-pham/: 6 nhóm lớn theo loại thiết bị (sườn FR-018), đún
   expect(r?.status()).toBe(200);
   await expect(page.locator("meta[name='skv:id']")).toHaveAttribute("content", "tuyen-co-dinh:san-pham");
   await expect(page.locator("h1")).toHaveText("Sản phẩm");
-  await expect(page.locator('main ul[aria-label="Nhóm sản phẩm"] h2')).toHaveText([
+  // 28/11: nhóm lớn là ô "Nhóm thiết bị" của bộ lọc cột trái (lưới sản phẩm hiện ngay).
+  await expect(page.locator('form[aria-label="Lọc sản phẩm"] input[name="nhom"]:not([value=""]) + span')).toHaveText([
     "Màn hình LED",
     "Bộ xử lý hình ảnh & điều khiển",
     "Linh kiện màn LED",
@@ -103,7 +104,6 @@ test("/san-pham/: 6 nhóm lớn theo loại thiết bị (sườn FR-018), đún
     "Thiết bị hiệu ứng",
     "Vật tư tiêu hao",
   ]);
-  await expect(page.getByRole("link", { name: /^Switcher/ })).toHaveAttribute("href", "/switcher/");
   // Thứ tự đề mục không nhảy cấp (h1 → h2).
   const cap = await page.locator("main h1, main h2, main h3").evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
   for (let i = 1; i < cap.length; i++) expect(cap[i] - cap[i - 1]).toBeLessThanOrEqual(1);
@@ -198,14 +198,10 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
     }
     expect(bxl.length).toBeGreaterThan(0);
     expect(bxl.filter((t) => sw.includes(t))).toEqual([]);
-    await page.goto("/san-pham/");
-    const the = page.locator("li", { has: page.locator("h2", { hasText: "Bộ xử lý hình ảnh & điều khiển" }) });
-    const so = (s: string) => Number(s.replace(/\D/g, ""));
-    // Số sản phẩm của nhóm ở đầu khối (thẻ p); số của từng ô nhóm con mang data-so (bố cục 25/11).
-    // 26/11 người dùng bỏ số lượng cạnh tiêu đề nhóm ở /san-pham/: chỉ còn kiểm nhóm có mặt và có ô nhóm con.
-    await expect(the.first()).toBeVisible();
-    expect(await the.locator("ul a").count()).toBeGreaterThan(0);
-    void so;
+    // 28/11: nhóm có mặt trong ô "Nhóm thiết bị" của /san-pham/, chọn vào có sản phẩm.
+    await page.goto("/san-pham/?nhom=bo-xu-ly-hinh-anh-va-dieu-khien");
+    await expect(page.locator('input[name="nhom"][value="bo-xu-ly-hinh-anh-va-dieu-khien"]')).toBeChecked();
+    expect(await page.locator('section[aria-labelledby="kq-san-pham"] a[href^="/"]').count()).toBeGreaterThan(0);
   });
 
   test("S-05, S-06: bảng xổ nằm trong màn hình; Tab ra khỏi bảng thì bảng đóng", async ({ page }, ti) => {

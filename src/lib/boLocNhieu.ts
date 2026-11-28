@@ -1,0 +1,183 @@
+/**
+ * Bộ lọc nhiều lựa chọn cho trang /san-pham/ (người dùng duyệt 28/11: vào là thấy sản phẩm, đổi lọc là ra ngay sản phẩm khớp).
+ * Học theo cách lọc của B&H, DigiKey và nguyên tắc Baymard: mỗi lựa chọn có số đếm (đếm trên tập đã áp MỌI ô khác, nên số luôn
+ * bằng số kết quả khi bấm), lựa chọn 0 kết quả làm mờ chứ không ẩn, Hãng và Loại chọn được nhiều giá trị (trong một ô: HOẶC; giữa
+ * các ô: VÀ), ô thông số riêng chỉ hiện khi đã chọn một nhóm thiết bị có dữ liệu, sắp xếp tách khỏi lọc.
+ * Trang nhóm và trang hãng vẫn dùng bộ lọc một lựa chọn (boLocSanPham.ts) — tệp này chỉ dùng lại các hàm thuần của nó.
+ * URL: ?nhom=<nhóm lớn>&loai=<nhóm con>&loai=…&hang=…&hang=…&moiTruong=…&buoc=…&sx=…&trang=… Đường dẫn cũ ?nhom=<nhóm con>
+ * vẫn hiểu (đổi thành nhóm lớn + loại).
+ */
+import { coBuocTrong, hopMoiTruong, KHOANG_BUOC, MOI_TRUONG, sapXep, soSanhTen, thuocNhom, type MoiTruong, type NguCanh, type SpLoc } from "./boLocSanPham";
+import type { NutNhom } from "./cayNhom";
+
+export type KieuSapXep = "mac-dinh" | "ten" | "buoc";
+export const SAP_XEP: { giaTri: KieuSapXep; nhan: string }[] = [
+  { giaTri: "mac-dinh", nhan: "Hãng chính trước" },
+  { giaTri: "ten", nhan: "Tên A → Z" },
+  { giaTri: "buoc", nhan: "Bước điểm ảnh nhỏ → lớn" },
+];
+
+export type ThamSoNhieu = {
+  nhom: string | null;
+  loai: string[];
+  hang: string[];
+  moiTruong: MoiTruong | null;
+  buoc: string | null;
+  sx: KieuSapXep;
+  trang: number;
+};
+
+const SLUG = /^[a-z0-9-]{1,120}$/;
+const nhieu = (v: string | string[] | undefined) => (Array.isArray(v) ? v : typeof v === "string" ? [v] : []).map((x) => x.trim()).filter((x) => SLUG.test(x));
+const mot = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
+
+const id = (x: unknown): number | null => (x === null || x === undefined ? null : Number(typeof x === "object" ? (x as { id: number | string }).id : x));
+const goc = (nc: NguCanh) => nc.cay.con(null).filter((n) => n.loaiNhom === "loai-thiet-bi");
+const conCua = (nc: NguCanh, n: NutNhom) => nc.cay.con(n.id).filter((c) => c.loaiNhom !== "khac");
+const theoSlug = (nc: NguCanh, slug: string) => [...nc.cay.theoId.values()].find((x) => x.slug === slug);
+
+/** Đọc URL và làm sạch theo dữ liệu: giá trị lạ bỏ im lặng; ?nhom=<nhóm con> (đường dẫn cũ) → nhóm lớn + loại. */
+export function docThamSoNhieu(sp: Record<string, string | string[] | undefined>, nc: NguCanh): ThamSoNhieu {
+  const lon = new Set(goc(nc).map((n) => n.slug));
+  let nhom: string | null = null;
+  const loai: string[] = [];
+  for (const s of [...nhieu(sp.nhom), ...nhieu(sp.loai)]) {
+    const n = theoSlug(nc, s);
+    if (!n) continue;
+    if (lon.has(n.slug)) nhom ??= n.slug;
+    else {
+      const cha = n.cha !== null ? nc.cay.theoId.get(n.cha) : undefined;
+      if (cha && lon.has(cha.slug) && n.loaiNhom !== "khac") {
+        nhom ??= cha.slug;
+        if (cha.slug === nhom && !loai.includes(n.slug)) loai.push(n.slug);
+      }
+    }
+  }
+  const hang = [...new Set(nhieu(sp.hang))].filter((h) => nc.hangTheoSlug.has(h));
+  const mt = mot(sp.moiTruong);
+  const buoc = mot(sp.buoc);
+  const sx = mot(sp.sx);
+  const trang = Number(mot(sp.trang) || "1");
+  return {
+    nhom,
+    loai,
+    hang,
+    moiTruong: MOI_TRUONG.some((m) => m.giaTri === mt) ? (mt as MoiTruong) : null,
+    buoc: KHOANG_BUOC.some((k) => k.giaTri === buoc) ? buoc : null,
+    sx: SAP_XEP.some((x) => x.giaTri === sx) ? (sx as KieuSapXep) : "mac-dinh",
+    trang: Number.isInteger(trang) && trang >= 1 ? trang : 1,
+  };
+}
+
+export const coLocNhieu = (t: ThamSoNhieu) => Boolean(t.nhom || t.loai.length || t.hang.length || t.moiTruong || t.buoc);
+
+/** Chuỗi truy vấn chuẩn (thứ tự cố định, bỏ mặc định) — một URL cho một trạng thái. */
+export function chuoiNhieu(t: Partial<ThamSoNhieu>): string {
+  const p = new URLSearchParams();
+  if (t.nhom) p.set("nhom", t.nhom);
+  for (const l of t.loai ?? []) p.append("loai", l);
+  for (const h of t.hang ?? []) p.append("hang", h);
+  if (t.moiTruong) p.set("moiTruong", t.moiTruong);
+  if (t.buoc) p.set("buoc", t.buoc);
+  if (t.sx && t.sx !== "mac-dinh") p.set("sx", t.sx);
+  if (t.trang && t.trang > 1) p.set("trang", String(t.trang));
+  const s = p.toString();
+  return s ? `?${s}` : "";
+}
+
+type Khoa = "nhom" | "loai" | "hang" | "moiTruong" | "buoc";
+
+/** Áp mọi điều kiện trừ ô `bo` ("nhom" bỏ cả nhóm lẫn loại). */
+export function apNhieu(ds: SpLoc[], t: ThamSoNhieu, nc: NguCanh, bo?: Khoa): SpLoc[] {
+  const nhom = bo !== "nhom" && t.nhom ? theoSlug(nc, t.nhom) : undefined;
+  const loai = bo !== "nhom" && bo !== "loai" ? t.loai.map((s) => theoSlug(nc, s)).filter((n): n is NutNhom => Boolean(n)) : [];
+  const hang = bo !== "hang" && t.hang.length ? new Set(t.hang.flatMap((h) => nc.hangTheoSlug.get(h)?.ids ?? [])) : null;
+  return ds.filter(
+    (sp) =>
+      (!nhom || thuocNhom(sp, nc.cay, nhom.id)) &&
+      (!loai.length || loai.some((l) => thuocNhom(sp, nc.cay, l.id))) &&
+      (!hang || hang.has(id(sp.thuongHieu) ?? -1)) &&
+      (bo === "moiTruong" || !t.moiTruong || hopMoiTruong(sp, t.moiTruong)) &&
+      (bo === "buoc" || !t.buoc || coBuocTrong(sp, t.buoc)),
+  );
+}
+
+export type LuaChonNhieu = { giaTri: string; nhan: string; so: number; chon: boolean };
+export type NhomNhieu = LuaChonNhieu & { con: LuaChonNhieu[] };
+export type ChipNhieu = { khoa: Khoa; nhan: string; t: ThamSoNhieu };
+
+export type KetQuaNhieu = {
+  t: ThamSoNhieu;
+  /** Đã áp mọi điều kiện, đã sắp xếp (chưa phân trang). */
+  kq: SpLoc[];
+  tong: number;
+  /** Số sản phẩm khi bỏ ô nhóm (dòng "Tất cả"). */
+  soTatCa: number;
+  nhom: NhomNhieu[];
+  hang: LuaChonNhieu[];
+  /** Ô thông số: chỉ khi đã chọn nhóm và nhóm có dữ liệu đã đối chiếu. `phu`: "x/y sản phẩm có dữ liệu". */
+  moiTruong: { ds: LuaChonNhieu[]; phu: string } | null;
+  buoc: { ds: LuaChonNhieu[]; phu: string } | null;
+  chip: ChipNhieu[];
+};
+
+export function sapXepNhieu(ds: SpLoc[], nc: NguCanh, sx: KieuSapXep): SpLoc[] {
+  if (sx === "ten") return [...ds].sort((a, b) => soSanhTen(a.ten, b.ten) || a.id - b.id);
+  if (sx === "buoc") {
+    const min = (x: SpLoc) => (x.buoc?.length ? Math.min(...x.buoc) : Number.POSITIVE_INFINITY);
+    return [...ds].sort((a, b) => min(a) - min(b) || soSanhTen(a.ten, b.ten) || a.id - b.id);
+  }
+  return sapXep(ds, nc);
+}
+
+export function tinhNhieu(ds: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNhieu {
+  const kq = sapXepNhieu(apNhieu(ds, t, nc), nc, t.sx);
+  const choNhom = apNhieu(ds, t, nc, "nhom");
+  const choLoai = apNhieu(ds, t, nc, "loai");
+  const dem = (tap: SpLoc[], n: NutNhom) => tap.filter((sp) => thuocNhom(sp, nc.cay, n.id)).length;
+  const nhom: NhomNhieu[] = goc(nc)
+    .filter((n) => ds.some((sp) => thuocNhom(sp, nc.cay, n.id)))
+    .map((n) => ({
+      giaTri: n.slug,
+      nhan: n.ten,
+      so: dem(choNhom, n),
+      chon: t.nhom === n.slug,
+      con: t.nhom === n.slug ? conCua(nc, n).map((c) => ({ giaTri: c.slug, nhan: c.ten, so: dem(choLoai, c), chon: t.loai.includes(c.slug) })).filter((c) => c.so > 0 || c.chon) : [],
+    }));
+  const choHang = apNhieu(ds, t, nc, "hang");
+  const hang: LuaChonNhieu[] = [...nc.hangTheoSlug.entries()]
+    .map(([slug, h]) => {
+      const ids = new Set(h.ids);
+      return { giaTri: slug, nhan: h.ten, so: choHang.filter((sp) => ids.has(id(sp.thuongHieu) ?? -1)).length, chon: t.hang.includes(slug) };
+    })
+    // Hãng không có sản phẩm nào trong nhóm đang xem thì không liệt kê; có nhưng 0 với các ô khác thì làm mờ.
+    .filter((x) => x.chon || apNhieu(ds, { ...t, hang: [], moiTruong: null, buoc: null, loai: [] }, nc).some((sp) => nc.hangTheoSlug.get(x.giaTri)!.ids.includes(id(sp.thuongHieu) ?? -1)));
+  let moiTruong: KetQuaNhieu["moiTruong"] = null;
+  let buoc: KetQuaNhieu["buoc"] = null;
+  if (t.nhom) {
+    const trongNhom = apNhieu(ds, { ...t, loai: [], hang: [], moiTruong: null, buoc: null }, nc);
+    if (trongNhom.some((sp) => sp.moiTruong)) {
+      const tap = apNhieu(ds, t, nc, "moiTruong");
+      moiTruong = {
+        ds: MOI_TRUONG.map((m) => ({ giaTri: m.giaTri, nhan: m.nhan, so: tap.filter((sp) => hopMoiTruong(sp, m.giaTri)).length, chon: t.moiTruong === m.giaTri })),
+        phu: `${tap.filter((sp) => sp.moiTruong).length}/${tap.length} sản phẩm có dữ liệu theo tài liệu hãng`,
+      };
+    }
+    if (trongNhom.some((sp) => sp.buoc?.length)) {
+      const tap = apNhieu(ds, t, nc, "buoc");
+      buoc = {
+        ds: KHOANG_BUOC.map((k) => ({ giaTri: k.giaTri, nhan: k.nhan, so: tap.filter((sp) => coBuocTrong(sp, k.giaTri)).length, chon: t.buoc === k.giaTri })),
+        phu: `${tap.filter((sp) => sp.buoc?.length).length}/${tap.length} sản phẩm có dữ liệu theo tài liệu hãng`,
+      };
+    }
+  }
+  const goc0 = { ...t, trang: 1 };
+  const chip: ChipNhieu[] = [];
+  const nNhom = t.nhom ? theoSlug(nc, t.nhom) : undefined;
+  if (nNhom) chip.push({ khoa: "nhom", nhan: nNhom.ten, t: { ...goc0, nhom: null, loai: [], moiTruong: null, buoc: null } });
+  for (const l of t.loai) chip.push({ khoa: "loai", nhan: theoSlug(nc, l)?.ten ?? l, t: { ...goc0, loai: t.loai.filter((x) => x !== l) } });
+  for (const h of t.hang) chip.push({ khoa: "hang", nhan: nc.hangTheoSlug.get(h)?.ten ?? h, t: { ...goc0, hang: t.hang.filter((x) => x !== h) } });
+  if (t.moiTruong) chip.push({ khoa: "moiTruong", nhan: MOI_TRUONG.find((m) => m.giaTri === t.moiTruong)!.nhan, t: { ...goc0, moiTruong: null } });
+  if (t.buoc) chip.push({ khoa: "buoc", nhan: `Bước ${KHOANG_BUOC.find((k) => k.giaTri === t.buoc)!.nhan.toLocaleLowerCase("vi")}`, t: { ...goc0, buoc: null } });
+  return { t, kq, tong: ds.length, soTatCa: choNhom.length, nhom, hang, moiTruong, buoc, chip };
+}

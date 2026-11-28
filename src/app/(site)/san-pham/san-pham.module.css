@@ -233,3 +233,20 @@
 .dauGon :global(.breadcrumb) {
   margin-bottom: clamp(12px, 1.6vw, 20px) !important;
 }
+
+/* 28/11 (người dùng duyệt): lưới sản phẩm trong khối kết quả bộ lọc (BoLocCot) — 4 cột ≥ 1200, 3 cột máy tính bảng, 2 cột điện thoại. */
+.luoiSp {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 28px) clamp(12px, 1.6vw, 20px);
+}
+@media (max-width: 1199px) {
+  .luoiSp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 559px) {
+  .luoiSp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
