@@ -90,14 +90,13 @@ test("trang chủ: thanh trên cùng dùng chung menu CMS (phương án B + Về
   await expect(page.locator("footer").getByRole("link", { name: "Sơ đồ trang" })).toHaveAttribute("href", "/so-do-trang/");
 });
 
-test("/san-pham/: 6 nhóm lớn theo loại thiết bị (sườn FR-018), đúng định danh tuyến cố định", async ({ page }) => {
+test("/san-pham/: 5 nhóm lớn theo loại thiết bị (trừ Màn hình LED) (sườn FR-018), đúng định danh tuyến cố định", async ({ page }) => {
   const r = await page.goto("/san-pham/");
   expect(r?.status()).toBe(200);
   await expect(page.locator("meta[name='skv:id']")).toHaveAttribute("content", "tuyen-co-dinh:san-pham");
   await expect(page.locator("h1")).toHaveText("Sản phẩm");
-  // 28/11: nhóm lớn là ô "Nhóm thiết bị" của bộ lọc cột trái (lưới sản phẩm hiện ngay).
+  // 28/11: nhóm lớn là ô "Nhóm thiết bị" của bộ lọc cột trái (lưới sản phẩm hiện ngay); nhóm Màn hình LED không bày ở đây.
   await expect(page.locator('form[aria-label="Lọc sản phẩm"] input[name="nhom"]:not([value=""]) + span')).toHaveText([
-    "Màn hình LED",
     "Bộ xử lý hình ảnh & điều khiển",
     "Linh kiện màn LED",
     "Đèn sân khấu",

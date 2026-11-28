@@ -85,14 +85,15 @@ test.describe("bộ lọc /san-pham/", () => {
   test("trang lọc noindex, tiêu đề riêng, không canonical trỏ trang khác (P7-07)", async ({ page }) => {
     await page.goto("/san-pham/");
     await expect(page).toHaveTitle(/^Sản phẩm/);
-    await page.goto("/san-pham/?nhom=man-hinh-led");
+    await page.goto("/san-pham/?nhom=den-san-khau");
     await expect(page).toHaveTitle(/^Lọc sản phẩm/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });
 
-  test("trang tổng (28/11): vào là thấy dải thương hiệu, bộ lọc và lưới sản phẩm", async ({ page }) => {
+  test("trang tổng (28/11): vào là thấy dải thương hiệu, bộ lọc và lưới sản phẩm; không bày nhóm Màn hình LED", async ({ page }) => {
     await page.goto("/san-pham/");
+    await expect(page.locator('input[name="nhom"][value="man-hinh-led"]')).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Thương hiệu SKV cung cấp" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Tất cả sản phẩm" })).toBeVisible();
     const tong = Number((await demSp(page).textContent())!.replace(/\D/g, ""));
@@ -103,11 +104,11 @@ test.describe("bộ lọc /san-pham/", () => {
   });
 
   test("số đếm của lựa chọn = số kết quả khi chọn nó; hãng: mọi thẻ đúng hãng", async ({ page }) => {
-    await page.goto("/san-pham/?nhom=man-hinh-led");
+    await page.goto("/san-pham/?nhom=den-san-khau");
     const hang = (await dsLc(page, "hang")).filter((x) => !x.tat);
     expect(hang.length).toBeGreaterThan(0);
-    for (const h of hang) expect(await soHtml(page, `?nhom=man-hinh-led&hang=${h.giaTri}`), h.giaTri).toBe(h.so);
-    await page.goto(`/san-pham/?nhom=man-hinh-led&hang=${hang[0].giaTri}`);
+    for (const h of hang) expect(await soHtml(page, `?nhom=den-san-khau&hang=${h.giaTri}`), h.giaTri).toBe(h.so);
+    await page.goto(`/san-pham/?nhom=den-san-khau&hang=${hang[0].giaTri}`);
     const hangThe = await page.locator(`${KQSP} a p`).allTextContents();
     expect(hangThe.length).toBe(Math.min(hang[0].so, 60));
     for (const x of hangThe) expect(x).toBe(hang[0].nhan);
@@ -157,12 +158,12 @@ test.describe("bộ lọc /san-pham/", () => {
 test.describe("bộ lọc: ô liên kết, chip, URL", () => {
   test("bấm là lọc ngay: nhóm, hãng (nhiều), chip bỏ từng điều kiện, Xóa bộ lọc về trang tổng", async ({ page }) => {
     await page.goto("/san-pham/");
-    await bam(page, "nhom", "man-hinh-led");
-    await ex(page).toHaveURL(/\/san-pham\/\?nhom=man-hinh-led$/);
-    await ex(page.getByRole("heading", { name: "Màn hình LED", level: 2 })).toBeVisible();
+    await bam(page, "nhom", "den-san-khau");
+    await ex(page).toHaveURL(/\/san-pham\/\?nhom=den-san-khau$/);
+    await ex(page.getByRole("heading", { name: "Đèn sân khấu", level: 2 })).toBeVisible();
     const hang = (await dsLc(page, "hang")).filter((x) => !x.tat);
     await bam(page, "hang", hang[0].giaTri);
-    await ex(page).toHaveURL(new RegExp(`nhom=man-hinh-led&hang=${hang[0].giaTri}$`));
+    await ex(page).toHaveURL(new RegExp(`nhom=den-san-khau&hang=${hang[0].giaTri}$`));
     await ex(demSp(page)).toHaveText(`${hang[0].so.toLocaleString("vi-VN")} sản phẩm`);
     if (hang[1]) {
       await bam(page, "hang", hang[1].giaTri);

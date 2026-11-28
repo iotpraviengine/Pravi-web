@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { type NguCanh, type SpLoc } from "../../src/lib/boLocSanPham";
-import { apNhieu, chuoiNhieu, coLocNhieu, docThamSoNhieu, tinhNhieu, type ThamSoNhieu } from "../../src/lib/boLocNhieu";
+import { apNhieu, boNhomAn, chuoiNhieu, coLocNhieu, docThamSoNhieu, tinhNhieu, type ThamSoNhieu } from "../../src/lib/boLocNhieu";
 import type { CayNhom, NutNhom } from "../../src/lib/cayNhom";
 
 /**
@@ -10,7 +10,7 @@ import type { CayNhom, NutNhom } from "../../src/lib/cayNhom";
  */
 function cay(): CayNhom {
   const ds: NutNhom[] = [
-    { id: 1, ten: "Màn hình LED", slug: "man-hinh-led", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 1 },
+    { id: 1, ten: "Linh kiện màn LED", slug: "phu-kien-man-led", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 1 },
     { id: 2, ten: "Màn hình LED ngoài trời", slug: "man-hinh-led-ngoai-troi", cha: 1, loaiNhom: "loai-thiet-bi", thuTu: 1 },
     { id: 3, ten: "Màn hình LED trong nhà", slug: "man-hinh-led-trong-nha", cha: 1, loaiNhom: "loai-thiet-bi", thuTu: 2 },
     { id: 5, ten: "Dòng COB", slug: "dong-cob", cha: 1, loaiNhom: "dong", thuTu: 3 },
@@ -20,6 +20,7 @@ function cay(): CayNhom {
     { id: 10, ten: "Novastar", slug: "novastar", cha: null, loaiNhom: "hang", thuTu: 1 },
     { id: 11, ten: "H-Series", slug: "h-series", cha: 10, loaiNhom: "dong", thuTu: 1 },
     { id: 12, ten: "Sản phẩm khác", slug: "san-pham-khac", cha: null, loaiNhom: "khac", thuTu: 9 },
+    { id: 13, ten: "Màn hình LED", slug: "man-hinh-led", cha: null, loaiNhom: "loai-thiet-bi", thuTu: 0 },
   ];
   const theoId = new Map(ds.map((n) => [n.id, n]));
   const con = (id: number | null) => ds.filter((n) => n.cha === id).sort((a, b) => a.thuTu - b.thuTu);
@@ -55,6 +56,7 @@ const ds: SpLoc[] = [
   // Cabin nhiều phiên bản: 1,25 / 1,5 / 2,6 mm.
   { id: 8, ten: "Cabin COB nhiều bước", nhomChinh: 5, thuongHieu: 200, buoc: [1.25, 1.5, 2.6] },
   { id: 9, ten: "Bộ xử lý H5", nhomChinh: 4, nhom: [10, 11], thuongHieu: 100 },
+  { id: 20, ten: "Màn hình LED P2.5 trong nhà", nhomChinh: 13, thuongHieu: 200, buoc: [2.5] },
 ];
 
 const T = (x: Partial<ThamSoNhieu> = {}): ThamSoNhieu => ({ nhom: null, loai: [], hang: [], moiTruong: null, buoc: null, sx: "mac-dinh", trang: 1, ...x });
@@ -62,26 +64,26 @@ const ids = (a: SpLoc[]) => a.map((x) => x.id).sort((p, q) => p - q);
 
 describe("bộ lọc nhiều lựa chọn /san-pham/ (28/11)", () => {
   it("đọc URL: hãng, loại lặp tham số; giá trị lạ bỏ; ?nhom=<nhóm con> cũ → nhóm lớn + loại", () => {
-    expect(docThamSoNhieu({ nhom: "man-hinh-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"], hang: ["boe", "novastar", "khong-co"], sx: "ten", trang: "2" }, nc)).toEqual(
-      T({ nhom: "man-hinh-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"], hang: ["boe", "novastar"], sx: "ten", trang: 2 }),
+    expect(docThamSoNhieu({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"], hang: ["boe", "novastar", "khong-co"], sx: "ten", trang: "2" }, nc)).toEqual(
+      T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"], hang: ["boe", "novastar"], sx: "ten", trang: 2 }),
     );
-    expect(docThamSoNhieu({ nhom: "man-hinh-led-ngoai-troi" }, nc)).toEqual(T({ nhom: "man-hinh-led", loai: ["man-hinh-led-ngoai-troi"] }));
+    expect(docThamSoNhieu({ nhom: "man-hinh-led-ngoai-troi" }, nc)).toEqual(T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-ngoai-troi"] }));
     // Nhóm ứng dụng, nhóm hãng không phải nhóm thiết bị: bỏ.
     expect(docThamSoNhieu({ nhom: "man-hinh-led-phong-hop" }, nc)).toEqual(T());
     expect(docThamSoNhieu({ hang: "boe" }, nc)).toEqual(T({ hang: ["boe"] }));
   });
   it("chuỗi URL ổn định, bỏ mặc định; sắp xếp không tính là đang lọc", () => {
-    expect(chuoiNhieu(T({ nhom: "man-hinh-led", loai: ["a", "b"], hang: ["boe", "novastar"], sx: "buoc", trang: 3 }))).toBe("?nhom=man-hinh-led&loai=a&loai=b&hang=boe&hang=novastar&sx=buoc&trang=3");
+    expect(chuoiNhieu(T({ nhom: "phu-kien-man-led", loai: ["a", "b"], hang: ["boe", "novastar"], sx: "buoc", trang: 3 }))).toBe("?nhom=phu-kien-man-led&loai=a&loai=b&hang=boe&hang=novastar&sx=buoc&trang=3");
     expect(chuoiNhieu(T())).toBe("");
     expect(coLocNhieu(T({ sx: "ten" }))).toBe(false);
   });
   it("trong một ô là HOẶC, giữa các ô là VÀ", () => {
-    expect(ids(apNhieu(ds, T({ hang: ["boe", "yellow-river"] }), nc))).toEqual([1, 2, 3, 5, 6, 8]);
-    expect(ids(apNhieu(ds, T({ nhom: "man-hinh-led", hang: ["novastar"] }), nc))).toEqual([4, 7]);
-    expect(ids(apNhieu(ds, T({ nhom: "man-hinh-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"] }), nc))).toEqual([1, 2, 3, 4, 5, 7]);
+    expect(ids(apNhieu(boNhomAn(ds, nc), T({ hang: ["boe", "yellow-river"] }), nc))).toEqual([1, 2, 3, 5, 6, 8]);
+    expect(ids(apNhieu(ds, T({ nhom: "phu-kien-man-led", hang: ["novastar"] }), nc))).toEqual([4, 7]);
+    expect(ids(apNhieu(ds, T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"] }), nc))).toEqual([1, 2, 3, 4, 5, 7]);
   });
   it("số đếm của mỗi lựa chọn = số kết quả khi chọn thêm nó", () => {
-    const t = T({ nhom: "man-hinh-led", hang: ["boe"] });
+    const t = T({ nhom: "phu-kien-man-led", hang: ["boe"] });
     const r = tinhNhieu(ds, t, nc);
     for (const h of r.hang.filter((x) => !x.chon)) expect(h.so).toBe(apNhieu(ds, { ...t, hang: [h.giaTri] }, nc).length);
     for (const l of r.nhom.find((n) => n.chon)!.con) expect(l.so).toBe(apNhieu(ds, { ...t, loai: [l.giaTri] }, nc).length);
@@ -90,16 +92,23 @@ describe("bộ lọc nhiều lựa chọn /san-pham/ (28/11)", () => {
   it("ô thông số chỉ hiện khi đã chọn nhóm có dữ liệu; chip bỏ từng điều kiện", () => {
     expect(tinhNhieu(ds, T(), nc).buoc).toBeNull();
     expect(tinhNhieu(ds, T({ nhom: "den-san-khau" }), nc).buoc).toBeNull();
-    const r = tinhNhieu(ds, T({ nhom: "man-hinh-led", hang: ["boe", "novastar"], buoc: "3-6" }), nc);
+    const r = tinhNhieu(ds, T({ nhom: "phu-kien-man-led", hang: ["boe", "novastar"], buoc: "3-6" }), nc);
     expect(r.chip.map((c) => [c.khoa, c.nhan, chuoiNhieu(c.t)])).toEqual([
-      ["nhom", "Màn hình LED", "?hang=boe&hang=novastar"],
-      ["hang", "BOE", "?nhom=man-hinh-led&hang=novastar&buoc=3-6"],
-      ["hang", "Novastar", "?nhom=man-hinh-led&hang=boe&buoc=3-6"],
-      ["buoc", "Bước 3 đến 6 mm", "?nhom=man-hinh-led&hang=boe&hang=novastar"],
+      ["nhom", "Linh kiện màn LED", "?hang=boe&hang=novastar"],
+      ["hang", "BOE", "?nhom=phu-kien-man-led&hang=novastar&buoc=3-6"],
+      ["hang", "Novastar", "?nhom=phu-kien-man-led&hang=boe&buoc=3-6"],
+      ["buoc", "Bước 3 đến 6 mm", "?nhom=phu-kien-man-led&hang=boe&hang=novastar"],
     ]);
   });
   it("sắp xếp: tên kiểu số, bước điểm ảnh nhỏ → lớn", () => {
-    const r = tinhNhieu(ds, T({ nhom: "man-hinh-led", sx: "buoc" }), nc);
+    const r = tinhNhieu(ds, T({ nhom: "phu-kien-man-led", sx: "buoc" }), nc);
     expect(r.kq.filter((x) => x.buoc?.length).map((x) => x.id)).toEqual([8, 2, 7, 1, 3, 4]);
+  });
+  it("nhóm Màn hình LED không bày ở /san-pham/: không trong ô Nhóm, không vào lưới; ?nhom=man-hinh-led coi như không lọc", () => {
+    const r = tinhNhieu(ds, T(), nc);
+    expect(r.nhom.map((n) => n.giaTri)).not.toContain("man-hinh-led");
+    expect(r.kq.map((x) => x.id)).not.toContain(20);
+    expect(r.tong).toBe(ds.length - 1);
+    expect(docThamSoNhieu({ nhom: "man-hinh-led" }, nc)).toEqual(T());
   });
 });

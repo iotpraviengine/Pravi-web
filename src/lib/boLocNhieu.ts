@@ -32,7 +32,17 @@ const nhieu = (v: string | string[] | undefined) => (Array.isArray(v) ? v : type
 const mot = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
 
 const id = (x: unknown): number | null => (x === null || x === undefined ? null : Number(typeof x === "object" ? (x as { id: number | string }).id : x));
-const goc = (nc: NguCanh) => nc.cay.con(null).filter((n) => n.loaiNhom === "loai-thiet-bi");
+/**
+ * Nhóm lớn không bày ở /san-pham/ (người dùng 28/11: "bỏ phần màn hình LED"): không có trong ô Nhóm thiết bị, sản phẩm của nhóm
+ * không vào lưới và số đếm. Trang nhóm /man-hinh-led/ vẫn giữ (menu Sản phẩm). Đường dẫn ?nhom=man-hinh-led cũ coi như không lọc.
+ */
+export const NHOM_AN = new Set(["man-hinh-led"]);
+const goc = (nc: NguCanh) => nc.cay.con(null).filter((n) => n.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(n.slug));
+/** Bỏ sản phẩm thuộc các nhóm ẩn. */
+export function boNhomAn(ds: SpLoc[], nc: NguCanh): SpLoc[] {
+  const an = nc.cay.con(null).filter((n) => NHOM_AN.has(n.slug));
+  return an.length ? ds.filter((sp) => !an.some((n) => thuocNhom(sp, nc.cay, n.id))) : ds;
+}
 const conCua = (nc: NguCanh, n: NutNhom) => nc.cay.con(n.id).filter((c) => c.loaiNhom !== "khac");
 const theoSlug = (nc: NguCanh, slug: string) => [...nc.cay.theoId.values()].find((x) => x.slug === slug);
 
@@ -130,7 +140,8 @@ export function sapXepNhieu(ds: SpLoc[], nc: NguCanh, sx: KieuSapXep): SpLoc[] {
   return sapXep(ds, nc);
 }
 
-export function tinhNhieu(ds: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNhieu {
+export function tinhNhieu(tatCa: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNhieu {
+  const ds = boNhomAn(tatCa, nc);
   const kq = sapXepNhieu(apNhieu(ds, t, nc), nc, t.sx);
   const choNhom = apNhieu(ds, t, nc, "nhom");
   const choLoai = apNhieu(ds, t, nc, "loai");
