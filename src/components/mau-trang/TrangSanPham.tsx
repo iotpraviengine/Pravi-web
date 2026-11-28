@@ -8,7 +8,7 @@ import { AnhWp } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
-import { anhDapUng, laBannerCam } from "@/lib/anhWp";
+import { anhDapUng } from "@/lib/anhWp";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { tieuDeVideo } from "@/lib/tieuDeVideo";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -291,11 +291,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   }
   const soDongSau = bangSau.reduce((t, g) => t + g.hang.length, 0);
   // Thư viện ảnh (tối đa 12 ảnh): srcset WordPress cho ảnh chính, cỡ nhỏ nhất làm thumbnail.
-  // Ảnh chụp sạch lên trước, banner cam xuống cuối (critique 26/11, P2); không có ảnh sạch thì giữ thứ tự cũ.
-  const coBanner = await Promise.all(anh.map((a) => laBannerCam(a.url!)));
-  const anhXep = coBanner.some((b) => !b) ? [...anh.filter((_, i) => !coBanner[i]), ...anh.filter((_, i) => coBanner[i])] : anh;
+  // Thứ tự ảnh đúng như trường "anh" trong CMS (người dùng 28/11: ảnh tổng hợp có tên model + thông số đứng đầu, quản trị viên
+  // kéo thả đổi thứ tự). Không tự xếp lại theo màu ảnh lúc hiển thị (bỏ quy tắc "banner cam xuống cuối" 26/11).
   const anhTv: AnhTv[] = await Promise.all(
-    anhXep.slice(0, 12).map(async (a) => {
+    anh.slice(0, 12).map(async (a) => {
       const d = await anhDapUng(a.url!);
       // Thumbnail hiện 64px: lấy cỡ nhỏ nhất ≥ 128px (nét trên màn hình 2x), không có thì dùng ảnh chính.
       const ban = (d.srcSet ?? "")
