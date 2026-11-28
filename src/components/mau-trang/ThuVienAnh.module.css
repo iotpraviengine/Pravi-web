@@ -4,12 +4,12 @@
   gap: 10px;
   min-width: 0;
 }
-/* Mẫu chi tiết 26/11: ảnh chính 4:3 bo 10px trên nền xám; ảnh nền trắng hoà vào nền (multiply). */
+/* Ảnh chính (28/11): khung vuông 1:1 cố định, ảnh nằm tuyệt đối trong khung, thu vừa (contain) và căn giữa hai chiều —
+   ảnh vuông, ngang hay dọc đều hiện trọn, không cắt, không méo; đổi ảnh khung không đổi cỡ. Ảnh nền trắng hoà vào nền (multiply). */
 .chinh {
   position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
+  display: block;
+  aspect-ratio: 1 / 1;
   width: 100%;
   padding: 0;
   border: 0;
@@ -19,9 +19,15 @@
   cursor: zoom-in;
 }
 .chinh img {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
+  /* chừa mép để nút phóng to và số ảnh ở góc không đè lên chi tiết sản phẩm */
+  padding: clamp(14px, 6%, 40px);
   object-fit: contain;
+  object-position: 50% 50%;
   mix-blend-mode: multiply;
 }
 .chinh:focus-visible {
@@ -30,20 +36,36 @@
 }
 .phongTo {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 10px;
+  bottom: 10px;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   color: var(--text);
 }
+/* Nút phóng to chỉ là gợi ý: máy có chuột hiện khi rê/chọn ảnh, màn cảm ứng ẩn (chạm ảnh vẫn mở xem lớn) — không đè lên sản phẩm. */
+@media (hover: hover) {
+  .phongTo {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .chinh:hover .phongTo,
+  .chinh:focus-visible .phongTo {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .phongTo {
+    display: none;
+  }
+}
 .phongTo svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -92,7 +114,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .day a {
+  .day a,
+  .phongTo {
     transition: none;
   }
 }
@@ -178,14 +201,11 @@
   }
 }
 
-/* Màn hẹp (≤860px, người dùng 26/11): một ảnh chính thấp (tối đa 60vw), bỏ dải ảnh nhỏ, góc ảnh ghi số ảnh. */
+/* Màn hẹp (≤860px, người dùng 26/11): một ảnh chính (vuông, 28/11), bỏ dải ảnh nhỏ, góc ảnh ghi số ảnh. */
 .soAnh {
   display: none;
 }
 @media (max-width: 860px) {
-  .chinh {
-    max-height: 60vw;
-  }
   .tv[data-js] .day {
     display: none;
   }
