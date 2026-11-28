@@ -66,12 +66,20 @@ export async function DaiLogoChay() {
       })}
     </ul>
   );
+  // Rà 28/11 (WCAG 2.2.2): nút tạm dừng nhìn thấy được, không cần JavaScript — ô chọn ẩn + nhãn; chọn thì dải đứng yên.
   return (
-    <section className={d.dai} aria-label="Thương hiệu SKV cung cấp">
-      <div className={d.ray}>
-        {danhSach(false)}
-        {danhSach(true)}
-      </div>
-    </section>
+    <div className={d.vo}>
+      <input type="checkbox" id="dung-dai-logo" className={`${d.dung} sr-only`} />
+      <section className={d.dai} aria-label="Thương hiệu SKV cung cấp">
+        <div className={d.ray}>
+          {danhSach(false)}
+          {danhSach(true)}
+        </div>
+      </section>
+      <label htmlFor="dung-dai-logo" className={d.nutDung}>
+        <span className={d.chuDung}>Tạm dừng dải logo</span>
+        <span className={d.chuChay}>Cho dải logo chạy tiếp</span>
+      </label>
+    </div>
   );
 }

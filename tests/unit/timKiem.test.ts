@@ -27,6 +27,8 @@ const DU_LIEU = [
   sp("Cabin Led Ledman KCII P2.5 Indoor", { thuongHieu: hang("Ledman"), nhomChinh: hang("Màn hình LED") }),
   sp("Bàn Điều Khiển Ánh Sáng Grand MA 2 Pro", { nhomChinh: hang("Bàn điều khiển") }),
   sp("Đèn Moving Head Beam 450 I YellowRiver YR-450B", { nhomChinh: hang("Đèn sân khấu") }),
+  sp("Đèn Moving Head Beam 230", { nhomChinh: hang("Đèn sân khấu") }),
+  sp("Đèn Par Led 64 Full Color", { nhomChinh: hang("Đèn sân khấu") }),
   sp("Thử thông số chưa đối chiếu", { thongSo: [ts("Model", "H2", "", "chua-doi-chieu")] }),
   bai("Review - Đánh Giá Về Bộ Xử Lý Hình Ảnh Novastar H2"),
   bai("SKV Lighting Có Hẹn Tại Plase Show Hồ Chí Minh 2023"),
@@ -104,6 +106,27 @@ describe("độ chính xác (H2 trước đây ra 51 kết quả)", () => {
     expect(tim("P20").sp).toEqual(["PIXELHUE P20"]);
     expect(tim("P2.0").sp).toEqual(["Module LED P2.0 Indoor"]);
     expect(tim("P2.5").sp).toEqual(expect.arrayContaining(["Màn hình LED P2.5 Trong Nhà", "Cabin Led Ledman KCII P2.5 Indoor"]));
+  });
+});
+
+describe("rà trải nghiệm 28/11: truy vấn có chữ thường + số, mã viết liền hậu tố", () => {
+  it("'đèn beam 230' không bị ghép thành mã, ra Đèn Moving Head Beam 230", () => {
+    expect(tachTruyVan("đèn beam 230").ma).toBeNull();
+    expect(tim("đèn beam 230").sp[0]).toBe("Đèn Moving Head Beam 230");
+    expect(tim("den beam 230").sp[0]).toBe("Đèn Moving Head Beam 230");
+    expect(tim("beam 230").sp[0]).toBe("Đèn Moving Head Beam 230");
+  });
+  it("'den par 64' ra đèn Par 64", () => {
+    expect(tim("den par 64").sp[0]).toBe("Đèn Par Led 64 Full Color");
+  });
+  it("'VX1000Pro' (viết liền) ra Novastar VX1000 Pro; 'VX1000' vẫn ra cả hai", () => {
+    expect(tim("VX1000Pro").sp).toEqual(["Novastar VX1000 Pro"]);
+    expect(tim("vx1000 pro").sp[0]).toBe("Novastar VX1000 Pro");
+    expect(tim("VX1000").sp).toEqual(["Novastar VX1000", "Novastar VX1000 Pro"]);
+  });
+  it("vẫn ghép mã viết rời: 'dsk 1500 v', 'h 2'", () => {
+    expect(tachTruyVan("dsk 1500 v").ma).toBe("dsk1500v");
+    expect(tim("h 2").sp).toEqual(["Novastar H2"]);
   });
 });
 

@@ -12,6 +12,7 @@ import { taoSlug } from "@/lib/taoSlug";
 
 import { chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, type AnhCongKhai, type Ref, type TheBai } from "./chung";
 import { MucLucBai } from "./MucLucBai";
+import { nhanKhongGian } from "./TrangCongTrinh";
 import s from "./bai-viet.module.css";
 
 type LuuY = { id?: string; loai: "luu-y" | "canh-bao" | "meo" | "khuyen-nghi"; tieuDe?: string | null; noiDung: string };
@@ -89,6 +90,24 @@ function tachDoan(html: string) {
  * Mọi khối tùy chọn: trống dữ liệu thì không hiện cả tiêu đề. Bài cũ (chỉ có nội dung HTML) vẫn hiển thị đúng.
  * Dữ liệu liên quan (chuyên mục, tệp, sản phẩm, bài) đọc với quyền KHÁCH — bản nháp/thùng rác không lọt ra trang.
  */
+/** Bài của 3 công trình khác cùng loại không gian (mới nhất trước), chỉ bài đang xuất bản. */
+async function baiCongTrinhCung(payload: Awaited<ReturnType<typeof layPayload>>, ct: { id: number; loaiKhongGian?: string | null }, idBai: number | string): Promise<TheBai[]> {
+  if (!ct.loaiKhongGian) return [];
+  const r = await payload.find({
+    collection: "cong-trinh",
+    where: { and: [{ loaiKhongGian: { equals: ct.loaiKhongGian } }, { id: { not_equals: ct.id } }, { baiViet: { exists: true } }] },
+    sort: ["-ngay", "-id"],
+    limit: 8,
+    depth: 0,
+    overrideAccess: false,
+    select: { baiViet: true },
+  });
+  const ids = (r.docs as unknown as { baiViet?: number | string | null }[]).map((c) => c.baiViet).filter((x): x is number | string => x !== null && x !== undefined && String(x) !== String(idBai));
+  if (!ids.length) return [];
+  const bai = (await layBaiCongKhai({ id: { in: ids } }, 8)).docs;
+  return ids.map((i) => bai.find((x) => String(x.id) === String(i))).filter((x): x is TheBai => Boolean(x)).slice(0, 3);
+}
+
 export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const b = doc as unknown as Bai;
   const payload = await layPayload();
@@ -102,6 +121,17 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
     idsSp.length ? laySanPhamCongKhai({ id: { in: idsSp } }, 12) : null,
     idsLq.length ? layBaiCongKhai({ id: { in: idsLq } }, 6) : null,
   ]);
+  // Bài là trang chi tiết của một công trình (CongTrinh.baiViet, rà 28/11): vị trí "Trang chủ › Dự án", nhãn "Dự án · không gian ·
+  // năm", bài liên quan = công trình cùng loại không gian — không hiện như Tin tức.
+  const ctR = await payload.find({
+    collection: "cong-trinh",
+    where: { baiViet: { equals: b.id } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: false,
+    select: { loaiKhongGian: true, nam: true },
+  });
+  const ct = ctR.docs[0] as unknown as { id: number; loaiKhongGian?: string | null; nam?: number | null } | undefined;
   const cm0 = (cmR?.docs ?? []) as unknown as { id: number | string; ten: string; slug: string }[];
   const cm = idsCm.map((id) => cm0.find((c) => String(c.id) === String(id))).filter((c): c is (typeof cm0)[number] => Boolean(c));
   const dh = await docDieuHuong();
@@ -143,9 +173,12 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const khungBai = `${s.khung} ${s.khungBai} ${coMucLuc ? s.coMucLuc : ""}`;
 
   // Bài liên quan: chọn tay trước; trống thì cùng chuyên mục. Bài trước/sau: theo ngày đăng.
+  const baiCtCung = ct && !lqChonR?.docs.length ? await baiCongTrinhCung(payload, ct, b.id) : [];
   const lienQuan: TheBai[] = lqChonR?.docs.length
     ? idsLq.map((id) => lqChonR.docs.find((x) => String(x.id) === String(id))).filter((x): x is TheBai => Boolean(x))
-    : cm[0]
+    : baiCtCung.length
+      ? baiCtCung
+      : cm[0]
       ? (await layBaiCongKhai({ and: [{ chuyenMuc: { in: [cm[0].id] } }, { id: { not_equals: b.id } }] }, 3)).docs
       : // Bài cũ không gắn chuyên mục: lấy bài mới cùng loại bài.
         (await layBaiCongKhai({ and: [{ loaiBai: { equals: b.loaiBai || "tin-tuc" } }, { id: { not_equals: b.id } }] }, 3)).docs;
@@ -160,7 +193,9 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
   const tomTatSach = b.tomTat ? chuThuong(b.tomTat) : "";
   const url = absolute(duongDanChuan(b.slug));
-  const nhanMuc = cm[0]?.ten ?? NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? "Tin tức";
+  const nhanMuc = ct
+    ? ["Dự án", nhanKhongGian(ct.loaiKhongGian), ct.nam].filter(Boolean).join(" · ")
+    : (cm[0]?.ten ?? NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? "Tin tức");
   const ngayCapNhat = b.ngayCapNhatNoiDung && b.ngayCapNhatNoiDung !== b.ngayDang ? b.ngayCapNhatNoiDung : null;
 
   return (
@@ -195,12 +230,18 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                 Trang chủ
               </Link>
             </li>
-            {cap1 ? null : (
+            {ct ? (
+              <li>
+                <Link href="/cong-trinh/" prefetch={false}>
+                  Dự án
+                </Link>
+              </li>
+            ) : cap1 ? null : (
               <li>
                 <Link href="/tin-tuc/">Tin tức</Link>
               </li>
             )}
-            {cm[0] ? (
+            {cm[0] && !ct ? (
               <li>
                 <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
               </li>
@@ -213,7 +254,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       <article>
         <header className={s.hero}>
           <div className={khungBai}>
-            <p className={s.chuyenMuc}>{cm[0] ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}</p>
+            <p className={s.chuyenMuc}>{ct ? <Link href="/cong-trinh/" prefetch={false}>{nhanMuc}</Link> : cm[0] ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}</p>
             <h1 className={s.tieuDe}>{b.tieuDe}</h1>
             {tomTatSach ? <p className={s.dan}>{tomTatSach}</p> : null}
             <div className={s.meta}>

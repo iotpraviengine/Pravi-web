@@ -1,4 +1,4 @@
-import type { Payload } from "payload";
+import type { Payload, Where } from "payload";
 
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
@@ -158,21 +158,27 @@ export async function KhoiTaiLieuHang({ hangId, tenHang }: { hangId: number; ten
 }
 
 /** Sườn "Dự án dùng hãng" / "Dự án tiêu biểu": công trình đã xác minh có sản phẩm trong danh sách, đích là trang sống. */
-export async function KhoiDuAnDung({ spIds, tieuDe }: { spIds: number[]; tieuDe: string }) {
-  if (!spIds.length) return null;
+export async function KhoiDuAnDung({ spIds, tieuDe, khongGian = [] }: { spIds: number[]; tieuDe: string; khongGian?: string[] }) {
+  if (!spIds.length && !khongGian.length) return null;
   const payload = await layPayload();
+  // Trang giải pháp (rà 28/11): thêm công trình cùng loại không gian — cùng nguồn với số "N công trình" ở ô trang chủ.
+  const dk: Where[] = [...(spIds.length ? [{ sanPhamDaDung: { in: spIds } }] : []), ...(khongGian.length ? [{ loaiKhongGian: { in: khongGian } }] : [])];
   const ctR = await payload.find({
     collection: "cong-trinh",
-    where: { sanPhamDaDung: { in: spIds } },
-    limit: 6,
+    where: dk.length > 1 ? { or: dk } : dk[0],
+    limit: khongGian.length ? 12 : 6,
     depth: 0,
     sort: ["-ngay", "-id"],
     overrideAccess: false,
-    select: { ten: true, diaDiem: true, nam: true, slug: true, baiViet: true, sanPhamDaDung: true, xacMinh: true },
+    select: { ten: true, diaDiem: true, nam: true, slug: true, baiViet: true, sanPhamDaDung: true, xacMinh: true, loaiKhongGian: true },
   });
   const tap = new Set(spIds.map(String));
-  // Công trình chưa xác minh: hook beforeRead xóa sanPhamDaDung → không nhận là "đã dùng" (Codex P6-02).
-  const ctDs = (ctR.docs as unknown as CongTrinhCongKhai[]).filter((c) => (c.sanPhamDaDung ?? []).some((x) => tap.has(String(idCua(x as never)))));
+  const kg = new Set(khongGian);
+  // Công trình chưa xác minh: hook beforeRead xóa sanPhamDaDung → không nhận là "đã dùng" (Codex P6-02). Khớp loại không gian thì
+  // không khẳng định đã dùng sản phẩm nào, chỉ là công trình cùng kiểu không gian.
+  const ctDs = (ctR.docs as unknown as (CongTrinhCongKhai & { loaiKhongGian?: string | null })[]).filter(
+    (c) => (c.loaiKhongGian && kg.has(c.loaiKhongGian)) || (c.sanPhamDaDung ?? []).some((x) => tap.has(String(idCua(x as never)))),
+  );
   if (!ctDs.length) return null;
   const idsBai = ctDs.map((c) => idCua(c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
   const baiR = idsBai.length ? await payload.find({ collection: "bai-viet", where: { id: { in: idsBai } }, limit: idsBai.length, depth: 0, overrideAccess: false, select: { slug: true } }) : null;

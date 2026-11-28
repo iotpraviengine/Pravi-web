@@ -323,11 +323,27 @@ export function doiTruong(t: ThamSoLoc, f: Pick<TruongLoc, "ten" | "rong">, giaT
   return { ...t, [f.ten]: giaTri || f.rong, trang: 1 };
 }
 
-/** Thứ tự kết quả: hãng theo thứ tự ô Hãng (hãng chính trước — sếp 21/11), nhóm theo sườn, rồi tên. */
+/** Thứ tự kết quả: hãng theo thứ tự ô Hãng (hãng chính trước — sếp 21/11), nhóm theo sườn, rồi tên kiểu số (P2 < P2.5 < P10, 28/11). */
 export function sapXep(ds: SpLoc[], nc: NguCanh): SpLoc[] {
   const thuHang = new Map<number, number>();
   [...nc.hangTheoSlug.values()].forEach((h, i) => h.ids.forEach((x) => thuHang.set(x, i)));
   const th = (x: SpLoc) => thuHang.get(id(x.thuongHieu) ?? -1) ?? thuHang.size;
   const tn = (x: SpLoc) => nc.cay.theoId.get(id(x.nhomChinh) ?? -1)?.thuTu ?? 1000;
-  return [...ds].sort((a, b) => th(a) - th(b) || tn(a) - tn(b) || a.ten.localeCompare(b.ten, "vi") || a.id - b.id);
+  return [...ds].sort((a, b) => th(a) - th(b) || tn(a) - tn(b) || soSanhTen(a.ten, b.ten) || a.id - b.id);
+}
+
+/**
+ * So tên có số thập phân theo giá trị (rà 28/11): P1.25 < P1.5625 < P1.875 < P2 < P2.5 < P10. `localeCompare` với `numeric`
+ * coi "5625" và "875" là số nguyên nên đặt P1.875 trước P1.5625. Phần chữ so theo tiếng Việt, không phân biệt hoa thường.
+ */
+export function soSanhTen(a: string, b: string): number {
+  const tach = (s: string) => s.split(/(\d+(?:[.,]\d+)?)/).filter((x) => x !== "");
+  const x = tach(a);
+  const y = tach(b);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    const so = /^\d/.test(x[i]) && /^\d/.test(y[i]);
+    const c = so ? Number(x[i].replace(",", ".")) - Number(y[i].replace(",", ".")) : x[i].localeCompare(y[i], "vi", { sensitivity: "base" });
+    if (c) return c;
+  }
+  return x.length - y.length;
 }

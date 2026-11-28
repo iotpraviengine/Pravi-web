@@ -201,6 +201,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   };
   const nhanSach = (t: string) => t.trim().replace(/\s*:\s*$/, "");
   const daNhan = new Set<string>();
+  // Rà 28/11: hai ô cùng một số ("2.5mm" và "2,5mm") chỉ giữ một — so giá trị đã chuẩn hoá (dấu thập phân, khoảng trắng, hoa thường).
+  const daGiaTri = new Set<string>();
+  const giaTriChuan = (h: HangThongSo) => giaTriHienThi(h).toLowerCase().replace(/,/g, ".").replace(/\s+/g, "");
   const daLoai = new Set<number>(); // mỗi loại thông số (một dòng trong danh sách ưu tiên) chỉ lấy một ô
   const thongSoChinh = khongTrung(congKhai.length ? congKhai : (gocR as { thongSo?: HangThongSo[] | null } | null)?.thongSo?.filter((h) => h.ten && h.giaTri && !/^(giá|price|thương hiệu|xuất xứ|bảo hành)\b/i.test(h.ten.trim())) ?? [])
     .map((h, i) => ({ h: { ...h, ten: nhanSach(h.ten) }, i }))
@@ -210,8 +213,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     .filter(({ h }) => {
       const k = h.ten.toLowerCase();
       const loaiTs = thuHang(h.ten);
-      if (daNhan.has(k) || (loaiTs < UU_TIEN.length && daLoai.has(loaiTs))) return false;
+      const v = giaTriChuan(h);
+      if (daNhan.has(k) || daGiaTri.has(v) || (loaiTs < UU_TIEN.length && daLoai.has(loaiTs))) return false;
       daNhan.add(k);
+      daGiaTri.add(v);
       daLoai.add(loaiTs);
       return true;
     })
@@ -258,7 +263,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const nhomBang: { nhom: string | null; hang: HangThongSo[] }[] = [];
   for (const h of bangHien) {
     const t = h.nhom?.trim() || null;
-    const n = t && !/^thông số( kỹ thuật)?$/i.test(t) ? t : null;
+    // Tên nhóm chỉ là số ("1", "2" — dữ liệu web cũ) không có nghĩa: coi như không có nhóm (rà 28/11).
+    const n = t && !/^thông số( kỹ thuật)?$/i.test(t) && !/^[\d\s.]+$/.test(t) ? t : null;
     const co = nhomBang.find((g) => (g.nhom ?? "").toLowerCase() === (n ?? "").toLowerCase());
     if (co) co.hang.push(h);
     else nhomBang.push({ nhom: n, hang: [h] });
@@ -593,7 +599,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       <GapSp />
       <div className={`container ${sp2.khung}`}>
         {sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
-          <section data-hien="" className={sp2.phan} aria-labelledby="thay-the">
+          <section className={sp2.phan} aria-labelledby="thay-the">
             <h2 id="thay-the">Sản phẩm thay thế</h2>
             <ul className={sp2.kem}>{theSp(thayTheR.docs[0])}</ul>
           </section>
@@ -607,7 +613,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               <>
         {/* 3. Đặc điểm nổi bật: ô ngắn nhập trong CMS, mỗi ô có nguồn tài liệu hãng còn hợp lệ. */}
         {diemNoiBat.length ? (
-          <section data-hien="" className={sp2.phan} aria-labelledby="dac-diem">
+          <section className={sp2.phan} aria-labelledby="dac-diem">
             <h2 id="dac-diem">Đặc điểm nổi bật</h2>
             <ul className={sp2.dd}>
               {diemNoiBat.map((d, i) => (
@@ -622,7 +628,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
         {/* 4. Giới thiệu: cột đọc thu gọn được + ô tư vấn bám bên phải. */}
         {noiDungSach ? (
-          <section data-hien="" className={sp2.phan} aria-labelledby="gioi-thieu">
+          <section className={sp2.phan} aria-labelledby="gioi-thieu">
             <h2 id="gioi-thieu">Giới thiệu</h2>
             <div className={sp2.gt}>
               <div className={sp2.doc}>
@@ -648,7 +654,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         {gap(
           "thong-so",
           "Thông số đầy đủ",
-        <section data-hien="" className={sp2.phan} aria-labelledby="thong-so">
+        <section className={sp2.phan} aria-labelledby="thong-so">
           <div className={sp2.tsDau}>
             <div>
               <h2 id="thong-so">Thông số kỹ thuật</h2>
@@ -698,6 +704,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                   </summary>
                   {bangSau.map((g, i) => nhomTs(g, `s${i}`))}
                 </details>
+              ) : null}
+              {/* Điện thoại: mục "Thông số đầy đủ" đã là một lớp gập — mở nó ra là thấy hết bảng, không gập thêm lớp thứ hai (rà 28/11). */}
+              {bangSau.length ? (
+                <script
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      '(function(){var d=document.currentScript&&document.currentScript.previousElementSibling;if(!d||d.tagName!=="DETAILS"||!matchMedia("(max-width: 860px)").matches)return;d.open=true;var s=d.querySelector("summary");if(s){s.hidden=true;s.setAttribute("data-an-hep","")}})()',
+                  }}
+                />
               ) : null}
             </div>
           ) : (
@@ -749,7 +764,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           ? gap(
               "tai-ve",
               "Tài liệu và phần mềm",
-          <section data-hien="" className={sp2.phan} aria-labelledby="tai-ve">
+          <section className={sp2.phan} aria-labelledby="tai-ve">
             <h2 id="tai-ve">{catalog.length ? "Catalogue và tài liệu" : "Tài liệu"}</h2>
             <ul className={sp2.tl}>
               {taiLieu.map((t) => (

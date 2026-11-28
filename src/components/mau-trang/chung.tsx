@@ -44,14 +44,16 @@ export async function laySanPhamCongKhai(where: Record<string, unknown>, limit: 
  * Thẻ sản phẩm. `anhChon` (trang hãng, 27/11): ảnh thiết bị đã chọn (chonAnhThietBi) đặt trong khung 4:3 nền trắng, phóng để
  * thiết bị chiếm cỡ đều nhau giữa các thẻ; không truyền thì giữ thẻ vuông như các trang khác.
  */
-export function TheSanPham({ sp, anhChon }: { sp: TheSp; anhChon?: { url: string; bienDoi?: string; phu?: boolean } | null }) {
+// Rà 28/11: ô thẻ rộng ~322 px ở 1440 (ảnh còn phóng thêm tới 1,25 lần) — sizes cũ 240px làm trình duyệt chọn bản nhỏ, ảnh mờ.
+// `som`: vài ô đầu lưới tải ngay (màn đầu không hiện ô xám).
+export function TheSanPham({ sp, anhChon, som }: { sp: TheSp; anhChon?: { url: string; bienDoi?: string; phu?: boolean } | null; som?: boolean }) {
   const anh = anhChon ?? anhDau(sp.anh);
   const hang = sp.thuongHieu && typeof sp.thuongHieu === "object" ? (sp.thuongHieu as { ten?: string; slug?: string }) : null;
   return (
     <a className={`${s.the} ${anhChon ? s.theDeu : ""}`} href={duongDanChuan(sp.slug)}>
       <span className={s.theAnh}>
         {anh?.url ? (
-          <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 240px, 45vw" style={anhChon?.bienDoi ? { transform: anhChon.bienDoi } : anhChon?.phu ? { objectFit: "cover" } : undefined} />
+          <AnhWp src={anh.url} alt="" som={som} sizes="(min-width: 1280px) 340px, (min-width: 1024px) 27vw, 46vw" style={anhChon?.bienDoi ? { transform: anhChon.bienDoi } : anhChon?.phu ? { objectFit: "cover" } : undefined} />
         ) : null}
       </span>
       <span className={s.theThan}>

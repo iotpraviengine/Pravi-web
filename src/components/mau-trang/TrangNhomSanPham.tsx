@@ -37,6 +37,17 @@ const laGiaiPhapSom = (cay: Awaited<ReturnType<typeof docCayNhom>>, id: number) 
   cay.theoId.get(id)?.loaiNhom === "ung-dung" || cay.chuoiCha(id)[0]?.loaiNhom === "ung-dung";
 const thuongDau = (v: string) => v.charAt(0).toLocaleLowerCase("vi") + v.slice(1);
 
+/** Trang giải pháp → loại không gian của công trình (CongTrinh.loaiKhongGian), khớp ô không gian ở trang chủ (rà 28/11). */
+const KHONG_GIAN_GIAI_PHAP: Record<string, string[]> = {
+  "man-hinh-led-hoi-truong": ["hoi-truong"],
+  "man-hinh-led-phong-hop": ["phong-hop"],
+  "man-hinh-led-su-kien": ["san-khau-su-kien"],
+  "man-hinh-led-san-khau": ["san-khau-su-kien"],
+  "man-hinh-led-quang-cao": ["quang-cao-ngoai-troi"],
+  "man-hinh-led-karaoke-bar": ["bar-karaoke"],
+  "den-karaoke-ktv": ["bar-karaoke"],
+};
+
 export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: Record<string, unknown>; trang?: number; loc?: Record<string, string | string[] | undefined> }) {
   const n0 = doc as unknown as { id: number; ten: string; slug: string; moTa?: string | null; cha?: Ref; canDuyetVan?: boolean | null; hoiDap?: CauHoi[] | null };
   // Văn nhóm chưa duyệt không hiện (Codex P3-18) — trang đọc phiên bản bằng overrideAccess nên lọc tại đây.
@@ -49,17 +60,16 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const bl = tinhBoLoc(duLieuLoc.ds, docThamSo(loc ?? {}), duLieuLoc.nc);
   const dangLoc = coLoc(bl.t);
   const trang = bl.boDi.length ? 1 : trang0;
-  const idsLoc = dangLoc ? sapXep(bl.kq, duLieuLoc.nc).slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG).map((x) => x.id) : [];
+  // Cả khi không lọc cũng xếp bằng sapXep (rà 28/11): thứ tự tên kiểu số (P2 → P2.5 → P10), không theo chuỗi của CSDL.
+  const idsLoc = sapXep(bl.kq, duLieuLoc.nc).slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG).map((x) => x.id);
   const [conDem, spR] = await Promise.all([
     Promise.all(cay.con(n.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) }))),
     // Fable F-07: xếp theo thứ tự nhóm con trong sườn rồi theo tên — ở "Đèn sân khấu", đèn đứng trước bàn điều khiển, phụ kiện.
     // Sếp 21/11: sản phẩm hãng chính (NovaStar, PixelHue, BOE, rồi LedMan, DJPower, Muxwave) lên đầu — theo thứ tự hãng.
-    dangLoc
-      ? (idsLoc.length ? laySanPhamCongKhai({ id: { in: idsLoc } }, MOI_TRANG, 1) : Promise.resolve({ docs: [], tong: 0 })).then((r) => ({
-          docs: idsLoc.map((i) => r.docs.find((x) => Number(x.id) === i)).filter((x): x is NonNullable<typeof x> => Boolean(x)),
-          tong: bl.kq.length,
-        }))
-      : laySanPhamCongKhai(dieuKienSanPham(cay, n.id), MOI_TRANG, trang, ["thuongHieu.thuTu", "nhomChinh.thuTu", "ten", "id"]),
+    (idsLoc.length ? laySanPhamCongKhai({ id: { in: idsLoc } }, MOI_TRANG, 1) : Promise.resolve({ docs: [], tong: 0 })).then((r) => ({
+      docs: idsLoc.map((i) => r.docs.find((x) => Number(x.id) === i)).filter((x): x is NonNullable<typeof x> => Boolean(x)),
+      tong: bl.kq.length,
+    })),
   ]);
   const viTri = viTriNhom(cay, n.id);
   // 25/11 (bố cục kiểu Nam Long AV): trang nhóm sản phẩm có cột phải — cây "Danh mục sản phẩm" (6 nhóm lớn, nhánh đang xem mở
@@ -116,13 +126,19 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // Phân trang ?trang=N bằng liên kết thường (chạy khi tắt JavaScript — Codex P3-13). Mã 404 cho trang vượt phạm vi do
   // proxy quyết (P3-14); đây chỉ là lớp phòng thủ khi gọi thẳng không qua proxy.
   const soTrang = tongSoTrang(spR.tong);
+  // Trang hãng (rà 28/11): ô "Loại" là các dòng của hãng → gọi "Dòng sản phẩm"; bỏ tên hãng lặp ở cuối lựa chọn
+  // ("Bộ xử lý hình ảnh Novastar" → "Bộ xử lý hình ảnh") để đọc hết trong ô chọn.
+  const boHang = (s: string) => (s.length > n.ten.length + 1 && s.toLowerCase().endsWith(` ${n.ten.toLowerCase()}`) ? s.slice(0, -(n.ten.length + 1)) : s);
+  const truongHien = laHang
+    ? bl.truong.map((f) => (f.khoa === "loai" ? { ...f, nhan: "Dòng sản phẩm", ds: f.ds.map((x) => ({ ...x, nhan: boHang(x.nhan) })) } : f))
+    : bl.truong;
   if (!dangLoc && (trang < 1 || trang > soTrang)) notFound();
   const lienKet = (k: number) => duongDanChuan(n.slug) + chuoiLoc({ ...bl.t, trang: k });
   const luoiSp = (
     <>
       <div className={`${s.luoi} ${m.luoiSp}`}>
         {spR.docs.map((x, i) => (
-          <TheSanPham key={x.id} sp={x} anhChon={laHang ? anhSp[i] : undefined} />
+          <TheSanPham key={x.id} sp={x} anhChon={laHang ? anhSp[i] : undefined} som={i < 4} />
         ))}
       </div>
       {dangLoc && bl.kq.length > 0 && !spR.docs.length ? (
@@ -180,7 +196,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
               {gioiThieu ? <p className={h.moTa}>{gioiThieu}</p> : null}
               <p className={h.soLieu}>
                 <span>
-                  <b>{dinhDangSo(spR.tong)}</b> sản phẩm{con.length ? <> · <b>{dinhDangSo(con.length)}</b> dòng</> : null}
+                  <b>{dinhDangSo(bl.tong)}</b> sản phẩm{con.length ? <> · <b>{dinhDangSo(con.length)}</b> dòng</> : null}
                 </span>
                 {coPhanPhoiHang ? (
                   <span className={h.phanPhoi}>
@@ -273,12 +289,13 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         <div className={s.dauKhoi}>
           <h2 className={s.tieuDeKhoi}>Sản phẩm {laHang ? n.ten : thuongDau(n.ten)}</h2>
           <span className={s.demKhoi}>
-            {(dangLoc ? bl.tong : spR.tong) ? `${dinhDangSo(dangLoc ? bl.tong : spR.tong)} sản phẩm` : "Chưa có sản phẩm đang bán"}
+            {/* Rà 28/11: đầu trang hãng luôn là tổng của hãng; tiêu đề khối khi lọc ghi "kết quả / tổng" — một con số cho một nghĩa. */}
+            {bl.tong ? (dangLoc ? `${dinhDangSo(bl.kq.length)} / ${dinhDangSo(bl.tong)} sản phẩm` : `${dinhDangSo(bl.tong)} sản phẩm`) : "Chưa có sản phẩm đang bán"}
             {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
           </span>
         </div>
         {bl.truong.length || dangLoc ? (
-          <BoLocSanPham goc={duongDanChuan(n.slug)} t={bl.t} truong={bl.truong} chip={bl.chip} soKq={bl.kq.length} boDi={bl.boDi} gon={laHang}>
+          <BoLocSanPham goc={duongDanChuan(n.slug)} t={bl.t} truong={truongHien} chip={bl.chip} soKq={bl.kq.length} boDi={bl.boDi} gon={laHang}>
             {luoiSp}
           </BoLocSanPham>
         ) : (
@@ -403,7 +420,11 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </div>
         </section>
       ) : null}
-      <KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"} />
+      <KhoiDuAnDung
+        spIds={spIds}
+        khongGian={laGiaiPhap ? (KHONG_GIAN_GIAI_PHAP[n.slug] ?? []) : []}
+        tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"}
+      />
       {laGiaiPhap ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} tieuDe="Thương hiệu phù hợp" /> : null}
       {laGiaiPhap ? <KhoiQuyTrinh /> : null}
       <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${thuongDau(n.ten)}`} />

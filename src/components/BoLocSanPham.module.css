@@ -185,17 +185,29 @@
     padding: 0;
     background: none;
   }
-  .gon .dauDong {
-    margin-top: 0;
-    min-height: 0;
+  /* Rà 28/11: tiêu đề "Lọc sản phẩm", nhãn ô và dòng trạng thái chỉ còn cho trình đọc màn hình — ngay trên đã có tiêu đề khối
+     "Sản phẩm …" và số "kết quả / tổng"; ô chọn đủ rộng để đọc hết tên dòng; "Xóa bộ lọc" đứng cạnh ô. */
+  .gon .dauDong,
+  .gon .o label,
+  .gon .trangThai {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .gon .cacO {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 340px));
   }
   .gon .o {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* "Xóa bộ lọc" cùng hàng, ngay bên phải ô chọn. */
+  .gon .dangLoc {
+    grid-column: auto;
+    margin: 0;
   }
   .gon .o select {
     min-height: 40px;

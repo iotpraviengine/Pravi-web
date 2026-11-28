@@ -70,6 +70,43 @@
   }
 }
 
+/* Nút tạm dừng (rà 28/11, WCAG 2.2.2): chữ nhỏ dưới dải, bên phải. */
+.vo {
+  display: grid;
+}
+.nutDung {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 4px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.nutDung:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dung:focus-visible ~ .nutDung {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.chuChay {
+  display: none;
+}
+.dung:checked ~ .dai .ray {
+  animation-play-state: paused;
+}
+.dung:checked ~ .nutDung .chuDung {
+  display: none;
+}
+.dung:checked ~ .nutDung .chuChay {
+  display: inline;
+}
+
 /* Màn cảm ứng và chế độ giảm chuyển động: dải tĩnh, vuốt/cuộn ngang được; không có bản lặp. */
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .dai {
@@ -86,6 +123,10 @@
     animation: none;
   }
   .ds[aria-hidden] {
+    display: none;
+  }
+  /* Dải đã tĩnh: không cần nút tạm dừng. */
+  .nutDung {
     display: none;
   }
 }

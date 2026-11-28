@@ -55,8 +55,12 @@ export function tachTruong(s: string | null | undefined): Truong {
       }
     }
   }
+  // Mã + hậu tố rời ("VX1000 Pro", "VC16 Pro", "H-1 Plus") cũng thành một mã viết liền (vx1000pro): người gõ "VX1000Pro" (28/11).
+  for (let i = 0; i + 1 < tu.length; i++) if (laMa(tu[i]) && HAU_TO.has(tu[i + 1])) ma.add(tu[i] + tu[i + 1]);
   return { tu, tap: new Set(tu), ma };
 }
+
+const HAU_TO = new Set(["pro", "plus", "max", "mini", "ultra", "lite"]);
 
 /** Truy vấn đã tách: từ, mã (nếu có) — "vx 1000", "CVT-10", "h 2" cũng thành mã. */
 export type TruyVan = { tu: string[]; ma: string | null; chuoi: string };
@@ -67,9 +71,11 @@ export function tachTruyVan(q: string): TruyVan {
   let ma: string | null = null;
   if (t.tu.length === 1 && laMa(t.tu[0])) ma = t.tu[0];
   else if (t.tu.length >= 2 && t.tu.length <= 3 && !/\d\.\d/.test(boDau(q))) {
-    // Ghép khi cả truy vấn là một mã viết rời: phần đầu là chữ (≤ 5 ký tự) và có số ("vx 1000", "h 2", "dsk 1500 v").
+    // Ghép khi cả truy vấn là một mã viết rời: phần đầu là chữ (≤ 5 ký tự), các phần sau là số, mã hoặc chữ rất ngắn ("vx 1000",
+    // "h 2", "dsk 1500 v"). Không ghép khi có từ thường ≥ 3 chữ cái: "đèn beam 230" là ba từ, không phải mã denbeam230 (28/11).
     const g = t.tu.join("");
-    if (laMa(g) && /^[a-z]{1,5}$/.test(t.tu[0]) && g.length <= 16) ma = g;
+    const sauLaMa = t.tu.slice(1).every((p) => /^[0-9]+$/.test(p) || laMa(p) || /^[a-z]{1,2}$/.test(p));
+    if (laMa(g) && /^[a-z]{1,5}$/.test(t.tu[0]) && sauLaMa && g.length <= 16) ma = g;
   }
   return { tu: t.tu, ma, chuoi };
 }
@@ -221,10 +227,19 @@ export type KetQua = { m: MucChiMuc; d: number };
 export function xepHang(chiMuc: MucChiMuc[], q: string): { sanPham: KetQua[]; baiViet: KetQua[] } {
   const tv = tachTruyVan(q);
   if (!tv.tu.length) return { sanPham: [], baiViet: [] };
-  const ds: KetQua[] = [];
-  for (const m of chiMuc) {
-    const d = cham(m, tv);
-    if (d > 0) ds.push({ m, d });
+  const chay = (x: TruyVan) => {
+    const kq: KetQua[] = [];
+    for (const m of chiMuc) {
+      const d = cham(m, x);
+      if (d > 0) kq.push({ m, d });
+    }
+    return kq;
+  };
+  let ds = chay(tv);
+  // Ghép thành mã mà không ra sản phẩm nào: tìm lại theo từng từ (người gõ cách viết khác dữ liệu).
+  if (tv.ma && tv.tu.length > 1 && !ds.some((x) => x.m.loai === "san-pham")) {
+    const lai = chay({ ...tv, ma: null });
+    if (lai.some((x) => x.m.loai === "san-pham")) ds = lai;
   }
   ds.sort((a, b) => b.d - a.d || a.m.tenGoc.localeCompare(b.m.tenGoc, "vi") || a.m.id - b.m.id);
   return { sanPham: ds.filter((x) => x.m.loai === "san-pham"), baiViet: ds.filter((x) => x.m.loai === "bai-viet") };

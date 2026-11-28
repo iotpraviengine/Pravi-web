@@ -114,7 +114,8 @@ export async function TrangChuDayDu() {
   // 2 · Không gian: số công trình thật theo loại không gian.
   const demKg = new Map<string, number>();
   for (const c of tatCaCt) if (c.loaiKhongGian) demKg.set(c.loaiKhongGian, (demKg.get(c.loaiKhongGian) ?? 0) + 1);
-  const khongGian = KHONG_GIAN.map((k) => ({ ...k, href: k.dich.map(lk).find(Boolean) ?? lkGiaiPhap, so: demKg.get(k.loai) ?? 0 })).filter(
+  // Không gian chưa có trang giải pháp (Nhà hàng, tiệc cưới): dẫn tới danh sách công trình, nơi có các công trình được đếm (rà 28/11).
+  const khongGian = KHONG_GIAN.map((k) => ({ ...k, href: k.dich.map(lk).find(Boolean) ?? (demKg.get(k.loai) ? "/cong-trinh/" : lkGiaiPhap), so: demKg.get(k.loai) ?? 0 })).filter(
     (k): k is typeof k & { href: string } => Boolean(k.href),
   );
 

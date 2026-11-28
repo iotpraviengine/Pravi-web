@@ -242,3 +242,11 @@ describe("T080 chỉ mục tìm kiếm: tên/mã trước, hãng, nhóm, thông 
     expect(diemTong(muc("Đèn beam 230", "Yellow River Đèn sân khấu"), "novastar")).toBe(0);
   });
 });
+
+describe("sắp tên có số thập phân (rà 28/11)", () => {
+  it("P0.9 < P1.25 < P1.5625 < P1.875 < P2 < P2.5 < P10", async () => {
+    const { soSanhTen } = await import("../../src/lib/boLocSanPham");
+    const ds = ["Màn Hình Led P10 Trong Nhà", "Màn Hình Led P1.875 Trong Nhà", "Màn Hình Led P2 Trong Nhà", "Màn hình Led P1.5625 trong nhà", "Màn hình LED P2.5 Trong Nhà", "Màn hình LED P0.9 trong nhà", "Màn hình Led P1.25 trong nhà"];
+    expect([...ds].sort(soSanhTen).map((t) => t.match(/P[\d.]+/)![0])).toEqual(["P0.9", "P1.25", "P1.5625", "P1.875", "P2", "P2.5", "P10"]);
+  });
+});

@@ -124,8 +124,8 @@ export default async function SanPhamPage({ searchParams }: Props) {
           </h2>
           {theSapXep.length ? (
             <div className={s.luoi}>
-              {theSapXep.map((x) => (
-                <TheSanPham key={x.id} sp={x} />
+              {theSapXep.map((x, i) => (
+                <TheSanPham key={x.id} sp={x} som={i < 4} />
               ))}
             </div>
           ) : kq.length ? (

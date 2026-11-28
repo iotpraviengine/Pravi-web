@@ -184,7 +184,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
                     aria-describedby={f.phu ? `${idO}-phu` : undefined}
                     onChange={(e) => di(doiTruong(t, f, e.currentTarget.value))}
                   >
-                    <option value="">{f.tatCa}</option>
+                    <option value="">{gon ? `${f.nhan}: tất cả` : f.tatCa}</option>
                     {f.ds.map((x) => (
                       <option key={x.giaTri} value={x.giaTri}>
                         {x.nhan} ({dinhDangSo(x.so)}{x.boBot ? ", bỏ bớt điều kiện khác" : ""})
@@ -218,7 +218,8 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
         </div>
         {chip.length ? (
           <ul className={k.dangLoc} aria-label="Điều kiện đang lọc">
-            {chip.map(chipNoi)}
+            {/* Trang hãng một ô: ô chọn đã cho biết đang lọc gì — không lặp tên trong thẻ, chỉ còn "Xóa bộ lọc" (rà 28/11). */}
+            {gon && truong.length <= 1 ? null : chip.map(chipNoi)}
             <li>
               <a
                 className={k.xoa}

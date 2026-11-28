@@ -79,6 +79,24 @@ export function CuonSp() {
       );
       hien.forEach((el) => io3.observe(el));
       don.push(() => io3.disconnect());
+      // Nhảy bằng neo (#thong-so, mục lục, thanh mục): hiện mục đích ngay, trước khi cuộn tới (rà 28/11).
+      const hienNeo = (id: string) => {
+        const dich = id ? document.getElementById(decodeURIComponent(id)) : null;
+        const muc = dich?.closest<HTMLElement>("[data-hien]") ?? (dich?.hasAttribute("data-hien") ? dich : null);
+        muc?.setAttribute("data-hien", "da");
+      };
+      const bamNeo = (e: MouseEvent) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (a) hienNeo(a.getAttribute("href")!.slice(1));
+      };
+      const doiNeo = () => hienNeo(location.hash.slice(1));
+      hienNeo(location.hash.slice(1));
+      document.addEventListener("click", bamNeo, true);
+      addEventListener("hashchange", doiNeo);
+      don.push(() => {
+        document.removeEventListener("click", bamNeo, true);
+        removeEventListener("hashchange", doiNeo);
+      });
     }
 
     // Tìm trong bảng thông số.
@@ -92,7 +110,7 @@ export function CuonSp() {
         const q = bo(o.value.trim());
         if (q && them) them.open = true;
         const tom = them?.querySelector("summary");
-        if (tom) tom.hidden = Boolean(q);
+        if (tom) tom.hidden = Boolean(q) || tom.hasAttribute("data-an-hep");
         let n = 0;
         vung.querySelectorAll("table").forEach((t) => {
           let con = 0;

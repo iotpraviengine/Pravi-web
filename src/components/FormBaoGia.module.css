@@ -32,6 +32,10 @@
   .hai {
     grid-template-columns: 1fr 1fr;
   }
+  /* Rà 28/11: tên model dài ("Màn hình LED P2.5 Trong Nhà") đọc hết, ô số lượng hẹp. */
+  .hai.haiModel {
+    grid-template-columns: minmax(0, 1fr) 9rem;
+  }
 }
 .loi {
   margin-top: 6px;

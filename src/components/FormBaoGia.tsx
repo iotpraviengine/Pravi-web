@@ -140,7 +140,7 @@ export function FormBaoGia({ trangGui, hotline, nguCanh }: { trangGui: string; h
         <summary>Thông tin dự án (không bắt buộc, giúp báo giá nhanh hơn)</summary>
         <div className={s.thuGonThan}>
           {nguCanh?.loai === "thiet-bi" ? (
-            <div className={s.hai}>
+            <div className={`${s.hai} ${s.haiModel}`}>
               <div>
                 <label className={s.nhan} htmlFor="o-sanPham">
                   Model

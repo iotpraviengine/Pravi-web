@@ -11,6 +11,7 @@ export async function AnhWp({
   alt,
   sizes,
   uuTien,
+  som,
   className,
   style,
 }: {
@@ -19,6 +20,8 @@ export async function AnhWp({
   sizes: string;
   /** Ảnh LCP: tải ngay, ưu tiên cao. Mặc định tải lười. */
   uuTien?: boolean;
+  /** Ảnh ở màn đầu (vài ô đầu lưới, rà 28/11): tải ngay, không chờ JavaScript/cuộn — không đẩy ưu tiên cao như uuTien. */
+  som?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -35,7 +38,7 @@ export async function AnhWp({
       className={className}
       style={style}
       decoding="async"
-      {...(uuTien ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+      {...(uuTien ? { fetchPriority: "high" as const } : som ? {} : { loading: "lazy" as const })}
     />
   );
 }

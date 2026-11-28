@@ -99,6 +99,22 @@ export function MenuDong() {
       d.addEventListener("focusout", khiRoi);
     });
 
+    // Ô tìm: mở và focus NGAY trong cú bấm (sự kiện toggle đến muộn, phím gõ liền sau cú bấm rơi vào <summary> — rà 28/11).
+    const huyTim: (() => void)[] = [];
+    for (const d of document.querySelectorAll<HTMLDetailsElement>("details[data-tim]")) {
+      const sm = d.querySelector("summary");
+      const o = d.querySelector<HTMLInputElement>("input[type=search]");
+      if (!sm || !o) continue;
+      const bamTim = (e: MouseEvent) => {
+        if (d.open) return;
+        e.preventDefault();
+        d.open = true;
+        o.focus();
+      };
+      sm.addEventListener("click", bamTim);
+      huyTim.push(() => sm.removeEventListener("click", bamTim));
+    }
+
     // Rê chuột (chỉ thiết bị có chuột thật).
     const coChuot = matchMedia("(hover: hover) and (pointer: fine)").matches;
     const huy: (() => void)[] = [];
@@ -149,6 +165,7 @@ export function MenuDong() {
         d.removeEventListener("focusout", khiRoi);
       });
       huy.forEach((f) => f());
+      huyTim.forEach((f) => f());
       document.removeEventListener("click", khiBam);
       document.removeEventListener("keydown", khiPhim);
       removeEventListener("resize", datCao);

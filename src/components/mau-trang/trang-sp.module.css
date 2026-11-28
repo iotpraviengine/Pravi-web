@@ -862,40 +862,15 @@ a.vid::before {
   overflow-wrap: anywhere;
 }
 
-/* ===== Chuyển động (giữ từ bản 26/11): vào trang và hiện dần từng phần; giảm chuyển động thì bỏ. ===== */
-@keyframes spMoAnh {
-  from { clip-path: inset(18% 0 0 0); opacity: 0; }
-  to { clip-path: inset(0 0 0 0); opacity: 1; }
-}
-@keyframes spLen {
-  from { opacity: 0; translate: 0 18px; }
-  to { opacity: 1; translate: 0 0; }
-}
-.dau [data-lop="anh"] > * {
-  animation: spMoAnh 0.9s var(--ease) both;
-}
-.thongTin > * {
-  animation: spLen 0.7s var(--ease) both;
-}
-.thongTin > :nth-child(2) { animation-delay: 60ms; }
-.thongTin > :nth-child(3) { animation-delay: 120ms; }
-.thongTin > :nth-child(4) { animation-delay: 180ms; }
-.thongTin > :nth-child(5) { animation-delay: 240ms; }
-.thongTin > :nth-child(n + 6) { animation-delay: 300ms; }
-.thongTin.duoi > * { animation-delay: 180ms; }
-.thongTin.duoi > :nth-child(n + 3) { animation-delay: 240ms; }
-.thongTin.duoi > :nth-child(n + 4) { animation-delay: 300ms; }
+/* ===== Chuyển động (rà 28/11): màn đầu (tên, mô tả, ảnh, thông số chính, nút) và các mục nội dung hiện ngay — khách cần đọc
+   ngay, bấm "Xem thông số" không được gặp vùng trắng. Chỉ các khối phụ cuối trang (video, dự án, dùng kèm, liên quan) còn hiện
+   dần: chỉ độ mờ, 200 ms, không trễ theo thứ tự; giảm chuyển động thì bỏ (CuonSp). ===== */
 :global(html[data-co-hien]) .trang [data-hien]:not([data-hien="da"]) > * {
   opacity: 0;
-  translate: 0 24px;
 }
 .trang [data-hien] > * {
-  transition:
-    opacity 0.7s var(--ease),
-    translate 0.7s var(--ease);
+  transition: opacity 0.2s var(--ease);
 }
-.trang [data-hien] > :nth-child(2) { transition-delay: 80ms; }
-.trang [data-hien] > :nth-child(n + 3) { transition-delay: 140ms; }
 
 /* ===== Máy tính bảng ===== */
 @media (max-width: 1023px) {

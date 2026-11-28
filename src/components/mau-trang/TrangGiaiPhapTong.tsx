@@ -122,13 +122,13 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
             Theo không gian sử dụng
           </h2>
           <ul className={g.luoi}>
-            {kg.map((x) => (
+            {kg.map((x, i) => (
               <li key={x.href}>
                 <a className={g.o} href={x.href}>
                   <span className={g.oAnh} aria-hidden="true">
                     {x.anh ? (
                       // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/
-                      <img src={x.anh} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" style={x.viTri ? { objectPosition: x.viTri } : undefined} />
+                      <img src={x.anh} alt="" width={x.w} height={x.h} loading={i < 6 ? undefined : "lazy"} decoding="async" style={x.viTri ? { objectPosition: x.viTri } : undefined} />
                     ) : null}
                   </span>
                   <span className={g.oTen}>{x.ten}</span>

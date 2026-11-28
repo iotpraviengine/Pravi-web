@@ -69,12 +69,12 @@ export default async function CongTrinhPage({ searchParams }: Props) {
           {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
         </p>
         <div className={`${s.luoi} ${s.luoiCongTrinh}`}>
-          {ds.map((ct) => {
+          {ds.map((ct, i) => {
             const dich = dichCongTrinh(ct, baiSong);
             const anh = anhDau(ct.anh);
             const than = (
               <>
-                <span className={s.theAnh}>{anh ? <img src={anh.url!} alt="" loading="lazy" decoding="async" /> : null}</span>
+                <span className={s.theAnh}>{anh ? <img src={anh.url!} alt="" loading={i < 6 ? undefined : "lazy"} decoding="async" /> : null}</span>
                 <span className={s.theThan}>
                   <h2>{ct.ten}</h2>
                   <p className={s.theHang}>{[ct.diaDiem, nhanKhongGian(ct.loaiKhongGian)].filter(Boolean).join(" · ")}</p>

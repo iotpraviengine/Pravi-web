@@ -45,9 +45,9 @@
   fill: #fff;
 }
 @media (max-width: 760px) {
+  /* Rà 28/11: điện thoại đã có "Zalo" ở đầu trang (luôn thấy) — nút nổi che tên sản phẩm ở cột phải và lặp việc, nên ẩn. */
   .noi {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: none;
   }
   .nut {
     width: 48px;
