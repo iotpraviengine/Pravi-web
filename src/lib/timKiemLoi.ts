@@ -43,7 +43,8 @@ export type Truong = { tu: string[]; tap: Set<string>; ma: Set<string> };
 export function tachTruong(s: string | null | undefined): Truong {
   const tu: string[] = [];
   const ma = new Set<string>();
-  for (const cum of boDau(s ?? "").match(/[a-z0-9]+(?:[-.][a-z0-9]+)*/g) ?? []) {
+  const cacCum = boDau(s ?? "").match(/[a-z0-9]+(?:[-.][a-z0-9]+)*/g) ?? [];
+  for (const cum of cacCum) {
     const phan = cum.split(/[-.]/);
     tu.push(...phan);
     for (const p of phan) if (laMa(p)) ma.add(p);
@@ -56,7 +57,12 @@ export function tachTruong(s: string | null | undefined): Truong {
     }
   }
   // Mã + hậu tố rời ("VX1000 Pro", "VC16 Pro", "H-1 Plus") cũng thành một mã viết liền (vx1000pro): người gõ "VX1000Pro" (28/11).
-  for (let i = 0; i + 1 < tu.length; i++) if (laMa(tu[i]) && HAU_TO.has(tu[i + 1])) ma.add(tu[i] + tu[i + 1]);
+  // Mã có gạch nối ("H-1 Plus") ghép cả cụm trước: h1 + plus → h1plus (Codex rà 28/11).
+  for (let i = 0; i + 1 < cacCum.length; i++) {
+    if (!HAU_TO.has(cacCum[i + 1])) continue;
+    const g = cacCum[i].includes(".") ? cacCum[i].split(/[-.]/).at(-1)! : cacCum[i].replace(/-/g, "");
+    if (laMa(g)) ma.add(g + cacCum[i + 1]);
+  }
   return { tu, tap: new Set(tu), ma };
 }
 

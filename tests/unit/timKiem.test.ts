@@ -124,6 +124,10 @@ describe("rà trải nghiệm 28/11: truy vấn có chữ thường + số, mã 
     expect(tim("vx1000 pro").sp[0]).toBe("Novastar VX1000 Pro");
     expect(tim("VX1000").sp).toEqual(["Novastar VX1000", "Novastar VX1000 Pro"]);
   });
+  it("mã gạch nối + hậu tố: 'H-1 Plus' nhận h1plus", () => {
+    expect([...tachTruong("Máy phun khói DJPOWER H-1 Plus").ma]).toContain("h1plus");
+    expect([...tachTruong("Novastar VX1000 Pro").ma]).toContain("vx1000pro");
+  });
   it("vẫn ghép mã viết rời: 'dsk 1500 v', 'h 2'", () => {
     expect(tachTruyVan("dsk 1500 v").ma).toBe("dsk1500v");
     expect(tim("h 2").sp).toEqual(["Novastar H2"]);
