@@ -13,7 +13,9 @@ export const ID_WEBSITE = `${siteUrl}/#website`;
 /** Tham chiếu ngắn tới doanh nghiệp (publisher của bài, người bán…). */
 export const thamChieuToChuc = { "@type": "Organization", "@id": ID_TO_CHUC, name: "SKV Lighting", url: absolute("/") } as const;
 
-export function nutToChuc(lh: Pick<LienHeDuLieu, "hotline" | "email"> & { vanPhong?: string | null }) {
+export function nutToChuc(lh: Pick<LienHeDuLieu, "hotline" | "email"> & { vanPhong?: string | null; mangXaHoi?: LienHeDuLieu["mangXaHoi"] }) {
+  // Kênh chính thức (Liên hệ → Mạng xã hội, 28/11: YouTube, TikTok) → sameAs để công cụ tìm kiếm nối kênh với doanh nghiệp.
+  const sameAs = (lh.mangXaHoi ?? []).map((m) => m.url).filter((u) => /^https:\/\//.test(u));
   return {
     "@type": ["Organization", "LocalBusiness"],
     "@id": ID_TO_CHUC,
@@ -25,6 +27,7 @@ export function nutToChuc(lh: Pick<LienHeDuLieu, "hotline" | "email"> & { vanPho
     ...(lh.email ? { email: lh.email } : {}),
     ...(lh.vanPhong ? { address: { "@type": "PostalAddress", streetAddress: lh.vanPhong, addressCountry: "VN" } } : {}),
     areaServed: "VN",
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
