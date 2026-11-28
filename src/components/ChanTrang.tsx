@@ -40,6 +40,19 @@ function BieuMxh({ ten }: { ten: string }) {
         <path d="M16.5 3c.3 2.2 1.6 3.6 3.9 3.8v3.3c-1.4.1-2.7-.3-3.9-1v6.1c0 3.4-2.6 5.8-5.9 5.8a5.8 5.8 0 0 1-1-11.5v3.4a2.5 2.5 0 1 0 2.4 2.5V3z" fill="currentColor" stroke="none" />
       </svg>
     );
+  if (t === "zalo")
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21l3.6-1.8c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3zM8.7 8.3h6.6v1.5l-4.4 4.6h4.4v1.4H8.7v-1.5l4.4-4.6H8.7z" fill="currentColor" stroke="none" fillRule="evenodd" />
+      </svg>
+    );
+  if (t === "email")
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
   return <span className={s.mxhChu}>{ten}</span>;
 }
 
@@ -88,27 +101,28 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
             <span>SKV Lighting</span>
           </Link>
           <p className={s.cau}>{GIOI_THIEU}</p>
-          {lh.email ? (
-            <a href={`mailto:${lh.email}`} className={s.email}>
-              {lh.email}
-            </a>
-          ) : null}
-          <p className={s.lkNho}>
-            <a href={linkZalo(lh.zalo)} target="_blank" rel="noopener">
-              Zalo
-            </a>
-          </p>
-          {mxh.length ? (
-            <ul className={s.mxh} aria-label="Mạng xã hội">
-              {mxh.map((m) => (
-                <li key={m.url}>
-                  <a href={m.url} rel="me noopener" target="_blank" aria-label={m.ten} title={m.ten}>
-                    <BieuMxh ten={m.ten} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {/* Một hàng biểu tượng tròn (người dùng 28/11): Zalo, email, rồi các kênh mạng xã hội trong CMS. */}
+          <ul className={s.mxh} aria-label="Liên hệ và mạng xã hội">
+            <li>
+              <a href={linkZalo(lh.zalo)} target="_blank" rel="noopener" aria-label="Zalo" title="Zalo">
+                <BieuMxh ten="Zalo" />
+              </a>
+            </li>
+            {lh.email ? (
+              <li>
+                <a href={`mailto:${lh.email}`} aria-label={`Email ${lh.email}`} title={lh.email}>
+                  <BieuMxh ten="Email" />
+                </a>
+              </li>
+            ) : null}
+            {mxh.map((m) => (
+              <li key={m.url}>
+                <a href={m.url} rel="me noopener" target="_blank" aria-label={m.ten} title={m.ten}>
+                  <BieuMxh ten={m.ten} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <nav className={s.dieuHuong} aria-label="Chân trang">
