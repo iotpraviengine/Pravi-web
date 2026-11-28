@@ -54,6 +54,18 @@
   text-decoration: none;
   white-space: nowrap;
 }
+/* Nút "Zalo" đầu trang là <button> mở hộp liên hệ (28/11): bỏ kiểu nút mặc định; chỉ hiện trên điện thoại. */
+.zaloDau {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+@media (min-width: 761px) {
+  .lienHe {
+    display: none !important;
+  }
+}
 .nutDau:hover {
   background: var(--bg-alt);
 }

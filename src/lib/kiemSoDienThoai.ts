@@ -15,7 +15,13 @@ export const KHI_NAO_CAN = ["Càng sớm càng tốt", "Trong tháng này", "1�
 /** T113 (sườn: ô theo ngữ cảnh công trình). */
 export const MOI_TRUONG = ["Trong nhà", "Ngoài trời", "Bán ngoài trời"] as const;
 /** Giới hạn độ dài các ô chữ tự do (T113). */
-export const DO_DAI = { hoTen: 100, moTa: 2000, sanPham: 200, khuVuc: 100, emailKhach: 200 } as const;
+export const DO_DAI = { hoTen: 100, moTa: 2000, sanPham: 200, khuVuc: 100, emailKhach: 200, loaiSanPham: 100 } as const;
+/**
+ * Hộp liên hệ nhanh ở nút nổi (Mạnh chốt 28/11): form "Để lại số" chỉ bắt buộc số điện thoại + loại sản phẩm cần tư vấn.
+ * Danh sách theo các nhóm lớn của menu Sản phẩm; trang sản phẩm chọn sẵn nhóm của sản phẩm đang xem.
+ */
+export const LOAI_SAN_PHAM = ["Màn hình LED", "Bộ xử lý hình ảnh và điều khiển", "Đèn sân khấu", "Thiết bị hiệu ứng sân khấu", "Thiết bị phụ trợ", "Chưa rõ, cần tư vấn"] as const;
+export const LOI_LOAI_SAN_PHAM = "Chọn loại sản phẩm bạn cần tư vấn.";
 /** Form báo giá kiểu luxwave.vn (21/11): email không bắt buộc. */
 export const LOI_EMAIL = "Email chưa đúng dạng, ví dụ ten@congty.vn";
 export const LOI_HO_TEN = "Nhập họ tên để kỹ thuật SKV xưng hô khi gọi lại.";
@@ -107,7 +113,12 @@ export function kiemBaoGia(nhap: Record<string, unknown>): KetQuaKiem {
   // không có ô này nên không gửi khóa hoTen.
   if ("hoTen" in nhap && !hoTen && !loi.hoTen) loi.hoTen = LOI_HO_TEN;
   const moTa = chu("moTa");
-  const sanPham = chu("sanPham");
+  const sanPhamTho = chu("sanPham");
+  // Form nhanh (nút nổi) gửi khóa loaiSanPham: bắt buộc. Lưu chung vào "Model quan tâm" dạng "Loại · sản phẩm đang xem"
+  // (không thêm cột DB). Form /bao-gia/ không gửi khóa này nên không đổi.
+  const loaiSanPham = chu("loaiSanPham");
+  if ("loaiSanPham" in nhap && !loaiSanPham && !loi.loaiSanPham) loi.loaiSanPham = LOI_LOAI_SAN_PHAM;
+  const sanPham = loaiSanPham ? (sanPhamTho ? `${loaiSanPham} · ${sanPhamTho}` : loaiSanPham).slice(0, DO_DAI.sanPham) : sanPhamTho;
   const khuVuc = chu("khuVuc");
   const emailKhach = chu("emailKhach");
   if (emailKhach && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailKhach)) loi.emailKhach = LOI_EMAIL;

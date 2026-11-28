@@ -434,6 +434,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
 
       {/* 1. Đầu trang (mẫu 26/11): ảnh trái, khối thông tin phải, hai cột bằng nhau. */}
       <div className={`container ${sp2.khung}`}>
+        {/* Hộp liên hệ ở nút nổi (28/11) đọc mốc này để chọn sẵn loại sản phẩm + tên sản phẩm trong form "Để lại số". */}
+        <span hidden data-tu-van-loai={viTri.find((v) => v.href !== "/san-pham/")?.ten ?? ""} data-tu-van-sp={sp.ten} />
         <nav aria-label="Vị trí trang">
           <ol className={`breadcrumb ${sp2.viTri}`}>
             <li>

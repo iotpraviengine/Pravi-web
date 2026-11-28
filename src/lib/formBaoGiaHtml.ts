@@ -2,7 +2,7 @@
  * Trang form báo giá trả lại khi gửi KHÔNG JavaScript mà sai dữ liệu (contracts/bao-gia-api.md: mã 422, giữ giá trị đã
  * nhập, lỗi cạnh từng ô, tóm tắt lỗi ở đầu form). HTML thuần, CSS nội tuyến — không phụ thuộc bundle của Next.
  */
-import { KHI_NAO_CAN, LOAI_CONG_TRINH, MOI_TRUONG } from "./kiemSoDienThoai";
+import { KHI_NAO_CAN, LOAI_CONG_TRINH, LOAI_SAN_PHAM, MOI_TRUONG } from "./kiemSoDienThoai";
 
 const e = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -19,9 +19,12 @@ const TEN_O: Record<string, string> = {
   moiTruong: "Môi trường lắp",
   khuVuc: "Khu vực",
   emailKhach: "Email",
+  loaiSanPham: "Loại sản phẩm cần tư vấn",
 };
 
 export function trangFormLoi(gt: Record<string, string>, loi: Record<string, string>, hotline: string): string {
+  // Form nhanh ở nút nổi (28/11) gửi loaiSanPham và không có họ tên: trang lỗi giữ đúng hai ô bắt buộc của nó.
+  const nhanh = "loaiSanPham" in gt;
   const o = (ten: string) => (loi[ten] ? `<p class="loi" id="${ten}-loi">${e(loi[ten])}</p>` : "");
   const aria = (ten: string) => (loi[ten] ? ` aria-invalid="true" aria-describedby="${ten}-loi"` : "");
   const chon = (ten: string, ds: readonly string[]) =>
@@ -48,8 +51,12 @@ button{margin-top:24px;min-height:48px;padding:0 24px;font:inherit;font-weight:6
 <label for="dienTich">Diện tích màn, m²</label>
 <input id="dienTich" name="dienTich" inputmode="decimal" value="${e(gt.dienTich)}"${aria("dienTich")}>${o("dienTich")}
 <label for="khiNaoCan">Khi nào cần</label>${chon("khiNaoCan", KHI_NAO_CAN)}${o("khiNaoCan")}
-<label for="hoTen">Họ tên *</label>
-<input id="hoTen" name="hoTen" autocomplete="name" required value="${e(gt.hoTen)}"${aria("hoTen")}>${o("hoTen")}
+${
+  nhanh
+    ? `<label for="loaiSanPham">Loại sản phẩm cần tư vấn *</label>${chon("loaiSanPham", LOAI_SAN_PHAM)}${o("loaiSanPham")}`
+    : `<label for="hoTen">Họ tên *</label>
+<input id="hoTen" name="hoTen" autocomplete="name" required value="${e(gt.hoTen)}"${aria("hoTen")}>${o("hoTen")}`
+}
 ${["emailKhach", "sanPham", "khuVuc"].map((k) => `<label for="${k}">${TEN_O[k]}</label><input id="${k}" name="${k}" value="${e(gt[k])}"${aria(k)}>${o(k)}`).join("")}
 <label for="soLuong">Số lượng</label>
 <input id="soLuong" name="soLuong" inputmode="numeric" value="${e(gt.soLuong)}"${aria("soLuong")}>${o("soLuong")}

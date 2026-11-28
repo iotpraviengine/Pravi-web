@@ -27,7 +27,8 @@ test("trang chủ: đủ khối, không lỗi console, không tràn ngang", asyn
 
 test("không nút báo giá, không nút gọi; khối kết có Zalo và trang Liên hệ", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  // Mạnh 28/11: số gọi chỉ nằm trong thẻ "Gọi điện" của hộp liên hệ nút nổi (#hop-zalo), không rải trên trang.
+  expect(await page.locator('a[href^="tel:"]').evaluateAll((as) => as.filter((a) => !a.closest("#hop-zalo")).length)).toBe(0);
   await expect(page.getByRole("link", { name: /báo giá/i })).toHaveCount(0);
   await expect(page.locator('a[href^="/bao-gia/"]')).toHaveCount(0);
   await expect(page.locator('main a[href^="https://zalo.me/"]').first()).toBeVisible();

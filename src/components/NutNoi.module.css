@@ -58,8 +58,11 @@
 /* Hộp Zalo: nằm ngay trên cụm nút, bên phải. */
 .hop {
   position: fixed;
-  inset: auto 16px calc(140px + env(safe-area-inset-bottom)) auto;
-  width: min(320px, calc(100vw - 32px));
+  inset: auto 16px calc(84px + env(safe-area-inset-bottom)) auto;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 20px;
   border: 0;
@@ -98,8 +101,9 @@
 }
 @media (max-width: 760px) {
   .hop {
-    inset: auto 12px calc(128px + env(safe-area-inset-bottom)) auto;
-    width: min(320px, calc(100vw - 24px));
+    inset: auto 12px calc(12px + env(safe-area-inset-bottom)) auto;
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom));
   }
 }
 .hop p {
@@ -107,28 +111,14 @@
 }
 .hopDau {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 12px;
 }
-.hopLogo {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #0068ff;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
 .hopTen {
+  font-size: 1.0625rem;
   font-weight: 600;
-}
-.hopSo {
-  color: #6e6e73;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 .dong {
   display: grid;
@@ -161,29 +151,162 @@
   background: #f5f5f7;
   text-wrap: pretty;
 }
-.moZalo {
+/* Ba thẻ Zalo · Gọi điện · Để lại số (28/11): thanh chọn một hàng, thẻ đang chọn nền trắng trên nền xám. */
+.cacThe {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f5f5f7;
+}
+.the {
+  min-height: 40px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #424245;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
+}
+.the:hover {
+  color: #1d1d1f;
+}
+.the[aria-selected="true"] {
+  background: #fff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.ngan {
+  display: grid;
+  gap: 14px;
+}
+.ngan[hidden] {
+  display: none;
+}
+
+/* Nút hành động của từng thẻ: cùng cỡ, mỗi thẻ một màu (Zalo xanh của Zalo, gọi màu chữ, gửi màu nhấn SKV). */
+.hanhDong {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-height: 48px;
+  padding: 0 20px;
+  border: 0;
   border-radius: 999px;
-  background: #0068ff;
   color: #fff;
+  font: inherit;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease-out, transform 0.14s ease-out;
+}
+.hanhDong:active {
+  transform: scale(0.98);
+}
+.moZalo {
+  background: #0068ff;
 }
 .moZalo:hover {
   background: #0057d6;
 }
-.goiLai {
-  justify-self: center;
-  padding: 6px 0;
-  color: #1d1d1f;
-  font-size: 0.875rem;
+.goiNgay {
+  background: #1d1d1f;
   font-variant-numeric: tabular-nums;
 }
-.moZalo:focus-visible,
-.goiLai:focus-visible,
+.goiNgay:hover {
+  background: #424245;
+}
+.guiSo {
+  background: #d23a1f;
+}
+.guiSo:hover {
+  background: #b8301a;
+}
+.guiSo:disabled {
+  background: #86868b;
+  cursor: progress;
+}
+.soLon {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form "Để lại số": hai ô bắt buộc, lỗi đỏ ngay dưới ô. */
+.form {
+  display: grid;
+  gap: 14px;
+}
+.nhan {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.nhan span {
+  color: #d23a1f;
+}
+.o {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #86868b;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 1rem; /* ≥ 16px: iPhone không tự phóng to khi chạm ô */
+}
+.o::placeholder {
+  color: #6e6e73;
+}
+.o:focus-visible {
+  outline: 2px solid #0068ff;
+  outline-offset: 1px;
+  border-color: #0068ff;
+}
+.o[aria-invalid="true"] {
+  border-color: #d70015;
+  box-shadow: 0 0 0 1px #d70015;
+}
+.loi {
+  margin-top: 6px !important;
+  color: #d70015;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.dangXem {
+  margin-top: 6px !important;
+  color: #6e6e73;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.dongY {
+  color: #6e6e73;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.dongY a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.xong {
+  padding: 14px;
+  border-radius: 14px;
+  background: #f5f5f7;
+  font-weight: 600;
+}
+.hanhDong:focus-visible,
+.the:focus-visible,
 .dong:focus-visible {
   outline: 2px solid #0068ff;
   outline-offset: 2px;

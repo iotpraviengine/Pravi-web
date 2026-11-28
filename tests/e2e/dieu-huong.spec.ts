@@ -157,7 +157,8 @@ test("trang sản phẩm: MỘT nút Yêu cầu báo giá, mở /bao-gia/ điề
   await expect(page).toHaveURL(/\/bao-gia\/\?sp=novastar-h5$/);
   await expect(page.getByRole("link", { name: "Novastar H5" })).toHaveAttribute("href", "/novastar-h5/");
   await expect(page.locator("input[name='trangGui']")).toHaveValue("/novastar-h5/");
-  await expect(page.locator("input[name='sanPham']")).toHaveValue(/H5/);
+  // Hộp liên hệ nút nổi (28/11) cũng có ô ẩn sanPham: chỉ kiểm form trang /bao-gia/.
+  await expect(page.locator("#nhan-bao-gia input[name='sanPham']")).toHaveValue(/H5/);
   // Tham số lạ không lọt vào form.
   await page.goto("/bao-gia/?sp=../../x&nguon=https://example.com");
   await expect(page.locator("input[name='trangGui']")).toHaveValue("/bao-gia/");

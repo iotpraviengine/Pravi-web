@@ -83,3 +83,22 @@ describe("kiemBaoGia: trường ngữ cảnh T113", () => {
     expect(Object.keys(kq.loi)).toEqual(["hoTen"]);
   });
 });
+
+describe("form nhanh ở nút nổi (28/11): số điện thoại + loại sản phẩm", () => {
+  it("thiếu loại sản phẩm → lỗi loaiSanPham", () => {
+    const kq = kiemBaoGia({ soDienThoai: "0912345678", loaiSanPham: "" });
+    expect(kq.ok).toBe(false);
+    if (kq.ok) return;
+    expect(Object.keys(kq.loi)).toEqual(["loaiSanPham"]);
+  });
+  it("đủ hai ô → lưu loại + sản phẩm đang xem vào sanPham", () => {
+    const kq = kiemBaoGia({ soDienThoai: "0912345678", loaiSanPham: "Màn hình LED", sanPham: "Màn hình Led P1.25 trong nhà" });
+    expect(kq.ok).toBe(true);
+    if (!kq.ok) return;
+    expect(kq.duLieu.sanPham).toBe("Màn hình LED · Màn hình Led P1.25 trong nhà");
+    expect(kq.duLieu.hoTen).toBeNull();
+  });
+  it("form /bao-gia/ không gửi loaiSanPham → không bắt buộc", () => {
+    expect(kiemBaoGia({ soDienThoai: "0912345678", sanPham: "H2" }).ok).toBe(true);
+  });
+});
