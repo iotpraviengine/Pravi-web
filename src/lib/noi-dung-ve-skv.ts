@@ -215,6 +215,8 @@ export const ANH_MUC_TAI_NGUYEN: Record<string, { src: string; w: number; h: num
   "/download-3/": { src: "/wp-content/uploads/2024/04/Man-hinh-led-chinh-hang.jpg", w: 800, h: 800 },
   "/video/": { src: "/images/home/stage.webp", w: 800, h: 534 },
   "/faq/": { src: "/images/home/booth.webp", w: 800, h: 513 },
+  // Rà 28/11 (phiếu 07): ô Tin tức trước không có ảnh, hiện khung xám — ảnh đội ngũ SKV có sẵn.
+  "/tin-tuc/": { src: "/images/home/team.webp", w: 800, h: 533 },
 };
 
 export const TAI_VE = {

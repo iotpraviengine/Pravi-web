@@ -43,6 +43,12 @@ const LOGO: Record<string, string> = {
   filmbase: "filmbase",
 };
 const slugCua = (href: string) => href.replace(/^\/|\/$/g, "");
+/**
+ * Ảnh nhỏ cho menu (rà 28/11, phiếu 07): logo và ảnh nhóm bản gốc 1000–2600 px (~700 KB mỗi lần mở bảng Sản phẩm) cho ô
+ * 60–76 px → bản webp ≤ 280×64 (logo) và ≤ 240×180 (ảnh nhóm) trong public/images/menu/, tổng ~110 KB. Tạo lại bằng
+ * scripts/anh-menu.mjs khi đổi ảnh gốc.
+ */
+const ANH_MENU = new Set(["man-hinh-led", "bo-xu-ly-hinh-anh-va-dieu-khien", "phu-kien-man-led", "den-san-khau", "thiet-bi-hieu-ung-san-khau", "thiet-bi-phu-tro"]);
 
 /** Giải pháp nhóm theo bối cảnh sử dụng (theo tên mục). Mục không khớp vào "Ứng dụng khác". */
 const BOI_CANH: { ten: string; khop: RegExp }[] = [
@@ -81,7 +87,7 @@ function LuoiLogo({ ds, cls }: { ds: MucCon[]; cls: string }) {
             <a href={c.href} className={s.oHang} aria-label={c.nhan} title={c.nhan}>
               {logo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/
-                <img src={`/trang-chu/logo/${logo}.png`} alt="" loading="lazy" decoding="async" />
+                <img src={`/images/menu/logo/${logo}.webp`} alt="" loading="lazy" decoding="async" />
               ) : (
                 <span className={s.tenHang}>{c.nhan}</span>
               )}
@@ -128,7 +134,7 @@ function NoiDung({ m, diDong = false, hang }: { m: MucHienThi; diDong?: boolean;
                   {!diDong ? (
                     <span className={`${s.thuNho} ${a?.kieu === "vat" ? s.thuNhoVat : ""}`} aria-hidden="true">
                       {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
-                      {a ? <img src={a.src} alt="" width={a.w} height={a.h} loading="lazy" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
+                      {a ? <img src={ANH_MENU.has(slugCua(c.href)) ? `/images/menu/nhom/${slugCua(c.href)}.webp` : a.src} alt="" width={a.w} height={a.h} loading="lazy" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
                     </span>
                   ) : null}
                   <span>{c.nhan}</span>

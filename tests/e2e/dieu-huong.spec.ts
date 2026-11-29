@@ -224,7 +224,7 @@ test.describe("rà Fable: menu, nhóm chính, tài nguyên, báo giá", () => {
   test("S-07: /tai-nguyen/ có đủ mọi tài liệu PDF công khai, chia theo loại, không có tài liệu thử", async ({ page, request }) => {
     const api = (await (await request.get("/api/tai-lieu?where[file][exists]=true&limit=0&depth=0&pagination=false")).json()) as { docs: { ten: string }[] };
     await page.goto("/tai-nguyen/");
-    const lk = page.locator("main a[href$='.pdf']");
+    const lk = page.locator("main a[href*='.pdf']"); // tệp tải lên CMS có đường dẫn .../x.pdf/ (dấu / cuối)
     await expect(lk).toHaveCount(api.docs.length);
     await expect(page.getByRole("heading", { name: "Catalogue" })).toBeVisible();
     await expect(page.locator("main")).not.toContainText("Căn cứ thử");

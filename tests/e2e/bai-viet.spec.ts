@@ -77,7 +77,7 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
     await expect(page.locator("article time").first()).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}T/);
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(ld.some((x) => x.includes('"NewsArticle"') || x.includes('"Article"'))).toBe(true); // sườn Cho máy đọc: NewsArticle cho tin, Article cho kiến thức/so sánh/dự án
-    const sp = page.locator("#sp-lien-quan ~ div a");
+    const sp = page.locator("#sp-lien-quan ~ ul a");
     expect(await sp.count()).toBeGreaterThan(0);
     for (const href of await sp.evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) expect(await maCuoi(request, href), href).toBe(200);
   });
