@@ -129,32 +129,39 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // Trang hãng (rà 28/11): ô "Loại" là các dòng của hãng → gọi "Dòng sản phẩm"; bỏ tên hãng lặp ở cuối lựa chọn
   // ("Bộ xử lý hình ảnh Novastar" → "Bộ xử lý hình ảnh") để đọc hết trong ô chọn.
   const boHang = (s: string) => (s.length > n.ten.length + 1 && s.toLowerCase().endsWith(` ${n.ten.toLowerCase()}`) ? s.slice(0, -(n.ten.length + 1)) : s);
-  // Trang hãng (Mạnh chốt 29/11): series (nhóm loại "dòng": H-Series, VC-Series…) là cấp dưới của loại thiết bị — xếp ngay sau
-  // loại chứa nhiều sản phẩm của nó nhất (thường "Bộ xử lý hình ảnh") và thụt lề, không đứng ngang hàng.
+  // Trang hãng (Mạnh chốt 29/11): series (H-Series, VC-Series…) là cấp dưới của một dòng lớn (thường "Bộ xử lý hình ảnh") —
+  // xếp ngay sau dòng đó và thụt lề. Nhận theo sản phẩm, không theo loại nhóm (trên CSDL cả dòng lớn lẫn series đều loại "dòng"):
+  // dòng A là con của dòng B khi B nhiều sản phẩm hơn và chứa ≥ 80 % sản phẩm của A; nhiều B thỏa thì lấy B nhỏ nhất.
   const xepSeries = (ds: (typeof bl.truong)[number]["ds"]) => {
     const nut = (g: string) => [...cay.theoId.values()].find((x) => x.slug === g);
-    const spCua = (g: string) => {
-      const x = nut(g);
-      return new Set(x ? duLieuLoc.ds.filter((sp) => thuocNhom(sp, cay, x.id)).map((sp) => sp.id) : []);
-    };
-    const laSeries = (g: string) => nut(g)?.loaiNhom === "dong";
-    const loai = ds.filter((x) => !laSeries(x.giaTri));
-    const series = ds.filter((x) => laSeries(x.giaTri));
-    const spLoai = new Map(loai.map((x) => [x.giaTri, spCua(x.giaTri)]));
-    const duoi = new Map<string, typeof ds>();
-    const leLoi: typeof ds = [];
-    for (const s of series) {
-      const sps = spCua(s.giaTri);
+    const sp = new Map(
+      ds.map((x) => {
+        const g = nut(x.giaTri);
+        return [x.giaTri, new Set(g ? duLieuLoc.ds.filter((s) => thuocNhom(s, cay, g.id)).map((s) => s.id) : [])];
+      }),
+    );
+    const cha = new Map<string, string>();
+    for (const a of ds) {
+      const tapA = sp.get(a.giaTri)!;
+      if (!tapA.size) continue;
       let tot: string | null = null;
-      let max = 0;
-      for (const [g, tap] of spLoai) {
-        const chung = [...sps].filter((i) => tap.has(i)).length;
-        if (chung > max) [tot, max] = [g, chung];
+      for (const b of ds) {
+        const tapB = sp.get(b.giaTri)!;
+        if (b.giaTri === a.giaTri || tapB.size <= tapA.size) continue;
+        const chung = [...tapA].filter((i) => tapB.has(i)).length;
+        if (chung / tapA.size >= 0.8 && (!tot || tapB.size < sp.get(tot)!.size)) tot = b.giaTri;
       }
-      if (tot) duoi.set(tot, [...(duoi.get(tot) ?? []), { ...s, nhan: String.fromCharCode(160).repeat(4) + s.nhan }]);
-      else leLoi.push(s);
+      if (tot) cha.set(a.giaTri, tot);
     }
-    return [...loai.flatMap((x) => [x, ...(duoi.get(x.giaTri) ?? [])]), ...leLoi];
+    // Một cấp thụt lề: cha của cha → gắn thẳng vào dòng gốc (không lựa chọn nào bị rơi).
+    for (const [a, b] of cha) {
+      let r = b;
+      while (cha.has(r) && cha.get(r) !== a) r = cha.get(r)!;
+      cha.set(a, r);
+    }
+    const goc = ds.filter((x) => !cha.has(x.giaTri));
+    const con = (g: string) => ds.filter((x) => cha.get(x.giaTri) === g).map((x) => ({ ...x, nhan: String.fromCharCode(160).repeat(4) + x.nhan }));
+    return goc.flatMap((x) => [x, ...con(x.giaTri)]);
   };
   const truongHien = laHang
     ? bl.truong.map((f) => (f.khoa === "loai" ? { ...f, nhan: "Dòng sản phẩm", ds: xepSeries(f.ds.map((x) => ({ ...x, nhan: boHang(x.nhan) }))) } : f))
