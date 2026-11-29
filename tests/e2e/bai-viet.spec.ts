@@ -112,7 +112,7 @@ test.describe("bài viết, chuyên mục, trang, công trình", () => {
   test("/cong-trinh/: thẻ trỏ tới bài dự án gốc (đích sống), không hiện ghi chú nội bộ “Chờ sếp điền”", async ({ page, request }) => {
     await page.goto("/cong-trinh/");
     await expect(page.locator('meta[name="skv:id"]')).toHaveAttribute("content", "tuyen-co-dinh:cong-trinh");
-    await expect(page.getByText("43 công trình")).toBeVisible();
+    await expect(page.getByText("43 dự án")).toBeVisible();
     await expect(page.locator('a[href="/lap-dat-man-hinh-led-hoi-truong-leyard-gxy2-5-tai-dien-bien/"]')).toHaveCount(1);
     // Người dùng 23/11: bỏ thông báo nội bộ khỏi giao diện khách — ô thiếu dữ liệu thì ẩn.
     await expect(page.getByText("Chờ sếp điền")).toHaveCount(0);

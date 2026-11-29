@@ -46,7 +46,7 @@ export async function GET() {
     "## Trang chính",
     "",
     link("Yêu cầu báo giá", "/bao-gia/", "gửi nhu cầu, kỹ thuật SKV gọi lại"),
-    link("Công trình", "/cong-trinh/", "các công trình SKV đã làm"),
+    link("Dự án", "/cong-trinh/", "các dự án SKV đã làm"),
     link("Tin tức và kiến thức", "/tin-tuc/"),
     link("Tài liệu kỹ thuật", "/tai-nguyen/"),
     link("Liên hệ", "/lien-he/"),

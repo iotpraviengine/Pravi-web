@@ -113,7 +113,7 @@ test("breadcrumb theo cây sườn: sản phẩm theo nhóm chính, nhóm ứng 
     await page.goto(u);
     return page.locator("nav[aria-label='Vị trí trang'] li").allInnerTexts();
   };
-  expect(await bc("/novastar-h5/")).toEqual(["Trang chủ", "Sản phẩm", "Bộ xử lý hình ảnh & điều khiển", "Bộ xử lý hình ảnh", "Novastar H5"]);
+  expect(await bc("/novastar-h5/")).toEqual(["Trang chủ", "Sản phẩm", "Bộ xử lý hình ảnh & điều khiển", "Bộ xử lý hình ảnh", "NovaStar H5"]);
   expect(await bc("/man-hinh-led-phong-hop/")).toEqual(["Trang chủ", "Giải pháp", "Màn hình LED phòng họp"]);
   expect(await bc("/ds-series/")).toEqual(["Trang chủ", "Thương hiệu", "Ledman", "DS Series"]);
   // Nhóm lớn liệt kê sản phẩm của cả nhóm con (Switcher mới tạo có sản phẩm qua nhóm chính).
@@ -260,7 +260,7 @@ test("bảng Sản phẩm có cột Thương hiệu chỉ gồm hãng trong sư�
   await page.goto("/lien-he/");
   await expect(page.locator("nav[data-menu] > ul > li", { hasText: /^Thương hiệu/ })).toHaveCount(0);
   await expect(page.locator("nav[data-menu] details[data-goc='/san-pham/'] a[href='/thuong-hieu/']")).toHaveCount(1);
-  const DS = ["Novastar", "G-energy", "Pixelhue", "Ledman", "Yellow River", "MAGNIMAGE", "FILMBASE", "BOE MLED", "GLOSHINE", "DJPOWER", "MUXWAVE"];
+  const DS = ["NovaStar", "G-energy", "Pixelhue", "Ledman", "Yellow River", "MAGNIMAGE", "FILMBASE", "BOE MLED", "GLOSHINE", "DJPOWER", "MUXWAVE"];
   // Cột Thương hiệu trong bảng Sản phẩm (lưới logo, tên hãng ở aria-label).
   const ten = await page.locator("nav[data-menu] details[data-goc='/san-pham/'] ul a[aria-label]").evaluateAll((as) => as.map((a) => a.getAttribute("aria-label") ?? a.textContent ?? ""));
   expect(ten.length).toBeGreaterThan(0);

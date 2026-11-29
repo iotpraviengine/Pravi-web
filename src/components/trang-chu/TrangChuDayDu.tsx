@@ -202,7 +202,7 @@ export async function TrangChuDayDu() {
                       <img src={k.anh} alt="" width={336} height={420} loading="lazy" decoding="async" />
                       <span className={s.nhan}>
                         <b>{k.ten}</b>
-                        {k.so > 0 ? <span>{dinhDangSo(k.so)} công trình</span> : null}
+                        {k.so > 0 ? <span>{dinhDangSo(k.so)} dự án</span> : null}
                       </span>
                     </span>
                   </a>
@@ -219,11 +219,11 @@ export async function TrangChuDayDu() {
           <div className={s.khung}>
             <div className={s.dauPhan}>
               <div>
-                <h2 id="tc-ct">Công trình SKV đã bàn giao</h2>
-                <p>Ảnh chụp tại công trình. Mỗi công trình ghi rõ thiết bị đã dùng.</p>
+                <h2 id="tc-ct">Dự án SKV đã bàn giao</h2>
+                <p>Ảnh chụp tại công trình. Mỗi dự án ghi rõ thiết bị đã dùng.</p>
               </div>
               <Link className={`${s.lk} ${s.lkDo}`} href="/cong-trinh/" prefetch={false}>
-                Xem tất cả công trình
+                Xem tất cả dự án
               </Link>
             </div>
             <ul className={s.ctBa}>

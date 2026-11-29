@@ -63,9 +63,9 @@ export default async function CongTrinhPage({ searchParams }: Props) {
         </nav>
         <h1 className={s.tenSp}>Dự án đã thi công</h1>
       </div>
-      <section className={s.khoi} aria-label="Danh sách công trình">
+      <section className={s.khoi} aria-label="Danh sách dự án">
         <p className="muted small" style={{ marginBottom: 16 }}>
-          {r.totalDocs ? `${dinhDangSo(r.totalDocs)} công trình` : "Chưa có công trình."}
+          {r.totalDocs ? `${dinhDangSo(r.totalDocs)} dự án` : "Chưa có dự án."}
           {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
         </p>
         <div className={`${s.luoi} ${s.luoiCongTrinh}`}>

@@ -88,7 +88,7 @@ export async function TrangVeSkv() {
     {
       href: "/cong-trinh/",
       ten: "Dự án",
-      van: "Công trình màn hình LED, đèn và sân khấu SKV đã thi công",
+      van: "Dự án màn hình LED, đèn và sân khấu SKV đã thi công",
       anh: ANH_CONG_TRINH,
     },
   ];

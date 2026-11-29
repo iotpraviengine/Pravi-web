@@ -132,7 +132,7 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
             ds={[
               chinh(dh, "/giai-phap/", "Giải pháp"),
               chinh(dh, "/thuong-hieu/", "Thương hiệu"),
-              chinh(dh, "/cong-trinh/", "Công trình"),
+              chinh(dh, "/cong-trinh/", "Dự án"),
               chinh(dh, "/tai-nguyen/", "Tài nguyên"),
               chinh(dh, "/tin-tuc/", "Tin tức"),
             ]}

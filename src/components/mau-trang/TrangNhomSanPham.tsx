@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { BoLocSanPham } from "@/components/BoLocSanPham";
 import { JsonLd } from "@/components/JsonLd";
-import { chuoiLoc, coLoc, docThamSo, sapXep, tinhBoLoc } from "@/lib/boLocSanPham";
+import { chuoiLoc, coLoc, docThamSo, sapXep, thuocNhom, tinhBoLoc } from "@/lib/boLocSanPham";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
@@ -129,8 +129,35 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // Trang hãng (rà 28/11): ô "Loại" là các dòng của hãng → gọi "Dòng sản phẩm"; bỏ tên hãng lặp ở cuối lựa chọn
   // ("Bộ xử lý hình ảnh Novastar" → "Bộ xử lý hình ảnh") để đọc hết trong ô chọn.
   const boHang = (s: string) => (s.length > n.ten.length + 1 && s.toLowerCase().endsWith(` ${n.ten.toLowerCase()}`) ? s.slice(0, -(n.ten.length + 1)) : s);
+  // Trang hãng (Mạnh chốt 29/11): series (nhóm loại "dòng": H-Series, VC-Series…) là cấp dưới của loại thiết bị — xếp ngay sau
+  // loại chứa nhiều sản phẩm của nó nhất (thường "Bộ xử lý hình ảnh") và thụt lề, không đứng ngang hàng.
+  const xepSeries = (ds: (typeof bl.truong)[number]["ds"]) => {
+    const nut = (g: string) => [...cay.theoId.values()].find((x) => x.slug === g);
+    const spCua = (g: string) => {
+      const x = nut(g);
+      return new Set(x ? duLieuLoc.ds.filter((sp) => thuocNhom(sp, cay, x.id)).map((sp) => sp.id) : []);
+    };
+    const laSeries = (g: string) => nut(g)?.loaiNhom === "dong";
+    const loai = ds.filter((x) => !laSeries(x.giaTri));
+    const series = ds.filter((x) => laSeries(x.giaTri));
+    const spLoai = new Map(loai.map((x) => [x.giaTri, spCua(x.giaTri)]));
+    const duoi = new Map<string, typeof ds>();
+    const leLoi: typeof ds = [];
+    for (const s of series) {
+      const sps = spCua(s.giaTri);
+      let tot: string | null = null;
+      let max = 0;
+      for (const [g, tap] of spLoai) {
+        const chung = [...sps].filter((i) => tap.has(i)).length;
+        if (chung > max) [tot, max] = [g, chung];
+      }
+      if (tot) duoi.set(tot, [...(duoi.get(tot) ?? []), { ...s, nhan: String.fromCharCode(160).repeat(4) + s.nhan }]);
+      else leLoi.push(s);
+    }
+    return [...loai.flatMap((x) => [x, ...(duoi.get(x.giaTri) ?? [])]), ...leLoi];
+  };
   const truongHien = laHang
-    ? bl.truong.map((f) => (f.khoa === "loai" ? { ...f, nhan: "Dòng sản phẩm", ds: f.ds.map((x) => ({ ...x, nhan: boHang(x.nhan) })) } : f))
+    ? bl.truong.map((f) => (f.khoa === "loai" ? { ...f, nhan: "Dòng sản phẩm", ds: xepSeries(f.ds.map((x) => ({ ...x, nhan: boHang(x.nhan) }))) } : f))
     : bl.truong;
   if (!dangLoc && (trang < 1 || trang > soTrang)) notFound();
   const lienKet = (k: number) => duongDanChuan(n.slug) + chuoiLoc({ ...bl.t, trang: k });

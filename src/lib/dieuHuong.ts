@@ -13,6 +13,7 @@ import { docCayNhom, nhomCoSanPham, type CayNhom, type NutNhom } from "./cayNhom
 import { duongDanChuan } from "./chuanHoaUrl";
 import { dichDangSong, hrefSong } from "./dichSong";
 import { tag } from "./revalidate";
+import { NHOM_AN } from "./nhomAn";
 import { laHangMucThuongHieu, thuTuHang } from "./hangChinhThuc";
 
 export type LkHienThi = { nhan: string; href: string };
@@ -35,7 +36,8 @@ function conTuDong(m: MucMenu, cay: CayNhom, co: Set<number>): { nhan: string; u
   const goc = cay.con(null).filter((n) => co.has(n.id));
   if (m.tuDong === "san-pham")
     return goc
-      .filter((n) => n.loaiNhom === "loai-thiet-bi")
+      // Nhóm ẩn (Màn hình LED — Mạnh chốt 28/11: không phải sản phẩm) không vào menu Sản phẩm.
+      .filter((n) => n.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(n.slug))
       .map((n) => ({ ...lk(n), con: cay.con(n.id).filter((c) => c.loaiNhom === "loai-thiet-bi" && co.has(c.id)).map(lk) }));
   if (m.tuDong === "giai-phap") return goc.filter((n) => n.loaiNhom === "ung-dung").map((n) => ({ ...lk(n), con: [] }));
   // Chỉ 11 hãng của mục Thương hiệu (sườn v5), theo thứ tự sườn.

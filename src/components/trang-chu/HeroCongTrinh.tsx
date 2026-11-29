@@ -35,7 +35,7 @@ export function HeroCongTrinh() {
         </div>
         <div className={h.hanh}>
           <Link className={`${s.nut} ${h.nutChinh}`} href="/cong-trinh/" prefetch={false}>
-            Xem công trình
+            Xem dự án
           </Link>
           <Link className={`${s.lk} ${h.lkPhu}`} href="/san-pham/" prefetch={false}>
             Sản phẩm

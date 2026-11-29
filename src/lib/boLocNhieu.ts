@@ -9,6 +9,9 @@
  */
 import { coBuocTrong, hopMoiTruong, KHOANG_BUOC, MOI_TRUONG, sapXep, soSanhTen, thuocNhom, type MoiTruong, type NguCanh, type SpLoc } from "./boLocSanPham";
 import type { NutNhom } from "./cayNhom";
+import { NHOM_AN } from "./nhomAn";
+
+export { NHOM_AN };
 
 export type KieuSapXep = "mac-dinh" | "ten" | "buoc";
 export const SAP_XEP: { giaTri: KieuSapXep; nhan: string }[] = [
@@ -32,11 +35,7 @@ const nhieu = (v: string | string[] | undefined) => (Array.isArray(v) ? v : type
 const mot = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
 
 const id = (x: unknown): number | null => (x === null || x === undefined ? null : Number(typeof x === "object" ? (x as { id: number | string }).id : x));
-/**
- * Nhóm lớn không bày ở /san-pham/ (người dùng 28/11: "bỏ phần màn hình LED"): không có trong ô Nhóm thiết bị, sản phẩm của nhóm
- * không vào lưới và số đếm. Trang nhóm /man-hinh-led/ vẫn giữ (menu Sản phẩm). Đường dẫn ?nhom=man-hinh-led cũ coi như không lọc.
- */
-export const NHOM_AN = new Set(["man-hinh-led"]);
+// Nhóm lớn không bày ở /san-pham/ (src/lib/nhomAn.ts): không có trong ô Nhóm, sản phẩm không vào lưới; ?nhom=man-hinh-led cũ = không lọc.
 const goc = (nc: NguCanh) => nc.cay.con(null).filter((n) => n.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(n.slug));
 /** Bỏ sản phẩm thuộc các nhóm ẩn. */
 export function boNhomAn(ds: SpLoc[], nc: NguCanh): SpLoc[] {

@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 
 const KHOI = [
   "Bạn làm cho không gian nào?",
-  "Công trình SKV đã bàn giao",
+  "Dự án SKV đã bàn giao",
   "Thiết bị SKV cung cấp",
   "Phân phối chính hãng, hỗ trợ kỹ thuật tận nơi",
   "Kiến thức trước khi làm màn",
@@ -51,7 +51,7 @@ test("đầu trang: ảnh công trình tải được, không video tự chạy;
     const anh = hero.locator("img").first();
     await expect(anh).toBeVisible();
     expect(await anh.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), `ảnh ${w}`).toBe(true);
-    const nut = await hero.getByRole("link", { name: "Xem công trình" }).boundingBox();
+    const nut = await hero.getByRole("link", { name: "Xem dự án" }).boundingBox();
     const lk = await hero.getByRole("link", { name: "Sản phẩm" }).boundingBox();
     expect(Math.abs(nut!.y + nut!.height / 2 - (lk!.y + lk!.height / 2)), `cùng hàng ${w}`).toBeLessThan(3);
     if (w >= 1200) {
