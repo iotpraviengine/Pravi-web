@@ -47,6 +47,7 @@ import * as migration_20261128_120000_title_trang from './20261128_120000_title_
 import * as migration_20261128_160000_man_led_trong_suot from './20261128_160000_man_led_trong_suot';
 import * as migration_20261129_090000_chuan_ten from './20261129_090000_chuan_ten';
 import * as migration_20261129_091000_bay_filmbase from './20261129_091000_bay_filmbase';
+import * as migration_20261129_120000_trang_gom_p3 from './20261129_120000_trang_gom_p3';
 
 export const migrations = [
   {
@@ -293,5 +294,10 @@ export const migrations = [
     up: migration_20261129_091000_bay_filmbase.up,
     down: migration_20261129_091000_bay_filmbase.down,
     name: '20261129_091000_bay_filmbase',
+  },
+  {
+    up: migration_20261129_120000_trang_gom_p3.up,
+    down: migration_20261129_120000_trang_gom_p3.down,
+    name: '20261129_120000_trang_gom_p3',
   },
 ];

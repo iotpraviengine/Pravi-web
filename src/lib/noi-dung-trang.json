@@ -47,6 +47,27 @@
         }
       ]
     },
+    "man-hinh-led-p3-trong-nha": {
+      "moDau": "Màn hình LED P3 trong nhà là màn có khoảng cách giữa tâm hai bóng LED liền kề khoảng 3 mm, ghép từ module hoặc cabinet, lắp nơi có mái che. Dải này hay dùng cho hội trường, phòng họp lớn, sân khấu trong nhà, nơi người xem không ngồi sát màn. Bên dưới là các module, cabinet và màn trong suốt SKV đang cung cấp quanh dải P3.",
+      "cachChon": [
+        {
+          "tieuDe": "P3 hay nhỏ hơn",
+          "noiDung": "Cách ước nhanh trong nghề: cự ly xem gần nhất tính bằng mét xấp xỉ số P. Đây chỉ là ước tính: người xem ngồi gần, như bàn họp sát màn, thì cân nhắc P nhỏ hơn; khi chốt cấu hình phải đối chiếu cự ly xem ghi trong tài liệu của đúng dòng."
+        },
+        {
+          "tieuDe": "Kích thước theo module",
+          "noiDung": "Chiều ngang và chiều cao màn phải chia hết cho khổ module hoặc khổ cabinet của dòng đã chọn. Điểm ảnh, số card nhận, số cáp đều tính từ số module, không lấy cả màn chia cho P."
+        },
+        {
+          "tieuDe": "Cần nhìn xuyên qua màn",
+          "noiDung": "Lắp sau mặt kính showroom hay vách kính, cần vẫn thấy được phía sau: chọn màn LED trong suốt quanh P3.91 thay cho module thường."
+        },
+        {
+          "tieuDe": "Tính luôn hệ điều khiển",
+          "noiDung": "Màn chỉ lên hình khi đủ chuỗi: nguồn hình, bộ xử lý, cáp mạng, card nhận, module. Mỗi cổng mạng tải khoảng 650.000 điểm ảnh, màn càng nhiều điểm ảnh thì bộ xử lý càng cần nhiều cổng."
+        }
+      ]
+    },
     "man-hinh-led-ngoai-troi": {
       "moDau": "Màn hình LED ngoài trời là màn LED chịu nắng mưa: độ sáng cao gấp nhiều lần màn trong nhà, mặt đèn chống nước. Dải P phổ biến P2.5 đến P10; dùng cho biển quảng cáo, sân khấu ngoài trời, bảng thông tin giao thông.",
       "cachChon": [
