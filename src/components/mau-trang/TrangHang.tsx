@@ -104,6 +104,11 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
     await payload.find({ collection: "thuong-hieu", where: { or: [{ slug: { equals: n.slug } }, { slug: { equals: n.slug.replace(/-mled$/, "") } }] }, limit: 1, depth: 1, overrideAccess: true })
   ).docs[0] as unknown as ThuongHieuDoc | undefined;
 
+  // Sản phẩm thuộc hãng theo trường Thương hiệu (cùng cách đếm "Xem toàn bộ N" và bộ lọc kho ?hang=), cộng sản phẩm gắn nhóm hãng.
+  const idsHangKho = new Set(th ? (nc.hangTheoSlug.get(th.slug)?.ids ?? []) : []);
+  const theoHang = tatCa.filter((sp) => idsHangKho.has(Number(typeof sp.thuongHieu === "object" && sp.thuongHieu ? sp.thuongHieu.id : sp.thuongHieu)));
+  const soKho = theoHang.length;
+  for (const sp of theoHang) tapHang.add(sp.id);
   // Sản phẩm tiêu biểu: đúng thứ tự trong CMS, chỉ sản phẩm công khai của chính hãng, tối đa 8.
   const ids = (th?.sanPhamTieuBieu ?? []).map(idCua).filter((i) => tapHang.has(i)).slice(0, 8);
   const [spR, tsR] = await Promise.all([
@@ -158,8 +163,6 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
   // Kho Sản phẩm đã lọc sẵn hãng (tham số hang theo slug thương hiệu — BOE: nhóm boe-mled, thương hiệu boe).
   const khoHang = th && nc.hangTheoSlug.has(th.slug) ? `/san-pham/?hang=${encodeURIComponent(th.slug)}` : null;
   // Số trên liên kết đếm đúng như kho đếm khi lọc hãng (theo thương hiệu của sản phẩm) — hai nơi luôn cùng một số.
-  const idsHangKho = new Set(th ? (nc.hangTheoSlug.get(th.slug)?.ids ?? []) : []);
-  const soKho = tatCa.filter((sp) => idsHangKho.has(Number(typeof sp.thuongHieu === "object" && sp.thuongHieu ? sp.thuongHieu.id : sp.thuongHieu))).length;
 
   const dieuHuong = [
     ...(docs.length || khoHang ? [{ href: "#san-pham", nhan: "Sản phẩm" }] : []),

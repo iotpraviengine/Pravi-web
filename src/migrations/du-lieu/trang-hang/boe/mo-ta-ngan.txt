@@ -1,0 +1,1 @@
+BOE MLED, mảng màn LED của tập đoàn BOE, làm màn LED trực hiển công nghệ COB, COG nền kính và SMD cho phòng họp, rạp chiếu, quảng cáo ngoài trời, cùng đèn nền Mini LED cho màn hình.

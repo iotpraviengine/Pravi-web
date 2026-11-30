@@ -1,0 +1,1 @@
+Magnimage phát triển thiết bị xử lý hình ảnh cho màn hình LED: bàn điều khiển sự kiện, bộ chuyển mạch, bộ xử lý video, bộ ghép nhiều màn, hệ thống điều khiển LED, card nhận, máy chủ đa phương tiện, phần mềm trình chiếu.

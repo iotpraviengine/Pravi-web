@@ -1,0 +1,1 @@
+PixelHue phát triển thiết bị xử lý hình ảnh cho sự kiện: bộ chuyển mạch trình chiếu Q8, P80, P20, bàn điều khiển sự kiện dòng U5, bộ chuyển mạch sản xuất S16, máy chủ media X400 và bộ kéo dài tín hiệu.
