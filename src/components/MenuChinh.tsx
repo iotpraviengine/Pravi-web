@@ -100,20 +100,25 @@ function LuoiLogo({ ds, cls }: { ds: MucCon[]; cls: string }) {
 }
 
 /**
- * Cột "Thương hiệu" ở mép trái bảng Sản phẩm (người dùng 25/11, theo kiểu menu Nam Long AV): lưới logo hãng hai cột, cuối
- * cột dẫn tới trang tổng /thuong-hieu/. Mục Thương hiệu vẫn nằm trong global Điều hướng (breadcrumb trang hãng, trang tổng
- * mục dựa vào nó) — chỉ không còn là mục riêng trên thanh menu.
+ * Cột "Thương hiệu" ở mép trái bảng Sản phẩm (người dùng 25/11, theo kiểu menu Nam Long AV): lưới logo hãng hai cột.
+ * Mạnh 30/11: bỏ liên kết "Tất cả thương hiệu →" cuối cột; chính tiêu đề "Thương hiệu" là liên kết tới trang tổng /thuong-hieu/
+ * (vùng bấm cao 44px, hover/focus đổi màu + gạch chân, mũi tên nhỏ để điện thoại cũng thấy là bấm được). Mục Thương hiệu vẫn
+ * nằm trong global Điều hướng (breadcrumb trang hãng, trang tổng mục dựa vào nó) — chỉ không còn là mục riêng trên thanh menu.
  */
 function CotHang({ hang }: { hang: MucHienThi }) {
   return (
     <div className={s.cotHang}>
-      <p className={s.tieuDeNhom}>{hang.nhan}</p>
-      <LuoiLogo ds={hang.con} cls={s.luoiHangCot} />
       {hang.href ? (
-        <a href={hang.href} className={s.lkTatCaHang}>
-          Tất cả thương hiệu <span aria-hidden="true">→</span>
+        <a href={hang.href} className={s.tieuDeHang}>
+          {hang.nhan}
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8h9.5M8.5 4 12.5 8l-4 4" />
+          </svg>
         </a>
-      ) : null}
+      ) : (
+        <p className={s.tieuDeNhom}>{hang.nhan}</p>
+      )}
+      <LuoiLogo ds={hang.con} cls={s.luoiHangCot} />
     </div>
   );
 }
