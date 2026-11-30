@@ -18,7 +18,8 @@ import { laHangMucThuongHieu, thuTuHang } from "./hangChinhThuc";
 
 export type LkHienThi = { nhan: string; href: string };
 export type MucCon = LkHienThi & { con: LkHienThi[] };
-export type MucHienThi = { nhan: string; href: string | null; con: MucCon[] };
+/** `conMenu`: riêng bảng xổ Sản phẩm ở đầu trang (xem nhomMenuSanPham); trang khác và chân trang dùng `con`. */
+export type MucHienThi = { nhan: string; href: string | null; con: MucCon[]; conMenu?: MucCon[] };
 /** `muc`: menu đầu trang; `mucChan`: mục chỉ ở chân trang (phương án B: Dịch vụ, Tin tức, Liên hệ). */
 export type DieuHuongHienThi = { muc: MucHienThi[]; mucChan: MucHienThi[]; chanTrang: LkHienThi[] };
 
@@ -49,7 +50,24 @@ function conTuDong(m: MucMenu, cay: CayNhom, co: Set<number>): { nhan: string; u
   return (m.con ?? []).map((c) => ({ ...c, con: [] }));
 }
 
-export function locMenu(muc: (MucMenu & { conDung: { nhan: string; url: string; con: { nhan: string; url: string }[] }[] })[], song: Set<string>): MucHienThi[] {
+/**
+ * Bảng xổ Sản phẩm ở đầu trang (Mạnh 30/11: "chưa thấy lối vào Màn hình LED rõ ràng"): như `con` của Sản phẩm nhưng có
+ * thêm nhóm ẩn Màn hình LED (trang nhóm /man-hinh-led/ vẫn sống) làm lối vào — kho /san-pham/ và chân trang vẫn không có
+ * (quyết định 28/11). Bỏ "Màn hình LED trong suốt" chung chung vì màn trong suốt đã có ở nhóm phụ kiện ("Màn LED trong suốt
+ * & poster", MUXWAVE/FilmBase). Nhãn "Linh kiện màn LED" hiện là "Phụ kiện màn LED" (chỉ nhãn menu; slug, phân loại giữ).
+ */
+const BO_KHOI_MENU = new Set(["man-hinh-led-trong-suot"]);
+const NHAN_MENU: Record<string, string> = { "phu-kien-man-led": "Phụ kiện màn LED" };
+function nhomMenuSanPham(cay: CayNhom, co: Set<number>): { nhan: string; url: string; con: { nhan: string; url: string }[] }[] {
+  const lk = (n: NutNhom) => ({ nhan: NHAN_MENU[n.slug] ?? n.ten, url: duongDanChuan(n.slug) });
+  return cay
+    .con(null)
+    .filter((n) => co.has(n.id) && n.loaiNhom === "loai-thiet-bi")
+    .map((n) => ({ ...lk(n), con: cay.con(n.id).filter((c) => c.loaiNhom === "loai-thiet-bi" && co.has(c.id) && !BO_KHOI_MENU.has(c.slug)).map(lk) }));
+}
+
+type ConDung = { nhan: string; url: string; con: { nhan: string; url: string }[] }[];
+export function locMenu(muc: (MucMenu & { conDung: ConDung; conMenuDung?: ConDung })[], song: Set<string>): MucHienThi[] {
   const lk = (x: { nhan: string; url: string }) => ({ nhan: x.nhan, href: hrefSong(x.url, song) });
   const coHref = <T extends { href: string | null }>(x: T): x is T & { href: string } => x.href !== null;
   return muc
@@ -57,6 +75,7 @@ export function locMenu(muc: (MucMenu & { conDung: { nhan: string; url: string; 
       nhan: m.nhan,
       href: hrefSong(m.url, song),
       con: m.conDung.map((c) => ({ ...lk(c), con: c.con.map(lk).filter(coHref) })).filter(coHref),
+      ...(m.conMenuDung ? { conMenu: m.conMenuDung.map((c) => ({ ...lk(c), con: c.con.map(lk).filter(coHref) })).filter(coHref) } : {}),
     }))
     .filter((m) => m.href !== null || m.con.length > 0);
 }
@@ -73,9 +92,12 @@ export async function docDieuHuong(): Promise<DieuHuongHienThi> {
     const chan = g.chanTrang?.length ? g.chanTrang : CHAN_TRANG_MAC_DINH;
     const cay = await docCayNhom(payload);
     const co = await nhomCoHang(payload, cay);
-    const day = muc.map((m) => ({ ...m, conDung: conTuDong(m, cay, co) }));
+    const day = muc.map((m) => ({ ...m, conDung: conTuDong(m, cay, co), ...(m.tuDong === "san-pham" ? { conMenuDung: nhomMenuSanPham(cay, co) } : {}) }));
     const dayChan = mucChan.map((m) => ({ ...m, tuDong: null, conDung: conTuDong({ ...m, tuDong: null }, cay, co) }));
-    const tatCa = [...[...day, ...dayChan].flatMap((m) => [m.url, ...m.conDung.flatMap((c) => [c.url, ...c.con.map((x) => x.url)])]), ...chan.map((c) => c.url)];
+    const tatCa = [
+      ...[...day, ...dayChan].flatMap((m) => [m.url, ...[...m.conDung, ...("conMenuDung" in m ? (m.conMenuDung ?? []) : [])].flatMap((c) => [c.url, ...c.con.map((x) => x.url)])]),
+      ...chan.map((c) => c.url),
+    ];
     const song = await dichDangSong(payload, tatCa);
     return {
       muc: locMenu(day, song),

@@ -1,8 +1,7 @@
 import Link from "next/link";
 
-import { ANH_NHOM } from "@/lib/anhNhom";
 import { chuCau } from "@/lib/chuCau";
-import type { MucCon, MucHienThi } from "@/lib/dieuHuong";
+import type { LkHienThi, MucCon, MucHienThi } from "@/lib/dieuHuong";
 import { ANH_DOI_NGU, MO_TA_MUC } from "@/lib/noi-dung-ve-skv";
 
 import { MenuDong } from "./MenuDong";
@@ -43,13 +42,6 @@ const LOGO: Record<string, string> = {
   filmbase: "filmbase",
 };
 const slugCua = (href: string) => href.replace(/^\/|\/$/g, "");
-/**
- * Ảnh nhỏ cho menu (rà 28/11, phiếu 07): logo và ảnh nhóm bản gốc 1000–2600 px (~700 KB mỗi lần mở bảng Sản phẩm) cho ô
- * 60–76 px → bản webp ≤ 280×64 (logo) và ≤ 240×180 (ảnh nhóm) trong public/images/menu/, tổng ~110 KB. Tạo lại bằng
- * scripts/anh-menu.mjs khi đổi ảnh gốc.
- */
-const ANH_MENU = new Set(["man-hinh-led", "bo-xu-ly-hinh-anh-va-dieu-khien", "phu-kien-man-led", "den-san-khau", "thiet-bi-hieu-ung-san-khau", "thiet-bi-phu-tro"]);
-
 /** Giải pháp nhóm theo bối cảnh sử dụng (theo tên mục). Mục không khớp vào "Ứng dụng khác". */
 const BOI_CANH: { ten: string; khop: RegExp }[] = [
   { ten: "Hội nghị, giáo dục", khop: /hội trường|phòng họp|trường học|hội nghị|giáo dục/i },
@@ -100,10 +92,9 @@ function LuoiLogo({ ds, cls }: { ds: MucCon[]; cls: string }) {
 }
 
 /**
- * Cột "Thương hiệu" ở mép trái bảng Sản phẩm (người dùng 25/11, theo kiểu menu Nam Long AV): lưới logo hãng hai cột.
- * Mạnh 30/11: bỏ liên kết "Tất cả thương hiệu →" cuối cột; chính tiêu đề "Thương hiệu" là liên kết tới trang tổng /thuong-hieu/
- * (vùng bấm cao 44px, hover/focus đổi màu + gạch chân, mũi tên nhỏ để điện thoại cũng thấy là bấm được). Mục Thương hiệu vẫn
- * nằm trong global Điều hướng (breadcrumb trang hãng, trang tổng mục dựa vào nó) — chỉ không còn là mục riêng trên thanh menu.
+ * Cột "Thương hiệu" ở mép trái bảng Sản phẩm (người dùng 25/11, theo kiểu menu Nam Long AV), thu hẹp 30/11: tiêu đề "Thương
+ * hiệu" là liên kết tới trang tổng /thuong-hieu/ (bỏ dòng "Tất cả thương hiệu →"), lưới logo nhỏ hơn để danh mục sản phẩm
+ * nổi hơn. Mục Thương hiệu vẫn nằm trong global Điều hướng (breadcrumb trang hãng, trang tổng mục dựa vào nó).
  */
 function CotHang({ hang }: { hang: MucHienThi }) {
   return (
@@ -111,56 +102,72 @@ function CotHang({ hang }: { hang: MucHienThi }) {
       {hang.href ? (
         <a href={hang.href} className={s.tieuDeHang}>
           {hang.nhan}
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3 8h9.5M8.5 4 12.5 8l-4 4" />
+          <svg className={s.muiPhai} viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M4.5 2.5 8 6l-3.5 3.5" />
           </svg>
         </a>
       ) : (
-        <p className={s.tieuDeNhom}>{hang.nhan}</p>
+        <p className={s.tieuDeHang}>{hang.nhan}</p>
       )}
       <LuoiLogo ds={hang.con} cls={s.luoiHangCot} />
     </div>
   );
 }
 
+function DsCap3({ ds }: { ds: LkHienThi[] }) {
+  return (
+    <ul className={s.dsCap3}>
+      {ds.map((x) => (
+        <li key={x.href}>
+          <a href={x.href} className={s.lkCap3}>
+            {chuCau(x.nhan)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Nội dung bảng xổ (dùng chung máy tính và ngăn kéo điện thoại; `diDong` bỏ ảnh nhỏ, bố cục đổi bằng CSS). */
 function NoiDung({ m, diDong = false, hang }: { m: MucHienThi; diDong?: boolean; hang?: MucHienThi }) {
   const kieu = kieuCua(m);
-  if (kieu === "san-pham")
+  if (kieu === "san-pham") {
+    // 30/11: bỏ ảnh nhỏ cạnh tên nhóm (dễ hiểu nhầm nội dung); tên nhóm chữ đậm + danh sách gọn, các nhóm chảy theo cột từ
+    // trên xuống (CSS columns), số cột theo bề rộng. Điện thoại: mỗi nhóm đóng/mở riêng, tên nhóm vẫn tới trang nhóm.
+    const nhom = m.conMenu ?? m.con;
     return (
       <div className={hang ? s.spVaHang : undefined}>
         {hang ? <CotHang hang={hang} /> : null}
         <ul className={s.luoiSp}>
-          {m.con.map((c) => {
-            const a = ANH_NHOM[slugCua(c.href)];
-            return (
+          {nhom.map((c) =>
+            diDong && c.con.length ? (
+              <li key={c.href} className={`${s.nhomSp} ${s.nhomSpDong}`}>
+                <a href={c.href} className={s.dauNhomSp}>
+                  {c.nhan}
+                </a>
+                <details className={s.nhomCon}>
+                  <summary className={s.muiNhom}>
+                    <span className="sr-only">Mở danh sách {c.nhan}</span>
+                    <svg className={s.mui} viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
+                  </summary>
+                  <DsCap3 ds={c.con} />
+                </details>
+              </li>
+            ) : (
               <li key={c.href} className={s.nhomSp}>
                 <a href={c.href} className={s.dauNhomSp}>
-                  {!diDong ? (
-                    <span className={`${s.thuNho} ${a?.kieu === "vat" ? s.thuNhoVat : ""}`} aria-hidden="true">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/ */}
-                      {a ? <img src={ANH_MENU.has(slugCua(c.href)) ? `/images/menu/nhom/${slugCua(c.href)}.webp` : a.src} alt="" width={a.w} height={a.h} loading="lazy" decoding="async" style={a.viTri ? { objectPosition: a.viTri } : undefined} /> : null}
-                    </span>
-                  ) : null}
-                  <span>{c.nhan}</span>
+                  {c.nhan}
                 </a>
-                {c.con.length ? (
-                  <ul className={s.dsCap3}>
-                    {c.con.map((x) => (
-                      <li key={x.href}>
-                        <a href={x.href} className={s.lkCap3}>
-                          {chuCau(x.nhan)}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                {c.con.length ? <DsCap3 ds={c.con} /> : null}
               </li>
-            );
-          })}
+            ),
+          )}
         </ul>
       </div>
     );
+  }
 
   if (kieu === "thuong-hieu") return <LuoiLogo ds={m.con} cls={s.luoiHang} />;
 
@@ -233,7 +240,7 @@ const BANG: Record<Kieu, string> = { "san-pham": s.bangSp, "thuong-hieu": s.bang
 /**
  * Menu chính trang con (T099, T104 — FR-017, FR-018), thiết kế lại 23/11 đồng bộ trang danh mục /san-pham/.
  * Không cần JavaScript: bảng xổ và ngăn kéo điện thoại là `<details>`. Máy tính (≥ 1100 px) mỗi mục có bố cục theo nội
- * dung: Sản phẩm rộng bằng khung nội dung (cột logo hãng bên trái + 6 nhóm, ảnh nhỏ như trang danh mục), Giải pháp chia theo
+ * dung: Sản phẩm rộng bằng khung nội dung (cột logo hãng hẹp bên trái + các nhóm chữ chảy theo cột, 30/11), Giải pháp chia theo
  * bối cảnh dùng, mục còn lại danh sách gọn. Điện thoại: ngăn kéo, mỗi mục có con là một nhóm mở rộng.
  * Mục có trang riêng (23/11): bấm tên là tới trang tổng của mục; mũi tên bên cạnh (hoặc rê chuột) mở bảng xổ, nên bảng
  * không còn nút "Xem tất cả".
