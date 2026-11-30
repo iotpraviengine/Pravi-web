@@ -60,6 +60,9 @@ export const urlThuocHang = (u: string | null | undefined, tenMienHang: string[]
   }
 };
 
+/** Tên miền web SKV hiện tại — thông số chép từ trang sản phẩm ở đây được công khai (lọc `nguonUrl` để rà lại sau). */
+export const NGUON_WEB_SKV = "skv.lighting";
+
 const idNguonTaiLieu = (h: HangThongSo) => (typeof h.nguonTaiLieu === "object" && h.nguonTaiLieu ? h.nguonTaiLieu.id : h.nguonTaiLieu);
 
 /**
@@ -90,6 +93,8 @@ export function kiemNguon(h: HangThongSo, hangSanPham: string | number | null, t
     }
     if (u.protocol !== "https:") return `"${h.ten}": đường dẫn nguồn phải là https.`;
     const host = u.hostname.toLowerCase();
+    // 30/11 (Mạnh): "thông số thì cứ lấy thông số của skv sang là được rồi" — trang sản phẩm trên web SKV cũng là nguồn hợp lệ.
+    if (host === NGUON_WEB_SKV) return null;
     const hopLe = tenMienHang.some((t) => host === t.toLowerCase() || host.endsWith(`.${t.toLowerCase()}`));
     return hopLe ? null : `"${h.ten}": nguồn ${host} không phải tên miền chính thức của hãng.`;
   }

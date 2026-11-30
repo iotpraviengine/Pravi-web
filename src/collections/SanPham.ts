@@ -129,7 +129,7 @@ export const SanPham: CollectionConfig = {
       labels: { singular: "Dòng thông số", plural: "Dòng thông số" },
       label: "Bảng thông số",
       type: "array",
-      admin: { description: "Chỉ hàng ĐÃ ĐỐI CHIẾU (có nguồn tài liệu hãng) mới hiện cho khách." },
+      admin: { description: "Chỉ hàng ĐÃ ĐỐI CHIẾU (có nguồn: tài liệu hãng, trang hãng hoặc trang sản phẩm skv.lighting) mới hiện cho khách." },
       access: { read: docKhiCoTaiLieu },
       hooks: { afterRead: [chiThongSoHopLe] },
       fields: [
@@ -138,7 +138,7 @@ export const SanPham: CollectionConfig = {
         { name: "giaTri", label: "Giá trị", type: "text", required: true },
         { name: "donVi", label: "Đơn vị", type: "text" },
         { name: "nguonTaiLieu", label: "Nguồn: tài liệu hãng", type: "relationship", relationTo: "tai-lieu" },
-        { name: "nguonUrl", label: "Nguồn: đường dẫn trên trang hãng", type: "text" },
+        { name: "nguonUrl", label: "Nguồn: đường dẫn trên trang hãng hoặc trang sản phẩm skv.lighting", type: "text" },
         {
           name: "trangThai",
           label: "Trạng thái",
@@ -147,7 +147,7 @@ export const SanPham: CollectionConfig = {
           defaultValue: "chua-doi-chieu",
           options: [
             { label: "Chưa đối chiếu (ẩn với khách)", value: "chua-doi-chieu" },
-            { label: "Đã đối chiếu tài liệu hãng", value: "da-doi-chieu" },
+            { label: "Đã đối chiếu (tài liệu hãng hoặc trang web SKV)", value: "da-doi-chieu" },
           ],
         },
       ],

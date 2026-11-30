@@ -48,6 +48,8 @@ import * as migration_20261128_160000_man_led_trong_suot from './20261128_160000
 import * as migration_20261129_090000_chuan_ten from './20261129_090000_chuan_ten';
 import * as migration_20261129_091000_bay_filmbase from './20261129_091000_bay_filmbase';
 import * as migration_20261129_120000_trang_gom_p3 from './20261129_120000_trang_gom_p3';
+import * as migration_20261130_090000_thong_so_web_skv from './20261130_090000_thong_so_web_skv';
+import * as migration_20261130_100000_bo_kystar from './20261130_100000_bo_kystar';
 
 export const migrations = [
   {
@@ -299,5 +301,15 @@ export const migrations = [
     up: migration_20261129_120000_trang_gom_p3.up,
     down: migration_20261129_120000_trang_gom_p3.down,
     name: '20261129_120000_trang_gom_p3',
+  },
+  {
+    up: migration_20261130_090000_thong_so_web_skv.up,
+    down: migration_20261130_090000_thong_so_web_skv.down,
+    name: '20261130_090000_thong_so_web_skv',
+  },
+  {
+    up: migration_20261130_100000_bo_kystar.up,
+    down: migration_20261130_100000_bo_kystar.down,
+    name: '20261130_100000_bo_kystar',
   },
 ];

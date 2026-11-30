@@ -37,7 +37,10 @@ describe("kiemNguon", () => {
   });
   it("đường dẫn phải thuộc tên miền hãng", () => {
     expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "https://www.novastar.tech/x.pdf" }), 7, null, ["novastar.tech"])).toBeNull();
-    expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "https://skv.lighting/x" }), 7, null, ["novastar.tech"])).toMatch(/tên miền/);
+    // 30/11 (Mạnh): trang sản phẩm skv.lighting là nguồn hợp lệ; tên miền con hay tên giả thì không.
+    expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "https://skv.lighting/x" }), 7, null, ["novastar.tech"])).toBeNull();
+    expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "https://skv.lighting.evil.com/x" }), 7, null, ["novastar.tech"])).toMatch(/tên miền/);
+    expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "http://skv.lighting/x" }), 7, null, ["novastar.tech"])).toMatch(/https/);
     expect(kiemNguon(h("A", "1", "da-doi-chieu", { nguonUrl: "http://www.novastar.tech/x.pdf" }), 7, null, ["novastar.tech"])).toMatch(/https/);
   });
   it("thiếu nguồn bị chặn; chưa đối chiếu thì không kiểm", () => {
