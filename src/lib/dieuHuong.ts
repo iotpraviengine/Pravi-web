@@ -51,19 +51,17 @@ function conTuDong(m: MucMenu, cay: CayNhom, co: Set<number>): { nhan: string; u
 }
 
 /**
- * Bảng xổ Sản phẩm ở đầu trang (Mạnh 30/11: "chưa thấy lối vào Màn hình LED rõ ràng"): như `con` của Sản phẩm nhưng có
- * thêm nhóm ẩn Màn hình LED (trang nhóm /man-hinh-led/ vẫn sống) làm lối vào — kho /san-pham/ và chân trang vẫn không có
- * (quyết định 28/11). Bỏ "Màn hình LED trong suốt" chung chung vì màn trong suốt đã có ở nhóm phụ kiện ("Màn LED trong suốt
- * & poster", MUXWAVE/FilmBase). Nhãn "Linh kiện màn LED" hiện là "Phụ kiện màn LED" (chỉ nhãn menu; slug, phân loại giữ).
+ * Bảng xổ Sản phẩm ở đầu trang: cùng các nhóm như `con` của Sản phẩm (KHÔNG có Màn hình LED — Mạnh chốt 28/11, nhắc lại
+ * 30/11: "bảo bỏ màn hình led đi rồi mà"), chỉ khác nhãn: "Linh kiện màn LED" hiện là "Phụ kiện màn LED" (chỉ nhãn menu;
+ * slug, phân loại giữ nguyên).
  */
-const BO_KHOI_MENU = new Set(["man-hinh-led-trong-suot"]);
 const NHAN_MENU: Record<string, string> = { "phu-kien-man-led": "Phụ kiện màn LED" };
 function nhomMenuSanPham(cay: CayNhom, co: Set<number>): { nhan: string; url: string; con: { nhan: string; url: string }[] }[] {
   const lk = (n: NutNhom) => ({ nhan: NHAN_MENU[n.slug] ?? n.ten, url: duongDanChuan(n.slug) });
   return cay
     .con(null)
-    .filter((n) => co.has(n.id) && n.loaiNhom === "loai-thiet-bi")
-    .map((n) => ({ ...lk(n), con: cay.con(n.id).filter((c) => c.loaiNhom === "loai-thiet-bi" && co.has(c.id) && !BO_KHOI_MENU.has(c.slug)).map(lk) }));
+    .filter((n) => co.has(n.id) && n.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(n.slug))
+    .map((n) => ({ ...lk(n), con: cay.con(n.id).filter((c) => c.loaiNhom === "loai-thiet-bi" && co.has(c.id)).map(lk) }));
 }
 
 type ConDung = { nhan: string; url: string; con: { nhan: string; url: string }[] }[];
