@@ -1,5 +1,5 @@
 /* Lưới tiêu biểu trang hãng (rà 30/11, lượt cuối): ≥ 1000 px 4 cột, dưới đó 2 cột. Ô không kéo cao theo ô bên cạnh (không
-   chừa chỗ cho dòng thông số chưa có). Khung ảnh 3:2 (ảnh danh sách 1200×800) — thiết bị dạng ngang bớt khoảng trắng. */
+   chừa chỗ cho dòng thông số chưa có). Khung ảnh theo tỷ lệ ảnh danh sách (ảnh cam SKV vuông). */
 .luoi {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -13,8 +13,9 @@
 .luoi > div > a {
   flex: 1;
 }
+/* Ảnh danh sách = ảnh cam SKV vuông 800×800 (Mạnh 30/11: một form ảnh) — khung 1:1, hiện trọn ảnh. */
 .luoi [class*="theAnh"] {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1 / 1;
 }
 @media (min-width: 1000px) {
   .luoi {
