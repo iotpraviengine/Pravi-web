@@ -1,7 +1,7 @@
 import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
 
 /**
- * 30/11 — ĐỀ XUẤT sản phẩm tiêu biểu cho 10 hãng (chờ Mạnh duyệt, cùng tiêu chí mẫu NovaStar đã duyệt): đủ các dòng chính của
+ * 30/11 — sản phẩm tiêu biểu cho 10 hãng, Mạnh duyệt danh sách này ("Duyệt danh sách"), cùng tiêu chí mẫu NovaStar: đủ các dòng chính của
  * hãng, model đời mới, đã có ảnh danh sách (ảnh cam SKV). Không gọi là "bán chạy". Hãng ≤ 8 sản phẩm thì lấy hết.
  * Thứ tự = thứ tự hiện trên trang (4 ô đầu hiện trên điện thoại). Chỉ ghi khi trường còn trống (đã chọn tay trong CMS thì giữ).
  */
