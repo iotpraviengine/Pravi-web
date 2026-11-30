@@ -57,6 +57,7 @@ import * as migration_20261130_141000_gioi_thieu_novastar from './20261130_14100
 import * as migration_20261130_150000_anh_danh_sach_novastar from './20261130_150000_anh_danh_sach_novastar';
 import * as migration_20261130_160000_san_pham_tieu_bieu from './20261130_160000_san_pham_tieu_bieu';
 import * as migration_20261130_170000_mo_ta_ngan_novastar from './20261130_170000_mo_ta_ngan_novastar';
+import * as migration_20261130_180000_tieu_bieu_novastar from './20261130_180000_tieu_bieu_novastar';
 
 export const migrations = [
   {
@@ -353,5 +354,10 @@ export const migrations = [
     up: migration_20261130_170000_mo_ta_ngan_novastar.up,
     down: migration_20261130_170000_mo_ta_ngan_novastar.down,
     name: '20261130_170000_mo_ta_ngan_novastar',
+  },
+  {
+    up: migration_20261130_180000_tieu_bieu_novastar.up,
+    down: migration_20261130_180000_tieu_bieu_novastar.down,
+    name: '20261130_180000_tieu_bieu_novastar',
   },
 ];
