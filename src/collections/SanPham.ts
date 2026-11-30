@@ -161,6 +161,21 @@ export const SanPham: CollectionConfig = {
         },
       ],
     },
+    // Kế hoạch tuần 30/11–04/12 (quyết định 28/11: thông số theo phần mềm báo giá): các dòng "Nhãn: giá trị" để đội kinh
+    // doanh chép thẳng vào ô Thông số của phần mềm báo giá SKV. Lấy từ khối thông số tiếng Việt của gói FDE bằng
+    // scripts/thong-so-bao-gia.py (bỏ phần phụ thuộc kích thước màn); sửa tay trong CMS được. Trống thì trang không hiện nút chép.
+    {
+      name: "baoGia",
+      label: "Thông số cho báo giá",
+      type: "group",
+      admin: { description: "Mỗi ý một dòng, dạng \"Nhãn: giá trị\" — đúng ô Thông số của phần mềm báo giá. Trống thì trang không hiện nút chép." },
+      fields: [
+        { name: "maBaoGia", label: "Mã trong phần mềm báo giá", type: "text", admin: { description: "Ví dụ BTQ025, BYH012V1, H2." } },
+        { name: "ngan", label: "Bản ngắn (nút \"Chép cho báo giá\", 6–8 dòng)", type: "textarea", admin: { rows: 8 } },
+        { name: "dayDu", label: "Bản đầy đủ (nút \"Chép đầy đủ\")", type: "textarea", admin: { rows: 14 } },
+        { name: "nguon", label: "Nguồn", type: "text", admin: { description: "Khối thông số nào của phần mềm báo giá, ngày báo giá gốc." } },
+      ],
+    },
     // Mẫu trang chi tiết 26/11 (bản H2 đã duyệt): mục "Đặc điểm nổi bật" — vài ô ngắn tóm từ tài liệu hãng. Không có trường
     // nào khác giữ nội dung này, nên trống thì trang ẩn mục. Mỗi ô bắt buộc có nguồn; trang chỉ hiện ô có nguồn còn hợp lệ
     // (cùng quy tắc với bảng thông số: tài liệu của đúng hãng, loại datasheet/catalog/hướng dẫn, truy nguyên được).

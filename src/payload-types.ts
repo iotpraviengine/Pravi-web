@@ -213,6 +213,21 @@ export interface SanPham {
       }[]
     | null;
   /**
+   * Mỗi ý một dòng, dạng "Nhãn: giá trị" — đúng ô Thông số của phần mềm báo giá. Trống thì trang không hiện nút chép.
+   */
+  baoGia?: {
+    /**
+     * Ví dụ BTQ025, BYH012V1, H2.
+     */
+    maBaoGia?: string | null;
+    ngan?: string | null;
+    dayDu?: string | null;
+    /**
+     * Khối thông số nào của phần mềm báo giá, ngày báo giá gốc.
+     */
+    nguon?: string | null;
+  };
+  /**
    * Tối đa 6 ô ngắn, chỉ tóm điều có trong tài liệu hãng; chọn tài liệu nguồn cho từng ô. Trống thì trang ẩn mục.
    */
   diemNoiBat?:
@@ -1223,6 +1238,14 @@ export interface SanPhamSelect<T extends boolean = true> {
         nguonUrl?: T;
         trangThai?: T;
         id?: T;
+      };
+  baoGia?:
+    | T
+    | {
+        maBaoGia?: T;
+        ngan?: T;
+        dayDu?: T;
+        nguon?: T;
       };
   diemNoiBat?:
     | T

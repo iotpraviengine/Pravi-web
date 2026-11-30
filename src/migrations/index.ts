@@ -64,6 +64,8 @@ import * as migration_20261130_211000_anh_gioi_thieu_novastar from './20261130_2
 import * as migration_20261130_220000_anh_cam_10_hang from './20261130_220000_anh_cam_10_hang';
 import * as migration_20261130_220100_tieu_bieu_10_hang from './20261130_220100_tieu_bieu_10_hang';
 import * as migration_20261130_220200_trang_hang_10_hang from './20261130_220200_trang_hang_10_hang';
+import * as migration_20261130_230000_bao_gia_san_pham from './20261130_230000_bao_gia_san_pham';
+import * as migration_20261130_230100_thong_so_bao_gia_3_mau from './20261130_230100_thong_so_bao_gia_3_mau';
 
 export const migrations = [
   {
@@ -395,5 +397,15 @@ export const migrations = [
     up: migration_20261130_220200_trang_hang_10_hang.up,
     down: migration_20261130_220200_trang_hang_10_hang.down,
     name: '20261130_220200_trang_hang_10_hang',
+  },
+  {
+    up: migration_20261130_230000_bao_gia_san_pham.up,
+    down: migration_20261130_230000_bao_gia_san_pham.down,
+    name: '20261130_230000_bao_gia_san_pham',
+  },
+  {
+    up: migration_20261130_230100_thong_so_bao_gia_3_mau.up,
+    down: migration_20261130_230100_thong_so_bao_gia_3_mau.down,
+    name: '20261130_230100_thong_so_bao_gia_3_mau',
   },
 ];

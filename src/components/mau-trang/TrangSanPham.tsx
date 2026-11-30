@@ -23,6 +23,7 @@ import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
+import { NutChepBaoGia } from "./NutChepBaoGia";
 import { ThuVienAnh, type AnhTv } from "./ThuVienAnh";
 import { VideoSp } from "./VideoSp";
 import { CuonSp } from "./CuonSp";
@@ -81,6 +82,7 @@ type DocSp = {
   catalog?: Ref[];
   lienQuan?: Ref[];
   dungKem?: Ref[];
+  baoGia?: { maBaoGia?: string | null; ngan?: string | null; dayDu?: string | null } | null;
   seo?: { moTa?: string | null } | null;
 };
 
@@ -320,7 +322,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const coAnhThe = (x: { anh?: unknown }) => Array.isArray(x.anh) && x.anh.some((a) => a && typeof a === "object" && (a as { url?: string }).url);
   // Tối đa 6 thẻ (điện thoại: một hàng vuốt ngang); máy tính vẫn hiện 4 thẻ đầu (CSS ẩn thẻ 5–6).
   // Máy tính giữ đúng 4 thẻ như trước; thẻ thêm (tới 6) chỉ hiện ở hàng vuốt trên màn hẹp (lớp chiHep).
-  const dkCo = (dungKemR?.docs ?? []).filter(coAnhThe);
+  // 30/11: giữ đúng thứ tự "Dùng kèm với" trong CMS (danh sách theo thuật toán báo giá xen kẽ card → nguồn → bộ xử lý để 4 thẻ
+  // máy tính có đủ loại); truy vấn trả theo thứ tự mặc định nên xếp lại theo id.
+  const dkTheoId = new Map((dungKemR?.docs ?? []).map((x) => [String(x.id), x]));
+  const dkCo = idDungKem.map((i) => dkTheoId.get(String(i))).filter((x): x is NonNullable<typeof x> => Boolean(x)).filter(coAnhThe);
   const dungKem = dkCo.slice(0, 6);
   const soDkMay = Math.min(4, dkCo.length);
   // Liên quan theo nhóm (không chọn tay): trước đây lấy 4 rồi lọc ảnh — máy tính giữ đúng các thẻ đó, thẻ thêm xếp sau.
@@ -684,6 +689,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                   Thông số do SKV Lighting tổng hợp, chưa đối chiếu tài liệu hãng. Cần số chính xác cho dự án, hãy <a href={lh.zaloUrl}>nhắn Zalo cho SKV</a>.
                 </p>
               ) : null}
+              {/* 30/11: chép thông số sang phần mềm báo giá (trường "Thông số cho báo giá"); trống thì không hiện. */}
+              {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} ma={sp.baoGia.maBaoGia} /> : null}
             </div>
             {bangHien.length > 12 ? (
               <div className={sp2.timTs}>
