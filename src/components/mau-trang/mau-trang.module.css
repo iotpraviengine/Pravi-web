@@ -238,6 +238,10 @@
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
+/* Từ không ngắt giữa chừng (tên model ở trang hãng, vd CVT10-S): xuống dòng chỉ giữa các từ. */
+.tuLien {
+  white-space: nowrap;
+}
 .theHang {
   margin-top: 4px;
   font-size: var(--step-small);
@@ -2296,4 +2300,131 @@ main > .nhomKhac {
 /* Tiêu đề trong trang sản phẩm (tên phụ kiện, câu hỏi FAQ, mục Tổng quan): chia dòng cân, không để một chữ lẻ. */
 .spTrang :is(h2, h3) {
   text-wrap: balance;
+}
+
+/* ===== Trang hãng (rà 30/11): tài liệu dạng hàng gọn, bài viết ảnh nhỏ bên trái ===== */
+.dsTaiLieuGon {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsTaiLieuGon a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "ten tai" "mo tai";
+  align-items: center;
+  column-gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  color: var(--text);
+  text-decoration: none;
+}
+.dsTaiLieuGon .tenTaiLieu {
+  grid-area: ten;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dsTaiLieuGon .moTaTaiLieu {
+  grid-area: mo;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.taiVe {
+  grid-area: tai;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dsTaiLieuGon a:hover .tenTaiLieu {
+  color: var(--accent);
+}
+.dsTaiLieuGon a:hover .taiVe {
+  stroke: var(--accent);
+}
+.dsTaiLieuGon a:focus-visible,
+.dsBaiGon a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dsBaiGon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsBaiGon a {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  color: var(--text);
+  text-decoration: none;
+}
+.anhBaiGon {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+.anhBaiGon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chuBaiGon {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.tenBaiGon {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dsBaiGon a:hover .tenBaiGon {
+  color: var(--accent);
+}
+.ngayBaiGon {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 899px) {
+  .dsBaiGon {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .dsTaiLieuGon {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .dsTaiLieuGon a {
+    min-height: 52px;
+    padding: 8px 12px;
+  }
+  .dsBaiGon a {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .khoiGon {
+    margin-top: 40px;
+  }
 }

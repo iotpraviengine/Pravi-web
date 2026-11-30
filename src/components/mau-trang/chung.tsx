@@ -59,7 +59,17 @@ export function TheSanPham({ sp, anhChon, som, phu }: { sp: TheSp; anhChon?: { u
         ) : null}
       </span>
       <span className={s.theThan}>
-        <h3>{sp.ten}</h3>
+        {/* Trang hãng (rà 30/11): mỗi từ của tên là một khối không ngắt — mã model (CVT10-S, ET16S-G) không bị tách ở dấu gạch. */}
+        <h3>
+          {phu !== undefined
+            ? sp.ten.split(/\s+/).map((tu, i) => (
+                <span key={i} className={s.tuLien}>
+                  {i ? " " : ""}
+                  {tu}
+                </span>
+              ))
+            : sp.ten}
+        </h3>
         {phu !== undefined ? (phu ? <p className={s.theHang}>{phu}</p> : null) : hang && hang.slug !== "chua-ro-hang" ? <p className={s.theHang}>{hang.ten}</p> : null}
       </span>
     </a>

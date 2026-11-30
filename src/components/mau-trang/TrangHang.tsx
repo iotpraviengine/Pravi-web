@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BoLocHang } from "@/components/BoLocHang";
-import { GiayPhongTo } from "@/components/GiayPhongTo";
+import { GiayPhongTo, NutXemGiay } from "@/components/GiayPhongTo";
 import { JsonLd } from "@/components/JsonLd";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { chonAnhThietBi } from "@/lib/anhThietBi";
@@ -56,9 +56,18 @@ function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
   const moiCong = (x: HangThongSoGon) => /mỗi cổng|per port/i.test(x.ten!);
   const tai = ds.find((x) => laTai(x) && /thiết bị/i.test(x.ten!)) ?? ds.find((x) => laTai(x) && !moiCong(x));
   if (!tai) return null;
+  // Thống nhất cách viết (rà 30/11): số điểm ảnh từ 1 triệu trở lên viết "x,y triệu pixel" (tối đa 2 chữ số lẻ, cắt bớt không
+  // làm tròn lên); dưới 1 triệu giữ số đầy đủ có dấu chấm nghìn.
   const gt = tai.giaTri!.trim();
-  const so = /^\d+$/.test(gt) ? dinhDangSo(Number(gt)) : gt;
-  const v = `Tải ${so}${tai.donVi?.trim() ? ` ${tai.donVi.trim()}` : ""}${/mỗi card/i.test(tai.ten!) ? " mỗi card" : ""}`;
+  const dv = tai.donVi?.trim() ?? "";
+  let so = gt;
+  let donVi = dv;
+  if (/^\d+$/.test(gt) && /^pixel$/i.test(dv)) {
+    const n = Number(gt);
+    so = n >= 1_000_000 ? `${(Math.floor(n / 10_000) / 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} triệu` : dinhDangSo(n);
+    donVi = "pixel";
+  }
+  const v = `Tải tối đa ${so}${donVi ? ` ${donVi}` : ""}${/mỗi card/i.test(tai.ten!) ? " mỗi card" : ""}`;
   return v.length > 44 ? `${v.slice(0, 43).trimEnd()}…` : v;
 }
 
@@ -191,8 +200,25 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
                       <path d="M5 12.5 10 17 19 7" />
                     </svg>
                     <span>
-                      {quanHe}
-                      {coGiay && hs?.hieuLucDen ? <span className={h.hieuLuc}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
+                      {/* Phần trong ngoặc (nguyên văn tiếng Anh trên giấy) ẩn trên điện thoại cho dòng ngắn; vẫn có trong hộp xem giấy. */}
+                      {(() => {
+                        const m = /^(.*?)\s*(\(.*\))$/.exec(quanHe);
+                        return m ? (
+                          <>
+                            {m[1]}
+                            <span className={h.anDiDong}> {m[2]}</span>
+                          </>
+                        ) : (
+                          quanHe
+                        );
+                      })()}
+                      {coGiay && hs?.hieuLucDen ? <span className={`${h.hieuLuc} ${h.anDiDong}`}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
+                      {giayKt?.url ? (
+                        <>
+                          {" · "}
+                          <NutXemGiay id="giay-chung-nhan" />
+                        </>
+                      ) : null}
                     </span>
                   </span>
                 ) : null}
@@ -202,6 +228,7 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
           {giayKt?.url ? (
             <figure className={h.giay}>
               <GiayPhongTo
+                id="giay-chung-nhan"
                 src={giayKt.url}
                 w={giayKt.width}
                 h={giayKt.height}

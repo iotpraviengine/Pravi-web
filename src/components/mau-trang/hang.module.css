@@ -374,3 +374,50 @@
     max-width: 180px;
   }
 }
+
+/* ===== Điện thoại (rà 30/11): vào là thấy sản phẩm ===== */
+@media (max-width: 640px) {
+  .anDiDong {
+    display: none;
+  }
+  .dauHang.coGiay {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .dauHang .dau {
+    gap: 8px;
+    padding: 0;
+  }
+  .dauHang .logo {
+    height: 32px;
+  }
+  .dauHang .logo img {
+    max-height: 28px;
+  }
+  .dauHang .moTa {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 4px;
+    font-size: 0.9375rem;
+  }
+  .dauHang .soLieu {
+    margin-top: 6px;
+  }
+  .nhanh {
+    margin-top: 4px;
+  }
+  .nhanh ul {
+    gap: 0 20px;
+  }
+  .khoiSpHang {
+    margin-top: 0;
+  }
+  .khoiSpHang .tieuDeVua {
+    font-size: 1.25rem;
+  }
+  .trangThai {
+    margin: 8px 0 12px;
+  }
+}

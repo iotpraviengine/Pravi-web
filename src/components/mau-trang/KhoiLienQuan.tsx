@@ -1,10 +1,11 @@
 import type { Payload, Where } from "payload";
 
+import { AnhWp } from "@/components/AnhWp";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { logoHang } from "@/lib/logoHang";
 
-import { idCua, layBaiCongKhai, layPayload, TheBaiViet } from "./chung";
+import { idCua, layBaiCongKhai, layPayload, ngayVN, TheBaiViet } from "./chung";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
 import s from "./mau-trang.module.css";
 import { laHangMucThuongHieu } from "@/lib/hangChinhThuc";
@@ -107,18 +108,41 @@ export async function KhoiBaiLienQuan({ spIds, tieuDe, id, gioiHan = 3, xemThem,
           {tieuDe}
         </h2>
         {xemThem && r.tong > r.docs.length ? (
+          // Đích là trang tìm bài theo tên hãng — số bài ở đó có thể khác số bài gắn sản phẩm, nên không ghi số (rà 30/11).
           <a className={s.xemTatCa} href={xemThem}>
-            Xem tất cả {dinhDangSo(r.tong)} bài <span aria-hidden="true">→</span>
+            Xem thêm bài viết <span aria-hidden="true">→</span>
           </a>
         ) : r.tong > r.docs.length ? (
           <span className={s.demKhoi}>{dinhDangSo(r.tong)} bài</span>
         ) : null}
       </div>
-      <div className={s.luoiBai}>
-        {r.docs.map((b) => (
-          <TheBaiViet key={b.id} bai={b} cap="h3" />
-        ))}
-      </div>
+      {gon ? (
+        // Trang hãng (rà 30/11): ảnh nhỏ bên trái, tiêu đề + ngày bên phải; không mô tả dài, không nút riêng.
+        <ul className={s.dsBaiGon}>
+          {r.docs.map((b) => {
+            const a = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as { url?: string | null }) : null;
+            return (
+              <li key={b.id}>
+                <a href={duongDanChuan(b.slug)}>
+                  <span className={s.anhBaiGon} aria-hidden="true">
+                    {a?.url ? <AnhWp src={a.url} alt="" sizes="112px" /> : null}
+                  </span>
+                  <span className={s.chuBaiGon}>
+                    <span className={s.tenBaiGon}>{b.tieuDe}</span>
+                    {b.ngayDang ? <span className={s.ngayBaiGon}>{ngayVN(b.ngayDang)}</span> : null}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <div className={s.luoiBai}>
+          {r.docs.map((b) => (
+            <TheBaiViet key={b.id} bai={b} cap="h3" />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -151,12 +175,17 @@ export async function KhoiTaiLieuHang({ hangId, tenHang, gioiHan = 8, gon }: { h
           {r.totalDocs > ds.length ? `Xem tất cả ${dinhDangSo(r.totalDocs)} tài liệu` : "Thư viện tài liệu"} <span aria-hidden="true">→</span>
         </a>
       </div>
-      <ul className={s.luoiTaiLieu}>
+      <ul className={gon ? s.dsTaiLieuGon : s.luoiTaiLieu}>
         {ds.map((t) => (
           <li key={t.id}>
             <a href={(t.file as { url: string }).url}>
               <span className={s.tenTaiLieu}>{t.ten}</span>
               <span className={s.moTaTaiLieu}>{[t.loai ? NHAN_LOAI_TL[t.loai] ?? null : null, t.tenBan, "PDF"].filter(Boolean).join(" · ")}</span>
+              {gon ? (
+                <svg className={s.taiVe} viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+                </svg>
+              ) : null}
             </a>
           </li>
         ))}

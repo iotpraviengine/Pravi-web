@@ -35,14 +35,20 @@ export function BoLocHang({ goc, q, loai, dong, dsLoai, dsDong, tenHang }: { goc
         di();
       }}
     >
-      <label className={k.tim}>
-        <span className="sr-only">Tìm mã sản phẩm {tenHang}</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5" />
-          <path d="m13 13 4 4" />
-        </svg>
-        <input type="search" name="q" defaultValue={q} placeholder="Tìm mã, ví dụ VX1000, H5" autoComplete="off" enterKeyHint="search" maxLength={60} />
-      </label>
+      {/* Ô tìm và nút Tìm cùng một hàng ở mọi cỡ màn hình (gõ mã rồi Enter hoặc bấm Tìm); ô chọn đổi là lọc ngay. */}
+      <div className={k.hangTim}>
+        <label className={k.tim}>
+          <span className="sr-only">Tìm mã sản phẩm {tenHang}</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="m13 13 4 4" />
+          </svg>
+          <input type="search" name="q" defaultValue={q} placeholder="Tìm mã, ví dụ VX1000, H5" autoComplete="off" enterKeyHint="search" maxLength={60} />
+        </label>
+        <button type="submit" className={k.nut}>
+          Tìm
+        </button>
+      </div>
       {dsLoai.length > 1 || loai ? (
         <label className={k.chon}>
           <span className={k.nhan}>Loại thiết bị</span>
@@ -69,9 +75,6 @@ export function BoLocHang({ goc, q, loai, dong, dsLoai, dsDong, tenHang }: { goc
           </select>
         </label>
       ) : null}
-      <button type="submit" className={k.nut}>
-        Tìm
-      </button>
     </form>
   );
 }
