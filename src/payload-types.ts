@@ -189,12 +189,16 @@ export interface SanPham {
   trangThai: 'chua-xac-minh' | 'con-ban' | 'ngung-ban' | 'chua-ban';
   thayThe?: (number | null) | SanPham;
   anh?: (number | Media)[] | null;
+  /**
+   * Ảnh cam SKV theo form thống nhất (ảnh vuông: tên model, ảnh thiết bị, thông số, logo hãng). Chỉ dùng ở lưới sản phẩm; trang chi tiết vẫn theo thứ tự trường Ảnh.
+   */
+  anhDanhSach?: (number | null) | Media;
   moTaNgan?: string | null;
   noiDung?: string | null;
   canDuyetVan?: boolean | null;
   noiDungGoc?: string | null;
   /**
-   * Chỉ hàng ĐÃ ĐỐI CHIẾU (có nguồn tài liệu hãng) mới hiện cho khách.
+   * Chỉ hàng ĐÃ ĐỐI CHIẾU (có nguồn: tài liệu hãng, trang hãng hoặc trang sản phẩm skv.lighting) mới hiện cho khách.
    */
   thongSo?:
     | {
@@ -313,6 +317,22 @@ export interface ThuongHieu {
   vaiTro?: ('nha-phan-phoi-chinh-thuc' | 'dai-ly' | 'doi-tac') | null;
   huyHieu?: string | null;
   gioiThieu?: string | null;
+  /**
+   * Ảnh hãng đăng công khai (sự kiện, nhà máy, đội ngũ, danh hiệu). Mỗi ảnh ghi chú thích ngắn và đường dẫn trang nguồn.
+   */
+  anhGioiThieu?:
+    | {
+        anh: number | Media;
+        chuThich: string;
+        nguonUrl?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Chọn và kéo thả thứ tự. Chỉ chọn sản phẩm của chính hãng này. Không ghi là "bán chạy" khi chưa có số liệu bán hàng.
+   */
+  sanPhamTieuBieu?: (number | SanPham)[] | null;
+  gioiThieuDayDu?: string | null;
   logoNenToi?: (number | null) | Media;
   logoNenSang?: (number | null) | Media;
   trongTam?: boolean | null;
@@ -1187,6 +1207,7 @@ export interface SanPhamSelect<T extends boolean = true> {
   trangThai?: T;
   thayThe?: T;
   anh?: T;
+  anhDanhSach?: T;
   moTaNgan?: T;
   noiDung?: T;
   canDuyetVan?: T;
@@ -1333,6 +1354,16 @@ export interface ThuongHieuSelect<T extends boolean = true> {
   vaiTro?: T;
   huyHieu?: T;
   gioiThieu?: T;
+  anhGioiThieu?:
+    | T
+    | {
+        anh?: T;
+        chuThich?: T;
+        nguonUrl?: T;
+        id?: T;
+      };
+  sanPhamTieuBieu?: T;
+  gioiThieuDayDu?: T;
   logoNenToi?: T;
   logoNenSang?: T;
   trongTam?: T;
