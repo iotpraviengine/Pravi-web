@@ -56,17 +56,27 @@ function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
   const tai = ds.find((x) => laTai(x) && /thiết bị/i.test(x.ten!)) ?? ds.find((x) => laTai(x) && !moiCong(x));
   if (!tai) return null;
   // Số điểm ảnh từ 1 triệu viết "x,y triệu pixel" (tối đa 2 chữ số lẻ, cắt bớt không làm tròn lên); dưới 1 triệu giữ số đầy đủ.
-  // Giá trị có phần giải thích kèm (vd "10,4 triệu pixel – (W–H) 16384…") → chỉ lấy phần đầu.
+  // Giá trị có phần giải thích kèm (vd "10,4 triệu pixel – (W–H) 16384…") → chỉ lấy phần đầu. Không đổi giá trị kỹ thuật;
+  // chỉ thống nhất chữ đơn vị "pixel" → "điểm ảnh" (rà 30/11).
   const gt = tai.giaTri!.trim().split(/\s+[–-]\s+|\s*\(|;/)[0].trim();
-  const dv = tai.donVi?.trim() ?? "";
-  let so = gt;
-  let donVi = dv;
-  if (/^\d+$/.test(gt) && /^pixel$/i.test(dv)) {
-    const n = Number(gt);
-    so = n >= 1_000_000 ? `${(Math.floor(n / 10_000) / 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} triệu` : dinhDangSo(n);
-    donVi = "pixel";
+  const dv = (tai.donVi?.trim() ?? "").replace(/\bpixels?\b/i, "điểm ảnh");
+  const moiCard = /mỗi card/i.test(tai.ten!);
+  let v: string;
+  const kichThuoc = /^(\d+)\s*[×x]\s*(\d+)/.exec(gt);
+  if (kichThuoc) {
+    // Sức tải dạng rộng × cao (card nhận, vd A10s Pro "512×512@60Hz"): giữ kích thước, điều kiện tần số/độ sâu màu để ở trang
+    // sản phẩm.
+    v = `Tải tối đa ${kichThuoc[1]} × ${kichThuoc[2]} điểm ảnh${moiCard ? " mỗi card" : ""}`;
+  } else {
+    let so = gt.replace(/\bpixels?\b/i, "điểm ảnh");
+    let donVi = dv;
+    if (/^\d+$/.test(gt) && /^điểm ảnh$/i.test(dv)) {
+      const n = Number(gt);
+      so = n >= 1_000_000 ? `${(Math.floor(n / 10_000) / 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} triệu` : dinhDangSo(n);
+      donVi = "điểm ảnh";
+    }
+    v = `Tải tối đa ${so}${donVi ? ` ${donVi}` : ""}${moiCard ? " mỗi card" : ""}`;
   }
-  const v = `Tải tối đa ${so}${donVi ? ` ${donVi}` : ""}${/mỗi card/i.test(tai.ten!) ? " mỗi card" : ""}`;
   return v.length > 44 ? `${v.slice(0, 43).trimEnd()}…` : v;
 }
 
@@ -202,21 +212,22 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
               </details>
             ) : null}
             {quanHe ? (
-              <p className={h.doiTac}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5 10 17 19 7" />
-                </svg>
-                <span>
-                  {quanHe}
-                  {coGiay && hs?.hieuLucDen ? <span className={h.hieuLuc}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
-                  {giay?.url ? (
-                    <>
-                      {" · "}
-                      <NutXemGiay id="giay-chung-nhan" />
-                    </>
-                  ) : null}
-                </span>
-              </p>
+              // Rà 30/11 (lượt cuối): ba phần tách rõ — danh nghĩa (tiếng Việt theo giấy, bỏ nguyên văn tiếng Anh trong ngoặc),
+              // ngày hiệu lực (từ hồ sơ đã xác minh), "Xem chứng nhận". Nguyên văn tiếng Anh vẫn có trong chú thích hộp xem giấy.
+              <ul className={h.doiTac}>
+                <li className={h.doiTacTen}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5 10 17 19 7" />
+                  </svg>
+                  {quanHe.replace(/\s*\([^)]*\)\s*$/, "")}
+                </li>
+                {coGiay && hs?.hieuLucDen ? <li className={h.hieuLuc}>Hiệu lực đến {ngayVN(hs.hieuLucDen)}</li> : null}
+                {giay?.url ? (
+                  <li>
+                    <NutXemGiay id="giay-chung-nhan" />
+                  </li>
+                ) : null}
+              </ul>
             ) : null}
             {dieuHuong.length > 1 ? (
               <nav className={h.nhanh} aria-label={`Trên trang ${n.ten}`}>

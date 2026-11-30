@@ -515,23 +515,37 @@
 }
 .doiTac {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 4px 0 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--text);
   font-size: 0.9375rem;
   line-height: 1.5;
+}
+.doiTac > li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.doiTacTen {
+  gap: 8px;
+  font-weight: 600;
 }
 .doiTac svg {
   flex: none;
   width: 18px;
   height: 18px;
-  margin-top: 2px;
   fill: none;
   stroke: #15803d;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.doiTac .hieuLuc {
+  color: var(--text-2);
 }
 .giayLon {
   margin: 0;
@@ -575,6 +589,17 @@
   .cotChu .moTa {
     margin-top: 4px;
     font-size: 1rem;
+  }
+  /* Ba phần đối tác xếp thành ba dòng; mỗi dòng cao 32 px, riêng "Xem chứng nhận" giữ vùng bấm 44 px. */
+  .doiTac {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .doiTac > li {
+    min-height: 32px;
+  }
+  .doiTac > li:last-child {
+    min-height: 44px;
   }
   .dauKhoiHang {
     margin-bottom: 12px;

@@ -1,7 +1,10 @@
+/* Lưới tiêu biểu trang hãng (rà 30/11, lượt cuối): ≥ 1000 px 4 cột, dưới đó 2 cột. Ô không kéo cao theo ô bên cạnh (không
+   chừa chỗ cho dòng thông số chưa có). Khung ảnh 3:2 (ảnh danh sách 1200×800) — thiết bị dạng ngang bớt khoảng trắng. */
 .luoi {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.6vw, 20px);
 }
 .luoi > div {
   display: flex;
@@ -10,15 +13,19 @@
 .luoi > div > a {
   flex: 1;
 }
-/* Nút chỉ dùng trên điện thoại (máy tính, máy tính bảng hiện đủ 8 ô). */
+.luoi [class*="theAnh"] {
+  aspect-ratio: 3 / 2;
+}
+@media (min-width: 1000px) {
+  .luoi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* Nút chỉ dùng trên điện thoại (máy tính bảng, máy tính hiện đủ 8 ô). */
 .nut {
   display: none;
 }
 @media (max-width: 719px) {
-  .luoi {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
   .thuGon .them {
     display: none;
   }

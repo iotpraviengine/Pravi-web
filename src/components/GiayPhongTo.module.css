@@ -76,8 +76,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin: -12px 0;
-  padding: 0;
+  margin: 0;
+  padding: 0 4px;
   border: 0;
   background: none;
   color: var(--link);
@@ -88,10 +88,11 @@
 .nutChu:hover {
   text-decoration: underline;
 }
+/* Vòng focus nằm trong vùng bấm 44 px (không lấn dòng trên/dưới). */
 .nutChu:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: -2px;
+  border-radius: 6px;
 }
 /* Điện thoại (Mạnh 30/11): không có ảnh thu nhỏ — dòng xác nhận + "Xem chứng nhận" mở ảnh lớn. Hộp xem giấy vẫn dùng được. */
 @media (max-width: 719px) {

@@ -1,6 +1,6 @@
 /**
  * Tạo "Ảnh danh sách" cho sản phẩm của một hãng (Mạnh 30/11, mẫu NovaStar): ảnh thiết bị trên nền trắng, cắt sát thiết bị,
- * đặt giữa khung 4:3 (1200×900), thiết bị chiếm tối đa 86 % chiều ngang / 84 % chiều cao. Không phóng ảnh nhỏ quá 1,6 lần
+ * đặt giữa khung 3:2 (1200×800), thiết bị chiếm tối đa 92 % chiều ngang / 86 % chiều cao. Không phóng ảnh nhỏ quá 1,6 lần
  * (giữ nét), không kéo méo (giữ tỷ lệ).
  *
  * Chọn ảnh nguồn theo đúng thứ tự thư viện ảnh của sản phẩm: bỏ banner (nhiều mảng cam), bỏ ảnh chụp có nền (viền không
@@ -136,7 +136,8 @@ async function phanTich(f) {
   return { banner, nenSang, banVe, khung, xoa };
 }
 
-const W = 1200, H = 900;
+// Khung 3:2 (rà 30/11, lượt cuối): thiết bị dạng ngang (1U) bớt khoảng trắng trên dưới so với 4:3.
+const W = 1200, H = 800;
 async function taoAnh(f, k, ra, xoa) {
   const meta = await sharp(f).metadata();
   const le = 0.02;
@@ -144,7 +145,7 @@ async function taoAnh(f, k, ra, xoa) {
   const top = Math.max(0, Math.floor((k.y - le) * meta.height));
   const width = Math.min(meta.width - left, Math.ceil((k.w + 2 * le) * meta.width));
   const height = Math.min(meta.height - top, Math.ceil((k.h + 2 * le) * meta.height));
-  const tyLe = Math.min((W * 0.86) / width, (H * 0.84) / height, 1.6);
+  const tyLe = Math.min((W * 0.92) / width, (H * 0.86) / height, 1.6);
   const w = Math.round(width * tyLe), h = Math.round(height * tyLe);
   // Tô trắng điểm logo / watermark (mặt nạ 256×256 ánh xạ về toạ độ ảnh gốc), rồi mới thu phóng.
   const { data: px, info: ti } = await sharp(f).flatten({ background: "#ffffff" }).removeAlpha().extract({ left, top, width, height }).raw().toBuffer({ resolveWithObject: true });
