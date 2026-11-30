@@ -216,9 +216,7 @@
   align-items: center;
   gap: clamp(16px, 3vw, 40px);
 }
-.dauHang.coGiay {
-  grid-template-columns: minmax(0, 1fr) clamp(200px, 20vw, 260px);
-}
+
 .dauHang .dau {
   padding-bottom: 0;
 }
@@ -360,29 +358,80 @@
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 760px) {
-  .dauHang.coGiay {
-    grid-template-columns: minmax(0, 1fr) 132px;
-    align-items: start;
-  }
-}
-@media (max-width: 479px) {
-  .dauHang.coGiay {
-    grid-template-columns: 1fr;
-  }
-  .dauHang.coGiay .giay {
-    max-width: 180px;
-  }
-}
 
-/* ===== Điện thoại (rà 30/11): vào là thấy sản phẩm ===== */
+/* ===== Rà 30/11 (lượt 2): giữ đủ nội dung, thu ảnh giấy và khoảng trắng ===== */
+.dauHang.coGiay {
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 13vw, 190px);
+}
+.docThem {
+  margin-top: 6px;
+  max-width: 72ch;
+}
+.docThem summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--link);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.docThem summary::-webkit-details-marker {
+  display: none;
+}
+.docThem summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast, 0.15s) var(--ease, ease);
+}
+.docThem[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+.docThem summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.noiDungDayDu {
+  padding: 4px 0 12px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.noiDungDayDu h3 {
+  margin: 20px 0 6px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.noiDungDayDu h3:first-child {
+  margin-top: 4px;
+}
+.noiDungDayDu p {
+  margin: 0 0 10px;
+  text-wrap: pretty;
+}
+.noiDungDayDu ul {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+}
+.noiDungDayDu li {
+  margin: 2px 0;
+}
 @media (max-width: 640px) {
-  .anDiDong {
-    display: none;
-  }
+  /* Ảnh giấy nhỏ cạnh phần chữ (không thành khối riêng); bấm ảnh hoặc "Xem chứng nhận" để xem lớn. */
   .dauHang.coGiay {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr) 84px;
+    align-items: start;
+    gap: 12px;
   }
   .dauHang .dau {
     gap: 8px;
@@ -395,15 +444,17 @@
     max-height: 28px;
   }
   .dauHang .moTa {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
     margin-top: 4px;
     font-size: 0.9375rem;
   }
   .dauHang .soLieu {
     margin-top: 6px;
+  }
+  .docThem {
+    margin-top: 2px;
+  }
+  .noiDungDayDu {
+    font-size: 0.9375rem;
   }
   .nhanh {
     margin-top: 4px;
@@ -419,5 +470,10 @@
   }
   .trangThai {
     margin: 8px 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docThem summary::after {
+    transition: none;
   }
 }

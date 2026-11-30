@@ -51,6 +51,10 @@ import * as migration_20261129_120000_trang_gom_p3 from './20261129_120000_trang
 import * as migration_20261130_090000_thong_so_web_skv from './20261130_090000_thong_so_web_skv';
 import * as migration_20261130_100000_bo_kystar from './20261130_100000_bo_kystar';
 import * as migration_20261130_120000_giay_novastar from './20261130_120000_giay_novastar';
+import * as migration_20261130_130000_anh_danh_sach from './20261130_130000_anh_danh_sach';
+import * as migration_20261130_140000_gioi_thieu_day_du from './20261130_140000_gioi_thieu_day_du';
+import * as migration_20261130_141000_gioi_thieu_novastar from './20261130_141000_gioi_thieu_novastar';
+import * as migration_20261130_150000_anh_danh_sach_novastar from './20261130_150000_anh_danh_sach_novastar';
 
 export const migrations = [
   {
@@ -271,7 +275,7 @@ export const migrations = [
   {
     up: migration_20261126_160000_diem_noi_bat_h2.up,
     down: migration_20261126_160000_diem_noi_bat_h2.down,
-    name: '20261126_160000_diem_noi_bat_h2'
+    name: '20261126_160000_diem_noi_bat_h2',
   },
   {
     up: migration_20261128_100000_mang_xa_hoi.up,
@@ -317,5 +321,25 @@ export const migrations = [
     up: migration_20261130_120000_giay_novastar.up,
     down: migration_20261130_120000_giay_novastar.down,
     name: '20261130_120000_giay_novastar',
+  },
+  {
+    up: migration_20261130_130000_anh_danh_sach.up,
+    down: migration_20261130_130000_anh_danh_sach.down,
+    name: '20261130_130000_anh_danh_sach'
+  },
+  {
+    up: migration_20261130_140000_gioi_thieu_day_du.up,
+    down: migration_20261130_140000_gioi_thieu_day_du.down,
+    name: '20261130_140000_gioi_thieu_day_du',
+  },
+  {
+    up: migration_20261130_141000_gioi_thieu_novastar.up,
+    down: migration_20261130_141000_gioi_thieu_novastar.down,
+    name: '20261130_141000_gioi_thieu_novastar',
+  },
+  {
+    up: migration_20261130_150000_anh_danh_sach_novastar.up,
+    down: migration_20261130_150000_anh_danh_sach_novastar.down,
+    name: '20261130_150000_anh_danh_sach_novastar',
   },
 ];

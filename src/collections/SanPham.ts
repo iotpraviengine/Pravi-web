@@ -104,6 +104,15 @@ export const SanPham: CollectionConfig = {
     },
     { name: "thayThe", label: "Sản phẩm thay thế (khi ngừng bán)", type: "relationship", relationTo: "san-pham" },
     { name: "anh", label: "Ảnh (ảnh đầu là ảnh chính)", type: "upload", relationTo: "media", hasMany: true },
+    // Mạnh 30/11 (mẫu trang hãng NovaStar): ảnh riêng cho lưới sản phẩm — thiết bị cắt sát, khung 4:3 nền trắng, đều cỡ giữa
+    // các ô. Không đụng thứ tự trường "anh" (ảnh tổng hợp + thông số đứng đầu ở trang chi tiết đã chốt). Trống → lưới tự chọn.
+    {
+      name: "anhDanhSach",
+      label: "Ảnh danh sách (lưới sản phẩm)",
+      type: "upload",
+      relationTo: "media",
+      admin: { position: "sidebar", description: "Ảnh thiết bị trên nền trắng, khung 4:3, thiết bị chiếm gần hết khung. Chỉ dùng ở lưới sản phẩm; trang chi tiết vẫn theo thứ tự trường Ảnh." },
+    },
     { name: "moTaNgan", label: "Mô tả ngắn (không ghi thông số)", type: "textarea", access: { read: docVanDaDuyet }, hooks: { beforeChange: [lamSach] } },
     // Bài sản phẩm WordPress có thể dài hơn giới hạn mặc định 40.000 ký tự của Payload (chỉ là kiểm hợp lệ, cột không giới hạn).
     { name: "noiDung", label: "Nội dung (HTML, không ghi thông số)", type: "textarea", maxLength: 500_000, admin: { rows: 14 }, access: { read: docVanDaDuyet }, hooks: { beforeChange: [lamSach] } },

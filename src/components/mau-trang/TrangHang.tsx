@@ -39,6 +39,7 @@ type ThuongHieuDoc = Parameters<typeof phanPhoiHien>[0] & {
   vaiTro?: string | null;
   huyHieu?: string | null;
   gioiThieu?: string | null;
+  gioiThieuDayDu?: string | null;
   logoNenSang?: unknown;
   hoiDap?: CauHoi[] | null;
   hoSoPhanPhoi?: HoSo | null;
@@ -102,15 +103,21 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
     ids.length ? laySanPhamCongKhai({ id: { in: ids } }, MOI_TRANG_HANG, 1) : Promise.resolve({ docs: [], tong: 0 }),
     // Thông số đọc bằng quyền khách: hook afterRead chỉ trả hàng công khai có nguồn hợp lệ (src/lib/nguonHopLe.ts).
     ids.length
-      ? payload.find({ collection: "san-pham", where: { id: { in: ids } }, limit: MOI_TRANG_HANG, depth: 0, overrideAccess: false, select: { thongSo: true, thuongHieu: true } })
+      ? payload.find({ collection: "san-pham", where: { id: { in: ids } }, limit: MOI_TRANG_HANG, depth: 1, overrideAccess: false, select: { thongSo: true, thuongHieu: true, anhDanhSach: true } })
       : Promise.resolve({ docs: [] }),
   ]);
   const docs = ids.map((i) => spR.docs.find((x) => Number(x.id) === i)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const tsTheoId = new Map((tsR.docs as unknown as { id: number; thongSo?: HangThongSoGon[] | null }[]).map((x) => [Number(x.id), x.thongSo]));
+  const tsDs = tsR.docs as unknown as { id: number; thongSo?: HangThongSoGon[] | null; anhDanhSach?: { url?: string | null } | number | null }[];
+  const tsTheoId = new Map(tsDs.map((x) => [Number(x.id), x.thongSo]));
+  const anhDsTheoId = new Map(tsDs.map((x) => [Number(x.id), x.anhDanhSach && typeof x.anhDanhSach === "object" ? (x.anhDanhSach.url ?? null) : null]));
   const urlsAnh = (anh: unknown) => (Array.isArray(anh) ? anh : []).map((a) => (a && typeof a === "object" ? (a as { url?: string | null }).url : null)).filter((u): u is string => Boolean(u));
   // Ảnh lưới: chọn ảnh thiết bị dễ nhận (chonAnhThietBi, không đổi thứ tự ảnh của trang chi tiết); luôn contain — giữ trọn
   // thiết bị, không cắt phủ khung.
+  // Có "Ảnh danh sách" (đã chuẩn hóa 4:3 nền trắng, thiết bị cắt sát) thì dùng nguyên ảnh đó, không phóng thêm.
   const anhSp = await Promise.all(docs.map(async (x) => {
+    const rieng = anhDsTheoId.get(Number(x.id));
+    // URL Payload có tiền tố serverURL (bản local khác cổng) và "/" cuối do trailingSlash — dùng đường dẫn tương đối, bỏ "/" cuối.
+    if (rieng) return { url: rieng.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") };
     const a = await chonAnhThietBi(urlsAnh(x.anh));
     return a ? { url: a.url, bienDoi: a.bienDoi } : null;
   }));
@@ -134,6 +141,7 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
     (slugLogo === "skv" ? "/images/brand/skv-logo-cam.svg" : null) ??
     (/^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? `/images/brands/logos/${slugLogo}-light.png` : null);
   const gioiThieu = th?.gioiThieu?.trim() || n.moTa || null;
+  const gioiThieuDayDu = th?.gioiThieuDayDu?.trim() || null;
   const viTri = viTriNhom(cay, n.id);
   const goc = duongDanChuan(n.slug);
   const url = absolute(goc);
@@ -190,6 +198,13 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
             <div className={logoSang ? h.chu : undefined}>
               <h1 className={h.ten}>{n.ten}</h1>
               {gioiThieu ? <p className={h.moTa}>{gioiThieu}</p> : null}
+              {gioiThieuDayDu ? (
+                // Mạnh 30/11: giới thiệu hãng đầy đủ, đóng sẵn để danh sách sản phẩm lên sớm; HTML đã làm sạch khi lưu.
+                <details className={h.docThem}>
+                  <summary>Tìm hiểu thêm về {n.ten}</summary>
+                  <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
+                </details>
+              ) : null}
               <p className={h.soLieu}>
                 <span>
                   <b>{dinhDangSo(lc.tong)}</b> sản phẩm tại SKV
@@ -200,19 +215,8 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
                       <path d="M5 12.5 10 17 19 7" />
                     </svg>
                     <span>
-                      {/* Phần trong ngoặc (nguyên văn tiếng Anh trên giấy) ẩn trên điện thoại cho dòng ngắn; vẫn có trong hộp xem giấy. */}
-                      {(() => {
-                        const m = /^(.*?)\s*(\(.*\))$/.exec(quanHe);
-                        return m ? (
-                          <>
-                            {m[1]}
-                            <span className={h.anDiDong}> {m[2]}</span>
-                          </>
-                        ) : (
-                          quanHe
-                        );
-                      })()}
-                      {coGiay && hs?.hieuLucDen ? <span className={`${h.hieuLuc} ${h.anDiDong}`}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
+                      {quanHe}
+                      {coGiay && hs?.hieuLucDen ? <span className={h.hieuLuc}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
                       {giayKt?.url ? (
                         <>
                           {" · "}

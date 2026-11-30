@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 import { truongXoaVinhVien } from "../fields/truongSuon";
+import { lamSachHtml } from "../lib/lamSachHtml";
 import { truongHoiDap, truongHoSoPhanPhoi, truongXacMinh, xacMinhLaiKhiSua } from "../fields/xacMinh";
 import { baoVeThuongHieu, khoaXoaVinhVien } from "../hooks/baoVeNguon";
 
@@ -43,6 +44,16 @@ export const ThuongHieu: CollectionConfig = {
     },
     { name: "huyHieu", label: "Dòng mô tả ngắn (huy hiệu)", type: "text" },
     { name: "gioiThieu", label: "Giới thiệu", type: "textarea" },
+    // Mạnh 30/11: "giữ giới thiệu ngắn ở đầu, khôi phục phần giới thiệu hãng đầy đủ có thể mở đọc". Trang hãng hiện trong mục
+    // "Tìm hiểu thêm" (đóng sẵn) ngay dưới giới thiệu ngắn. HTML đi qua bộ làm sạch chung.
+    {
+      name: "gioiThieuDayDu",
+      label: "Giới thiệu đầy đủ (HTML, mở đọc ở trang hãng)",
+      type: "textarea",
+      maxLength: 60_000,
+      admin: { rows: 12 },
+      hooks: { beforeChange: [({ value }) => (typeof value === "string" ? lamSachHtml(value).html : value)] },
+    },
     { name: "logoNenToi", label: "Logo nền tối", type: "upload", relationTo: "media" },
     { name: "logoNenSang", label: "Logo nền sáng", type: "upload", relationTo: "media" },
     { name: "trongTam", label: "Hãng trọng tâm", type: "checkbox", defaultValue: false },

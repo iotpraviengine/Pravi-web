@@ -93,9 +93,3 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
-/* Điện thoại: không chiếm một khối ảnh trước danh sách — mở bằng nút "Xem chứng nhận" ở dòng đối tác. */
-@media (max-width: 640px) {
-  .nho {
-    display: none;
-  }
-}
