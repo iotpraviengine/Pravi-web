@@ -1,18 +1,15 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
-import { BoLocHang } from "@/components/BoLocHang";
 import { GiayPhongTo, NutXemGiay } from "@/components/GiayPhongTo";
 import { JsonLd } from "@/components/JsonLd";
+import { XemThemTieuBieu } from "@/components/XemThemTieuBieu";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { chonAnhThietBi } from "@/lib/anhThietBi";
-import { chuoiHang, docThamSoHang, MOI_TRANG_HANG, tinhLocHang } from "@/lib/boLocHang";
-import { sapXep, thuocNhom, trongPhamVi } from "@/lib/boLocSanPham";
+import { thuocNhom, trongPhamVi } from "@/lib/boLocSanPham";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { docCayNhom, viTriNhom, type CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
-import { tongSoTrang } from "@/lib/phanTrang";
 import { absolute } from "@/lib/site";
 
 import { existsSync } from "node:fs";
@@ -25,10 +22,11 @@ import s from "./mau-trang.module.css";
 import h from "./hang.module.css";
 
 /**
- * Trang hãng (30/11, Mạnh: mẫu NovaStar). Thứ tự: giới thiệu ngắn + giấy chứng nhận → điều hướng nhanh → tìm mã, lọc (Loại
- * thiết bị, Dòng sản phẩm), lưới 16 sản phẩm, phân trang → giải pháp liên quan → dự án (khi có) → tài liệu → bài viết → hỏi đáp.
- * Khối nào không có dữ liệu thì không dựng, mục tương ứng ở điều hướng nhanh cũng không hiện. Không nút báo giá/liên hệ.
- * Trang nhóm và trang giải pháp vẫn dùng TrangNhomSanPham — tách riêng để sửa trang hãng không ảnh hưởng các mẫu đã duyệt.
+ * Trang hãng (Mạnh chốt 30/11): giúp khách hiểu thương hiệu, xem chứng nhận, sản phẩm tiêu biểu và tài liệu. Tìm/lọc toàn bộ
+ * sản phẩm ở kho /san-pham/?hang=<hãng> (đã kiểm: kho nhận bộ lọc hãng từ URL).
+ * Thứ tự: giới thiệu (trái ~60 %) + giấy chứng nhận (phải ~40 %) → điều hướng nhanh → tối đa 8 sản phẩm tiêu biểu (chọn trong
+ * CMS: Thương hiệu → Sản phẩm tiêu biểu; trống thì không tự chọn) + "Xem toàn bộ N sản phẩm" → giải pháp → dự án → tài liệu
+ * → bài viết → hỏi đáp. Khối không có dữ liệu thì không dựng. Không nút báo giá/liên hệ.
  */
 
 type HoSo = { trangThai?: string | null; donViCap?: string | null; phamVi?: string | null; hieuLucTu?: string | null; hieuLucDen?: string | null; anhGiay?: unknown[] | null };
@@ -43,13 +41,13 @@ type ThuongHieuDoc = Parameters<typeof phanPhoiHien>[0] & {
   logoNenSang?: unknown;
   hoiDap?: CauHoi[] | null;
   hoSoPhanPhoi?: HoSo | null;
+  sanPhamTieuBieu?: (number | { id: number })[] | null;
 };
 type HangThongSoGon = { ten?: string | null; giaTri?: string | null; donVi?: string | null };
 
 /**
- * Dòng phụ dưới tên sản phẩm: sức tải của thiết bị (thông số giúp phân biệt model bộ xử lý, card), chỉ từ hàng thông số công
- * khai (đã đối chiếu, nguồn hợp lệ), kèm đơn vị. Ưu tiên sức tải cả thiết bị, rồi sức tải mỗi card; bỏ sức tải "mỗi cổng".
- * Không có thì không hiện dòng phụ.
+ * Dòng phụ dưới tên sản phẩm: sức tải của thiết bị, chỉ từ hàng thông số công khai (đã đối chiếu, nguồn hợp lệ), kèm đơn vị.
+ * Ưu tiên sức tải cả thiết bị, rồi sức tải mỗi card; bỏ sức tải "mỗi cổng". Không có thì không hiện dòng phụ.
  */
 function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
   const ds = (ts ?? []).filter((x) => x.ten && x.giaTri?.trim());
@@ -57,9 +55,9 @@ function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
   const moiCong = (x: HangThongSoGon) => /mỗi cổng|per port/i.test(x.ten!);
   const tai = ds.find((x) => laTai(x) && /thiết bị/i.test(x.ten!)) ?? ds.find((x) => laTai(x) && !moiCong(x));
   if (!tai) return null;
-  // Thống nhất cách viết (rà 30/11): số điểm ảnh từ 1 triệu trở lên viết "x,y triệu pixel" (tối đa 2 chữ số lẻ, cắt bớt không
-  // làm tròn lên); dưới 1 triệu giữ số đầy đủ có dấu chấm nghìn.
-  const gt = tai.giaTri!.trim();
+  // Số điểm ảnh từ 1 triệu viết "x,y triệu pixel" (tối đa 2 chữ số lẻ, cắt bớt không làm tròn lên); dưới 1 triệu giữ số đầy đủ.
+  // Giá trị có phần giải thích kèm (vd "10,4 triệu pixel – (W–H) 16384…") → chỉ lấy phần đầu.
+  const gt = tai.giaTri!.trim().split(/\s+[–-]\s+|\s*\(|;/)[0].trim();
   const dv = tai.donVi?.trim() ?? "";
   let so = gt;
   let donVi = dv;
@@ -72,7 +70,7 @@ function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
   return v.length > 44 ? `${v.slice(0, 43).trimEnd()}…` : v;
 }
 
-/** Giải pháp (nhóm thuộc cây "ứng dụng") có sản phẩm của hãng — chỉ nhóm đang xuất bản (cây nhóm đã lọc), kèm số sản phẩm. */
+/** Giải pháp (nhóm thuộc cây "ứng dụng") có sản phẩm của hãng — chỉ nhóm đang xuất bản, kèm số sản phẩm. */
 function giaiPhapCuaHang(cay: CayNhom, dsHang: Parameters<typeof thuocNhom>[0][]) {
   return [...cay.theoId.values()]
     .filter((n) => n.loaiNhom !== "khac" && cay.chuoiCha(n.id)[0]?.loaiNhom === "ung-dung" && cay.chuoiCha(n.id).length > 1)
@@ -82,28 +80,26 @@ function giaiPhapCuaHang(cay: CayNhom, dsHang: Parameters<typeof thuocNhom>[0][]
     .slice(0, 8);
 }
 
-export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug: string; moTa?: string | null; hoiDap?: CauHoi[] | null }; loc?: Record<string, string | string[] | undefined> }) {
+const idCua = (x: number | { id: number }) => Number(typeof x === "object" ? x.id : x);
+
+export async function TrangHang({ n }: { n: { id: number; ten: string; slug: string; moTa?: string | null; hoiDap?: CauHoi[] | null } }) {
   const payload = await layPayload();
   const cay = await docCayNhom(payload);
   const { ds: tatCa, nc } = await docDuLieuLoc(cay, n.id);
   const dsHang = trongPhamVi(tatCa, nc);
-  const lc = tinhLocHang(dsHang, docThamSoHang(loc ?? {}), cay, n.id);
-  const dangLoc = Boolean(lc.t.loai || lc.t.dong || lc.t.q);
-  const soTrang = tongSoTrang(lc.kq.length, MOI_TRANG_HANG);
-  if (!dangLoc && lc.t.trang > soTrang) notFound();
-  const trang = Math.min(lc.t.trang, soTrang);
-  const ids = sapXep(lc.kq, nc)
-    .slice((trang - 1) * MOI_TRANG_HANG, trang * MOI_TRANG_HANG)
-    .map((x) => x.id);
+  const tapHang = new Set(dsHang.map((x) => x.id));
 
-  const [th, spR, tsR] = await Promise.all([
-    payload
-      .find({ collection: "thuong-hieu", where: { or: [{ slug: { equals: n.slug } }, { slug: { equals: n.slug.replace(/-mled$/, "") } }] }, limit: 1, depth: 1, overrideAccess: true })
-      .then((r) => r.docs[0] as unknown as ThuongHieuDoc | undefined),
-    ids.length ? laySanPhamCongKhai({ id: { in: ids } }, MOI_TRANG_HANG, 1) : Promise.resolve({ docs: [], tong: 0 }),
+  const th = (
+    await payload.find({ collection: "thuong-hieu", where: { or: [{ slug: { equals: n.slug } }, { slug: { equals: n.slug.replace(/-mled$/, "") } }] }, limit: 1, depth: 1, overrideAccess: true })
+  ).docs[0] as unknown as ThuongHieuDoc | undefined;
+
+  // Sản phẩm tiêu biểu: đúng thứ tự trong CMS, chỉ sản phẩm công khai của chính hãng, tối đa 8.
+  const ids = (th?.sanPhamTieuBieu ?? []).map(idCua).filter((i) => tapHang.has(i)).slice(0, 8);
+  const [spR, tsR] = await Promise.all([
+    ids.length ? laySanPhamCongKhai({ id: { in: ids } }, 8, 1) : Promise.resolve({ docs: [], tong: 0 }),
     // Thông số đọc bằng quyền khách: hook afterRead chỉ trả hàng công khai có nguồn hợp lệ (src/lib/nguonHopLe.ts).
     ids.length
-      ? payload.find({ collection: "san-pham", where: { id: { in: ids } }, limit: MOI_TRANG_HANG, depth: 1, overrideAccess: false, select: { thongSo: true, thuongHieu: true, anhDanhSach: true } })
+      ? payload.find({ collection: "san-pham", where: { id: { in: ids } }, limit: 8, depth: 1, overrideAccess: false, select: { thongSo: true, anhDanhSach: true } })
       : Promise.resolve({ docs: [] }),
   ]);
   const docs = ids.map((i) => spR.docs.find((x) => Number(x.id) === i)).filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -111,16 +107,16 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
   const tsTheoId = new Map(tsDs.map((x) => [Number(x.id), x.thongSo]));
   const anhDsTheoId = new Map(tsDs.map((x) => [Number(x.id), x.anhDanhSach && typeof x.anhDanhSach === "object" ? (x.anhDanhSach.url ?? null) : null]));
   const urlsAnh = (anh: unknown) => (Array.isArray(anh) ? anh : []).map((a) => (a && typeof a === "object" ? (a as { url?: string | null }).url : null)).filter((u): u is string => Boolean(u));
-  // Ảnh lưới: chọn ảnh thiết bị dễ nhận (chonAnhThietBi, không đổi thứ tự ảnh của trang chi tiết); luôn contain — giữ trọn
-  // thiết bị, không cắt phủ khung.
-  // Có "Ảnh danh sách" (đã chuẩn hóa 4:3 nền trắng, thiết bị cắt sát) thì dùng nguyên ảnh đó, không phóng thêm.
-  const anhSp = await Promise.all(docs.map(async (x) => {
-    const rieng = anhDsTheoId.get(Number(x.id));
-    // URL Payload có tiền tố serverURL (bản local khác cổng) và "/" cuối do trailingSlash — dùng đường dẫn tương đối, bỏ "/" cuối.
-    if (rieng) return { url: rieng.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") };
-    const a = await chonAnhThietBi(urlsAnh(x.anh));
-    return a ? { url: a.url, bienDoi: a.bienDoi } : null;
-  }));
+  // Ảnh lưới: "Ảnh danh sách" (chuẩn hóa 4:3 nền trắng) nếu có; không thì chọn ảnh thiết bị trong thư viện (contain, không cắt).
+  const anhSp = await Promise.all(
+    docs.map(async (x) => {
+      const rieng = anhDsTheoId.get(Number(x.id));
+      // URL Payload có tiền tố serverURL và "/" cuối (trailingSlash) — dùng đường dẫn tương đối.
+      if (rieng) return { url: rieng.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") };
+      const a = await chonAnhThietBi(urlsAnh(x.anh));
+      return a ? { url: a.url, bienDoi: a.bienDoi } : null;
+    }),
+  );
 
   const spIds = dsHang.map((x) => x.id);
   const [soTaiLieu, soBai] = await Promise.all([
@@ -131,8 +127,7 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
 
   const coGiay = th ? phanPhoiHien(th) : false;
   const hs = th?.hoSoPhanPhoi;
-  const giay = coGiay ? anhDau(hs?.anhGiay as Ref[] | undefined) : null;
-  const giayKt = giay as { url?: string; width?: number | null; height?: number | null; alt?: string | null } | null;
+  const giay = coGiay ? (anhDau(hs?.anhGiay as Ref[] | undefined) as { url?: string; width?: number | null; height?: number | null; alt?: string | null } | null) : null;
   const quanHe = coGiay && hs?.phamVi ? hs.phamVi : th?.vaiTro === "nha-phan-phoi-chinh-thuc" ? `${th.huyHieu?.trim() || "Phân phối chính hãng"} ${th.ten}` : null;
 
   const slugLogo = (th?.slug ?? n.slug).replace(/-mled$/, "");
@@ -143,16 +138,22 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
   const gioiThieu = th?.gioiThieu?.trim() || n.moTa || null;
   const gioiThieuDayDu = th?.gioiThieuDayDu?.trim() || null;
   const viTri = viTriNhom(cay, n.id);
-  const goc = duongDanChuan(n.slug);
-  const url = absolute(goc);
-  const lienKet = (k: number) => goc + chuoiHang({ ...lc.t, trang: k }) + "#san-pham";
+  const url = absolute(duongDanChuan(n.slug));
+  // Kho Sản phẩm đã lọc sẵn hãng (tham số hang theo slug thương hiệu — BOE: nhóm boe-mled, thương hiệu boe).
+  const khoHang = th && nc.hangTheoSlug.has(th.slug) ? `/san-pham/?hang=${encodeURIComponent(th.slug)}` : null;
+  // Số trên liên kết đếm đúng như kho đếm khi lọc hãng (theo thương hiệu của sản phẩm) — hai nơi luôn cùng một số.
+  const idsHangKho = new Set(th ? (nc.hangTheoSlug.get(th.slug)?.ids ?? []) : []);
+  const soKho = tatCa.filter((sp) => idsHangKho.has(Number(typeof sp.thuongHieu === "object" && sp.thuongHieu ? sp.thuongHieu.id : sp.thuongHieu))).length;
 
   const dieuHuong = [
-    { href: "#san-pham", nhan: "Sản phẩm" },
+    ...(docs.length || khoHang ? [{ href: "#san-pham", nhan: "Sản phẩm" }] : []),
     ...(giaiPhap.length ? [{ href: "#giai-phap-hang", nhan: "Giải pháp" }] : []),
     ...(soTaiLieu ? [{ href: "#tai-lieu-hang", nhan: "Tài liệu" }] : []),
     ...(soBai ? [{ href: "#bai-lien-quan-nhom", nhan: "Bài viết" }] : []),
   ];
+  const chuThichGiay = [hs?.phamVi, hs?.donViCap && `Cấp bởi ${hs.donViCap}`, hs?.hieuLucTu && hs?.hieuLucDen ? `Hiệu lực ${ngayVN(hs.hieuLucTu)} – ${ngayVN(hs.hieuLucDen)}` : null]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <main className="container">
@@ -163,11 +164,9 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
             "@id": `${url}#nhom`,
             name: n.ten,
             url,
-            mainEntity: {
-              "@type": "ItemList",
-              numberOfItems: lc.kq.length,
-              itemListElement: docs.map((x, i) => ({ "@type": "ListItem", position: (trang - 1) * MOI_TRANG_HANG + i + 1, url: absolute(duongDanChuan(x.slug)), name: x.ten })),
-            },
+            ...(docs.length
+              ? { mainEntity: { "@type": "ItemList", numberOfItems: docs.length, itemListElement: docs.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(duongDanChuan(x.slug)), name: x.ten })) } }
+              : {}),
           },
         ]}
       />
@@ -187,147 +186,83 @@ export async function TrangHang({ n, loc }: { n: { id: number; ten: string; slug
             <li aria-current="page">{n.ten}</li>
           </ol>
         </nav>
-        <div className={`${h.dauHang} ${giayKt?.url ? h.coGiay : ""}`}>
-          <div className={h.dau}>
+        <div className={`${h.dauHai} ${giay?.url ? h.coGiay : ""}`}>
+          <div className={h.cotChu}>
             {logoSang ? (
-              <span className={h.logo}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng */}
-                <img src={logoSang} alt={`Logo ${n.ten}`} decoding="async" />
-              </span>
+              // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng
+              <img className={h.logoNho} src={logoSang} alt={`Logo ${n.ten}`} decoding="async" />
             ) : null}
-            <div className={logoSang ? h.chu : undefined}>
-              <h1 className={h.ten}>{n.ten}</h1>
-              {gioiThieu ? <p className={h.moTa}>{gioiThieu}</p> : null}
-              {gioiThieuDayDu ? (
-                // Mạnh 30/11: giới thiệu hãng đầy đủ, đóng sẵn để danh sách sản phẩm lên sớm; HTML đã làm sạch khi lưu.
-                <details className={h.docThem}>
-                  <summary>Tìm hiểu thêm về {n.ten}</summary>
-                  <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
-                </details>
-              ) : null}
-              <p className={h.soLieu}>
+            <h1 className={h.ten}>{n.ten}</h1>
+            {gioiThieu ? <p className={h.moTa}>{gioiThieu}</p> : null}
+            {gioiThieuDayDu ? (
+              // Giới thiệu hãng đầy đủ (Mạnh 30/11), đóng sẵn; HTML đã làm sạch khi lưu.
+              <details className={h.docThem}>
+                <summary>Tìm hiểu thêm về {n.ten}</summary>
+                <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
+              </details>
+            ) : null}
+            {quanHe ? (
+              <p className={h.doiTac}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5 10 17 19 7" />
+                </svg>
                 <span>
-                  <b>{dinhDangSo(lc.tong)}</b> sản phẩm tại SKV
+                  {quanHe}
+                  {coGiay && hs?.hieuLucDen ? <span className={h.hieuLuc}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
+                  {giay?.url ? (
+                    <>
+                      {" · "}
+                      <NutXemGiay id="giay-chung-nhan" />
+                    </>
+                  ) : null}
                 </span>
-                {quanHe ? (
-                  <span className={h.phanPhoi}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12.5 10 17 19 7" />
-                    </svg>
-                    <span>
-                      {quanHe}
-                      {coGiay && hs?.hieuLucDen ? <span className={h.hieuLuc}> · hiệu lực đến {ngayVN(hs.hieuLucDen)}</span> : null}
-                      {giayKt?.url ? (
-                        <>
-                          {" · "}
-                          <NutXemGiay id="giay-chung-nhan" />
-                        </>
-                      ) : null}
-                    </span>
-                  </span>
-                ) : null}
               </p>
-            </div>
+            ) : null}
+            {dieuHuong.length > 1 ? (
+              <nav className={h.nhanh} aria-label={`Trên trang ${n.ten}`}>
+                <ul>
+                  {dieuHuong.map((d) => (
+                    <li key={d.href}>
+                      <a href={d.href}>{d.nhan}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
           </div>
-          {giayKt?.url ? (
-            <figure className={h.giay}>
-              <GiayPhongTo
-                id="giay-chung-nhan"
-                src={giayKt.url}
-                w={giayKt.width}
-                h={giayKt.height}
-                alt={giayKt.alt || `Giấy chứng nhận ${n.ten}`}
-                chuThich={[hs?.phamVi, hs?.donViCap && `Cấp bởi ${hs.donViCap}`, hs?.hieuLucTu && hs?.hieuLucDen ? `Hiệu lực ${ngayVN(hs.hieuLucTu)} – ${ngayVN(hs.hieuLucDen)}` : null].filter(Boolean).join(" · ")}
-              />
+          {giay?.url ? (
+            <figure className={h.giayLon}>
+              <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${n.ten}`} chuThich={chuThichGiay} />
             </figure>
           ) : null}
         </div>
-        {dieuHuong.length > 1 ? (
-          <nav className={h.nhanh} aria-label={`Trên trang ${n.ten}`}>
-            <ul>
-              {dieuHuong.map((d) => (
-                <li key={d.href}>
-                  <a href={d.href}>{d.nhan}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
       </div>
 
-      <section id="san-pham" className={h.khoiSpHang} aria-labelledby="tieu-de-sp">
-        <div className={s.dauKhoi}>
-          <h2 id="tieu-de-sp" className={h.tieuDeVua}>
-            Sản phẩm {n.ten}
-          </h2>
-        </div>
-        <BoLocHang goc={goc} q={lc.t.q} loai={lc.t.loai} dong={lc.t.dong} dsLoai={lc.loai} dsDong={lc.dong} tenHang={n.ten} />
-        <div className={h.trangThai}>
-          <p role="status" aria-live="polite">
-            {dangLoc ? (
-              <>
-                <b>{dinhDangSo(lc.kq.length)}</b> / {dinhDangSo(lc.tong)} sản phẩm
-                {lc.t.q ? <> khớp “{lc.t.q}”</> : null}
-              </>
-            ) : (
-              <>
-                <b>{dinhDangSo(lc.tong)}</b> sản phẩm
-              </>
-            )}
-            {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
-          </p>
-          {dangLoc ? (
-            <a className={h.xoaLoc} href={`${goc}#san-pham`}>
-              Xóa bộ lọc
-            </a>
-          ) : null}
-        </div>
-        {docs.length ? (
-          <div className={`${s.luoi} ${h.luoiHang}`}>
-            {docs.map((x, i) => (
-              <TheSanPham key={x.id} sp={x} anhChon={anhSp[i]} som={i < 4} phu={dongPhu(tsTheoId.get(Number(x.id)))} />
-            ))}
-          </div>
-        ) : (
-          <div className={h.rong}>
-            <p>
-              Không có sản phẩm {n.ten} nào {lc.t.q ? <>khớp “{lc.t.q}”</> : "với bộ lọc này"}.
-            </p>
-            <a href={`${goc}#san-pham`}>Xem tất cả {dinhDangSo(lc.tong)} sản phẩm</a>
-          </div>
-        )}
-        {soTrang > 1 ? (
-          <nav className={s.phanTrang} aria-label="Phân trang">
-            {trang > 1 ? (
-              <a href={lienKet(trang - 1)} rel="prev">
-                ← Trang trước
+      {docs.length || khoHang ? (
+        <section id="san-pham" className={h.khoiSpHang} aria-labelledby="tieu-de-sp">
+          <div className={h.dauKhoiHang}>
+            <h2 id="tieu-de-sp" className={h.tieuDeVua}>
+              {docs.length ? `Sản phẩm ${n.ten} tiêu biểu` : `Sản phẩm ${n.ten}`}
+            </h2>
+            {khoHang ? (
+              <a className={h.xemKho} href={khoHang}>
+                Xem toàn bộ {dinhDangSo(soKho)} sản phẩm {n.ten} <span aria-hidden="true">→</span>
               </a>
             ) : null}
-            <ol>
-              {Array.from({ length: soTrang }, (_, i) => i + 1).map((k) => (
-                <li key={k}>
-                  {k === trang ? (
-                    <span aria-current="page">{k}</span>
-                  ) : (
-                    <a href={lienKet(k)} aria-label={`Trang ${k}`}>
-                      {k}
-                    </a>
-                  )}
-                </li>
+          </div>
+          {docs.length ? (
+            <XemThemTieuBieu soHien={4} tong={docs.length}>
+              {docs.map((x, i) => (
+                <TheSanPham key={x.id} sp={x} anhChon={anhSp[i]} som={i < 4} phu={dongPhu(tsTheoId.get(Number(x.id)))} />
               ))}
-            </ol>
-            {trang < soTrang ? (
-              <a href={lienKet(trang + 1)} rel="next">
-                Trang sau →
-              </a>
-            ) : null}
-          </nav>
-        ) : null}
-      </section>
+            </XemThemTieuBieu>
+          ) : null}
+        </section>
+      ) : null}
 
       {giaiPhap.length ? (
         <section className={h.khoiHang} aria-labelledby="giai-phap-hang">
-          <div className={s.dauKhoi}>
+          <div className={h.dauKhoiHang}>
             <h2 id="giai-phap-hang" className={h.tieuDeVua}>
               Giải pháp có dùng {n.ten}
             </h2>

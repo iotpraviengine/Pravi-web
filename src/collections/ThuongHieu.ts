@@ -44,6 +44,17 @@ export const ThuongHieu: CollectionConfig = {
     },
     { name: "huyHieu", label: "Dòng mô tả ngắn (huy hiệu)", type: "text" },
     { name: "gioiThieu", label: "Giới thiệu", type: "textarea" },
+    // Mạnh 30/11 (chốt hướng trang hãng): tối đa 8 sản phẩm tiêu biểu do người duyệt chọn, theo đúng thứ tự kéo thả. Trống thì
+    // trang hãng không tự chọn — chỉ hiện liên kết sang kho Sản phẩm đã lọc hãng.
+    {
+      name: "sanPhamTieuBieu",
+      label: "Sản phẩm tiêu biểu (tối đa 8, trang hãng)",
+      type: "relationship",
+      relationTo: "san-pham",
+      hasMany: true,
+      maxRows: 8,
+      admin: { description: "Chọn và kéo thả thứ tự. Chỉ chọn sản phẩm của chính hãng này. Không ghi là \"bán chạy\" khi chưa có số liệu bán hàng." },
+    },
     // Mạnh 30/11: "giữ giới thiệu ngắn ở đầu, khôi phục phần giới thiệu hãng đầy đủ có thể mở đọc". Trang hãng hiện trong mục
     // "Tìm hiểu thêm" (đóng sẵn) ngay dưới giới thiệu ngắn. HTML đi qua bộ làm sạch chung.
     {

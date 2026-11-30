@@ -16,8 +16,5 @@ export function docSoTrang(giaTri: string | string[] | null | undefined): number
 
 export const tongSoTrang = (tong: number, moiTrang = MOI_TRANG) => Math.max(1, Math.ceil(tong / moiTrang));
 
-/** Trang hãng (30/11, mẫu NovaStar): 16 sản phẩm một trang — trùng `MOI_TRANG_HANG` trong src/lib/boLocHang.ts. */
-export const MOI_TRANG_TRANG_HANG = 16;
-
 /** Tuyến cố định là danh sách phân trang (?trang=N): proxy kiểm số trang qua /api/noi-bo/trang như trang trong bảng Đường dẫn. */
 export const TUYEN_CO_DINH_PHAN_TRANG: readonly string[] = ["tin-tuc", "cong-trinh"];

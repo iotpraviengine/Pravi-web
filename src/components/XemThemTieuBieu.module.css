@@ -1,0 +1,44 @@
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+.luoi > div {
+  display: flex;
+  min-width: 0;
+}
+.luoi > div > a {
+  flex: 1;
+}
+/* Nút chỉ dùng trên điện thoại (máy tính, máy tính bảng hiện đủ 8 ô). */
+.nut {
+  display: none;
+}
+@media (max-width: 719px) {
+  .luoi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .thuGon .them {
+    display: none;
+  }
+  .nut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    border: 1px solid var(--control-line, #86868b);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nut:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}

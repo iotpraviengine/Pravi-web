@@ -93,3 +93,9 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
+/* Điện thoại (Mạnh 30/11): không có ảnh thu nhỏ — dòng xác nhận + "Xem chứng nhận" mở ảnh lớn. Hộp xem giấy vẫn dùng được. */
+@media (max-width: 719px) {
+  .nho {
+    display: none;
+  }
+}

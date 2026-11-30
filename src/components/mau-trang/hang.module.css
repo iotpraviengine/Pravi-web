@@ -477,3 +477,109 @@
     transition: none;
   }
 }
+
+/* ===== Mạnh chốt 30/11 (lượt 3): đầu trang hai cột — chữ ~60 %, giấy chứng nhận ~40 % ===== */
+.dauHai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding-top: 4px;
+}
+.dauHai.coGiay {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.cotChu {
+  min-width: 0;
+}
+.logoNho {
+  display: block;
+  width: auto;
+  max-width: 200px;
+  height: auto;
+  max-height: 40px;
+  margin: 0 0 10px;
+  object-fit: contain;
+}
+.cotChu .ten {
+  margin: 0;
+}
+.cotChu .moTa {
+  max-width: 60ch;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+.cotChu .docThem {
+  margin-top: 2px;
+}
+.doiTac {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.doiTac svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  fill: none;
+  stroke: #15803d;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.giayLon {
+  margin: 0;
+}
+/* Đầu khối sản phẩm: tiêu đề trái, liên kết sang kho phải (xuống dòng trên điện thoại). */
+.dauKhoiHang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.xemKho {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+.xemKho:hover {
+  text-decoration: underline;
+}
+.xemKho:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (max-width: 719px) {
+  .dauHai.coGiay {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .logoNho {
+    max-height: 30px;
+    margin-bottom: 6px;
+  }
+  .cotChu .moTa {
+    margin-top: 4px;
+    font-size: 1rem;
+  }
+  .dauKhoiHang {
+    margin-bottom: 12px;
+  }
+  .khoiSpHang {
+    margin-top: 0;
+  }
+}

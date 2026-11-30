@@ -56,8 +56,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const n = { ...n0, id: Number(n0.id), moTa: n0.canDuyetVan === false ? n0.moTa : null };
   const payload = await layPayload();
   const cay = await docCayNhom(payload);
-  // Trang hãng (30/11, mẫu NovaStar): mẫu riêng TrangHang — tìm mã, Loại thiết bị + Dòng sản phẩm, 16 sản phẩm một trang.
-  if (cay.theoId.get(n.id)?.loaiNhom === "hang") return <TrangHang n={{ ...n, hoiDap: n0.hoiDap }} loc={loc} />;
+  // Trang hãng (Mạnh chốt 30/11): mẫu riêng TrangHang — giới thiệu, chứng nhận, sản phẩm tiêu biểu; lọc toàn bộ ở kho /san-pham/.
+  if (cay.theoId.get(n.id)?.loaiNhom === "hang") return <TrangHang n={{ ...n, hoiDap: n0.hoiDap }} />;
   // Bộ lọc trong nhóm (23/11, src/lib/boLocSanPham.ts): loại con, hãng, thuộc tính thông số của chính sản phẩm nhóm này.
   const duLieuLoc = await docDuLieuLoc(cay, n.id);
   const bl = tinhBoLoc(duLieuLoc.ds, docThamSo(loc ?? {}), duLieuLoc.nc);
