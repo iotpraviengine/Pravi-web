@@ -1,0 +1,73 @@
+.nho {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+.nho img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline-offset: -1px;
+}
+.goi {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.nho:hover .goi {
+  text-decoration: underline;
+}
+.nho:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.hop {
+  width: min(1000px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.2);
+}
+.hop::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.khung {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.khung img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 160px);
+  object-fit: contain;
+}
+.chuThich {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.dong {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dong:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

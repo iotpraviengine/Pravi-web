@@ -46,7 +46,9 @@ export async function laySanPhamCongKhai(where: Record<string, unknown>, limit: 
  */
 // Rà 28/11: ô thẻ rộng ~322 px ở 1440 (ảnh còn phóng thêm tới 1,25 lần) — sizes cũ 240px làm trình duyệt chọn bản nhỏ, ảnh mờ.
 // `som`: vài ô đầu lưới tải ngay (màn đầu không hiện ô xám).
-export function TheSanPham({ sp, anhChon, som }: { sp: TheSp; anhChon?: { url: string; bienDoi?: string; phu?: boolean } | null; som?: boolean }) {
+// `phu` (trang hãng 30/11): thay dòng tên hãng dưới tên sản phẩm — chuỗi thì hiện chuỗi đó, null thì không hiện dòng phụ;
+// không truyền thì giữ dòng tên hãng như mọi trang khác.
+export function TheSanPham({ sp, anhChon, som, phu }: { sp: TheSp; anhChon?: { url: string; bienDoi?: string; phu?: boolean } | null; som?: boolean; phu?: string | null }) {
   const anh = anhChon ?? anhDau(sp.anh);
   const hang = sp.thuongHieu && typeof sp.thuongHieu === "object" ? (sp.thuongHieu as { ten?: string; slug?: string }) : null;
   return (
@@ -58,7 +60,7 @@ export function TheSanPham({ sp, anhChon, som }: { sp: TheSp; anhChon?: { url: s
       </span>
       <span className={s.theThan}>
         <h3>{sp.ten}</h3>
-        {hang && hang.slug !== "chua-ro-hang" ? <p className={s.theHang}>{hang.ten}</p> : null}
+        {phu !== undefined ? (phu ? <p className={s.theHang}>{phu}</p> : null) : hang && hang.slug !== "chua-ro-hang" ? <p className={s.theHang}>{hang.ten}</p> : null}
       </span>
     </a>
   );

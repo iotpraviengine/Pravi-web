@@ -27,6 +27,7 @@ import s from "./mau-trang.module.css";
 import h from "./hang.module.css";
 import m from "./nhom.module.css";
 import { CotDanhMuc } from "./CotDanhMuc";
+import { TrangHang } from "./TrangHang";
 
 /**
  * Mẫu trang nhóm sản phẩm (T044, FR-018): breadcrumb theo cây sườn (Sản phẩm / Giải pháp / Thương hiệu → nhóm cha),
@@ -55,6 +56,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const n = { ...n0, id: Number(n0.id), moTa: n0.canDuyetVan === false ? n0.moTa : null };
   const payload = await layPayload();
   const cay = await docCayNhom(payload);
+  // Trang hãng (30/11, mẫu NovaStar): mẫu riêng TrangHang — tìm mã, Loại thiết bị + Dòng sản phẩm, 16 sản phẩm một trang.
+  if (cay.theoId.get(n.id)?.loaiNhom === "hang") return <TrangHang n={{ ...n, hoiDap: n0.hoiDap }} loc={loc} />;
   // Bộ lọc trong nhóm (23/11, src/lib/boLocSanPham.ts): loại con, hãng, thuộc tính thông số của chính sản phẩm nhóm này.
   const duLieuLoc = await docDuLieuLoc(cay, n.id);
   const bl = tinhBoLoc(duLieuLoc.ds, docThamSo(loc ?? {}), duLieuLoc.nc);

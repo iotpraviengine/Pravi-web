@@ -4,7 +4,7 @@ import { getPayload } from "payload";
 
 import { BO_THEO_LOAI } from "@/lib/layTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
-import { tongSoTrang, TUYEN_CO_DINH_PHAN_TRANG } from "@/lib/phanTrang";
+import { MOI_TRANG_TRANG_HANG, tongSoTrang, TUYEN_CO_DINH_PHAN_TRANG } from "@/lib/phanTrang";
 import type { LoaiTrang } from "@/lib/vongDoiUrl";
 
 /**
@@ -80,7 +80,9 @@ export async function GET(request: Request) {
                 END)`,
         )
       ).rows[0];
-      return { loai: "song", trang, soTrang: tongSoTrang(Number(dem?.n ?? 0)) };
+      // Trang hãng (nhóm loại "hãng"): 16 sản phẩm một trang (mẫu NovaStar 30/11) — cùng số với TrangHang.
+      const lh = (await tx.execute(sql`SELECT loai_nhom FROM nhom_san_pham WHERE id = ${Number(dd.tro)} LIMIT 1`)).rows[0];
+      return { loai: "song", trang, soTrang: tongSoTrang(Number(dem?.n ?? 0), lh?.loai_nhom === "hang" ? MOI_TRANG_TRANG_HANG : undefined) };
     },
     { isolationLevel: "repeatable read", accessMode: "read only" },
   );

@@ -1,0 +1,94 @@
+/* Thanh tìm mã + lọc ở trang hãng (30/11): một hàng trên máy tính, xếp chồng trên điện thoại. */
+.form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin: 0;
+}
+.tim {
+  position: relative;
+  display: block;
+}
+.tim svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.tim input,
+.chon select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--control-line, #86868b);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.tim input {
+  padding: 0 14px 0 42px;
+}
+.chon {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.nhan {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+.chon select {
+  padding: 0 36px 0 12px;
+  text-overflow: ellipsis;
+}
+.tim input:focus-visible,
+.chon select:focus-visible,
+.nut:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.nut {
+  height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast, 0.15s) var(--ease, ease);
+}
+.nut:hover {
+  background: var(--accent);
+}
+@media (max-width: 899px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tim {
+    grid-column: 1 / -1;
+  }
+  .nut {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nut {
+    transition: none;
+  }
+}

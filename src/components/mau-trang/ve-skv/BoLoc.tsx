@@ -69,20 +69,40 @@ export function BoLoc({ dich, nhan, goiY, chon = KHONG_CHON, donVi = "mục" }: 
     oTim.current?.focus();
   };
   const xoaRef = useRef(xoa);
+  const apDungRef = useRef(apDung);
   useEffect(() => {
     xoaRef.current = xoa;
+    apDungRef.current = apDung;
   });
 
   // Đếm lần đầu và gắn nút "Xóa bộ lọc" trong ô kết quả rỗng (nằm ngoài component).
+  // 30/11 (trang hãng → thư viện tài liệu): lọc sẵn theo URL (?hang=NovaStar, ?loai=…, ?q=…) nếu giá trị có trong ô chọn.
   useEffect(() => {
     const goc = document.getElementById(dich);
     const tong = goc?.querySelectorAll("[data-muc]").length ?? 0;
     if (oDem.current) oDem.current.textContent = `${tong} ${donVi}`;
+    const p = new URLSearchParams(window.location.search);
+    const dau: Record<string, string> = {};
+    for (const c of chon) {
+      const v = p.get(c.ten)?.trim().toLowerCase();
+      const o = v ? c.ds.find((x) => x.giaTri.toLowerCase() === v) : undefined;
+      if (o) dau[c.ten] = o.giaTri;
+    }
+    const tuDau = (p.get("q") ?? "").trim();
+    if (tuDau || Object.keys(dau).length) {
+      // Ghi trạng thái sau khung hình đầu (không setState đồng bộ trong effect).
+      requestAnimationFrame(() => {
+        setTu(tuDau);
+        setGt(dau);
+        apDungRef.current(tuDau, dau);
+      });
+    }
     const nut = goc?.querySelector<HTMLButtonElement>("[data-xoa-loc]");
     if (!nut) return;
     const bam = () => xoaRef.current();
     nut.addEventListener("click", bam);
     return () => nut.removeEventListener("click", bam);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ đọc URL một lần khi mở trang
   }, [dich, donVi]);
 
   const dangLoc = Boolean(tu.trim()) || Object.values(gt).some(Boolean);

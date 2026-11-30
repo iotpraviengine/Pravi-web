@@ -95,17 +95,24 @@ export async function KhoiHangTrongNhom({ sp, tenNhom, gon = false, tieuDe = "H�
 }
 
 /** Bài viết có gắn sản phẩm trong danh sách (sườn: "Tin của hãng", "Bài viết liên quan"), mới nhất trước. */
-export async function KhoiBaiLienQuan({ spIds, tieuDe, id, gioiHan = 3 }: { spIds: number[]; tieuDe: string; id: string; gioiHan?: number }) {
+// `xemThem` (trang hãng 30/11): liên kết xem thêm thay số bài; `gon`: khoảng cách và tiêu đề nhỏ hơn (trang hãng).
+export async function KhoiBaiLienQuan({ spIds, tieuDe, id, gioiHan = 3, xemThem, gon }: { spIds: number[]; tieuDe: string; id: string; gioiHan?: number; xemThem?: string; gon?: boolean }) {
   if (!spIds.length) return null;
   const r = await layBaiCongKhai({ sanPhamLienQuan: { in: spIds } }, gioiHan);
   if (!r.docs.length) return null;
   return (
-    <section className={s.khoiLon} aria-labelledby={id}>
+    <section className={gon ? s.khoiGon : s.khoiLon} aria-labelledby={id}>
       <div className={s.dauKhoi}>
-        <h2 id={id} className={s.tieuDeKhoi}>
+        <h2 id={id} className={gon ? s.tieuDeGon : s.tieuDeKhoi}>
           {tieuDe}
         </h2>
-        {r.tong > r.docs.length ? <span className={s.demKhoi}>{dinhDangSo(r.tong)} bài</span> : null}
+        {xemThem && r.tong > r.docs.length ? (
+          <a className={s.xemTatCa} href={xemThem}>
+            Xem tất cả {dinhDangSo(r.tong)} bài <span aria-hidden="true">→</span>
+          </a>
+        ) : r.tong > r.docs.length ? (
+          <span className={s.demKhoi}>{dinhDangSo(r.tong)} bài</span>
+        ) : null}
       </div>
       <div className={s.luoiBai}>
         {r.docs.map((b) => (
@@ -120,12 +127,13 @@ type TlGon = { id: number; ten: string; loai?: string | null; tenBan?: string | 
 const NHAN_LOAI_TL: Record<string, string> = { catalog: "Catalogue", datasheet: "Thông số hãng", "huong-dan": "Hướng dẫn sử dụng" };
 
 /** Sườn, trang hãng khối 8 "Tài liệu": catalogue, hướng dẫn của hãng có tệp đăng trên web. */
-export async function KhoiTaiLieuHang({ hangId, tenHang }: { hangId: number; tenHang: string }) {
+// Trang hãng 30/11: tên "Tài liệu <hãng>" (chỉ có PDF, chưa có loại tài liệu "phần mềm"); xem toàn bộ → thư viện đã lọc sẵn hãng.
+export async function KhoiTaiLieuHang({ hangId, tenHang, gioiHan = 8, gon }: { hangId: number; tenHang: string; gioiHan?: number; gon?: boolean }) {
   const payload = await layPayload();
   const r = await payload.find({
     collection: "tai-lieu",
     where: { and: [{ hang: { equals: hangId } }, { file: { exists: true } }] },
-    limit: 8,
+    limit: gioiHan,
     depth: 1,
     sort: ["ten"],
     overrideAccess: false,
@@ -134,13 +142,13 @@ export async function KhoiTaiLieuHang({ hangId, tenHang }: { hangId: number; ten
   const ds = (r.docs as unknown as TlGon[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   if (!ds.length) return null;
   return (
-    <section className={s.khoiLon} aria-labelledby="tai-lieu-hang">
+    <section className={gon ? s.khoiGon : s.khoiLon} aria-labelledby="tai-lieu-hang">
       <div className={s.dauKhoi}>
-        <h2 id="tai-lieu-hang" className={s.tieuDeKhoi}>
-          Tài liệu và phần mềm {tenHang}
+        <h2 id="tai-lieu-hang" className={gon ? s.tieuDeGon : s.tieuDeKhoi}>
+          Tài liệu {tenHang}
         </h2>
-        <a className={s.xemTatCa} href="/tai-nguyen/">
-          Thư viện tài liệu <span aria-hidden="true">→</span>
+        <a className={s.xemTatCa} href={`/tai-nguyen/?hang=${encodeURIComponent(tenHang)}#thu-vien`}>
+          {r.totalDocs > ds.length ? `Xem tất cả ${dinhDangSo(r.totalDocs)} tài liệu` : "Thư viện tài liệu"} <span aria-hidden="true">→</span>
         </a>
       </div>
       <ul className={s.luoiTaiLieu}>

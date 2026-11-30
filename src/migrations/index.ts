@@ -50,6 +50,7 @@ import * as migration_20261129_091000_bay_filmbase from './20261129_091000_bay_f
 import * as migration_20261129_120000_trang_gom_p3 from './20261129_120000_trang_gom_p3';
 import * as migration_20261130_090000_thong_so_web_skv from './20261130_090000_thong_so_web_skv';
 import * as migration_20261130_100000_bo_kystar from './20261130_100000_bo_kystar';
+import * as migration_20261130_120000_giay_novastar from './20261130_120000_giay_novastar';
 
 export const migrations = [
   {
@@ -311,5 +312,10 @@ export const migrations = [
     up: migration_20261130_100000_bo_kystar.up,
     down: migration_20261130_100000_bo_kystar.down,
     name: '20261130_100000_bo_kystar',
+  },
+  {
+    up: migration_20261130_120000_giay_novastar.up,
+    down: migration_20261130_120000_giay_novastar.down,
+    name: '20261130_120000_giay_novastar',
   },
 ];

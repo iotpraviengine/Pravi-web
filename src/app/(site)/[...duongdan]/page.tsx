@@ -22,6 +22,7 @@ import { TrangViecLam } from "@/components/mau-trang/ve-skv/TrangViecLam";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from "@/lib/layTrang";
 import { coLoc, docThamSo } from "@/lib/boLocSanPham";
+import { coLocHang } from "@/lib/boLocHang";
 import { docSoTrang } from "@/lib/phanTrang";
 import { seoCongKhaiSanPham } from "@/lib/sanPhamCongKhai";
 import { siteUrl } from "@/lib/site";
@@ -65,7 +66,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const n = trang.loai === "nhom-san-pham" || trang.loai === "chuyen-muc" ? await soTrang(searchParams) : 1;
   const hauTo = n > 1 ? ` – trang ${n}` : "";
   // Trang nhóm đang lọc (?hang=, ?buoc=…): noindex, không canonical trỏ trang khác — như /san-pham/ (P7-07).
-  const dangLoc = trang.loai === "nhom-san-pham" && coLoc(docThamSo(await searchParams));
+  // Trang hãng (?loai=, ?dong=, ?q=) cũng là trang đang lọc.
+  const dangLoc = trang.loai === "nhom-san-pham" && (coLoc(docThamSo(await searchParams)) || coLocHang(await searchParams));
   return {
     title: { absolute: seo.tieuDe ? `${seo.tieuDe}${hauTo}` : `${ten}${hauTo} – SKV Lighting` },
     description: seo.moTa ?? undefined,
