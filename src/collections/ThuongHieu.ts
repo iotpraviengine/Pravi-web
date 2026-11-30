@@ -44,6 +44,21 @@ export const ThuongHieu: CollectionConfig = {
     },
     { name: "huyHieu", label: "Dòng mô tả ngắn (huy hiệu)", type: "text" },
     { name: "gioiThieu", label: "Giới thiệu", type: "textarea" },
+    // Mạnh 30/11 ("Thêm trường"): ảnh hãng công bố (sự kiện, đội ngũ, danh hiệu, giấy chứng nhận) — hiện thành dải ảnh trong
+    // "Tìm hiểu thêm" ở trang hãng. Chỉ dùng ảnh hãng đăng công khai, ghi nguồn từng ảnh.
+    {
+      name: "anhGioiThieu",
+      label: "Ảnh giới thiệu hãng",
+      labels: { singular: "Ảnh", plural: "Ảnh" },
+      type: "array",
+      maxRows: 12,
+      admin: { description: "Ảnh hãng đăng công khai (sự kiện, nhà máy, đội ngũ, danh hiệu). Mỗi ảnh ghi chú thích ngắn và đường dẫn trang nguồn." },
+      fields: [
+        { name: "anh", label: "Ảnh", type: "upload", relationTo: "media", required: true },
+        { name: "chuThich", label: "Chú thích", type: "text", required: true, maxLength: 160 },
+        { name: "nguonUrl", label: "Nguồn (đường dẫn trang của hãng)", type: "text" },
+      ],
+    },
     // Mạnh 30/11 (chốt hướng trang hãng): tối đa 8 sản phẩm tiêu biểu do người duyệt chọn, theo đúng thứ tự kéo thả. Trống thì
     // trang hãng không tự chọn — chỉ hiện liên kết sang kho Sản phẩm đã lọc hãng.
     {

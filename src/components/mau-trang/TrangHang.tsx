@@ -42,6 +42,7 @@ type ThuongHieuDoc = Parameters<typeof phanPhoiHien>[0] & {
   hoiDap?: CauHoi[] | null;
   hoSoPhanPhoi?: HoSo | null;
   sanPhamTieuBieu?: (number | { id: number })[] | null;
+  anhGioiThieu?: { id?: string; anh?: { url?: string | null; width?: number | null; height?: number | null } | number | null; chuThich?: string | null; nguonUrl?: string | null }[] | null;
 };
 type HangThongSoGon = { ten?: string | null; giaTri?: string | null; donVi?: string | null };
 
@@ -147,6 +148,11 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
     (/^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? `/images/brands/logos/${slugLogo}-light.png` : null);
   const gioiThieu = th?.gioiThieu?.trim() || n.moTa || null;
   const gioiThieuDayDu = th?.gioiThieuDayDu?.trim() || null;
+  // Ảnh giới thiệu hãng (Mạnh 30/11): ảnh hãng công bố — URL Payload bỏ tiền tố serverURL và "/" cuối.
+  const anhHang = (th?.anhGioiThieu ?? [])
+    .map((x) => ({ ...x, a: x.anh && typeof x.anh === "object" ? x.anh : null }))
+    .filter((x) => x.a?.url && x.chuThich)
+    .map((x) => ({ id: x.id, url: x.a!.url!.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""), w: x.a!.width, h: x.a!.height, chuThich: x.chuThich!, nguonUrl: x.nguonUrl }));
   const viTri = viTriNhom(cay, n.id);
   const url = absolute(duongDanChuan(n.slug));
   // Kho Sản phẩm đã lọc sẵn hãng (tham số hang theo slug thương hiệu — BOE: nhóm boe-mled, thương hiệu boe).
@@ -209,6 +215,31 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
               <details className={h.docThem}>
                 <summary>Tìm hiểu thêm về {n.ten}</summary>
                 <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
+                {anhHang.length ? (
+                  <ul className={h.dsAnhHang} aria-label={`Ảnh ${n.ten} công bố`}>
+                    {anhHang.map((x) => (
+                      <li key={x.id ?? x.url}>
+                        <figure>
+                          <a href={x.url} className={h.anhHang}>
+                            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh hãng trong thư viện media */}
+                            <img src={x.url} alt={x.chuThich} width={x.w ?? undefined} height={x.h ?? undefined} loading="lazy" decoding="async" />
+                          </a>
+                          <figcaption>
+                            {x.chuThich}
+                            {x.nguonUrl ? (
+                              <>
+                                {" · "}
+                                <a href={x.nguonUrl} rel="noopener nofollow">
+                                  Nguồn: {n.ten}
+                                </a>
+                              </>
+                            ) : null}
+                          </figcaption>
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </details>
             ) : null}
             {quanHe ? (
