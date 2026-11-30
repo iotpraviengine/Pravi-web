@@ -48,18 +48,18 @@ import * as migration_20261128_160000_man_led_trong_suot from './20261128_160000
 import * as migration_20261129_090000_chuan_ten from './20261129_090000_chuan_ten';
 import * as migration_20261129_091000_bay_filmbase from './20261129_091000_bay_filmbase';
 import * as migration_20261129_120000_trang_gom_p3 from './20261129_120000_trang_gom_p3';
+import * as migration_20261130_080000_anh_danh_sach from './20261130_080000_anh_danh_sach';
+import * as migration_20261130_080100_gioi_thieu_day_du from './20261130_080100_gioi_thieu_day_du';
+import * as migration_20261130_080200_san_pham_tieu_bieu from './20261130_080200_san_pham_tieu_bieu';
+import * as migration_20261130_080300_anh_gioi_thieu_hang from './20261130_080300_anh_gioi_thieu_hang';
 import * as migration_20261130_090000_thong_so_web_skv from './20261130_090000_thong_so_web_skv';
 import * as migration_20261130_100000_bo_kystar from './20261130_100000_bo_kystar';
 import * as migration_20261130_120000_giay_novastar from './20261130_120000_giay_novastar';
-import * as migration_20261130_130000_anh_danh_sach from './20261130_130000_anh_danh_sach';
-import * as migration_20261130_140000_gioi_thieu_day_du from './20261130_140000_gioi_thieu_day_du';
 import * as migration_20261130_141000_gioi_thieu_novastar from './20261130_141000_gioi_thieu_novastar';
-import * as migration_20261130_160000_san_pham_tieu_bieu from './20261130_160000_san_pham_tieu_bieu';
 import * as migration_20261130_170000_mo_ta_ngan_novastar from './20261130_170000_mo_ta_ngan_novastar';
 import * as migration_20261130_180000_tieu_bieu_novastar from './20261130_180000_tieu_bieu_novastar';
 import * as migration_20261130_190000_anh_cam_novastar from './20261130_190000_anh_cam_novastar';
 import * as migration_20261130_200000_gioi_thieu_hang_novastar from './20261130_200000_gioi_thieu_hang_novastar';
-import * as migration_20261130_210000_anh_gioi_thieu_hang from './20261130_210000_anh_gioi_thieu_hang';
 import * as migration_20261130_211000_anh_gioi_thieu_novastar from './20261130_211000_anh_gioi_thieu_novastar';
 
 export const migrations = [
@@ -314,6 +314,26 @@ export const migrations = [
     name: '20261129_120000_trang_gom_p3',
   },
   {
+    up: migration_20261130_080000_anh_danh_sach.up,
+    down: migration_20261130_080000_anh_danh_sach.down,
+    name: '20261130_080000_anh_danh_sach',
+  },
+  {
+    up: migration_20261130_080100_gioi_thieu_day_du.up,
+    down: migration_20261130_080100_gioi_thieu_day_du.down,
+    name: '20261130_080100_gioi_thieu_day_du',
+  },
+  {
+    up: migration_20261130_080200_san_pham_tieu_bieu.up,
+    down: migration_20261130_080200_san_pham_tieu_bieu.down,
+    name: '20261130_080200_san_pham_tieu_bieu',
+  },
+  {
+    up: migration_20261130_080300_anh_gioi_thieu_hang.up,
+    down: migration_20261130_080300_anh_gioi_thieu_hang.down,
+    name: '20261130_080300_anh_gioi_thieu_hang',
+  },
+  {
     up: migration_20261130_090000_thong_so_web_skv.up,
     down: migration_20261130_090000_thong_so_web_skv.down,
     name: '20261130_090000_thong_so_web_skv',
@@ -329,24 +349,9 @@ export const migrations = [
     name: '20261130_120000_giay_novastar',
   },
   {
-    up: migration_20261130_130000_anh_danh_sach.up,
-    down: migration_20261130_130000_anh_danh_sach.down,
-    name: '20261130_130000_anh_danh_sach',
-  },
-  {
-    up: migration_20261130_140000_gioi_thieu_day_du.up,
-    down: migration_20261130_140000_gioi_thieu_day_du.down,
-    name: '20261130_140000_gioi_thieu_day_du',
-  },
-  {
     up: migration_20261130_141000_gioi_thieu_novastar.up,
     down: migration_20261130_141000_gioi_thieu_novastar.down,
     name: '20261130_141000_gioi_thieu_novastar',
-  },
-  {
-    up: migration_20261130_160000_san_pham_tieu_bieu.up,
-    down: migration_20261130_160000_san_pham_tieu_bieu.down,
-    name: '20261130_160000_san_pham_tieu_bieu',
   },
   {
     up: migration_20261130_170000_mo_ta_ngan_novastar.up,
@@ -366,12 +371,7 @@ export const migrations = [
   {
     up: migration_20261130_200000_gioi_thieu_hang_novastar.up,
     down: migration_20261130_200000_gioi_thieu_hang_novastar.down,
-    name: '20261130_200000_gioi_thieu_hang_novastar'
-  },
-  {
-    up: migration_20261130_210000_anh_gioi_thieu_hang.up,
-    down: migration_20261130_210000_anh_gioi_thieu_hang.down,
-    name: '20261130_210000_anh_gioi_thieu_hang',
+    name: '20261130_200000_gioi_thieu_hang_novastar',
   },
   {
     up: migration_20261130_211000_anh_gioi_thieu_novastar.up,
