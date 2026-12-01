@@ -10,7 +10,7 @@ import { ChanTrang } from "@/components/ChanTrang";
 import { NutNoi } from "@/components/NutNoi";
 import { docDieuHuong } from "@/lib/dieuHuong";
 import { docLienHe } from "@/lib/lienHe";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, TEN_HIEN_THI } from "@/lib/site";
 import "../globals.css";
 import s from "./khung.module.css";
 
@@ -22,7 +22,7 @@ const choIndex = process.env.SITE_ENV === "chinh";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "SKV Lighting", template: "%s – SKV Lighting" },
+  title: { default: TEN_HIEN_THI, template: `%s – ${TEN_HIEN_THI}` },
   robots: choIndex ? { index: true, follow: true } : { index: false, follow: false },
 };
 
@@ -49,9 +49,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </a>
         <header className={s.dau}>
           {/* prefetch tắt: tải trước trang chủ kéo CSS/JS trang chủ vào lúc trang con đang dựng (Fable rà LCP 21/11). */}
-          <Link href="/" prefetch={false} className={s.thuongHieu} aria-label="SKV Lighting — Trang chủ">
+          <Link href="/" prefetch={false} className={s.thuongHieu} aria-label={`${TEN_HIEN_THI} — Trang chủ`}>
             <img src="/images/brand/skv-logo-cam.svg" width={1487} height={925} alt="" decoding="async" />
-            <span className={s.tenThuongHieu}>SKV Lighting</span>
+            <span className={s.tenThuongHieu}>{TEN_HIEN_THI}</span>
           </Link>
           {/* Máy tính: đầu trang một hàng như trang chủ — tìm kiếm thu thành nút mở ô (details, chạy khi tắt JS). */}
           <details className={s.timMayTinh} data-menu data-tim>

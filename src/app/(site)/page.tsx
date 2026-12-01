@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { TrangChuDayDu } from "@/components/trang-chu/TrangChuDayDu";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, TEN_HIEN_THI } from "@/lib/site";
 
 /**
  * Trang chủ — bản thử 2 đã duyệt (26/11, public/images/mau/thu2/trang-chu.html), nằm trong khung chung của trang con (đầu
@@ -16,7 +16,7 @@ import { siteUrl } from "@/lib/site";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: { absolute: "SKV Lighting · Màn hình LED, đèn sân khấu, thiết bị hiệu ứng" },
+  title: { absolute: `${TEN_HIEN_THI} · Màn hình LED, đèn sân khấu, thiết bị hiệu ứng` },
   description: "SKV Lighting cung cấp và thi công màn hình LED, đèn sân khấu, bộ xử lý hình ảnh, thiết bị hiệu ứng cho hội trường, sân khấu và sự kiện trên toàn quốc.",
   alternates: { canonical: siteUrl },
   other: { "skv:id": "tuyen-co-dinh:trang-chu" }, // định danh cho trình quét URL (kế nhiệm trang:99, quyet-dinh.json)

@@ -24,7 +24,7 @@ import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from
 import { coLoc, docThamSo } from "@/lib/boLocSanPham";
 import { docSoTrang } from "@/lib/phanTrang";
 import { seoCongKhaiSanPham } from "@/lib/sanPhamCongKhai";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, TEN_HIEN_THI, tieuDeTab } from "@/lib/site";
 
 /**
  * Tuyến bắt tất cả (T022). Proxy đã phân giải URL và XÁC THỰC trang sống, rồi gắn header `x-skv-trang` chứa mã phiên
@@ -67,7 +67,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   // Trang nhóm đang lọc (?hang=, ?buoc=…): noindex, không canonical trỏ trang khác — như /san-pham/ (P7-07).
   const dangLoc = trang.loai === "nhom-san-pham" && coLoc(docThamSo(await searchParams));
   return {
-    title: { absolute: seo.tieuDe ? `${seo.tieuDe}${hauTo}` : `${ten}${hauTo} – SKV Lighting` },
+    title: { absolute: seo.tieuDe ? tieuDeTab(`${seo.tieuDe}${hauTo}`) : `${ten}${hauTo} – ${TEN_HIEN_THI}` },
     description: seo.moTa ?? undefined,
     ...(dangLoc ? { robots: { index: false, follow: true } } : { alternates: { canonical: siteUrl + duongDanChuan(trang.slug) + (n > 1 ? `?trang=${n}` : "") } }),
     // Định danh cho trình quét: loai:wpId với tài liệu nhập từ WordPress, loai:payload-<id> với tài liệu tạo mới (SKV-21).

@@ -2,6 +2,7 @@
  * Trang form báo giá trả lại khi gửi KHÔNG JavaScript mà sai dữ liệu (contracts/bao-gia-api.md: mã 422, giữ giá trị đã
  * nhập, lỗi cạnh từng ô, tóm tắt lỗi ở đầu form). HTML thuần, CSS nội tuyến — không phụ thuộc bundle của Next.
  */
+import { TEN_HIEN_THI } from "./site";
 import { KHI_NAO_CAN, LOAI_CONG_TRINH, LOAI_SAN_PHAM, MOI_TRUONG } from "./kiemSoDienThoai";
 
 const e = (s: unknown) =>
@@ -30,7 +31,7 @@ export function trangFormLoi(gt: Record<string, string>, loi: Record<string, str
   const chon = (ten: string, ds: readonly string[]) =>
     `<select name="${ten}" id="${ten}"${aria(ten)}><option value="">Chọn…</option>${ds.map((v) => `<option${(gt[ten] ?? "").trim() === v ? " selected" : ""}>${e(v)}</option>`).join("")}</select>`;
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Kiểm tra lại thông tin – SKV Lighting</title>
+<meta name="robots" content="noindex"><title>Kiểm tra lại thông tin – ${TEN_HIEN_THI}</title>
 <style>
 body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0a0c0f;color:#f5f5f7}
 main{max-width:560px;margin:0 auto;padding:40px 16px}h1{font-size:28px;line-height:1.2;margin:0 0 16px}

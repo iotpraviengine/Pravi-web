@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { linkZalo, soTel, type LienHeDuLieu } from "@/globals/LienHe";
 import type { DieuHuongHienThi, LkHienThi, MucHienThi } from "@/lib/dieuHuong";
+import { TEN_HIEN_THI } from "@/lib/site";
 
 import { ChanTrangDong } from "./ChanTrangDong";
 import s from "./ChanTrang.module.css";
@@ -94,11 +95,11 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
   return (
     <footer className={s.chan}>
       <div className={s.tren}>
-        <section className={s.thuongHieu} aria-label="SKV Lighting">
+        <section className={s.thuongHieu} aria-label={TEN_HIEN_THI}>
           <Link href="/" prefetch={false} className={s.logo}>
             {/* eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/ */}
             <img src="/images/brand/skv-logo-trang.svg" width={1487} height={925} alt="" loading="lazy" decoding="async" />
-            <span>SKV Lighting</span>
+            <span>{TEN_HIEN_THI}</span>
           </Link>
           <p className={s.cau}>{GIOI_THIEU}</p>
           {/* Một hàng biểu tượng tròn (người dùng 28/11): Zalo, email, rồi các kênh mạng xã hội trong CMS. */}
