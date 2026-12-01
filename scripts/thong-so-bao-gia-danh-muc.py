@@ -55,13 +55,17 @@ def dong(mt):
     return [d if d.startswith("- ") else "- " + d.lstrip("-• ").strip() for d in ds]
 
 
-KHOA = re.compile(r"(HUB75|cổng mạng|cổng quang|tải tối đa|triệu điểm ảnh|khoảng cách truyền|kênh vào|đầu vào|card đầu)", re.I)
+# Dòng khóa hạng 1 (điều quyết định chọn thiết bị: cổng ra, khả năng tải, khoảng cách truyền), hạng 2 (đầu vào, card).
+KHOA_1 = re.compile(r"(tải tối đa|triệu điểm ảnh|khoảng cách truyền|HUB75|nhóm dữ liệu|^- (tối đa )?\d+ (đầu vào|kênh))", re.I)
+KHOA_2 = re.compile(r"(^- đầu vào|card đầu (vào|ra)|^- \d+ cổng (mạng|quang))", re.I)
 
 
 def ngan_tu_danh_muc(ds):
-    """Dòng đầu (thiết bị là gì) + dòng về cổng / khả năng tải / khoảng cách truyền / đầu vào; thiếu thì lấy dòng kế tiếp."""
-    chon = [0] + [i for i in range(1, len(ds)) if KHOA.search(ds[i])]
-    chon = chon[:3]
+    """Dòng đầu (thiết bị là gì) + 2 dòng khóa (hạng 1 trước hạng 2, cùng hạng theo thứ tự danh mục); thiếu thì lấy dòng kế
+    tiếp. Giữ nguyên câu chữ của danh mục (không cắt đơn vị, điều kiện), in theo thứ tự danh mục."""
+    h1 = [i for i in range(1, len(ds)) if KHOA_1.search(ds[i])]
+    h2 = [i for i in range(1, len(ds)) if KHOA_2.search(ds[i]) and i not in h1]
+    chon = [0] + (h1 + h2)[:2]
     for i in range(1, len(ds)):
         if len(chon) >= 3:
             break

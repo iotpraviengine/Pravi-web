@@ -69,6 +69,8 @@ import * as migration_20261130_230100_thong_so_bao_gia_3_mau from './20261130_23
 import * as migration_20261201_090000_giay_dot1 from './20261201_090000_giay_dot1';
 import * as migration_20261201_100000_thong_so_bao_gia_thiet_bi from './20261201_100000_thong_so_bao_gia_thiet_bi';
 import * as migration_20261201_110000_bao_gia_toan_bo_thiet_bi from './20261201_110000_bao_gia_toan_bo_thiet_bi';
+import * as migration_20261201_120000_giay_g_energy from './20261201_120000_giay_g_energy';
+import * as migration_20261201_130000_gioi_thieu_muxwave from './20261201_130000_gioi_thieu_muxwave';
 
 export const migrations = [
   {
@@ -425,5 +427,15 @@ export const migrations = [
     up: migration_20261201_110000_bao_gia_toan_bo_thiet_bi.up,
     down: migration_20261201_110000_bao_gia_toan_bo_thiet_bi.down,
     name: '20261201_110000_bao_gia_toan_bo_thiet_bi',
+  },
+  {
+    up: migration_20261201_120000_giay_g_energy.up,
+    down: migration_20261201_120000_giay_g_energy.down,
+    name: '20261201_120000_giay_g_energy',
+  },
+  {
+    up: migration_20261201_130000_gioi_thieu_muxwave.up,
+    down: migration_20261201_130000_gioi_thieu_muxwave.down,
+    name: '20261201_130000_gioi_thieu_muxwave',
   },
 ];
