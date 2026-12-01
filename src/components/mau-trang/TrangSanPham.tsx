@@ -189,10 +189,18 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   // Ô "thông số chính" (critique 26/11, P1): chọn theo nhóm sản phẩm — mỗi loại thiết bị có bộ thông số quyết định mua riêng;
   // không khớp nhóm nào thì dùng danh sách chung. Bỏ dòng trùng nhãn, bỏ dấu ":" cuối nhãn, giá trị dài để ở bảng.
   const chuoiLoai = `${viTri.map((v) => v.ten).join(" ")} ${sp.ten}`.toLowerCase();
+  // Mạnh duyệt 01/12 (bảng 4 ô theo loại thiết bị, căn cứ báo giá thật): thứ tự = thứ tự ưu tiên; thiếu dòng nào thì lấy dòng kế
+  // tiếp trong danh sách, rồi tới các dòng còn lại của bảng. Nhóm khớp đầu tiên thắng — bộ chuyển quang trước bộ xử lý (cùng
+  // nằm dưới "Bộ xử lý hình ảnh"), cabin trước module.
+  const ngoaiTroi = /ngoài trời|outdoor/.test(chuoiLoai);
   const BO_THEO_NHOM: [RegExp, RegExp[]][] = [
-    [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, [/tải|load capacity|điểm ảnh/i, /thẻ vào tối đa/i, /thẻ ra tối đa/i, /tổng số lớp|^số lớp|lớp hiển thị/i, /số cổng vào|đầu vào tối đa|độ phân giải vào|độ phân giải tối đa/i, /preset/i]],
-    [/card nhận|receiving/, [/sức tải|độ phân giải tối đa/i, /nhóm dữ liệu|rgb song song/i, /điện áp/i, /kích thước/i]],
-    [/màn hình led|module|cabin|tủ led|màn led/, [/pitch|khoảng cách điểm/i, /độ sáng|brightness|nits/i, /tần số quét|refresh/i, /ip\d|chống nước|cấp bảo vệ/i, /kích thước (tủ|cabin|module)/i, /góc nhìn/i]],
+    [/chuyển đổi quang|fiber converter|\bcvt/, [/khoảng cách truyền|transmission distance/i, /chế độ quang|đơn mode|đa mode|single.?mode|multi.?mode|loại (sợi|cáp) quang/i, /cổng (ethernet|mạng)/i, /cổng quang/i, /bước sóng/i]],
+    [/card nhận|receiving/, [/sức tải|khả năng tải|tải tối đa|độ phân giải tối đa/i, /hub75|cổng hub/i, /nhóm dữ liệu|rgb song song/i, /gam màu|độ sâu màu|color depth/i, /điện áp/i]],
+    [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, [/tải tối đa|khả năng tải|dung lượng tải|sức tải|load capacity/i, /số cổng (ethernet )?ra|cổng (đầu )?ra|cổng mạng/i, /số cổng vào|cổng (đầu )?vào|^đầu vào|số đầu vào/i, /tổng số lớp|số lớp|lớp hiển thị|lớp hình|layer/i, /chiều rộng|chiều cao|độ phân giải (ra|đầu ra)/i, /thẻ (vào|ra) tối đa/i, /preset/i]],
+    [/nguồn led|bộ nguồn|power supply|g-energy/, [/điện áp ra|output voltage/i, /công suất/i, /điện áp vào|input voltage/i, /tản nhiệt|làm mát|cooling/i, /dòng ra|output current/i]],
+    [/cabin|tủ led/, [/pitch|khoảng cách điểm|bước điểm/i, /công nghệ|loại led|đóng gói|chip led/i, /kích thước (tủ|cabin|tấm)/i, /^độ sáng|brightness|nits/i, /tần số quét|refresh/i]],
+    [/module/, [/pitch|khoảng cách điểm|bước điểm/i, /kích thước module/i, /độ phân giải module/i, ngoaiTroi ? /ip\d|chống nước|cấp bảo vệ/i : /^độ sáng|brightness|nits/i, ngoaiTroi ? /^độ sáng|brightness|nits/i : /ip\d|chống nước|cấp bảo vệ/i]],
+    [/màn hình led|màn led/, [/pitch|khoảng cách điểm/i, /^độ sáng|brightness|nits/i, /tần số quét|refresh/i, /ip\d|chống nước|cấp bảo vệ/i, /kích thước (tủ|cabin|module)/i, /góc nhìn/i]],
     [/khói|haze|tuyết|bong bóng|lửa|pháo|hiệu ứng/, [/công suất tiêu thụ|^công suất/i, /lưu lượng|output|khối lượng khói/i, /dung tích|bình chứa/i, /khoảng cách phun|độ cao phun/i, /thời gian (làm nóng|gia nhiệt)/i, /điều khiển|dmx/i]],
     [/đèn|light|laser|par|moving/, [/^công suất|công suất (đèn|led|tiêu thụ)/i, /nguồn sáng|bóng led|laser/i, /góc (chiếu|beam)/i, /ip\d|chống nước|cấp bảo vệ/i, /điều khiển|dmx|kênh/i]],
   ];
@@ -202,6 +210,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     return k === -1 ? UU_TIEN.length : k;
   };
   const nhanSach = (t: string) => t.trim().replace(/\s*:\s*$/, "");
+  // Giá trị trong ô: phần trước "(" hoặc " – (" (phần giải thích để ở bảng đầy đủ), ví dụ "10.4 triệu pixel – (W-H) 16.384" → "10.4 triệu
+  // pixel"; khoảng giá trị "DC 3,8V – 5,5V" giữ nguyên.
+  const giaTriO = (h: HangThongSo) => giaTriHienThi(h).replace(/\s*(\s[–-]\s*)?\(.*$/, "").trim() || giaTriHienThi(h);
   const daNhan = new Set<string>();
   // Rà 28/11: hai ô cùng một số ("2.5mm" và "2,5mm") chỉ giữ một — so giá trị đã chuẩn hoá (dấu thập phân, khoảng trắng, hoa thường).
   const daGiaTri = new Set<string>();
@@ -209,8 +220,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const daLoai = new Set<number>(); // mỗi loại thông số (một dòng trong danh sách ưu tiên) chỉ lấy một ô
   const thongSoChinh = khongTrung(congKhai.length ? congKhai : (gocR as { thongSo?: HangThongSo[] | null } | null)?.thongSo?.filter((h) => h.ten && h.giaTri && !/^(giá|price|thương hiệu|xuất xứ|bảo hành)\b/i.test(h.ten.trim())) ?? [])
     .map((h, i) => ({ h: { ...h, ten: nhanSach(h.ten) }, i }))
-    .filter(({ h }) => !/^(model|mã|mã model|mã sản phẩm|tên sản phẩm|hãng|thương hiệu)$/i.test(h.ten))
-    .filter(({ h }) => (giaTriHienThi(h).replace(/\s*\(.*$/, "") || giaTriHienThi(h)).length <= 28 && h.ten.length <= 40)
+    .filter(({ h }) => !/^(model|mẫu|mã|mã model|mã sản phẩm|tên sản phẩm|hãng|thương hiệu)$/i.test(h.ten))
+    .filter(({ h }) => giaTriO(h).length <= 28 && h.ten.length <= 40)
     .sort((a, b) => thuHang(a.h.ten) - thuHang(b.h.ten) || a.i - b.i)
     .filter(({ h }) => {
       const k = h.ten.toLowerCase();
@@ -511,7 +522,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               <ul className={sp2.chinh} aria-label="Thông số chính" data-thong-so-chinh="">
                 {thongSoChinh.slice(0, 4).map((h, i) => (
                   <li key={i}>
-                    <b data-k="gia-tri">{giaTriHienThi(h).replace(/\s*\(.*$/, "") || giaTriHienThi(h)}</b>
+                    <b data-k="gia-tri">{giaTriO(h)}</b>
                     <span data-k="ten">{h.ten}</span>
                   </li>
                 ))}
