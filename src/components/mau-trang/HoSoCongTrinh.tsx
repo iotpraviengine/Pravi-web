@@ -7,9 +7,8 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { absolute } from "@/lib/site";
 
 import { AlbumCongTrinh, type AnhAlbum } from "./AlbumCongTrinh";
-import { idCua, idsCua, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
+import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, ngayVN, type Ref } from "./chung";
 import s from "./ho-so-cong-trinh.module.css";
-import sm from "./mau-trang.module.css";
 import { anhBiaCongTrinh, nhanKhongGian, srcAnhAlbum, type AnhAlbumCt } from "./TrangCongTrinh";
 import { VideoYoutube } from "./VideoYoutube";
 
@@ -123,6 +122,9 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
     { ten: "Hạng mục SKV thực hiện", gt: ct.vaiTro === "cung-cap" ? [ct.hangMuc, "cung cấp thiết bị cho đối tác"].filter(Boolean).join(" — ") : (ct.hangMuc ?? "") },
   ].filter((x, i, ds) => x.gt.trim() && ds.findIndex((y) => y.ten === x.ten) === i);
 
+  // Cấu hình: bỏ dòng lặp lại đúng giá trị đã có ở "Thông tin dự án" (rà trình bày 01/12).
+  const daCo = new Set(thongTin.map((x) => x.gt.trim().toLowerCase()));
+  const cauHinh = (ct.cauHinh ?? []).filter((c) => !daCo.has(c.thietBi.trim().toLowerCase()));
   const loaiTuVan = /đèn chiếu|đèn sân khấu/i.test(ct.ten) && !/LED/.test(ct.ten) ? "Đèn sân khấu" : "Màn hình LED";
   const tuongTu = await congTrinhTuongTu(payload, ct);
 
@@ -243,20 +245,40 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
           </section>
         ) : null}
 
-        {ct.cauHinh?.length || spTheoThuTu.length || bang.length ? (
+        {cauHinh.length || spTheoThuTu.length || bang.length ? (
           <section className={s.muc} aria-labelledby="cau-hinh">
             <h2 id="cau-hinh">Cấu hình kỹ thuật</h2>
-            {ct.cauHinh?.length ? (
-              <BangCuon nhan="Cấu hình thực tế của công trình" bang={[["Hạng mục", "Thiết bị / thông số"], ...ct.cauHinh.map((c) => [c.hangMuc, c.thietBi])]} />
+            {cauHinh.length ? (
+              <dl className={s.dsNhan}>
+                {cauHinh.map((c, i) => (
+                  <div key={i}>
+                    <dt>{c.hangMuc}</dt>
+                    <dd>{c.thietBi}</dd>
+                  </div>
+                ))}
+              </dl>
             ) : null}
             {spTheoThuTu.length ? (
               <>
                 <h3 className={s.tieuDePhu}>Sản phẩm sử dụng</h3>
-                <div className={`${sm.luoi} ${s.luoiSp}`}>
-                  {spTheoThuTu.map((x) => (
-                    <TheSanPham key={x.id} sp={x} />
-                  ))}
-                </div>
+                <ul className={s.dsSp}>
+                  {spTheoThuTu.map((x) => {
+                    const a = anhDau(x.anh);
+                    const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
+                    return (
+                      <li key={x.id}>
+                        <a href={duongDanChuan(x.slug)}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- ảnh sản phẩm */}
+                          <span className={s.dsSpAnh}>{a?.url ? <img src={a.url} alt="" loading="lazy" decoding="async" /> : null}</span>
+                          <span>
+                            <b>{x.ten}</b>
+                            {th && th.slug !== "chua-ro-hang" && th.ten ? <span className={s.dsSpHang}>{th.ten}</span> : null}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
               </>
             ) : null}
             {bang.length ? (

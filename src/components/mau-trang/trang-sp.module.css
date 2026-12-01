@@ -141,23 +141,22 @@
 /* Ô thông số chính: số lớn trên, nhãn dưới, nền xám */
 .chinh {
   list-style: none;
-  margin: 4px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 16px 24px;
 }
+/* Rà trình bày 01/12: bỏ nền xám từng ô — 4 thông số chính là danh sách giá trị–nhãn gọn, tách bằng khoảng trống. */
 .chinh li {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 14px 16px;
-  border-radius: 8px;
-  background: var(--o-nen);
+  padding: 2px 0;
 }
 .chinh b {
   display: block;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -392,15 +391,14 @@
 .dd {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 24px 40px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+/* Rà trình bày 01/12: đặc điểm là danh sách chữ (tiêu đề + 1–2 câu), không thẻ xám. */
 .dd li {
-  padding: 22px 22px 24px;
-  border-radius: 10px;
-  background: var(--o-nen);
+  padding: 0;
 }
 .dd h3 {
   margin: 0;
@@ -533,7 +531,7 @@
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   gap: 0 48px;
-  padding: 18px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
 }
 .nhomTs h3 {
@@ -555,7 +553,7 @@
 .bang td {
   text-align: left;
   vertical-align: top;
-  padding: 9px 0;
+  padding: 7px 0;
   line-height: 1.5;
 }
 .bang tr + tr th,
@@ -1183,10 +1181,7 @@ a.vid::before {
   }
   .dd {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  .dd li {
-    padding: 14px 16px;
+    gap: 16px;
   }
   .dd h3 {
     font-size: 16px;
@@ -1261,5 +1256,59 @@ a.vid::before {
   }
   .bang tr + tr td {
     border-top: 0;
+  }
+}
+
+/* Rà trình bày 01/12: bảng thông số không trải hết khung 1360 px — nhãn và giá trị gần nhau, dễ dò hàng. */
+.bangTs {
+  max-width: 1040px;
+}
+.nhomTsTron {
+  max-width: 760px;
+}
+/* Bảng ngắn (≤ 6 dòng) hiện đủ ở đầu trang: nhãn trái, giá trị phải, chọn/chép được; nút chép báo giá ngay dưới. */
+.tsNganKhoi {
+  margin-top: 8px;
+  scroll-margin-top: calc(var(--dau-cao, 64px) + 64px);
+}
+.tsNgan {
+  display: grid;
+  margin: 0;
+}
+.tsNgan > div {
+  display: grid;
+  grid-template-columns: minmax(96px, 38%) minmax(0, 1fr);
+  gap: 16px;
+  padding: 8px 0;
+}
+.tsNgan > div + div {
+  border-top: 1px solid var(--duong-mo);
+}
+.tsNgan dt {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.tsNgan dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .tsNgan > div {
+    grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 7px 0;
+  }
+}
+@media (max-width: 339px) {
+  .tsNgan > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
 }

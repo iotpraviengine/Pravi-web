@@ -381,3 +381,11 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* 01/12: dải chip nhóm cuộn ngang trong khung — nav và khối sản phẩm không được nở theo bề rộng dải chip (điện thoại tràn
+   531 px ở /den-follow/, /den-laser/…). */
+.chipNhom,
+.khoiSp {
+  min-width: 0;
+  max-width: 100%;
+}

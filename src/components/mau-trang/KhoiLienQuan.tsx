@@ -227,7 +227,7 @@ export async function KhoiDuAnDung({ spIds, tieuDe, khongGian = [] }: { spIds: n
       <h2 id="du-an-dung" className={s.tieuDeKhoi}>
         {tieuDe}
       </h2>
-      <ul className={s.luoiTaiLieu}>
+      <ul className={`${s.luoiTaiLieu} ${s.luoiDuAnGon}`}>
         {ds.map(({ c, dich }) => (
           <li key={c.id}>
             <a href={dich}>

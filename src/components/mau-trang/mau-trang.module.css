@@ -2582,3 +2582,58 @@ a.theDuAn:focus-visible {
     transform: none;
   }
 }
+
+/* ===== Rà trình bày dữ liệu 01/12 (Mạnh: "ít thông tin mà dựng thành thẻ lớn, nhiều nền xám"). Đặt cuối tệp để thắng các
+   quy tắc cũ cùng độ ưu tiên. Giữ một lớp nền xám ở khung cấu hình điển hình; bỏ nền ở các lớp bên trong và ở khối chỉ có chữ. */
+/* Thiết bị trong cấu hình: danh sách chấm, không ô xám lồng trong ô xám. */
+.dsThietBi {
+  gap: 4px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.dsThietBi li {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  line-height: 1.5;
+}
+.dsThietBi li::marker {
+  color: var(--text-2);
+}
+/* Sai lầm thường gặp: mỗi ý một đoạn ngắn, không thẻ. */
+.luoiLuuY {
+  gap: 12px 40px;
+}
+.luoiLuuY > li {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+@media (min-width: 760px) {
+  .luoiLuuY {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+}
+/* Quy trình: giữ số bước, bỏ ô nền. */
+.quyTrinh li {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+/* Dự án SKV đã làm: danh sách liên kết gọn (tên + nơi lắp), không thẻ xám. */
+.luoiDuAnGon {
+  gap: 0 40px;
+}
+.luoiDuAnGon a {
+  padding: 12px 0;
+  border-radius: 0;
+  background: none;
+}
+.luoiDuAnGon a:hover {
+  background: none;
+}
+.luoiDuAnGon a:hover .tenTaiLieu,
+.luoiDuAnGon a:focus-visible .tenTaiLieu {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

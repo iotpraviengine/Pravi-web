@@ -270,6 +270,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         (goc?.thongSo ?? []).filter((h) => h.ten && h.giaTri && !/^(giá|price)\b/i.test(h.ten.trim()) && !/^(hạng mục|thông số( kỹ thuật)?|specifications?)$/i.test(h.ten.trim())),
       );
   const bangHien = congKhai.length ? congKhai : thongSoSkv;
+  // Rà trình bày 01/12 (Mạnh): bảng ngắn (≤ 6 dòng) hiện ĐỦ ngay cạnh phần giới thiệu, thay 4 ô thông số chính — không lặp lại
+  // thành bảng riêng phía dưới. Dữ liệu, đơn vị, điều kiện giữ nguyên (giaTriHienThi, không cắt ngoặc).
+  const tsNgan = bangHien.length >= 1 && bangHien.length <= 6;
   // Gom theo nhóm thông số (thongSoTheoNhom chỉ nhận hàng đã đối chiếu; bảng SKV cũng cần gom nên gom tại đây).
   // Mẫu 26/11: mỗi nhóm một hàng — gom mọi dòng cùng tên nhóm (dữ liệu cũ hay xen kẽ nhóm), giữ thứ tự xuất hiện đầu.
   // Tên nhóm trùng tiêu đề phần ("Thông số kỹ thuật") coi như không có nhóm; chỉ một nhóm thì hiện bảng liền, không tên.
@@ -518,7 +521,20 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             )}
           </div>
           <div className={`${sp2.thongTin} ${sp2.duoi}`} data-lop="chu">
-            {thongSoChinh.length >= 2 ? (
+            {tsNgan ? (
+              <div id="thong-so" className={sp2.tsNganKhoi}>
+                <h2 className="sr-only">Thông số kỹ thuật</h2>
+                <dl className={sp2.tsNgan} data-thong-so-chinh="">
+                  {bangHien.map((h, i) => (
+                    <div key={i}>
+                      <dt>{h.ten.trim().replace(/\s*:\s*$/, "")}</dt>
+                      <dd>{giaTriHienThi(h)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} ma={sp.baoGia.maBaoGia} /> : null}
+              </div>
+            ) : thongSoChinh.length >= 2 ? (
               <ul className={sp2.chinh} aria-label="Thông số chính" data-thong-so-chinh="">
                 {thongSoChinh.slice(0, 4).map((h, i) => (
                   <li key={i}>
@@ -528,7 +544,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 ))}
               </ul>
             ) : null}
-            {bangChinh.length >= 2 ? (
+            {!tsNgan && bangChinh.length >= 2 ? (
               <table className={sp2.bangChinh} data-thong-so-chinh="">
                 <caption>Thông số chính</caption>
                 <tbody>
@@ -567,7 +583,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 <a className={`${sp2.nut} ${sp2.vien}`} href="#tai-ve">
                   {catalog.length ? "Tải catalogue" : "Xem tài liệu"}
                 </a>
-              ) : bangHien.length ? (
+              ) : bangHien.length && !tsNgan ? (
                 <a className={`${sp2.nut} ${sp2.vien}`} href="#thong-so">
                   Xem thông số
                 </a>
@@ -668,8 +684,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             )
           : null}
 
-        {/* 5. Thông số kỹ thuật: tiêu đề + nguồn trái, ô tìm phải; mỗi nhóm một hàng (tên nhóm trái, bảng phải). */}
-        {gap(
+        {/* 5. Thông số kỹ thuật: tiêu đề + nguồn trái, ô tìm phải; mỗi nhóm một hàng (tên nhóm trái, bảng phải).
+            Bảng ngắn đã hiện đủ ở đầu trang (tsNgan) thì không lặp lại phần này. */}
+        {tsNgan ? null : gap(
           "thong-so",
           "Thông số đầy đủ",
         <section className={sp2.phan} aria-labelledby="thong-so">
