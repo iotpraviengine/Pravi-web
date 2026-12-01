@@ -450,7 +450,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
                 {th!.hoSoPhanPhoi.anhGiay
                   .filter((a) => a?.url)
                   .map((a) => (
-                    <img key={a.url!} src={a.url!} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
+                    <img key={a.url!} src={a.url!.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "")} alt={a.alt || `Giấy chứng nhận phân phối ${th!.ten}`} loading="lazy" />
                   ))}
               </div>
             ) : null}

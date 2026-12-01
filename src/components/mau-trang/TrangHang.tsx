@@ -143,7 +143,9 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
 
   const coGiay = th ? phanPhoiHien(th) : false;
   const hs = th?.hoSoPhanPhoi;
-  const giay = coGiay ? (anhDau(hs?.anhGiay as Ref[] | undefined) as { url?: string; width?: number | null; height?: number | null; alt?: string | null } | null) : null;
+  const giayGoc = coGiay ? (anhDau(hs?.anhGiay as Ref[] | undefined) as { url?: string; width?: number | null; height?: number | null; alt?: string | null } | null) : null;
+  // 01/12: ảnh giấy tải lên Payload có URL kèm serverURL và "/" cuối (trailingSlash) — dùng đường dẫn tương đối như ảnh lưới.
+  const giay = giayGoc?.url ? { ...giayGoc, url: giayGoc.url.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") } : giayGoc;
   const quanHe = coGiay && hs?.phamVi ? hs.phamVi : th?.vaiTro === "nha-phan-phoi-chinh-thuc" ? `${th.huyHieu?.trim() || "Phân phối chính hãng"} ${th.ten}` : null;
 
   const slugLogo = (th?.slug ?? n.slug).replace(/-mled$/, "");
