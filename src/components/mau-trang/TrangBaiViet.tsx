@@ -12,6 +12,7 @@ import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
 import { anhDau, chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheSanPham, type AnhCongKhai, type Ref, type TheBai } from "./chung";
+import { coHoSo, HoSoCongTrinh, type CongTrinhHoSo } from "./HoSoCongTrinh";
 import { MucLucBai } from "./MucLucBai";
 import { nhanKhongGian } from "./TrangCongTrinh";
 import s from "./bai-viet.module.css";
@@ -143,7 +144,10 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
     limit: 1,
     depth: 1,
     overrideAccess: false,
-    select: { ten: true, diaDiem: true, loaiKhongGian: true, nam: true, buocDiemAnh: true, dienTich: true, anh: true, sanPhamDaDung: true, xacMinh: true },
+    select: {
+      ten: true, diaDiem: true, loaiKhongGian: true, nam: true, buocDiemAnh: true, dienTich: true, anh: true, sanPhamDaDung: true, xacMinh: true,
+      vaiTro: true, hangMuc: true, moDau: true, thongTinNhanh: true, yeuCau: true, giaiPhap: true, ketQua: true, cauHinh: true, moRong: true, video: true, album: true,
+    },
   });
   // Phần cấu hình (bước điểm ảnh, diện tích, thiết bị): collection tự ẩn với khách khi chưa xác minh (cần xacMinh trong select).
   const ct = ctR.docs[0]
@@ -159,6 +163,10 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         sanPhamDaDung?: Ref[] | null;
       })
     : undefined;
+  // Công trình đã có "Hồ sơ công trình" (01/12): trang dự án dùng mẫu hồ sơ, không hiện nội dung bài cũ.
+  if (ct && coHoSo(ct as unknown as CongTrinhHoSo)) {
+    return <HoSoCongTrinh ct={ct as unknown as CongTrinhHoSo} bai={b as never} url={absolute(duongDanChuan(b.slug))} />;
+  }
   const idsThietBi = ct ? idsCua(ct.sanPhamDaDung) : [];
   const thietBi = idsThietBi.length ? (await laySanPhamCongKhai({ id: { in: idsThietBi } }, 12)).docs : [];
   const cm0 = (cmR?.docs ?? []) as unknown as { id: number | string; ten: string; slug: string }[];
@@ -461,7 +469,9 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                     <h2 id="sp-lien-quan">{laTin ? "Sản phẩm nhắc tới" : "Sản phẩm liên quan"}</h2>
                     <ul className={s.dsKhung}>
                       {sp.map((x) => {
-                        const hang = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string }).ten : null;
+                        const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
+                        // Hãng giữ chỗ "Chưa rõ hãng" không hiện ra khách.
+                        const hang = th && th.slug !== "chua-ro-hang" && th.ten !== "Chưa rõ hãng" ? th.ten : null;
                         return (
                           <li key={x.id}>
                             <a href={duongDanChuan(x.slug)}>
@@ -500,7 +510,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                   </aside>
                 ) : null}
 
-                {truoc || sau ? (
+                {!ct && (truoc || sau) ? (
                   <nav className={s.truocSau} aria-label="Bài trước, bài sau">
                     {truoc ? (
                       <a href={duongDanChuan(truoc.slug)}>

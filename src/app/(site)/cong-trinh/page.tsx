@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { anhDau, idCua, layPayload, PhanTrang } from "@/components/mau-trang/chung";
+import { dongPhuCongTrinh } from "@/components/mau-trang/HoSoCongTrinh";
+import { idCua, layPayload, PhanTrang } from "@/components/mau-trang/chung";
 import s from "@/components/mau-trang/mau-trang.module.css";
-import { dichCongTrinh, NHAN_KHONG_GIAN, nhanKhongGian, type CongTrinhCongKhai } from "@/components/mau-trang/TrangCongTrinh";
+import { anhBiaCongTrinh, dichCongTrinh, NHAN_KHONG_GIAN, type AnhAlbumCt, type CongTrinhCongKhai } from "@/components/mau-trang/TrangCongTrinh";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { docSoTrang, MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { siteUrl } from "@/lib/site";
@@ -54,12 +55,12 @@ export default async function CongTrinhPage({ searchParams }: Props) {
     sort: ["-ngay", "-id"],
     depth: 1,
     overrideAccess: false,
-    select: { ten: true, diaDiem: true, loaiKhongGian: true, buocDiemAnh: true, anh: true, slug: true, baiViet: true, xacMinh: true },
+    select: { ten: true, diaDiem: true, loaiKhongGian: true, buocDiemAnh: true, anh: true, album: true, vaiTro: true, slug: true, baiViet: true, xacMinh: true },
   });
   const soTrang = tongSoTrang(r.totalDocs);
   if (trang > soTrang && trang > 1) notFound();
   // Bước điểm ảnh: collection tự ẩn với khách khi chưa xác minh (beforeRead cần xacMinh trong select).
-  const ds = r.docs as unknown as CongTrinhCongKhai[];
+  const ds = r.docs as unknown as (CongTrinhCongKhai & { album?: AnhAlbumCt[] | null; vaiTro?: string | null })[];
   // Bài dự án gắn với công trình: chỉ trỏ tới khi bài đang xuất bản (đọc với quyền khách).
   const idsBai = ds.map((c) => idCua(c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
   const baiR = idsBai.length
@@ -83,7 +84,10 @@ export default async function CongTrinhPage({ searchParams }: Props) {
         <p className={s.danDuAn}>{dinhDangSo(tatCa.totalDocs)} công trình màn hình LED, đèn sân khấu SKV đã cung cấp và thi công trên toàn quốc.</p>
       </div>
       {loc.length > 1 ? (
-        <nav className={s.locDuAn} aria-label="Lọc theo không gian">
+        <nav className={s.locDuAn} aria-label="Lọc theo không gian" aria-describedby="goi-y-loc">
+          <p id="goi-y-loc" className={s.goiYLoc}>
+            Vuốt ngang để xem thêm nhóm
+          </p>
           <ul>
             <li>
               <Link href="/cong-trinh/" prefetch={false} aria-current={kg ? undefined : "page"}>
@@ -105,12 +109,13 @@ export default async function CongTrinhPage({ searchParams }: Props) {
         <div className={s.luoiDuAn}>
           {ds.map((ct, i) => {
             const dich = dichCongTrinh(ct, baiSong);
-            const anh = anhDau(ct.anh);
+            // Ảnh đại diện: ảnh hoàn thiện đã chọn trong album (01/12), không có thì ảnh đầu.
+            const anh = anhBiaCongTrinh(ct);
             const than = (
               <>
-                <span className={s.anhDuAn}>{anh ? <img src={anh.url!} alt="" loading={i < 6 ? undefined : "lazy"} decoding="async" /> : null}</span>
+                <span className={s.anhDuAn}>{anh ? <img src={anh.url} alt="" loading={i < 6 ? undefined : "lazy"} decoding="async" /> : null}</span>
                 <h2>{ct.ten}</h2>
-                <p className={s.theHang}>{[kg ? null : nhanKhongGian(ct.loaiKhongGian), ct.diaDiem, ct.buocDiemAnh].filter(Boolean).join(" · ")}</p>
+                <p className={s.theHang}>{dongPhuCongTrinh(ct, Boolean(kg))}</p>
               </>
             );
             return dich ? (

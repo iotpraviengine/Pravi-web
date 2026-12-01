@@ -2453,6 +2453,26 @@ main > .nhomKhac {
 .locDuAn ul::-webkit-scrollbar {
   display: none;
 }
+/* Điện thoại (01/12): dải lọc cuộn ngang — mép phải mờ dần + dòng gợi ý cho thấy còn nhóm ngoài màn hình. */
+.goiYLoc {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+@media (max-width: 899px) {
+  .locDuAn ul {
+    margin-right: -16px;
+    padding-right: 32px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    scroll-padding-inline: 16px;
+  }
+}
+@media (min-width: 900px) {
+  .goiYLoc {
+    display: none;
+  }
+}
 @media (min-width: 900px) {
   .locDuAn ul {
     flex-wrap: wrap;

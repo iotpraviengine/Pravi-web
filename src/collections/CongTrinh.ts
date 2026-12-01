@@ -64,6 +64,90 @@ export const CongTrinh: CollectionConfig = {
     { name: "anh", label: "Ảnh (ảnh đầu là ảnh bìa)", type: "upload", relationTo: "media", hasMany: true },
     { name: "sanPhamDaDung", label: "Sản phẩm đã dùng", type: "relationship", relationTo: "san-pham", hasMany: true },
     {
+      // Hồ sơ công trình (01/12, Mạnh: "khách nhìn nhanh biết SKV làm gì, quy mô, kết quả"): biên tập từ bài dự án gốc, chỉ dữ
+      // kiện bài có. Trống hết thì trang dự án hiện nội dung bài như cũ. Không thay phần cần xác minh ở trên (bước điểm ảnh,
+      // diện tích, sản phẩm đã dùng vẫn chỉ hiện khi kỹ thuật xác minh).
+      type: "collapsible",
+      label: "Hồ sơ công trình",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "vaiTro",
+          label: "Vai trò của SKV",
+          type: "select",
+          options: [
+            { label: "Thi công tại công trình", value: "thi-cong" },
+            { label: "Cung cấp thiết bị cho đối tác", value: "cung-cap" },
+          ],
+        },
+        { name: "hangMuc", label: "Hạng mục SKV thực hiện", type: "text" },
+        { name: "moDau", label: "Câu mở đầu (1–2 câu, chỉ dữ kiện)", type: "textarea" },
+        {
+          name: "thongTinNhanh",
+          label: "Thông tin nhanh (màn hình, kích thước, số lượng, thời gian…)",
+          type: "array",
+          fields: [
+            { name: "nhan", label: "Nhãn", type: "text", required: true },
+            { name: "giaTri", label: "Giá trị", type: "text", required: true },
+          ],
+        },
+        { name: "yeuCau", label: "Yêu cầu thực tế", type: "array", fields: [{ name: "doan", label: "Đoạn", type: "textarea", required: true }] },
+        { name: "giaiPhap", label: "Giải pháp SKV triển khai", type: "array", fields: [{ name: "doan", label: "Đoạn", type: "textarea", required: true }] },
+        { name: "ketQua", label: "Kết quả bàn giao", type: "array", fields: [{ name: "doan", label: "Đoạn", type: "textarea", required: true }] },
+        {
+          name: "cauHinh",
+          label: "Cấu hình kỹ thuật thực tế",
+          type: "array",
+          fields: [
+            { name: "hangMuc", label: "Hạng mục", type: "text", required: true },
+            { name: "thietBi", label: "Thiết bị / thông số", type: "text", required: true },
+          ],
+        },
+        {
+          name: "moRong",
+          label: "Bảng tham khảo mở rộng",
+          type: "group",
+          fields: [
+            { name: "tieuDe", label: "Tiêu đề", type: "text" },
+            { name: "bang", label: "Bảng (mảng các hàng, hàng đầu là tiêu đề cột)", type: "json" },
+          ],
+        },
+        {
+          name: "video",
+          label: "Video",
+          type: "array",
+          fields: [
+            { name: "youtubeId", label: "Mã video YouTube", type: "text", required: true },
+            { name: "moTa", label: "Mô tả", type: "text" },
+          ],
+        },
+        {
+          name: "album",
+          label: "Album ảnh (có chú thích)",
+          type: "array",
+          fields: [
+            { name: "anh", label: "Ảnh trong thư viện", type: "upload", relationTo: "media" },
+            { name: "duongDan", label: "Hoặc đường dẫn ảnh (ảnh bài cũ)", type: "text" },
+            {
+              name: "loai",
+              label: "Loại ảnh",
+              type: "select",
+              defaultValue: "hoan-thien",
+              options: [
+                { label: "Hoàn thiện", value: "hoan-thien" },
+                { label: "Thi công", value: "thi-cong" },
+                { label: "Bản vẽ", value: "ban-ve" },
+                { label: "Thiết bị", value: "thiet-bi" },
+                { label: "Khác", value: "khac" },
+              ],
+            },
+            { name: "chuThich", label: "Chú thích", type: "text" },
+            { name: "laBia", label: "Ảnh đại diện", type: "checkbox" },
+          ],
+        },
+      ],
+    },
+    {
       name: "baiViet",
       label: "Bài dự án gốc",
       type: "relationship",

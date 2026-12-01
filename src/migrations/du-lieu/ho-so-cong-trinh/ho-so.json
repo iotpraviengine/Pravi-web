@@ -1,0 +1,4815 @@
+[
+ {
+  "id": 1,
+  "slugBai": "lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi",
+  "tenCu": "Màn hình LED hội họp P2 tại Bộ Y tế, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Bộ Y tế Hà Nội",
+  "diaDiem": "Bộ Y tế, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED phòng họp",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2 indoor cho phòng họp của Bộ Y tế tại Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2 indoor"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Phòng họp Bộ Y tế, Hà Nội (phòng họp dưới 100 m²)"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2–3 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Phòng họp dưới 100 m², khoảng cách từ người xem đến màn hình gần.",
+   "Màn hình dùng để trình chiếu slide, hình ảnh, video, họp trực tuyến qua các điểm cầu.",
+   "Thay thế máy chiếu cũ và backdrop bạt, decal."
+  ],
+  "giaiPhap": [
+   "Lắp màn hình LED P2 indoor cho phòng họp."
+  ],
+  "ketQua": [],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "_qgErtJV4K8",
+    "moTa": "Video màn hình LED P2 tại phòng họp Bộ Y tế"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp màn trong phòng họp Bộ Y tế",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn hiển thị sau lắp đặt, chạy thử nội dung",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi-3-711x400.png"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module LED P2, mặt trước và mặt sau",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi-1-727x400.jpg"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "slugBai": "lap-dat-man-hinh-led-hoi-truong-leyard-gxy2-5-tai-dien-bien",
+  "tenCu": "Màn hình LED hội trường Leyard GXY2.5 tại Điện Biên",
+  "ten": null,
+  "diaDiemCu": "Điện Biên",
+  "diaDiem": "Điện Biên",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Tư vấn, cung cấp và lắp đặt màn hình LED hội trường",
+  "moDau": "SKV tư vấn, cung cấp và lắp đặt màn hình LED Leyard GXY2.5 cho hội trường của một đối tác tại Điện Biên.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Leyard GXY2.5"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường công ty tại Điện Biên"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "SKV đề xuất dòng Leyard GXY2.5 cho hội trường."
+  ],
+  "ketQua": [
+   "Khách hàng đã nghiệm thu màn hình."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "jJqpTsB6SBE",
+    "moTa": "Video màn hình LED hội trường tại Điện Biên"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trong hội trường lúc bàn giao",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/lap-dat-man-hinh-led-hoi-truong-leyard-gxy2-5-tai-dien-bien/0.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module LED GXY2.5",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/05/module-led-gxy2.5-leyard-400x400.jpg"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "slugBai": "lap-dat-man-hinh-led-p2-5-hoi-hop-tai-toa-thap-itc-ha-noi",
+  "tenCu": "Màn hình LED hội họp P2.5 tại tòa tháp ITC, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Tòa Tháp ITC Hà Nội",
+  "diaDiem": "Tòa tháp ITC, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED P2.5 indoor",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2.5 indoor cho phòng họp tại tòa tháp ITC Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Phòng họp tại tòa tháp ITC Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2–3 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn hình dùng để trình chiếu hình ảnh, video; tổ chức sự kiện, hội nghị; họp trực tuyến và đào tạo cán bộ công nhân viên."
+  ],
+  "giaiPhap": [
+   "Lắp màn hình LED P2.5 indoor tại phòng họp."
+  ],
+  "ketQua": [
+   "Chạy thử màn hình trước khi bàn giao cho khách hàng (có video)."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "t9IvM9CsAY4",
+    "moTa": "Chạy thử màn hình LED P2.5 tại phòng họp tòa tháp ITC trước khi bàn giao"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED phòng họp đang trình chiếu",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p2.5-hoi-hop-tai-toa-thap-itc-ha-noi-711x400.png"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module LED P2.5",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/05/module-led-p2.5-indoor-skv.jpg"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "slugBai": "lap-dat-man-hinh-led-su-kien-tai-trung-tam-tcsk-tp-vinh",
+  "tenCu": "Màn hình LED sự kiện tại Trung tâm tổ chức sự kiện TP. Vinh",
+  "ten": null,
+  "diaDiemCu": "Trung Tâm TCSK TP Vinh",
+  "diaDiem": "Trung tâm Tổ chức sự kiện TP. Vinh",
+  "loaiKhongGianCu": "san-khau-su-kien",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt 1 màn hình LED P3 cho sân khấu sự kiện của Trung tâm tổ chức sự kiện TP Vinh, Nghệ An.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P3"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "1 màn"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sân khấu sự kiện, Trung tâm tổ chức sự kiện TP Vinh, Nghệ An"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Lắp 1 màn hình LED P3 cho sân khấu sự kiện của trung tâm."
+  ],
+  "ketQua": [
+   "Lắp xong màn hình LED P3 và chạy thử trước khi bàn giao cho khách hàng (có video chạy thử)."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "c3KBUeSv9GA",
+    "moTa": "Chạy thử màn hình LED P3 trước khi bàn giao tại Trung tâm tổ chức sự kiện TP Vinh"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sân khấu chạy nội dung 4K",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/lap-dat-man-hinh-led-su-kien-tai-trung-tam-tcsk-tp-vinh/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn lắp xong, chưa chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/07/lap-dat-man-hinh-led-su-kien-tai-trung-tam-tcsk-tp-vinh-2-min.png"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "slugBai": "lap-dat-man-hinh-led-va-den-san-khau-tai-truong-quay-binh-minh",
+  "tenCu": "Màn hình LED và đèn sân khấu tại trường quay Bình Minh",
+  "ten": null,
+  "diaDiemCu": "Trường Quay Bình Minh",
+  "diaDiem": "Trường quay Bình Minh",
+  "loaiKhongGianCu": "san-khau-su-kien",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Thiết kế, cung cấp và lắp đặt màn hình LED; cung cấp đèn sân khấu",
+  "moDau": "SKV thiết kế và lắp đặt màn hình LED P3.91 indoor 64 m² và cung cấp đèn sân khấu cho trường quay Bình Minh.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P3.91 indoor, viền LED dây matrix"
+   },
+   {
+    "nhan": "Diện tích",
+    "giaTri": "64 m²"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Trường quay Bình Minh"
+   }
+  ],
+  "yeuCau": [
+   "Trường quay cần màn hình truyền tải hình ảnh tới khán giả, có thể lắp đặt và di chuyển nhanh (tính lưu động)."
+  ],
+  "giaiPhap": [
+   "Màn hình LED P3.91 indoor diện tích 64 m², dòng dùng được cho lắp đặt lưu động.",
+   "LED dây matrix chạy quanh viền màn.",
+   "Đèn Moving Head Beam 260W và đèn Par LED Sagi, bố trí theo sơ đồ lắp đặt do SKV thiết kế; Par LED chiếu tạo cảnh và chiếu sáng nền sân khấu."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Màn hình",
+    "thietBi": "LED P3.91 indoor"
+   },
+   {
+    "hangMuc": "Đèn moving head",
+    "thietBi": "Moving Head Beam 260W"
+   },
+   {
+    "hangMuc": "Đèn par",
+    "thietBi": "Par LED Sagi"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "et_OtlmIDwk",
+    "moTa": "Nghiệm thu màn hình LED và đèn sân khấu tại trường quay Bình Minh"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin LED dùng cho trường quay",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-va-den-san-khau-tai-truong-quay-binh-minh-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Trường quay với màn LED và đèn sân khấu",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/lap-dat-man-hinh-led-va-den-san-khau-tai-truong-quay-binh-minh/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "slugBai": "lap-rap-cabin-led-p4-outdoor-cho-phong-kham-da-khoa-50-hang-bun",
+  "tenCu": "Cabin LED P4 outdoor cho Phòng khám Đa khoa 50 Hàng Bún, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Phòng Khám Đa Khoa Số 50 Hàng Bún, Hà Nội",
+  "diaDiem": "Phòng khám Đa khoa 50 Hàng Bún, Hà Nội",
+  "loaiKhongGianCu": "quang-cao-ngoai-troi",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": null,
+  "hangMuc": "Lắp ráp cabin LED P4 outdoor để chuẩn bị lắp đặt màn hình LED ngoài trời",
+  "moDau": "SKV lắp ráp cabin LED P4 outdoor để chuẩn bị lắp đặt màn hình LED ngoài trời cho dự án cải tạo Phòng khám Đa khoa số 50 Hàng Bún và Trung tâm Y tế phường Quán Thánh, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Cabin LED P4 outdoor, khung sắt có cửa"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Khu vực ngoài trời tại Phòng khám Đa khoa số 50 Hàng Bún và Trung tâm Y tế phường Quán Thánh, Hà Nội"
+   }
+  ],
+  "yeuCau": [
+   "Đơn vị cần màn hình LED đặt ở khu vực ngoài trời để trình chiếu thông tin y khoa."
+  ],
+  "giaiPhap": [
+   "Dùng cabin LED P4 outdoor khung sắt có cửa, ghép từ module LED P4 outdoor.",
+   "Bước 1: chuẩn bị module LED P4 outdoor, card màn hình Kystar, bộ nguồn CZCL 5V 60A, khung xương cabin có cửa và cáp tín hiệu.",
+   "Bước 2: xếp module lên khung xương, căn phẳng, không xô lệch, cố định bằng đinh vít. Bước 3: bố trí và đấu nối dây nguồn, card màn hình, cáp tín hiệu trong cabin.",
+   "Bước 4: kiểm tra hiển thị cabin, xử lý lỗi nếu có. Bước 5: hoàn thiện, chuẩn bị lắp đặt tại công trình."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Module",
+    "thietBi": "Module LED P4 outdoor, bóng SMD1921"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "Kystar"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V 60A"
+   },
+   {
+    "hangMuc": "Khung cabin",
+    "thietBi": "Khung sắt có cửa (2 cửa)"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "ban-ve",
+    "chuThich": "Sơ đồ lắp đặt màn P4 ngoài trời",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/so-do-lap-dat-man-hinh-led-cho-phong-kham-da-khoa-50-hang-bun.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin LED P4 outdoor lắp ráp tại xưởng",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/10/Cabinh-led-P4-outdoor-2-cua.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt sau cabin: bộ nguồn và card",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/lap-rap-cabin-led-p4-outdoor-cho-phong-kham-da-khoa-50-hang-bun/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "slugBai": "man-hinh-led-hoi-truong-p3-indoor-tai-bac-ninh",
+  "tenCu": "Màn hình LED hội trường P3 indoor tại Bắc Ninh",
+  "ten": null,
+  "diaDiemCu": "Bắc Ninh",
+  "diaDiem": "Bắc Ninh",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Tư vấn và thi công màn hình LED hội trường",
+  "moDau": "SKV thi công màn hình LED P3 indoor kích thước 4992 × 2496 mm cho hội trường của một đơn vị tại Bắc Ninh.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED P3 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "4992 × 2496 mm (khoảng 5 m × 2,5 m)"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường của một đơn vị tại Bắc Ninh"
+   }
+  ],
+  "yeuCau": [
+   "Màn hình cho hội trường tương đối lớn của đơn vị, dùng cho họp và sự kiện."
+  ],
+  "giaiPhap": [
+   "Màn LED P3 indoor 4992 × 2496 mm.",
+   "Card điều khiển NovaStar DH7512-S, bộ xử lý hình ảnh NovaStar VC4 (đầu vào HDMI, DVI, DP), nguồn G-Energy."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Card điều khiển",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar VC4"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "qv-652kUAsg",
+    "moTa": "Video màn hình LED hội trường P3 indoor tại Bắc Ninh"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử hình khi khu vực còn đang thi công",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/03/SKV-Thi-Cong-Man-Hinh-LED-Hoi-Truong-P3-Indoor-Tai-Bac-Ninh-3.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn sau khi ghép module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/03/SKV-Thi-Cong-Man-Hinh-LED-Hoi-Truong-P3-Indoor-Tai-Bac-Ninh.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung và module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/03/SKV-Thi-Cong-Man-Hinh-LED-Hoi-Truong-P3-Indoor-Tai-Bac-Ninh-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/Novastar-DH7512-S-3.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ xử lý hình ảnh",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/Bo-xu-ly-hinh-anh-Novastar-VC4-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường sau bàn giao",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/man-hinh-led-hoi-truong-p3-indoor-tai-bac-ninh/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "slugBai": "man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang",
+  "tenCu": "Màn hình LED P2.5 indoor tại Việt Yên, Bắc Giang",
+  "ten": null,
+  "diaDiemCu": "Việt Yên, Bắc Giang",
+  "diaDiem": "Việt Yên, Bắc Giang",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 6,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED P2.5 indoor",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2.5 indoor 2.4 × 4.16 m tại Việt Yên, Bắc Giang. Đây là công trình màn LED P2.5 indoor thứ hai của SKV tại khu vực, sau công trình ở Trung tâm văn hóa huyện Việt Yên.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "2.4 × 4.16 m"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Việt Yên, Bắc Giang"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "02 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn hình LED P2.5 indoor 2.4 × 4.16 m.",
+   "Bộ xử lý NovaStar VC4, card nhận NovaStar DH7512-S, bộ nguồn G-Energy J300V5.0A4."
+  ],
+  "ketQua": [
+   "Hoàn thiện trong 02 ngày."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý",
+    "thietBi": "NovaStar VC4"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy J300V5.0A4"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "IJKR3igiD3M",
+    "moTa": "Video màn hình LED P2.5 indoor tại Việt Yên, Bắc Giang"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED với dàn đèn moving head phía trên",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2025/01/Man-Hinh-Led-P2.5-Indoor-Tai-Viet-Yen-3.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn trình chiếu video",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Man-Hinh-Led-P2.5-Indoor-Tai-Viet-Yen.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Nhìn chính diện màn và sân khấu",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung màn và dàn đèn trước khi chạy hình",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang/2.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Chạy thử nội dung, sân khấu đang hoàn thiện",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang/3.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn và sân khấu nhìn chếch bên phải",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang/4.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn và loa nhìn chếch bên trái",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/man-hinh-led-p2-5-indoor-tai-viet-yen-bac-giang/5.webp"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "slugBai": "man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat",
+  "tenCu": "Màn hình LED P2 indoor tại phòng họp Bến xe Giáp Bát",
+  "ten": null,
+  "diaDiemCu": "Phòng Họp Bến Xe Giáp Bát",
+  "diaDiem": "Bến xe Giáp Bát, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": null,
+  "soAnh": 5,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2 indoor tại phòng họp Bến xe Giáp Bát, Hà Nội. Công trình nối tiếp màn hình LED P4 indoor SKV đã lắp tại sảnh trung tâm bán vé của bến xe.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "1600 × 2880 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Phòng họp Bến xe Giáp Bát, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn hình LED P2 indoor kích thước 1600 × 2880 mm cho phòng họp.",
+   "Dùng bộ nguồn G-Energy J300V5.0A4 và card nhận NovaStar DH7512-S.",
+   "Hai bộ xử lý NovaStar VC2 và NovaStar TU15 Pro."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy J300V5.0A4"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar VC2"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar TU15 Pro"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Thi công màn trong phòng họp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/11/Thi-cong-lap-dat-man-hinh-Led-P2-phong-hop-ben-xe-giap-bat.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Bo-nguon-Led-G-ENERGY-J300V5.0A4-5v-60A.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/Novastar-DH7512-S-3.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ xử lý NovaStar",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/05/bo-xu-ly-hinh-anh-va-phat-lai-Novastar-TU15-Pro-mat-truoc-2.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module lên khung",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, nhìn từ cuối phòng",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Hoàn thiện lắp đặt, dọn dẹp phòng họp",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat/3.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED phòng họp sau bàn giao",
+    "laBia": true,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat/4.webp"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "slugBai": "man-hinh-led-p4-indoor-my-hanh-garden-restaurant",
+  "tenCu": "Màn hình LED P4 indoor tại nhà hàng Mỹ Hạnh Garden, Hòa Bình",
+  "ten": null,
+  "diaDiemCu": "Nhà Hàng Mỹ Hạnh Garden Restaurant, Hòa Bình",
+  "diaDiem": "Nhà hàng Mỹ Hạnh Garden, Hòa Bình",
+  "loaiKhongGianCu": "tiec-cuoi-nha-hang",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P4 indoor 5120 × 2400 mm tại hội trường sự kiện của nhà hàng Mỹ Hạnh Garden Restaurant, Lương Sơn, Hòa Bình.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P4 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "5120 × 2400 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường tổ chức sự kiện, nhà hàng Mỹ Hạnh Garden Restaurant, thị trấn Lương Sơn, Hòa Bình"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2–3 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Giải pháp chọn theo diện tích không gian, nhu cầu sử dụng và ngân sách của nhà hàng."
+  ],
+  "giaiPhap": [
+   "Màn hình LED P4 indoor dùng card nhận và bộ xử lý hình ảnh NovaStar, nguồn G-Energy.",
+   "Quy trình: khảo sát hiện trạng, lắp khung và module LED, kết nối hệ thống, kiểm tra và bàn giao."
+  ],
+  "ketQua": [
+   "Màn được kiểm tra không có điểm chết, hình ảnh đồng đều.",
+   "SKV hướng dẫn nhân sự nhà hàng vận hành hệ thống trước khi bàn giao."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy 5V60A"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7516-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar V760"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "pIbZbwe-Gr4",
+    "moTa": "Màn hình LED P4 indoor tại nhà hàng Mỹ Hạnh Garden Restaurant"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Module tập kết tại sảnh tiệc",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh-2.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung màn trên sân khấu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh-4.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử hình khi đang lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh-1.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh-3.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sân khấu tiệc cưới đang trình chiếu",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh-5.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử hình khi đang lắp",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/man-hinh-led-p4-indoor-my-hanh-garden-restaurant/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "slugBai": "man-hinh-led-phong-hop-p1-5-indoor-tai-vpf",
+  "tenCu": "Màn hình LED phòng họp P1.5 indoor tại VPF Việt Nam",
+  "ten": null,
+  "diaDiemCu": "VPF Việt Nam",
+  "diaDiem": "VPF Việt Nam, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P1.5 indoor cho VPF Việt Nam, đơn vị tổ chức các giải bóng đá chuyên nghiệp quốc gia, tại 18 Lý Văn Phức, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P1.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "1920 × 3520 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Công ty Cổ phần Bóng đá Chuyên nghiệp Việt Nam (VPF), 18 Lý Văn Phức, Đống Đa, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Không gian dùng cho các cuộc họp bàn chiến lược, thảo luận và chia sẻ thông tin."
+  ],
+  "giaiPhap": [
+   "Lắp màn hình LED P1.5 indoor kích thước 1920 × 3520 mm.",
+   "Điều khiển bằng card NovaStar DH7512-S và bộ xử lý NovaStar; nguồn CZCL 5V 60A."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Module",
+    "thietBi": "Module LED P1.5 indoor"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý",
+    "thietBi": "NovaStar"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V 60A"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "a_kbOeZNsBo",
+    "moTa": "Video màn hình LED P1.5 indoor tại VPF Việt Nam"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Phòng họp trước khi lắp màn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-4.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-6.jpg"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Sảnh tòa nhà VPF",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-8.jpg"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Logo VPF tại sảnh",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-7.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module, card nhận và bộ xử lý",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-2.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Thiết bị tập kết trước khi lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-3.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED phòng họp đang trình chiếu",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-1.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn từ đầu bàn họp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-5.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED phòng họp",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/man-hinh-led-phong-hop-p1-5-indoor-tai-vpf/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "slugBai": "skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh",
+  "tenCu": "Màn hình LED, tivi và ghế chờ tại Bến xe Mỹ Đình",
+  "ten": null,
+  "diaDiemCu": "bến xe Mỹ Đình",
+  "diaDiem": "Bến xe Mỹ Đình, Hà Nội",
+  "loaiKhongGianCu": "the-thao-cong-cong",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED, tivi quầy vé và ghế chờ",
+  "moDau": "SKV cung cấp và lắp đặt 2 màn hình LED P4.81 indoor, 16 tivi LG 50 inch cho quầy vé và hệ thống ghế chờ tại sảnh bến xe khách Mỹ Đình; bàn giao cho ban quản lý bến xe ngày 16/12/2023.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED P4.81 indoor; tivi LG 50 inch"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "2 màn hình LED, 16 tivi LG 50 inch, hệ thống ghế chờ"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sảnh chính và các quầy bán vé, bến xe khách Mỹ Đình, Hà Nội"
+   }
+  ],
+  "yeuCau": [
+   "Ban quản lý bến xe thay toàn bộ nội thất sảnh chờ và quầy bán vé, trang bị thêm hệ thống hiển thị và ghế chờ cho hành khách.",
+   "Màn LED dùng hiển thị thông tin bến xe, thông tin bán vé, lịch trình chuyến xe hằng ngày, thông báo tìm đồ thất lạc, tìm trẻ lạc và quảng cáo."
+  ],
+  "giaiPhap": [
+   "2 màn hình LED P4.81 indoor lắp tại sảnh chính.",
+   "16 tivi LG 50 inch tại các quầy bán vé, hiển thị tuyến, giờ chạy, giá vé.",
+   "Ghế chờ khung inox bọc da màu nâu tại sảnh chính."
+  ],
+  "ketQua": [
+   "Bàn giao toàn bộ hạng mục cho ban quản lý bến xe khách Mỹ Đình ngày 16/12/2023."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "O3T1EGKWp84",
+    "moTa": "Video màn hình LED, tivi và ghế chờ tại bến xe Mỹ Đình"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng giàn giáo lắp màn tại sảnh chờ",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED phía trên quầy vé",
+    "laBia": true,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/1.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Toàn cảnh sảnh chờ với các màn LED",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/2.webp"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Khu ghế chờ",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/3.webp"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Khu ghế chờ nhìn từ cửa",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/4.webp"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Dãy ghế chờ",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/5.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trên lối ra bến",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/6.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn hiển thị thông tin bến xe",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/12/Thi-cong-lap-dat-man-hinh-Led-Tivi-Ghe-cho-ben-xe-khach-My-Dinh-3.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Các màn LED trên quầy vé",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/12/Thi-cong-lap-dat-man-hinh-Led-Tivi-Ghe-cho-ben-xe-khach-My-Dinh-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "slugBai": "skv-cung-cap-100m2-man-hinh-led-luoi-p3-91-outdoor-cho-saigonled",
+  "tenCu": "100 m² màn hình LED lưới P3.91 outdoor cho SaigonLED",
+  "ten": null,
+  "diaDiemCu": "SAIGONLED",
+  "diaDiem": "Đối tác SaigonLED",
+  "loaiKhongGianCu": "quang-cao-ngoai-troi",
+  "loaiKhongGian": "san-khau-su-kien",
+  "soAnh": 1,
+  "vaiTro": "cung-cap",
+  "hangMuc": "Cung cấp 100 m² cabin LED lưới (trong suốt) P3.91 outdoor",
+  "moDau": "SKV cung cấp 100 m² cabin LED lưới P3.91 outdoor cho SaigonLED, đơn vị cung cấp và cho thuê màn hình LED cho sự kiện, hội nghị, họp báo. Lô hàng được xuất thẳng cho đối tác khi chưa nhập kho.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Cabin LED lưới (trong suốt) P3.91 outdoor"
+   },
+   {
+    "nhan": "Diện tích",
+    "giaTri": "100 m²"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Cabin LED lưới P3.91 outdoor kích thước 1000 × 500 mm, module 500 × 125 mm, bóng SMD1921, IC MBI5124."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Bước điểm ảnh",
+    "thietBi": "3.91 × 7.82 mm"
+   },
+   {
+    "hangMuc": "Kích thước cabin",
+    "thietBi": "1000 × 500 mm"
+   },
+   {
+    "hangMuc": "Kích thước module",
+    "thietBi": "500 × 125 mm"
+   },
+   {
+    "hangMuc": "Loại LED",
+    "thietBi": "SMD1921"
+   },
+   {
+    "hangMuc": "IC điều khiển",
+    "thietBi": "MBI5124"
+   },
+   {
+    "hangMuc": "Độ sáng",
+    "thietBi": "≥3500 cd/m²"
+   },
+   {
+    "hangMuc": "Tần số làm mới",
+    "thietBi": "≥1920 Hz"
+   },
+   {
+    "hangMuc": "Chế độ quét",
+    "thietBi": "1/16"
+   },
+   {
+    "hangMuc": "Nguồn cấp",
+    "thietBi": "4.6V 60A"
+   },
+   {
+    "hangMuc": "Cấp bảo vệ",
+    "thietBi": "IP31"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "guOSnE_S4mE",
+    "moTa": "Video cabin LED lưới P3.91 outdoor SKV cung cấp cho SaigonLED"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Màn LED lưới trong suốt P3.91",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-cung-cap-100m2-man-hinh-led-luoi-p3-91-outdoor-cho-saigonled/0.webp"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Trao đổi với đối tác",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/SKV-tu-van-khach-hang-tai-plase-show.jpg"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "slugBai": "skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled",
+  "tenCu": "40 m² cabin LED GOB P3.076 cho SaigonLED",
+  "ten": null,
+  "diaDiemCu": "Đối tác phân phối",
+  "diaDiem": "Đối tác SaigonLED",
+  "loaiKhongGianCu": "san-khau-su-kien",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "cung-cap",
+  "hangMuc": "Cung cấp, lắp ráp và chạy thử cabin LED GOB",
+  "moDau": "SKV cung cấp 40 m² cabin LED GOB P3.076 cho SaigonLED, đơn vị cho thuê màn hình LED sân khấu sự kiện. Đơn hàng nối tiếp 100 m² màn hình LED lưới (trong suốt) P3.91 outdoor SKV cung cấp cho SaigonLED trước đó.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Cabin LED GOB P3.076"
+   },
+   {
+    "nhan": "Diện tích",
+    "giaTri": "40 m²"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Lắp ráp, chạy thử tại SKV; giao cho SaigonLED"
+   }
+  ],
+  "yeuCau": [
+   "SaigonLED cần cabin để phục vụ dịch vụ cho thuê màn hình LED sân khấu sự kiện; màn cho thuê thường xuyên phải di chuyển, lắp đặt ở nhiều sân khấu."
+  ],
+  "giaiPhap": [
+   "Cung cấp cabin LED công nghệ GOB P3.076, tổng 40 m².",
+   "Lắp ráp và chạy thử toàn bộ tại SKV trước khi bàn giao."
+  ],
+  "ketQua": [
+   "Cabin được lắp ráp, chạy thử tại SKV rồi bàn giao cho SaigonLED."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "PHk39GfN36g",
+    "moTa": "Video 40 m² cabin LED GOB P3.076 cung cấp cho SaigonLED"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin LED đóng thùng trước khi giao",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/2.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin LED GOB chạy thử tại xưởng",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/12/SKV-Cung-Cap-40m2-Cabin-Led-GOB-P3.076-Cho-Doi-Tac-SaiGonLED-2.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt sau cabin",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/6.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt trước cabin",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/0.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module LED GOB",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/1.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin xếp trong thùng",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/3.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin trong thùng vận chuyển",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/4.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin đặt trên thùng",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/5.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Ghép thử cabin tại xưởng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/12/SKV-Cung-Cap-40m2-Cabin-Led-GOB-P3.076-Cho-Doi-Tac-SaiGonLED-3.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Chạy thử màn ghép tại xưởng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/12/SKV-Cung-Cap-40m2-Cabin-Led-GOB-P3.076-Cho-Doi-Tac-SaiGonLED-7.jpg"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "slugBai": "skv-lap-rap-cabin-led-p3-91-outdoor-cung-cap-cho-doi-tac",
+  "tenCu": "Lắp ráp cabin LED P3.91 outdoor cho đối tác",
+  "ten": null,
+  "diaDiemCu": "Đối tác phân phối",
+  "diaDiem": "Đối tác phân phối",
+  "loaiKhongGianCu": "quang-cao-ngoai-troi",
+  "loaiKhongGian": "san-khau-su-kien",
+  "soAnh": 1,
+  "vaiTro": "cung-cap",
+  "hangMuc": "Lắp ráp cabin LED giao cho đối tác",
+  "moDau": "Đội kỹ thuật SKV lắp ráp 35 m² cabin LED P3.91 outdoor khung Eco Series, giao cho đối tác tại Nghệ An.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Cabin LED P3.91 outdoor, khung Eco Series"
+   },
+   {
+    "nhan": "Diện tích",
+    "giaTri": "35 m²"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Giao cho đối tác tại Nghệ An"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Khung cabin Eco Series, kích thước tủ 500 × 500 mm, module 250 × 250 mm.",
+   "Khung có bảo vệ góc, khóa chữ T, hộp nguồn độc lập có khóa, module bảo trì trước và sau bằng nam châm, khóa cong ±3°, ±6°, ±9°.",
+   "Mỗi cabin lắp module P3.91 outdoor, nguồn CZCL 5V60A, card nhận NovaStar DH7508, cáp tín hiệu và phụ kiện."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Khung cabin",
+    "thietBi": "Eco Series 500 × 500 mm"
+   },
+   {
+    "hangMuc": "Module",
+    "thietBi": "P3.91 outdoor 250 × 250 mm"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V60A 300W"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7508"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "74lc5CEZrcM",
+    "moTa": "Quy trình lắp ráp cabin LED P3.91 outdoor"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Cabin P3.91 outdoor sau khi lắp ráp",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-lap-rap-cabin-led-p3-91-outdoor-cung-cap-cho-doi-tac/0.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt module trên cabin",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor-4.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Lắp ráp cabin tại xưởng",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor-5.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module, mặt trước và mặt sau",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor-2-712x800.png"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn lắp trong cabin",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor-3.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor.jpg"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "slugBai": "skv-lighting-cung-cap-lap-dat-man-hinh-led-va-den-san-khau-tai-trung-tam-van-hoa-tinh-dien-bien",
+  "tenCu": "Màn hình LED và đèn sân khấu tại Trung tâm Văn hóa tỉnh Điện Biên",
+  "ten": null,
+  "diaDiemCu": "Trung tâm Văn hóa tỉnh Điện Biên",
+  "diaDiem": "Trung tâm Văn hóa tỉnh Điện Biên",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED và đèn sân khấu",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED cùng hệ thống đèn sân khấu cho hội trường Trung tâm Văn hóa tỉnh Điện Biên.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED, độ phân giải 1520 × 760 pixel; đèn moving head, đèn par LED"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường Trung tâm Văn hóa tỉnh Điện Biên"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "5–7 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Lắp màn hình LED độ phân giải 1520 × 760 pixel cho sân khấu hội trường.",
+   "Bổ sung đèn sân khấu: đèn moving head và đèn par LED."
+  ],
+  "ketQua": [
+   "Chạy thử màn hình LED trước khi bàn giao cho đơn vị đưa vào sử dụng (có video)."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "8i4vhLcXdhk",
+    "moTa": "Chạy thử màn hình LED tại Trung tâm Văn hóa tỉnh Điện Biên trước khi bàn giao"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED và đèn sân khấu tại hội trường",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-lighting-cung-cap-lap-dat-man-hinh-led-va-den-san-khau-tai-trung-tam-van-hoa-tinh-dien-bien/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp màn và đèn trên khung sân khấu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/06/z4425978570416_0f7d7f4a00f8a8ab79f3d30d237b74f0-1.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Sân khấu khi bật đèn và màn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/06/z4425809937891_28d357a1f38e2590432b32e9a48c5316.jpg"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "slugBai": "skv-lighting-thiet-ke-va-cung-cap-den-chieu-logo-cho-doi-tac",
+  "tenCu": "Thiết kế và cung cấp đèn chiếu logo cho đối tác",
+  "ten": null,
+  "diaDiemCu": "Đối tác thương mại",
+  "diaDiem": "Đối tác thương mại",
+  "loaiKhongGianCu": "san-khau-su-kien",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "cung-cap",
+  "hangMuc": "Thiết kế logo, in kính logo và cung cấp đèn chiếu logo",
+  "moDau": "SKV thiết kế logo, in kính logo và cung cấp đèn chiếu logo cho đối tác.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Sản phẩm",
+    "giaTri": "Đèn chiếu logo 25W, 35W, 50W indoor; 50W, 100W outdoor"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Logo được thiết kế đơn sắc hoặc đa sắc, in trên kính chịu nhiệt bằng kỹ thuật in âm bản từ file vector.",
+   "SKV dùng máy khắc logo riêng và thấu kính chịu nhiệt độ cao.",
+   "Đèn có hai chế độ: logo xoay tròn theo chiều kim đồng hồ hoặc đứng yên."
+  ],
+  "ketQua": [
+   "SKV chạy thử đèn trước khi bàn giao cho khách (theo video)."
+  ],
+  "cauHinh": [],
+  "moRong": {
+   "tieuDe": "Các dòng đèn chiếu logo SKV cung cấp",
+   "bang": [
+    [
+     "Dòng đèn",
+     "Chống nước",
+     "Tầm chiếu"
+    ],
+    [
+     "25W indoor",
+     "Không (dùng trong nhà hoặc ngoài trời có mái che)",
+     "4–6 m ngoài trời; 6–10 m trong nhà"
+    ],
+    [
+     "35W indoor",
+     "Không (dùng trong nhà hoặc ngoài trời có mái che)",
+     "5–8 m ngoài trời; 10–15 m trong nhà"
+    ],
+    [
+     "50W indoor",
+     "Không (dùng trong nhà hoặc ngoài trời có mái che)",
+     "6–10 m ngoài trời; 15–20 m trong nhà"
+    ],
+    [
+     "50W outdoor",
+     "Có, chống bụi",
+     "6–10 m môi trường bình thường; 15–20 m môi trường tối"
+    ],
+    [
+     "100W outdoor",
+     "Có, chống bụi",
+     "15–18 m môi trường bình thường; 30–50 m môi trường tối"
+    ]
+   ]
+  },
+  "video": [
+   {
+    "youtubeId": "ueAaP159XK0",
+    "moTa": "SKV chạy thử đèn chiếu logo trước khi bàn giao"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Đèn chiếu logo",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/06/skv-lighting-thiet-ke-va-cung-cap-den-chieu-logo-cho-khach-hang-300x400.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Đèn chiếu logo đặt cạnh hộp",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2021/06/skv-lighting-thiet-ke-va-cung-cap-den-chieu-logo-cho-khach-hang-2-300x400.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Gobo in logo",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/06/kham-pha-phuong-an-quang-ba-thuong-hieu-bang-den-chieu-logo-300x400.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Các mẫu logo đã làm gobo",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-lighting-thiet-ke-va-cung-cap-den-chieu-logo-cho-doi-tac/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "slugBai": "skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi",
+  "tenCu": "Màn hình LED sân trường THPT Thạch Thất, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "THPT Thạch Thất, Hà Nội",
+  "diaDiem": "THPT Thạch Thất, Hà Nội",
+  "loaiKhongGianCu": "truong-hoc-co-quan",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED P5 outdoor",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P5 outdoor 5.5 × 3 m tại sân trường THPT Thạch Thất, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P5 outdoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "5.5 × 3 m"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sân trường THPT Thạch Thất, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "02 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Kỹ thuật viên SKV trực tiếp đến trường thi công màn LED P5 outdoor 5.5 × 3 m."
+  ],
+  "ketQua": [
+   "Hoàn thiện và bàn giao cho nhà trường trong 2 ngày, kịp đón học sinh vào năm học mới."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "NDQNWcvqmzc",
+    "moTa": "Video màn hình LED P5 outdoor tại sân trường THPT Thạch Thất"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung màn tại sảnh trường",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, màn đã chạy hình một phần",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-13.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đặt khung nền trước khi dựng",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung thép",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn từ giữa sảnh",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Hoàn thiện khung thép",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp giàn giáo và khung",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn từ sân",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Ốp tấm hậu phía sau khung",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-nha-thau-uy-tin-thi-cong-man-hinh-led-san-truong-thpt-thach-that-ha-noi/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Ốp tấm hậu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-10-scaled.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Bắt đầu lắp module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-14.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, chạy thử từng phần",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-11.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn chạy thử khi còn thiếu module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-16.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sân trường sau khi lắp xong",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-15.jpg"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "slugBai": "skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh",
+  "tenCu": "100 m² màn hình LED P2 indoor tại Trung tâm Văn hóa tỉnh Ninh Bình",
+  "ten": null,
+  "diaDiemCu": "Trung Tâm Văn Hóa Tỉnh Ninh Bình",
+  "diaDiem": "Trung tâm Văn hóa tỉnh Ninh Bình",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp, thi công và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp, thi công và lắp đặt 100 m² màn hình LED P2 indoor tại sân khấu hội trường chính của Trung tâm Văn hóa tỉnh Ninh Bình.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2 indoor"
+   },
+   {
+    "nhan": "Diện tích",
+    "giaTri": "100 m²"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sân khấu hội trường chính, Trung tâm Văn hóa tỉnh Ninh Bình (số 34 Lê Đại Hành, Vân Gia, Ninh Bình)"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "7–10 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Hội trường trên 700 chỗ ngồi, dùng cho sự kiện chính trị, giao lưu, biểu diễn văn hóa nghệ thuật; công trình thuộc dự án chào mừng 30 năm tái lập tỉnh."
+  ],
+  "giaiPhap": [
+   "SKV tư vấn dùng màn hình LED P2 indoor cho sân khấu hội trường chính, tổng diện tích 100 m²."
+  ],
+  "ketQua": [
+   "Lắp hoàn thiện 100 m² màn hình LED P2 indoor, sẵn sàng bàn giao đưa vào sử dụng."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Mật độ điểm ảnh",
+    "thietBi": "250.000 điểm/m²"
+   },
+   {
+    "hangMuc": "Công suất tiêu thụ trung bình",
+    "thietBi": "205 W/m²"
+   },
+   {
+    "hangMuc": "Độ sáng",
+    "thietBi": "≥ 600 cd/m²"
+   },
+   {
+    "hangMuc": "Độ tương phản",
+    "thietBi": "14–16 bit"
+   },
+   {
+    "hangMuc": "Tuổi thọ",
+    "thietBi": "≥ 100.000 giờ, suy giảm ≤ 5%/năm"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "PCejlUW4AEI",
+    "moTa": "Video màn hình LED P2 indoor tại Trung tâm Văn hóa tỉnh Ninh Bình"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Tủ điện cấp nguồn cho màn",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Tủ điện và tủ điều khiển",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đấu nối tủ điện",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/2.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn từ cạnh bên",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/3.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED 100 m² đang chạy hình",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử màn khi sân khấu đang thi công",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Hiện trạng sân khấu trước khi lắp",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-100m2-man-hinh-led-p2-indoor-tai-trung-tam-van-hoa-tinh-ninh-binh/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung thép",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-10.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép hoàn thiện",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-8.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn từ cánh gà",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-5.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, chạy thử một phần",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-13.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử toàn màn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-16.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED nhìn chếch từ khán phòng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-17.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sân khấu nhìn chính diện",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED chạy nội dung độ phân giải cao",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "slugBai": "skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi",
+  "tenCu": "Hệ thống 2 màn hình LED tại Học viện Quốc phòng, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Học Viện Quốc Phòng, Hà Nội",
+  "diaDiem": "Học viện Quốc phòng, Hà Nội",
+  "loaiKhongGianCu": "truong-hoc-co-quan",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt 2 màn hình LED (P2.0 indoor và P1.86) cho khu vực phòng họp và hội trường của Học viện Quốc phòng, 93 Hoàng Quốc Việt, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.0 indoor và màn hình LED P1.86"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "P2.0: 1280 × 2240 px; P1.86: 1892 × 1032 px (rộng × cao)"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "2 màn"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Khu vực phòng họp và phòng hội trường, Học viện Quốc phòng, 93 Hoàng Quốc Việt, Cầu Giấy, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "3–5 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn hình LED P2.0 indoor, độ phân giải hiển thị 1280 × 2240 px.",
+   "Màn hình LED P1.86, độ phân giải hiển thị 1892 × 1032 px (rộng × cao)."
+  ],
+  "ketQua": [
+   "SKV thi công và bàn giao 2 màn cho Học viện."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "A76kaRlWh5I",
+    "moTa": "Màn hình LED tại Học viện Quốc phòng"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn hội trường lúc bàn giao",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn thứ hai trong phòng họp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module hàng dưới",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Thi công trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Căn chỉnh module",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, màn đã sáng một phần",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn chạy thử khi còn giàn giáo",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đánh số module trước khi lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-lighting-thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong-5.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-lighting-thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong-8.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn nhìn chếch",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-lighting-thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong-11.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử hình khi còn giàn giáo",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-lighting-thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong-10.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử hình nhìn chính diện",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-lighting-thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong-9.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn sau khi tháo giàn giáo",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-lighting-thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong-6.jpg"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "slugBai": "skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long",
+  "tenCu": "Hệ thống 7 màn hình LED tại khách sạn 5 sao Sea Stars Hạ Long",
+  "ten": null,
+  "diaDiemCu": "Tổ Hợp Khách Sạn 5* Sea Stars Hạ Long",
+  "diaDiem": "Khách sạn Sea Stars, Hạ Long",
+  "loaiKhongGianCu": "tiec-cuoi-nha-hang",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Tư vấn giải pháp, cung cấp và lắp đặt hệ thống màn hình LED",
+  "moDau": "SKV tư vấn giải pháp và lắp đặt 7 màn hình LED P3.076 indoor tại khu vực tổ chức sự kiện của tổ hợp khách sạn Sea Stars, Bãi Cháy, Hạ Long.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P3.076 indoor"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "7 màn"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Khu vực tổ chức sự kiện, tổ hợp khách sạn Sea Stars, Bãi Cháy, Hạ Long"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Khảo sát trực tiếp tại dự án.",
+   "Lên bản vẽ chi tiết sơ đồ, vị trí lắp đặt, đi dây và kết nối thiết bị cho 7 màn P3.076 indoor."
+  ],
+  "ketQua": [
+   "Dự án đưa vào hoạt động trong những tháng đầu năm 2024."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "gvJLSCgea28",
+    "moTa": "Video hệ thống màn hình LED tại khách sạn Sea Stars Hạ Long"
+   }
+  ],
+  "album": [
+   {
+    "loai": "khac",
+    "chuThich": "Tổ hợp khách sạn Sea Stars Hạ Long",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/thi-cong-lap-dat-7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long.jpg"
+   },
+   {
+    "loai": "ban-ve",
+    "chuThich": "Bản vẽ bố trí 7 màn",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/0.webp"
+   },
+   {
+    "loai": "ban-ve",
+    "chuThich": "Kích thước 7 màn",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung và nguồn",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung màn trước khi lắp module",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn chạy thử, còn giàn giáo",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Thi công màn ở sảnh",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn chạy thử khi sảnh đang thi công",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-7-man-hinh-led-tai-to-hop-khach-san-5-sea-stars-ha-long/6.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sảnh khách sạn",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/01/7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long-3.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sảnh, nhìn từ xa",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sảnh đang trình chiếu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long-1.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn ở quầy bar",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long-scaled.jpg"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "slugBai": "skv-thi-cong-he-thong-man-hinh-led-tai-ben-xe-giap-bat-ha-noi",
+  "tenCu": "Hệ thống màn hình LED tại Bến xe Giáp Bát, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Bến Xe Giáp Bát, Hà Nội",
+  "diaDiem": "Bến xe Giáp Bát, Hà Nội",
+  "loaiKhongGianCu": "the-thao-cong-cong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P4 indoor 5440 × 2720 mm tại sảnh trung tâm khu vực bán vé bến xe Giáp Bát cho ban quản lý bến xe.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED P4 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "5440 × 2720 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sảnh trung tâm khu vực bán vé, bến xe Giáp Bát, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn hình lắp cố định trong nhà, tại không gian chung của bến xe."
+  ],
+  "giaiPhap": [
+   "Màn LED P4 indoor 5440 × 2720 mm.",
+   "Lắp và gia cố khung inox cho màn hình.",
+   "Dùng nguồn CZCL 300W 5V-60A (theo chú thích ảnh)."
+  ],
+  "ketQua": [
+   "Hoàn thiện trong 2 ngày."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 300W 5V-60A"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "j2mwIgiQ8uc",
+    "moTa": "Video màn hình LED tại bến xe Giáp Bát"
+   }
+  ],
+  "album": [
+   {
+    "loai": "khac",
+    "chuThich": "Bến xe Giáp Bát",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ben-xe-giap-bat-ha-noi/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung màn trên lan can tầng 2",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-lap-dat-man0hinh-led-ben-xe-giap-bat-3-1067x800-1.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khảo sát vị trí lắp tại lan can",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-lap-dat-man0hinh-led-ben-xe-giap-bat-10-1067x800-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn trước khi lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-lap-dat-man0hinh-led-ben-xe-giap-bat-12-1067x800-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận trước khi lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-lap-dat-man0hinh-led-ben-xe-giap-bat-13-1067x800-1.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đấu nối khung màn tại lan can",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-lap-dat-man0hinh-led-ben-xe-giap-bat-4-1067x800-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "slugBai": "skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien",
+  "tenCu": "Hệ thống màn hình LED tại dự án Rue de Charme, 214 Nguyễn Xiển",
+  "ten": null,
+  "diaDiemCu": "Dự Án Rue De Charme – 214 Nguyễn Xiển",
+  "diaDiem": "Rue de Charme, 214 Nguyễn Xiển, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": "san-khau-su-kien",
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Khảo sát, tư vấn, cung cấp và lắp đặt màn hình LED P3.91 outdoor",
+  "moDau": "SKV lắp đặt màn hình LED P3.91 outdoor 5000 × 3000 mm cho sân khấu ngoài trời trên phố đi bộ Carnaby 214, dự án Rue de Charme, 214 Nguyễn Xiển, Thanh Xuân, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P3.91 outdoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "5000 × 3000 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sân khấu ngoài trời, phố đi bộ Carnaby 214, dự án Rue de Charme, 214 Nguyễn Xiển, Thanh Xuân, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "03 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Khách cần màn lắp ngoài trời, phục vụ vui chơi giải trí và sự kiện diễn ra hằng ngày trên phố đi bộ."
+  ],
+  "giaiPhap": [
+   "SKV đến dự án khảo sát vị trí lắp đặt và tư vấn khách chọn màn LED P3.91 outdoor lắp cố định.",
+   "Lắp bộ nguồn lên khung màn hình, sau đó hoàn thiện các công đoạn cuối."
+  ],
+  "ketQua": [
+   "Hoàn thành lắp đặt màn LED P3.91 outdoor 5000 × 3000 mm trong 03 ngày."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "6YP1E8WmCKI",
+    "moTa": "Video màn hình LED P3.91 outdoor tại phố đi bộ Carnaby 214 – Rue de Charme"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Hàn khung thép",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn ngoài trời trước khi chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-thi-cong-man-hinh-led-tai-du-an-Rue-De-Charme-13.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Tập kết vật tư trên phố đi bộ",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Gia công khung tại công trình",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Gia công khung, cẩu vật tư",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung thép",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin trên khung",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin nhìn từ phố",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-du-an-rue-de-charme-214-nguyen-xien/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn lắp xong, buổi tối",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-thi-cong-man-hinh-led-tai-du-an-Rue-De-Charme-14.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED ngoài trời chạy hình buổi tối",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/09/SKV-thi-cong-man-hinh-led-tai-du-an-Rue-De-Charme-8.jpg"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "slugBai": "skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh",
+  "tenCu": "Hệ thống màn hình LED tại UBND huyện Yên Phong, Bắc Ninh",
+  "ten": null,
+  "diaDiemCu": "UBND Huyện Yên Phong, Bắc Ninh",
+  "diaDiem": "UBND huyện Yên Phong, Bắc Ninh",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt hệ thống màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt hệ thống 3 màn hình LED P3 indoor cho hội trường UBND huyện Yên Phong, tỉnh Bắc Ninh.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P3 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "2880 × 1728 mm và 4032 × 2496 mm"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "3 màn"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường UBND huyện Yên Phong, tỉnh Bắc Ninh"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "3–5 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Phòng hội trường có không gian rộng."
+  ],
+  "giaiPhap": [
+   "SKV tư vấn dùng màn hình LED P3 indoor, ghép từ module/cabin theo kích thước yêu cầu.",
+   "Hệ thống 3 màn với hai kích thước 2880 × 1728 mm và 4032 × 2496 mm."
+  ],
+  "ketQua": [],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường UBND",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/10/SKV-thi-cong-lap-dat-man-hinh-Led-P3-tai-UBND-huyen-Yen-Phong-Bac-Ninh-5.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, hoàn thiện mép màn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/SKV-thi-cong-lap-dat-man-hinh-Led-P3-tai-UBND-huyen-Yen-Phong-Bac-Ninh-4.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung trong hội trường",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Vận chuyển thiết bị đến công trình",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/0.webp"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Trụ sở HĐND – UBND huyện Yên Phong",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Gia công khung",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chuẩn bị dây và thiết bị",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module trên khung",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module từng hàng",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ubnd-huyen-yen-phong-bac-ninh/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Hoàn thiện lắp module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/SKV-thi-cong-lap-dat-man-hinh-Led-P3-tai-UBND-huyen-Yen-Phong-Bac-Ninh-4.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn hội trường đang chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/SKV-thi-cong-lap-dat-man-hinh-Led-P3-tai-UBND-huyen-Yen-Phong-Bac-Ninh-5.jpg"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "slugBai": "skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen",
+  "tenCu": "Hệ thống màn hình LED tại nhà hàng Phương Đông, Ân Thi, Hưng Yên",
+  "ten": null,
+  "diaDiemCu": "Nhà Hàng Phương Đông, Ân Thi, Hưng Yên",
+  "diaDiem": "Nhà hàng Phương Đông, Ân Thi, Hưng Yên",
+  "loaiKhongGianCu": "tiec-cuoi-nha-hang",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED sân khấu P4 indoor 4160 × 3040 mm cho nhà hàng Beer & Ẩm thực Phương Đông, Ân Thi, Hưng Yên.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P4 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "4160 × 3040 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sân khấu nhà hàng Beer & Ẩm thực Phương Đông, phố Bùi Thị Cúc, Ân Thi, Hưng Yên"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Giải pháp chọn theo diện tích, không gian lắp đặt và ngân sách của nhà hàng.",
+   "Bàn giao kịp trước dịp Quốc khánh 2/9."
+  ],
+  "giaiPhap": [
+   "Màn hình LED P4 indoor 4160 × 3040 mm; nguồn, card và bộ xử lý hình ảnh của NovaStar.",
+   "Gắn từng module LED lên khung màn."
+  ],
+  "ketQua": [
+   "Hoàn thành trong 2 ngày."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Nguồn, card nhận, bộ xử lý hình ảnh",
+    "thietBi": "NovaStar"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "R7Iq5TB5UCw",
+    "moTa": "Màn hình LED sân khấu tại nhà hàng Phương Đông, Hưng Yên"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sân khấu nhà hàng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-12.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Sân khấu nhà hàng với màn LED và đèn",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-11.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-3.jpg"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Nhà hàng Phương Đông",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung trên sân khấu",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module cạnh bên",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, chạy thử một phần",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module cánh phải",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/5.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED nhìn từ cạnh sân khấu",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-lap-dat-he-thong-man-hinh-led-tai-nha-hang-phuong-dong-an-thi-hung-yen/6.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED và đèn sân khấu đang hoạt động",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-7.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Toàn cảnh sân khấu nhà hàng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-8.jpg"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "slugBai": "skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach",
+  "tenCu": "Màn hình LED cỡ lớn P2.5 indoor tại Học viện Chính sách và Phát triển",
+  "ten": null,
+  "diaDiemCu": "Học Viện Chính Sách",
+  "diaDiem": "Học viện Chính sách và Phát triển, Hà Nội",
+  "loaiKhongGianCu": "truong-hoc-co-quan",
+  "loaiKhongGian": null,
+  "soAnh": 6,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2.5 indoor kích thước 21.760 × 7.680 mm cho sân khấu hội trường Học viện Chính sách và Phát triển, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "21.760 × 7.680 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Khu vực sân khấu hội trường Học viện Chính sách và Phát triển, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "1–2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn hình phục vụ hội thảo, sự kiện và các buổi lễ tại hội trường; cần bàn giao kịp lễ khai mạc kỳ thi tuyển ngày 23/01/2024."
+  ],
+  "giaiPhap": [
+   "Ghép màn từ module P2.5 indoor 320 × 160 mm, lắp tại khu vực sân khấu hội trường."
+  ],
+  "ketQua": [
+   "Bàn giao kịp đưa vào sử dụng trong lễ khai mạc kỳ thi tuyển cán bộ công chức Bộ Kế hoạch và Đầu tư năm 2024, sáng 23/01/2024."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Module",
+    "thietBi": "P2.5 indoor, 320 × 160 mm, 128 × 64 pixel, bóng SMD2121"
+   },
+   {
+    "hangMuc": "Cabin",
+    "thietBi": "960 × 960 × 103 mm, 384 × 384 pixel, 27 kg, thép cán nguội sơn epoxy"
+   },
+   {
+    "hangMuc": "Độ sáng",
+    "thietBi": "≥ 1500 cd/m²"
+   },
+   {
+    "hangMuc": "Tần số làm mới",
+    "thietBi": "980–3000 Hz"
+   },
+   {
+    "hangMuc": "Công suất",
+    "thietBi": "Tối đa 600 W/panel, điển hình 240 W/panel"
+   },
+   {
+    "hangMuc": "Kết nối dữ liệu",
+    "thietBi": "UTP Cat5e/Cat6, cáp quang"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "UU6_YvzmUDs",
+    "moTa": "Video màn hình LED P2.5 tại hội trường Học viện Chính sách và Phát triển"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường nhìn từ cuối khán phòng",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường lúc bàn giao",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/1.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn chếch từ bên phải",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/2.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn chếch từ bên trái",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/3.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED cỡ lớn trình chiếu phong cảnh",
+    "laBia": true,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/4.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trong buổi lễ khai mạc",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/5.webp"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "slugBai": "skv-thi-cong-man-hinh-led-gob-p1-86-cho-doi-tac-megasound-ha-noi",
+  "tenCu": "Màn hình LED GOB P1.86 cho Megasound, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Đối tác phân phối",
+  "diaDiem": "Megasound, Đống Đa, Hà Nội",
+  "loaiKhongGianCu": "san-khau-su-kien",
+  "loaiKhongGian": null,
+  "soAnh": 3,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED GOB",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED GOB P1.86 indoor cho Công ty TNHH Megasound Việt Nam tại số 7 Đào Duy Anh, Đống Đa, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED GOB P1.86 indoor"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Công ty TNHH Megasound Việt Nam, số 7 Đào Duy Anh, Phương Liên, Đống Đa, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "1–2 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn LED công nghệ GOB P1.86 indoor: bề mặt module phủ lớp keo trong suốt bảo vệ bóng LED."
+  ],
+  "ketQua": [
+   "Hoàn thiện trong 1–2 ngày."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "JezpIe7Ytn8",
+    "moTa": "Video test độ bền module LED GOB P1.86"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED GOB P1.86 sau khi lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/SKV-thi-cong-man-hinh-LED-GOB-P1.86-tai-MEGASOUND-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED GOB P1.86 sau khi lắp",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-gob-p1-86-cho-doi-tac-megasound-ha-noi/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Mặt màn nhìn chếch",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-gob-p1-86-cho-doi-tac-megasound-ha-noi/1.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Cạnh màn nhìn gần",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-gob-p1-86-cho-doi-tac-megasound-ha-noi/2.webp"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "slugBai": "skv-thi-cong-man-hinh-led-hoi-truong-p2-0-tai-phong-kham-da-khoa-50-hang-bun",
+  "tenCu": "Màn hình LED hội trường P2.0 tại Phòng khám Đa khoa 50 Hàng Bún",
+  "ten": null,
+  "diaDiemCu": "Phòng Khám Đa Khoa 50 Hàng Bún",
+  "diaDiem": "Phòng khám Đa khoa 50 Hàng Bún, Hà Nội",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt 2 màn hình LED (P2.0 indoor hội trường, P4 outdoor mặt trước)",
+  "moDau": "SKV cung cấp và lắp đặt 2 màn hình LED cho dự án cải tạo Phòng khám đa khoa 50 Hàng Bún và Trạm Y tế phường Quán Thánh: màn P2.0 indoor ở hội trường tầng 4 và màn P4 outdoor ở mặt trước trung tâm.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.0 indoor (hội trường) và màn hình LED P4 outdoor (ngoài trời)"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "800 × 9920 mm (P4 outdoor); 4480 × 2400 mm (P2 indoor)"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "2 màn"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường tầng 4 (P2.0 indoor) và mặt trước trung tâm (P4 outdoor), Phòng khám đa khoa 50 Hàng Bún & Trạm Y tế phường Quán Thánh"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "3–5 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn LED P2.0 indoor tại hội trường tầng 4.",
+   "Cabin LED P4 outdoor lắp ở mặt trước trung tâm."
+  ],
+  "ketQua": [
+   "Ngày 29/10/2023 hoàn thành lắp màn P2.0 indoor tại hội trường tầng 4, bàn giao và đào tạo khách hàng sử dụng."
+  ],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "HSnxfaJgqoY",
+    "moTa": "Video màn hình LED tại Phòng khám đa khoa 50 Hàng Bún"
+   }
+  ],
+  "album": [
+   {
+    "loai": "ban-ve",
+    "chuThich": "Sơ đồ lắp đặt màn P2.0 trong hội trường",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-hoi-truong-p2-0-tai-phong-kham-da-khoa-50-hang-bun/3.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ xử lý tại công trình",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-hoi-truong-p2-0-tai-phong-kham-da-khoa-50-hang-bun/4.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-hoi-truong-p2-0-tai-phong-kham-da-khoa-50-hang-bun/5.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-hoi-truong-p2-0-tai-phong-kham-da-khoa-50-hang-bun/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/lap-dat-man-hinh-led-P2-indoor-o-50-hang-bun-2.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt sau module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/MOdule-P2-indoor-lap-dat-o-50-hang-bun.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung trên sân khấu hội trường",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/lap-dat-man-hinh-led-P2-indoor-o-50-hang-bun-7.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Bắt khung vào tường",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/lap-dat-man-hinh-led-P2-indoor-o-50-hang-bun-9.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường sau lắp đặt",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/10/lap-dat-man-hinh-led-P2-indoor-o-50-hang-bun-10.jpg"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "slugBai": "skv-thi-cong-man-hinh-led-hoi-truong-tai-kcn-quang-minh-ha-noi",
+  "tenCu": "Màn hình LED hội trường tại KCN Quang Minh, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "KCN Quang Minh, Hà Nội",
+  "diaDiem": "KCN Quang Minh, Hà Nội",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P4 indoor kích thước 3520 × 6400 mm tại hội trường tầng 7 KCN Quang Minh, Mê Linh, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P4 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "3520 × 6400 mm, khoảng 22,5 m²"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường tầng 7, KCN Quang Minh, Mê Linh, Hà Nội"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn hình LED P4 indoor kích thước 3520 × 6400 mm cho hội trường.",
+   "Dùng bộ nguồn G-Energy J300V5.0A4, card nhận NovaStar DH7512-S và bộ xử lý NovaStar VC4."
+  ],
+  "ketQua": [
+   "Bàn giao đúng thời gian cam kết, không phát sinh lỗi kỹ thuật."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy J300V5.0A4"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar VC4"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "22ybfUgd_Q8",
+    "moTa": "Video màn hình LED P4 indoor tại hội trường KCN Quang Minh"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường chạy thử nội dung",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/12/Man-Hinh-LED-Hoi-Truong-Tai-KCN-Quang-Minh-1067x800.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED chạy nội dung màu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/Man-Hinh-LED-Hoi-Truong-Tai-KCN-Quang-Minh-1.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED nhìn chính diện",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/Man-Hinh-LED-Hoi-Truong-Tai-KCN-Quang-Minh-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-hoi-truong-tai-kcn-quang-minh-ha-noi/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "slugBai": "skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi",
+  "tenCu": "Màn hình LED P1.538 indoor tại Tràng Tiền Plaza, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Tràng Tiền Plaza, Hà Nội",
+  "diaDiem": "Tràng Tiền Plaza, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt cabin LED P1.538 indoor tại tầng 4 và tầng 9 Trung tâm thương mại Tràng Tiền Plaza, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Cabin LED P1.538 indoor"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Tầng 4 và tầng 9 Trung tâm thương mại Tràng Tiền Plaza, 24 Hai Bà Trưng, Hoàn Kiếm, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2–3 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Cabin LED P1.538 indoor lắp cố định trong nhà, tủ nhôm đúc khóa nhanh, module hút từ tính, bảo trì phía trước.",
+   "Card nhận NovaStar A5s Plus, nguồn G-Energy N200V4.5A."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar A5s Plus"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy N200V4.5A"
+   }
+  ],
+  "moRong": {
+   "tieuDe": "So sánh thông số các dòng cabin LED trong nhà (module 320 × 160 mm)",
+   "bang": [
+    [
+     "Bước điểm ảnh (mm)",
+     "P1.25",
+     "P1.53",
+     "P1.66",
+     "P1.86",
+     "P2",
+     "P2.5"
+    ],
+    [
+     "Loại bóng",
+     "SMD1010",
+     "SMD1010",
+     "SMD1010",
+     "SMD1515",
+     "SMD1515",
+     "SMD2020"
+    ],
+    [
+     "Mật độ (pixel/m²)",
+     "640.000",
+     "422.500",
+     "360.000",
+     "288.906",
+     "250.000",
+     "160.000"
+    ],
+    [
+     "Độ phân giải module (pixel)",
+     "256 × 128",
+     "208 × 104",
+     "192 × 96",
+     "172 × 86",
+     "160 × 80",
+     "128 × 64"
+    ],
+    [
+     "Kích thước module (mm)",
+     "320 × 160",
+     "320 × 160",
+     "320 × 160",
+     "320 × 160",
+     "320 × 160",
+     "320 × 160"
+    ],
+    [
+     "Chế độ quét",
+     "1/32",
+     "1/26",
+     "1/32",
+     "1/43",
+     "1/40",
+     "1/32"
+    ],
+    [
+     "Kích thước cabin (mm)",
+     "640 × 480",
+     "640 × 480",
+     "640 × 480",
+     "640 × 480",
+     "640 × 480",
+     "640 × 480"
+    ],
+    [
+     "Khối lượng cabin (kg)",
+     "7,5",
+     "7,5",
+     "7,5",
+     "7,5",
+     "7,5",
+     "7,5"
+    ],
+    [
+     "Độ sáng (cd/m²)",
+     ">500",
+     ">500",
+     ">500",
+     ">500",
+     ">800",
+     ">1.000"
+    ],
+    [
+     "Góc nhìn (°)",
+     "120",
+     "120",
+     "120",
+     "120",
+     "120",
+     "120"
+    ],
+    [
+     "Thang xám (bit)",
+     "14",
+     "14",
+     "14",
+     "14",
+     "14",
+     "14"
+    ],
+    [
+     "Điện áp vào",
+     "AC 100–240 V, 50–60 Hz",
+     "AC 100–240 V, 50–60 Hz",
+     "AC 100–240 V, 50–60 Hz",
+     "AC 100–240 V, 50–60 Hz",
+     "AC 100–240 V, 50–60 Hz",
+     "AC 100–240 V, 50–60 Hz"
+    ],
+    [
+     "Công suất tối đa (W/m²)",
+     "580",
+     "580",
+     "580",
+     "580",
+     "439",
+     "457"
+    ],
+    [
+     "Công suất trung bình (W/m²)",
+     "195",
+     "195",
+     "195",
+     "195",
+     "150",
+     "153"
+    ],
+    [
+     "Tần số khung hình (Hz)",
+     ">60",
+     ">60",
+     ">60",
+     ">60",
+     ">60",
+     ">60"
+    ],
+    [
+     "Tần số làm tươi (Hz)",
+     ">3.840",
+     ">3.840",
+     ">3.840",
+     ">3.840",
+     ">3.840",
+     ">3.840"
+    ],
+    [
+     "Nhiệt độ làm việc (°C)",
+     "-20 đến +60",
+     "-20 đến +60",
+     "-20 đến +60",
+     "-20 đến +60",
+     "-20 đến +60",
+     "-20 đến +60"
+    ],
+    [
+     "Tuổi thọ (giờ)",
+     "100.000",
+     "100.000",
+     "100.000",
+     "100.000",
+     "100.000",
+     "100.000"
+    ]
+   ]
+  },
+  "video": [
+   {
+    "youtubeId": "Ho23pvk6jXk",
+    "moTa": "Màn hình LED P1.538 tại Tràng Tiền Plaza"
+   }
+  ],
+  "album": [
+   {
+    "loai": "khac",
+    "chuThich": "Tràng Tiền Plaza về đêm",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/Trang-tien-Plaza.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/Thi-cong-lap-dat-man-hinh-led-P1.538-tai-trang-tien-Plaza-4.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin trên khung",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/Thi-cong-lap-dat-man-hinh-led-P1.538-tai-trang-tien-Plaza-7.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đấu nối tín hiệu phía sau màn",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp hàng cabin dưới cùng",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khóa cabin vào khung",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đấu nối cáp tín hiệu giữa các cabin",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Kiểm tra cabin",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt sau màn sau khi lắp cabin",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p1-538-indoor-tai-trang-tien-plaza-ha-noi/6.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trong cửa hàng tại Tràng Tiền Plaza",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2023/11/Thi-cong-lap-dat-man-hinh-led-P1.538-tai-trang-tien-Plaza-9.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Mặt màn sau khi lắp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/Thi-cong-lap-dat-man-hinh-led-P1.538-tai-trang-tien-Plaza-11.jpg"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "slugBai": "skv-thi-cong-man-hinh-led-p2-5-tai-bo-tu-lenh-bo-doi-bien-phong-ha-noi",
+  "tenCu": "Màn hình LED P2.5 tại Bộ Tư lệnh Bộ đội Biên phòng, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Bộ Tư Lệnh Bộ Đội Biên Phòng Hà Nội",
+  "diaDiem": "Bộ Tư lệnh Bộ đội Biên phòng, Hà Nội",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Tư vấn, cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV tư vấn, cung cấp và lắp đặt màn hình LED P2.5 indoor cho hội trường Bộ Tư lệnh Bộ đội Biên phòng, số 4 Đinh Công Tráng, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "1600 × 2880 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường Bộ Tư lệnh Bộ đội Biên phòng, số 4 Đinh Công Tráng, Hoàn Kiếm, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Lắp màn hình LED P2.5 indoor kích thước 1600 × 2880 mm.",
+   "Cung cấp bộ xử lý hình ảnh NovaStar V760, card NovaStar DH7512-S và bộ nguồn CZCL 5V 60A."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ xử lý",
+    "thietBi": "NovaStar V760"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V 60A"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "wxryfdw8154",
+    "moTa": "Video màn hình LED P2.5 tại hội trường Bộ Tư lệnh Bộ đội Biên phòng"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường chạy thử nội dung",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p2-5-tai-bo-tu-lenh-bo-doi-bien-phong-ha-noi/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Hoàn thiện viền màn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/thi-cong-lap-dat-man-hinh-Led-P2.5-indoor-cho-bo-tu-lenh-bien-phong-7-1.jpg"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Biển hiệu Bộ Tư lệnh Bộ đội Biên phòng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/thi-cong-lap-dat-man-hinh-Led-P2.5-indoor-cho-bo-tu-lenh-bien-phong-8-1.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module trên khung",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/thi-cong-lap-dat-man-hinh-Led-P2.5-indoor-cho-bo-tu-lenh-bien-phong-3-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "slugBai": "skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri",
+  "tenCu": "Màn hình LED P3.91 indoor tại Nhà thi đấu huyện Thanh Trì",
+  "ten": null,
+  "diaDiemCu": "Nhà Thi Đấu Huyện Thanh Trì",
+  "diaDiem": "Nhà thi đấu huyện Thanh Trì, Hà Nội",
+  "loaiKhongGianCu": "the-thao-cong-cong",
+  "loaiKhongGian": null,
+  "soAnh": 6,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Thi công và lắp đặt màn hình LED",
+  "moDau": "SKV lắp đặt 2 màn hình LED P3.91 indoor tại nhà thi đấu huyện Thanh Trì trước giải bóng rổ Vô địch Hà Nội mùa 2 (Hanoi Basketball Championship 2023 Season 2), diễn ra 16–31/12/2023.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED P3.91 indoor"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "2 màn (màn tỷ số và màn quảng cáo logo nhà tài trợ)"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Nhà thi đấu huyện Thanh Trì, Hà Nội"
+   }
+  ],
+  "yeuCau": [
+   "Một màn hiển thị tỷ số thi đấu giữa các đội và một màn quảng cáo logo thương hiệu tài trợ cho giải đấu."
+  ],
+  "giaiPhap": [
+   "2 màn LED P3.91 indoor: màn tỷ số và màn quảng cáo logo nhà tài trợ.",
+   "Module dùng bóng SMD1921 (3 in 1), quét 1/16, IP43, độ sáng 1200 cd/m², tần số làm tươi 1920 Hz."
+  ],
+  "ketQua": [
+   "Lắp đặt hoàn thiện trước ngày khai mạc giải 16/12/2023."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Mật độ điểm ảnh",
+    "thietBi": "Khoảng 65.536 pixel/m²"
+   },
+   {
+    "hangMuc": "Bóng LED",
+    "thietBi": "SMD1921 (3 in 1 – 1R1G1B)"
+   },
+   {
+    "hangMuc": "Chế độ quét",
+    "thietBi": "1/16"
+   },
+   {
+    "hangMuc": "Chỉ số bảo vệ",
+    "thietBi": "IP43"
+   },
+   {
+    "hangMuc": "Độ sáng",
+    "thietBi": "1200 cd/m²"
+   },
+   {
+    "hangMuc": "Tần số làm tươi",
+    "thietBi": "1920 Hz"
+   },
+   {
+    "hangMuc": "Góc nhìn",
+    "thietBi": "140°/140° (ngang/dọc)"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED quanh sân thi đấu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/12/Man-Hinh-LED-P3.91-Indoor-Tai-Nha-Thi-Dau-Huyen-Thanh-Tri-8.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp màn quanh sân",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/2.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trong một sự kiện tại nhà thi đấu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/12/Man-Hinh-LED-P3.91-Indoor-Tai-Nha-Thi-Dau-Huyen-Thanh-Tri-7.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED tại nhà thi đấu",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED cuối sân",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin quanh sân",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/3.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Dải màn LED quanh sân thi đấu",
+    "laBia": true,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/4.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED nhìn từ góc sân",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/5.webp"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "slugBai": "skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai",
+  "tenCu": "Màn hình LED P5 outdoor tại Trường THCS Phượng Cách, Quốc Oai",
+  "ten": null,
+  "diaDiemCu": "Trường THCS Phượng Cách, Quốc Oai",
+  "diaDiem": "Trường THCS Phượng Cách, Quốc Oai",
+  "loaiKhongGianCu": "quang-cao-ngoai-troi",
+  "loaiKhongGian": "truong-hoc-co-quan",
+  "soAnh": 6,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED P5 outdoor",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P5 outdoor 2880 × 5120 mm tại sân khấu Trường THCS Phượng Cách, Quốc Oai, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P5 outdoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "2880 × 5120 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Sân khấu Trường THCS Phượng Cách, Quốc Oai, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "1–2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn dùng cho giảng dạy, sự kiện ngoại khóa, cuộc họp và hoạt động văn hóa của trường."
+  ],
+  "giaiPhap": [
+   "Màn LED P5 outdoor 2880 × 5120 mm.",
+   "Bộ xử lý NovaStar V760, card nhận DH7512-S, bộ nguồn CZCL 5V-60A."
+  ],
+  "ketQua": [
+   "Bàn giao cho nhà trường sử dụng ngay trong ngày vía Thần Tài 2024."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý",
+    "thietBi": "NovaStar V760"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V-60A"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn chạy thử khi còn giàn giáo",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/02/Thi-Cong-Man-Hinh-Led-P5-Outdoor-Tai-Truong-THCS-Phuong-Cach.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Màn chạy thử khi còn giàn giáo",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung trước sảnh trường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, màn sáng một phần",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử buổi tối",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/3.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trước sảnh trường",
+    "laBia": true,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/4.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED và khung nhìn từ sân trường",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/5.webp"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "slugBai": "skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang",
+  "tenCu": "Màn hình LED P2.5 indoor tại Trung tâm Văn hóa huyện Việt Yên, Bắc Giang",
+  "ten": null,
+  "diaDiemCu": "Trung Tâm Văn Hóa Huyện Việt Yên, Bắc Giang",
+  "diaDiem": "Trung tâm Văn hóa huyện Việt Yên, Bắc Giang",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2.5 indoor rộng 9600 mm, cao 4725 mm tại hội trường chính Trung tâm Văn hóa huyện Việt Yên, Bắc Giang.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Cabin LED P2.5 indoor 600 × 675 mm"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "9600 × 4725 mm (rộng × cao)"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường chính, Trung tâm Văn hóa huyện Việt Yên, Bắc Giang"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn ghép từ cabin P2.5 indoor kích thước 600 × 675 mm, tổng 9600 × 4725 mm (rộng × cao) theo diện tích và cấu trúc hội trường.",
+   "Dùng bộ nguồn CZCL 5V-60A, card nhận NovaStar DH7512-S và bộ xử lý NovaStar VC16."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Cabin",
+    "thietBi": "P2.5 indoor, 600 × 675 mm"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V-60A"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar VC16"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-cover.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung màn nhìn từ cuối khán phòng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-4.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử màn khi còn giàn giáo",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P2.5 hội trường chạy hình",
+    "laBia": true,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/2.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn chếch từ bên phải",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module trên sân khấu",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, nhìn từ khán phòng",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module hàng trên",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-12.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, nhìn từ phía sau",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-11.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Đấu nối module",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-8.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module hàng dưới",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-9.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module trên giàn giáo",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-trung-tam-van-hoa-viet-yen-bac-giang-10.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung màn trên sân khấu",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/6.webp"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "slugBai": "thi-cong-lap-dat-man-hinh-led-tai-cong-trinh-monaza-tran-duy-hung",
+  "tenCu": "Màn hình LED tại karaoke Monaza, Trần Duy Hưng",
+  "ten": null,
+  "diaDiemCu": "công trình Monaza Trần Duy Hưng",
+  "diaDiem": "Karaoke Monaza, 194 Trần Duy Hưng, Hà Nội",
+  "loaiKhongGianCu": "bar-karaoke",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P5 indoor tại lối vào sảnh chính của trung tâm giải trí, karaoke Monaza, 194 Trần Duy Hưng, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P5 indoor"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Lối vào sảnh chính (có mái che), Trung tâm giải trí Monaza, 194 Trần Duy Hưng, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2–3 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Lắp tại lối vào sảnh chính, khu vực có mái che.",
+   "Trình chiếu hình ảnh, video hiệu ứng để thu hút khách.",
+   "Hình ảnh sắc nét, màu sắc chân thực, ánh sáng dịu không gây chói.",
+   "Hợp thẩm mỹ của không gian lắp đặt."
+  ],
+  "giaiPhap": [
+   "Chọn màn hình LED P5 indoor.",
+   "Vị trí có mái che, không chịu nắng mưa trực tiếp nên không dùng màn chống nước, chống lóa, giảm chi phí đầu tư."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Màn hình",
+    "thietBi": "LED P5 indoor"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "_HQ_SvMbpVM",
+    "moTa": "Thi công màn hình LED tại karaoke Monaza, 194 Trần Duy Hưng"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp màn tại sảnh karaoke",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-lap-dat-man-hinh-led-tai-cong-trinh-monaza-tran-duy-hung/0.webp"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt module P5",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-tai-monaza-tran-duy-hung-1-604x400.png"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "slugBai": "thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay",
+  "tenCu": "Màn hình LED COB DS1.2 indoor tại Cầu Giấy, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Cầu Giấy, Hà Nội",
+  "diaDiem": "Cầu Giấy, Hà Nội",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Khảo sát, cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV khảo sát, cung cấp và lắp đặt màn hình LED COB Ledman DS1.2 indoor khoảng 40 m² cho một hội trường tại Cầu Giấy, Hà Nội (tháng 1/2025).",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED COB Ledman DS1.2 indoor"
+   },
+   {
+    "nhan": "Diện tích",
+    "giaTri": "40 m²"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường tại Cầu Giấy, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "3–5 ngày"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Khảo sát tại chỗ: đo đạc, phân tích điều kiện ánh sáng, độ cao và kết cấu không gian trước khi lắp.",
+   "Dùng cabin Ledman DS1.2 COB (flip chip) 608 × 342 × 36 mm, khung nhôm đúc, lắp và bảo trì từ mặt trước."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Màn hình",
+    "thietBi": "Ledman DS1.2 indoor, COB flip chip, bước điểm ảnh 1.26 mm"
+   },
+   {
+    "hangMuc": "Cabin",
+    "thietBi": "608 × 342 × 36 mm, 480 × 270 pixel, 5.2 kg, nhôm đúc, bảo trì mặt trước"
+   },
+   {
+    "hangMuc": "Độ sáng",
+    "thietBi": "800 cd/m²"
+   },
+   {
+    "hangMuc": "Tần số làm mới",
+    "thietBi": "Trên 3000 Hz"
+   },
+   {
+    "hangMuc": "Công suất",
+    "thietBi": "Tối đa 200 W/m²"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "bSgkS9YoqPM",
+    "moTa": "Video màn hình LED COB Ledman DS1.2 tại hội trường Cầu Giấy"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép trên tường sân khấu",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-2-600x800.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Mặt sau cabin COB",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-7-600x800.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Bắt khung lên tường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép và thiết bị tập kết",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép hoàn thiện",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn từ bên trái",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn chếch",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin hàng dưới",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-cob-ds1-2-indoor-tai-cau-giay/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin gần hoàn thiện",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-9.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt sau dãy cabin",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-10.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử một phần màn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-13.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED COB Ledman trên sân khấu hội trường",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-11.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Hội trường nhìn từ khán phòng",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-12.jpg"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "slugBai": "thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh",
+  "tenCu": "Màn hình LED P10 outdoor tại UBND huyện Yên Phong, Bắc Ninh",
+  "ten": null,
+  "diaDiemCu": "UBND Huyện Yên Phong, Bắc Ninh",
+  "diaDiem": "UBND huyện Yên Phong, Bắc Ninh",
+  "loaiKhongGianCu": "quang-cao-ngoai-troi",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED outdoor",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P10 outdoor tại cổng chào UBND huyện Yên Phong, Bắc Ninh, sau hệ thống màn hình LED trong nhà SKV đã làm trước đó cho đơn vị.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED P10 outdoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "800 × 9280 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Cổng chào UBND huyện Yên Phong, Bắc Ninh"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn hình ngoài trời tại cổng chào để hiển thị thông tin công cộng."
+  ],
+  "giaiPhap": [
+   "Màn LED P10 outdoor kích thước 800 × 9280 mm.",
+   "Nguồn CZCL 5V-60A, card điều khiển NovaStar DH7508-S, bộ xử lý TB2-4G."
+  ],
+  "ketQua": [
+   "Bàn giao đưa vào sử dụng sau 2 ngày thi công."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Card điều khiển",
+    "thietBi": "NovaStar DH7508-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar TB2-4G"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V-60A"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P10 trước trụ sở",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-13.jpg"
+   },
+   {
+    "loai": "khac",
+    "chuThich": "Trụ sở UBND huyện Yên Phong",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Sơn chống gỉ khung",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Gia công khung tại sân",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Ghép khung",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dựng khung trên mái sảnh",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung nhìn từ chân bậc",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp khung nhìn chếch",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung trên mái sảnh",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p10-outdoor-yen-phong-bac-ninh/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp cabin trên mái sảnh",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-2.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P10 trên sảnh trụ sở buổi tối",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-7.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn chạy chữ buổi tối",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-8.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn từ sân",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-9.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn ban ngày",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-1-.jpg"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "slugBai": "thi-cong-man-hinh-led-p2-5-indoor-tai-bidv-quang-minh",
+  "tenCu": "Màn hình LED P2.5 indoor tại BIDV Quang Minh",
+  "ten": null,
+  "diaDiemCu": "Ngân Hàng BIDV Quang Minh",
+  "diaDiem": "Ngân hàng BIDV Quang Minh",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": null,
+  "soAnh": 4,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Khảo sát, tư vấn, cung cấp và lắp đặt màn hình LED P2.5 indoor",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED P2.5 indoor 1920 × 3200 mm cho phòng họp Ngân hàng BIDV chi nhánh Quang Minh, Mê Linh, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor, module Ledman KCII P2.5"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "1920 × 3200 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Phòng họp Ngân hàng BIDV chi nhánh Quang Minh, Mê Linh, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "1 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn dùng cho hội họp, tổng kết báo cáo cuối năm tại phòng họp."
+  ],
+  "giaiPhap": [
+   "SKV khảo sát thực tế và tư vấn dùng module Ledman KCII P2.5 indoor, kích thước 1920 × 3200 mm.",
+   "Bộ xử lý NovaStar VC2, card nhận NovaStar DH7512-S, bộ nguồn G-Energy J300V5.0A4."
+  ],
+  "ketQua": [
+   "Lắp đặt và bàn giao sau 1 ngày, kịp cho các cuộc họp, tổng kết cuối năm."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Module",
+    "thietBi": "Ledman KCII P2.5 indoor"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý",
+    "thietBi": "NovaStar VC2"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy J300V5.0A4"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "NkbS3Xb38H0",
+    "moTa": "Video màn hình LED P2.5 indoor tại BIDV Quang Minh"
+   }
+  ],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp màn tại phòng họp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/Man-Hinh-Led-P2.5-Indoor-Tai-Ngan-Hang-BIDV-Quang-Minh.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module lên khung trong phòng họp",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/12/Thi-Cong-Man-Hinh-Led-P2.5-Indoor-Tai-BIDV-Quang-Minh-3.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Module LED Ledman KCII P2.5",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/02/Module-Led-Ledman-KCII-P2.5-indoor-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn G-Energy J300V5.0A4",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/G-ENERGY-J300V5.0A4-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận NovaStar DH7512-S",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/Novastar-DH7512-S.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ xử lý NovaStar VC2",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/bo-xu-ly-hinh-anh-Novastar-VC2-8.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Bắt khung vào tường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-bidv-quang-minh/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-bidv-quang-minh/1.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED phòng họp chạy thử, đang hoàn thiện viền",
+    "laBia": true,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-bidv-quang-minh/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module hàng trên",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-bidv-quang-minh/3.webp"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "slugBai": "thi-cong-man-hinh-led-p2-5-indoor-tai-ecopark",
+  "tenCu": "Màn hình LED P2.5 indoor tại khu đô thị Ecopark, Hưng Yên",
+  "ten": "Màn hình LED P2.5 indoor tại khu đô thị Ecopark",
+  "diaDiemCu": "Khu Đô Thị Ecopark Hưng Yên",
+  "diaDiem": "Khu đô thị Ecopark",
+  "loaiKhongGianCu": "hoi-truong",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Thi công và lắp đặt màn hình LED",
+  "moDau": "SKV thi công và lắp đặt màn hình LED P2.5 indoor kích thước 1760 × 3200 mm tại khu đô thị Ecopark.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "1760 × 3200 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Khu đô thị Ecopark"
+   }
+  ],
+  "yeuCau": [],
+  "giaiPhap": [
+   "Màn hình LED P2.5 indoor kích thước 1760 × 3200 mm, chọn theo không gian lắp đặt.",
+   "Dùng bộ nguồn G-Energy J300V5.0A4, card nhận NovaStar MRV412 và bộ xử lý NovaStar V760.",
+   "Nghiệm thu, kiểm tra tính năng và đào tạo kỹ thuật cho khách hàng trước khi đưa vào sử dụng."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy J300V5.0A4"
+   },
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar MRV412"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar V760"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "G7JHf-vgmGk",
+    "moTa": "Video màn hình LED P2.5 indoor tại khu đô thị Ecopark"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-ecopark/0.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P2.5 trong hội trường",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/12/Thi-Cong-Man-Hinh-Led-P2.5-Indoor-Ecopark-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Bo-nguon-Led-G-ENERGY-J300V5.0A4-5v-60A.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/11/Novastar-MRV412-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ xử lý NovaStar",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2021/05/Bo-xu-ly-hinh-anh-Novastar-v760-5.jpg"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "slugBai": "thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi",
+  "tenCu": "Màn hình LED P2.5 indoor tại Học viện Taki Academy, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Học viện Taki Academy, Hà Nội",
+  "diaDiem": "Học viện Taki Academy, Hà Nội",
+  "loaiKhongGianCu": "truong-hoc-co-quan",
+  "loaiKhongGian": null,
+  "soAnh": 6,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV lắp đặt màn hình LED P2.5 indoor 2240 × 6080 mm cho Học viện Đào tạo Quốc tế TAKI tại tòa nhà MAC Plaza, Hà Đông, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P2.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "2240 × 6080 mm"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Học viện Đào tạo Quốc tế TAKI (TAKI Academy), tòa nhà MAC Plaza, 10 Trần Phú, Hà Đông, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "1–2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn dùng hiển thị nội dung, trình chiếu, chia sẻ tài liệu, phục vụ bài giảng, hội thảo, sự kiện và các buổi lễ tại học viện."
+  ],
+  "giaiPhap": [
+   "Màn hình LED P2.5 indoor 2240 × 6080 mm.",
+   "Card nhận NovaStar DH7516-S, nguồn CZCL 5V60A, bộ xử lý hình ảnh TU15 Pro."
+  ],
+  "ketQua": [
+   "SKV lắp đặt hoàn thiện, hướng dẫn và bàn giao cho học viện đưa vào sử dụng."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Card nhận",
+    "thietBi": "NovaStar DH7516-S"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "CZCL 5V60A"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "TU15 Pro"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P2.5",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-Led-P2.5-Indoor-Tai-Hoc-Vien-Taki-Academy-Ha-Noi-9.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED nhìn chếch",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-Led-P2.5-Indoor-Tai-Hoc-Vien-Taki-Academy-Ha-Noi-5.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép trong phòng",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn chếch",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử, hoàn thiện viền",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Che màn trong lúc hoàn thiện phòng",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/4.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P2.5 tại Taki Academy",
+    "laBia": true,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/5.webp"
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "slugBai": "thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc",
+  "tenCu": "Màn hình LED P5 indoor tại nhà hàng Hoài Đức, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Nhà Hàng Hoài Đức, Hà Nội",
+  "diaDiem": "Nhà hàng Hoài Đức, Hà Nội",
+  "loaiKhongGianCu": "tiec-cuoi-nha-hang",
+  "loaiKhongGian": null,
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Tư vấn, cung cấp và lắp đặt trọn gói màn hình LED",
+  "moDau": "SKV tư vấn và lắp đặt trọn gói màn hình LED P5 indoor cho một nhà hàng tại Hoài Đức, Hà Nội.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P5 indoor"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Nhà hàng tại Hoài Đức, Hà Nội"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "1–2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Nhà hàng cần màn hình kịp phục vụ các buổi liên hoan, tất niên và gặp mặt năm mới."
+  ],
+  "giaiPhap": [
+   "Chọn màn LED P5 indoor căn cứ diện tích không gian và nhu cầu sử dụng.",
+   "Thực hiện thiết kế, chọn vị trí lắp đặt, cấu hình và kiểm tra kỹ thuật."
+  ],
+  "ketQua": [],
+  "cauHinh": [],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "8Iskv1FJXoc",
+    "moTa": "Video màn hình LED P5 indoor tại nhà hàng ở Hoài Đức"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED sân khấu nhà hàng chạy nội dung sự kiện",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-12.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung màn trên sân khấu",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module hàng dưới",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, chạy thử từng phần",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module hàng trên",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module gần hoàn thiện",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Chạy thử toàn màn",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Cân chỉnh trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-p5-indoor-tai-nha-hang-hoai-duc/6.webp"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn chạy nội dung sự kiện, nhìn chính diện",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-11.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED P5 trên sân khấu nhà hàng",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-10.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn chếch từ bên phải",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-9-min.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn từ cuối sảnh",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-8.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn nhìn chếch từ bên trái",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-7.jpg"
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "slugBai": "thi-cong-man-hinh-led-tai-truong-trung-cap-canh-sat-nhan-dan-6",
+  "tenCu": "Màn hình LED tại Trường Trung cấp Cảnh sát nhân dân 6",
+  "ten": null,
+  "diaDiemCu": "Trường Trung Cấp Cảnh Sát Nhân Dân 6",
+  "diaDiem": "Trường Trung cấp Cảnh sát nhân dân 6",
+  "loaiKhongGianCu": "truong-hoc-co-quan",
+  "loaiKhongGian": null,
+  "soAnh": 1,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt màn hình LED",
+  "moDau": "SKV cung cấp và lắp đặt màn hình LED Pravi P2.5 indoor 4,16 m × 2,08 m cho hội trường Trường Trung cấp Cảnh sát nhân dân 6 tại Văn Giang, Hưng Yên.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "LED Pravi P2.5 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "4,16 m × 2,08 m"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường Trường Trung cấp Cảnh sát nhân dân 6, Văn Giang, Hưng Yên"
+   },
+   {
+    "nhan": "Thời gian thi công",
+    "giaTri": "2 ngày"
+   }
+  ],
+  "yeuCau": [
+   "Màn hình trình chiếu cho giảng dạy, hội nghị và sự kiện trong hội trường nhà trường."
+  ],
+  "giaiPhap": [
+   "Màn LED Pravi P2.5 indoor, kích thước 4,16 m × 2,08 m.",
+   "Card NovaStar DH7516-S, bộ xử lý NovaStar VC2, nguồn G-Energy J300V5.0A4."
+  ],
+  "ketQua": [
+   "Hoàn thiện trong 2 ngày."
+  ],
+  "cauHinh": [
+   {
+    "hangMuc": "Card điều khiển",
+    "thietBi": "NovaStar DH7516-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý hình ảnh",
+    "thietBi": "NovaStar VC2"
+   },
+   {
+    "hangMuc": "Bộ nguồn",
+    "thietBi": "G-Energy J300V5.0A4"
+   }
+  ],
+  "moRong": null,
+  "video": [
+   {
+    "youtubeId": "MxYK5Qj5DNc",
+    "moTa": "Video màn hình LED tại Trường Trung cấp Cảnh sát nhân dân 6"
+   }
+  ],
+  "album": [
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2025/03/Man-Hinh-LED-Tai-Truong-Trung-Cap-Canh-Sat-Nhan-Dan-6-2.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Card nhận NovaStar DH7516-S",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/02/Novastar-DH7516-S-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ nguồn G-Energy J300V5.0A4",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/07/G-ENERGY-J300V5.0A4-1.jpg"
+   },
+   {
+    "loai": "thiet-bi",
+    "chuThich": "Bộ xử lý NovaStar VC2",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2023/10/bo-xu-ly-hinh-anh-Novastar-VC2-8.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED nhìn chếch",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2025/03/Man-Hinh-LED-Tai-Truong-Trung-Cap-Canh-Sat-Nhan-Dan-6-3.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED hội trường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-truong-trung-cap-canh-sat-nhan-dan-6/0.webp"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "slugBai": "thi-cong-man-hinh-led-tai-vien-thiet-ke",
+  "tenCu": "Bộ 2 màn hình LED tại Viện Thiết kế – Tổng cục Hậu cần, Hà Nội",
+  "ten": null,
+  "diaDiemCu": "Viện Thiết Kế – Tổng Cục Hậu Cần, Hà Nội",
+  "diaDiem": "Viện Thiết kế – Tổng cục Hậu cần, Hà Nội",
+  "loaiKhongGianCu": "phong-hop",
+  "loaiKhongGian": "hoi-truong",
+  "soAnh": 7,
+  "vaiTro": "thi-cong",
+  "hangMuc": "Cung cấp và lắp đặt 2 màn hình LED indoor (P4 và P3)",
+  "moDau": "SKV cung cấp và lắp đặt 2 màn hình LED indoor tại trụ sở Viện Thiết kế – Tổng cục Hậu cần, 21 Lê Văn Lương, Thanh Xuân, Hà Nội: màn P4 ở hội trường chính và màn P3 ở khu vực làm việc.",
+  "thongTinNhanh": [
+   {
+    "nhan": "Màn hình",
+    "giaTri": "Màn hình LED P4 indoor và màn hình LED P3 indoor"
+   },
+   {
+    "nhan": "Kích thước",
+    "giaTri": "4000 × 7680 mm (P4) và 1760 × 3840 mm (P3)"
+   },
+   {
+    "nhan": "Số lượng",
+    "giaTri": "2 màn"
+   },
+   {
+    "nhan": "Vị trí lắp",
+    "giaTri": "Hội trường chính (P4) và khu vực làm việc (P3), trụ sở Viện Thiết kế – Tổng cục Hậu cần, 21 Lê Văn Lương, Thanh Xuân, Hà Nội"
+   }
+  ],
+  "yeuCau": [
+   "Màn P4 dùng cho thuyết trình, hội họp quy mô lớn và trình chiếu đa phương tiện; màn P3 hiển thị biểu đồ, báo cáo, tài liệu."
+  ],
+  "giaiPhap": [
+   "Màn LED P4 indoor 4000 × 7680 mm tại hội trường chính: bộ điều khiển NovaStar VC4, card nhận NovaStar DH7516-S, bộ nguồn G-Energy J300V5.0A4.",
+   "Màn LED P3 indoor 1760 × 3840 mm tại khu vực làm việc: bộ xử lý NovaStar VC2, card nhận NovaStar DH7512-S, bộ nguồn G-Energy J300V5.0A4."
+  ],
+  "ketQua": [],
+  "cauHinh": [
+   {
+    "hangMuc": "Bộ xử lý (màn P4)",
+    "thietBi": "NovaStar VC4"
+   },
+   {
+    "hangMuc": "Card nhận (màn P4)",
+    "thietBi": "NovaStar DH7516-S"
+   },
+   {
+    "hangMuc": "Bộ xử lý (màn P3)",
+    "thietBi": "NovaStar VC2"
+   },
+   {
+    "hangMuc": "Card nhận (màn P3)",
+    "thietBi": "NovaStar DH7512-S"
+   },
+   {
+    "hangMuc": "Bộ nguồn (cả 2 màn)",
+    "thietBi": "G-Energy J300V5.0A4"
+   }
+  ],
+  "moRong": null,
+  "video": [],
+  "album": [
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/11/bo-2-Man-Hinh-Led-Tai-Vien-Thiet-Ke-tong-cuc-hau-can.jpg"
+   },
+   {
+    "loai": "hoan-thien",
+    "chuThich": "Màn LED trình chiếu nội dung hội thi",
+    "laBia": true,
+    "duongDan": "/wp-content/uploads/2024/11/Man-Hinh-Led-Tai-Vien-Thiet-Ke3.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Bắt khung vào tường",
+    "laBia": false,
+    "viTriAnh": 0,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/0.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép hoàn thiện",
+    "laBia": false,
+    "viTriAnh": 1,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/1.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung thép nhìn chếch",
+    "laBia": false,
+    "viTriAnh": 2,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/2.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module trên giàn giáo",
+    "laBia": false,
+    "viTriAnh": 3,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/3.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Dọn vệ sinh sau khi lắp",
+    "laBia": false,
+    "viTriAnh": 4,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/4.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Mặt màn trước khi chạy hình",
+    "laBia": false,
+    "viTriAnh": 5,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/5.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Khung màn thứ hai và tủ điện",
+    "laBia": false,
+    "viTriAnh": 6,
+    "duongCu": "/images/projects/thi-cong-man-hinh-led-tai-vien-thiet-ke/6.webp"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module màn thứ hai",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/11/Man-Hinh-Led-Tai-Vien-Thiet-Ke.jpg"
+   },
+   {
+    "loai": "thi-cong",
+    "chuThich": "Lắp module, chạy thử từng phần",
+    "laBia": false,
+    "duongDan": "/wp-content/uploads/2024/11/Man-Hinh-Led-Tai-Vien-Thiet-Ke-.jpg"
+   }
+  ]
+ }
+]
