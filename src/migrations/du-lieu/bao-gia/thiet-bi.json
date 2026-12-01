@@ -1,0 +1,60 @@
+[
+ {
+  "ma": "H2",
+  "ten": "Bộ xử lý hình ảnh H2, nhãn hiệu Novastar",
+  "ngan": [
+   "- Bộ xử lý ghép hình dạng cắm card, cao 2U, cho màn LED điểm ảnh nhỏ",
+   "- Tối đa 16 kênh vào, 8 kênh ra; tải đến 41,6 triệu điểm ảnh",
+   "- Đầu vào đa dạng (HDMI, DP, SDI, IP camera); xử lý 10 bit, HDR"
+  ],
+  "dayDu": [
+   "- Bộ xử lý ghép hình (video wall splicer) dạng cắm card, cao 2U, chuyên cho màn LED điểm ảnh nhỏ; dùng làm bộ ghép hình kiêm điều khiển LED hoặc chỉ ghép hình",
+   "- Tối đa 4 card đầu vào (16 kênh vào), 2 card đầu ra (8 kênh ra)",
+   "- Tải tối đa: 20,8 triệu điểm ảnh (card 16 cổng mạng + 2 quang), 26 triệu (card 20 cổng mạng), 41,6 triệu điểm ảnh (card 4 cổng quang)",
+   "- Thiết kế dạng cắm card, thay nóng card vào/ra; mỗi khe vào nhận 4 nguồn 2K, 2 nguồn 4K×1K, 2 nguồn 4K×2K@60Hz hoặc 1 nguồn 4K@120Hz/8K@30Hz",
+   "- Đầu vào chọn theo card: HDMI, DVI, DP, VGA, CVBS, SDI, IP (card IP nhận tối đa 512 camera); tự giải mã nguồn có HDCP",
+   "- 4 loại card phát LED 4K: 20 cổng mạng, 16 cổng mạng + 2 cổng quang, 4 cổng quang, 4 cổng quang bản nâng cao; dự phòng giữa cổng quang và cổng mạng",
+   "- Xử lý 10 bit, HDR10 và HLG",
+   "- Mỗi card hỗ trợ tối đa 16 lớp hình 2K, 8 lớp DL, 4 lớp 4K hoặc 2 lớp 8K; lớp hình xuất xuyên cổng không giảm số lượng",
+   "- Quản lý nhiều màn hình, mỗi màn độ phân giải riêng; ghép hình đồng bộ khung, không xé hình; ghép màn không theo hình chữ nhật",
+   "- Chế độ ma trận chuyển nguồn vào/ra; bù viền màn LCD ghép",
+   "- Tối đa 2.000 cấu hình cài sẵn (preset), chuyển cảnh mờ dần dưới 60 ms, phát preset theo lịch",
+   "- Chèn chữ chạy, chữ tĩnh, thời gian, thời tiết (OSD), logo kênh, hình nền (BKG)",
+   "- Cắt và đặt tên lại nguồn vào; chỉnh độ sáng, tương phản, bão hòa, sắc độ, Gamma theo cổng và theo màn",
+   "- Trình chiếu 3D (cần bộ phát EMT200 Pro), độ trễ thấp đến 1 khung hình, hỗ trợ điều khiển cảnh xR",
+   "- Điều khiển qua trình duyệt web (Windows, Mac, iOS, Android, Linux), nhiều người dùng cùng lúc; ứng dụng VICP trên máy tính bảng; màn LCD 3,5 inch trên máy",
+   "- Kết nối điều khiển trung tâm, OpenAPI, Stream Deck, SNMP",
+   "- Tự kiểm tra lỗi, giám sát quạt, điện áp, nhiệt độ và cảnh báo; bảo mật mạng (tường lửa, phân quyền đăng nhập)",
+   "- Dự phòng giữa thiết bị, giữa nguồn vào, giữa card phát; tự lưu cấu hình khi mất điện",
+   "- Nguồn điện 100–240V AC, 50/60Hz, công suất 210W",
+   "- Nhiệt độ hoạt động 0°C đến 45°C, độ ẩm 0–80% (không ngưng tụ)",
+   "- Kích thước 482,6 × 529,8 × 88,1 mm (chuẩn rack 19 inch, cao 2U), trọng lượng 11 kg (vỏ máy)",
+   "- Lưu ý: card đầu vào/đầu ra đặt theo cấu hình, báo giá riêng"
+  ],
+  "nguon": "Danh mục sản phẩm phần mềm báo giá SKV (mô tả nhập từ Getfly); bản ngắn theo báo giá Getfly đã gửi khách"
+ },
+ {
+  "ma": "CVT10-S",
+  "ten": "Bộ Chuyển Đổi Quang Điện (Fiber Converter) CVT10-S, nhãn hiệu Novastar",
+  "ngan": [
+   "- Bộ chuyển đổi quang – điện, nối card phát với màn LED ở khoảng cách xa, truyền 2 chiều, chống nhiễu",
+   "- 2 cổng quang 10G đơn mode (single-mode), bước sóng 1310 nm, module quang lắp sẵn từ nhà máy, thay nóng",
+   "- Khoảng cách truyền quang đến 10 km; cáp quang dùng loại OS1/OS2, lõi 9/125 μm, đầu LC"
+  ],
+  "dayDu": [
+   "- Bộ chuyển đổi quang – điện, nối card phát với màn LED ở khoảng cách xa, truyền 2 chiều, chống nhiễu",
+   "- 2 cổng quang 10G đơn mode (single-mode), bước sóng 1310 nm, module quang lắp sẵn từ nhà máy, thay nóng",
+   "- Khoảng cách truyền quang đến 10 km; cáp quang dùng loại OS1/OS2, lõi 9/125 μm, đầu LC",
+   "- 10 cổng mạng Gigabit (dùng đủ 10 cổng khi nối với cổng quang 10.3125G, 8 cổng khi nối với cổng quang 10G đời cũ)",
+   "- 2 chiều: quang vào – mạng ra, hoặc mạng vào – quang ra",
+   "- Lắp đặt: đặt ngang, treo, hoặc lắp rack (2 máy ghép thành 1U)",
+   "- Cổng USB Type-B điều khiển và nâng cấp",
+   "- Nguồn điện 100–240V AC, 50/60Hz, công suất 18W",
+   "- Nhiệt độ hoạt động -20°C đến +55°C, độ ẩm 0–80% (không ngưng tụ)",
+   "- Kích thước 254,3 × 50,6 × 290 mm (nửa rack 1U), trọng lượng 2,1 kg",
+   "- Chứng nhận: RoHS, FCC, CE, IC, RCM, UL, CB, EAC, KC, PSE",
+   "- Lưu ý: hai đầu tuyến quang phải dùng cùng loại module (đơn mode)"
+  ],
+  "nguon": "Danh mục sản phẩm phần mềm báo giá SKV (mô tả nhập từ Getfly); bản ngắn rút từ danh mục: dòng loại thiết bị, cổng, khả năng tải"
+ }
+]
