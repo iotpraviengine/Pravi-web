@@ -1,0 +1,474 @@
+[
+ {
+  "slug": "boe-byh009v1-p0-9",
+  "ma": "BYH009V1",
+  "dungKem": [
+   "novastar-vc6-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "boe-byh012-pro-p1-25",
+  "ma": "BYH012 Pro",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "boe-byh015-pro-p1-5",
+  "ma": "BYH015 Pro",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "boe-byh015v1-p1-5",
+  "ma": "BYH015V1",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "boe-byh015v11-p1-5",
+  "ma": "BYH015V11",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "boe-byh015v12-p1-5",
+  "ma": "BYH015V12",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "cabin-led-boe-byh012v1-p1-25",
+  "ma": "COB1.2",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "cabin-led-cob-boe-byh009v12-p0-9",
+  "ma": "BYH009V12",
+  "dungKem": [
+   "novastar-vc6-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "cabin-led-ledman-x15-indoor",
+  "ma": "X15",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "cabin-led-ledman-x19-indoor",
+  "ma": "X19",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "cabin-led-ledman-x24-indoor",
+  "ma": "X24",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "cabin-led-ledman-x29-indoor",
+  "ma": "X29",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "cabin-led-ledman-x39-indoor",
+  "ma": "X39",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4"
+  ]
+ },
+ {
+  "slug": "cabin-led-ledman-x59-indoor",
+  "ma": "X59",
+  "dungKem": [
+   "novastar-vc2"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-bky012a2-indoor",
+  "ma": "BKY012A2",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-bky015a2-indoor",
+  "ma": "BKY015A2",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-bky018a2-indoor",
+  "ma": "BKY018A2",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-bry018e-indoor",
+  "ma": "BRY018E",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-bry020e-indoor",
+  "ma": "BRY020E",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-bry025e-indoor",
+  "ma": "BRY025E",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-btt012b2-indoor",
+  "ma": "BTT012B2",
+  "dungKem": [
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-btt015b2-indoor",
+  "ma": "BTT015B2",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-btt018b2-indoor",
+  "ma": "BTT018B2",
+  "dungKem": [
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "module-cabin-led-boe-btt024b2-indoor",
+  "ma": "BTT024B2",
+  "dungKem": [
+   "novastar-vc2",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btq015",
+  "ma": "BTQ015",
+  "dungKem": [
+   "novastar-nv7508",
+   "g-energy-j300v5-0a4",
+   "novastar-vc4",
+   "novastar-nv7512",
+   "novastar-vc6-pro",
+   "novastar-nv7516",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btq018",
+  "ma": "BTQ018",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7508",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btq020",
+  "ma": "BTQ020",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btq025",
+  "ma": "BTQ025",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts025-outdoor",
+  "ma": "BTS025",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts030-outdoor",
+  "ma": "BTS030",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts040-outdoor",
+  "ma": "BTS040",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts050-outdoor",
+  "ma": "BTS050",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts060-outdoor",
+  "ma": "BTS060",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7508",
+   "novastar-nv7516"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts080-outdoor",
+  "ma": "BTS080",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-nv7508"
+  ]
+ },
+ {
+  "slug": "module-led-boe-bts100-outdoor",
+  "ma": "BTS100",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a13",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-nv7508"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btx-fl012a",
+  "ma": "BTX-FL012A",
+  "dungKem": [
+   "novastar-nv7508",
+   "g-energy-j300v5-0a4",
+   "novastar-vc4",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro",
+   "novastar-h2"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btx-fl015a",
+  "ma": "BTX-FL015A",
+  "dungKem": [
+   "novastar-nv7508",
+   "g-energy-j300v5-0a4",
+   "novastar-vc4",
+   "novastar-nv7512",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro",
+   "novastar-vc24-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btx-fl018a",
+  "ma": "BTX-FL018A",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7508",
+   "novastar-vc4",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btx-fl020a",
+  "ma": "BTX-FL020A",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro",
+   "novastar-vc16-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btx-fl025a",
+  "ma": "BTX-FL025A",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro",
+   "novastar-vc10-pro"
+  ]
+ },
+ {
+  "slug": "module-led-boe-btx-fl030a",
+  "ma": "BTX-FL030A",
+  "dungKem": [
+   "novastar-nv7512",
+   "g-energy-j300v5-0a4",
+   "novastar-vc2",
+   "novastar-nv7516",
+   "novastar-vc4",
+   "novastar-nv7508",
+   "novastar-vc6-pro"
+  ]
+ }
+]

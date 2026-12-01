@@ -68,6 +68,7 @@ import * as migration_20261130_230000_bao_gia_san_pham from './20261130_230000_b
 import * as migration_20261130_230100_thong_so_bao_gia_3_mau from './20261130_230100_thong_so_bao_gia_3_mau';
 import * as migration_20261201_090000_giay_dot1 from './20261201_090000_giay_dot1';
 import * as migration_20261201_100000_thong_so_bao_gia_thiet_bi from './20261201_100000_thong_so_bao_gia_thiet_bi';
+import * as migration_20261201_110000_bao_gia_toan_bo_thiet_bi from './20261201_110000_bao_gia_toan_bo_thiet_bi';
 
 export const migrations = [
   {
@@ -419,5 +420,10 @@ export const migrations = [
     up: migration_20261201_100000_thong_so_bao_gia_thiet_bi.up,
     down: migration_20261201_100000_thong_so_bao_gia_thiet_bi.down,
     name: '20261201_100000_thong_so_bao_gia_thiet_bi',
+  },
+  {
+    up: migration_20261201_110000_bao_gia_toan_bo_thiet_bi.up,
+    down: migration_20261201_110000_bao_gia_toan_bo_thiet_bi.down,
+    name: '20261201_110000_bao_gia_toan_bo_thiet_bi',
   },
 ];

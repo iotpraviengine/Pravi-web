@@ -20,17 +20,26 @@ import openpyxl
 
 DB, XLSX, RA, *MA = sys.argv[1:]
 chuan = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
+# Đối số: các mã danh mục, hoặc một tệp .json [{"slug": "...", "ma": "<mã đúng như danh mục>"}] (ghép sẵn, đã kiểm hãng).
+CAP = json.load(open(MA[0], encoding="utf-8")) if len(MA) == 1 and MA[0].endswith(".json") else [{"slug": None, "ma": m} for m in MA]
+HANG = ["novastar", "pixelhue", "djpower", "genergy", "muxwave", "boe", "ledman", "yellowriver", "pravi", "skv"]
+hang_cua = lambda ten: next((h for h in HANG if h in chuan(ten)), "")
 
 c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
-danh_muc = {chuan(ma): (ma, ten, mt) for ma, ten, mt in c.execute("select ma, ten, mo_ta from san_pham") if mt and mt.strip()}
+# Tra theo mã ĐÚNG như danh mục (chuẩn hoá có thể trùng: NovaStar "H9" và DJPower "H-9"); dự phòng: chuẩn hoá, chỉ khi duy nhất.
+danh_muc = {ma: (ma, ten, mt) for ma, ten, mt in c.execute("select ma, ten, mo_ta from san_pham") if mt and mt.strip()}
+theo_chuan = {}
+for ma in danh_muc:
+    theo_chuan.setdefault(chuan(ma), []).append(ma)
 
-# Báo giá Getfly: cột 11 = Mã SP, 13 = Mô tả (dòng đầu là tiêu đề). Báo giá mới nhất đứng trước → lấy mô tả đầu tiên gặp.
+# Báo giá Getfly: cột 11 = Mã SP, 12 = Tên, 13 = Mô tả (dòng đầu là tiêu đề). Báo giá mới nhất đứng trước → lấy mô tả đầu tiên
+# gặp cho mỗi (mã chuẩn hoá, hãng). Chỉ đọc 3 cột sản phẩm.
 getfly = {}
 ws = openpyxl.load_workbook(XLSX, read_only=True, data_only=True).worksheets[0]
 for i, r in enumerate(ws.iter_rows(values_only=True)):
     if i == 0 or not r[11] or not r[13]:
         continue
-    k = chuan(str(r[11]))
+    k = (chuan(str(r[11])), hang_cua(str(r[12] or "")))
     mt = str(r[13]).strip()
     # chỉ lấy mô tả dạng gạch đầu dòng (bỏ đoạn văn giới thiệu dài)
     if k not in getfly and mt.startswith("-"):
@@ -50,28 +59,41 @@ KHOA = re.compile(r"(HUB75|cổng mạng|cổng quang|tải tối đa|triệu đ
 
 
 def ngan_tu_danh_muc(ds):
-    ra = [0] + [i for i in range(1, len(ds)) if KHOA.search(ds[i])]
-    return [ds[i] for i in sorted(ra[:3])]
+    """Dòng đầu (thiết bị là gì) + dòng về cổng / khả năng tải / khoảng cách truyền / đầu vào; thiếu thì lấy dòng kế tiếp."""
+    chon = [0] + [i for i in range(1, len(ds)) if KHOA.search(ds[i])]
+    chon = chon[:3]
+    for i in range(1, len(ds)):
+        if len(chon) >= 3:
+            break
+        if i not in chon:
+            chon.append(i)
+    return [ds[i] for i in sorted(chon)]
 
 
 out = []
-for m in MA:
-    k = chuan(m)
-    if k not in danh_muc:
-        print("KHÔNG CÓ TRONG DANH MỤC:", m)
-        continue
-    ma, ten, mt = danh_muc[k]
+for cap in CAP:
+    m = cap["ma"]
+    if m not in danh_muc:
+        ds_ma = theo_chuan.get(chuan(m), [])
+        if len(ds_ma) != 1:
+            print("KHÔNG CÓ TRONG DANH MỤC (hoặc trùng mã):", m, ds_ma)
+            continue
+        m = ds_ma[0]
+    ma, ten, mt = danh_muc[m]
     day = dong(mt)
-    ngan = dong(getfly[k]) if k in getfly else ngan_tu_danh_muc(day)
+    kg = (chuan(ma), hang_cua(ten))
+    ngan = dong(getfly[kg]) if kg in getfly else ngan_tu_danh_muc(day)
     out.append({
+        "slug": cap["slug"],
         "ma": ma,
         "ten": ten,
         "ngan": ngan,
         "dayDu": day,
         "nguon": "Danh mục sản phẩm phần mềm báo giá SKV (mô tả nhập từ Getfly); bản ngắn "
-        + ("theo báo giá Getfly đã gửi khách" if k in getfly else "rút từ danh mục: dòng loại thiết bị, cổng, khả năng tải"),
+        + ("theo báo giá Getfly đã gửi khách" if kg in getfly else "rút từ danh mục: dòng loại thiết bị, cổng, khả năng tải"),
     })
 json.dump(out, open(RA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-for x in out:
+print(len(out), "sản phẩm;", sum(1 for x in out if "Getfly đã gửi" in x["nguon"]), "bản ngắn theo báo giá Getfly")
+for x in out[:int(__import__("os").environ.get("IN", "0"))]:
     print(f"## {x['ma']}  ngắn {len(x['ngan'])} / đầy đủ {len(x['dayDu'])}")
     print("\n".join(x["ngan"]))
