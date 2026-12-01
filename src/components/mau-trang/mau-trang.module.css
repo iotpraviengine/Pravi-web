@@ -2428,3 +2428,137 @@ main > .nhomKhac {
     margin-top: 40px;
   }
 }
+
+/* ===== Trang tổng Dự án (làm lại 01/12): câu dẫn, thanh lọc theo không gian (viên thuốc nền xám, mục đang chọn nền mực),
+   lưới 3 cột ảnh 3:2 phủ khung (DESIGN.md), thẻ không khung: ảnh bo 8 px + tên + một dòng phụ. ===== */
+.danDuAn {
+  margin: 12px auto 0;
+  max-width: 640px;
+  font-size: var(--step-body);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.locDuAn {
+  margin-top: 0;
+}
+.locDuAn ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.locDuAn ul::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 900px) {
+  .locDuAn ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+  }
+}
+.locDuAn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+.locDuAn a span {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.locDuAn a:hover {
+  background: var(--line);
+}
+.locDuAn a[aria-current="page"] {
+  background: var(--text);
+  color: var(--bg);
+}
+.locDuAn a[aria-current="page"] span {
+  color: inherit;
+  opacity: 0.7;
+}
+.locDuAn a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.khoiDuAn {
+  margin-top: 28px;
+}
+.luoiDuAn {
+  display: grid;
+  gap: 40px 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .luoiDuAn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .luoiDuAn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 28px;
+  }
+}
+.theDuAn {
+  display: block;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.anhDuAn {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+.anhDuAn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.theDuAn h2 {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+a.theDuAn:hover h2,
+a.theDuAn:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.theDuAn:hover .anhDuAn img {
+  transform: scale(1.03);
+}
+a.theDuAn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anhDuAn img {
+    transition: none;
+  }
+  a.theDuAn:hover .anhDuAn img {
+    transform: none;
+  }
+}

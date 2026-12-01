@@ -267,3 +267,30 @@
   .dsKhung a, .lienQuan a, .faq summary::after, .mucLucDt > summary::after { transition: none; }
   .dsKhung a:hover, .lienQuan a:hover { transform: none; }
 }
+
+/* ===== Trang dự án (bài gắn công trình, 01/12): đầu trang nền sáng thay dải tối — tiêu đề, dòng không gian · địa điểm ·
+   ngày, ảnh bìa lớn bề rộng khung rộng, dải thông tin công trình trên nền xám nhạt (không viền), tóm tắt. ===== */
+.heroDuAn { padding-block: 8px 0; }
+.tieuDeDuAn { margin: 0; max-width: 920px; font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; color: var(--lx-ink); }
+.metaDuAn { margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: var(--lx-muted); }
+.biaDuAn { margin: 28px 0 0; }
+.biaDuAn img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--lx-subtle); }
+@media (min-width: 768px) { .biaDuAn img { aspect-ratio: 16 / 9; max-height: 78vh; } }
+.thongTinDuAn { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 32px; margin: 12px 0 0; padding: 20px 24px; border-radius: 8px; background: var(--lx-subtle); }
+.thongTinDuAn dt { font-size: 14px; color: var(--lx-muted); }
+.thongTinDuAn dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--lx-ink); }
+.danDuAn { margin: 28px 0 0; max-width: var(--cot-doc); font-size: 19px; line-height: 1.6; color: var(--lx-body); }
+.thanDuAn { padding-top: 24px; }
+.thietBiDuAn { padding-block: 8px 56px; }
+.thietBiDuAn h2 { margin: 0 0 24px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--lx-ink); }
+@media (min-width: 1040px) { .luoiThietBi { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lienQuanDuAn { border-top: 0; }
+.lienQuanDuAn h2 { margin: 0; font-weight: 600; }
+.lienQuanDuAn a { border: 0; }
+.lienQuanDuAn img { aspect-ratio: 3 / 2; }
+/* Trang dự án dùng khung rộng cho vị trí, đầu trang, thân bài (thẳng mép trái với ảnh bìa); cột chữ vẫn 640 px. */
+.thanDuAn .luoi:not(.coMucLuc) > .prose { max-width: var(--cot-doc); }
+@media (max-width: 639px) {
+  .thongTinDuAn { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px 20px; }
+  .thongTinDuAn > div:first-child { grid-column: 1 / -1; }
+}

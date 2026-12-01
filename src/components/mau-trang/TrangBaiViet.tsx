@@ -4,16 +4,18 @@ import { JsonLd } from "@/components/JsonLd";
 import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import { cauHoiCongKhai, type CauHoi } from "@/fields/xacMinh";
+import { dinhDangSo } from "@/lib/dinhDangSo";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
-import { chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, type AnhCongKhai, type Ref, type TheBai } from "./chung";
+import { anhDau, chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheSanPham, type AnhCongKhai, type Ref, type TheBai } from "./chung";
 import { MucLucBai } from "./MucLucBai";
 import { nhanKhongGian } from "./TrangCongTrinh";
 import s from "./bai-viet.module.css";
+import sm from "./mau-trang.module.css";
 
 type LuuY = { id?: string; loai: "luu-y" | "canh-bao" | "meo" | "khuyen-nghi"; tieuDe?: string | null; noiDung: string };
 type Nguon = { id?: string; ten: string; url: string; loai?: string | null; ghiChu?: string | null };
@@ -98,14 +100,26 @@ async function baiCongTrinhCung(payload: Awaited<ReturnType<typeof layPayload>>,
     where: { and: [{ loaiKhongGian: { equals: ct.loaiKhongGian } }, { id: { not_equals: ct.id } }, { baiViet: { exists: true } }] },
     sort: ["-ngay", "-id"],
     limit: 8,
-    depth: 0,
     overrideAccess: false,
-    select: { baiViet: true },
+    depth: 1,
+    select: { baiViet: true, anh: true },
   });
-  const ids = (r.docs as unknown as { baiViet?: number | string | null }[]).map((c) => c.baiViet).filter((x): x is number | string => x !== null && x !== undefined && String(x) !== String(idBai));
+  // Ảnh thẻ = ảnh bìa của công trình (ảnh dự án chuẩn hoá), không có thì ảnh đại diện bài.
+  const cts = (r.docs as unknown as { baiViet?: number | string | { id: number | string } | null; anh?: unknown }[]).map((c) => ({
+    bai: c.baiViet && typeof c.baiViet === "object" ? c.baiViet.id : c.baiViet,
+    anh: anhDau(c.anh),
+  }));
+  const ids = cts.map((c) => c.bai).filter((x): x is number | string => x !== null && x !== undefined && String(x) !== String(idBai));
   if (!ids.length) return [];
   const bai = (await layBaiCongKhai({ id: { in: ids } }, 8)).docs;
-  return ids.map((i) => bai.find((x) => String(x.id) === String(i))).filter((x): x is TheBai => Boolean(x)).slice(0, 3);
+  return ids
+    .map((i) => {
+      const x = bai.find((y) => String(y.id) === String(i));
+      const a = cts.find((c) => String(c.bai) === String(i))?.anh;
+      return x && a ? { ...x, anhDaiDien: a } : x;
+    })
+    .filter((x): x is TheBai => Boolean(x))
+    .slice(0, 3);
 }
 
 export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
@@ -127,11 +141,26 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
     collection: "cong-trinh",
     where: { baiViet: { equals: b.id } },
     limit: 1,
-    depth: 0,
+    depth: 1,
     overrideAccess: false,
-    select: { loaiKhongGian: true, nam: true },
+    select: { ten: true, diaDiem: true, loaiKhongGian: true, nam: true, buocDiemAnh: true, dienTich: true, anh: true, sanPhamDaDung: true, xacMinh: true },
   });
-  const ct = ctR.docs[0] as unknown as { id: number; loaiKhongGian?: string | null; nam?: number | null } | undefined;
+  // Phần cấu hình (bước điểm ảnh, diện tích, thiết bị): collection tự ẩn với khách khi chưa xác minh (cần xacMinh trong select).
+  const ct = ctR.docs[0]
+    ? (ctR.docs[0] as unknown as {
+        id: number;
+        ten?: string | null;
+        diaDiem?: string | null;
+        loaiKhongGian?: string | null;
+        nam?: number | null;
+        buocDiemAnh?: string | null;
+        dienTich?: number | null;
+        anh?: unknown;
+        sanPhamDaDung?: Ref[] | null;
+      })
+    : undefined;
+  const idsThietBi = ct ? idsCua(ct.sanPhamDaDung) : [];
+  const thietBi = idsThietBi.length ? (await laySanPhamCongKhai({ id: { in: idsThietBi } }, 12)).docs : [];
   const cm0 = (cmR?.docs ?? []) as unknown as { id: number | string; ten: string; slug: string }[];
   const cm = idsCm.map((id) => cm0.find((c) => String(c.id) === String(id))).filter((c): c is (typeof cm0)[number] => Boolean(c));
   const dh = await docDieuHuong();
@@ -140,6 +169,8 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const tep = ((tepR?.docs ?? []) as unknown as { id: number | string; ten: string; file?: { url?: string | null } | null }[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const sp = spR?.docs ?? [];
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
+  // Trang dự án (01/12): ảnh bìa lớn = ảnh đầu của công trình (không có thì ảnh đại diện bài).
+  const anhBia = ct ? (anhDau(ct.anh) ?? anh) : null;
 
   // Mục lục tự sinh từ H2 (giữ id sẵn có để link chia sẻ cũ vẫn nhảy đúng; id mới không trùng id nào trong bài).
   const mucLuc: { id: string; ten: string }[] = [];
@@ -159,7 +190,9 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       return idCu ? `<h2${thuocTinh}>${ben}</h2>` : `<h2${thuocTinh ?? ""} id="${id}">${ben}</h2>`;
     })
     // Bảng cuộn ngang trong khung (không tràn trang trên điện thoại).
-    .replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="bang-cuon">${t}</div>`);
+    .replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="bang-cuon">${t}</div>`)
+    // Trang dự án: ảnh đứng đầu bài là ảnh bìa đã hiện lớn ở đầu trang → bỏ bản lặp.
+    .replace(ct && anhBia ? /^\s*<figure class="anh-bai">[\s\S]*?<\/figure>/ : /(?!)/, "");
 
   const traLoi = b.traLoiNhanh?.doan?.trim() ? b.traLoiNhanh : null;
   const yChinh = (traLoi?.yChinh ?? []).map((x) => x.y?.trim()).filter(Boolean) as string[];
@@ -170,7 +203,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const mucLucDu = [...mucLuc, ...(luuY.length ? [{ id: "luu-y", ten: "Lưu ý" }] : []), ...(faq.length ? [{ id: "cau-hoi", ten: "Câu hỏi thường gặp" }] : [])];
   const coMucLuc = mucLucDu.length >= 3;
   // Một khung chung cho vị trí trang, đầu bài và thân bài → mép trái tiêu đề, chữ, ảnh thẳng nhau; khung căn giữa màn hình.
-  const khungBai = `${s.khung} ${s.khungBai} ${coMucLuc ? s.coMucLuc : ""}`;
+  const khungBai = ct ? `${s.khung} ${s.khungRong}` : `${s.khung} ${s.khungBai} ${coMucLuc ? s.coMucLuc : ""}`;
 
   // Bài liên quan: chọn tay trước; trống thì cùng chuyên mục. Bài trước/sau: theo ngày đăng.
   const baiCtCung = ct && !lqChonR?.docs.length ? await baiCongTrinhCung(payload, ct, b.id) : [];
@@ -252,6 +285,29 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       </div>
 
       <article>
+        {ct ? (
+          <header className={s.heroDuAn}>
+            <div className={`${s.khung} ${s.khungRong}`}>
+              <h1 className={s.tieuDeDuAn}>{b.tieuDe}</h1>
+              <p className={s.metaDuAn}>
+                {[nhanKhongGian(ct.loaiKhongGian), ct.diaDiem].filter(Boolean).join(" · ")}
+                {b.ngayDang ? (
+                  <>
+                    {nhanKhongGian(ct.loaiKhongGian) || ct.diaDiem ? " · " : ""}
+                    <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
+                  </>
+                ) : null}
+              </p>
+              {anhBia?.url ? (
+                <figure className={s.biaDuAn}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình từ thư viện */}
+                  <img src={anhBia.url} alt={anhBia.alt || b.tieuDe} decoding="async" fetchPriority="high" />
+                </figure>
+              ) : null}
+              <ThongTinDuAn ct={ct} />
+            </div>
+          </header>
+        ) : (
         <header className={s.hero}>
           <div className={khungBai}>
             <p className={s.chuyenMuc}>{ct ? <Link href="/cong-trinh/" prefetch={false}>{nhanMuc}</Link> : cm[0] ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}</p>
@@ -282,8 +338,9 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             </div>
           </div>
         </header>
+        )}
 
-        <section className={s.than}>
+        <section className={`${s.than} ${ct ? s.thanDuAn : ""}`}>
           <div className={khungBai}>
             <div className={`${s.luoi} ${coMucLuc ? s.coMucLuc : ""}`}>
               <div className={s.prose}>
@@ -314,7 +371,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                   </details>
                 ) : null}
 
-                {anh?.url ? (
+                {anh?.url && !ct ? (
                   <figure className={s.anhDau}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
                     <img src={anh.url} alt={anh.alt || ""} decoding="async" />
@@ -473,13 +530,32 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         </section>
       </article>
 
-      {lienQuan.length ? (
-        <section className={s.lienQuan} aria-labelledby="bai-lien-quan">
+      {thietBi.length ? (
+        <section className={s.thietBiDuAn} aria-labelledby="thiet-bi-da-dung">
           <div className={`${s.khung} ${s.khungRong}`}>
-            <header>
-              <p className={s.eyebrow}>Đọc thêm</p>
-              <h2 id="bai-lien-quan">Bài viết liên quan</h2>
-            </header>
+            <h2 id="thiet-bi-da-dung">Thiết bị đã dùng</h2>
+            <div className={`${sm.luoi} ${s.luoiThietBi}`}>
+              {thietBi.map((x) => (
+                <TheSanPham key={x.id} sp={x} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {lienQuan.length ? (
+        <section className={`${s.lienQuan} ${ct ? s.lienQuanDuAn : ""}`} aria-labelledby="bai-lien-quan">
+          <div className={`${s.khung} ${s.khungRong}`}>
+            {ct ? (
+              <header>
+                <h2 id="bai-lien-quan">{nhanKhongGian(ct.loaiKhongGian) ? `Dự án ${nhanKhongGian(ct.loaiKhongGian)!.toLowerCase()} khác` : "Dự án khác"}</h2>
+              </header>
+            ) : (
+              <header>
+                <p className={s.eyebrow}>Đọc thêm</p>
+                <h2 id="bai-lien-quan">Bài viết liên quan</h2>
+              </header>
+            )}
             <ul>
               {lienQuan.slice(0, 3).map((x) => {
                 const a = x.anhDaiDien && typeof x.anhDaiDien === "object" ? (x.anhDaiDien as AnhCongKhai) : null;
@@ -501,5 +577,28 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         </section>
       ) : null}
     </main>
+  );
+}
+
+/** Dải thông tin công trình dưới ảnh bìa (01/12): chỉ ô có dữ liệu; bước điểm ảnh, diện tích chỉ có khi đã xác minh; không có số liệu nào thì không hiện. */
+function ThongTinDuAn({ ct }: { ct: { diaDiem?: string | null; loaiKhongGian?: string | null; buocDiemAnh?: string | null; dienTich?: number | null; nam?: number | null } }) {
+  const o = [
+    { ten: "Địa điểm", gt: ct.diaDiem || null },
+    { ten: "Không gian", gt: nhanKhongGian(ct.loaiKhongGian) },
+    { ten: "Bước điểm ảnh", gt: ct.buocDiemAnh || null },
+    { ten: "Diện tích màn", gt: typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : null },
+    { ten: "Năm", gt: typeof ct.nam === "number" ? String(ct.nam) : null },
+  ].filter((x): x is { ten: string; gt: string } => Boolean(x.gt));
+  // Chỉ có địa điểm + không gian (đã nằm ở dòng dưới tiêu đề) thì không lặp lại thành dải.
+  if (o.length <= 2 && o.every((x) => x.ten === "Địa điểm" || x.ten === "Không gian")) return null;
+  return (
+    <dl className={s.thongTinDuAn}>
+      {o.map((x) => (
+        <div key={x.ten}>
+          <dt>{x.ten}</dt>
+          <dd>{x.gt}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

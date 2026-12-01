@@ -140,7 +140,7 @@ export function TheBaiViet({ bai, cap = "h2" }: { bai: TheBai; cap?: "h2" | "h3"
 export function PhanTrang({ goc, trang, soTrang, neo }: { goc: string; trang: number; soTrang: number; neo?: string }) {
   if (soTrang <= 1) return null;
   // `neo` (23/11): chuyển trang thì về thẳng đầu danh sách (ví dụ #bai-viet), không phải đầu trang.
-  const lienKet = (k: number) => goc + (k > 1 ? `?trang=${k}` : "") + (neo ? `#${neo}` : "");
+  const lienKet = (k: number) => goc + (k > 1 ? `${goc.includes("?") ? "&" : "?"}trang=${k}` : "") + (neo ? `#${neo}` : "");
   // Danh sách dài: hiện trang đầu, cuối và lân cận trang hiện tại.
   const hien = Array.from({ length: soTrang }, (_, i) => i + 1).filter((k) => k === 1 || k === soTrang || Math.abs(k - trang) <= 2);
   return (

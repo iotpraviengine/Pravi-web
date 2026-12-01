@@ -10,7 +10,7 @@ import { KhoiHoiDap } from "./KhoiHoiDap";
 import s from "./mau-trang.module.css";
 
 
-const NHAN_KHONG_GIAN: Record<string, string> = {
+export const NHAN_KHONG_GIAN: Record<string, string> = {
   "hoi-truong": "Hội trường",
   "phong-hop": "Phòng họp",
   "san-khau-su-kien": "Sân khấu, sự kiện",
@@ -161,3 +161,4 @@ export function dichCongTrinh(ct: CongTrinhCongKhai, baiSong: Map<string, string
   }
   return ct.slug ? duongDanChuan(ct.slug) : null;
 }
+
