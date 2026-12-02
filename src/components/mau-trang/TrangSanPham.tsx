@@ -127,9 +127,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     idNhom.length ? payload.find({ collection: "nhom-san-pham", where: { id: { in: idNhom } }, limit: 10, depth: 0, overrideAccess: false, select: { ten: true, slug: true } }) : null,
     idsCua(sp.catalog).length ? payload.find({ collection: "tai-lieu", where: { id: { in: idsCua(sp.catalog) } }, limit: idsCua(sp.catalog).length, depth: 1, overrideAccess: false }) : null,
     sp.trangThai === "ngung-ban" && idCua(sp.thayThe) ? laySanPhamCongKhai({ id: { equals: idCua(sp.thayThe) } }, 1) : null,
-    idLienQuan.length
+    // Fable 02/12: danh sách chọn tay (nhập từ web cũ) có thể khác loại (bộ chuyển quang cạnh bộ xử lý) → chỉ giữ sản phẩm
+    // cùng nhóm; còn dưới 2 thì lấy theo nhóm (xem lqChonTay bên dưới).
+    idLienQuan.length && idCua(sp.nhomChinh)
+      ? laySanPhamCongKhai({ and: [{ id: { in: idLienQuan } }, { nhomChinh: { equals: idCua(sp.nhomChinh) } }] }, 8)
+      : idLienQuan.length
       ? laySanPhamCongKhai({ id: { in: idLienQuan } }, 8)
-      : idNhom.length
+      : idCua(sp.nhomChinh)
+        ? laySanPhamCongKhai({ and: [{ nhomChinh: { equals: idCua(sp.nhomChinh) } }, { id: { not_equals: sp.id } }] }, 6)
+        : idNhom.length
         ? laySanPhamCongKhai({ and: [{ nhom: { in: idNhom.slice(0, 1) } }, { id: { not_equals: sp.id } }] }, 6)
         : null,
     idDungKem.length ? laySanPhamCongKhai({ id: { in: idDungKem } }, 8) : null,
@@ -212,6 +218,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const nhanSach = (t: string) => t.trim().replace(/\s*:\s*$/, "");
   // Giá trị trong ô: phần trước "(" hoặc " – (" (phần giải thích để ở bảng đầy đủ), ví dụ "10.4 triệu pixel – (W-H) 16.384" → "10.4 triệu
   // pixel"; khoảng giá trị "DC 3,8V – 5,5V" giữ nguyên.
+  // Fable 02/12: "Số cổng ra tối đa" thuộc nhóm thẻ ra video (HDMI/DVI…) — ghi rõ để không nhầm với cổng LED.
+  const nhanO = (h: { ten: string; nhom?: string | null }) => (/video/i.test(h.nhom ?? "") && /cổng ra/i.test(h.ten) && !/video/i.test(h.ten) ? h.ten.replace(/cổng ra/i, "cổng ra video") : h.ten);
   const giaTriO = (h: HangThongSo) => giaTriHienThi(h).replace(/\s*(\s[–-]\s*)?\(.*$/, "").trim() || giaTriHienThi(h);
   const daNhan = new Set<string>();
   // Rà 28/11: hai ô cùng một số ("2.5mm" và "2,5mm") chỉ giữ một — so giá trị đã chuẩn hoá (dấu thập phân, khoảng trắng, hoa thường).
@@ -343,16 +351,31 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const dungKem = dkCo.slice(0, 6);
   const soDkMay = Math.min(4, dkCo.length);
   // Liên quan theo nhóm (không chọn tay): trước đây lấy 4 rồi lọc ảnh — máy tính giữ đúng các thẻ đó, thẻ thêm xếp sau.
-  const lqDocs = lienQuanR?.docs ?? [];
-  const lqMay = (idLienQuan.length ? lqDocs : lqDocs.slice(0, 4)).filter(coAnhThe).slice(0, 4);
-  const lqThem = (idLienQuan.length ? lqDocs.filter(coAnhThe).slice(4) : lqDocs.slice(4).filter(coAnhThe)).slice(0, 6 - lqMay.length);
+  const lqChonTay = idLienQuan.length > 0 && (lienQuanR?.docs.length ?? 0) >= 2;
+  // Cùng nhóm chính (vd "Bộ xử lý hình ảnh"), không theo nhóm lớn — nhóm lớn gồm cả bộ chuyển quang, switcher.
+  const lqNhom = lqChonTay || !idLienQuan.length || !idCua(sp.nhomChinh)
+    ? (lienQuanR?.docs ?? [])
+    : (await laySanPhamCongKhai({ and: [{ nhomChinh: { equals: idCua(sp.nhomChinh) } }, { id: { not_equals: sp.id } }] }, 6)).docs;
+  // Không chọn tay: cùng hãng + cùng nhóm chính lên trước (vd H2 → các bộ xử lý NovaStar), rồi mới tới hãng khác.
+  const lqCungHang = !lqChonTay && idCua(sp.thuongHieu) && idCua(sp.nhomChinh)
+    ? (await laySanPhamCongKhai({ and: [{ nhomChinh: { equals: idCua(sp.nhomChinh) } }, { thuongHieu: { equals: idCua(sp.thuongHieu) } }, { id: { not_equals: sp.id } }] }, 24)).docs
+    : [];
+  // Cùng dòng máy trước (chữ cái đầu mã model: H2 → H5, H9, H15…), giữ thứ tự tên trong mỗi nhóm.
+  const dongMay = sp.ten.match(/\b([A-Z]{1,3})-?\d/)?.[1];
+  if (dongMay) {
+    const cungDong = (x: { ten: string }) => new RegExp(`\\b${dongMay}-?\\d`).test(x.ten);
+    lqCungHang.sort((a, b) => Number(cungDong(b)) - Number(cungDong(a)));
+  }
+  const lqDocs = [...lqCungHang, ...lqNhom.filter((x) => !lqCungHang.some((c) => String(c.id) === String(x.id)))];
+  const lqMay = (lqChonTay ? lqDocs : lqDocs.slice(0, 4)).filter(coAnhThe).slice(0, 4);
+  const lqThem = (lqChonTay ? lqDocs.filter(coAnhThe).slice(4) : lqDocs.slice(4).filter(coAnhThe)).slice(0, 6 - lqMay.length);
   const lienQuan = [...lqMay, ...lqThem];
   const soLqMay = lqMay.length;
   // Bảng "Thông số chính" (chỉ hiện trên màn hẹp, thay các ô số lớn): dòng chọn tay có nguồn, không có thì dùng bộ tự chọn.
   const bangChinh = thongSoNoiBat.length
-    ? thongSoNoiBat.map((h) => ({ ten: h.ten, giaTri: h.giaTri }))
+    ? thongSoNoiBat.map((h) => ({ ten: nhanO(h as { ten: string; nhom?: string | null }), giaTri: h.giaTri }))
     : thongSoChinh.length >= 2
-      ? thongSoChinh.map((h) => ({ ten: h.ten, giaTri: giaTriHienThi(h) }))
+      ? thongSoChinh.map((h) => ({ ten: nhanO(h), giaTri: giaTriHienThi(h) }))
       : [];
   const gap = (khoa: string, tieuDe: string, noi: ReactNode, dai = false) => (
     <Fragment key={khoa}>
@@ -539,7 +562,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 {thongSoChinh.slice(0, 4).map((h, i) => (
                   <li key={i}>
                     <b data-k="gia-tri">{giaTriO(h)}</b>
-                    <span data-k="ten">{h.ten}</span>
+                    <span data-k="ten">{nhanO(h)}</span>
                   </li>
                 ))}
               </ul>
@@ -640,12 +663,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         ) : null}
 
         {/* 3–4. Đặc điểm nổi bật + Giới thiệu: màn hẹp gộp vào một khối gập "Giới thiệu và tính năng". */}
-        {diemNoiBat.length || noiDungSach
-          ? gap(
-              "gioi-thieu",
-              "Giới thiệu và tính năng",
-              <>
-        {/* 3. Đặc điểm nổi bật: ô ngắn nhập trong CMS, mỗi ô có nguồn tài liệu hãng còn hợp lệ. */}
+        {/* 3. Đặc điểm nổi bật: luôn hiện, kể cả điện thoại (Fable 02/12: thanh mục có "Đặc điểm" mà điện thoại không thấy
+            vì nằm trong lớp gập). Chỉ phần Giới thiệu dài mới gập trên màn hẹp. */}
         {diemNoiBat.length ? (
           <section className={sp2.phan} aria-labelledby="dac-diem">
             <h2 id="dac-diem">Đặc điểm nổi bật</h2>
@@ -660,6 +679,11 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           </section>
         ) : null}
 
+        {noiDungSach
+          ? gap(
+              "gioi-thieu",
+              "Giới thiệu",
+              <>
         {/* 4. Giới thiệu: cột đọc thu gọn được + ô tư vấn bám bên phải. */}
         {noiDungSach ? (
           <section className={sp2.phan} aria-labelledby="gioi-thieu">

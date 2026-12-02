@@ -1057,6 +1057,10 @@ a.vid::before {
     border-collapse: collapse;
     font-size: 14px;
   }
+  /* Fable 02/12: điện thoại chỉ 4 dòng thông số chính như máy tính — nút báo giá lên màn đầu; đủ thông số ở mục "Thông số đầy đủ". */
+  .bangChinh tr:nth-child(n + 5) {
+    display: none;
+  }
   .bangChinh caption {
     padding-bottom: 6px;
     text-align: left;

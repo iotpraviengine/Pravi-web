@@ -74,6 +74,7 @@ import * as migration_20261201_130000_gioi_thieu_muxwave from './20261201_130000
 import * as migration_20261201_140000_ho_so_cong_trinh from './20261201_140000_ho_so_cong_trinh';
 import * as migration_20261201_140100_ho_so_cong_trinh_du_lieu from './20261201_140100_ho_so_cong_trinh_du_lieu';
 import * as migration_20261202_090000_sea_stars_anh_chinh from './20261202_090000_sea_stars_anh_chinh';
+import * as migration_20261202_100000_mo_ta_ngan_h2 from './20261202_100000_mo_ta_ngan_h2';
 
 export const migrations = [
   {
@@ -455,5 +456,10 @@ export const migrations = [
     up: migration_20261202_090000_sea_stars_anh_chinh.up,
     down: migration_20261202_090000_sea_stars_anh_chinh.down,
     name: '20261202_090000_sea_stars_anh_chinh',
+  },
+  {
+    up: migration_20261202_100000_mo_ta_ngan_h2.up,
+    down: migration_20261202_100000_mo_ta_ngan_h2.down,
+    name: '20261202_100000_mo_ta_ngan_h2',
   },
 ];
