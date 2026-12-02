@@ -4,17 +4,18 @@ import { chuCau } from "@/lib/chuCau";
 import type { LkHienThi, MucCon, MucHienThi } from "@/lib/dieuHuong";
 import { ANH_DOI_NGU, MO_TA_MUC } from "@/lib/noi-dung-ve-skv";
 
+import { GoiYTim } from "./GoiYTim";
 import { MenuDong } from "./MenuDong";
 import s from "./MenuChinh.module.css";
 
-/** Ô tìm kiếm đầu trang (FR-018): form GET tới /tim-kiem/, chạy khi tắt JavaScript. */
+/** Ô tìm kiếm đầu trang (FR-018): form GET tới /tim-kiem/, chạy khi tắt JavaScript; có JavaScript thì gợi ý khi gõ (02/12). */
 export function OTimKiem({ id, nhan = "Tìm trên website" }: { id: string; nhan?: string }) {
   return (
     <form className={s.tim} action="/tim-kiem/" method="get" role="search" aria-label={nhan}>
       <label className="sr-only" htmlFor={id}>
         Tìm sản phẩm, bài viết
       </label>
-      <input className={s.oTim} id={id} name="q" type="search" placeholder="Tìm sản phẩm, bài viết… (ví dụ: H2)" autoComplete="off" />
+      <GoiYTim className={s.oTim} id={id} name="q" type="search" placeholder="Tìm sản phẩm, bài viết… (ví dụ: H2)" />
       <button className={s.nutTim} type="submit" aria-label="Tìm">
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <circle cx="8.5" cy="8.5" r="5.5" />

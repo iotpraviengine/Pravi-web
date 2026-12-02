@@ -23,6 +23,13 @@ export function lamMoi(...tags: string[]) {
   const chay = () => {
     // Chỉ mục tìm kiếm hết hạn NGAY (không phục vụ bản cũ lần đầu — mục vừa gỡ không còn hiện, Fable P7-06); tag khác giữ "max".
     for (const t of tags) revalidateTag(t, t === tag.timKiem ? { expire: 0 } : "max");
+    // 02/12: dựng lại chỉ mục tìm kiếm ngay (ở nền) thay vì để khách tìm đầu tiên chờ 2–6 s.
+    if (tags.includes(tag.timKiem)) {
+      const port = process.env.PORT ?? 3000;
+      setTimeout(() => {
+        fetch(`http://127.0.0.1:${port}/api/tim-nhanh?q=skv`, { cache: "no-store", signal: AbortSignal.timeout(30000) }).catch(() => {});
+      }, 1500);
+    }
   };
   try {
     after(chay);

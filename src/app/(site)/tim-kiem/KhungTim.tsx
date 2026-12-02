@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition, type FormEvent, type MouseEvent, type ReactNode } from "react";
 
+import { GoiYTim } from "@/components/GoiYTim";
+
 import k from "./tim-kiem.module.css";
 
 /**
@@ -50,7 +52,7 @@ export function KhungTim({ q, children }: { q: string; children: ReactNode }) {
             <circle cx="8.5" cy="8.5" r="5.5" />
             <path d="m13 13 4 4" />
           </svg>
-          <input
+          <GoiYTim
             ref={o}
             id="tim-trang"
             name="q"

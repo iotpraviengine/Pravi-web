@@ -162,3 +162,34 @@ describe("xếp hạng theo trường, tiếng Việt có/không dấu", () => {
     expect(tim("   ").sp).toEqual([]);
   });
 });
+
+describe("02/12: tìm thông minh hơn khi truy vấn gốc không ra sản phẩm", () => {
+  it("bỏ từ thừa: 'giá máy phun khói', 'báo giá novastar h2', 'gia man hinh led'", () => {
+    expect(tim("giá máy phun khói").sp[0]).toBe("Máy Phun Khói 1500W");
+    expect(tim("báo giá novastar h2").sp[0]).toBe("Novastar H2");
+    expect(tim("gia man hinh led").sp[0]).toBe("Màn hình LED P2.5 Trong Nhà");
+  });
+  it("không bỏ 'bàn' (bàn điều khiển)", () => {
+    expect(tim("bàn điều khiển").sp[0]).toBe("Bàn Điều Khiển Ánh Sáng Grand MA 2 Pro");
+  });
+  it("ghép chữ gõ rời: 'pixel hue p20', 'novastar h 2'", () => {
+    const a = tim("pixel hue p20");
+    expect(a.sp[0]).toBe("PIXELHUE P20");
+    expect(a.r.sua).toBe("pixelhue p20");
+    expect(tim("novastar h 2").sp[0]).toBe("Novastar H2");
+  });
+  it("sửa lỗi gõ: 'novastr h2', 'movng head'", () => {
+    expect(tim("novastr h2").sp[0]).toBe("Novastar H2");
+    expect(tim("movng head beam").sp).toContain("Đèn Moving Head Beam 230");
+  });
+  it("khớp một phần: 'khói lạnh' ra máy khói, có cờ gần đúng", () => {
+    const k = tim("khói lạnh");
+    expect(k.r.motPhan).toBe(true);
+    expect(k.sp).toContain("Máy Phun Khói 1500W");
+  });
+  it("truy vấn khớp đúng thì không chỉnh, không gần đúng", () => {
+    const k = tim("novastar h2");
+    expect(k.r.sua).toBeUndefined();
+    expect(k.r.motPhan).toBeUndefined();
+  });
+});

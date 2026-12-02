@@ -147,18 +147,21 @@ export type MucTho = {
   ten: string;
   /** Hãng, nhóm (sản phẩm). */
   phanLoai?: string;
+  /** Dòng phụ hiển thị: hãng · nhóm chính (sản phẩm). */
+  phu?: string;
   /** Mô tả ngắn / tóm tắt bài (chữ thuần). */
   moTa?: string;
   /** Thông số đã đối chiếu (sản phẩm) hoặc nội dung bài. */
   chiTiet?: TruongDai;
 };
 
-export type MucChiMuc = Omit<MucTho, "ten" | "phanLoai" | "moTa"> & { ten: Truong; phanLoai?: Truong; moTa?: Truong };
+export type MucChiMuc = Omit<MucTho, "ten" | "phanLoai" | "moTa"> & { ten: Truong; phanLoai?: Truong; moTa?: Truong; /** Hãng · nhóm nguyên văn (dòng phụ của gợi ý). */ phuGoc?: string };
 
 export const dungMuc = (x: MucTho): MucChiMuc => ({
   ...x,
   ten: tachTruong(x.ten),
   phanLoai: x.phanLoai ? tachTruong(x.phanLoai) : undefined,
+  phuGoc: x.phu,
   moTa: x.moTa ? tachTruong(x.moTa) : undefined,
 });
 
@@ -228,9 +231,75 @@ export function cham(m: MucChiMuc, q: TruyVan): number {
 }
 
 export type KetQua = { m: MucChiMuc; d: number };
+/**
+ * Kết quả xếp hạng. `sua`: truy vấn đã chỉnh khi truy vấn gốc không ra sản phẩm nào (bỏ từ thừa, ghép chữ gõ rời, sửa lỗi gõ).
+ * `motPhan`: không mục nào khớp đủ mọi từ — đang hiện mục khớp một phần (xếp dưới, trang báo rõ "gần đúng").
+ */
+export type KetQuaXep = { sanPham: KetQua[]; baiViet: KetQua[]; sua?: string; motPhan?: boolean };
+
+/**
+ * Từ không mang nghĩa tìm sản phẩm (02/12, Mạnh: "tìm chưa thông minh" — "giá màn hình led" ra 0 sản phẩm). So trên chữ CÓ DẤU
+ * để không bỏ nhầm "bàn" (bàn điều khiển) hay "hãng"; cụm không dấu chỉ nhận cụm hai từ rõ nghĩa.
+ */
+const TU_THUA_CO_DAU = /(^|\s)(báo giá|giá rẻ|giá bao nhiêu|giá|mua ở đâu|mua|bán|rẻ nhất|rẻ|tốt nhất|loại nào|ở đâu|chính hãng|hà nội|tp hcm)(?=\s|$)/g;
+const TU_THUA_KHONG_DAU = /(^|\s)(bao gia|gia re|gia bao nhieu|mua o dau|re nhat|tot nhat|loai nao|o dau|chinh hang)(?=\s|$)/g;
+export function boTuThua(q: string): string {
+  const t = q.toLowerCase().normalize("NFC").replace(TU_THUA_CO_DAU, " ").replace(TU_THUA_KHONG_DAU, " ").replace(/\s+/g, " ").trim();
+  // Không dấu "gia" đứng đầu ("gia man hinh led") cũng là "giá".
+  const t2 = t.replace(/^gia\s+/, "");
+  return t2 && t2 !== q.toLowerCase().trim() ? t2 : "";
+}
+
+/** Khoảng cách sửa chữ (Levenshtein, dừng sớm khi vượt `tran`). */
+function khoangCach(a: string, b: string, tran: number): number {
+  if (Math.abs(a.length - b.length) > tran) return tran + 1;
+  let truoc = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nay = [i];
+    let nho = i;
+    for (let j = 1; j <= b.length; j++) {
+      nay[j] = Math.min(truoc[j] + 1, nay[j - 1] + 1, truoc[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      nho = Math.min(nho, nay[j]);
+    }
+    if (nho > tran) return tran + 1;
+    truoc = nay;
+  }
+  return truoc[b.length];
+}
+
+/** Từ điển chữ trong tên + hãng/nhóm của chỉ mục (đếm số lần), dựng một lần cho mỗi bản chỉ mục. */
+const tuDienDem = new WeakMap<MucChiMuc[], Map<string, number>>();
+function tuDien(chiMuc: MucChiMuc[]): Map<string, number> {
+  let d = tuDienDem.get(chiMuc);
+  if (!d) {
+    d = new Map();
+    for (const m of chiMuc) for (const f of [m.ten, m.phanLoai]) if (f) for (const w of f.tap) if (/^[a-z]{3,}$/.test(w)) d.set(w, (d.get(w) ?? 0) + 1);
+    tuDienDem.set(chiMuc, d);
+  }
+  return d;
+}
+
+/** Sửa lỗi gõ: chữ (≥ 4, không số) không có trong từ điển → chữ gần nhất (sai 1 ký tự; từ ≥ 7 chữ cho sai 2). */
+function suaLoiGo(chiMuc: MucChiMuc[], tu: string[]): string[] | null {
+  const d = tuDien(chiMuc);
+  let doi = false;
+  const ra = tu.map((w) => {
+    if (w.length < 4 || CO_SO.test(w) || d.has(w) || [...d.keys()].some((k) => k.startsWith(w))) return w;
+    const tran = w.length >= 7 ? 2 : 1;
+    let tot: [string, number, number] | null = null;
+    for (const [k, n] of d) {
+      const kc = khoangCach(w, k, tran);
+      if (kc <= tran && (!tot || kc < tot[1] || (kc === tot[1] && n > tot[2]))) tot = [k, kc, n];
+    }
+    if (!tot) return w;
+    doi = true;
+    return tot[0];
+  });
+  return doi ? ra : null;
+}
 
 /** Xếp toàn bộ chỉ mục — tổng và phân trang tính trên TẤT CẢ mục khớp, không chỉ một trang. */
-export function xepHang(chiMuc: MucChiMuc[], q: string): { sanPham: KetQua[]; baiViet: KetQua[] } {
+export function xepHang(chiMuc: MucChiMuc[], q: string): KetQuaXep {
   const tv = tachTruyVan(q);
   if (!tv.tu.length) return { sanPham: [], baiViet: [] };
   const chay = (x: TruyVan) => {
@@ -241,14 +310,59 @@ export function xepHang(chiMuc: MucChiMuc[], q: string): { sanPham: KetQua[]; ba
     }
     return kq;
   };
+  const coSp = (ds: KetQua[]) => ds.some((x) => x.m.loai === "san-pham");
   let ds = chay(tv);
   // Ghép thành mã mà không ra sản phẩm nào: tìm lại theo từng từ (người gõ cách viết khác dữ liệu).
-  if (tv.ma && tv.tu.length > 1 && !ds.some((x) => x.m.loai === "san-pham")) {
+  if (tv.ma && tv.tu.length > 1 && !coSp(ds)) {
     const lai = chay({ ...tv, ma: null });
     if (lai.some((x) => x.m.loai === "san-pham")) ds = lai;
   }
+  let sua: string | undefined;
+  let motPhan = false;
+  // 02/12: truy vấn gốc không ra sản phẩm → thử lần lượt các cách đọc khác, lấy cách đầu tiên ra sản phẩm. Bài khớp truy vấn
+  // gốc vẫn giữ nếu cách đọc mới không ra bài.
+  if (!coSp(ds)) {
+    const thu: string[] = [];
+    const bo = boTuThua(q);
+    if (bo) thu.push(bo);
+    // Ghép hai chữ liền nhau: "pixel hue p10" → "pixelhue p10", "novastar h 2" → "novastar h2".
+    for (const goc of [tv.tu, ...(bo ? [tachTruyVan(bo).tu] : [])])
+      for (let i = 0; i + 1 < goc.length; i++) thu.push([...goc.slice(0, i), goc[i] + goc[i + 1], ...goc.slice(i + 2)].join(" "));
+    for (const goc of [tv.tu, ...(bo ? [tachTruyVan(bo).tu] : [])]) {
+      const s2 = suaLoiGo(chiMuc, goc);
+      if (s2) thu.push(s2.join(" "));
+    }
+    for (const t of thu) {
+      const x = tachTruyVan(t);
+      if (!x.tu.length || x.chuoi === tv.chuoi) continue;
+      const lai = chay(x);
+      if (coSp(lai)) {
+        const baiGoc = ds.filter((y) => y.m.loai === "bai-viet");
+        ds = lai.some((y) => y.m.loai === "bai-viet") ? lai : [...lai, ...baiGoc];
+        sua = t;
+        break;
+      }
+    }
+  }
+  // Vẫn không có: khớp một phần — mỗi từ (≥ 3 ký tự hoặc mã) chấm riêng, mục khớp nhiều từ hơn lên trước, điểm hạ dưới 20.
+  if (!coSp(ds) && tv.tu.length > 1) {
+    const tuRieng = [...new Set(tachTruyVan(boTuThua(q) || q).tu)].filter((w) => w.length >= 3 || laMa(w));
+    if (tuRieng.length > 1) {
+      const gop = new Map<MucChiMuc, { so: number; d: number }>();
+      for (const w of tuRieng)
+        for (const k of chay(tachTruyVan(w))) {
+          const c = gop.get(k.m) ?? { so: 0, d: 0 };
+          gop.set(k.m, { so: c.so + 1, d: Math.max(c.d, k.d) });
+        }
+      const lai = [...gop].map(([m, c]) => ({ m, d: Math.min(19, c.so * 5 + c.d / 20) }));
+      if (coSp(lai)) {
+        ds = [...ds, ...lai.filter((x) => !ds.some((y) => y.m === x.m))];
+        motPhan = true;
+      }
+    }
+  }
   ds.sort((a, b) => b.d - a.d || a.m.tenGoc.localeCompare(b.m.tenGoc, "vi") || a.m.id - b.m.id);
-  return { sanPham: ds.filter((x) => x.m.loai === "san-pham"), baiViet: ds.filter((x) => x.m.loai === "bai-viet") };
+  return { sanPham: ds.filter((x) => x.m.loai === "san-pham"), baiViet: ds.filter((x) => x.m.loai === "bai-viet"), sua, motPhan: motPhan || undefined };
 }
 
 /* ---------- dựng mục từ tài liệu (dùng chung cho chỉ mục thật và script đối chiếu) ---------- */
@@ -274,7 +388,8 @@ export function mucSanPham(x: SpTho): MucTho {
   const hang = tenCua(x.thuongHieu);
   // Thông số: chỉ hàng đã đối chiếu (khách vốn chỉ đọc được các hàng này — lọc thêm để chắc chắn).
   const ts = (x.thongSo ?? []).filter((h) => h.trangThai === "da-doi-chieu").map((h) => `${h.ten ?? ""} ${h.giaTri ?? ""} ${h.donVi ?? ""}`);
-  const phanLoai = [hang === "Chưa rõ hãng" ? "" : hang, tenCua(x.nhomChinh), ...(x.nhom ?? []).map(tenCua)].filter(Boolean).join(" · ");
+  const hangRo = hang === "Chưa rõ hãng" ? "" : hang;
+  const phanLoai = [...new Set([hangRo, tenCua(x.nhomChinh), ...(x.nhom ?? []).map(tenCua)].filter(Boolean))].join(" · ");
   return {
     loai: "san-pham",
     id: Number(x.id),
@@ -282,6 +397,7 @@ export function mucSanPham(x: SpTho): MucTho {
     tenGoc: x.ten,
     ten: `${x.ten} ${x.ma ?? ""}`.trim(),
     phanLoai,
+    phu: [hangRo, tenCua(x.nhomChinh)].filter(Boolean).join(" · ") || undefined,
     moTa: boThe(x.moTaNgan).trim() || undefined,
     chiTiet: ts.length ? tachDai(ts.join(" · ")) : undefined,
   };

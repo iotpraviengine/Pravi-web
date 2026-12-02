@@ -16,17 +16,25 @@ import { cham, dungMuc, mucBai, mucSanPham, tachTruong, tachTruyVan, xepHang, ty
 
 export { chuanHoaTim } from "./timKiemLoi";
 
+/**
+ * Đệm (02/12, Mạnh: "load trang tìm kiếm lâu"): dựng chỉ mục mất 2–6 s (đọc 538 sản phẩm kèm thông số). Trước đây hết hạn sau
+ * 1 giờ không ai tìm → khách đầu tiên chờ dựng lại. Nay: sau 5 phút dựng lại Ở NỀN (khách vẫn nhận bản đang có), chỉ hết hạn
+ * hẳn sau 30 ngày; sửa sản phẩm/bài vẫn xóa ngay qua tag `tim-kiem` (lamMoi) và lamMoi dựng sẵn lại ngay sau đó.
+ */
+const DEM_CHI_MUC = { stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 30 };
+
 async function chiMucTho(): Promise<{ taoLuc: number; muc: MucTho[] }> {
   "use cache";
   cacheTag(tag.timKiem);
-  cacheLife("minutes");
+  cacheLife(DEM_CHI_MUC);
   const payload = await getPayload({ config });
-  const [sp, bai] = await Promise.all([
+  // depth 0 + tra tên hãng/nhóm riêng: depth 1 kéo cả tài liệu hãng/nhóm vào từng sản phẩm (5,2 MB, chậm hơn ~0,7 s).
+  const [sp, bai, hang, nhom] = await Promise.all([
     payload.find({
       collection: "san-pham",
       limit: 0,
       pagination: false,
-      depth: 1,
+      depth: 0,
       overrideAccess: false,
       select: { ten: true, slug: true, ma: true, thuongHieu: true, nhomChinh: true, nhom: true, moTaNgan: true, thongSo: true },
     }),
@@ -38,10 +46,18 @@ async function chiMucTho(): Promise<{ taoLuc: number; muc: MucTho[] }> {
       overrideAccess: false,
       select: { tieuDe: true, slug: true, tomTat: true },
     }),
+    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { ten: true } }),
+    payload.find({ collection: "nhom-san-pham", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { ten: true } }),
   ]);
+  const hangTen = new Map((hang.docs as unknown as { id: number; ten?: string }[]).map((x) => [`${x.id}`, { ten: x.ten ?? "" }]));
+  const nhomTen = new Map((nhom.docs as unknown as { id: number; ten?: string }[]).map((x) => [`${x.id}`, { ten: x.ten ?? "" }]));
+  const tra = (m: Map<string, { ten: string }>, v: unknown) => (v == null ? null : typeof v === "object" ? v : (m.get(`${v}`) ?? null));
   return {
     taoLuc: Date.now(),
-    muc: [...(sp.docs as unknown as SpTho[]).filter((x) => x.slug && x.ten).map(mucSanPham), ...(bai.docs as unknown as BaiTho[]).filter((x) => x.slug && x.tieuDe).map(mucBai)],
+    muc: [
+      ...(sp.docs as unknown as SpTho[])
+        .filter((x) => x.slug && x.ten)
+        .map((x) => mucSanPham({ ...x, thuongHieu: tra(hangTen, x.thuongHieu), nhomChinh: tra(nhomTen, x.nhomChinh), nhom: (x.nhom ?? []).map((v) => tra(nhomTen, v)) })), ...(bai.docs as unknown as BaiTho[]).filter((x) => x.slug && x.tieuDe).map(mucBai)],
   };
 }
 
@@ -52,7 +68,7 @@ async function chiMucTho(): Promise<{ taoLuc: number; muc: MucTho[] }> {
 async function noiDungBai(): Promise<{ taoLuc: number; theoId: Record<number, TruongDai> }> {
   "use cache";
   cacheTag(tag.timKiem);
-  cacheLife("hours");
+  cacheLife(DEM_CHI_MUC);
   const payload = await getPayload({ config });
   const r = await payload.find({ collection: "bai-viet", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { noiDung: true } });
   const theoId: Record<number, TruongDai> = {};
@@ -69,14 +85,14 @@ async function chiMuc(): Promise<MucChiMuc[]> {
   return daDung.muc;
 }
 
-export type KetQuaTim = { id: number; slug: string; ten: string; diem: number };
+export type KetQuaTim = { id: number; slug: string; ten: string; diem: number; phu?: string };
 
-/** Toàn bộ kết quả đã xếp hạng (không cắt) — trang tự phân trang. */
-export async function timKiem(q: string): Promise<{ sanPham: KetQuaTim[]; baiViet: KetQuaTim[] }> {
+/** Toàn bộ kết quả đã xếp hạng (không cắt) — trang tự phân trang. `sua`/`motPhan`: xem KetQuaXep. */
+export async function timKiem(q: string): Promise<{ sanPham: KetQuaTim[]; baiViet: KetQuaTim[]; sua?: string; motPhan?: boolean }> {
   if (!tachTruyVan(q).tu.length) return { sanPham: [], baiViet: [] };
   const kq = xepHang(await chiMuc(), q);
-  const ra = (ds: typeof kq.sanPham) => ds.map((x) => ({ id: x.m.id, slug: x.m.slug, ten: x.m.tenGoc, diem: x.d }));
-  return { sanPham: ra(kq.sanPham), baiViet: ra(kq.baiViet) };
+  const ra = (ds: typeof kq.sanPham) => ds.map((x) => ({ id: x.m.id, slug: x.m.slug, ten: x.m.tenGoc, diem: x.d, phu: x.m.phuGoc }));
+  return { sanPham: ra(kq.sanPham), baiViet: ra(kq.baiViet), sua: kq.sua, motPhan: kq.motPhan };
 }
 
 /**

@@ -211,6 +211,13 @@ export default async function TimKiem({ searchParams }: Props) {
                 </span>
               ) : null}
             </p>
+            {kq.sua ? (
+              <p className={k.goiY}>
+                Không có sản phẩm khớp đúng “{q}”, đang hiện kết quả cho “{kq.sua}”.
+              </p>
+            ) : kq.motPhan ? (
+              <p className={k.goiY}>Không có sản phẩm khớp đủ mọi từ, đang hiện kết quả gần đúng.</p>
+            ) : null}
             <nav className={k.dsThe} aria-label="Lọc kết quả theo loại">
               <ul>
                 {the.map((t) => (

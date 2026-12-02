@@ -432,6 +432,7 @@ a.tieuDeHang:focus-visible {
 
 /* ---------- ô tìm kiếm ---------- */
 .tim {
+  position: relative;
   display: flex;
   align-items: stretch;
   width: 100%;
