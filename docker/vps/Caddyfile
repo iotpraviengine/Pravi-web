@@ -62,6 +62,11 @@
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		-Server
+		# 02/12 (phiếu security-skv/02): HSTS CHUẨN BỊ SẴN, CHƯA BẬT. Bật (bỏ dấu #) khi: mọi đường vào tên miền này đã HTTPS ổn
+		# định, chứng chỉ tự gia hạn đã chạy ít nhất một vòng, và chấp nhận trình duyệt nhớ "chỉ HTTPS" trong max-age. Bắt đầu
+		# max-age ngắn (1 ngày) rồi tăng dần. KHÔNG thêm includeSubDomains/preload khi chưa rà mọi subdomain (máy nội bộ, dịch vụ
+		# chạy http) — preload gần như không gỡ được.
+		# Strict-Transport-Security "max-age=86400"
 	}
 
 	handle {

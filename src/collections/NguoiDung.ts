@@ -1,6 +1,7 @@
 import { APIError, type CollectionConfig } from "payload";
 
 import { daDangNhap, laAiBienTap, laQuanTri, quanTri, truongQuanTri } from "../access/quyen";
+import { cookieDangNhap } from "../lib/cookieDangNhap";
 
 /**
  * Người dùng trang quản trị (T010). data-model.md: NguoiDung.vaiTro.
@@ -15,6 +16,8 @@ export const NguoiDung: CollectionConfig = {
     useAPIKey: true,
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
+    // 02/12: Secure khi site chạy https (src/lib/cookieDangNhap.ts); HttpOnly do Payload luôn đặt.
+    cookies: cookieDangNhap(),
   },
   access: {
     read: ({ req }) => (laQuanTri(req) ? true : daDangNhap(req) ? { id: { equals: req.user!.id } } : false),

@@ -68,5 +68,11 @@
     "tsx": "4.23.15",
     "typescript": "^5",
     "vitest": "5.1.1"
+  },
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "monaco-editor": {
+      "dompurify": "^3.5.0"
+    }
   }
 }

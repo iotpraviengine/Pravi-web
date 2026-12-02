@@ -1,6 +1,8 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
+import { headerChongNhung } from "./src/lib/headerBaoMat";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   poweredByHeader: false,
@@ -20,6 +22,9 @@ export default {
   ...daBoc,
   // Fable rà LCP (21/11, docs/ra-soat-fable-lcp-21-11.md): withPayload gắn `Critical-CH: Sec-CH-Prefers-Color-Scheme` cho mọi
   // đường dẫn → Chrome bỏ lượt tải đầu và tải lại trang (+0,5–0,8 s LCP). Lọc riêng header này; giữ Accept-CH và Vary.
-  headers: async () =>
-    ((await headersGoc?.()) ?? []).map((nhom) => ({ ...nhom, headers: nhom.headers.filter((h) => h.key.toLowerCase() !== "critical-ch") })),
+  // 02/12: thêm header chống nhúng (src/lib/headerBaoMat.ts) sau header của Payload.
+  headers: async () => [
+    ...((await headersGoc?.()) ?? []).map((nhom) => ({ ...nhom, headers: nhom.headers.filter((h) => h.key.toLowerCase() !== "critical-ch") })),
+    ...headerChongNhung(),
+  ],
 } satisfies NextConfig;
