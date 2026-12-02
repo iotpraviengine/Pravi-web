@@ -547,6 +547,13 @@
 .doiTac .hieuLuc {
   color: var(--text-2);
 }
+/* Dòng pháp nhân trên giấy (02/12): chữ phụ, xuống dòng tự nhiên. */
+.doiTac .phapNhan {
+  flex-basis: 100%;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
 .giayLon {
   margin: 0;
 }

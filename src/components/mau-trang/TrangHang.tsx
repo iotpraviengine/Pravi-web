@@ -10,6 +10,7 @@ import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { docCayNhom, viTriNhom, type CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
+import { docLienHe } from "@/lib/lienHe";
 import { absolute } from "@/lib/site";
 
 import { existsSync } from "node:fs";
@@ -55,7 +56,13 @@ function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
   const laTai = (x: HangThongSoGon) => /sức tải|khả năng tải|dung lượng tải|tải tối đa/i.test(x.ten!);
   const moiCong = (x: HangThongSoGon) => /mỗi cổng|per port/i.test(x.ten!);
   const tai = ds.find((x) => laTai(x) && /thiết bị/i.test(x.ten!)) ?? ds.find((x) => laTai(x) && !moiCong(x));
-  if (!tai) return null;
+  if (!tai) {
+    // Fable 02/12: bộ xử lý dạng cắm card (H series) không có một con số "tải tối đa" → dùng số cổng Input tối đa trong cùng bảng
+    // thông số công khai (thuật ngữ GLOSSARY.md). Không có thì không hiện dòng phụ (không tự điền).
+    const vao = ds.find((x) => /^(số )?cổng (vào|input) tối đa$/i.test(x.ten!.trim()));
+    const so = vao?.giaTri!.trim().match(/^(\d[\d.]*)/)?.[1];
+    return so ? `Tối đa ${so} cổng Input` : null;
+  }
   // Số điểm ảnh từ 1 triệu viết "x,y triệu pixel" (tối đa 2 chữ số lẻ, cắt bớt không làm tròn lên); dưới 1 triệu giữ số đầy đủ.
   // Giá trị có phần giải thích kèm (vd "10,4 triệu pixel – (W–H) 16384…") → chỉ lấy phần đầu. Không đổi giá trị kỹ thuật;
   // chỉ thống nhất chữ đơn vị "pixel" → "điểm ảnh" (rà 30/11).
@@ -95,6 +102,7 @@ const idCua = (x: number | { id: number }) => Number(typeof x === "object" ? x.i
 
 export async function TrangHang({ n }: { n: { id: number; ten: string; slug: string; moTa?: string | null; hoiDap?: CauHoi[] | null } }) {
   const payload = await layPayload();
+  const lh = await docLienHe();
   const cay = await docCayNhom(payload);
   const { ds: tatCa, nc } = await docDuLieuLoc(cay, n.id);
   const dsHang = trongPhamVi(tatCa, nc);
@@ -263,6 +271,8 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
                     <NutXemGiay id="giay-chung-nhan" />
                   </li>
                 ) : null}
+                {/* Fable 02/12: tên trên giấy là pháp nhân (Hồ Gia) — nói rõ đó là SKV Lighting, theo thông tin doanh nghiệp ở chân trang. */}
+                {coGiay && giay?.url && lh.congTy ? <li className={h.phapNhan}>Giấy cấp cho {lh.congTy} (SKV Lighting)</li> : null}
               </ul>
             ) : null}
             {dieuHuong.length > 1 ? (
