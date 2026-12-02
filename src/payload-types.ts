@@ -634,9 +634,24 @@ export interface BaiViet {
       }[]
     | null;
   /**
-   * Chọn tối đa 6 bài. Để trống: trang tự lấy bài cùng chuyên mục.
+   * Chọn tối đa 6 bài. Để trống: trang tự lấy bài cùng loại bài (kiến thức, so sánh…) rồi cùng chuyên mục.
    */
   baiLienQuan?: (number | BaiViet)[] | null;
+  /**
+   * Tùy chọn. Ví dụ tiêu đề: "Cần chọn switcher cho camera, laptop và màn LED?". Nút Zalo, gọi hotline, báo giá luôn lấy từ Thông tin liên hệ.
+   */
+  keuGoi?: {
+    tieuDe?: string | null;
+    moTa?: string | null;
+    /**
+     * Ví dụ: Xem các dòng switcher
+     */
+    nhanLienKet?: string | null;
+    /**
+     * Bắt đầu bằng /, ví dụ /switcher/
+     */
+    lienKet?: string | null;
+  };
   noiDung?: string | null;
   tepDinhKem?: (number | TaiLieu)[] | null;
   sanPhamLienQuan?: (number | SanPham)[] | null;
@@ -852,6 +867,70 @@ export interface CongTrinh {
   tomTat?: string | null;
   anh?: (number | Media)[] | null;
   sanPhamDaDung?: (number | SanPham)[] | null;
+  vaiTro?: ('thi-cong' | 'cung-cap') | null;
+  hangMuc?: string | null;
+  moDau?: string | null;
+  thongTinNhanh?:
+    | {
+        nhan: string;
+        giaTri: string;
+        id?: string | null;
+      }[]
+    | null;
+  yeuCau?:
+    | {
+        doan: string;
+        id?: string | null;
+      }[]
+    | null;
+  giaiPhap?:
+    | {
+        doan: string;
+        id?: string | null;
+      }[]
+    | null;
+  ketQua?:
+    | {
+        doan: string;
+        id?: string | null;
+      }[]
+    | null;
+  cauHinh?:
+    | {
+        hangMuc: string;
+        thietBi: string;
+        id?: string | null;
+      }[]
+    | null;
+  moRong?: {
+    tieuDe?: string | null;
+    bang?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+  video?:
+    | {
+        youtubeId: string;
+        moTa?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  album?:
+    | {
+        anh?: (number | null) | Media;
+        duongDan?: string | null;
+        loai?: ('hoan-thien' | 'thi-cong' | 'ban-ve' | 'thiet-bi' | 'khac') | null;
+        chuThich?: string | null;
+        laBia?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Có bài thì công trình không có trang riêng: thẻ công trình trỏ tới bài này.
    */
@@ -1503,6 +1582,14 @@ export interface BaiVietSelect<T extends boolean = true> {
         id?: T;
       };
   baiLienQuan?: T;
+  keuGoi?:
+    | T
+    | {
+        tieuDe?: T;
+        moTa?: T;
+        nhanLienKet?: T;
+        lienKet?: T;
+      };
   noiDung?: T;
   tepDinhKem?: T;
   sanPhamLienQuan?: T;
@@ -1637,6 +1724,64 @@ export interface CongTrinhSelect<T extends boolean = true> {
   tomTat?: T;
   anh?: T;
   sanPhamDaDung?: T;
+  vaiTro?: T;
+  hangMuc?: T;
+  moDau?: T;
+  thongTinNhanh?:
+    | T
+    | {
+        nhan?: T;
+        giaTri?: T;
+        id?: T;
+      };
+  yeuCau?:
+    | T
+    | {
+        doan?: T;
+        id?: T;
+      };
+  giaiPhap?:
+    | T
+    | {
+        doan?: T;
+        id?: T;
+      };
+  ketQua?:
+    | T
+    | {
+        doan?: T;
+        id?: T;
+      };
+  cauHinh?:
+    | T
+    | {
+        hangMuc?: T;
+        thietBi?: T;
+        id?: T;
+      };
+  moRong?:
+    | T
+    | {
+        tieuDe?: T;
+        bang?: T;
+      };
+  video?:
+    | T
+    | {
+        youtubeId?: T;
+        moTa?: T;
+        id?: T;
+      };
+  album?:
+    | T
+    | {
+        anh?: T;
+        duongDan?: T;
+        loai?: T;
+        chuThich?: T;
+        laBia?: T;
+        id?: T;
+      };
   baiViet?: T;
   noiDung?: T;
   nguoiSua?: T;

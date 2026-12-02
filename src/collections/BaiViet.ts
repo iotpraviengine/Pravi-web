@@ -170,7 +170,31 @@ export const BaiViet: CollectionConfig = {
       hasMany: true,
       maxRows: 6,
       filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
-      admin: { description: "Chọn tối đa 6 bài. Để trống: trang tự lấy bài cùng chuyên mục." },
+      admin: { description: "Chọn tối đa 6 bài. Để trống: trang tự lấy bài cùng loại bài (kiến thức, so sánh…) rồi cùng chuyên mục." },
+    },
+    {
+      // 02/12: CTA cuối bài theo chủ đề nằm ở dữ liệu bài; trống thì trang hiện CTA mặc định (Zalo, hotline, trang báo giá).
+      name: "keuGoi",
+      label: "Kêu gọi cuối bài (CTA)",
+      type: "group",
+      admin: { description: "Tùy chọn. Ví dụ tiêu đề: \"Cần chọn switcher cho camera, laptop và màn LED?\". Nút Zalo, gọi hotline, báo giá luôn lấy từ Thông tin liên hệ." },
+      fields: [
+        { name: "tieuDe", label: "Câu hỏi / tiêu đề", type: "text" },
+        { name: "moTa", label: "Một câu mời", type: "textarea" },
+        {
+          type: "row",
+          fields: [
+            { name: "nhanLienKet", label: "Nhãn liên kết thêm (tùy chọn)", type: "text", admin: { description: "Ví dụ: Xem các dòng switcher" } },
+            {
+              name: "lienKet",
+              label: "Đường dẫn nội bộ",
+              type: "text",
+              admin: { description: "Bắt đầu bằng /, ví dụ /switcher/" },
+              validate: (v: unknown) => (!v || /^\/(?!\/)[^\s]*$/.test(String(v)) ? true : "Chỉ nhận đường dẫn nội bộ bắt đầu bằng /"),
+            },
+          ],
+        },
+      ],
     },
     { name: "noiDung", label: "Nội dung (HTML)", type: "textarea", maxLength: 500_000, admin: { rows: 18 }, hooks: { beforeChange: [lamSach] } },
     { name: "tepDinhKem", label: "Tệp đính kèm (PDF)", type: "relationship", relationTo: "tai-lieu", hasMany: true },
