@@ -393,3 +393,57 @@
 .dan a { color: inherit; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.45); text-underline-offset: 3px; }
 .dan a:hover { text-decoration-color: currentColor; }
 .dan strong, .dan b { font-weight: inherit; }
+
+/* ===== 02/12 lượt 2 (Mạnh: "nhiều khoảng trắng"): khung bài dùng chung bề rộng với header (--container 1180, lề --gutter) để
+   mép trái breadcrumb, tiêu đề, thân bài thẳng logo; cột bài co giãn (~870 px), mục lục 260; đoạn văn vẫn 740.
+   Đầu bài 2 cột (chữ | ảnh đại diện) trên máy tính; ngày đăng lên cùng dòng nhãn; ô liên hệ dính dưới mục lục. ===== */
+.trangTin { --le: var(--gutter, 16px); --cot-muc-luc: 260px; --khe-cot: 48px; --khung: var(--container, 1180px); }
+@media (min-width: 640px) { .trangTin { --le: var(--gutter, 24px); } }
+@media (min-width: 1100px) {
+  .trangTin { --le: var(--gutter, 32px); }
+  .trangTin .khungBai.coMucLuc { max-width: calc(var(--khung) + 2 * var(--le)); }
+  .trangTin .luoi.coMucLuc { grid-template-columns: minmax(0, 1fr) var(--cot-muc-luc); gap: var(--khe-cot); }
+  .trangTin .luoi.coMucLuc > .prose { max-width: none; }
+}
+/* Đầu bài */
+.trangTin .chuyenMuc time { letter-spacing: 0.06em; color: rgb(255 255 255 / 0.75); font-weight: 600; }
+.trangTin .tieuDe { max-width: 920px; }
+.trangTin .hero .anhDau { margin: 20px 0 0; }
+.trangTin .hero .anhDau img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(60vh, 420px); border: 1px solid rgb(255 255 255 / 0.12); border-radius: 8px; background: rgb(255 255 255 / 0.04); }
+.trangTin .hero .anhDau figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / 0.7); }
+@media (min-width: 1100px) {
+  .trangTin .hero .khung { padding-block: 40px 44px; }
+  .heroCoAnh .heroLuoi.coMucLuc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; align-items: center; }
+  .heroCoAnh .heroLuoi.coMucLuc .anhDau { margin: 0; justify-self: end; }
+  .heroCoAnh .heroLuoi.coMucLuc .anhDau img { max-height: 340px; }
+  .trangTin .than { padding-top: 32px; }
+}
+/* Cột phải: mục lục + ô liên hệ dính cùng nhau dưới đầu trang, dừng ở cuối thân bài */
+.rayDinh { position: sticky; top: 88px; display: grid; gap: 20px; max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 8px; }
+.trangTin .rayDinh .mucLuc { position: static; max-height: none; overflow: visible; padding-bottom: 0; }
+.rayLienHe { display: grid; gap: 8px; padding: 16px; border-radius: 10px; background: var(--lx-subtle); border-left: 3px solid var(--lx-red); }
+.rayLienHe p { margin: 0 0 4px; font-size: 15px; font-weight: 650; line-height: 1.4; color: var(--lx-ink); }
+.rayLienHe a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 14px; border: 1px solid #c9c9d0; border-radius: 999px; background: #fff; color: var(--lx-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.rayLienHe a:hover { border-color: var(--lx-ink); }
+.rayLienHe a.ctaChinh { background: var(--lx-red); border-color: var(--lx-red); color: #fff; }
+.rayLienHe a.ctaChinh:hover { background: #b52f17; border-color: #b52f17; }
+.rayLienHe a:focus-visible { outline: 3px solid var(--lx-ink); outline-offset: 2px; }
+/* Màn ≥ 1360 px (khung header 1360): 3 cột — mục lục trái 220 | bài ~808 (chữ 740, ảnh tới 800) | ô liên hệ phải 236.
+   Vị trí trang và đầu bài lùi vào thẳng mép cột bài. Mục lục và ô liên hệ dính riêng, dừng ở cuối thân bài. */
+@media (min-width: 1360px) {
+  .trangTin { --cot-trai: 220px; --cot-phai: 236px; --lui: calc(var(--cot-trai) + var(--khe-cot)); }
+  .trangTin .luoi.coMucLuc { grid-template-columns: var(--cot-trai) minmax(0, 1fr) var(--cot-phai); grid-template-areas: "muc bai lh"; }
+  .trangTin .luoi.coMucLuc > .prose { grid-area: bai; }
+  .trangTin .luoi.coMucLuc .ray, .trangTin .luoi.coMucLuc .rayDinh { display: contents; }
+  .trangTin .luoi.coMucLuc .rayDinh .mucLuc { grid-area: muc; align-self: start; position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; }
+  .trangTin .luoi.coMucLuc .rayLienHe { grid-area: lh; align-self: start; position: sticky; top: 88px; }
+  .trangTin .khungBai.coMucLuc.vitri, .trangTin .heroLuoi.coMucLuc { padding-left: calc(var(--le) + var(--lui)); }
+  .heroCoAnh .heroLuoi.coMucLuc { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
+}
+@media (max-width: 1099px) { .trangTin .hero .anhDau img { max-height: min(42vh, 300px); } }
+/* Bài không có mục lục (khung hẹp): đầu bài vẫn 2 cột, ảnh nhỏ hơn. */
+@media (min-width: 1100px) {
+  .heroCoAnh .heroLuoi:not(.coMucLuc) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 40px; align-items: center; }
+  .heroCoAnh .heroLuoi:not(.coMucLuc) .anhDau { margin: 0; justify-self: end; }
+  .heroCoAnh .heroLuoi:not(.coMucLuc) .anhDau img { max-height: 280px; }
+}

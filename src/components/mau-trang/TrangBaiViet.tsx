@@ -90,7 +90,21 @@ function tachDoan(html: string) {
 /** Nhãn loại bài ở đầu trang chi tiết (02/12): bài hướng dẫn không mang nhãn chuyên mục chung "Tin tức khác". */
 const NHAN_LOAI_CHI_TIET: Record<string, string> = { "kien-thuc": "Kiến thức kỹ thuật", "so-sanh": "So sánh" };
 const CAT = /\s*(?:…|\.{3})\s*$/;
-const chuan = (x: string) => x.replace(/\s+/g, " ").trim().toLowerCase();
+const RONG0 = new RegExp("[\\u200B-\\u200D\\uFEFF]", "g");
+const RONG1 = new RegExp("[\\u200B-\\u200D\\uFEFF]");
+/** So khớp bỏ qua khoảng trắng và ký tự rộng 0 (bài WordPress hay lẫn U+200B quanh chữ đậm). */
+const chuan = (x: string) => x.replace(RONG0, "").replace(/\s+/g, "").toLowerCase();
+/** Phần của `dau` còn lại sau khi đi hết các ký tự (đã chuẩn hóa) của `goc`. */
+const sauTienTo = (dau: string, goc: string) => {
+  const n = chuan(goc).length;
+  let dem = 0;
+  let i = 0;
+  while (i < dau.length && dem < n) {
+    if (!/\s/.test(dau[i]!) && !RONG1.test(dau[i]!)) dem++;
+    i++;
+  }
+  return dau.slice(i).trim();
+};
 const CAU = /(?<=[.!?])\s+/;
 /** Tối đa `soCau` câu trọn vẹn từ đầu đoạn, tổng không quá `toiDa` ký tự (luôn lấy ít nhất một câu). */
 const cauTron = (x: string, toiDa: number, soCau = 3) => {
@@ -115,11 +129,16 @@ const thoatHtml = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").
  */
 function tachDoanDan(tomTat: string, html: string): { dan: string; danHtml?: string; html: string } {
   const bi = CAT.test(tomTat);
-  const goc = tomTat.replace(CAT, "").trim();
+  const goc = tomTat.replace(CAT, "").replace(RONG0, "").replace(/\s+/g, " ").trim();
   const m = html.match(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/i);
-  const dau = m ? chuThuong(m[1]) : "";
+  const dau = m ? chuThuong(m[1]).replace(RONG0, "") : "";
   const trung = Boolean(dau && goc && chuan(dau).startsWith(chuan(goc)));
-  if (!bi) return { dan: goc, html: trung && chuan(dau) === chuan(goc) ? html.replace(m![0], "") : html };
+  if (!bi) {
+    if (!trung) return { dan: goc, html };
+    // Mô tả đủ câu là phần đầu đoạn mở bài: bỏ phần trùng, giữ các câu còn lại (chữ thuần) ở đầu thân bài.
+    const con = sauTienTo(dau, goc);
+    return { dan: goc, html: html.replace(m![0], con ? `<p>${thoatHtml(con)}</p>` : "") };
+  }
   if (trung) {
     const cau = dau.split(CAU);
     if (cau.length <= 3 && dau.length <= 420) {
@@ -385,34 +404,46 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             </div>
           </header>
         ) : (
-        <header className={s.hero}>
-          <div className={khungBai}>
-            <p className={s.chuyenMuc}>{cm[0] && !nhanTheoLoai ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}</p>
-            <h1 className={s.tieuDe}>{b.tieuDe}</h1>
-            {doanDan.danHtml ? <p className={s.dan} dangerouslySetInnerHTML={{ __html: doanDan.danHtml }} /> : tomTatSach ? <p className={s.dan}>{tomTatSach}</p> : null}
-            <div className={s.meta}>
-              {b.ngayDang ? (
-                <span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
-                  <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
-                  {ngayCapNhat ? <span className={s.phu}>· cập nhật {ngayVN(ngayCapNhat)}</span> : null}
-                </span>
-              ) : null}
-              {b.nguoiViet ? (
-                <span data-tac-gia="">
-                  <span className={s.chuCai} aria-hidden="true">
-                    {chuCai(b.nguoiViet)}
-                  </span>
-                  {b.nguoiViet}
-                  {b.kyThuatDuyet ? <span className={s.phu}>· kỹ thuật duyệt: {b.kyThuatDuyet}</span> : null}
-                </span>
-              ) : b.kyThuatDuyet ? (
-                <span>Kỹ thuật duyệt: {b.kyThuatDuyet}</span>
+        <header className={`${s.hero} ${anh?.url ? s.heroCoAnh : ""}`}>
+          <div className={`${khungBai} ${s.heroLuoi}`}>
+            <div className={s.heroChu}>
+              <p className={s.chuyenMuc}>
+                {cm[0] && !nhanTheoLoai ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}
+                {b.ngayDang ? (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
+                  </>
+                ) : null}
+              </p>
+              <h1 className={s.tieuDe}>{b.tieuDe}</h1>
+              {doanDan.danHtml ? <p className={s.dan} dangerouslySetInnerHTML={{ __html: doanDan.danHtml }} /> : tomTatSach ? <p className={s.dan}>{tomTatSach}</p> : null}
+              {ngayCapNhat || b.nguoiViet || b.kyThuatDuyet ? (
+                <div className={s.meta}>
+                  {ngayCapNhat ? <span>Cập nhật {ngayVN(ngayCapNhat)}</span> : null}
+                  {b.nguoiViet ? (
+                    <span data-tac-gia="">
+                      <span className={s.chuCai} aria-hidden="true">
+                        {chuCai(b.nguoiViet)}
+                      </span>
+                      {b.nguoiViet}
+                      {b.kyThuatDuyet ? <span className={s.phu}>· kỹ thuật duyệt: {b.kyThuatDuyet}</span> : null}
+                    </span>
+                  ) : b.kyThuatDuyet ? (
+                    <span>Kỹ thuật duyệt: {b.kyThuatDuyet}</span>
+                  ) : null}
+                </div>
               ) : null}
             </div>
+            {/* 02/12: ảnh đại diện nằm trong đầu bài (máy tính: cột phải cạnh tiêu đề; điện thoại: dưới đoạn dẫn) — hết mảng trống nửa phải
+                đầu bài, chữ thân bài lên màn đầu. Giữ tỉ lệ gốc, không cắt. */}
+            {anh?.url ? (
+              <figure className={s.anhDau}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
+                <img src={anh.url} alt={anh.alt || ""} decoding="async" fetchPriority="high" />
+                {b.chuThichAnh?.trim() ? <figcaption>{b.chuThichAnh}</figcaption> : null}
+              </figure>
+            ) : null}
           </div>
         </header>
         )}
@@ -437,13 +468,6 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
                 {coMucLuc ? <MucLucBai muc={mucLucDu} kieu="gon" /> : null}
 
-                {anh?.url && !ct ? (
-                  <figure className={s.anhDau}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
-                    <img src={anh.url} alt={anh.alt || ""} decoding="async" />
-                    {b.chuThichAnh?.trim() ? <figcaption>{b.chuThichAnh}</figcaption> : null}
-                  </figure>
-                ) : null}
 
                 {noiDung ? <div data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
 
@@ -609,7 +633,20 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
               {coMucLuc ? (
                 <aside className={s.ray}>
-                  <MucLucBai muc={mucLucDu} kieu="ray" />
+                  <div className={s.rayDinh}>
+                    <MucLucBai muc={mucLucDu} kieu="ray" />
+                    {lh ? (
+                      <div className={s.rayLienHe}>
+                        <p>{keuGoi?.tieuDe?.trim() || "Cần tư vấn thiết bị cho chương trình?"}</p>
+                        <a href={lh.zaloUrl} target="_blank" rel="noopener noreferrer" className={s.ctaChinh}>
+                          Nhắn Zalo
+                        </a>
+                        <Link href="/bao-gia/" prefetch={false}>
+                          Gửi yêu cầu báo giá
+                        </Link>
+                      </div>
+                    ) : null}
+                  </div>
                 </aside>
               ) : null}
             </div>
