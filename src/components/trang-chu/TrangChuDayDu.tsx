@@ -271,7 +271,7 @@ export async function TrangChuDayDu() {
             <ul className={s.tb}>
               {nhom.map((n) => (
                 <li key={n.id}>
-                  <a href={`/san-pham/#nhom-${n.slug}`}>
+                  <a href={`/${n.slug}/`}>
                     <span className={`${s.oAnh} ${tb.oSp}`}>{ANH_NHOM[n.slug] ? <img src={ANH_NHOM[n.slug].src} alt={ANH_NHOM[n.slug].ten} width={640} height={640} loading="lazy" decoding="async" /> : null}</span>
                     <b>{n.ten}</b>
                     <span>{dinhDangSo(n.so)} sản phẩm</span>
