@@ -1,6 +1,8 @@
 import { after } from "next/server";
 import { revalidateTag } from "next/cache";
 
+import { doiPhienBanChiMuc } from "./timKiemPhienBan";
+
 /**
  * Tag bộ nhớ đệm cho từng đầu ra (T023) — research 8, quickstart 6 ("lên trang ≤ 1 phút sau khi cache đã nóng").
  * Hàm đọc dữ liệu công khai dùng `"use cache"` + `cacheTag(...)` với các tag này (gắn khi dựng mẫu trang ở Phase 3–5).
@@ -25,6 +27,7 @@ export function lamMoi(...tags: string[]) {
     for (const t of tags) revalidateTag(t, t === tag.timKiem ? { expire: 0 } : "max");
     // 02/12: dựng lại chỉ mục tìm kiếm ngay (ở nền) thay vì để khách tìm đầu tiên chờ 2–6 s.
     if (tags.includes(tag.timKiem)) {
+      doiPhienBanChiMuc();
       const port = process.env.PORT ?? 3000;
       setTimeout(() => {
         fetch(`http://127.0.0.1:${port}/api/tim-nhanh?q=skv`, { cache: "no-store", signal: AbortSignal.timeout(30000) }).catch(() => {});

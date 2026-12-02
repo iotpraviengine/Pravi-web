@@ -12,16 +12,17 @@ import { cacheLife, cacheTag } from "next/cache";
 import { getPayload } from "payload";
 
 import { tag } from "./revalidate";
+import { phienBanChiMuc, trangThaiChiMuc } from "./timKiemPhienBan";
 import { cham, dungMuc, mucBai, mucSanPham, tachTruong, tachTruyVan, xepHang, type BaiTho, type MucChiMuc, type MucTho, type SpTho, type TruongDai } from "./timKiemLoi";
 
 export { chuanHoaTim } from "./timKiemLoi";
 
 /**
  * Đệm (02/12, Mạnh: "load trang tìm kiếm lâu"): dựng chỉ mục mất 2–6 s (đọc 538 sản phẩm kèm thông số). Trước đây hết hạn sau
- * 1 giờ không ai tìm → khách đầu tiên chờ dựng lại. Nay: sau 5 phút dựng lại Ở NỀN (khách vẫn nhận bản đang có), chỉ hết hạn
- * hẳn sau 30 ngày; sửa sản phẩm/bài vẫn xóa ngay qua tag `tim-kiem` (lamMoi) và lamMoi dựng sẵn lại ngay sau đó.
+ * 1 giờ không ai tìm → khách đầu tiên chờ dựng lại. Nay: làm mới sau 6 giờ, hết hạn hẳn sau 30 ngày (khách nhận bản giữ trong bộ
+ * nhớ, xem chiMuc); sửa sản phẩm/bài vẫn xóa ngay qua tag `tim-kiem` (lamMoi) và lamMoi dựng sẵn lại ngay sau đó.
  */
-const DEM_CHI_MUC = { stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 30 };
+const DEM_CHI_MUC = { stale: 300, revalidate: 6 * 60 * 60, expire: 60 * 60 * 24 * 30 };
 
 async function chiMucTho(): Promise<{ taoLuc: number; muc: MucTho[] }> {
   "use cache";
@@ -76,13 +77,48 @@ async function noiDungBai(): Promise<{ taoLuc: number; theoId: Record<number, Tr
   return { taoLuc: Date.now(), theoId };
 }
 
-/** Bản đã dựng (tập từ, mã) của lần đệm gần nhất — dựng lại khi đệm làm mới (taoLuc đổi), không dựng mỗi lượt tìm. */
-let daDung: { khoa: string; muc: MucChiMuc[] } | null = null;
-async function chiMuc(): Promise<MucChiMuc[]> {
+/** Dựng chỉ mục từ hai bản đệm (tách từ, mã) — chậm 2–7 s khi bản đệm phải đọc lại CSDL. */
+async function dungChiMuc(): Promise<MucChiMuc[]> {
   const [tho, nd] = await Promise.all([chiMucTho(), noiDungBai()]);
-  const khoa = `${tho.taoLuc}:${nd.taoLuc}`;
-  if (daDung?.khoa !== khoa) daDung = { khoa, muc: tho.muc.map((x) => dungMuc(x.loai === "bai-viet" ? { ...x, chiTiet: nd.theoId[x.id] } : x)) };
-  return daDung.muc;
+  return tho.muc.map((x) => dungMuc(x.loai === "bai-viet" ? { ...x, chiTiet: nd.theoId[x.id] } : x));
+}
+
+/**
+ * Bản chỉ mục giữ trong bộ nhớ tiến trình (02/12, Mạnh: "tìm nguyên nhân" lượt tìm đầu chậm 6,5 s trên moi). Đo được: "use cache"
+ * quá hạn `revalidate` thì lượt gọi kế tiếp ĐỨNG CHỜ dựng lại (local 2,35 s, moi ~6,5 s), không phục vụ bản cũ. Nên:
+ * - có bản trong bộ nhớ, cùng phiên bản → trả ngay; bản cũ hơn 6 giờ → dựng lại Ở NỀN sau 2 s (một lượt một lúc). Dựng lại tốn
+ *   1,5–2,5 s CPU và chặn các lượt khác trong lúc đó (đo local), nên không dựng định kỳ dày: dữ liệu chỉ đổi qua Payload, mỗi
+ *   lần đổi lamMoi đã báo (phiên bản) và dựng sẵn; 6 giờ chỉ để đón thay đổi ngoài tiến trình (script nhập);
+ * - sản phẩm/bài đổi (lamMoi tăng phiên bản) → bỏ bản đang giữ, lượt kế tiếp dựng lại (lamMoi đã gọi dựng sẵn ngay sau đó);
+ * - chưa có bản (vừa khởi động) → dựng và chờ (script deploy làm nóng trước).
+ */
+const TUOI_LAM_MOI = 6 * 60 * 60 * 1000;
+type Giu = { pb: number; luc: number; muc: MucChiMuc[] };
+const tt = trangThaiChiMuc() as { phienBan: number; giu: Giu | null; dangDung: Promise<MucChiMuc[]> | null };
+function dungLai(): Promise<MucChiMuc[]> {
+  if (!tt.dangDung) {
+    const pb = phienBanChiMuc();
+    tt.dangDung = dungChiMuc()
+      .then((muc) => {
+        if (pb === phienBanChiMuc()) tt.giu = { pb, luc: Date.now(), muc };
+        return muc;
+      })
+      .finally(() => {
+        tt.dangDung = null;
+      });
+  }
+  return tt.dangDung;
+}
+async function chiMuc(): Promise<MucChiMuc[]> {
+  const giu = tt.giu;
+  if (giu && giu.pb === phienBanChiMuc()) {
+    if (Date.now() - giu.luc > TUOI_LAM_MOI && !tt.dangDung) {
+      giu.luc = Date.now();
+      setTimeout(() => dungLai().catch(() => {}), 2000);
+    }
+    return giu.muc;
+  }
+  return dungLai();
 }
 
 export type KetQuaTim = { id: number; slug: string; ten: string; diem: number; phu?: string };
