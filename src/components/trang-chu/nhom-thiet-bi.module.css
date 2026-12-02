@@ -1,0 +1,10 @@
+/* Ô nhóm thiết bị trang chủ (02/12): ảnh sản phẩm mẫu nền trắng đặt trong ô nền xám nhạt chung — multiply để nền trắng của ảnh
+   hòa vào nền ô, sản phẩm thu gọn trong khung (không cắt), mọi ô cùng một nền nên hàng ảnh đồng đều. */
+.oSp.oSp {
+  background: #f3f3f5;
+}
+.oSp.oSp > img {
+  object-fit: contain;
+  padding: 12%;
+  mix-blend-mode: multiply;
+}

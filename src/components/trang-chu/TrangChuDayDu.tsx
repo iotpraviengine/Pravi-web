@@ -16,6 +16,8 @@ import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 import s from "@/app/(site)/trang-chu.module.css";
 
+import tb from "./nhom-thiet-bi.module.css";
+
 import { HeroCongTrinh } from "./HeroCongTrinh";
 
 /**
@@ -39,14 +41,19 @@ const KHONG_GIAN: { loai: string; ten: string; anh: string; dich: string[] }[] =
   { loai: "the-thao-cong-cong", ten: "Thể thao, công cộng", anh: "/trang-chu/khong-gian/the-thao-cong-cong.webp", dich: ["/giai-phap-man-hinh-led-san-van-dong/", "/man-hinh-led-san-van-dong/"] },
 ];
 
-/** Ảnh ô nhóm thiết bị của bản thử (ảnh công trình / sân khấu SKV có sẵn trong public). */
-const ANH_NHOM: Record<string, string> = {
-  "man-hinh-led": "/trang-chu/hoi-truong-poster.webp",
-  "bo-xu-ly-hinh-anh-va-dieu-khien": "/trang-chu/bo-xu-ly-h2.webp", // NovaStar H2 tại văn phòng SKV (ảnh bản mẫu, chép vào public 26/11)
-  "phu-kien-man-led": "/images/projects/skv-cung-cap-40m2-cabin-led-gob-p3-076-cho-doi-tac-saigonled/3.webp",
-  "den-san-khau": "/images/home/stage-light.webp",
-  "thiet-bi-hieu-ung-san-khau": "/images/home/effects.webp",
-  "thiet-bi-phu-tro": "/trang-chu/vat-tu-dung-dich.webp",
+/**
+ * Ảnh ô nhóm thiết bị (02/12, Mạnh: "mỗi mục đưa 1 hình ảnh sản phẩm mẫu"): mỗi nhóm một sản phẩm thật SKV bán, ảnh chụp riêng
+ * sản phẩm nền trắng lấy từ ảnh sản phẩm trên web (đã bỏ logo chữ góc ảnh, canh giữa khung vuông) — public/trang-chu/nhom/.
+ * Màn hình LED: BOE BYH015V1 P1.5; bộ xử lý: PIXELHUE P20; linh kiện: card nhận NovaStar A10s Pro; đèn: Moving Head Beam 350W;
+ * hiệu ứng: DJPOWER H-IP3000; vật tư: dung dịch khói DJPOWER PRO-C.
+ */
+const ANH_NHOM: Record<string, { src: string; ten: string }> = {
+  "man-hinh-led": { src: "/trang-chu/nhom/man-hinh-led.webp", ten: "Cabin LED BOE BYH015V1 P1.5" },
+  "bo-xu-ly-hinh-anh-va-dieu-khien": { src: "/trang-chu/nhom/bo-xu-ly.webp", ten: "Bộ xử lý PIXELHUE P20" },
+  "phu-kien-man-led": { src: "/trang-chu/nhom/linh-kien.webp", ten: "Card nhận NovaStar A10s Pro" },
+  "den-san-khau": { src: "/trang-chu/nhom/den-san-khau.webp", ten: "Đèn Moving Head Beam 350W" },
+  "thiet-bi-hieu-ung-san-khau": { src: "/trang-chu/nhom/hieu-ung.webp", ten: "Máy phun khói DJPOWER H-IP3000" },
+  "thiet-bi-phu-tro": { src: "/trang-chu/nhom/vat-tu.webp", ten: "Dung dịch tạo khói DJPOWER PRO-C" },
 };
 
 /** Logo nền sáng có sẵn trong public (khi hãng chưa tải logo nền sáng lên CMS). */
@@ -265,7 +272,7 @@ export async function TrangChuDayDu() {
               {nhom.map((n) => (
                 <li key={n.id}>
                   <a href={`/san-pham/#nhom-${n.slug}`}>
-                    <span className={s.oAnh}>{ANH_NHOM[n.slug] ? <img src={ANH_NHOM[n.slug]} alt="" loading="lazy" decoding="async" /> : null}</span>
+                    <span className={`${s.oAnh} ${tb.oSp}`}>{ANH_NHOM[n.slug] ? <img src={ANH_NHOM[n.slug].src} alt={ANH_NHOM[n.slug].ten} width={640} height={640} loading="lazy" decoding="async" /> : null}</span>
                     <b>{n.ten}</b>
                     <span>{dinhDangSo(n.so)} sản phẩm</span>
                   </a>
