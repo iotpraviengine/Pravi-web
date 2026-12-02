@@ -90,7 +90,9 @@ function trangLoi(status: 404 | 410 | 503) {
 async function kiemTrangDich(khoaDich: string | null, url: URL): Promise<200 | 404 | 503> {
   if (!url.searchParams.has("trang") || khoaDich === null) return 200;
   try {
-    const r = await goiNoiBo(`/api/noi-bo/trang?khoa=${encodeURIComponent(khoaDich)}`);
+    // /cong-trinh/ đếm số trang theo bộ lọc không gian đang chọn (02/12).
+    const kg = khoaDich === "cong-trinh" ? url.searchParams.get("khong-gian") : null;
+    const r = await goiNoiBo(`/api/noi-bo/trang?khoa=${encodeURIComponent(khoaDich)}${kg ? `&khong-gian=${encodeURIComponent(kg)}` : ""}`);
     if (!r.ok) return 503;
     const xt = (await r.json()) as { loai: string; soTrang?: number };
     // Đích vừa đổi (thêm một bước) → 503 cho thử lại; đích không còn → 404 (không 301 tới trang chết) — Codex P3-24.

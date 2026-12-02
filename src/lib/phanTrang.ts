@@ -3,6 +3,8 @@
  * Proxy là nơi duy nhất quyết mã trạng thái: với cacheComponents, notFound() trong trang vẫn trả 200.
  */
 export const MOI_TRANG = 60;
+/** /cong-trinh/ (02/12, Mạnh): 12 công trình một trang — điện thoại không phải cuộn qua cả 43 thẻ. Proxy đếm theo CÙNG số này. */
+export const MOI_TRANG_CONG_TRINH = 12;
 
 /** Số trang từ tham số: vắng → 1; chỉ chữ số (tối đa 6), ≥ 1 → số đó; còn lại → null (không hợp lệ). */
 export function docSoTrang(giaTri: string | string[] | null | undefined): number | null {

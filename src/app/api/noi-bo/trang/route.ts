@@ -4,7 +4,8 @@ import { getPayload } from "payload";
 
 import { BO_THEO_LOAI } from "@/lib/layTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
-import { tongSoTrang, TUYEN_CO_DINH_PHAN_TRANG } from "@/lib/phanTrang";
+import { LOAI_KHONG_GIAN } from "@/collections/CongTrinh";
+import { MOI_TRANG_CONG_TRINH, tongSoTrang, TUYEN_CO_DINH_PHAN_TRANG } from "@/lib/phanTrang";
 import type { LoaiTrang } from "@/lib/vongDoiUrl";
 
 /**
@@ -17,6 +18,7 @@ import type { LoaiTrang } from "@/lib/vongDoiUrl";
  * trả 404 cho ?trang vượt phạm vi (Codex P3-14). Tuyến cố định dạng danh sách (/tin-tuc/, /cong-trinh/): chỉ trả số trang.
  * Chỉ gọi nội bộ qua loopback (header x-noi-bo; Caddy chặn /api/noi-bo/*).
  */
+const KHONG_GIAN_HOP_LE = new Set(LOAI_KHONG_GIAN.map((l) => l.value));
 type Drizzle = {
   execute: (q: unknown) => Promise<{ rows: Record<string, unknown>[] }>;
   transaction: <T>(fn: (tx: Drizzle) => Promise<T>, o?: { isolationLevel?: string; accessMode?: string }) => Promise<T>;
@@ -25,12 +27,26 @@ type Drizzle = {
 export async function GET(request: Request) {
   if (request.headers.get("x-noi-bo") !== maNoiBo()) return new Response("Không tìm thấy", { status: 404 });
   const khoa = new URL(request.url).searchParams.get("khoa") ?? "";
+  const khongGian = new URL(request.url).searchParams.get("khong-gian") ?? "";
   const payload = await getPayload({ config });
   const db = (payload.db as unknown as { drizzle: Drizzle }).drizzle;
 
   const kq = await db.transaction(
     async (tx) => {
       await tx.execute(sql`SET LOCAL statement_timeout = 2000`);
+      if (khoa === "cong-trinh") {
+        // /cong-trinh/ (02/12): 12 mục/trang, đếm theo bộ lọc không gian (?khong-gian=, chỉ giá trị hợp lệ); giá trị lạ → trang
+        // hiện trạng thái "không có nhóm này" (1 trang), không lặng lẽ hiện toàn bộ.
+        if (khongGian && !KHONG_GIAN_HOP_LE.has(khongGian)) return { loai: "song", trang: null, soTrang: 1 };
+        const n = (
+          await tx.execute(
+            khongGian
+              ? sql`SELECT count(*)::int AS n FROM cong_trinh WHERE _status = 'published' AND deleted_at IS NULL AND loai_khong_gian = ${khongGian}`
+              : sql`SELECT count(*)::int AS n FROM cong_trinh WHERE _status = 'published' AND deleted_at IS NULL`,
+          )
+        ).rows[0];
+        return { loai: "song", trang: null, soTrang: tongSoTrang(Number(n?.n ?? 0), MOI_TRANG_CONG_TRINH) };
+      }
       if (TUYEN_CO_DINH_PHAN_TRANG.includes(khoa)) {
         const bang = khoa === "tin-tuc" ? sql.raw("bai_viet") : sql.raw("cong_trinh");
         const n = (await tx.execute(sql`SELECT count(*)::int AS n FROM ${bang} WHERE _status = 'published' AND deleted_at IS NULL`)).rows[0];

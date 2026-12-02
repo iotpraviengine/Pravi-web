@@ -2637,3 +2637,61 @@ a.theDuAn:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ===== /cong-trinh/ tối ưu 02/12: đầu trang gọn, dòng kết quả ngay trên danh sách, trạng thái rỗng, dòng nhỏ vai trò. ===== */
+.dauDuAn {
+  padding-bottom: 20px;
+}
+.dauDuAn :global(.breadcrumb) {
+  margin-bottom: 12px;
+}
+.dauDuAn .danDuAn {
+  margin-top: 8px;
+}
+.ketQuaDuAn {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.ketQuaDuAn b {
+  font-weight: 600;
+  color: var(--text);
+}
+.ketQuaDuAn a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.ketQuaDuAn a:focus-visible,
+.trongDuAn a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.khoiDuAn {
+  margin-top: 20px;
+  scroll-margin-top: calc(var(--dau-cao, 64px) + 16px);
+}
+.trongDuAn {
+  padding: 32px 0;
+}
+.trongDuAn p {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+.trongDuAn a {
+  font-weight: 600;
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.theNhoDuAn {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+/* Nút liên hệ nổi (góc dưới phải) không che thẻ cuối và phân trang trên điện thoại. */
+@media (max-width: 760px) {
+  .khoiDuAn {
+    padding-bottom: 72px;
+  }
+}
