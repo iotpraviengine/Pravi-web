@@ -1388,3 +1388,54 @@ a.vid::before {
   line-height: 1.5;
   color: var(--text-2);
 }
+
+/* 02/12 (Mạnh duyệt mẫu A "Bảng gọn"): tên nhóm nằm trên các dòng, không chiếm cột trái; bảng hẹp lại để mắt dò hàng ngắn.
+   Giá trị H2 dài (danh sách card, độ phân giải) nên cột giá trị rộng hơn; dưới 400 px giữ nhãn trên, giá trị dưới. */
+.bangTs {
+  max-width: 880px;
+}
+.nhomTs,
+.nhomTsTron {
+  display: block;
+  max-width: none;
+  padding: 0;
+  border-top: 0;
+}
+.nhomTs + .nhomTs,
+.them > .nhomTs:first-of-type {
+  margin-top: 28px;
+}
+.nhomTs h3 {
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.bang th {
+  width: 36%;
+  padding-right: 24px;
+}
+@media (max-width: 860px) {
+  .nhomTs,
+  .nhomTsTron {
+    padding: 0;
+  }
+  .nhomTs + .nhomTs,
+  .them > .nhomTs:first-of-type {
+    margin-top: 24px;
+  }
+  .nhomTs h3 {
+    margin-bottom: 0;
+    font-size: 15px;
+  }
+  .bang th {
+    width: 40%;
+    padding-right: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .bang th {
+    width: auto;
+    padding-right: 0;
+  }
+}
