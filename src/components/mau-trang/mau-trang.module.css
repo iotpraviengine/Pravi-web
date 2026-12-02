@@ -2441,43 +2441,55 @@ main > .nhomKhac {
 .locDuAn {
   margin-top: 0;
 }
+/* 02/12 (Mạnh): luôn một hàng, căn trái theo lề danh sách; không đủ chỗ thì cuộn ngang (cảm ứng, trackpad, Tab qua từng nút),
+   không bao giờ xuống dòng thành hàng lẻ. Mép mờ chỉ hiện ở phía còn mục (data-trai / data-phai do script đo). */
 .locDuAn ul {
   display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 4px 2px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 24px;
   scrollbar-width: none;
 }
 .locDuAn ul::-webkit-scrollbar {
   display: none;
 }
-/* Điện thoại (01/12): dải lọc cuộn ngang — mép phải mờ dần + dòng gợi ý cho thấy còn nhóm ngoài màn hình. */
+.locDuAn li {
+  flex: none;
+}
+.locDuAn ul[data-phai] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.locDuAn ul[data-trai] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px);
+  mask-image: linear-gradient(to right, transparent, #000 40px);
+}
+.locDuAn ul[data-trai][data-phai] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+/* Dòng gợi ý chỉ hiện khi hàng thật sự tràn (data-tran do script đặt). */
 .goiYLoc {
-  margin: 0 0 8px;
+  display: none;
+  margin: 0 0 4px;
   font-size: 13px;
   color: var(--text-2);
 }
-@media (max-width: 899px) {
+.locDuAn[data-tran] .goiYLoc {
+  display: block;
+}
+@media (max-width: 760px) {
   .locDuAn ul {
     margin-right: -16px;
-    padding-right: 32px;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
-    scroll-padding-inline: 16px;
   }
-}
-@media (min-width: 900px) {
-  .goiYLoc {
-    display: none;
-  }
-}
-@media (min-width: 900px) {
-  .locDuAn ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    overflow: visible;
+  /* padding-right của khối cuộn flex bị trình duyệt bỏ qua ở cuối hàng → dùng lề của mục cuối. */
+  .locDuAn li:last-child {
+    margin-right: 16px;
   }
 }
 .locDuAn a {
@@ -2485,7 +2497,7 @@ main > .nhomKhac {
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--bg-alt);
   color: var(--text);

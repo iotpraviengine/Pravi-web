@@ -100,32 +100,33 @@ export default async function CongTrinhPage({ searchParams }: Props) {
           </ol>
         </nav>
         <h1 className={s.tenSp}>Dự án và công trình</h1>
-        <p className={s.danDuAn}>Công trình SKV thi công lắp đặt và thiết bị SKV cung cấp cho đối tác: màn hình LED, đèn sân khấu.</p>
+        <p className={s.danDuAn}>Các công trình lắp đặt và dự án cung cấp thiết bị của SKV.</p>
       </div>
       {loc.length > 1 ? (
-        <nav className={s.locDuAn} aria-label="Lọc theo không gian" aria-describedby="goi-y-loc">
+        <nav className={s.locDuAn} aria-label="Lọc theo không gian" aria-describedby="goi-y-loc" data-loc-nav="" suppressHydrationWarning>
           <p id="goi-y-loc" className={s.goiYLoc}>
             Vuốt ngang để xem thêm nhóm
           </p>
-          <ul data-loc-du-an="">
+          <ul data-loc-du-an="" suppressHydrationWarning>
             <li>
-              <Link href="/cong-trinh/" prefetch={false} aria-current={kg || kgLa ? undefined : "page"}>
+              <Link href="/cong-trinh/" prefetch={false} scroll={false} aria-current={kg || kgLa ? undefined : "page"}>
                 Tất cả <span>{dinhDangSo(tong)}</span>
               </Link>
             </li>
             {loc.map((k) => (
               <li key={k}>
-                <Link href={`/cong-trinh/?khong-gian=${k}`} prefetch={false} aria-current={kg === k ? "page" : undefined}>
+                <Link href={`/cong-trinh/?khong-gian=${k}`} prefetch={false} scroll={false} aria-current={kg === k ? "page" : undefined}>
                   {NHAN_KHONG_GIAN[k]} <span>{dem.get(k)}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          {/* Điện thoại: nhóm đang chọn nằm ngoài vùng nhìn của dải cuộn ngang thì cuộn tới (không cuộn cả trang). */}
+          {/* Hàng lọc: đo tràn để hiện mép mờ / dòng gợi ý; nhóm đang chọn nằm ngoài vùng nhìn thì cuộn ngang tới (không cuộn cả
+              trang). Chọn nhóm dùng Link scroll={false}: trang không nhảy lên đầu, hàng lọc giữ nguyên vị trí cuộn ngang. */}
           <script
             dangerouslySetInnerHTML={{
               __html:
-                '(function(){var u=document.querySelector("[data-loc-du-an]");var a=u&&u.querySelector("[aria-current=page]");if(!u||!a||u.scrollWidth<=u.clientWidth)return;var l=a.parentElement.offsetLeft-16;if(l>u.clientWidth/3)u.scrollLeft=l})()',
+                '(function(){var n=document.querySelector("[data-loc-nav]"),u=n&&n.querySelector("ul");if(!u)return;function d(){var t=u.scrollWidth>u.clientWidth+1;n.toggleAttribute("data-tran",t);u.toggleAttribute("data-trai",t&&u.scrollLeft>2);u.toggleAttribute("data-phai",t&&u.scrollLeft+u.clientWidth<u.scrollWidth-2)}var a=u.querySelector("[aria-current=page]");if(a&&u.scrollWidth>u.clientWidth){var l=a.parentElement.offsetLeft;if(l+a.offsetWidth>u.clientWidth-40)u.scrollLeft=l-24}d();u.addEventListener("scroll",d,{passive:true});u.addEventListener("focusin",function(e){var x=e.target.closest("li");if(!x)return;var r=x.getBoundingClientRect(),q=u.getBoundingClientRect();if(r.right>q.right-8)u.scrollLeft+=r.right-q.right+24;else if(r.left<q.left+8)u.scrollLeft-=q.left-r.left+24});addEventListener("resize",d);new MutationObserver(d).observe(u,{subtree:true,attributes:true,attributeFilter:["aria-current"]})})()',
             }}
           />
         </nav>
@@ -142,7 +143,7 @@ export default async function CongTrinhPage({ searchParams }: Props) {
               <span>
                 {" "}
                 · trong tổng {dinhDangSo(tong)} dự án{soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""} ·{" "}
-                <Link href="/cong-trinh/" prefetch={false}>
+                <Link href="/cong-trinh/" prefetch={false} scroll={false}>
                   Xóa lọc
                 </Link>
               </span>
