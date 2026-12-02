@@ -144,7 +144,8 @@ export const SanPham: CollectionConfig = {
       fields: [
         { name: "nhom", label: "Nhóm thông số (tùy chọn, ví dụ Điện, Kích thước)", type: "text" },
         { name: "ten", label: "Thông số", type: "text", required: true },
-        { name: "giaTri", label: "Giá trị", type: "text", required: true },
+        // 02/12: nhiều dòng — giá trị nhiều ý (danh sách card, độ phân giải theo chuẩn) mỗi ý một dòng, trang hiện thành danh sách.
+        { name: "giaTri", label: "Giá trị (nhiều ý thì mỗi ý một dòng)", type: "textarea", required: true, admin: { rows: 2 } },
         { name: "donVi", label: "Đơn vị", type: "text" },
         { name: "nguonTaiLieu", label: "Nguồn: tài liệu hãng", type: "relationship", relationTo: "tai-lieu" },
         { name: "nguonUrl", label: "Nguồn: đường dẫn trên trang hãng hoặc trang sản phẩm skv.lighting", type: "text" },

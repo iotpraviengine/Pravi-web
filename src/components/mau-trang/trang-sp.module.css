@@ -1389,53 +1389,231 @@ a.vid::before {
   color: var(--text-2);
 }
 
-/* 02/12 (Mạnh duyệt mẫu A "Bảng gọn"): tên nhóm nằm trên các dòng, không chiếm cột trái; bảng hẹp lại để mắt dò hàng ngắn.
-   Giá trị H2 dài (danh sách card, độ phân giải) nên cột giá trị rộng hơn; dưới 400 px giữ nhãn trên, giá trị dưới. */
-.bangTs {
+/* ===== 5. Thông số kỹ thuật (02/12, mẫu H2): một khối rộng vừa đọc chứa tiêu đề, nguồn, nút chép, ô tìm và các nhóm.
+   Mỗi nhóm đóng/mở riêng (tên nhóm trên các dòng, không cột riêng); nhãn ~34%, giá trị phần còn lại. Không nền xám từng nhóm. ===== */
+.tsKhoi {
   max-width: 880px;
 }
-.nhomTs,
-.nhomTsTron {
+.tsKhoi .tsDau {
+  display: block;
+  margin-bottom: 0;
+}
+.tsCongCu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 24px;
+}
+.tsCongCu .timTs {
+  flex: 1 1 280px;
+  width: auto;
+  max-width: 420px;
+}
+.moTatCa {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s var(--ease);
+}
+.moTatCa:hover {
+  text-decoration-color: currentColor;
+}
+.moTatCa:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.moTatCa[hidden] {
+  display: none;
+}
+.demTim {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.demTim:empty {
+  display: none;
+}
+.tsTrong {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+.tsTrong[hidden] {
+  display: none;
+}
+.tsTrong button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tsKhoi .bangTs {
+  max-width: none;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tsKhoi .nhomTs,
+.tsKhoi .nhomTsTron {
   display: block;
   max-width: none;
   padding: 0;
+  border-top: 1px solid var(--line);
+}
+.tsKhoi .nhomTsTron {
   border-top: 0;
 }
-.nhomTs + .nhomTs,
-.them > .nhomTs:first-of-type {
-  margin-top: 28px;
+.tsKhoi .nhomTs[hidden] {
+  display: none;
 }
-.nhomTs h3 {
+.tsKhoi .nhomTs > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.tsKhoi .nhomTs > summary::-webkit-details-marker {
+  display: none;
+}
+.tsKhoi .nhomTs > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.tsKhoi .nhomTs h3 {
+  flex: 1 1 auto;
   margin: 0;
-  padding: 0 0 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 0;
   font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
 }
-.bang th {
-  width: 36%;
+.demNhom {
+  font-size: 14px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.muiTen {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s var(--ease);
+}
+.tsKhoi .nhomTs[open] > summary .muiTen {
+  transform: rotate(180deg);
+}
+.tsKhoi .nhomTs > summary:hover h3 {
+  color: var(--accent);
+}
+.tsKhoi .nhomTs > .bang {
+  margin-bottom: 12px;
+}
+.tsKhoi .bang th {
+  width: 34%;
   padding-right: 24px;
 }
+.tsKhoi .bang tr[hidden] {
+  display: none;
+}
+/* Giá trị nhiều ý (dữ liệu tách sẵn bằng xuống dòng): danh sách chữ gọn, không gạch đầu dòng to, không badge. */
+.dsGt {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsGt li + li {
+  margin-top: 2px;
+}
+.dsGtNhieu {
+  columns: 2;
+  column-gap: 24px;
+}
+.dsGtNhieu li {
+  break-inside: avoid;
+}
 @media (max-width: 860px) {
-  .nhomTs,
-  .nhomTsTron {
-    padding: 0;
+  .tsCongCu {
+    margin-top: 16px;
   }
-  .nhomTs + .nhomTs,
-  .them > .nhomTs:first-of-type {
-    margin-top: 24px;
+  .tsCongCu .timTs {
+    max-width: none;
   }
-  .nhomTs h3 {
-    margin-bottom: 0;
+  .tsKhoi .nhomTs h3 {
     font-size: 15px;
   }
-  .bang th {
-    width: 40%;
-    padding-right: 16px;
-  }
 }
-@media (max-width: 400px) {
-  .bang th {
+/* Điện thoại: dòng ngắn giữ nhãn và giá trị cùng hàng nếu đủ chỗ (trình duyệt tự xuống hàng khi giá trị không vừa phần còn
+   lại — theo chiều rộng thật của chữ, không đếm ký tự); dòng có danh sách ý thì luôn nhãn trên, giá trị dưới. */
+@media (max-width: 600px) {
+  .tsKhoi .bang,
+  .tsKhoi .bang tbody {
+    display: block;
+  }
+  .tsKhoi .bang tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    padding: 8px 0;
+  }
+  .tsKhoi .bang tr + tr {
+    border-top: 1px solid var(--duong-mo);
+  }
+  .tsKhoi .bang th,
+  .tsKhoi .bang td {
+    display: block;
     width: auto;
+    padding: 0;
+    border-top: 0;
+    font-size: 15px;
+  }
+  .tsKhoi .bang tr + tr th,
+  .tsKhoi .bang tr + tr td {
+    border-top: 0;
+  }
+  .tsKhoi .bang th {
+    flex: 0 0 40%;
     padding-right: 0;
+    font-size: 14px;
+    padding-top: 1px;
+  }
+  .tsKhoi .bang td {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .tsKhoi .bang tr[data-ds] th {
+    flex-basis: 100%;
+    margin-bottom: 2px;
+  }
+  .tsKhoi .bang tr[data-ds] td {
+    flex-basis: 100%;
+  }
+  .dsGtNhieu {
+    columns: 1;
   }
 }

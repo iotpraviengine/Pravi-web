@@ -295,32 +295,22 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     else nhomBang.push({ nhom: n, hang: [h] });
   }
   if (nhomBang.length === 1) nhomBang[0].nhom = null;
-  // Bảng dài (mẫu 26/11): có từ hai nhóm thông số thì hiện trước các nhóm đầu; bảng không chia nhóm thì hiện trước 10 dòng.
-  // Phần còn lại trong "Xem đầy đủ thông số"; còn ít hơn 4 dòng thì hiện hết, không cần nút.
-  const coNhomTs = nhomBang.filter((g) => g.nhom).length >= 2;
-  let bangDau: typeof nhomBang = [];
-  let bangSau: typeof nhomBang = [];
-  if (coNhomTs) {
-    // Ba nhóm đầu như bản mẫu; nhóm nhỏ (dưới 12 dòng cộng lại) thì hiện thêm nhóm cho đủ.
-    let k = 0;
-    for (let dem = 0; k < nhomBang.length && (k < 3 || dem < 12); k++) dem += nhomBang[k].hang.length;
-    bangDau = nhomBang.slice(0, k);
-    bangSau = nhomBang.slice(k);
-  } else {
-    let daDem = 0;
-    for (const g of nhomBang) {
-      const truoc = g.hang.slice(0, Math.max(0, 10 - daDem));
-      const sau = g.hang.slice(truoc.length);
-      if (truoc.length) bangDau.push({ nhom: g.nhom, hang: truoc });
-      if (sau.length) bangSau.push({ nhom: g.nhom, hang: sau });
-      daDem += truoc.length;
-    }
-  }
-  if (bangSau.reduce((t, g) => t + g.hang.length, 0) < 4) {
-    bangDau = nhomBang;
-    bangSau = [];
-  }
-  const soDongSau = bangSau.reduce((t, g) => t + g.hang.length, 0);
+  // 02/12 (Mạnh): mỗi nhóm thông số là một mục đóng/mở riêng — mặc định mở nhóm có tên đầu tiên (thường "Tổng quan"), các nhóm
+  // khác thu gọn; bỏ cách chia "hiện trước vài nhóm + Xem đầy đủ". Bảng không chia nhóm hiện hết, không giấu dòng nào.
+  const soNhomTen = nhomBang.filter((g) => g.nhom).length;
+  const nhomMoDau = nhomBang.findIndex((g) => g.nhom);
+  const coTimTs = bangHien.length > 12 || soNhomTen >= 2;
+  // Gợi ý ô tìm theo loại thiết bị (nhóm khớp đầu tiên thắng, cùng chuỗi loại với bảng 4 ô ở trên).
+  const goiYTim =
+    ([
+      [/chuyển đổi quang|fiber converter|\bcvt/, "Tìm thông số: cổng quang, khoảng cách, bước sóng…"],
+      [/card nhận|receiving/, "Tìm thông số: tải tối đa, HUB75, độ sâu màu…"],
+      [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, "Tìm thông số: HDMI, Output, layer…"],
+      [/nguồn led|bộ nguồn|power supply|g-energy/, "Tìm thông số: điện áp, công suất, dòng ra…"],
+      [/cabin|tủ led|module|màn hình led|màn led/, "Tìm thông số: pitch, độ sáng, tần số quét…"],
+      [/khói|haze|tuyết|bong bóng|lửa|pháo|hiệu ứng/, "Tìm thông số: công suất, dung tích, DMX…"],
+      [/đèn|light|laser|par|moving/, "Tìm thông số: công suất, góc chiếu, DMX…"],
+    ] as [RegExp, string][]).find(([r]) => r.test(chuoiLoai))?.[1] ?? "Tìm thông số: công suất, kích thước…";
   // Thư viện ảnh (tối đa 12 ảnh): srcset WordPress cho ảnh chính, cỡ nhỏ nhất làm thumbnail.
   // Thứ tự ảnh đúng như trường "anh" trong CMS (người dùng 28/11: ảnh tổng hợp có tên model + thông số đứng đầu, quản trị viên
   // kéo thả đổi thứ tự). Không tự xếp lại theo màu ảnh lúc hiển thị (bỏ quy tắc "banner cam xuống cuối" 26/11).
@@ -427,22 +417,50 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     duAn.length ? ["#du-an-da-dung", "Dự án"] : null,
     dungKem.length ? ["#dung-kem", "Dùng kèm"] : null,
   ].filter(Boolean) as [string, string][];
-  const nhomTs = (g: (typeof nhomBang)[number], k: string) => (
-    <div key={k} className={g.nhom ? sp2.nhomTs : `${sp2.nhomTs} ${sp2.nhomTsTron}`} data-nhom-ts="">
-      {g.nhom ? <h3>{g.nhom}</h3> : null}
-      <table className={sp2.bang}>
-        {g.nhom ? null : <caption className="sr-only">Thông số kỹ thuật {sp.ten}</caption>}
-        <tbody>
-          {g.hang.map((h, j) => (
-            <tr key={j}>
-              <th scope="row">{h.ten.trim().replace(/\s*:\s*$/, "")}</th>
-              <td>{giaTriHienThi(h)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  // Ô giá trị: giá trị có nhiều ý tách bằng xuống dòng (dữ liệu nhập sẵn như vậy, ví dụ danh sách card) thì hiện thành danh sách
+  // chữ gọn trong ô và dòng đó xếp nhãn trên, giá trị dưới trên điện thoại; giá trị một ý giữ nguyên chữ.
+  const yGiaTri = (h: HangThongSo) => giaTriHienThi(h).split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const dongTs = (h: HangThongSo, j: number) => {
+    const ds = yGiaTri(h);
+    return (
+      <tr key={j} data-ds={ds.length > 1 ? "" : undefined}>
+        <th scope="row">{h.ten.trim().replace(/\s*:\s*$/, "")}</th>
+        <td>
+          {ds.length > 1 ? (
+            <ul className={ds.length >= 8 ? `${sp2.dsGt} ${sp2.dsGtNhieu}` : sp2.dsGt}>
+              {ds.map((x, i) => (
+                <li key={i}>{x}</li>
+              ))}
+            </ul>
+          ) : (
+            giaTriHienThi(h)
+          )}
+        </td>
+      </tr>
+    );
+  };
+  const nhomTs = (g: (typeof nhomBang)[number], k: number) =>
+    g.nhom ? (
+      <details key={k} className={sp2.nhomTs} data-nhom-ts="" open={k === nhomMoDau} suppressHydrationWarning>
+        <summary aria-expanded={k === nhomMoDau} suppressHydrationWarning>
+          <h3>{g.nhom}</h3>
+          <span className={sp2.demNhom}>{g.hang.length} dòng</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" className={sp2.muiTen}>
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </summary>
+        <table className={sp2.bang}>
+          <tbody>{g.hang.map(dongTs)}</tbody>
+        </table>
+      </details>
+    ) : (
+      <div key={k} className={`${sp2.nhomTs} ${sp2.nhomTsTron}`} data-nhom-ts="">
+        <table className={sp2.bang}>
+          <caption className="sr-only">Thông số kỹ thuật {sp.ten}</caption>
+          <tbody>{g.hang.map(dongTs)}</tbody>
+        </table>
+      </div>
+    );
   const theSp = (x: TheSp, chiHep = false, vaiTro?: string) => {
     const a = anhDau(x.anh);
     const h = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
@@ -471,7 +489,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             description: moTa,
             ...(coHang ? { brand: { "@type": "Brand", name: hang!.ten } } : {}),
             ...(anh.length ? { image: anh.map((a) => absolute(a.url!)) } : {}),
-            ...(congKhai.length ? { additionalProperty: congKhai.map((h) => ({ "@type": "PropertyValue", name: h.ten, value: giaTriHienThi(h) })) } : {}),
+            ...(congKhai.length ? { additionalProperty: congKhai.map((h) => ({ "@type": "PropertyValue", name: h.ten, value: yGiaTri(h).join("; ") })) } : {}),
           },
           {
             "@type": "BreadcrumbList",
@@ -743,12 +761,13 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
             )
           : null}
 
-        {/* 5. Thông số kỹ thuật: tiêu đề + nguồn trái, ô tìm phải; mỗi nhóm một hàng (tên nhóm trái, bảng phải).
-            Bảng ngắn đã hiện đủ ở đầu trang (tsNgan) thì không lặp lại phần này. */}
+        {/* 5. Thông số kỹ thuật (02/12): tiêu đề, nguồn, nút chép, ô tìm và các nhóm chung một khối rộng vừa đọc; mỗi nhóm đóng/mở
+            riêng, tên nhóm nằm trên các dòng. Bảng ngắn đã hiện đủ ở đầu trang (tsNgan) thì không lặp lại phần này. */}
         {tsNgan ? null : gap(
           "thong-so",
           "Thông số đầy đủ",
         <section className={sp2.phan} aria-labelledby="thong-so">
+          <div className={sp2.tsKhoi} data-ts-khoi="">
           <div className={sp2.tsDau}>
             <div>
               <h2 id="thong-so">Thông số kỹ thuật</h2>
@@ -779,43 +798,37 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
               {/* 30/11: chép thông số sang phần mềm báo giá (trường "Thông số cho báo giá"); trống thì không hiện. */}
               {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} ma={sp.baoGia.maBaoGia} /> : null}
             </div>
-            {bangHien.length > 12 ? (
-              <div className={sp2.timTs}>
-                <label>
-                  <span className="sr-only">Tìm trong thông số</span>
-                  <input type="search" placeholder="Tìm thông số, ví dụ: công suất, IP, DMX" data-loc-ts="" autoComplete="off" />
-                </label>
-                <span data-loc-dem="" aria-live="polite" />
-              </div>
-            ) : null}
           </div>
           {bangHien.length ? (
-            <div className={sp2.bangTs}>
-              {bangDau.map((g, i) => nhomTs(g, `d${i}`))}
-              {bangSau.length ? (
-                <details className={sp2.them}>
-                  <summary>
-                    <span className={sp2.chuMo}>Xem đầy đủ thông số ({soDongSau} dòng nữa)</span>
-                    <span className={sp2.chuThu}>Thu gọn thông số</span>
-                  </summary>
-                  {bangSau.map((g, i) => nhomTs(g, `s${i}`))}
-                </details>
+            <>
+              {coTimTs ? (
+                <div className={sp2.tsCongCu}>
+                  <label className={sp2.timTs}>
+                    <span className="sr-only">Tìm trong thông số</span>
+                    <input type="search" placeholder={goiYTim} data-loc-ts="" autoComplete="off" />
+                  </label>
+                  {soNhomTen >= 2 ? (
+                    <button type="button" className={sp2.moTatCa} data-mo-tat-ca="" aria-expanded="false" hidden>
+                      Mở tất cả
+                    </button>
+                  ) : null}
+                </div>
               ) : null}
-              {/* Điện thoại: mục "Thông số đầy đủ" đã là một lớp gập — mở nó ra là thấy hết bảng, không gập thêm lớp thứ hai (rà 28/11). */}
-              {bangSau.length ? (
-                <script
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      '(function(){var d=document.currentScript&&document.currentScript.previousElementSibling;if(!d||d.tagName!=="DETAILS"||!matchMedia("(max-width: 860px)").matches)return;d.open=true;var s=d.querySelector("summary");if(s){s.hidden=true;s.setAttribute("data-an-hep","")}})()',
-                  }}
-                />
-              ) : null}
-            </div>
+              <p className={sp2.demTim} data-loc-dem="" aria-live="polite" />
+              <p className={sp2.tsTrong} data-ts-trong="" hidden>
+                Không tìm thấy thông số phù hợp.{" "}
+                <button type="button" data-xoa-tim="">
+                  Xóa tìm kiếm
+                </button>
+              </p>
+              <div className={sp2.bangTs}>{nhomBang.map((g, i) => nhomTs(g, i))}</div>
+            </>
           ) : (
             <p className={sp2.trong}>
               {CHUA_CO_TAI_LIEU}. <a href={lh.zaloUrl}>Nhắn Zalo cho SKV</a> để nhận thông số chính hãng.
             </p>
           )}
+          </div>
         </section>,
         )}
       </div>

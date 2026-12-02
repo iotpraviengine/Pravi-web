@@ -1,0 +1,154 @@
+[
+ {
+  "thuTu": 3,
+  "nhom": "Tổng quan",
+  "tenCu": "Kiến trúc",
+  "ten": "Kiến trúc",
+  "giaTriCu": "Phần cứng FPGA, card cắm rút (modular), card Input và card Output thay nóng được",
+  "giaTri": "Phần cứng FPGA, card cắm rút (modular)\ncard Input và card Output hỗ trợ hot-swap"
+ },
+ {
+  "thuTu": 6,
+  "nhom": "Khe và card",
+  "tenCu": "Khe I-3/MVR",
+  "ten": "Khe I-3/MVR",
+  "giaTriCu": "Nhận card Input hoặc card xem trước",
+  "giaTri": "Nhận card Input hoặc Preview card"
+ },
+ {
+  "thuTu": 10,
+  "nhom": "Khe và card",
+  "tenCu": "Card xem trước",
+  "ten": "Preview card",
+  "giaTriCu": "H_2xRJ45+1xHDMI1.3 (2 cổng RJ45 Gigabit, 1 cổng HDMI 1.3)",
+  "giaTri": "H_2xRJ45+1xHDMI1.3 (2 cổng RJ45 Gigabit, 1 cổng HDMI 1.3)"
+ },
+ {
+  "thuTu": 14,
+  "nhom": "Input",
+  "tenCu": "Mức nhận trên một khe card Input",
+  "ten": "Mức nhận trên một khe card Input",
+  "giaTriCu": "4x 2K×1K@60Hz; 2x 4K×1K@60Hz; 2x 4K×2K@60Hz; 1x 4K×2K@120Hz hoặc 8K×4K@30Hz (tùy card)",
+  "giaTri": "4x 2K×1K@60Hz\n2x 4K×1K@60Hz\n2x 4K×2K@60Hz\n1x 4K×2K@120Hz hoặc 8K×4K@30Hz (tùy card)"
+ },
+ {
+  "thuTu": 15,
+  "nhom": "Input",
+  "tenCu": "Độ phân giải Input tối đa",
+  "ten": "Độ phân giải Input tối đa",
+  "giaTriCu": "8192×4320@30Hz (HDMI 2.1, DP 1.4); 4096×2160@60Hz (HDMI 2.0, DP 1.2, 12G-SDI, ST 2110, NDI); 3840×1080@60Hz (DL-DVI); 1920×1200@60Hz (VGA); 1920×1080@60Hz (3G-SDI)",
+  "giaTri": "8192×4320@30Hz (HDMI 2.1, DP 1.4)\n4096×2160@60Hz (HDMI 2.0, DP 1.2, 12G-SDI, ST 2110, NDI)\n3840×1080@60Hz (DL-DVI)\n1920×1200@60Hz (VGA)\n1920×1080@60Hz (3G-SDI)"
+ },
+ {
+  "thuTu": 17,
+  "nhom": "Input",
+  "tenCu": "Card Input",
+  "ten": "Card Input",
+  "giaTriCu": "H_1xHDMI2.1+1xDP1.4, H_2xDP1.2, H_1xHDMI2.0+1xDP1.2, H_2xHDMI2.0+2xDP1.2, H_1xDP1.2, H_1xST2110, H_1x12G SDI, H_2xHDMI2.0, H_1xHDMI2.0, H_4xfiber, H_2xDP1.1, H_4xDVI, H_4xHDMI, H_2xRJ45 IP, H_4x3G SDI, H_2xCVBS+2xVGA, H_4xVGA, H_2xAudio input+2xAudio output, H_4xHDBaseT, H_1xNDI; card H_STD I/O (COM, Ethernet, I/O, relay, IR) cắm được vào khe card vào",
+  "giaTri": "H_1xHDMI2.1+1xDP1.4\nH_2xDP1.2\nH_1xHDMI2.0+1xDP1.2\nH_2xHDMI2.0+2xDP1.2\nH_1xDP1.2\nH_1xST2110\nH_1x12G SDI\nH_2xHDMI2.0\nH_1xHDMI2.0\nH_4xfiber\nH_2xDP1.1\nH_4xDVI\nH_4xHDMI\nH_2xRJ45 IP\nH_4x3G SDI\nH_2xCVBS+2xVGA\nH_4xVGA\nH_2xAudio input+2xAudio output\nH_4xHDBaseT\nH_1xNDI\ncard H_STD I/O (COM, Ethernet, I/O, relay, IR) cắm được vào khe card Input"
+ },
+ {
+  "thuTu": 20,
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_20xRJ45",
+  "ten": "H_20xRJ45",
+  "giaTriCu": "20 cổng RJ45 Gigabit; 13.000.000 điểm ảnh mỗi card (rộng, cao tối đa 10.752); 2 card: 26 triệu điểm ảnh",
+  "giaTri": "20 cổng RJ45 Gigabit\n13.000.000 điểm ảnh mỗi card (rộng, cao tối đa 10.752)\n2 card: 26 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 21,
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_16xRJ45+2xfiber",
+  "ten": "H_16xRJ45+2xfiber",
+  "giaTriCu": "16 cổng RJ45 Gigabit, 2 cổng quang sao chép cổng 1-8 và 9-16; 10.400.000 điểm ảnh mỗi card (rộng, cao tối đa 10.240); 2 card: 20,8 triệu điểm ảnh",
+  "giaTri": "16 cổng RJ45 Gigabit, 2 cổng quang sao chép cổng 1-8 và 9-16\n10.400.000 điểm ảnh mỗi card (rộng, cao tối đa 10.240)\n2 card: 20,8 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 22,
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_4xfiber",
+  "ten": "H_4xfiber",
+  "giaTriCu": "4 cổng quang 10G, chế độ độc lập, sao chép, dự phòng; 1 cổng quang bằng 8 cổng mạng; 20.800.000 điểm ảnh mỗi card (rộng, cao tối đa 16.384); 2 card: 41,6 triệu điểm ảnh",
+  "giaTri": "4 cổng quang 10G, chế độ độc lập, sao chép, dự phòng\n1 cổng quang bằng 8 cổng mạng\n20.800.000 điểm ảnh mỗi card (rộng, cao tối đa 16.384)\n2 card: 41,6 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 23,
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_4xfiber (enhanced)",
+  "ten": "H_4xfiber (enhanced)",
+  "giaTriCu": "8 cổng quang 10G (OPT 1-4 chính, OPT 5-8 dự phòng hoặc sao chép), chế độ sao chép, dự phòng; 1 cổng quang bằng 10 cổng mạng; 26.000.000 điểm ảnh mỗi card (rộng, cao tối đa 16.384); 2 card: 52 triệu điểm ảnh",
+  "giaTri": "8 cổng quang 10G (OPT 1-4 chính, OPT 5-8 dự phòng hoặc sao chép), chế độ sao chép, dự phòng\n1 cổng quang bằng 10 cổng mạng\n26.000.000 điểm ảnh mỗi card (rộng, cao tối đa 16.384)\n2 card: 52 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 24,
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Tải mỗi cổng RJ45",
+  "ten": "Tải mỗi cổng RJ45",
+  "giaTriCu": "650.000 điểm ảnh ở 8-bit; 325.000 ở 10-bit; 480.000 ở 10-bit với card H_16xRJ45+2xfiber bản V1.9.9.0 trở lên bật dynamic sub-pixels và card nhận chỉ định",
+  "giaTri": "650.000 điểm ảnh ở 8-bit\n325.000 ở 10-bit\n480.000 ở 10-bit với card H_16xRJ45+2xfiber bản V1.9.9.0 trở lên bật dynamic sub-pixels và card nhận chỉ định"
+ },
+ {
+  "thuTu": 27,
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Tần số ra",
+  "ten": "Tần số Output",
+  "giaTriCu": "Card phát xuất được 144 Hz",
+  "giaTri": "Card phát xuất được 144 Hz"
+ },
+ {
+  "thuTu": 31,
+  "nhom": "Output: card ra video",
+  "tenCu": "Card ra video",
+  "ten": "Card ra video",
+  "giaTriCu": "H_1xHDMI2.0 (2 cổng HDMI 2.0, cổng 2 sao chép cổng 1, tối đa 4096×2160@60Hz hoặc 8192×1080@60Hz); H_4xHDMI và H_4xDVI (4 cổng 2048×1152@60Hz hoặc 2 cổng dual link 4096×2160@30Hz / 3840×1080@60Hz); H_1x12G SDI (4096×2160@60Hz); H_4x3G SDI (1920×1080@60Hz); H_4xHDBaseT (tới 100 m, cáp Cat5e/Cat6)",
+  "giaTri": "H_1xHDMI2.0 (2 cổng HDMI 2.0, cổng 2 sao chép cổng 1, tối đa 4096×2160@60Hz hoặc 8192×1080@60Hz)\nH_4xHDMI và H_4xDVI (4 cổng 2048×1152@60Hz hoặc 2 cổng dual link 4096×2160@30Hz / 3840×1080@60Hz)\nH_1x12G SDI (4096×2160@60Hz)\nH_4x3G SDI (1920×1080@60Hz)\nH_4xHDBaseT (tới 100 m, cáp Cat5e/Cat6)"
+ },
+ {
+  "thuTu": 40,
+  "nhom": "Preset, độ trễ, tính năng chính",
+  "tenCu": "Màn hình",
+  "ten": "Màn hình",
+  "giaTriCu": "Mỗi màn có độ phân giải ra riêng; ghép đồng bộ khung; ghép chữ nhật không đều; bù viền LCD; chế độ ma trận (matrix); điều khiển XR; 3D với bộ phát EMT200 Pro; chế độ bảo vệ mắt",
+  "giaTri": "Mỗi màn có độ phân giải Output riêng\nghép đồng bộ khung\nghép chữ nhật không đều\nbù viền LCD\nchế độ ma trận (matrix)\nđiều khiển XR\n3D với bộ phát EMT200 Pro\nchế độ bảo vệ mắt"
+ },
+ {
+  "thuTu": 43,
+  "nhom": "Preset, độ trễ, tính năng chính",
+  "tenCu": "Chỉnh màu",
+  "ten": "Chỉnh màu",
+  "giaTriCu": "Độ sáng, tương phản, bão hòa, sắc độ (hue), Gamma theo cổng ra và theo màn",
+  "giaTri": "Độ sáng, tương phản, bão hòa, sắc độ (hue), Gamma theo cổng Output và theo màn"
+ },
+ {
+  "thuTu": 44,
+  "nhom": "Dự phòng và giám sát",
+  "tenCu": "Dự phòng",
+  "ten": "Dự phòng",
+  "giaTriCu": "Giữa các thiết bị; giữa các nguồn tín hiệu Input (trừ nguồn NDI và camera IP); giữa các card phát LED 4K; giữa các cổng mạng trên card RJ45",
+  "giaTri": "Giữa các thiết bị\ngiữa các nguồn tín hiệu Input (trừ nguồn NDI và camera IP)\ngiữa các card phát LED 4K\ngiữa các cổng mạng trên card RJ45"
+ },
+ {
+  "thuTu": 45,
+  "nhom": "Dự phòng và giám sát",
+  "tenCu": "Giám sát",
+  "ten": "Giám sát",
+  "giaTriCu": "Tự kiểm tra lỗi; theo dõi tốc độ quạt, nhiệt độ, điện áp, cảnh báo lỗi; giám sát trạng thái mọi card Input, Output",
+  "giaTri": "Tự kiểm tra lỗi\ntheo dõi tốc độ quạt, nhiệt độ, điện áp, cảnh báo lỗi\ngiám sát trạng thái mọi card Input, Output"
+ },
+ {
+  "thuTu": 48,
+  "nhom": "Điều khiển",
+  "tenCu": "Trang web",
+  "ten": "Trang web",
+  "giaTriCu": "Kiến trúc B/S, không cần cài phần mềm; Windows, Mac, iOS, Android, Linux; nhiều người cùng điều khiển; mạng 1000M/100M tự thích ứng; giám sát vào ra và cập nhật firmware trên web",
+  "giaTri": "Kiến trúc B/S, không cần cài phần mềm\nWindows, Mac, iOS, Android, Linux\nnhiều người cùng điều khiển\nmạng 1000M/100M tự thích ứng\ngiám sát vào ra và cập nhật firmware trên web"
+ },
+ {
+  "thuTu": 51,
+  "nhom": "Điều khiển",
+  "tenCu": "Bảo mật mạng",
+  "ten": "Bảo mật mạng",
+  "giaTriCu": "Chế độ bảo mật thường, an toàn, tùy chỉnh; tường lửa chặn IP, dải IP, MAC, cổng; chặn ping và kết nối nửa mở; bật tắt HTTPS, SSH, NTP",
+  "giaTri": "Chế độ bảo mật thường, an toàn, tùy chỉnh\ntường lửa chặn IP, dải IP, MAC, cổng\nchặn ping và kết nối nửa mở\nbật tắt HTTPS, SSH, NTP"
+ }
+]

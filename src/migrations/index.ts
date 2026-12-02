@@ -76,6 +76,7 @@ import * as migration_20261201_140100_ho_so_cong_trinh_du_lieu from './20261201_
 import * as migration_20261202_090000_sea_stars_anh_chinh from './20261202_090000_sea_stars_anh_chinh';
 import * as migration_20261202_100000_mo_ta_ngan_h2 from './20261202_100000_mo_ta_ngan_h2';
 import * as migration_20261202_110000_thuat_ngu_h2 from './20261202_110000_thuat_ngu_h2';
+import * as migration_20261202_120000_thong_so_h2_danh_sach from './20261202_120000_thong_so_h2_danh_sach';
 
 export const migrations = [
   {
@@ -467,5 +468,10 @@ export const migrations = [
     up: migration_20261202_110000_thuat_ngu_h2.up,
     down: migration_20261202_110000_thuat_ngu_h2.down,
     name: '20261202_110000_thuat_ngu_h2',
+  },
+  {
+    up: migration_20261202_120000_thong_so_h2_danh_sach.up,
+    down: migration_20261202_120000_thong_so_h2_danh_sach.down,
+    name: '20261202_120000_thong_so_h2_danh_sach',
   },
 ];
