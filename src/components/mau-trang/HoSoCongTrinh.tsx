@@ -112,14 +112,19 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
   const sp = idsSp.length ? (await laySanPhamCongKhai({ id: { in: idsSp } }, 12)).docs : [];
   const spTheoThuTu = idsSp.map((i) => sp.find((x) => String(x.id) === i)).filter((x): x is (typeof sp)[number] => Boolean(x));
 
+  // Fable 02/12: "Địa điểm" và "Vị trí lắp" gần như trùng → có vị trí lắp (cụ thể hơn) thì hiện nó dưới nhãn "Địa điểm".
+  const viTriLap = (ct.thongTinNhanh ?? []).find((t) => t.nhan === "Vị trí lắp")?.giaTri;
+  // Kết quả chỉ một câu ngắn: đưa vào khối thông tin, không dựng mục riêng có tiêu đề cho một dòng.
+  const ketQuaNgan = ct.ketQua?.length === 1 && ct.ketQua[0].doan.length <= 140 ? ct.ketQua[0].doan : null;
   const thongTin: { ten: string; gt: string }[] = [
-    { ten: "Địa điểm", gt: ct.diaDiem ?? "" },
+    { ten: "Địa điểm", gt: viTriLap ?? ct.diaDiem ?? "" },
     { ten: "Không gian", gt: nhanKhongGian(ct.loaiKhongGian) ?? "" },
-    ...(ct.thongTinNhanh ?? []).map((t) => ({ ten: t.nhan, gt: t.giaTri })),
+    ...(ct.thongTinNhanh ?? []).filter((t) => t.nhan !== "Vị trí lắp").map((t) => ({ ten: t.nhan, gt: t.giaTri })),
     { ten: "Bước điểm ảnh", gt: ct.buocDiemAnh ?? "" },
     { ten: "Diện tích màn", gt: typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : "" },
     { ten: "Năm", gt: typeof ct.nam === "number" ? String(ct.nam) : "" },
     { ten: "Hạng mục SKV thực hiện", gt: ct.vaiTro === "cung-cap" ? [ct.hangMuc, "cung cấp thiết bị cho đối tác"].filter(Boolean).join(" — ") : (ct.hangMuc ?? "") },
+    { ten: "Kết quả bàn giao", gt: ketQuaNgan ?? "" },
   ].filter((x, i, ds) => x.gt.trim() && ds.findIndex((y) => y.ten === x.ten) === i);
 
   // Cấu hình: bỏ dòng lặp lại đúng giá trị đã có ở "Thông tin dự án" (rà trình bày 01/12).
@@ -204,8 +209,9 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
         ) : null}
 
         {ct.giaiPhap?.length || banVe.length ? (
-          <section className={s.muc} aria-labelledby="giai-phap">
+          <section className={`${s.muc} ${banVe.length ? s.giaiPhapBanVe : ""}`} aria-labelledby="giai-phap">
             <h2 id="giai-phap">Giải pháp SKV triển khai</h2>
+            {/* Có bản vẽ: chữ trái, bản vẽ phải trên máy tính (Fable 02/12: nửa phải bỏ trống); điện thoại mỗi bản vẽ một hàng. */}
             <div className={s.chu}>
               {(ct.giaiPhap ?? []).map((d, i) => (
                 <p key={i}>{d.doan}</p>
@@ -215,7 +221,7 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
           </section>
         ) : null}
 
-        {ct.ketQua?.length ? (
+        {ct.ketQua?.length && !ketQuaNgan ? (
           <section className={s.muc} aria-labelledby="ket-qua">
             <h2 id="ket-qua">Kết quả bàn giao</h2>
             <div className={s.chu}>
@@ -230,7 +236,7 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
           <section className={s.muc} aria-labelledby="hinh-anh">
             <h2 id="hinh-anh">{video.length && nhomAnh.length ? "Hình ảnh và video" : video.length ? "Video" : "Hình ảnh"}</h2>
             {video.length ? (
-              <div className={s.dsVideo}>
+              <div className={`${s.dsVideo} ${video.length === 1 ? s.motVideo : ""}`}>
                 {video.map((v) => (
                   <VideoYoutube key={v.youtubeId} id={v.youtubeId} moTa={v.moTa?.trim() || `Video công trình ${ct.ten}`} />
                 ))}

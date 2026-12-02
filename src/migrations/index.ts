@@ -73,6 +73,7 @@ import * as migration_20261201_120000_giay_g_energy from './20261201_120000_giay
 import * as migration_20261201_130000_gioi_thieu_muxwave from './20261201_130000_gioi_thieu_muxwave';
 import * as migration_20261201_140000_ho_so_cong_trinh from './20261201_140000_ho_so_cong_trinh';
 import * as migration_20261201_140100_ho_so_cong_trinh_du_lieu from './20261201_140100_ho_so_cong_trinh_du_lieu';
+import * as migration_20261202_090000_sea_stars_anh_chinh from './20261202_090000_sea_stars_anh_chinh';
 
 export const migrations = [
   {
@@ -449,5 +450,10 @@ export const migrations = [
     up: migration_20261201_140100_ho_so_cong_trinh_du_lieu.up,
     down: migration_20261201_140100_ho_so_cong_trinh_du_lieu.down,
     name: '20261201_140100_ho_so_cong_trinh_du_lieu',
+  },
+  {
+    up: migration_20261202_090000_sea_stars_anh_chinh.up,
+    down: migration_20261202_090000_sea_stars_anh_chinh.down,
+    name: '20261202_090000_sea_stars_anh_chinh',
   },
 ];

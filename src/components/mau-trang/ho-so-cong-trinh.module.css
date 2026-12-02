@@ -702,3 +702,35 @@
     gap: 2px;
   }
 }
+
+/* ===== Fable 02/12. Giải pháp có bản vẽ: chữ trái 5/12, bản vẽ phải 7/12 (máy tính); điện thoại: bản vẽ một cột, đủ lớn để đọc.
+   Một video: rộng 2/3 khung thay vì nửa khung, bớt khoảng trống bên phải. ===== */
+@media (min-width: 1024px) {
+  .giaiPhapBanVe {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0 40px;
+    align-items: start;
+  }
+  .giaiPhapBanVe > h2 {
+    grid-column: 1 / -1;
+  }
+  .giaiPhapBanVe .chu + .album {
+    margin-top: 0;
+  }
+  .giaiPhapBanVe .album2 {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+}
+@media (max-width: 899px) {
+  .album2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .motVideo {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 840px;
+  }
+}
