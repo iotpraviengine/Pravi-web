@@ -419,7 +419,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   ].filter(Boolean) as [string, string][];
   // Ô giá trị: giá trị có nhiều ý tách bằng xuống dòng (dữ liệu nhập sẵn như vậy, ví dụ danh sách card) thì hiện thành danh sách
   // chữ gọn trong ô và dòng đó xếp nhãn trên, giá trị dưới trên điện thoại; giá trị một ý giữ nguyên chữ.
-  const yGiaTri = (h: HangThongSo) => giaTriHienThi(h).split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  // Dữ liệu cũ (H5/H9/H15, nhập từ tài liệu hãng) ngăn ý bằng " · ": từ 3 ý trở lên cũng hiện thành danh sách; 2 ý giữ một dòng.
+  const yGiaTri = (h: HangThongSo) => {
+    const ds = giaTriHienThi(h).split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    if (ds.length === 1) {
+      const cham = ds[0].split(" · ").map((x) => x.trim()).filter(Boolean);
+      if (cham.length >= 3) return cham;
+    }
+    return ds;
+  };
   const dongTs = (h: HangThongSo, j: number) => {
     const ds = yGiaTri(h);
     return (

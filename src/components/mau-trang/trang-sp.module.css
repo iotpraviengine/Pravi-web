@@ -1547,8 +1547,13 @@ a.vid::before {
   padding: 0;
   list-style: none;
 }
+/* Mục dài xuống dòng thì dòng sau lùi vào (thụt treo) và các mục cách nhau 6 px — nhìn ra ranh giới từng mục. */
+.dsGt li {
+  padding-left: 14px;
+  text-indent: -14px;
+}
 .dsGt li + li {
-  margin-top: 2px;
+  margin-top: 6px;
 }
 .dsGtNhieu {
   columns: 2;
