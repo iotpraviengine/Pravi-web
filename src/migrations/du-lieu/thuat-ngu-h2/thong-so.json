@@ -1,0 +1,344 @@
+[
+ {
+  "thuTu": 3,
+  "nhomCu": "Tổng quan",
+  "nhom": "Tổng quan",
+  "tenCu": "Kiến trúc",
+  "ten": "Kiến trúc",
+  "giaTriCu": "Phần cứng FPGA, thẻ cắm rút (modular), thẻ vào và thẻ ra thay nóng được",
+  "giaTri": "Phần cứng FPGA, card cắm rút (modular), card Input và card Output thay nóng được"
+ },
+ {
+  "thuTu": 5,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Nhãn khe mặt sau",
+  "ten": "Nhãn khe mặt sau",
+  "giaTriCu": "I-1, I-2, I-3/MVR, I/4, O/5, O/6, cùng một khe thẻ điều khiển",
+  "giaTri": "I-1, I-2, I-3/MVR, I/4, O/5, O/6, cùng một khe card điều khiển"
+ },
+ {
+  "thuTu": 6,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Khe I-3/MVR",
+  "ten": "Khe I-3/MVR",
+  "giaTriCu": "Nhận thẻ vào hoặc thẻ xem trước",
+  "giaTri": "Nhận card Input hoặc card xem trước"
+ },
+ {
+  "thuTu": 7,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Số thẻ vào tối đa",
+  "ten": "Số card Input tối đa",
+  "giaTriCu": "4",
+  "giaTri": "4"
+ },
+ {
+  "thuTu": 8,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Số thẻ ra tối đa",
+  "ten": "Số card Output tối đa",
+  "giaTriCu": "2",
+  "giaTri": "2"
+ },
+ {
+  "thuTu": 9,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Thẻ chiếm 2 khe",
+  "ten": "Card chiếm 2 khe",
+  "giaTriCu": "H_20xRJ45 và H_16xRJ45+2xfiber",
+  "giaTri": "H_20xRJ45 và H_16xRJ45+2xfiber"
+ },
+ {
+  "thuTu": 10,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Thẻ xem trước",
+  "ten": "Card xem trước",
+  "giaTriCu": "H_2xRJ45+1xHDMI1.3 (2 cổng RJ45 Gigabit, 1 cổng HDMI 1.3)",
+  "giaTri": "H_2xRJ45+1xHDMI1.3 (2 cổng RJ45 Gigabit, 1 cổng HDMI 1.3)"
+ },
+ {
+  "thuTu": 11,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Thẻ điều khiển",
+  "ten": "Card điều khiển",
+  "giaTriCu": "H_control card: Genlock IN/LOOP (Bi-Level, Tri-Level), 1 cổng Ethernet Gigabit, 2 cổng USB 2.0, cổng COM RS232 (IN/OUT)",
+  "giaTri": "H_control card: Genlock IN/LOOP (Bi-Level, Tri-Level), 1 cổng Ethernet Gigabit, 2 cổng USB 2.0, cổng COM RS232 (IN/OUT)"
+ },
+ {
+  "thuTu": 12,
+  "nhomCu": "Khe và thẻ",
+  "nhom": "Khe và card",
+  "tenCu": "Module nguồn",
+  "ten": "Module nguồn điện",
+  "giaTriCu": "H_800W power",
+  "giaTri": "H_800W power"
+ },
+ {
+  "thuTu": 13,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Số cổng vào tối đa",
+  "ten": "Số cổng Input tối đa",
+  "giaTriCu": "16",
+  "giaTri": "16"
+ },
+ {
+  "thuTu": 14,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Mức nhận trên một khe thẻ vào",
+  "ten": "Mức nhận trên một khe card Input",
+  "giaTriCu": "4x 2K×1K@60Hz; 2x 4K×1K@60Hz; 2x 4K×2K@60Hz; 1x 4K×2K@120Hz hoặc 8K×4K@30Hz (tùy thẻ)",
+  "giaTri": "4x 2K×1K@60Hz; 2x 4K×1K@60Hz; 2x 4K×2K@60Hz; 1x 4K×2K@120Hz hoặc 8K×4K@30Hz (tùy card)"
+ },
+ {
+  "thuTu": 15,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Độ phân giải vào tối đa",
+  "ten": "Độ phân giải Input tối đa",
+  "giaTriCu": "8192×4320@30Hz (HDMI 2.1, DP 1.4); 4096×2160@60Hz (HDMI 2.0, DP 1.2, 12G-SDI, ST 2110, NDI); 3840×1080@60Hz (DL-DVI); 1920×1200@60Hz (VGA); 1920×1080@60Hz (3G-SDI)",
+  "giaTri": "8192×4320@30Hz (HDMI 2.1, DP 1.4); 4096×2160@60Hz (HDMI 2.0, DP 1.2, 12G-SDI, ST 2110, NDI); 3840×1080@60Hz (DL-DVI); 1920×1200@60Hz (VGA); 1920×1080@60Hz (3G-SDI)"
+ },
+ {
+  "thuTu": 16,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Xử lý video",
+  "ten": "Xử lý video",
+  "giaTriCu": "8-bit và 10-bit; HDR10 và HLG; tự giải mã nguồn có HDCP; tần số khung số lẻ (23.98, 29.97, 59.94 Hz…)",
+  "giaTri": "8-bit và 10-bit; HDR10 và HLG; tự giải mã nguồn tín hiệu có HDCP; tần số khung số lẻ (23.98, 29.97, 59.94 Hz…)"
+ },
+ {
+  "thuTu": 17,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Thẻ vào",
+  "ten": "Card Input",
+  "giaTriCu": "H_1xHDMI2.1+1xDP1.4, H_2xDP1.2, H_1xHDMI2.0+1xDP1.2, H_2xHDMI2.0+2xDP1.2, H_1xDP1.2, H_1xST2110, H_1x12G SDI, H_2xHDMI2.0, H_1xHDMI2.0, H_4xfiber, H_2xDP1.1, H_4xDVI, H_4xHDMI, H_2xRJ45 IP, H_4x3G SDI, H_2xCVBS+2xVGA, H_4xVGA, H_2xAudio input+2xAudio output, H_4xHDBaseT, H_1xNDI; thẻ H_STD I/O (COM, Ethernet, I/O, relay, IR) cắm được vào khe thẻ vào",
+  "giaTri": "H_1xHDMI2.1+1xDP1.4, H_2xDP1.2, H_1xHDMI2.0+1xDP1.2, H_2xHDMI2.0+2xDP1.2, H_1xDP1.2, H_1xST2110, H_1x12G SDI, H_2xHDMI2.0, H_1xHDMI2.0, H_4xfiber, H_2xDP1.1, H_4xDVI, H_4xHDMI, H_2xRJ45 IP, H_4x3G SDI, H_2xCVBS+2xVGA, H_4xVGA, H_2xAudio input+2xAudio output, H_4xHDBaseT, H_1xNDI; card H_STD I/O (COM, Ethernet, I/O, relay, IR) cắm được vào khe card vào"
+ },
+ {
+  "thuTu": 18,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Camera IP",
+  "ten": "Camera IP",
+  "giaTriCu": "Tối đa 512 camera IP (thẻ H_2xRJ45 IP: RTSP, GB28181, ONVIF; H.264, H.265). Mỗi thẻ giải mã 1 hoặc 2 luồng 12 MP, 4 luồng 8 MP, 8 luồng 4 MP, 16 luồng 2 MP hoặc 64 luồng D1",
+  "giaTri": "Tối đa 512 camera IP (card H_2xRJ45 IP: RTSP, GB28181, ONVIF; H.264, H.265). Mỗi card giải mã 1 hoặc 2 luồng 12 MP, 4 luồng 8 MP, 8 luồng 4 MP, 16 luồng 2 MP hoặc 64 luồng D1"
+ },
+ {
+  "thuTu": 19,
+  "nhomCu": "Đầu vào",
+  "nhom": "Input",
+  "tenCu": "Âm thanh",
+  "ten": "Âm thanh",
+  "giaTriCu": "Âm thanh nhúng qua các thẻ HDMI, DP, SDI, HDBaseT có ghi hỗ trợ; thẻ H_2xAudio input+2xAudio output: 4 vào, 4 ra phoenix (đơn kênh) hoặc 2 vào, 2 ra (stereo), 48 kHz",
+  "giaTri": "Âm thanh nhúng qua các card HDMI, DP, SDI, HDBaseT có ghi hỗ trợ; card H_2xAudio input+2xAudio output: 4 vào, 4 ra phoenix (đơn kênh) hoặc 2 vào, 2 ra (stereo), 48 kHz"
+ },
+ {
+  "thuTu": 20,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_20xRJ45",
+  "ten": "H_20xRJ45",
+  "giaTriCu": "20 cổng RJ45 Gigabit; 13.000.000 điểm ảnh mỗi thẻ (rộng, cao tối đa 10.752); 2 thẻ: 26 triệu điểm ảnh",
+  "giaTri": "20 cổng RJ45 Gigabit; 13.000.000 điểm ảnh mỗi card (rộng, cao tối đa 10.752); 2 card: 26 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 21,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_16xRJ45+2xfiber",
+  "ten": "H_16xRJ45+2xfiber",
+  "giaTriCu": "16 cổng RJ45 Gigabit, 2 cổng quang sao chép cổng 1-8 và 9-16; 10.400.000 điểm ảnh mỗi thẻ (rộng, cao tối đa 10.240); 2 thẻ: 20,8 triệu điểm ảnh",
+  "giaTri": "16 cổng RJ45 Gigabit, 2 cổng quang sao chép cổng 1-8 và 9-16; 10.400.000 điểm ảnh mỗi card (rộng, cao tối đa 10.240); 2 card: 20,8 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 22,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_4xfiber",
+  "ten": "H_4xfiber",
+  "giaTriCu": "4 cổng quang 10G, chế độ độc lập, sao chép, dự phòng; 1 cổng quang bằng 8 cổng mạng; 20.800.000 điểm ảnh mỗi thẻ (rộng, cao tối đa 16.384); 2 thẻ: 41,6 triệu điểm ảnh",
+  "giaTri": "4 cổng quang 10G, chế độ độc lập, sao chép, dự phòng; 1 cổng quang bằng 8 cổng mạng; 20.800.000 điểm ảnh mỗi card (rộng, cao tối đa 16.384); 2 card: 41,6 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 23,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "H_4xfiber (enhanced)",
+  "ten": "H_4xfiber (enhanced)",
+  "giaTriCu": "8 cổng quang 10G (OPT 1-4 chính, OPT 5-8 dự phòng hoặc sao chép), chế độ sao chép, dự phòng; 1 cổng quang bằng 10 cổng mạng; 26.000.000 điểm ảnh mỗi thẻ (rộng, cao tối đa 16.384); 2 thẻ: 52 triệu điểm ảnh",
+  "giaTri": "8 cổng quang 10G (OPT 1-4 chính, OPT 5-8 dự phòng hoặc sao chép), chế độ sao chép, dự phòng; 1 cổng quang bằng 10 cổng mạng; 26.000.000 điểm ảnh mỗi card (rộng, cao tối đa 16.384); 2 card: 52 triệu điểm ảnh"
+ },
+ {
+  "thuTu": 24,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Tải mỗi cổng RJ45",
+  "ten": "Tải mỗi cổng RJ45",
+  "giaTriCu": "650.000 điểm ảnh ở 8-bit; 325.000 ở 10-bit; 480.000 ở 10-bit với thẻ H_16xRJ45+2xfiber bản V1.9.9.0 trở lên bật dynamic sub-pixels và card nhận chỉ định",
+  "giaTri": "650.000 điểm ảnh ở 8-bit; 325.000 ở 10-bit; 480.000 ở 10-bit với card H_16xRJ45+2xfiber bản V1.9.9.0 trở lên bật dynamic sub-pixels và card nhận chỉ định"
+ },
+ {
+  "thuTu": 25,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Tải mỗi cổng quang (H_4xfiber enhanced)",
+  "ten": "Tải mỗi cổng quang (H_4xfiber enhanced)",
+  "giaTriCu": "6.500.000 điểm ảnh ở 8-bit; 10-bit: 3.250.000 (card nhận thường), 4.800.000 (card nhận chỉ định)",
+  "giaTri": "6.500.000 điểm ảnh ở 8-bit; 10-bit: 3.250.000 (card nhận thường), 4.800.000 (card nhận chỉ định)"
+ },
+ {
+  "thuTu": 26,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Cáp quang",
+  "ten": "Cáp quang",
+  "giaTriCu": "Module 10G SFP+ LR đơn mode tới 10 km, 10G SFP+ SR đa mode tới 300 m (thẻ H_4xfiber và H_4xfiber enhanced)",
+  "giaTri": "Module 10G SFP+ LR đơn mode tới 10 km, 10G SFP+ SR đa mode tới 300 m (card H_4xfiber và H_4xfiber enhanced)"
+ },
+ {
+  "thuTu": 27,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Tần số ra",
+  "ten": "Tần số ra",
+  "giaTriCu": "Thẻ phát xuất được 144 Hz",
+  "giaTri": "Card phát xuất được 144 Hz"
+ },
+ {
+  "thuTu": 28,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Dùng chung thẻ trên một màn",
+  "ten": "Dùng chung card trên một màn",
+  "giaTriCu": "Thẻ phát quang không dùng chung với H_20xRJ45 hoặc H_16xRJ45+2xfiber; H_4xfiber (enhanced) không dùng chung với H_4xfiber",
+  "giaTri": "Card phát quang không dùng chung với H_20xRJ45 hoặc H_16xRJ45+2xfiber; H_4xfiber (enhanced) không dùng chung với H_4xfiber"
+ },
+ {
+  "thuTu": 29,
+  "nhomCu": "Đầu ra: thẻ phát LED 4K",
+  "nhom": "Output: card phát LED 4K",
+  "tenCu": "Phần mềm cấu hình màn",
+  "ten": "Phần mềm cấu hình màn",
+  "giaTriCu": "NovaLCT (thẻ H_4xfiber cần V5.4.8 trở lên, H_4xfiber enhanced cần V5.8.0 trở lên)",
+  "giaTri": "NovaLCT (card H_4xfiber cần V5.4.8 trở lên, H_4xfiber enhanced cần V5.8.0 trở lên)"
+ },
+ {
+  "thuTu": 30,
+  "nhomCu": "Đầu ra: thẻ ra video",
+  "nhom": "Output: card ra video",
+  "tenCu": "Số cổng ra tối đa",
+  "ten": "Số cổng Output video tối đa",
+  "giaTriCu": "8",
+  "giaTri": "8"
+ },
+ {
+  "thuTu": 31,
+  "nhomCu": "Đầu ra: thẻ ra video",
+  "nhom": "Output: card ra video",
+  "tenCu": "Thẻ ra video",
+  "ten": "Card ra video",
+  "giaTriCu": "H_1xHDMI2.0 (2 cổng HDMI 2.0, cổng 2 sao chép cổng 1, tối đa 4096×2160@60Hz hoặc 8192×1080@60Hz); H_4xHDMI và H_4xDVI (4 cổng 2048×1152@60Hz hoặc 2 cổng dual link 4096×2160@30Hz / 3840×1080@60Hz); H_1x12G SDI (4096×2160@60Hz); H_4x3G SDI (1920×1080@60Hz); H_4xHDBaseT (tới 100 m, cáp Cat5e/Cat6)",
+  "giaTri": "H_1xHDMI2.0 (2 cổng HDMI 2.0, cổng 2 sao chép cổng 1, tối đa 4096×2160@60Hz hoặc 8192×1080@60Hz); H_4xHDMI và H_4xDVI (4 cổng 2048×1152@60Hz hoặc 2 cổng dual link 4096×2160@30Hz / 3840×1080@60Hz); H_1x12G SDI (4096×2160@60Hz); H_4x3G SDI (1920×1080@60Hz); H_4xHDBaseT (tới 100 m, cáp Cat5e/Cat6)"
+ },
+ {
+  "thuTu": 32,
+  "nhomCu": "Lớp hiển thị",
+  "nhom": "Layer",
+  "tenCu": "Tổng số lớp tối đa",
+  "ten": "Số layer tối đa",
+  "giaTriCu": "32",
+  "giaTri": "32"
+ },
+ {
+  "thuTu": 33,
+  "nhomCu": "Lớp hiển thị",
+  "nhom": "Layer",
+  "tenCu": "Số lớp trên một thẻ",
+  "ten": "Số layer trên một card",
+  "giaTriCu": "16 lớp 2K (SL), 8 lớp DL, 4 lớp 4K hoặc 2 lớp 8K",
+  "giaTri": "16 layer 2K (SL), 8 layer DL, 4 layer 4K hoặc 2 layer 8K"
+ },
+ {
+  "thuTu": 34,
+  "nhomCu": "Lớp hiển thị",
+  "nhom": "Layer",
+  "tenCu": "Xuất xuyên cổng",
+  "ten": "Xuất xuyên cổng",
+  "giaTriCu": "Mọi lớp xuất xuyên cổng ra, số lớp không giảm",
+  "giaTri": "Mọi layer xuất xuyên cổng Output, số layer không giảm"
+ },
+ {
+  "thuTu": 35,
+  "nhomCu": "Lớp hiển thị",
+  "nhom": "Layer",
+  "tenCu": "Dung lượng lớp",
+  "ten": "Dung lượng layer",
+  "giaTriCu": "Tính theo dung lượng cổng vào (SL, DL, 4K, 8K), đổi trên trang web",
+  "giaTri": "Tính theo dung lượng cổng Input (SL, DL, 4K, 8K), đổi trên trang web"
+ },
+ {
+  "thuTu": 36,
+  "nhomCu": "Lớp hiển thị",
+  "nhom": "Layer",
+  "tenCu": "Lớp nền BKG",
+  "ten": "Layer nền BKG",
+  "giaTriCu": "Không chiếm lớp; rộng tối đa 15K, cao tối đa 8K, rộng × cao không quá 64KK",
+  "giaTri": "Không chiếm layer; rộng tối đa 15K, cao tối đa 8K, rộng × cao không quá 64KK"
+ },
+ {
+  "thuTu": 38,
+  "nhomCu": "Preset, độ trễ, tính năng chính",
+  "nhom": "Preset, độ trễ, tính năng chính",
+  "tenCu": "Giới hạn Fade",
+  "ten": "Giới hạn Fade",
+  "giaTriCu": "Preset vượt 16 lớp SL, 8 lớp DL, 4 lớp 4K hoặc 2 lớp 8K thì chuyển Cut; màn chạy bằng thẻ H_4xfiber, H_4x3G SDI, H_1x12G SDI hoặc H_4xHDBaseT ra không có Fade",
+  "giaTri": "Preset vượt 16 layer SL, 8 layer DL, 4 layer 4K hoặc 2 layer 8K thì chuyển Cut; màn chạy bằng card H_4xfiber, H_4x3G SDI, H_1x12G SDI hoặc H_4xHDBaseT ra không có Fade"
+ },
+ {
+  "thuTu": 39,
+  "nhomCu": "Preset, độ trễ, tính năng chính",
+  "nhom": "Preset, độ trễ, tính năng chính",
+  "tenCu": "Độ trễ",
+  "ten": "Độ trễ",
+  "giaTriCu": "Từ nguồn vào tới card nhận thấp nhất 1 khung hình",
+  "giaTri": "Từ nguồn tín hiệu Input tới card nhận thấp nhất 1 khung hình"
+ },
+ {
+  "thuTu": 42,
+  "nhomCu": "Preset, độ trễ, tính năng chính",
+  "nhom": "Preset, độ trễ, tính năng chính",
+  "tenCu": "Nguồn vào",
+  "ten": "Nguồn tín hiệu Input",
+  "giaTriCu": "Quản lý EDID, đổi tên nguồn, cắt nguồn thành nguồn mới, logo kênh, nhóm nguồn",
+  "giaTri": "Quản lý EDID, đổi tên nguồn, cắt nguồn thành nguồn mới, logo kênh, nhóm nguồn"
+ },
+ {
+  "thuTu": 44,
+  "nhomCu": "Dự phòng và giám sát",
+  "nhom": "Dự phòng và giám sát",
+  "tenCu": "Dự phòng",
+  "ten": "Dự phòng",
+  "giaTriCu": "Giữa các thiết bị; giữa các nguồn vào (trừ nguồn NDI và camera IP); giữa các thẻ phát LED 4K; giữa các cổng mạng trên thẻ RJ45",
+  "giaTri": "Giữa các thiết bị; giữa các nguồn tín hiệu Input (trừ nguồn NDI và camera IP); giữa các card phát LED 4K; giữa các cổng mạng trên card RJ45"
+ },
+ {
+  "thuTu": 45,
+  "nhomCu": "Dự phòng và giám sát",
+  "nhom": "Dự phòng và giám sát",
+  "tenCu": "Giám sát",
+  "ten": "Giám sát",
+  "giaTriCu": "Tự kiểm tra lỗi; theo dõi tốc độ quạt, nhiệt độ, điện áp, cảnh báo lỗi; giám sát trạng thái mọi thẻ vào ra",
+  "giaTri": "Tự kiểm tra lỗi; theo dõi tốc độ quạt, nhiệt độ, điện áp, cảnh báo lỗi; giám sát trạng thái mọi card Input, Output"
+ }
+]

@@ -1316,3 +1316,75 @@ a.vid::before {
     gap: 2px;
   }
 }
+
+/* 02/12 (Mạnh): đặc điểm thứ 4 trở đi — máy tính hiện liền như cũ (ẩn nút), điện thoại gập sau "Xem thêm tính năng". */
+.ddThem {
+  margin-top: 24px;
+}
+.ddThem > summary {
+  display: none;
+}
+@media (max-width: 860px) {
+  .ddThem {
+    margin-top: 16px;
+  }
+  .ddThem > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .ddThem > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ddThem > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+  .ddThem[open] > summary::after {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+  .ddThem[open] > summary {
+    order: 2;
+  }
+  .ddThem:not([open]) .chuThu,
+  .ddThem[open] .chuMo {
+    display: none;
+  }
+  .ddThem[open] .chuThu {
+    display: inline;
+  }
+  .ddThem[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .ddThem[open] > .dd {
+    margin-bottom: 4px;
+  }
+}
+.ddThem > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Ghi chú "tùy card" dưới thông số chính; dòng giải thích dưới tiêu đề Dùng kèm / Lựa chọn khác. */
+.tuyCard {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.ghiKhoi {
+  margin: -12px 0 20px;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+}

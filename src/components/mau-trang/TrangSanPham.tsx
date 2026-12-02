@@ -202,7 +202,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const BO_THEO_NHOM: [RegExp, RegExp[]][] = [
     [/chuyển đổi quang|fiber converter|\bcvt/, [/khoảng cách truyền|transmission distance/i, /chế độ quang|đơn mode|đa mode|single.?mode|multi.?mode|loại (sợi|cáp) quang/i, /cổng (ethernet|mạng)/i, /cổng quang/i, /bước sóng/i]],
     [/card nhận|receiving/, [/sức tải|khả năng tải|tải tối đa|độ phân giải tối đa/i, /hub75|cổng hub/i, /nhóm dữ liệu|rgb song song/i, /gam màu|độ sâu màu|color depth/i, /điện áp/i]],
-    [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, [/tải tối đa|khả năng tải|dung lượng tải|sức tải|load capacity/i, /số cổng (ethernet )?ra|cổng (đầu )?ra|cổng mạng/i, /số cổng vào|cổng (đầu )?vào|^đầu vào|số đầu vào/i, /tổng số lớp|số lớp|lớp hiển thị|lớp hình|layer/i, /chiều rộng|chiều cao|độ phân giải (ra|đầu ra)/i, /thẻ (vào|ra) tối đa/i, /preset/i]],
+    [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, [/tải tối đa|khả năng tải|dung lượng tải|sức tải|load capacity/i, /số cổng (ethernet )?ra|cổng (đầu )?ra|cổng mạng|cổng output/i, /số cổng vào|cổng (đầu )?vào|^đầu vào|số đầu vào|cổng input/i, /tổng số lớp|số lớp|lớp hiển thị|lớp hình|layer/i, /chiều rộng|chiều cao|độ phân giải (ra|đầu ra|output)/i, /thẻ (vào|ra) tối đa|card (input|output) tối đa/i, /preset/i]],
     [/nguồn led|bộ nguồn|power supply|g-energy/, [/điện áp ra|output voltage/i, /công suất/i, /điện áp vào|input voltage/i, /tản nhiệt|làm mát|cooling/i, /dòng ra|output current/i]],
     [/cabin|tủ led/, [/pitch|khoảng cách điểm|bước điểm/i, /công nghệ|loại led|đóng gói|chip led/i, /kích thước (tủ|cabin|tấm)/i, /^độ sáng|brightness|nits/i, /tần số quét|refresh/i]],
     [/module/, [/pitch|khoảng cách điểm|bước điểm/i, /kích thước module/i, /độ phân giải module/i, ngoaiTroi ? /ip\d|chống nước|cấp bảo vệ/i : /^độ sáng|brightness|nits/i, ngoaiTroi ? /^độ sáng|brightness|nits/i : /ip\d|chống nước|cấp bảo vệ/i]],
@@ -281,6 +281,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   // Rà trình bày 01/12 (Mạnh): bảng ngắn (≤ 6 dòng) hiện ĐỦ ngay cạnh phần giới thiệu, thay 4 ô thông số chính — không lặp lại
   // thành bảng riêng phía dưới. Dữ liệu, đơn vị, điều kiện giữ nguyên (giaTriHienThi, không cắt ngoặc).
   const tsNgan = bangHien.length >= 1 && bangHien.length <= 6;
+  const coCard = bangHien.some((h) => /^kiến trúc$/i.test(h.ten.trim()) && /cắm rút|modular/i.test(h.giaTri));
   // Gom theo nhóm thông số (thongSoTheoNhom chỉ nhận hàng đã đối chiếu; bảng SKV cũng cần gom nên gom tại đây).
   // Mẫu 26/11: mỗi nhóm một hàng — gom mọi dòng cùng tên nhóm (dữ liệu cũ hay xen kẽ nhóm), giữ thứ tự xuất hiện đầu.
   // Tên nhóm trùng tiêu đề phần ("Thông số kỹ thuật") coi như không có nhóm; chỉ một nhóm thì hiện bảng liền, không tên.
@@ -349,6 +350,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const dkTheoId = new Map((dungKemR?.docs ?? []).map((x) => [String(x.id), x]));
   const dkCo = idDungKem.map((i) => dkTheoId.get(String(i))).filter((x): x is NonNullable<typeof x> => Boolean(x)).filter(coAnhThe);
   const dungKem = dkCo.slice(0, 6);
+  // Vai trò của từng thiết bị dùng kèm = nhóm chính của nó (Card nhận, Cabin LED…) — không suy tương thích từ hãng.
+  const vaiTroDk = new Map<string, string>();
+  if (dungKem.length) {
+    const r = await payload.find({ collection: "san-pham", where: { id: { in: dungKem.map((x) => x.id) } }, limit: dungKem.length, depth: 1, overrideAccess: false, select: { nhomChinh: true } });
+    for (const d of r.docs as unknown as { id: number | string; nhomChinh?: { ten?: string } | number | null }[]) {
+      const ten = d.nhomChinh && typeof d.nhomChinh === "object" ? d.nhomChinh.ten : null;
+      if (ten) vaiTroDk.set(String(d.id), ten);
+    }
+  }
   const soDkMay = Math.min(4, dkCo.length);
   // Liên quan theo nhóm (không chọn tay): trước đây lấy 4 rồi lọc ảnh — máy tính giữ đúng các thẻ đó, thẻ thêm xếp sau.
   const lqChonTay = idLienQuan.length > 0 && (lienQuanR?.docs.length ?? 0) >= 2;
@@ -433,7 +443,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
       </table>
     </div>
   );
-  const theSp = (x: TheSp, chiHep = false) => {
+  const theSp = (x: TheSp, chiHep = false, vaiTro?: string) => {
     const a = anhDau(x.anh);
     const h = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
     return (
@@ -442,7 +452,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
           <span className={sp2.theAnh}>{a ? <AnhWp src={a.url!} alt="" sizes="(min-width: 1024px) 280px, 45vw" /> : null}</span>
           <div>
             <h3>{x.ten}</h3>
-            {h && h.slug !== "chua-ro-hang" && h.ten ? <span className={sp2.phu}>{h.ten}</span> : null}
+            {h && h.slug !== "chua-ro-hang" && h.ten ? <span className={sp2.phu}>{vaiTro ? `${h.ten} · ${vaiTro}` : h.ten}</span> : vaiTro ? <span className={sp2.phu}>{vaiTro}</span> : null}
           </div>
         </a>
       </li>
@@ -580,6 +590,10 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </tbody>
               </table>
             ) : null}
+            {/* 02/12: máy dạng cắm card — mức tối đa phụ thuộc card lắp (dòng "Kiến trúc" của tài liệu ghi cắm rút / modular). */}
+            {coCard && !tsNgan && (thongSoChinh.length >= 2 || bangChinh.length >= 2) ? (
+              <p className={sp2.tuyCard}>Mức tối đa khi lắp đủ card tương ứng; card chọn theo cấu hình từng công trình.</p>
+            ) : null}
             {thongSoNoiBat.length >= 2 && tlTsnb ? (
               <p className={`${sp2.nguonDau} ${sp2.nguonChinh}`}>
                 {`Thông số chính theo tài liệu ${tlTsnb.ten}${tlTsnb.tenBan && /^v?\d/i.test(tlTsnb.tenBan) ? `, ${tlTsnb.tenBan}` : ""}`}
@@ -668,14 +682,35 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         {diemNoiBat.length ? (
           <section className={sp2.phan} aria-labelledby="dac-diem">
             <h2 id="dac-diem">Đặc điểm nổi bật</h2>
+            {/* 02/12 (Mạnh): điện thoại hiện sẵn 3 đặc điểm đầu (thứ tự trong CMS = mức quan trọng), còn lại mở bằng "Xem thêm tính
+                năng"; máy tính luôn mở đủ (GAP_JS chỉ gập trên màn hẹp, lớp .ddThem ẩn nút trên màn rộng). */}
             <ul className={sp2.dd}>
-              {diemNoiBat.map((d, i) => (
+              {diemNoiBat.slice(0, 3).map((d, i) => (
                 <li key={d.id ?? i}>
                   <h3>{d.tieuDe}</h3>
                   {d.moTa?.trim() ? <p>{d.moTa}</p> : null}
                 </li>
               ))}
             </ul>
+            {diemNoiBat.length > 3 ? (
+              <>
+                <details open className={sp2.ddThem} suppressHydrationWarning>
+                  <summary>
+                    <span className={sp2.chuMo}>Xem thêm tính năng ({diemNoiBat.length - 3})</span>
+                    <span className={sp2.chuThu}>Thu gọn</span>
+                  </summary>
+                  <ul className={sp2.dd}>
+                    {diemNoiBat.slice(3).map((d, i) => (
+                      <li key={d.id ?? i + 3}>
+                        <h3>{d.tieuDe}</h3>
+                        {d.moTa?.trim() ? <p>{d.moTa}</p> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+                <script dangerouslySetInnerHTML={{ __html: GAP_JS }} />
+              </>
+            ) : null}
           </section>
         ) : null}
 
@@ -869,13 +904,15 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
         {dungKem.length ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="dung-kem">
             <h2 id="dung-kem">Dùng kèm với</h2>
-            <ul className={sp2.kem}>{dungKem.map((x, i) => theSp(x, i >= soDkMay))}</ul>
+            <p className={sp2.ghiKhoi}>Thiết bị dùng cùng trong một cấu hình màn LED; chọn loại và số lượng theo màn của từng công trình.</p>
+            <ul className={sp2.kem}>{dungKem.map((x, i) => theSp(x, i >= soDkMay, vaiTroDk.get(String(x.id))))}</ul>
           </section>
         ) : null}
 
         {lienQuan.length ? (
           <section data-hien="" className={sp2.phan} aria-labelledby="lien-quan">
-            <h2 id="lien-quan">Sản phẩm liên quan</h2>
+            <h2 id="lien-quan">Lựa chọn khác cùng loại</h2>
+            <p className={sp2.ghiKhoi}>Không bắt buộc mua cùng; so sánh theo nhu cầu và cấu hình trước khi chọn.</p>
             <ul className={sp2.kem}>{lienQuan.map((x, i) => theSp(x, i >= soLqMay))}</ul>
           </section>
         ) : null}
