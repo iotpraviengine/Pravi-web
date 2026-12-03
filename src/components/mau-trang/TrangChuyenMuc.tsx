@@ -36,7 +36,7 @@ function TheTin({ bai, boMuc }: { bai: TheBai; boMuc?: number | string }) {
   const coTrich = tomTat.length >= 60 && !tomTat.toLowerCase().startsWith(tieuDe.toLowerCase().slice(0, 30));
   return (
     <a className={t.the} href={duongDanChuan(bai.slug)}>
-      <span className={t.anh}>{anh?.url ? <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
+      <span className={t.anh}>{anh?.url ? <AnhWp src={anh.url} alt="" khung={16 / 10} sizes="(min-width: 1024px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
       <span className={t.than}>
         {cm ? <span className={t.muc}>{nhanChuyenMuc(cm.ten, cm.slug)}</span> : null}
         <h2 className={t.ten}>{tieuDe}</h2>

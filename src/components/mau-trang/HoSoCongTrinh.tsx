@@ -111,6 +111,13 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
   const idsSp = [...new Set([...idsCua(ct.sanPhamDaDung), ...idsCua(bai.sanPhamLienQuan)].map(String))];
   const sp = idsSp.length ? (await laySanPhamCongKhai({ id: { in: idsSp } }, 12)).docs : [];
   const spTheoThuTu = idsSp.map((i) => sp.find((x) => String(x.id) === i)).filter((x): x is (typeof sp)[number] => Boolean(x));
+  // Họp 03/12 (Mạnh chốt): chỉ ghi "đã dùng" khi đã xác nhận. `sanPhamDaDung` chỉ còn khi công trình đã xác minh (hook beforeRead
+  // xóa với khách); sản phẩm gắn với bài là thiết bị tham khảo, không khẳng định đã lắp ở công trình này.
+  const idsDaDung = new Set(idsCua(ct.sanPhamDaDung).map(String));
+  const nhomSp = [
+    { ten: "Thiết bị đã dùng", ds: spTheoThuTu.filter((x) => idsDaDung.has(String(x.id))) },
+    { ten: "Thiết bị tham khảo", ds: spTheoThuTu.filter((x) => !idsDaDung.has(String(x.id))) },
+  ].filter((n) => n.ds.length);
 
   // Fable 02/12: "Địa điểm" và "Vị trí lắp" gần như trùng → có vị trí lắp (cụ thể hơn) thì hiện nó dưới nhãn "Địa điểm".
   const viTriLap = (ct.thongTinNhanh ?? []).find((t) => t.nhan === "Vị trí lắp")?.giaTri;
@@ -264,11 +271,11 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
                 ))}
               </dl>
             ) : null}
-            {spTheoThuTu.length ? (
-              <>
-                <h3 className={s.tieuDePhu}>Sản phẩm sử dụng</h3>
+            {nhomSp.map((n) => (
+              <div key={n.ten}>
+                <h3 className={s.tieuDePhu}>{n.ten}</h3>
                 <ul className={s.dsSp}>
-                  {spTheoThuTu.map((x) => {
+                  {n.ds.map((x) => {
                     const a = anhDau(x.anh);
                     const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
                     return (
@@ -285,8 +292,8 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
                     );
                   })}
                 </ul>
-              </>
-            ) : null}
+              </div>
+            ))}
             {bang.length ? (
               <details className={s.moRong}>
                 <summary>{ct.moRong?.tieuDe?.trim() || "Bảng tham khảo"}</summary>

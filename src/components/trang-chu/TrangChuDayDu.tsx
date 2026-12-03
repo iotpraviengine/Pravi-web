@@ -331,7 +331,7 @@ export async function TrangChuDayDu() {
                 return (
                   <li key={b.id}>
                     <a href={duongDanChuan(b.slug)}>
-                      <span className={s.oAnh}>{anh ? <AnhWp src={anh} alt="" sizes="(min-width: 1024px) 420px, 136px" /> : null}</span>
+                      <span className={s.oAnh}>{anh ? <AnhWp src={anh} alt="" khung={16 / 10} sizes="(min-width: 1024px) 420px, 136px" /> : null}</span>
                       <b>{b.tieuDe}</b>
                       {b.ngayDang ? <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time> : null}
                     </a>

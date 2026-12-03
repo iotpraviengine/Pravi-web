@@ -64,7 +64,7 @@ function TheBaiGp({ bai }: { bai: TheBai }) {
   return (
     <li>
       <a className={g.bai} href={duongDanChuan(bai.slug)}>
-        <span className={g.baiAnh}>{anh?.url ? <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 420px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
+        <span className={g.baiAnh}>{anh?.url ? <AnhWp src={anh.url} alt="" khung={16 / 10} sizes="(min-width: 1024px) 420px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
         <span className={g.baiTen}>{tieuDe}</span>
         {trich ? <span className={g.baiTrich}>{trich}</span> : null}
         {bai.ngayDang ? (

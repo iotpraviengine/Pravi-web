@@ -59,16 +59,19 @@ export function TheSanPham({ sp, anhChon, som, phu }: { sp: TheSp; anhChon?: { u
         ) : null}
       </span>
       <span className={s.theThan}>
-        {/* Trang hãng (rà 30/11): mỗi từ của tên là một khối không ngắt — mã model (CVT10-S, ET16S-G) không bị tách ở dấu gạch. */}
+        {/* Mã model (CVT10-S, ET16S-G) không bị tách ở dấu gạch hay giữa chừng: mỗi từ là một khối không ngắt (rà 30/11 trang
+            hãng; 03/12 áp cho mọi trang). Từ dài hơn 14 ký tự vẫn được ngắt để không tràn thẻ hẹp 2 cột trên điện thoại. */}
         <h3>
-          {phu !== undefined
-            ? sp.ten.split(/\s+/).map((tu, i) => (
-                <span key={i} className={s.tuLien}>
-                  {i ? " " : ""}
-                  {tu}
-                </span>
-              ))
-            : sp.ten}
+          {sp.ten.split(/\s+/).map((tu, i) =>
+            tu.length <= 14 ? (
+              <span key={i} className={s.tuLien}>
+                {i ? " " : ""}
+                {tu}
+              </span>
+            ) : (
+              <span key={i}>{(i ? " " : "") + tu}</span>
+            ),
+          )}
         </h3>
         {phu !== undefined ? (phu ? <p className={s.theHang}>{phu}</p> : null) : hang && hang.slug !== "chua-ro-hang" ? <p className={s.theHang}>{hang.ten}</p> : null}
       </span>
@@ -117,7 +120,7 @@ export function TheBaiViet({ bai, cap = "h2" }: { bai: TheBai; cap?: "h2" | "h3"
   return (
     <a className={s.theBai} href={duongDanChuan(bai.slug)}>
       <span className={s.theBaiAnh}>
-        {anh?.url ? <AnhWp src={anh.url} alt="" sizes="(min-width: 1024px) 400px, 100vw" /> : null}
+        {anh?.url ? <AnhWp src={anh.url} alt="" khung={16 / 9} sizes="(min-width: 1024px) 400px, 100vw" /> : null}
         {/* Fable X-07: bài nhập từ WordPress đều mang loại mặc định "tin-tuc" → chỉ hiện nhãn khi biên tập đã chọn loại khác. */}
         {bai.loaiBai && bai.loaiBai !== "tin-tuc" && NHAN_LOAI_BAI[bai.loaiBai] ? <span className={s.theBaiNhan}>{NHAN_LOAI_BAI[bai.loaiBai]}</span> : null}
       </span>
