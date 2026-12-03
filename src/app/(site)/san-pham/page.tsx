@@ -5,6 +5,7 @@ import { BoLocCot } from "@/components/BoLocCot";
 import { JsonLd } from "@/components/JsonLd";
 import { laySanPhamCongKhai, layPayload, TheSanPham } from "@/components/mau-trang/chung";
 import { DaiLogoChay } from "@/components/mau-trang/DaiLogoChay";
+import { GoiYGiaiPhap } from "@/components/mau-trang/GoiYGiaiPhap";
 import s from "@/components/mau-trang/mau-trang.module.css";
 import { chuoiNhieu, coLocNhieu, docThamSoNhieu, tinhNhieu } from "@/lib/boLocNhieu";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
@@ -30,7 +31,7 @@ async function docTrang(sp: Record<string, string | string[] | undefined>) {
   const payload = await layPayload();
   const cay = await docCayNhom(payload);
   const { ds, nc } = await docDuLieuLoc(cay, null);
-  return { t: docThamSoNhieu(sp, nc), ds, nc };
+  return { t: docThamSoNhieu(sp, nc), ds, nc, cay };
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -46,23 +47,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   };
 }
 
-/** Giải pháp gợi ý cạnh tiêu đề kết quả (người dùng 03/12): trang nhóm đang xuất bản, có công trình đã làm và cấu hình gợi ý. */
-const GIAI_PHAP = [
-  { href: "/man-hinh-led-trong-nha/", ten: "LED trong nhà", anh: "/images/solutions/hoi-truong-2.webp" },
-  { href: "/man-hinh-led-ngoai-troi/", ten: "LED ngoài trời", anh: "/images/solutions/quang-cao-ngoai-troi-2.webp" },
-  { href: "/man-hinh-led-hoi-truong/", ten: "Hội trường", anh: "/images/solutions/hoi-truong.webp" },
-  { href: "/man-hinh-led-san-khau/", ten: "Sân khấu", anh: "/images/solutions/san-khau-su-kien-2.webp" },
-  { href: "/man-hinh-led-su-kien/", ten: "Sự kiện", anh: "/images/solutions/san-khau-su-kien.webp" },
-  { href: "/man-hinh-led-phong-hop/", ten: "Phòng họp", anh: "/images/solutions/phong-hop.webp" },
-  { href: "/man-hinh-led-quang-cao/", ten: "Quảng cáo", anh: "/images/solutions/quang-cao-ngoai-troi-3.webp" },
-  { href: "/man-hinh-led-karaoke-bar/", ten: "Karaoke, bar", anh: "/images/solutions/bar-karaoke-3.webp" },
-  { href: "/giai-phap/", ten: "Tất cả giải pháp", anh: "/images/solutions/san-khau-su-kien-3.webp" },
-];
-
 export const instant = false;
 
 export default async function SanPhamPage({ searchParams }: Props) {
-  const { t, ds, nc } = await docTrang(await searchParams);
+  const { t, ds, nc, cay } = await docTrang(await searchParams);
   const r = tinhNhieu(ds, t, nc);
   const soTrang = tongSoTrang(r.kq.length);
   const trang = Math.min(t.trang, soTrang);
@@ -104,7 +92,8 @@ export default async function SanPhamPage({ searchParams }: Props) {
       </div>
       <DaiLogoChay />
 
-      <BoLocCot t={t} nhom={r.nhom} hang={r.hang} moiTruong={r.moiTruong} buoc={r.buoc} chip={r.chip} soKq={r.kq.length} tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"} giaiPhap={GIAI_PHAP}>
+      <BoLocCot t={t} nhom={r.nhom} hang={r.hang} moiTruong={r.moiTruong} buoc={r.buoc} chip={r.chip} soKq={r.kq.length} tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}>
+        {trang === 1 ? <GoiYGiaiPhap cay={cay} nhom={t.nhom} /> : null}
         <div className={k.luoiSp}>
           {theSapXep.map((x, i) => (
             <TheSanPham key={x.id} sp={x} som={i < 4} />

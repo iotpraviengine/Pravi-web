@@ -50,6 +50,13 @@ test.describe("đường đi của biên tập viên", () => {
     idHub = (await qt("GET", "/nhom-san-pham?where[slug][equals]=bo-xu-ly-hinh-anh&depth=0")).json.docs[0].id;
   });
 
+  // Lượt chạy dừng giữa chừng từng để lại sản phẩm thử còn xuất bản ở đầu /san-pham/ (rà 03/12): luôn đưa vào thùng rác khi kết thúc.
+  test.afterAll(async () => {
+    if (!qt || !idSp) return;
+    const doc = (await qt("GET", `/san-pham/${idSp}?depth=0&trash=true`)).json;
+    if (doc?.id && !doc.deletedAt) await qt("PATCH", `/san-pham/${idSp}`, { cachGo: "gop", dichKhiGo: "/bo-xu-ly-hinh-anh/", deletedAt: new Date().toISOString() });
+  });
+
   test("1 + 8: thêm sản phẩm (nháp → xuất bản), duyệt văn có số liệu, nhóm chính lên breadcrumb và hub", async () => {
     // Bản nháp: chưa ai thấy.
     const tao = await bt("POST", "/san-pham", {

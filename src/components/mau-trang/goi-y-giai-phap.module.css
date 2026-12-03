@@ -1,0 +1,104 @@
+/* Gợi ý giải pháp trên /san-pham/: khối tư vấn nhỏ phía trên lưới, ô trắng viền xám, cam SKV chỉ khi hover/focus và ở liên kết. */
+.khoi {
+  margin: 0 0 clamp(24px, 3vw, 32px);
+}
+.dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 14px;
+}
+.cauHoi {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.moTa {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+.tatCa {
+  color: var(--link);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  padding: 10px 0;
+  white-space: nowrap;
+}
+.tatCa:hover {
+  text-decoration-thickness: 2px;
+}
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.anh {
+  display: block;
+  height: 92px;
+  background: var(--bg-alt);
+}
+.anh img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ten {
+  padding: 10px 12px 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.o:hover {
+  border-color: var(--accent);
+}
+.o:hover .ten {
+  color: var(--accent);
+}
+.o:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .luoi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dau {
+    margin-bottom: 10px;
+  }
+  .tatCa {
+    padding: 6px 0;
+  }
+  .anh {
+    height: 64px;
+  }
+  .ten {
+    padding: 8px 10px 10px;
+  }
+}

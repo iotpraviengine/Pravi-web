@@ -151,62 +151,6 @@
   color: var(--text-2);
   font-variant-numeric: tabular-nums;
 }
-/* Dải giải pháp gợi ý: hàng riêng ngay dưới tiêu đề, chip vàng có ảnh nhỏ; máy tính xuống dòng, điện thoại cuộn ngang. */
-.giaiPhap {
-  order: 8;
-  flex: 1 1 100%;
-  min-width: 0;
-}
-.giaiPhap ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 2px;
-  list-style: none;
-}
-.giaiPhap li {
-  flex: none;
-}
-@media (max-width: 900px) {
-  .giaiPhap ul {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-  }
-}
-.gp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 2px 14px 2px 2px;
-  border-radius: 999px;
-  background: #ffd84d;
-  color: #1a1400;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-  scroll-snap-align: start;
-  transition: background-color var(--dur-fast) var(--ease);
-}
-.gp img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  outline: 1px solid rgba(0, 0, 0, 0.1);
-  outline-offset: -1px;
-}
-.gp:hover {
-  background: #ffc61a;
-}
-.gp:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
-}
 .sapXep {
   display: flex;
   align-items: center;

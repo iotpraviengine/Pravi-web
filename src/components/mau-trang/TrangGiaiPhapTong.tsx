@@ -18,7 +18,7 @@ import g from "./giai-phap-tong.module.css";
  */
 
 /** Tên ngắn, phạm vi (phân biệt nhóm gần nhau, vd Sân khấu ↔ Sự kiện), ảnh — theo đường dẫn trang nhóm. */
-const KHONG_GIAN: Record<string, { ten: string; phamVi: string; anh: string; w: number; h: number; viTri?: string }> = {
+export const KHONG_GIAN: Record<string, { ten: string; phamVi: string; anh: string; w: number; h: number; viTri?: string }> = {
   "/man-hinh-led-hoi-truong/": { ten: "Hội trường", phamVi: "Hội trường, phòng lễ nhiều hàng ghế", anh: "/images/solutions/hoi-truong.webp", w: 800, h: 600 },
   "/man-hinh-led-phong-hop/": { ten: "Phòng họp", phamVi: "Phòng họp, họp trực tuyến", anh: "/images/solutions/phong-hop.webp", w: 800, h: 600 },
   "/giai-phap-man-hinh-led-truong-hoc/": { ten: "Trường học", phamVi: "Hội trường, sân trường, lớp học", anh: "/images/solutions/truong-hoc-co-quan.webp", w: 800, h: 450 },
