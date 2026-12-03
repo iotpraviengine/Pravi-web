@@ -3,11 +3,20 @@ import Link from "next/link";
 
 import { BoLocCot } from "@/components/BoLocCot";
 import { JsonLd } from "@/components/JsonLd";
-import { laySanPhamCongKhai, layPayload, TheSanPham } from "@/components/mau-trang/chung";
+import {
+  laySanPhamCongKhai,
+  layPayload,
+  TheSanPham,
+} from "@/components/mau-trang/chung";
 import { DaiLogoChay } from "@/components/mau-trang/DaiLogoChay";
 import { GoiYGiaiPhap } from "@/components/mau-trang/GoiYGiaiPhap";
 import s from "@/components/mau-trang/mau-trang.module.css";
-import { chuoiNhieu, coLocNhieu, docThamSoNhieu, tinhNhieu } from "@/lib/boLocNhieu";
+import {
+  chuoiNhieu,
+  coLocNhieu,
+  docThamSoNhieu,
+  tinhNhieu,
+} from "@/lib/boLocNhieu";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { docCayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -23,9 +32,12 @@ import k from "./san-pham.module.css";
  * URL: ?nhom=&loai=…&hang=…&moiTruong=&buoc=&sx=&trang= — form GET, chạy khi tắt JavaScript; đường dẫn lọc cũ vẫn hiểu.
  * Trang có điều kiện lọc KHÔNG cho Google lập chỉ mục (noindex, không canonical); /san-pham/ không lọc: index, canonical.
  */
-type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+type Props = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-const MO_TA = "Màn hình LED, bộ xử lý hình ảnh, linh kiện màn LED, đèn sân khấu, thiết bị hiệu ứng và vật tư SKV Lighting cung cấp — lọc theo nhóm, hãng, thông số.";
+const MO_TA =
+  "Màn hình LED, bộ xử lý hình ảnh, linh kiện màn LED, đèn sân khấu, thiết bị hiệu ứng và vật tư SKV Lighting cung cấp — lọc theo nhóm, hãng, thông số.";
 
 async function docTrang(sp: Record<string, string | string[] | undefined>) {
   const payload = await layPayload();
@@ -34,15 +46,25 @@ async function docTrang(sp: Record<string, string | string[] | undefined>) {
   return { t: docThamSoNhieu(sp, nc), ds, nc, cay };
 }
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
   const { t } = await docTrang(await searchParams);
   const loc = coLocNhieu(t);
   const phu = !loc && (t.trang > 1 || t.sx !== "mac-dinh");
   return {
-    title: loc ? "Lọc sản phẩm" : t.trang > 1 ? `Sản phẩm – trang ${t.trang}` : "Sản phẩm",
+    title: loc
+      ? "Lọc sản phẩm"
+      : t.trang > 1
+        ? `Sản phẩm – trang ${t.trang}`
+        : "Sản phẩm",
     description: MO_TA,
     // P7-07: trang lọc chỉ noindex, không kèm canonical trỏ trang khác. Trang 2+ / đổi sắp xếp: không canonical về trang 1.
-    ...(loc ? { robots: { index: false, follow: true } } : phu ? {} : { alternates: { canonical: `${siteUrl}/san-pham/` } }),
+    ...(loc
+      ? { robots: { index: false, follow: true } }
+      : phu
+        ? {}
+        : { alternates: { canonical: `${siteUrl}/san-pham/` } }),
     other: { "skv:id": "tuyen-co-dinh:san-pham" },
   };
 }
@@ -54,10 +76,16 @@ export default async function SanPhamPage({ searchParams }: Props) {
   const r = tinhNhieu(ds, t, nc);
   const soTrang = tongSoTrang(r.kq.length);
   const trang = Math.min(t.trang, soTrang);
-  const idsTrang = r.kq.slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG).map((x) => x.id);
-  const the = idsTrang.length ? (await laySanPhamCongKhai({ id: { in: idsTrang } }, MOI_TRANG, 1)).docs : [];
+  const idsTrang = r.kq
+    .slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG)
+    .map((x) => x.id);
+  const the = idsTrang.length
+    ? (await laySanPhamCongKhai({ id: { in: idsTrang } }, MOI_TRANG, 1)).docs
+    : [];
   const theoId = new Map(the.map((x) => [Number(x.id), x]));
-  const theSapXep = idsTrang.map((i) => theoId.get(i)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const theSapXep = idsTrang
+    .map((i) => theoId.get(i))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
   const nhomChon = r.nhom.find((n) => n.chon);
   const url = absolute("/san-pham/");
   const lk = (n: number) => `/san-pham/${chuoiNhieu({ ...t, trang: n })}`;
@@ -74,7 +102,12 @@ export default async function SanPhamPage({ searchParams }: Props) {
             mainEntity: {
               "@type": "ItemList",
               numberOfItems: r.kq.length,
-              itemListElement: theSapXep.map((x, i) => ({ "@type": "ListItem", position: (trang - 1) * MOI_TRANG + i + 1, name: x.ten, url: absolute(duongDanChuan(x.slug)) })),
+              itemListElement: theSapXep.map((x, i) => ({
+                "@type": "ListItem",
+                position: (trang - 1) * MOI_TRANG + i + 1,
+                name: x.ten,
+                url: absolute(duongDanChuan(x.slug)),
+              })),
             },
           },
         ]}
@@ -92,8 +125,21 @@ export default async function SanPhamPage({ searchParams }: Props) {
       </div>
       <DaiLogoChay />
 
-      <BoLocCot t={t} nhom={r.nhom} hang={r.hang} moiTruong={r.moiTruong} buoc={r.buoc} chip={r.chip} soKq={r.kq.length} tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}>
-        {trang === 1 ? <GoiYGiaiPhap cay={cay} nhom={t.nhom} /> : null}
+      <BoLocCot
+        t={t}
+        nhom={r.nhom}
+        hang={r.hang}
+        moiTruong={r.moiTruong}
+        buoc={r.buoc}
+        chip={r.chip}
+        soKq={r.kq.length}
+        tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}
+        loiTat={
+          trang === 1 ? (
+            <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />
+          ) : null
+        }
+      >
         <div className={k.luoiSp}>
           {theSapXep.map((x, i) => (
             <TheSanPham key={x.id} sp={x} som={i < 4} />

@@ -25,13 +25,15 @@ type Props = {
   soKq: number;
   /** Tiêu đề khối kết quả: tên nhóm đang chọn hoặc "Tất cả sản phẩm". */
   tieuDe: string;
+  /** Dải lối tắt (giải pháp) đặt trên hàng tiêu đề/sắp xếp, tách khỏi bộ lọc — do trang truyền vào. */
+  loiTat?: ReactNode;
   children: ReactNode;
 };
 
 const GOC = "/san-pham/";
 const HANG_DAU = 8;
 
-export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, children }: Props) {
+export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, loiTat, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -182,6 +184,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, c
       </form>
 
       <section className={k.ketQua} aria-labelledby="kq-san-pham">
+        {loiTat}
         <div className={k.thanh}>
           <button ref={nutMo} type="button" className={k.nutMo} aria-expanded={moTam} onClick={() => datMoTam(true)}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
