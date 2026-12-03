@@ -50,11 +50,19 @@ test.describe("đường đi của biên tập viên", () => {
     idHub = (await qt("GET", "/nhom-san-pham?where[slug][equals]=bo-xu-ly-hinh-anh&depth=0")).json.docs[0].id;
   });
 
-  // Lượt chạy dừng giữa chừng từng để lại sản phẩm thử còn xuất bản ở đầu /san-pham/ (rà 03/12): luôn đưa vào thùng rác khi kết thúc.
+  // Lượt có ca hỏng giữa chừng từng để lại sản phẩm thử còn xuất bản ở đầu /san-pham/ (rà 03/12). afterAll dọn các ca HỎNG
+  // (expect ném lỗi trước bước dọn của ca), nhưng KHÔNG chạy khi tiến trình bị kill (Ctrl+C hai lần, đóng terminal, máy tắt).
+  // Sau mỗi lượt chạy: `npx payload run scripts/don-fixture-e2e.ts -- --chi-dem` (mã 1 = còn sót) rồi chạy không cờ để dọn.
+  const idSpThu: number[] = []; // sản phẩm thử tạo trong các ca (ngoài idSp), để afterAll dọn nếu ca dừng trước bước dọn của nó
   test.afterAll(async () => {
-    if (!qt || !idSp) return;
-    const doc = (await qt("GET", `/san-pham/${idSp}?depth=0&trash=true`)).json;
-    if (doc?.id && !doc.deletedAt) await qt("PATCH", `/san-pham/${idSp}`, { cachGo: "gop", dichKhiGo: "/bo-xu-ly-hinh-anh/", deletedAt: new Date().toISOString() });
+    if (!qt) return;
+    for (const id of [idSp, ...idSpThu].filter(Boolean)) {
+      const doc = (await qt("GET", `/san-pham/${id}?depth=0&trash=true`)).json;
+      if (doc?.id && !doc.deletedAt) {
+        const r = await qt("PATCH", `/san-pham/${id}`, { cachGo: "gop", dichKhiGo: "/bo-xu-ly-hinh-anh/", deletedAt: new Date().toISOString() });
+        if (r.status !== 200) console.warn(`afterAll: không dọn được sản phẩm thử ${id} (${r.status}) — chạy scripts/don-fixture-e2e.ts`);
+      }
+    }
   });
 
   test("1 + 8: thêm sản phẩm (nháp → xuất bản), duyệt văn có số liệu, nhóm chính lên breadcrumb và hub", async () => {
@@ -146,6 +154,7 @@ test.describe("đường đi của biên tập viên", () => {
     const tao = await bt("POST", "/san-pham?draft=true", { ten: `Bộ điều khiển thử Fable ${duoi}`, ma: `FV-${duoi}`, thuongHieu: idHang, nhom: [idHub], nhomChinh: idHub, moTaNgan: "<p>Bộ điều khiển cho phòng họp nhỏ.</p>", _status: "draft" });
     expect(tao.status, JSON.stringify(tao.json)).toBe(201);
     const doc = tao.json.doc;
+    idSpThu.push(doc.id);
     expect(doc.slug).toBe(`bo-dieu-khien-thu-fable-${duoi}`);
     expect(doc.canDuyetVan).toBe(false);
     expect((await bt("PATCH", `/san-pham/${doc.id}`, { _status: "published" })).status).toBe(200);
