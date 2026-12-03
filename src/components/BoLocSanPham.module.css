@@ -337,3 +337,128 @@
     transition: none;
   }
 }
+
+/* Trang nhóm sản phẩm (03/12): thanh "N sản phẩm ····· [Hãng ▾] [Sắp xếp ▾]" — không dải nền, không tiêu đề; số kết quả bên
+   trái, các ô chọn bên phải cùng một đường căn. Hẹp thì các ô xuống hàng dưới số; nhiều ô thì gom vào tấm lọc (như cũ). */
+.dem {
+  display: none;
+}
+.form.thanh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 0;
+  background: none;
+}
+.thanh .dem {
+  display: block;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.thanh .dem b {
+  color: var(--text);
+  font-weight: 600;
+}
+.thanh .dauDong,
+.thanh .o label,
+.thanh .trangThai:not(.hienBo) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.thanh .tam {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.thanh .cacO {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.thanh .o {
+  flex: 0 1 auto;
+  width: 244px;
+  max-width: 100%;
+}
+.thanh .o select {
+  min-height: 40px;
+  border-color: var(--line-control);
+}
+/* "16/21 sản phẩm có dữ liệu" của ô thông số: nằm ngay dưới ô, không đẩy lệch đường căn của thanh. */
+.thanh .o {
+  position: relative;
+}
+.thanh .phu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 2px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.thanh .dangLoc,
+.thanh .trangThai,
+.thanh .goiY {
+  flex-basis: 100%;
+  margin: 0;
+}
+.thanh .boDi {
+  display: inline;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  /* Ít ô (không tấm lọc): ô chọn chia đều một hàng ngay dưới số kết quả. */
+  .form.thanh:not(.daSan) .tam {
+    flex-basis: 100%;
+  }
+  .form.thanh:not(.daSan) .cacO {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  .thanh .o select {
+    min-height: 44px;
+  }
+  .thanh .phu {
+    position: static;
+    white-space: normal;
+  }
+  /* Có tấm lọc: nút "Bộ lọc" đứng cùng hàng với số kết quả. */
+  .thanh.daSan .dauDong {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+  }
+  .thanh.daSan .dauDong .tieuDe {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .thanh.daSan .nutMo {
+    border: 1px solid var(--line-control);
+  }
+  .thanh.daSan .tamMo .o label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+  }
+  .thanh.daSan .tamMo .cacO {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

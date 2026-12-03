@@ -7,7 +7,7 @@
  * URL: ?nhom=<nhóm lớn>&loai=<nhóm con>&loai=…&hang=…&hang=…&moiTruong=…&buoc=…&sx=…&trang=… Đường dẫn cũ ?nhom=<nhóm con>
  * vẫn hiểu (đổi thành nhóm lớn + loại).
  */
-import { coBuocTrong, hopMoiTruong, KHOANG_BUOC, MOI_TRUONG, sapXep, soSanhTen, thuocNhom, type MoiTruong, type NguCanh, type SpLoc } from "./boLocSanPham";
+import { coBuocTrong, hopMoiTruong, KHOANG_BUOC, MOI_TRUONG, sapXepTheo, thuocNhom, type MoiTruong, type NguCanh, type SpLoc } from "./boLocSanPham";
 import type { NutNhom } from "./cayNhom";
 import { NHOM_AN } from "./nhomAn";
 
@@ -131,12 +131,7 @@ export type KetQuaNhieu = {
 };
 
 export function sapXepNhieu(ds: SpLoc[], nc: NguCanh, sx: KieuSapXep): SpLoc[] {
-  if (sx === "ten") return [...ds].sort((a, b) => soSanhTen(a.ten, b.ten) || a.id - b.id);
-  if (sx === "buoc") {
-    const min = (x: SpLoc) => (x.buoc?.length ? Math.min(...x.buoc) : Number.POSITIVE_INFINITY);
-    return [...ds].sort((a, b) => min(a) - min(b) || soSanhTen(a.ten, b.ten) || a.id - b.id);
-  }
-  return sapXep(ds, nc);
+  return sapXepTheo(ds, nc, sx === "mac-dinh" ? undefined : sx);
 }
 
 export function tinhNhieu(tatCa: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNhieu {

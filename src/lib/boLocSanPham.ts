@@ -30,7 +30,15 @@ export const KHOANG_BUOC: { giaTri: string; nhan: string; tu: number; den: numbe
   { giaTri: "tu-10", nhan: "Từ 10 mm", tu: 10, den: Number.POSITIVE_INFINITY, gomTu: true, gomDen: false },
 ];
 
-export type ThamSoLoc = { nhom: string | null; hang: string | null; moiTruong: MoiTruong | null; buoc: string | null; trang: number };
+/** Cách xếp ở trang nhóm (03/12): mặc định "hãng chính trước" thì không ghi vào URL. Không phải điều kiện lọc (coLoc bỏ qua). */
+export type SapXepLoc = "ten" | "buoc";
+export const SAP_XEP_LOC: { giaTri: SapXepLoc | ""; nhan: string }[] = [
+  { giaTri: "", nhan: "Hãng chính trước" },
+  { giaTri: "ten", nhan: "Tên A → Z" },
+  { giaTri: "buoc", nhan: "Bước điểm ảnh nhỏ → lớn" },
+];
+
+export type ThamSoLoc = { nhom: string | null; hang: string | null; moiTruong: MoiTruong | null; buoc: string | null; trang: number; sx?: SapXepLoc };
 export const THAM_SO_LOC = ["nhom", "hang", "moiTruong", "buoc"] as const;
 export type KhoaLoc = (typeof THAM_SO_LOC)[number];
 
@@ -45,12 +53,14 @@ export function docThamSo(sp: Record<string, string | string[] | undefined>): Th
   const mt = mot(sp.moiTruong)?.trim() ?? "";
   const buoc = mot(sp.buoc)?.trim() ?? "";
   const trang = Number(mot(sp.trang) ?? "1");
+  const sx = mot(sp.sx)?.trim() ?? "";
   return {
     nhom: SLUG.test(nhom) ? nhom : null,
     hang: SLUG.test(hang) ? hang : null,
     moiTruong: MOI_TRUONG.some((m) => m.giaTri === mt) ? (mt as MoiTruong) : null,
     buoc: KHOANG_BUOC.some((k) => k.giaTri === buoc) ? buoc : null,
     trang: Number.isInteger(trang) && trang >= 1 ? trang : 1,
+    ...(sx === "ten" || sx === "buoc" ? { sx: sx as SapXepLoc } : {}),
   };
 }
 
@@ -63,6 +73,7 @@ export function chuoiLoc(t: Partial<ThamSoLoc>): string {
   if (t.hang) p.set("hang", t.hang);
   if (t.moiTruong) p.set("moiTruong", t.moiTruong);
   if (t.buoc) p.set("buoc", t.buoc);
+  if (t.sx) p.set("sx", t.sx);
   if (t.trang && t.trang > 1) p.set("trang", String(t.trang));
   const s = p.toString();
   return s ? `?${s}` : "";
@@ -183,7 +194,7 @@ const nhanMt = (g: string) => MOI_TRUONG.find((k) => k.giaTri === g)?.nhan ?? g;
 
 /** Làm sạch tham số: giá trị lạ → bỏ im lặng; hợp lệ mà không còn sản phẩm khi ghép các điều kiện ưu tiên hơn → bỏ, báo. */
 export function lamSach(ds: SpLoc[], t0: ThamSoLoc, nc: NguCanh): { t: ThamSoLoc; boDi: string[] } {
-  const t: ThamSoLoc = { nhom: null, hang: null, moiTruong: null, buoc: null, trang: t0.trang };
+  const t: ThamSoLoc = { nhom: null, hang: null, moiTruong: null, buoc: null, trang: t0.trang, ...(t0.sx ? { sx: t0.sx } : {}) };
   const boDi: string[] = [];
   const nhanCua: Record<KhoaLoc, (g: string) => string | null> = {
     nhom: (g) => timNhom(nc, g)?.ten ?? null,
@@ -330,6 +341,16 @@ export function sapXep(ds: SpLoc[], nc: NguCanh): SpLoc[] {
   const th = (x: SpLoc) => thuHang.get(id(x.thuongHieu) ?? -1) ?? thuHang.size;
   const tn = (x: SpLoc) => nc.cay.theoId.get(id(x.nhomChinh) ?? -1)?.thuTu ?? 1000;
   return [...ds].sort((a, b) => th(a) - th(b) || tn(a) - tn(b) || soSanhTen(a.ten, b.ten) || a.id - b.id);
+}
+
+/** Xếp theo lựa chọn của khách: tên kiểu số, bước điểm ảnh nhỏ nhất (model chưa có bước xuống cuối), mặc định `sapXep`. */
+export function sapXepTheo(ds: SpLoc[], nc: NguCanh, sx?: SapXepLoc): SpLoc[] {
+  if (sx === "ten") return [...ds].sort((a, b) => soSanhTen(a.ten, b.ten) || a.id - b.id);
+  if (sx === "buoc") {
+    const min = (x: SpLoc) => (x.buoc?.length ? Math.min(...x.buoc) : Number.POSITIVE_INFINITY);
+    return [...ds].sort((a, b) => min(a) - min(b) || soSanhTen(a.ten, b.ten) || a.id - b.id);
+  }
+  return sapXep(ds, nc);
 }
 
 /**

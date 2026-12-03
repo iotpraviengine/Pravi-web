@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { BoLocSanPham } from "@/components/BoLocSanPham";
 import { JsonLd } from "@/components/JsonLd";
-import { chuoiLoc, coLoc, docThamSo, sapXep, thuocNhom, tinhBoLoc } from "@/lib/boLocSanPham";
+import { apLoc, chuoiLoc, coLoc, docThamSo, lamSach, SAP_XEP_LOC, sapXepTheo, thuocNhom, tinhBoLoc, trongPhamVi, type SpLoc } from "@/lib/boLocSanPham";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
@@ -60,11 +60,30 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   if (cay.theoId.get(n.id)?.loaiNhom === "hang") return <TrangHang n={{ ...n, hoiDap: n0.hoiDap }} />;
   // Bộ lọc trong nhóm (23/11, src/lib/boLocSanPham.ts): loại con, hãng, thuộc tính thông số của chính sản phẩm nhóm này.
   const duLieuLoc = await docDuLieuLoc(cay, n.id);
-  const bl = tinhBoLoc(duLieuLoc.ds, docThamSo(loc ?? {}), duLieuLoc.nc);
+  const bl0 = tinhBoLoc(duLieuLoc.ds, docThamSo(loc ?? {}), duLieuLoc.nc);
+  // 25/11 (bố cục kiểu Nam Long AV): trang nhóm sản phẩm có cột phải — cây "Danh mục sản phẩm" (6 nhóm lớn, nhánh đang xem mở
+  // ra nhóm con, kèm số sản phẩm) + ô hãng trong nhóm + ô báo giá. Trang giải pháp giữ một cột.
+  const goc = cay.chuoiCha(n.id)[0] ?? cay.theoId.get(n.id);
+  const coCot = !laGiaiPhapSom(cay, n.id) && goc?.loaiNhom === "loai-thiet-bi";
+  // Trang nhóm sản phẩm gọn (03/12, người dùng duyệt bố cục): hàng liên kết "Tất cả · nhóm con" thay ô "Loại" — chọn loại là
+  // sang trang của nhóm con. Đường dẫn cũ ?nhom=<nhóm con> chuyển sang trang nhóm con, giữ các điều kiện khác, về trang 1.
+  if (coCot && bl0.t.nhom) {
+    const den = [...cay.theoId.values()].find((x) => x.slug === bl0.t.nhom);
+    if (den) redirect(duongDanChuan(den.slug) + chuoiLoc({ ...bl0.t, nhom: null, trang: 1 }));
+  }
+  // Ô thông số (trong nhà/ngoài trời, bước điểm ảnh) là của màn LED, module: chỉ hiện khi ít nhất một nửa sản phẩm trong nhóm
+  // có dữ liệu đã đối chiếu — nhóm bộ xử lý, card nhận không có ô LED (vẫn hiện nếu khách đang lọc theo nó từ đường dẫn cũ).
+  const spPhamVi = trongPhamVi(duLieuLoc.ds, duLieuLoc.nc);
+  const duDuLieu = (co: (x: SpLoc) => boolean) => spPhamVi.length > 0 && spPhamVi.filter(co).length * 2 >= spPhamVi.length;
+  const hopBuoc = !coCot || duDuLieu((x) => Boolean(x.buoc?.length));
+  const hopMoiTruong = !coCot || duDuLieu((x) => Boolean(x.moiTruong));
+  const dsSapXep = SAP_XEP_LOC.filter((x) => x.giaTri !== "buoc" || hopBuoc);
+  const sx = coCot && dsSapXep.some((x) => x.giaTri === bl0.t.sx) ? bl0.t.sx : undefined;
+  const bl = { ...bl0, t: { ...bl0.t, sx } };
   const dangLoc = coLoc(bl.t);
   const trang = bl.boDi.length ? 1 : trang0;
   // Cả khi không lọc cũng xếp bằng sapXep (rà 28/11): thứ tự tên kiểu số (P2 → P2.5 → P10), không theo chuỗi của CSDL.
-  const idsLoc = sapXep(bl.kq, duLieuLoc.nc).slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG).map((x) => x.id);
+  const idsLoc = sapXepTheo(bl.kq, duLieuLoc.nc, sx).slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG).map((x) => x.id);
   const [conDem, spR] = await Promise.all([
     Promise.all(cay.con(n.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) }))),
     // Fable F-07: xếp theo thứ tự nhóm con trong sườn rồi theo tên — ở "Đèn sân khấu", đèn đứng trước bàn điều khiển, phụ kiện.
@@ -75,10 +94,6 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
     })),
   ]);
   const viTri = viTriNhom(cay, n.id);
-  // 25/11 (bố cục kiểu Nam Long AV): trang nhóm sản phẩm có cột phải — cây "Danh mục sản phẩm" (6 nhóm lớn, nhánh đang xem mở
-  // ra nhóm con, kèm số sản phẩm) + ô hãng trong nhóm + ô báo giá. Trang giải pháp giữ một cột.
-  const goc = cay.chuoiCha(n.id)[0] ?? cay.theoId.get(n.id);
-  const coCot = !laGiaiPhapSom(cay, n.id) && goc?.loaiNhom === "loai-thiet-bi";
   // Luxwave "Nhóm khác": các nhóm cùng cấp (cùng nhóm cha) có sản phẩm — nhóm lá không có nhóm con thì vẫn chuyển nhanh được.
   const cha = cay.theoId.get(n.id)?.cha ?? null;
   const cungCap = cha === null ? [] : await Promise.all(cay.con(cha).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: c.id === n.id ? 1 : await demSanPham(payload, cay, c.id) })));
@@ -102,7 +117,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const spIds = spGon.map((x) => x.id);
   // Trang hãng, khối "Dòng sản phẩm": mỗi nhóm con kèm 3 model đầu (ảnh model đầu làm ảnh thẻ).
   // Trang hãng ("Dòng sản phẩm") và trang nhóm có nhóm con ("Các loại …", bản trình sếp): mỗi nhóm con kèm 3 model đầu.
-  const dong = await Promise.all(con.map(async (c) => ({ ...c, mau: (await laySanPhamCongKhai(dieuKienSanPham(cay, c.id), 3, 1, ["ten", "id"])).docs })));
+  const dong = await Promise.all((coCot ? [] : con).map(async (c) => ({ ...c, mau: (await laySanPhamCongKhai(dieuKienSanPham(cay, c.id), 3, 1, ["ten", "id"])).docs })));
   // Trang hãng (27/11): logo bản nền sáng (CMS logoNenSang, không có thì public/images/brands/logos/<hãng>-light.png) —
   // giữ đúng màu hãng, không đặt trong ô nền đen. Ảnh thiết bị cho thẻ: chọn ảnh nền sáng, phóng đều (chonAnhThietBi).
   const slugLogo = (th?.slug ?? n.slug).replace(/-mled$/, "");
@@ -166,7 +181,30 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
     const con = (g: string) => ds.filter((x) => cha.get(x.giaTri) === g).map((x) => ({ ...x, nhan: String.fromCharCode(160).repeat(4) + x.nhan }));
     return goc.flatMap((x) => [x, ...con(x.giaTri)]);
   };
-  const truongHien = laHang
+  // Hàng nhóm (03/12): "Tất cả (N) · nhóm con (n) …" — nhóm có nhóm con: Tất cả là chính nó; nhóm lá: Tất cả là nhóm cha,
+  // cùng các nhóm anh em. Số đếm và liên kết tính bằng đúng quy tắc của danh sách đích (thuocNhom + lamSach): giữ hãng, thông
+  // số, cách xếp còn hợp lệ ở nhóm đích, bỏ điều kiện không còn sản phẩm, về trang 1 — số hiện luôn bằng số kết quả khi bấm.
+  const nutCha = coCot ? (con.length ? cay.theoId.get(n.id) : cha !== null ? cay.theoId.get(cha) : undefined) : undefined;
+  const tGiu = { ...bl.t, nhom: null, trang: 1 };
+  const hangNhom = nutCha
+    ? (
+        await Promise.all(
+          [nutCha, ...cay.con(nutCha.id).filter((c) => c.loaiNhom !== "khac")].map(async (x, i) => {
+            const d = await docDuLieuLoc(cay, x.id);
+            const ds = trongPhamVi(d.ds, d.nc);
+            const t0 = lamSach(ds, tGiu, d.nc).t;
+            // Hãng không lọc bớt gì ở nhóm đích (nhóm chỉ có một hãng) → bỏ, để nhóm đích không hiện "13 / 13" và ô một lựa chọn.
+            const t = t0.hang && apLoc(ds, t0, d.nc).length === apLoc(ds, { ...t0, hang: null }, d.nc).length ? { ...t0, hang: null } : t0;
+            return { id: x.id, ten: i === 0 ? "Tất cả" : x.ten, href: duongDanChuan(x.slug) + chuoiLoc(t), so: apLoc(ds, t, d.nc).length, dang: x.id === n.id, tatCa: i === 0 };
+          }),
+        )
+      ).filter((x) => x.tatCa || x.dang || x.so > 0)
+    : [];
+  const truongHien = coCot
+    ? bl.truong.filter((f) =>
+        f.khoa === "loai" ? false : f.khoa === "hang" ? f.ds.length >= 2 || f.giaTri : f.khoa === "moiTruong" ? hopMoiTruong || f.giaTri : f.khoa === "buoc" ? hopBuoc || f.giaTri : true,
+      )
+    : laHang
     ? bl.truong.map((f) => (f.khoa === "loai" ? { ...f, nhan: "Dòng sản phẩm", ds: xepSeries(f.ds.map((x) => ({ ...x, nhan: boHang(x.nhan) }))) } : f))
     : bl.truong;
   if (!dangLoc && (trang < 1 || trang > soTrang)) notFound();
@@ -204,7 +242,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           },
         ]}
       />
-      <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""}`}>
+      <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""} ${coCot ? m.dauGon : ""}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
@@ -307,8 +345,28 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
             </section>
           ) : null}
 
+          {hangNhom.length > 2 ? (
+            <nav className={m.hangNhom} aria-label="Loại thiết bị">
+              <ul>
+                {hangNhom.map((x) => (
+                  <li key={x.id}>
+                    {x.dang ? (
+                      <span aria-current="page">
+                        {x.ten} <span className={m.hangNhomSo}>({dinhDangSo(x.so)})</span>
+                      </span>
+                    ) : (
+                      <a href={x.href}>
+                        {x.ten} <span className={m.hangNhomSo}>({dinhDangSo(x.so)})</span>
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+
           {/* Nhóm cùng cấp: hàng chip gọn ngay trên danh sách (thay dải nền xám riêng). */}
-          {!dong.length && cungCap.filter((c) => c.so > 0).length > 1 ? (
+          {!coCot && !dong.length && cungCap.filter((c) => c.so > 0).length > 1 ? (
             <nav className={m.chipNhom} aria-label="Nhóm khác">
               <ul>
                 {cungCap
@@ -322,7 +380,29 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
             </nav>
           ) : null}
 
-      <section id="san-pham" className={`${s.khoi} ${m.khoiSp} ${laHang ? h.khoiSp : ""}`} aria-label={`Sản phẩm thuộc ${n.ten}`}>
+      <section id="san-pham" className={`${s.khoi} ${m.khoiSp} ${laHang ? h.khoiSp : ""} ${coCot ? m.khoiSpGon : ""}`} aria-label={`Sản phẩm thuộc ${n.ten}`}>
+        {coCot ? (
+          <>
+            <h2 className="sr-only">Sản phẩm</h2>
+            <BoLocSanPham
+              goc={duongDanChuan(n.slug)}
+              t={bl.t}
+              truong={truongHien}
+              chip={bl.chip}
+              soKq={bl.kq.length}
+              boDi={bl.boDi}
+              thanh={{
+                dem: bl.tong
+                  ? `${dangLoc ? `${dinhDangSo(bl.kq.length)} / ${dinhDangSo(bl.tong)}` : dinhDangSo(bl.tong)} sản phẩm${soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}`
+                  : "Chưa có sản phẩm đang bán",
+                sapXep: dsSapXep,
+              }}
+            >
+              {luoiSp}
+            </BoLocSanPham>
+          </>
+        ) : (
+        <>
         <div className={s.dauKhoi}>
           <h2 className={s.tieuDeKhoi}>Sản phẩm {laHang ? n.ten : thuongDau(n.ten)}</h2>
           <span className={s.demKhoi}>
@@ -337,6 +417,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </BoLocSanPham>
         ) : (
           luoiSp
+        )}
+        </>
         )}
         {soTrang > 1 ? (
           <nav className={s.phanTrang} aria-label="Phân trang">

@@ -389,3 +389,106 @@
   min-width: 0;
   max-width: 100%;
 }
+
+/* Trang nhóm sản phẩm gọn (03/12, người dùng duyệt): đầu trang thấp — breadcrumb, H1, mô tả đầy đủ 1–2 dòng trên máy tính; từ
+   phần dẫn tới hàng nhóm, rồi tới thanh lọc, cách nhau 24–32 px (điện thoại 20–24 px). Không đặt chiều cao cố định. */
+.dau.dauGon {
+  padding-top: clamp(16px, 1.6vw, 24px);
+  padding-bottom: clamp(20px, 2.2vw, 28px);
+}
+.dau.dauGon :global(.breadcrumb) {
+  margin-bottom: clamp(12px, 1.2vw, 16px);
+}
+.dauGon .moTa {
+  max-width: 62rem;
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.khoiSp.khoiSpGon {
+  margin-top: 0;
+  padding-top: 0;
+}
+/* Thanh lọc → lưới: 24 px (đủ chỗ cho dòng "x/y sản phẩm có dữ liệu" dưới ô thông số); điện thoại 16 px. */
+.khoiSpGon > :global(.sr-only) + div {
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .khoiSpGon > :global(.sr-only) + div {
+    gap: 16px;
+  }
+}
+
+/* Hàng nhóm: liên kết chữ "Tất cả (106) · Bộ xử lý hình ảnh (67) · …" — không nền, không ảnh. Mục đang xem đậm, gạch chân màu
+   nhấn; các mục khác là liên kết thường. Mỗi mục mang dấu "·" ở đầu (cùng khối không ngắt) và cả hàng lùi trái đúng bề rộng
+   dấu, nav cắt phần tràn: dấu của mục đầu mỗi dòng nằm ngoài khung nên không bao giờ có "·" đứng riêng hay đứng đầu dòng;
+   hẹp thì xuống dòng tự nhiên, không cuộn ngang. nav có lề 4 px (bù bằng lề âm) để viền tiêu điểm không bị cắt. */
+.hangNhom {
+  --cach: 20px;
+  overflow: hidden;
+  margin: -4px;
+  padding: 4px;
+}
+.hangNhom ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  margin: 0 0 0 calc(-1 * var(--cach));
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.hangNhom li {
+  white-space: nowrap;
+}
+.hangNhom li::before {
+  content: "·";
+  display: inline-block;
+  width: var(--cach);
+  color: var(--text-3, var(--text-2));
+  text-align: center;
+}
+.hangNhom a,
+.hangNhom li > span[aria-current] {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.hangNhom a:hover {
+  color: var(--text);
+  border-bottom-color: var(--line-control);
+}
+.hangNhom a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hangNhom li > span[aria-current] {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+.hangNhomSo {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--text-2);
+}
+@media (max-width: 767px) {
+  .hangNhom {
+    --cach: 16px;
+  }
+  .hangNhom ul {
+    row-gap: 0;
+    font-size: 0.9375rem;
+  }
+  /* Vùng chạm ~40 px theo chiều cao (các dòng nằm sát nhau), không thêm nền. */
+  .hangNhom a,
+  .hangNhom li > span[aria-current] {
+    padding: 8px 0;
+  }
+}
