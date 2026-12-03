@@ -144,6 +144,8 @@ export async function proxy(request: NextRequest) {
   const dmCu = DANH_MUC_CU.exec(url.pathname);
   if (dmCu) return NextResponse.redirect(dichVoiQuery(`/${dmCu[1].toLowerCase()}/`, url), 301);
 
+  // Trang mẫu duyệt (họp 03/12): chỉ bản dev; bản build trang tự trả 404. Xóa cùng src/app/(site)/mau-duyet khi chốt mẫu.
+  if (process.env.NODE_ENV !== "production" && khoa === "mau-duyet") return NextResponse.next({ request: { headers: boHeaderTrang(request) } });
   if (laTuyenCoDinhDaDung(khoa)) {
     // Danh sách cố định (/tin-tuc/, /cong-trinh/): ?trang sai dạng hoặc vượt số trang → 404 thật, kể cả trước khi 301.
     if (TUYEN_CO_DINH_PHAN_TRANG.includes(khoa)) {

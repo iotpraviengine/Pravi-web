@@ -1,0 +1,464 @@
+/* Trang mẫu duyệt 03/12 — dùng token sẵn có (globals.css / DESIGN.md), không thêm màu mới. */
+.trang {
+  padding-block: 32px 96px;
+}
+.dau h1 {
+  font-size: var(--step-h1, clamp(2rem, 1.5rem + 2vw, 3.25rem));
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.dau p {
+  max-width: 65ch;
+  margin-top: 12px;
+  color: var(--text);
+}
+.mucLuc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 16px;
+}
+.mucLuc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link, var(--accent));
+  font-weight: 600;
+}
+.phan {
+  margin-top: clamp(56px, 6vw, 112px);
+}
+.phan > h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+.ghiChu {
+  max-width: 70ch;
+  margin-top: 12px;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.maMau {
+  margin-top: 48px;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+.nhanMau {
+  margin: 24px 0 10px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.trang button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.12s;
+}
+.trang button:hover {
+  background: var(--accent);
+}
+.trang button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Logo hãng: một màu mực trên nền sáng (logo gốc có bản trắng, bản màu) ---------- */
+.logo {
+  display: block;
+  width: auto;
+  height: 22px;
+  max-width: 120px;
+  object-fit: contain;
+  filter: brightness(0);
+  opacity: 0.78;
+}
+.logoMauGoc {
+  filter: none;
+  opacity: 1;
+}
+.logoVuong {
+  height: 32px;
+}
+.dsLogoLon .logoVuong {
+  height: 44px;
+}
+.logoChu {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.dsLogo,
+.dsLogoLon,
+.dsLogoHang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsLogoLon .logo {
+  height: 34px;
+  max-width: 170px;
+  opacity: 1;
+}
+.nhomHang {
+  margin: 0 0 12px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.dsLogoLon + .nhomHang {
+  margin-top: 28px;
+}
+
+/* ---------- PA1: chữ dẫn ---------- */
+.pa1 {
+  display: grid;
+  gap: 32px;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+@media (min-width: 1024px) {
+  .pa1 {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 64px;
+  }
+}
+.pa1Ten {
+  margin: 0;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.pa1Cau {
+  margin: 8px 0 0;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pa1Viec {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .pa1Viec {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pa1Viec b {
+  display: block;
+  font-size: 1.0625rem;
+}
+.pa1Viec span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.pa1Mong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--bg-alt);
+  font-size: 0.9375rem;
+}
+.pa1Mong p {
+  margin: 0;
+}
+.pa1Mong > p:first-child {
+  flex: 1 1 320px;
+}
+.pa1MongHang {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.pa1MongHang .logo {
+  height: 18px;
+}
+.pa1Mong a,
+.pa2Mong a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link, var(--accent));
+  font-weight: 600;
+}
+
+/* ---------- PA2: ảnh công trình dẫn ---------- */
+.pa2 {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .pa2 {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+  }
+}
+.pa2Anh {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+.pa2Anh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pa2Khach {
+  margin: 16px 0 0;
+  color: var(--text);
+}
+.dsLogoHang {
+  margin-top: 28px;
+}
+.pa2Chu2 {
+  margin: 16px 0 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.pa2Mong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 14px;
+}
+.pa2Mong p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.pa2Mong .logo {
+  height: 20px;
+}
+@media (max-width: 639px) {
+  /* Dải mỏng trên điện thoại: một hàng logo cuộn ngang, không xuống 3–4 dòng. */
+  .pa2Mong .dsLogo {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    width: 100%;
+  }
+  .pa2Mong .dsLogo li {
+    flex: none;
+  }
+  .pa1MongHang {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Thẻ mẫu ---------- */
+.khoiLoai {
+  margin-top: 16px;
+}
+.luoiMau {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 700px) {
+  .luoiMau {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.oMau {
+  margin: 0;
+  min-width: 0;
+}
+.maO {
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.the {
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.theAnh {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ty-le);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+.theAnh img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anhTrong {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.theChu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.theNhan {
+  color: var(--link, var(--accent));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.theTen {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  transition: color 0.2s;
+}
+.thePhu {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+@media (hover: hover) {
+  .the:hover .theTen {
+    color: var(--accent);
+  }
+  .the:hover .theAnh img {
+    transform: scale(1.03);
+  }
+}
+.the:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.the:active .theAnh {
+  transform: scale(0.99);
+}
+.theAnh {
+  transition: transform 0.12s;
+}
+
+/* A — chữ dưới ảnh, không khung (như thẻ dự án hiện nay) */
+.chuDuoi .theChu {
+  padding-top: 14px;
+}
+
+/* B — chữ dưới ảnh trong khung nền xám */
+.chuKhung {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+.chuKhung .theAnh {
+  border-radius: 0;
+}
+.chuKhung .theChu {
+  flex: 1;
+  padding: 14px 16px 18px;
+}
+
+/* C — chữ đè ảnh, lớp tối ở 55% dưới */
+.chuDe {
+  position: relative;
+}
+.chuDe .theAnh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.45) 30%, rgb(0 0 0 / 0) 58%);
+  pointer-events: none;
+}
+.chuDe .theChu {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 16px;
+  color: #fff;
+}
+.chuDe .thePhu {
+  color: rgb(255 255 255 / 0.86);
+}
+.chuDe .theNhan {
+  color: #fff;
+}
+@media (hover: hover) {
+  .chuDe:hover .theTen {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- Hiệu ứng khi cuộn ---------- */
+.haiCot {
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 900px) {
+  .haiCot {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+.luoiHieuUng {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.co-hieu-ung) .luoiHieuUng > * {
+    transition:
+      opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :global(html.co-hieu-ung) .hien8 > :not([data-da-hien]) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  :global(html.co-hieu-ung) .hien12 > :not([data-da-hien]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theAnh img,
+  .theAnh,
+  .theTen,
+  .trang button {
+    transition: none;
+  }
+  .the:hover .theAnh img,
+  .the:active .theAnh {
+    transform: none;
+  }
+}
