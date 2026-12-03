@@ -252,7 +252,14 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
 
   // Mục lục tự sinh từ H2 (giữ id sẵn có để link chia sẻ cũ vẫn nhảy đúng; id mới không trùng id nào trong bài).
   const mucLuc: { id: string; ten: string }[] = [];
-  const htmlSach = b.noiDung ? chuanHoaNoiDungCu(lamSachHtml(b.noiDung).html, { layDoanDau: false, haCap: false, giuVideo: true }).html : "";
+  // Trang chỉ có một H1 (tiêu đề bài). H1 trong thân bài (bài nhập từ WordPress) là tiêu đề mục: hạ thành H2 để vào mục lục;
+  // H1 chỉ lặp lại tiêu đề bài thì bỏ. Không hạ H2/H3 sẵn có (giữ id neo và mục lục).
+  const htmlSach = b.noiDung
+    ? chuanHoaNoiDungCu(lamSachHtml(b.noiDung).html, { layDoanDau: false, haCap: false, giuVideo: true }).html.replace(
+        /<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi,
+        (_m, tt: string | undefined, ben: string) => (chuan(chuThuong(ben)) === chuan(b.tieuDe) ? "" : `<h2${tt ?? ""}>${ben}</h2>`),
+      )
+    : "";
   const daDung = new Set<string>([...htmlSach.matchAll(/\sid="([^"]+)"/gi)].map((m) => m[1]));
   const coDan = Boolean(b.tomTat?.trim()) && !ct;
   const doanDan = coDan ? tachDoanDan(chuThuong(b.tomTat!), tachDoan(htmlSach)) : { dan: b.tomTat ? chuThuong(b.tomTat) : "", html: tachDoan(htmlSach) };
