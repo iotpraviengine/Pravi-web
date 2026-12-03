@@ -12,6 +12,7 @@ import { duongDanChuan, khoaTra } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { nutToChuc, nutWebsite } from "@/lib/duLieuCauTruc";
 import { docLienHe } from "@/lib/lienHe";
+import { NHOM_AN } from "@/lib/nhomAn";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 import s from "@/app/(site)/trang-chu.module.css";
@@ -144,7 +145,8 @@ export async function TrangChuDayDu() {
     await Promise.all(
       cay
         .con(null)
-        .filter((n) => n.loaiNhom === "loai-thiet-bi")
+        // Ẩn nhóm trong NHOM_AN như menu và /san-pham/ (rà 03/12: trang chủ còn ô "Màn hình LED 21", tổng 536 ≠ 515).
+        .filter((n) => n.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(n.slug))
         .map(async (n) => ({ ...n, so: await demSanPham(payload, cay, n.id) })),
     )
   ).filter((n) => n.so > 0);

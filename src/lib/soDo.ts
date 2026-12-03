@@ -10,7 +10,7 @@ import { CHAN_TRANG_MAC_DINH } from "@/globals/DieuHuong";
 
 import { docCayNhom, type NutNhom } from "./cayNhom";
 import { duongDanChuan } from "./chuanHoaUrl";
-import { thuTuHang } from "./hangChinhThuc";
+import { laHangMucThuongHieu, thuTuHang } from "./hangChinhThuc";
 
 export type Lk = { ten: string; href: string };
 export type NhomSp = { ten: string; href: string; con: { ten: string; href: string; sp: Lk[] }[]; spRieng: Lk[] };
@@ -103,7 +103,7 @@ export async function docSoDo(payload: Payload): Promise<SoDo> {
   // Thương hiệu (trang nhóm loại "hãng", 11 hãng chính trước theo sườn) và dòng sản phẩm của hãng.
   const hang = cay
     .con(null)
-    .filter((n) => n.loaiNhom === "hang" && nhomHref.get(n.id))
+    .filter((n) => n.loaiNhom === "hang" && nhomHref.get(n.id) && laHangMucThuongHieu(n.slug)) // chỉ 11 hãng mục Thương hiệu (sườn v5); sơ đồ ghi 17 là sai — rà 03/12
     .map((n) => ({
       ten: n.ten,
       href: nhomHref.get(n.id)!,

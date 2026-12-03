@@ -18,7 +18,6 @@ import k from "./BoLocCot.module.css";
 type Props = {
   t: ThamSoNhieu;
   nhom: NhomNhieu[];
-  soTatCa: number;
   hang: LuaChonNhieu[];
   moiTruong: { ds: LuaChonNhieu[]; phu: string } | null;
   buoc: { ds: LuaChonNhieu[]; phu: string } | null;
@@ -32,7 +31,7 @@ type Props = {
 const GOC = "/san-pham/";
 const HANG_DAU = 8;
 
-export function BoLocCot({ t, nhom, soTatCa, hang, moiTruong, buoc, chip, soKq, tieuDe, children }: Props) {
+export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -119,7 +118,7 @@ export function BoLocCot({ t, nhom, soTatCa, hang, moiTruong, buoc, chip, soKq, 
               <label className={k.lc}>
                 <input key={`nhom--${!t.nhom}`} type="radio" name="nhom" value="" defaultChecked={!t.nhom} onChange={() => di({ ...t, nhom: null, loai: [], moiTruong: null, buoc: null })} />
                 <span>Tất cả</span>
-                <em>{dinhDangSo(soTatCa)}</em>
+                {/* 26/11: /san-pham/ bỏ số tổng — chỉ hiện số theo nhóm và số kết quả khi đang lọc. */}
               </label>
             </li>
             {nhom.map((n) => (
@@ -177,7 +176,7 @@ export function BoLocCot({ t, nhom, soTatCa, hang, moiTruong, buoc, chip, soKq, 
             </button>
           ) : null}
           <button type="button" className={`btn btn-primary ${k.xem}`} onClick={dong} disabled={dangTai}>
-            {dangTai ? "Đang cập nhật…" : `Xem ${dinhDangSo(soKq)} kết quả`}
+            {dangTai ? "Đang cập nhật…" : chip.length ? `Xem ${dinhDangSo(soKq)} kết quả` : "Xem kết quả"}
           </button>
         </div>
       </form>
@@ -194,7 +193,7 @@ export function BoLocCot({ t, nhom, soTatCa, hang, moiTruong, buoc, chip, soKq, 
             {tieuDe}
           </h2>
           <p className={k.dem} role="status" aria-live="polite">
-            {dangTai ? "Đang cập nhật…" : `${dinhDangSo(soKq)} sản phẩm`}
+            {dangTai ? "Đang cập nhật…" : chip.length ? `${dinhDangSo(soKq)} sản phẩm` : ""}
           </p>
           <label className={k.sapXep}>
             <span>Sắp xếp</span>

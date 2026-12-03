@@ -591,7 +591,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                     </div>
                   ))}
                 </dl>
-                {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} ma={sp.baoGia.maBaoGia} /> : null}
+                {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} /> : null}
               </div>
             ) : thongSoChinh.length >= 2 ? (
               <ul className={sp2.chinh} aria-label="Thông số chính" data-thong-so-chinh="">
@@ -804,7 +804,7 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
                 </p>
               ) : null}
               {/* 30/11: chép thông số sang phần mềm báo giá (trường "Thông số cho báo giá"); trống thì không hiện. */}
-              {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} ma={sp.baoGia.maBaoGia} /> : null}
+              {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} /> : null}
             </div>
           </div>
           {bangHien.length ? (

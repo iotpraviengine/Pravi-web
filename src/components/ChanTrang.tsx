@@ -164,7 +164,7 @@ export function ChanTrang({ lh, dh }: { lh: LienHeDuLieu; dh: DieuHuongHienThi; 
       </div>
 
       <div className={s.duoi}>
-        <p className={s.banQuyen}>© SKV Lighting</p>
+        <p className={s.banQuyen}>© {TEN_HIEN_THI}</p>
         <nav aria-label="Chính sách và sơ đồ trang">
           <ul className={s.chinhSach}>
             {dh.chanTrang.map((c) => (

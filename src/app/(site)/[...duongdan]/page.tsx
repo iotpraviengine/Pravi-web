@@ -24,7 +24,7 @@ import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from
 import { coLoc, docThamSo } from "@/lib/boLocSanPham";
 import { docSoTrang } from "@/lib/phanTrang";
 import { seoCongKhaiSanPham } from "@/lib/sanPhamCongKhai";
-import { siteUrl, TEN_HIEN_THI, tieuDeTab } from "@/lib/site";
+import { ogChung, siteUrl, TEN_HIEN_THI, tieuDeTab } from "@/lib/site";
 
 /**
  * Tuyến bắt tất cả (T022). Proxy đã phân giải URL và XÁC THỰC trang sống, rồi gắn header `x-skv-trang` chứa mã phiên
@@ -66,9 +66,20 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const hauTo = n > 1 ? ` – trang ${n}` : "";
   // Trang nhóm đang lọc (?hang=, ?buoc=…): noindex, không canonical trỏ trang khác — như /san-pham/ (P7-07).
   const dangLoc = trang.loai === "nhom-san-pham" && coLoc(docThamSo(await searchParams));
+  // Ảnh chia sẻ: ảnh đầu của sản phẩm/nhóm hoặc ảnh đại diện bài; không có thì ảnh mặc định (phiếu 01, rà 03/12).
+  const urlAnh = (x: unknown) => (x && typeof x === "object" && typeof (x as { url?: unknown }).url === "string" ? (x as { url: string }).url : null);
+  const anhOg = urlAnh(Array.isArray(d.anh) ? d.anh[0] : d.anh) ?? urlAnh(d.anhDaiDien);
+  const tieuDeTrang = seo.tieuDe ? tieuDeTab(`${seo.tieuDe}${hauTo}`) : `${ten}${hauTo} – ${TEN_HIEN_THI}`;
   return {
-    title: { absolute: seo.tieuDe ? tieuDeTab(`${seo.tieuDe}${hauTo}`) : `${ten}${hauTo} – ${TEN_HIEN_THI}` },
+    title: { absolute: tieuDeTrang },
     description: seo.moTa ?? undefined,
+    openGraph: {
+      ...ogChung(anhOg),
+      ...(trang.loai === "bai-viet" ? { type: "article" as const } : {}),
+      title: tieuDeTrang,
+      ...(seo.moTa ? { description: seo.moTa } : {}),
+      url: siteUrl + duongDanChuan(trang.slug),
+    },
     ...(dangLoc ? { robots: { index: false, follow: true } } : { alternates: { canonical: siteUrl + duongDanChuan(trang.slug) + (n > 1 ? `?trang=${n}` : "") } }),
     // Định danh cho trình quét: loai:wpId với tài liệu nhập từ WordPress, loai:payload-<id> với tài liệu tạo mới (SKV-21).
     other: { "skv:id": trang.doc.wpId ? `${trang.loai}:${trang.doc.wpId}` : `${trang.loai}:payload-${trang.doc.id}` },

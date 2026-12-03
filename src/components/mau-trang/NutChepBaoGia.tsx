@@ -9,7 +9,7 @@ import s from "./NutChepBaoGia.module.css";
  * "Chép cấu hình báo giá" (bản đầy đủ của phần mềm báo giá, baoGia.dayDu — KHÔNG phải toàn bộ bảng thông số nên không gọi
  * "Chép đầy đủ", đổi tên 02/12). Nội dung chép nguyên văn hai trường đó, số dòng đếm từ chính nội dung. Trình duyệt chặn bộ nhớ tạm (trang http, quyền) → hiện khung chữ đã chọn sẵn để chép tay (Ctrl+C).
  */
-export function NutChepBaoGia({ ngan, dayDu }: { ngan: string; dayDu: string; ma?: string | null }) {
+export function NutChepBaoGia({ ngan, dayDu }: { ngan: string; dayDu: string }) {
   const [tb, setTb] = useState("");
   const [tay, setTay] = useState<string | null>(null);
   const khung = useRef<HTMLTextAreaElement>(null);

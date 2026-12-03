@@ -158,7 +158,7 @@ export default async function TaiNguyen() {
         </a>
       </MoDau>
 
-      <section className={`${v.khoi} ${k.thuVien}`} aria-labelledby="thu-vien">
+      <section className={v.khoi} aria-labelledby="thu-vien">
         <div className={k.dauThuVien}>
           <h2 id="thu-vien" className={v.h2}>
             Thư viện tài liệu PDF

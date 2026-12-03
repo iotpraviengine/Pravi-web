@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { FormBaoGia } from "@/components/FormBaoGia";
 import { docLienHe } from "@/lib/lienHe";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, TEN_HIEN_THI } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Liên hệ",
@@ -18,7 +18,7 @@ export default async function LienHe() {
   return (
     <main className="container section-sm">
       {/* Người dùng 21/11: đầu trang căn giữa như các trang con khác; form và thông tin bên dưới vẫn hai cột. */}
-      <h1 className="headline center">Liên hệ SKV Lighting</h1>
+      <h1 className="headline center">Liên hệ {TEN_HIEN_THI}</h1>
       <p className="lead center" style={{ marginTop: 12, maxWidth: 680, marginInline: "auto" }}>
         Gọi hotline, nhắn Zalo hoặc gửi vài thông tin bên dưới. Kỹ thuật SKV gọi lại để hỏi thêm.
       </p>

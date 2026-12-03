@@ -580,12 +580,11 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                   <section className={s.cta} aria-labelledby="keu-goi">
                     <h2 id="keu-goi">{keuGoi?.tieuDe?.trim() || "Cần tư vấn thiết bị cho chương trình của bạn?"}</h2>
                     <p>{keuGoi?.moTa?.trim() || "Gửi nhu cầu và cấu hình hiện có để kỹ thuật SKV tư vấn giải pháp phù hợp."}</p>
+                    {/* A4 (chốt 27/11): bài viết không có nút gọi, không nút báo giá — nút báo giá chỉ ở chi tiết và nhóm sản phẩm. */}
                     <div className={s.ctaNut}>
                       <a href={lh.zaloUrl} target="_blank" rel="noopener noreferrer" className={s.ctaChinh}>
                         Nhắn Zalo
                       </a>
-                      <a href={lh.tel}>Gọi {lh.hotline}</a>
-                      <Link href="/bao-gia/" prefetch={false}>Gửi yêu cầu báo giá</Link>
                     </div>
                     {lienKetCta ? (
                       <a href={lienKetCta} className={s.ctaThem}>
@@ -648,9 +647,6 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                         <a href={lh.zaloUrl} target="_blank" rel="noopener noreferrer" className={s.ctaChinh}>
                           Nhắn Zalo
                         </a>
-                        <Link href="/bao-gia/" prefetch={false}>
-                          Gửi yêu cầu báo giá
-                        </Link>
                       </div>
                     ) : null}
                   </div>

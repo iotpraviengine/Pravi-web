@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { getPayload } from "payload";
 
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
-import { absolute } from "@/lib/site";
+import { absolute, siteUrl } from "@/lib/site";
 
 /**
  * Sitemap (T082, FR-012): mọi trang đang sống mà khách đọc được (bản đã xuất bản, chưa vào thùng rác), URL chuẩn có "/" cuối,
@@ -31,7 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dd = await payload.find({ collection: "duong-dan", limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { slug: true, loai: true, tro: true } });
 
   const ra = new Map<string, MetadataRoute.Sitemap[number]>();
-  for (const p of CO_DINH) ra.set(p, { url: absolute(p), changeFrequency: p === "/" ? "weekly" : "daily", priority: p === "/" ? 1 : 0.8 });
+  // Trang chủ có "/" như canonical (rà 03/12).
+  for (const p of CO_DINH) ra.set(p, { url: p === "/" ? `${siteUrl}/` : absolute(p), changeFrequency: p === "/" ? "weekly" : "daily", priority: p === "/" ? 1 : 0.8 });
   for (const d of dd.docs as unknown as { slug: string; loai: string; tro: string }[]) {
     const bang = congKhai.get(d.loai as Loai);
     if (!bang?.has(String(d.tro))) continue; // loại không công khai (cổng thử) hoặc tài liệu khách không đọc được

@@ -70,6 +70,22 @@ export async function POST(request: Request) {
     return laForm ? html(500, trangFormLoi({}, { soDienThoai: "Chưa gửi được. Vui lòng gọi 0968 240 789." }, "0968 240 789")) : json(500, { ok: false, loi: "Chưa gửi được. Vui lòng gọi 0968 240 789." });
   }
 
+  // Rà 03/12 (phiếu 09): khi từ chối form trình duyệt (429/503) vẫn đọc lại chữ khách đã gõ để dựng lại form, không lưu gì.
+  const nhapDeHien = async (): Promise<Record<string, string>> => {
+    if (kieu !== "application/x-www-form-urlencoded") return {};
+    try {
+      const f = new URLSearchParams(await docCoGioiHan(request, TOI_DA_BYTE));
+      const r: Record<string, string> = {};
+      for (const k of TRUONG) {
+        const ds = f.getAll(k);
+        if (ds.length === 1 && k !== "website") r[k] = ds[0];
+      }
+      return r;
+    } catch {
+      return {};
+    }
+  };
+
   // 1) Giới hạn tần suất — trước khi đọc body (mọi lần gửi đều được tính, kể cả body lỗi).
   const ip = layIp(request.headers);
   let duocGui: boolean;
@@ -80,12 +96,12 @@ export async function POST(request: Request) {
     console.error("[bao-gia] bộ đếm tần suất lỗi:", maLoi(err));
     const so = await hotline();
     const loi = `Chưa gửi được lúc này. Vui lòng thử lại sau ít phút hoặc gọi ${so}.`;
-    return laForm ? html(503, trangFormLoi({}, { soDienThoai: loi }, so)) : json(503, { ok: false, loi });
+    return laForm ? html(503, trangFormLoi(await nhapDeHien(), { soDienThoai: loi }, so)) : json(503, { ok: false, loi });
   }
   if (!duocGui) {
     const so = await hotline();
     const loi = `Bạn gửi hơi nhanh, thử lại sau ít phút hoặc gọi ${so}.`;
-    return laForm ? html(429, trangFormLoi({}, { soDienThoai: loi }, so)) : json(429, { ok: false, loi });
+    return laForm ? html(429, trangFormLoi(await nhapDeHien(), { soDienThoai: loi }, so)) : json(429, { ok: false, loi });
   }
 
   // 2) Chỉ hai media type được hỗ trợ.

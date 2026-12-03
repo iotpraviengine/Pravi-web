@@ -10,7 +10,7 @@ import { ChanTrang } from "@/components/ChanTrang";
 import { NutNoi } from "@/components/NutNoi";
 import { docDieuHuong } from "@/lib/dieuHuong";
 import { docLienHe } from "@/lib/lienHe";
-import { siteUrl, TEN_HIEN_THI } from "@/lib/site";
+import { ogChung, siteUrl, TEN_HIEN_THI } from "@/lib/site";
 import "../globals.css";
 import s from "./khung.module.css";
 
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: TEN_HIEN_THI, template: `%s – ${TEN_HIEN_THI}` },
   robots: choIndex ? { index: true, follow: true } : { index: false, follow: false },
+  // Không đặt og:title chung: trang tĩnh không khai OG thì Facebook/Zalo lấy <title> của trang thay vì một tên chung.
+  openGraph: ogChung(),
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };

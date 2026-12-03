@@ -112,6 +112,10 @@ export function GoiYTim({
         aria-activedescendant={hien && chon >= 0 ? idMuc(chon) : undefined}
         autoComplete="off"
       />
+      {/* Rà 03/12 (phiếu 11): báo cho trình đọc màn hình khi gợi ý tải xong; vùng luôn có trong DOM để aria-live hoạt động. */}
+      <p className="sr-only" role="status" aria-live="polite">
+        {hien ? (muc.length ? `Có ${ket.sp.length + ket.bai.length} gợi ý, dùng phím mũi tên để chọn.` : "Không có gợi ý phù hợp.") : ""}
+      </p>
       <div className={s.hop} hidden={!hien}>
         {hien && ket.sua ? (
           <p className={s.ghi}>

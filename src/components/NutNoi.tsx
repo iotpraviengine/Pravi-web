@@ -1,5 +1,7 @@
 import QRCode from "qrcode";
 
+import { TEN_HIEN_THI } from "@/lib/site";
+
 import { HopLienHe } from "./HopLienHe";
 import s from "./NutNoi.module.css";
 
@@ -27,7 +29,7 @@ export async function NutNoi({ zalo, zaloUrl, hotline, tel, className }: { zalo:
       <div id="hop-zalo" popover="auto" className={s.hop} role="dialog" aria-labelledby="hop-zalo-ten">
         <div className={s.hopDau}>
           <p id="hop-zalo-ten" className={s.hopTen}>
-            Liên hệ SKV Lighting
+            Liên hệ {TEN_HIEN_THI}
           </p>
           <button type="button" className={s.dong} popoverTarget="hop-zalo" popoverTargetAction="hide" aria-label="Đóng">
             <svg viewBox="0 0 20 20" aria-hidden="true">

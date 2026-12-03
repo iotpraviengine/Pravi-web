@@ -91,7 +91,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
       </div>
       <DaiLogoChay />
 
-      <BoLocCot t={t} nhom={r.nhom} soTatCa={r.soTatCa} hang={r.hang} moiTruong={r.moiTruong} buoc={r.buoc} chip={r.chip} soKq={r.kq.length} tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}>
+      <BoLocCot t={t} nhom={r.nhom} hang={r.hang} moiTruong={r.moiTruong} buoc={r.buoc} chip={r.chip} soKq={r.kq.length} tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}>
         <div className={k.luoiSp}>
           {theSapXep.map((x, i) => (
             <TheSanPham key={x.id} sp={x} som={i < 4} />
