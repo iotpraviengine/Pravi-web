@@ -26,13 +26,18 @@ type Props = {
   phu?: string;
   /** Trang hãng (27/11): một hàng gọn trên máy tính (không dải nền, ô chọn hẹp), điện thoại như cũ. */
   gon?: boolean;
+  /**
+   * Trang nhóm sản phẩm (03/12): một thanh "106 sản phẩm ····· [Hãng ▾] [Sắp xếp ▾]" — không dải nền, không tiêu đề "Lọc sản
+   * phẩm". Điện thoại: các ô xuống hàng ngay dưới số; chỉ gom vào nút "Bộ lọc" khi có hơn hai ô lọc.
+   */
+  thanh?: { dem: string; sapXep: { giaTri: string; nhan: string }[] };
   children?: ReactNode;
 };
 
 const khongDangKy = () => () => {};
 const RONG: ThamSoLoc = { nhom: null, hang: null, moiTruong: null, buoc: null, trang: 1 };
 
-export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, children }: Props) {
+export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, thanh, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -42,6 +47,10 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
   const nutDong = useRef<HTMLButtonElement>(null);
   const idTam = useId();
   const loc = coLoc(t);
+  // Thanh trang nhóm: ít ô thì để ngay trên trang (không tấm lọc) — không tạo bước bấm thừa cho hai ô chọn.
+  const coTam = !thanh || truong.length > 2;
+  // "Xóa bộ lọc" giữ cách xếp đang chọn (xếp không phải điều kiện lọc).
+  const rong: ThamSoLoc = { ...RONG, ...(t.sx ? { sx: t.sx } : {}) };
 
   // Thông báo "đã bỏ điều kiện": giữ qua lần thay URL chuẩn (bản dựng sau không còn gì để bỏ), xóa khi khách đổi tiếp.
   const [baoBo, datBaoBo] = useState(boDi);
@@ -77,9 +86,9 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const chuan = new URLSearchParams(chuoiLoc(t));
-    const lech = [...THAM_SO_LOC, "trang" as const].some((x) => (p.get(x) ?? "") !== (chuan.get(x) ?? "") || p.getAll(x).length > 1);
+    const lech = [...THAM_SO_LOC, "sx" as const, "trang" as const].some((x) => (p.get(x) ?? "") !== (chuan.get(x) ?? "") || p.getAll(x).length > 1);
     if (!lech) return;
-    for (const x of [...THAM_SO_LOC, "trang"]) p.delete(x);
+    for (const x of [...THAM_SO_LOC, "sx", "trang"]) p.delete(x);
     for (const [a, b] of chuan) p.set(a, b);
     const s = p.toString();
     router.replace(goc + (s ? `?${s}` : ""), { scroll: false });
@@ -130,7 +139,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
     <div className={k.vung} data-dang-tai={dangTai || undefined}>
       <form
         ref={form}
-        className={`${k.form} ${daSan ? k.daSan : ""} ${gon ? k.gon : ""}`}
+        className={`${k.form} ${daSan && coTam ? k.daSan : ""} ${gon ? k.gon : ""} ${thanh ? k.thanh : ""}`}
         action={goc}
         method="get"
         aria-labelledby={`${idTam}-tieu-de`}
@@ -139,6 +148,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
           dong();
         }}
       >
+        {thanh ? <p className={k.dem}>{dangTai ? "Đang cập nhật…" : thanh.dem}</p> : null}
         <div className={k.dauDong}>
           <h2 id={`${idTam}-tieu-de`} className={k.tieuDe}>
             Lọc sản phẩm
@@ -184,7 +194,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
                     aria-describedby={f.phu ? `${idO}-phu` : undefined}
                     onChange={(e) => di(doiTruong(t, f, e.currentTarget.value))}
                   >
-                    <option value="">{gon ? `${f.nhan}: tất cả` : f.tatCa}</option>
+                    <option value="">{gon || thanh ? `${f.nhan}: tất cả` : f.tatCa}</option>
                     {f.ds.map((x) => (
                       <option key={x.giaTri} value={x.giaTri}>
                         {x.nhan} ({dinhDangSo(x.so)}{x.boBot ? ", bỏ bớt điều kiện khác" : ""})
@@ -199,6 +209,27 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
                 </div>
               );
             })}
+            {thanh ? (
+              <div className={k.o}>
+                <label htmlFor="loc-sx">Sắp xếp</label>
+                <select
+                  key={`sx:${t.sx ?? ""}`}
+                  id="loc-sx"
+                  name="sx"
+                  defaultValue={t.sx ?? ""}
+                  onChange={(e) => {
+                    const v = e.currentTarget.value;
+                    di({ ...t, sx: v === "ten" || v === "buoc" ? v : undefined, trang: 1 });
+                  }}
+                >
+                  {thanh.sapXep.map((x) => (
+                    <option key={x.giaTri} value={x.giaTri}>
+                      Sắp xếp: {x.nhan.charAt(0).toLocaleLowerCase("vi") + x.nhan.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
             <noscript>
               <button type="submit" className="btn btn-primary">
                 Áp dụng
@@ -207,7 +238,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
           </div>
           <div className={k.chanTam}>
             {chip.length ? (
-              <button type="button" className={k.nutXoaTam} onClick={() => di(RONG)}>
+              <button type="button" className={k.nutXoaTam} onClick={() => di(rong)}>
                 Xóa bộ lọc
               </button>
             ) : null}
@@ -219,14 +250,14 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
         {chip.length ? (
           <ul className={k.dangLoc} aria-label="Điều kiện đang lọc">
             {/* Trang hãng một ô: ô chọn đã cho biết đang lọc gì — không lặp tên trong thẻ, chỉ còn "Xóa bộ lọc" (rà 28/11). */}
-            {gon && truong.length <= 1 ? null : chip.map(chipNoi)}
+            {(gon || thanh) && truong.length <= 1 ? null : chip.map(chipNoi)}
             <li>
               <a
                 className={k.xoa}
-                href={goc}
+                href={goc + chuoiLoc(rong)}
                 onClick={(e) => {
                   e.preventDefault();
-                  di(RONG);
+                  di(rong);
                 }}
               >
                 Xóa bộ lọc
@@ -234,7 +265,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, child
             </li>
           </ul>
         ) : null}
-        <p className={k.trangThai} role="status" aria-live="polite">
+        <p className={`${k.trangThai} ${thanh && baoBo.length && !dangTai ? k.hienBo : ""}`} role="status" aria-live="polite">
           {trangThai}
           {!dangTai && baoBo.length ? <span className={k.boDi}> Đã bỏ {baoBo.join(", ")} vì không còn sản phẩm phù hợp với các điều kiện khác.</span> : null}
         </p>

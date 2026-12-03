@@ -250,3 +250,28 @@ describe("sắp tên có số thập phân (rà 28/11)", () => {
     expect([...ds].sort(soSanhTen).map((t) => t.match(/P[\d.]+/)![0])).toEqual(["P0.9", "P1.25", "P1.5625", "P1.875", "P2", "P2.5", "P10"]);
   });
 });
+
+describe("cách xếp ở trang nhóm (03/12)", () => {
+  it("sx hợp lệ vào URL sau các điều kiện lọc, không tính là đang lọc; giá trị lạ bị bỏ", () => {
+    expect(docThamSo({ hang: "boe", sx: "ten", trang: "2" })).toEqual(T({ hang: "boe", sx: "ten", trang: 2 }));
+    expect(docThamSo({ sx: "gia" }).sx).toBeUndefined();
+    expect(coLoc(docThamSo({ sx: "buoc" }))).toBe(false);
+    expect(chuoiLoc({ hang: "boe", sx: "ten", trang: 2 })).toBe("?hang=boe&sx=ten&trang=2");
+  });
+  it("làm sạch điều kiện giữ cách xếp", async () => {
+    const { lamSach } = await import("../../src/lib/boLocSanPham");
+    const nc0: NguCanh = { cay: cay(), hangTheoSlug: new Map(), phamVi: null };
+    expect(lamSach([], T({ hang: "khong-co", sx: "ten" }), nc0).t.sx).toBe("ten");
+  });
+  it("xếp theo tên và theo bước điểm ảnh nhỏ nhất (chưa có bước xuống cuối)", async () => {
+    const { sapXepTheo } = await import("../../src/lib/boLocSanPham");
+    const nc0: NguCanh = { cay: cay(), hangTheoSlug: new Map(), phamVi: null };
+    const ds: SpLoc[] = [
+      { id: 1, ten: "B P10", buoc: [10] },
+      { id: 2, ten: "A không bước" },
+      { id: 3, ten: "C P2.5", buoc: [2.5, 3.9] },
+    ];
+    expect(sapXepTheo(ds, nc0, "ten").map((x) => x.id)).toEqual([2, 1, 3]);
+    expect(sapXepTheo(ds, nc0, "buoc").map((x) => x.id)).toEqual([3, 1, 2]);
+  });
+});

@@ -33,14 +33,14 @@ test.describe("tìm kiếm — top 3 (tests/fixtures/tim-kiem.json)", () => {
 /** Số trong nhãn lựa chọn "Tên (12)". */
 const soCua = (nhan: string) => Number(nhan.match(/\(([\d.]+)\)\s*$/)?.[1].replace(/\./g, ""));
 const luaChon = (page: Page, id: string) => page.locator(`${id} option`).evaluateAll((os) => os.map((o) => ({ giaTri: (o as HTMLOptionElement).value, nhan: o.textContent ?? "" })).filter((o) => o.giaTri));
-const trangThai = (page: Page) => page.locator('[role="status"][aria-live="polite"]');
 // Mỗi lần đổi ô là một lần máy chủ dựng lại trang (máy dev: 3–5 giây) — URL đổi khi bản dựng mới về.
 const ex = expect.configure({ timeout: 20_000 });
 /** Chọn trong một ô; trên điện thoại các ô nằm trong tấm lọc → mở tấm trước. */
-async function chon(page: Page, id: string, giaTri: string) {
+async function chon(page: Page, id: string, giaTri: string, coTam = true) {
   // Điện thoại: trước khi trang chạy JavaScript các ô hiện thẳng (chế độ không JS); chạy xong thì ô gói vào tấm lọc đóng và
   // nút "Bộ lọc" mới hiện. Chờ nút hiện (đã hydrate) rồi mới mở tấm — tránh chọn trúng lúc ô sắp bị gói lại (25/11).
-  if ((page.viewportSize()?.width ?? 1440) < 768) {
+  // Trang nhóm ít ô (03/12, coTam = false): không có tấm lọc, ô nằm thẳng trên trang.
+  if (coTam && (page.viewportSize()?.width ?? 1440) < 768) {
     const nut = page.getByRole("button", { name: /^Bộ lọc/ });
     await ex(nut).toBeVisible();
     if (!(await page.locator(id).isVisible())) await nut.click();
@@ -220,17 +220,34 @@ test.describe("bộ lọc: ô liên kết, chip, URL", () => {
     await ex(demSp(page)).toHaveText(`${so.toLocaleString("vi-VN")} sản phẩm`);
   });
 
-  test("trang nhóm: bộ lọc loại con, hãng, thuộc tính của chính nhóm; trang lọc noindex", async ({ page }) => {
-    await page.goto("/man-hinh-led/");
-    await expect(page.locator("#loc-nhom")).toHaveCount(0);
-    const loai = await luaChon(page, "#loc-loai");
-    expect(loai.length).toBeGreaterThan(1);
-    await chon(page, "#loc-loai", loai[0].giaTri);
-    await ex(page).toHaveURL(new RegExp(`/man-hinh-led/\\?nhom=${loai[0].giaTri}$`));
-    await ex(trangThai(page)).toContainText(`${soCua(loai[0].nhan).toLocaleString("vi-VN")} sản phẩm phù hợp`);
+  test("trang nhóm: hàng nhóm thay ô Loại, số đếm khớp danh sách, đường dẫn cũ ?nhom= sang trang nhóm con", async ({ page }) => {
+    await page.goto("/bo-xu-ly-hinh-anh-va-dieu-khien/");
+    await expect(page.locator("#loc-nhom, #loc-loai")).toHaveCount(0);
+    const hang = page.getByRole("navigation", { name: "Loại thiết bị" });
+    await expect(hang.locator('[aria-current="page"]')).toContainText("Tất cả");
+    const muc = await hang.locator("a").evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href")!, chu: a.textContent ?? "" })));
+    expect(muc.length).toBeGreaterThan(1);
+    const so = (t: string) => Number(t.match(/\(([\d.]+)\)/)![1].replace(/\./g, ""));
+    await hang.locator("a").first().click();
+    await page.waitForURL((u) => u.pathname + u.search === muc[0].href, { timeout: 20_000 });
+    await ex(page.getByRole("navigation", { name: "Loại thiết bị" }).locator('[aria-current="page"]')).toContainText(`(${so(muc[0].chu).toLocaleString("vi-VN")})`);
+    await expect(page.locator("#san-pham form p").first()).toContainText(`${so(muc[0].chu).toLocaleString("vi-VN")} sản phẩm`);
+    // Đường dẫn cũ (ô Loại cũ): chuyển sang trang nhóm con, về trang 1.
+    const slug = muc[0].href.split("/")[1];
+    await page.goto(`/bo-xu-ly-hinh-anh-va-dieu-khien/?nhom=${slug}&trang=2`);
+    await ex(page).toHaveURL(new RegExp(`/${slug}/$`));
+  });
+
+  test("trang nhóm: lọc hãng là trang noindex, bỏ lọc có canonical", async ({ page }) => {
+    await page.goto("/bo-xu-ly-hinh-anh-va-dieu-khien/");
+    const hang = await luaChon(page, "#loc-hang");
+    expect(hang.length).toBeGreaterThan(1);
+    await chon(page, "#loc-hang", hang[0].giaTri, false);
+    await page.waitForURL((u) => u.search === `?hang=${hang[0].giaTri}`, { timeout: 20_000 });
+    await ex(page.locator("#san-pham form p").first()).toContainText(`${soCua(hang[0].nhan).toLocaleString("vi-VN")} /`);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    await page.goto("/man-hinh-led/");
+    await page.goto("/bo-xu-ly-hinh-anh-va-dieu-khien/");
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   });
 });
