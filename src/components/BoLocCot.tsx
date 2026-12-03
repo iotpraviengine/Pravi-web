@@ -25,13 +25,15 @@ type Props = {
   soKq: number;
   /** Tiêu đề khối kết quả: tên nhóm đang chọn hoặc "Tất cả sản phẩm". */
   tieuDe: string;
+  /** Dải giải pháp gợi ý (người dùng 03/12, ô khoanh đỏ cạnh tiêu đề): dẫn tới trang giải pháp có công trình và cấu hình gợi ý. */
+  giaiPhap?: { href: string; ten: string; anh: string }[];
   children: ReactNode;
 };
 
 const GOC = "/san-pham/";
 const HANG_DAU = 8;
 
-export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, children }: Props) {
+export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, giaiPhap, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -195,6 +197,21 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, c
           <p className={k.dem} role="status" aria-live="polite">
             {dangTai ? "Đang cập nhật…" : chip.length ? `${dinhDangSo(soKq)} sản phẩm` : ""}
           </p>
+          {giaiPhap?.length && !chip.length ? (
+            <nav className={k.giaiPhap} aria-label="Giải pháp gợi ý">
+              <ul>
+                {giaiPhap.map((g) => (
+                  <li key={g.href}>
+                    <a href={g.href} className={k.gp}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nhỏ 40px trong public/, không cần tối ưu */}
+                      <img src={g.anh} alt="" width={40} height={40} loading="lazy" decoding="async" />
+                      {g.ten}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
           <label className={k.sapXep}>
             <span>Sắp xếp</span>
             <select key={t.sx} name="sx" form="loc-san-pham" defaultValue={t.sx} onChange={(e) => batDau(() => router.push(GOC + chuoiNhieu({ ...t, sx: e.currentTarget.value as KieuSapXep, trang: 1 }), { scroll: false }))}>
