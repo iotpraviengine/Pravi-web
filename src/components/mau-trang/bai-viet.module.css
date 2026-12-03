@@ -220,8 +220,8 @@
 /* Tài liệu đính kèm, sản phẩm liên quan — như "Related products" của Luxwave */
 .dsKhung { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
 @media (min-width: 640px) { .dsKhung { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.dsKhung a { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--lx-line); border-radius: 8px; background: #fff; color: var(--lx-ink); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-.dsKhung a:hover { border-color: color-mix(in srgb, var(--lx-ink) 60%, transparent); transform: translateY(-1px); }
+.dsKhung a { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--lx-line); border-radius: 8px; background: #fff; color: var(--lx-ink); text-decoration: none; transition: border-color 0.2s; }
+.dsKhung a:hover { border-color: color-mix(in srgb, var(--lx-ink) 60%, transparent); }
 .dsKhung .nhanNho { display: block; margin-bottom: 2px; letter-spacing: 0.08em; }
 .dsKhung b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
 .dsKhung a:hover b { color: var(--lx-red); }
@@ -259,8 +259,9 @@
 .lienQuan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 @media (min-width: 640px) { .lienQuan ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .lienQuan ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
-.lienQuan a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--lx-line); border-radius: 8px; background: #fff; color: var(--lx-ink); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-.lienQuan a:hover { border-color: color-mix(in srgb, var(--lx-ink) 60%, transparent); transform: translateY(-2px); }
+.lienQuan a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--lx-line); border-radius: 8px; background: #fff; color: var(--lx-ink); text-decoration: none; transition: border-color 0.2s; }
+/* 03/12 (họp): rê chuột không nhấc thẻ — chỉ đậm viền và đổi màu tên, thẻ đứng yên. */
+.lienQuan a:hover { border-color: color-mix(in srgb, var(--lx-ink) 60%, transparent); }
 .lienQuan img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--lx-subtle); }
 .lienQuan .chu { display: grid; gap: 8px; padding: 20px; }
 .lienQuan b { font-size: 17px; font-weight: 600; line-height: 1.35; }

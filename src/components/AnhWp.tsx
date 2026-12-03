@@ -14,6 +14,7 @@ export async function AnhWp({
   som,
   className,
   style,
+  khung,
 }: {
   src: string;
   alt: string;
@@ -24,8 +25,14 @@ export async function AnhWp({
   som?: boolean;
   className?: string;
   style?: CSSProperties;
+  /** Tỷ lệ khung hiển thị (rộng/cao, vd 16 / 10) khi khung cắt ảnh bằng `cover`. Ảnh lệch tỷ lệ tới mức cover chỉ còn thấy
+   * dưới 70% (poster dọc, banner rất ngang — họp 03/12: "ảnh Tin tức bị crop sai") thì hiện trọn ảnh (`contain`) trên nền khung. */
+  khung?: number;
 }) {
   const a = await anhDapUng(src);
+  const r = a.width && a.height ? a.width / a.height : null;
+  const lech = khung && r ? Math.min(r, khung) / Math.max(r, khung) < 0.7 : false;
+  const kieu = lech ? { objectFit: "contain" as const, ...style } : style;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- ảnh WordPress phục vụ tĩnh qua Caddy, không qua next/image
     <img
@@ -36,7 +43,8 @@ export async function AnhWp({
       height={a.height}
       alt={alt}
       className={className}
-      style={style}
+      style={kieu}
+      data-tron={lech ? "" : undefined}
       decoding="async"
       {...(uuTien ? { fetchPriority: "high" as const } : som ? {} : { loading: "lazy" as const })}
     />

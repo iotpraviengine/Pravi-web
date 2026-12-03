@@ -114,11 +114,11 @@
   background: #fff;
   color: var(--text);
   text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease);
 }
+/* 03/12 (họp): rê chuột không đổ bóng (DESIGN.md Flat Page Rule) — viền nhấn nhẹ và tên đổi màu. */
 .oDong:hover {
   border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-  box-shadow: 0 6px 18px -12px rgb(0 0 0 / 0.25);
 }
 .oDong:hover .oDongTen {
   color: var(--accent);

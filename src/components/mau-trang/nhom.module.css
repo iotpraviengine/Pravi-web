@@ -68,11 +68,8 @@
   color: var(--text);
   text-align: center;
   text-decoration: none;
-  transition: box-shadow var(--dur-fast) var(--ease);
 }
-.oLoai:hover {
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.28);
-}
+/* 03/12 (họp): rê chuột không đổ bóng (DESIGN.md Flat Page Rule) — chỉ tên đổi màu. */
 .oLoai:hover .oLoaiTen {
   color: var(--accent);
 }
