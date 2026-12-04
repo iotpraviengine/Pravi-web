@@ -159,7 +159,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
   const slugLogo = (th?.slug ?? n.slug).replace(/-mled$/, "");
   const logoSang =
     anhDau([th?.logoNenSang])?.url ??
-    (slugLogo === "skv" ? "/images/brand/skv-logo-cam.svg" : null) ??
+    (slugLogo === "skv" ? "/images/brand/skv-logo-chinh-thuc.svg" : null) ??
     (/^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? `/images/brands/logos/${slugLogo}-light.png` : null);
   const gioiThieu = th?.gioiThieu?.trim() || n.moTa || null;
   const gioiThieuDayDu = th?.gioiThieuDayDu?.trim() || null;

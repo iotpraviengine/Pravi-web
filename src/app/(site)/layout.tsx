@@ -53,7 +53,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <header className={s.dau}>
           {/* prefetch tắt: tải trước trang chủ kéo CSS/JS trang chủ vào lúc trang con đang dựng (Fable rà LCP 21/11). */}
           <Link href="/" prefetch={false} className={s.thuongHieu} aria-label={`${TEN_HIEN_THI} — Trang chủ`}>
-            <img src="/images/brand/skv-logo-cam.svg" width={1487} height={925} alt="" decoding="async" />
+            <img src="/images/brand/skv-logo-chinh-thuc.svg" width={1487} height={925} alt="" decoding="async" />
             <span className={s.tenThuongHieu}>{TEN_HIEN_THI}</span>
           </Link>
           {/* Máy tính: đầu trang một hàng như trang chủ — tìm kiếm thu thành nút mở ô (details, chạy khi tắt JS). */}

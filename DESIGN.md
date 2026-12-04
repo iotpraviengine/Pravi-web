@@ -5,7 +5,7 @@ colors:
   accent: "#d23a1f"
   accent-hover: "#b8301a"
   link: "#c8321a"
-  brand-logo: "#f44025"
+  brand-logo: "#e85a0a"
   ink: "#1d1d1f"
   ink-2: "#6e6e73"
   ink-soft: "#424245"
@@ -112,7 +112,7 @@ Bảng màu trung tính kiểu showroom, một màu nhấn đỏ dùng tiết ki
 ### Primary
 - **Đỏ SKV** (`accent`): liên kết có mũi tên ("Tất cả sản phẩm →"), chữ tiêu đề thẻ khi rê chuột, nền nút chính khi rê chuột. `accent-hover` cho trạng thái nhấn của nút đỏ hiếm hoi.
 - **Đỏ liên kết** (`link`): liên kết trong đoạn văn trên nền trắng (tương phản 5,3:1).
-- **Đỏ logo** (`brand-logo`): chỉ trong logo, không dùng cho chữ hay nền.
+- **Cam logo** (`brand-logo`, `#e85a0a`): màu của logo elip chính thức (`public/images/brand/skv-logo-chinh-thuc.svg`, chốt 04/12); chỉ trong logo, không dùng cho chữ hay nền.
 
 ### Neutral
 - **Mực** (`ink`): chữ chính, nền nút chính trên nền sáng.

@@ -13,7 +13,7 @@
   --line: rgba(214, 224, 240, 0.14);
 
   /* brand */
-  --brand: #f44025; /* logo colour – decorative only */
+  --brand: #e85a0a; /* cam logo elip chính thức (01/12, file vector public/images/brand/skv-logo-chinh-thuc.svg) – chỉ trang trí */
   /* Đỏ của trang chủ đã duyệt (21/11, bước 7 của sườn). Chữ trắng trên #d23a1f = 4,81:1; khi rê chuột đậm hơn (6:1) vì
      #e04528 của trang chủ chỉ 4,16:1 với chữ trắng cỡ thường. */
   --accent: #d23a1f;
