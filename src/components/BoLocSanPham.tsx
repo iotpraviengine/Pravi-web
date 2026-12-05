@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, 
 
 import { chuoiLoc, coLoc, doiTruong, THAM_SO_LOC, type ChipLoc, type ThamSoLoc, type TruongLoc } from "@/lib/boLocSanPham";
 import { dinhDangSo } from "@/lib/dinhDangSo";
+import type { OThongSo } from "@/lib/hoSoLoc";
 
 import k from "./BoLocSanPham.module.css";
 
@@ -30,7 +31,7 @@ type Props = {
    * Trang nhóm sản phẩm (03/12): một thanh "106 sản phẩm ····· [Hãng ▾] [Sắp xếp ▾]" — không dải nền, không tiêu đề "Lọc sản
    * phẩm". Điện thoại: các ô xuống hàng ngay dưới số; chỉ gom vào nút "Bộ lọc" khi có hơn hai ô lọc.
    */
-  thanh?: { dem: string; sapXep: { giaTri: string; nhan: string }[] };
+  thanh?: { dem: string; sapXep: { giaTri: string; nhan: string }[]; thongSo?: OThongSo[] };
   children?: ReactNode;
 };
 
@@ -47,8 +48,8 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, thanh
   const nutDong = useRef<HTMLButtonElement>(null);
   const idTam = useId();
   const loc = coLoc(t);
-  // Thanh trang nhóm: ít ô thì để ngay trên trang (không tấm lọc) — không tạo bước bấm thừa cho hai ô chọn.
-  const coTam = !thanh || truong.length > 2;
+  // Thanh trang nhóm: tối đa 3 ô thông số + Hãng + Sắp xếp — để ngay trên trang (lưới 2 cột trên điện thoại), không tấm lọc.
+  const coTam = !thanh;
   // "Xóa bộ lọc" giữ cách xếp đang chọn (xếp không phải điều kiện lọc).
   const rong: ThamSoLoc = { ...RONG, ...(t.sx ? { sx: t.sx } : {}) };
 
@@ -179,6 +180,37 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, thanh
             </button>
           </div>
           <div className={k.cacO}>
+            {/* Thông số theo loại (05/12): trước Hãng; mỗi ô một khoảng (ở /san-pham/ chọn được nhiều). */}
+            {thanh?.thongSo?.map((o) => {
+              const dang = t.tt?.[o.url]?.[0] ?? "";
+              const idO = `loc-${o.url.replace(/\./g, "-")}`;
+              return (
+                <div key={o.url} className={k.o}>
+                  <label htmlFor={idO}>{o.nhan}</label>
+                  <select
+                    key={`${o.url}:${dang}`}
+                    id={idO}
+                    name={o.url}
+                    defaultValue={dang}
+                    aria-describedby={`${idO}-phu`}
+                    onChange={(e) => {
+                      const v = e.currentTarget.value;
+                      di({ ...t, tt: { ...(t.tt ?? {}), [o.url]: v ? [v] : [] }, trang: 1 });
+                    }}
+                  >
+                    <option value="">{o.nhan}: tất cả</option>
+                    {o.ds.map((x) => (
+                      <option key={x.giaTri} value={x.giaTri}>
+                        {x.nhan} ({dinhDangSo(x.so)})
+                      </option>
+                    ))}
+                  </select>
+                  <p id={`${idO}-phu`} className={k.phu}>
+                    {o.phu}
+                  </p>
+                </div>
+              );
+            })}
             {truong.map((f) => {
               const idO = `loc-${f.khoa}`;
               return (
@@ -250,7 +282,7 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, thanh
         {chip.length ? (
           <ul className={k.dangLoc} aria-label="Điều kiện đang lọc">
             {/* Trang hãng một ô: ô chọn đã cho biết đang lọc gì — không lặp tên trong thẻ, chỉ còn "Xóa bộ lọc" (rà 28/11). */}
-            {(gon || thanh) && truong.length <= 1 ? null : chip.map(chipNoi)}
+            {(gon || thanh) && truong.length + (thanh?.thongSo?.length ?? 0) <= 1 ? null : chip.map(chipNoi)}
             <li>
               <a
                 className={k.xoa}

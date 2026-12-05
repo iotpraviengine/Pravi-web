@@ -1418,14 +1418,16 @@ a:hover .chanHang [aria-hidden] {
     .luoiBai > * {
       animation: hienLen linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      /* 05/12 (họp 03/12: hiệu ứng nhẹ hơn, không để chữ mờ): xong khi 20% khối vào màn hình, thay vì 55% — trước đây khối
+         dừng ở mép dưới màn hình bị mờ dở dang. */
+      animation-range: entry 0% entry 20%;
     }
   }
 }
 @keyframes hienLen {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;

@@ -17,6 +17,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 import { chonAnhThietBi } from "@/lib/anhThietBi";
+import { tinhOThongSo } from "@/lib/hoSoLoc";
 import { noiDungGiaiPhap, noiDungNhom } from "@/lib/noiDungTrang";
 
 import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
@@ -200,6 +201,9 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         )
       ).filter((x) => x.tatCa || x.dang || x.so > 0)
     : [];
+  // Thông số theo loại (05/12, src/lib/hoSoLoc.ts): trang nhóm loại thiết bị thêm 1–3 ô (tải điểm ảnh, cổng Ethernet ra, công
+  // suất…) vào thanh ngang, trước Hãng — cùng hồ sơ, phép lọc và URL với /san-pham/.
+  const thongSoNhom = coCot ? tinhOThongSo(spPhamVi, bl.t.tt ?? {}, cay, (url) => apLoc(spPhamVi, bl.t, duLieuLoc.nc, url as `f.${string}`)) : [];
   const truongHien = coCot
     ? bl.truong.filter((f) =>
         f.khoa === "loai" ? false : f.khoa === "hang" ? f.ds.length >= 2 || f.giaTri : f.khoa === "moiTruong" ? hopMoiTruong || f.giaTri : f.khoa === "buoc" ? hopBuoc || f.giaTri : true,
@@ -396,6 +400,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
                   ? `${dangLoc ? `${dinhDangSo(bl.kq.length)} / ${dinhDangSo(bl.tong)}` : dinhDangSo(bl.tong)} sản phẩm${soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}`
                   : "Chưa có sản phẩm đang bán",
                 sapXep: dsSapXep,
+                thongSo: thongSoNhom,
               }}
             >
               {luoiSp}

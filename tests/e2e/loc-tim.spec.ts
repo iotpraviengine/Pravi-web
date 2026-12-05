@@ -258,3 +258,25 @@ test.describe("tìm kiếm", () => {
     await expect(page.locator("#kq-san-pham")).toBeVisible();
   });
 });
+
+test.describe("thông số theo loại (05/12)", () => {
+  test("/san-pham/: Bộ xử lý + Card nhận không có Bước điểm ảnh; lọc tải chỉ thu hẹp bộ xử lý, card nhận còn", async ({ page }) => {
+    await page.goto("/san-pham/?nhom=bo-xu-ly-hinh-anh-va-dieu-khien&loai=bo-xu-ly-hinh-anh&loai=card-led&f.bxl.tai=8-13");
+    const loc = page.locator('form[aria-label="Lọc sản phẩm"]');
+    await expect(loc.locator("legend", { hasText: "Bước điểm ảnh" })).toHaveCount(0);
+    await expect(loc.locator("legend", { hasText: "Tải điểm ảnh" })).toHaveCount(1);
+    await expect(page.getByRole("link", { name: /Bỏ điều kiện Bộ xử lý hình ảnh · Tải: từ 8 đến dưới 13 triệu/ })).toHaveCount(1);
+    await expect(page.getByText(/Thông số chỉ lọc loại tương ứng: .*Card nhận/)).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("trang Bộ xử lý hình ảnh: ô tải điểm ảnh trên thanh ngang, URL f.bxl.tai", async ({ page }) => {
+    await page.goto("/bo-xu-ly-hinh-anh/");
+    const o = page.locator("#loc-f-bxl-tai");
+    await expect(o).toBeVisible();
+    const lc = await o.locator("option").evaluateAll((os) => os.map((x) => (x as HTMLOptionElement).value).filter(Boolean));
+    expect(lc.length).toBeGreaterThan(1);
+    await o.selectOption(lc[0]);
+    await page.waitForURL((u) => u.search === `?f.bxl.tai=${lc[0]}`, { timeout: 20_000 });
+  });
+});

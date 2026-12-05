@@ -59,7 +59,7 @@ const ds: SpLoc[] = [
   { id: 20, ten: "Màn hình LED P2.5 trong nhà", nhomChinh: 13, thuongHieu: 200, buoc: [2.5] },
 ];
 
-const T = (x: Partial<ThamSoNhieu> = {}): ThamSoNhieu => ({ nhom: null, loai: [], hang: [], moiTruong: null, buoc: null, sx: "mac-dinh", trang: 1, ...x });
+const T = (x: Partial<ThamSoNhieu> = {}): ThamSoNhieu => ({ nhom: null, loai: [], hang: [], moiTruong: null, buoc: null, tt: {}, sx: "mac-dinh", trang: 1, ...x });
 const ids = (a: SpLoc[]) => a.map((x) => x.id).sort((p, q) => p - q);
 
 describe("bộ lọc nhiều lựa chọn /san-pham/ (28/11)", () => {

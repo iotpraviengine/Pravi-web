@@ -8,6 +8,7 @@ import { anhBiaCongTrinh, dichCongTrinh, NHAN_KHONG_GIAN, nhanKhongGian, type An
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { docSoTrang, MOI_TRANG_CONG_TRINH, tongSoTrang } from "@/lib/phanTrang";
 import { siteUrl } from "@/lib/site";
+import { BannerThuongHieu } from "@/components/BannerThuongHieu";
 
 /**
  * /cong-trinh/ "Dự án và công trình" (T069; làm lại 01/12; tối ưu 02/12 theo yêu cầu của Mạnh):
@@ -89,8 +90,10 @@ export default async function CongTrinhPage({ searchParams }: Props) {
   const nhanKg = kg ? NHAN_KHONG_GIAN[kg].toLowerCase() : "";
 
   return (
-    <main className="container">
-      <div className={`${s.dau} ${s.dauDuAn}`}>
+    <>
+      <BannerThuongHieu />
+      <main className="container">
+      <div className="sr-only">
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
@@ -204,5 +207,6 @@ export default async function CongTrinhPage({ searchParams }: Props) {
         }}
       />
     </main>
+      </>
   );
 }

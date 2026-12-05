@@ -1,0 +1,170 @@
+/* Dải thương hiệu SKV Group (phương án 1, 05/12). Nền sáng ấm, viền cam mảnh bên phải, elip cam lấy dáng logo.
+   Elip phải nằm trọn trong dải ở mọi khổ (đã đo bằng hình elip xoay thật ở 1440/1280/1024/390/360). */
+.bth {
+  position: relative;
+  height: 156px;
+  overflow: hidden;
+  background: #faf7f2;
+  border-bottom: 1px solid #e7e3df;
+}
+.bth::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--brand);
+}
+.trong {
+  position: relative;
+  height: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.chu {
+  flex: 1;
+  min-width: 0;
+  max-width: 620px;
+}
+.chu p {
+  margin: 0;
+}
+.tieu {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink, #1d1d1f);
+  text-wrap: balance;
+}
+.ho {
+  margin-top: 14px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #424245;
+}
+.cham {
+  color: var(--brand);
+  font-weight: 700;
+}
+.hinh {
+  position: relative;
+  flex: 0 0 480px;
+  height: 148px;
+}
+.vong {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 446px;
+  height: 120px;
+  border: 1px solid var(--brand);
+  border-radius: 50%;
+  transform: rotate(-9deg);
+  opacity: 0.55;
+}
+.den,
+.led {
+  position: absolute;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 8px 7px #0002);
+}
+.den {
+  left: 60px;
+  bottom: 9px;
+  height: 136px;
+}
+.led {
+  left: 190px;
+  bottom: 19px;
+  height: 110px;
+}
+
+@media (max-width: 1100px) {
+  .hinh {
+    flex-basis: 350px;
+  }
+  .vong {
+    width: 330px;
+    height: 110px;
+    top: 19px;
+    left: 6px;
+  }
+  .den {
+    left: 20px;
+  }
+  .led {
+    left: 130px;
+    height: 96px;
+  }
+  .tieu {
+    font-size: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .hinh {
+    flex-basis: 200px;
+  }
+  .den {
+    display: none;
+  }
+  .led {
+    left: 12px;
+    bottom: 22px;
+    height: 104px;
+  }
+  .vong {
+    width: 190px;
+    height: 128px;
+    top: 12px;
+  }
+}
+@media (max-width: 639px) {
+  .bth {
+    height: auto;
+    min-height: 128px;
+  }
+  .trong {
+    padding-block: 18px;
+    gap: 12px;
+    min-height: 128px;
+  }
+  .tieu {
+    font-size: 20px;
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+  .ho {
+    font-size: 13px;
+    gap: 3px 6px;
+    margin-top: 10px !important;
+  }
+  .hinh {
+    flex: 0 0 82px;
+    height: 104px;
+  }
+  .led {
+    left: 0;
+    bottom: 8px;
+    width: 82px;
+    height: auto;
+    max-height: 90px;
+    object-fit: contain;
+  }
+  .vong {
+    width: 100px;
+    height: 98px;
+    left: -9px;
+    top: 2px;
+  }
+}

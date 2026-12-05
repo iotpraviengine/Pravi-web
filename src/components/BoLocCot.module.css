@@ -382,3 +382,69 @@
     transition: none;
   }
 }
+
+/* Thông số theo loại (05/12): nhiều loại → mỗi loại một cụm <details> thu gọn, cụm có điều kiện tự mở. Một loại → ô như thường. */
+.cumTT > .phu {
+  margin: 12px 0 4px;
+}
+.cum {
+  border-bottom: 1px solid var(--line);
+}
+.cum > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.cum > summary::-webkit-details-marker {
+  display: none;
+}
+.cum > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.cum[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.cum > summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.cum .o {
+  padding-top: 4px;
+}
+.cum .o:last-child {
+  border-bottom: 0;
+}
+.ghiChuTT {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: -8px 0 16px;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.ghiChuTT a {
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.tenCum {
+  margin: 14px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}

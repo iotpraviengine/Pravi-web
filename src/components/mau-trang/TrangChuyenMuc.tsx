@@ -15,6 +15,7 @@ import { nhanChuyenMuc } from "@/lib/chuyenMucGon";
 import { chuThuong, layBaiCongKhai, layPayload, ngayVN, PhanTrang, type AnhCongKhai, type TheBai } from "./chung";
 import t from "./DanhSachBai.module.css";
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
+import { BannerThuongHieu } from "@/components/BannerThuongHieu";
 
 /**
  * Danh sách bài (T068, T069): dùng cho trang chuyên mục (`chuyenMuc` có giá trị) và tuyến cố định /tin-tuc/ (mọi bài).
@@ -57,12 +58,15 @@ export async function DanhSachBai({
   goc,
   trang,
   chuyenMuc,
+  banner = false,
 }: {
   tieuDe: string;
   moTa?: string | null;
   goc: string;
   trang: number;
   chuyenMuc?: number | string;
+  /** Trang tổng /tin-tuc/: hiện dải thương hiệu, ẩn đường dẫn + tên trang khỏi mắt (giữ cho trình đọc màn hình). */
+  banner?: boolean;
 }) {
   const payload = await layPayload();
   const [r, dh, cmR] = await Promise.all([
@@ -85,7 +89,9 @@ export async function DanhSachBai({
   // URL của CHÍNH trang danh sách này (kể cả ?trang=N) — cùng quy tắc với canonical và liên kết phân trang (Codex P5-09).
   const url = absolute(goc) + (trang > 1 ? `?trang=${trang}` : "");
   return (
-    <main className={`container ${t.trang}`}>
+    <>
+      {banner ? <BannerThuongHieu /> : null}
+      <main className={`container ${t.trang}`}>
       <JsonLd
         nodes={[
           {
@@ -101,7 +107,7 @@ export async function DanhSachBai({
           },
         ]}
       />
-      <nav aria-label="Vị trí trang">
+      <nav aria-label="Vị trí trang" className={banner ? "sr-only" : undefined}>
         <ol className="breadcrumb">
           <li>
             <Link href="/" prefetch={false}>
@@ -125,7 +131,7 @@ export async function DanhSachBai({
           <li aria-current="page">{tieuDe}</li>
         </ol>
       </nav>
-      <header className={t.dau}>
+      <header className={banner ? "sr-only" : t.dau}>
         <h1 className={t.tieuDe}>{tieuDe}</h1>
         {moTa ? <p className={t.moTa}>{moTa}</p> : null}
       </header>
@@ -158,6 +164,7 @@ export async function DanhSachBai({
         </div>
       </section>
     </main>
+      </>
   );
 }
 
