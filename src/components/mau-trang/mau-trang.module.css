@@ -801,10 +801,11 @@
 .theBai:focus-visible h2 {
   text-decoration: underline;
 }
+/* 05/12 (Mạnh duyệt mẫu 03/12): thẻ Dự án / Tin tức / Giải pháp dùng chung 3:2, chữ dưới ảnh. */
 .theBaiAnh {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   background: var(--card);
   overflow: hidden;
 }
@@ -2376,7 +2377,7 @@ main > .nhomKhac {
 }
 .anhBaiGon {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 6px;
   background: var(--bg-alt);

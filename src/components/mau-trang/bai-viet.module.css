@@ -262,7 +262,7 @@
 .lienQuan a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--lx-line); border-radius: 8px; background: #fff; color: var(--lx-ink); text-decoration: none; transition: border-color 0.2s; }
 /* 03/12 (họp): rê chuột không nhấc thẻ — chỉ đậm viền và đổi màu tên, thẻ đứng yên. */
 .lienQuan a:hover { border-color: color-mix(in srgb, var(--lx-ink) 60%, transparent); }
-.lienQuan img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--lx-subtle); }
+.lienQuan img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; /* 05/12: thẻ nội dung chung 3:2 */ background: var(--lx-subtle); }
 .lienQuan .chu { display: grid; gap: 8px; padding: 20px; }
 .lienQuan b { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .lienQuan a:hover b { color: var(--lx-red); }

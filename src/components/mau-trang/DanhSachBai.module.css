@@ -89,10 +89,11 @@
   color: var(--text);
   text-decoration: none;
 }
+/* 05/12 (Mạnh duyệt mẫu 03/12): thẻ Dự án / Tin tức / Giải pháp dùng chung 3:2, chữ dưới ảnh. */
 .anh {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: var(--radius-sm, 8px);
   background: var(--bg-alt);

@@ -116,9 +116,10 @@
   color: var(--text);
   text-decoration: none;
 }
+/* 05/12 (Mạnh duyệt mẫu 03/12): thẻ Dự án / Tin tức / Giải pháp dùng chung 3:2, chữ dưới ảnh. */
 .baiAnh {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   margin-bottom: 6px;
   overflow: hidden;
   border-radius: var(--radius-md);
