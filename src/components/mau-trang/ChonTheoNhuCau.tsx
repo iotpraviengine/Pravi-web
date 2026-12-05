@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { thuocNhom, type SpLoc } from "@/lib/boLocSanPham";
 import type { CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -49,16 +51,18 @@ export function ChonTheoNhuCau({ cay, ds }: { cay: CayNhom; ds: SpLoc[] }) {
           const mo = x.mo(dem);
           return (
             <li key={x.slug}>
-              <a href={duongDanChuan(x.slug)} className={c.lk}>
+              <Link href={duongDanChuan(x.slug)} className={c.lk} prefetch={false}>
                 {x.can}
-              </a>
+              </Link>
               {mo ? <span className={c.so}>{mo}</span> : null}
             </li>
           );
         })}
       </ul>
       <p className={c.lienHe}>
-        Chưa chắc chọn gì? <a href="/bao-gia/?nguon=chon-theo-nhu-cau">Gửi nhu cầu để SKV tư vấn</a>
+        Chưa chắc chọn gì? <Link href="/bao-gia/?nguon=chon-theo-nhu-cau" prefetch={false}>
+          Gửi nhu cầu để SKV tư vấn
+        </Link>
       </p>
     </nav>
   );
