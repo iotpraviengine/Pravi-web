@@ -220,15 +220,16 @@
   font-weight: 500;
   color: var(--text-2);
 }
+/* 05/12 (rà tương phản): chữ đỏ trên nền --bg #f5f5f7 dùng --accent-hover (#b8301a, 5,5:1); --accent #d23a1f chỉ đạt 4,4:1. */
 .cayLk:hover,
 .cayLkCon:hover {
   background: var(--bg);
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 .cayLk[aria-current="page"],
 .cayLkCon[aria-current="page"],
 .cayLk[data-mo] {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 .cayLk[aria-current="page"],
 .cayLkCon[aria-current="page"] {
