@@ -10,7 +10,8 @@ import s from "./BannerTrang.module.css";
  * - Chung một hệ: nền kem, chữ trái, hình phải có mép trái cong theo elip logo + nét cam (--brand). Không logo SKV thứ hai.
  * - Điện thoại: Sản phẩm giữ một thiết bị bên phải; Giải pháp, Dự án một cột (chữ trên, ảnh ngang 2,35:1 dưới, không elip).
  * - Số thương hiệu / số dự án do trang truyền vào, đếm từ dữ liệu; không gõ cứng.
- * Ảnh: public/images/banner/* (thiết bị tách nền trắng, ảnh công trình SKV đã bàn giao cắt sẵn), logo hãng bản nền sáng thu nhỏ.
+ * Ảnh: public/images/banner/* — Sản phẩm: thiết bị thật tách nền trắng + logo hãng bản nền sáng thu nhỏ. Giải pháp, Dự án:
+ *   hình minh họa tạo sinh (Figma AI, Mạnh duyệt 05/12: phòng họp, hội trường), 3:1, không phải ảnh công trình SKV nên không có nhãn.
  */
 type Props =
   | { loai: "san-pham"; soHang: number }
@@ -100,15 +101,11 @@ function hinh(loai: Props["loai"]) {
       </div>
     );
   }
-  const a =
-    loai === "giai-phap"
-      ? { src: "/images/banner/giai-phap-viet-yen.webp", w: 800, h: 510, nhan: "Màn LED và giàn đèn sân khấu" }
-      : { src: "/images/banner/du-an-hoc-vien-chinh-sach.webp", w: 800, h: 480, nhan: "Học viện Chính sách và Phát triển" };
+  const src = loai === "giai-phap" ? "/images/banner/giai-phap-phong-hop.webp" : "/images/banner/du-an-hoi-truong.webp";
   return (
-    <figure className={`${s.cat} ${s.catAnh}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh banner cắt sẵn trong public/ */}
-      <img src={a.src} width={a.w} height={a.h} alt="" fetchPriority="high" />
-      <figcaption>{a.nhan}</figcaption>
-    </figure>
+    <div className={`${s.cat} ${s.catAnh}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh banner 3:1 trong public/ */}
+      <img src={src} width={1200} height={400} alt="" fetchPriority="high" />
+    </div>
   );
 }
