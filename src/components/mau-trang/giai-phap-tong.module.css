@@ -217,3 +217,8 @@
 .trang :global(.breadcrumb) {
   justify-content: flex-start;
 }
+
+/* 05/12: tên trang ẩn khỏi mắt dưới dải thương hiệu → khối đầu tiên không cần khoảng cách thêm phía trên. */
+.trang > header:global(.sr-only) + .khoi {
+  margin-top: 0;
+}
