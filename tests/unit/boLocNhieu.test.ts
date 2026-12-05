@@ -63,9 +63,13 @@ const T = (x: Partial<ThamSoNhieu> = {}): ThamSoNhieu => ({ nhom: null, loai: []
 const ids = (a: SpLoc[]) => a.map((x) => x.id).sort((p, q) => p - q);
 
 describe("bộ lọc nhiều lựa chọn /san-pham/ (28/11)", () => {
-  it("đọc URL: hãng, loại lặp tham số; giá trị lạ bỏ; ?nhom=<nhóm con> cũ → nhóm lớn + loại", () => {
+  it("đọc URL: hãng lặp tham số, loại chỉ giữ một; giá trị lạ bỏ; ?nhom=<nhóm con> cũ → nhóm lớn + loại", () => {
     expect(docThamSoNhieu({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"], hang: ["boe", "novastar", "khong-co"], sx: "ten", trang: "2" }, nc)).toEqual(
-      T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-trong-nha", "man-hinh-led-ngoai-troi"], hang: ["boe", "novastar"], sx: "ten", trang: 2 }),
+      // 05/12: danh mục con chọn một — link cũ nhiều giá trị lấy giá trị hợp lệ đầu tiên.
+      T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-trong-nha"], hang: ["boe", "novastar"], sx: "ten", trang: 2 }),
+    );
+    expect(docThamSoNhieu({ nhom: "phu-kien-man-led", loai: ["khong-co", "man-hinh-led-ngoai-troi", "man-hinh-led-trong-nha"] }, nc)).toEqual(
+      T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-ngoai-troi"] }),
     );
     expect(docThamSoNhieu({ nhom: "man-hinh-led-ngoai-troi" }, nc)).toEqual(T({ nhom: "phu-kien-man-led", loai: ["man-hinh-led-ngoai-troi"] }));
     // Nhóm ứng dụng, nhóm hãng không phải nhóm thiết bị: bỏ.

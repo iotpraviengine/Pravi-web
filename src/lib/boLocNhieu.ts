@@ -61,7 +61,8 @@ export function docThamSoNhieu(sp: Record<string, string | string[] | undefined>
       const cha = n.cha !== null ? nc.cay.theoId.get(n.cha) : undefined;
       if (cha && lon.has(cha.slug) && n.loaiNhom !== "khac") {
         nhom ??= cha.slug;
-        if (cha.slug === nhom && !loai.includes(n.slug)) loai.push(n.slug);
+        // 05/12 (người dùng): danh mục con cùng cấp chọn MỘT — link cũ nhiều giá trị lấy giá trị hợp lệ đầu tiên, không báo lỗi.
+        if (cha.slug === nhom && !loai.length) loai.push(n.slug);
       }
     }
   }
