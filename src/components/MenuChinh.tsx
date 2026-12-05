@@ -28,7 +28,7 @@ export function OTimKiem({ id, nhan = "Tìm trên website" }: { id: string; nhan
 
 /* ---------- dữ liệu trình bày ---------- */
 
-/** Logo hãng (bản chữ sáng cho nền tối, như ô hãng ở trang Thương hiệu). Hãng chưa có logo thì hiện tên. */
+/** Logo hãng bản cho nền sáng (05/12, thu nhỏ từ /images/brands/logos/<hãng>-light.png). Hãng chưa có logo thì hiện tên. */
 const LOGO: Record<string, string> = {
   novastar: "novastar",
   "g-energy": "g-energy",
@@ -80,7 +80,7 @@ function LuoiLogo({ ds, cls }: { ds: MucCon[]; cls: string }) {
             <a href={c.href} className={s.oHang} aria-label={c.nhan} title={c.nhan}>
               {logo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh trong public/
-                <img src={`/images/menu/logo/${logo}.webp`} alt="" loading="lazy" decoding="async" />
+                <img src={`/images/menu/logo-sang/${logo}.webp`} alt="" loading="lazy" decoding="async" />
               ) : (
                 <span className={s.tenHang}>{c.nhan}</span>
               )}
