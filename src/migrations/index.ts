@@ -81,6 +81,7 @@ import * as migration_20261202_120000_thong_so_h2_danh_sach from './20261202_120
 
 import * as migration_20261202_130000_bai_mau_chuyen_canh from './20261202_130000_bai_mau_chuyen_canh';
 import * as migration_20261203_090000_bo_doc_quyen_phan_phoi from './20261203_090000_bo_doc_quyen_phan_phoi';
+import * as migration_20261205_150000_anh_dai_dien_cong_trinh from './20261205_150000_anh_dai_dien_cong_trinh';
 export const migrations = [
   {
     up: migration_20261119_034459_khoi_tao.up,
@@ -491,5 +492,10 @@ export const migrations = [
     up: migration_20261203_090000_bo_doc_quyen_phan_phoi.up,
     down: migration_20261203_090000_bo_doc_quyen_phan_phoi.down,
     name: '20261203_090000_bo_doc_quyen_phan_phoi',
+  },
+  {
+    up: migration_20261205_150000_anh_dai_dien_cong_trinh.up,
+    down: migration_20261205_150000_anh_dai_dien_cong_trinh.down,
+    name: '20261205_150000_anh_dai_dien_cong_trinh',
   },
 ];

@@ -163,13 +163,15 @@ export function dichCongTrinh(ct: CongTrinhCongKhai, baiSong: Map<string, string
 }
 
 
-/** Ảnh đại diện công trình (01/12): ảnh album đánh dấu "Ảnh đại diện" (ảnh hoàn thiện đã chọn), không có thì ảnh đầu của `anh`. */
+/** Ảnh đại diện công trình: ô `anhDaiDien` (05/12, người chọn từ gợi ý) → ảnh album đánh dấu "Ảnh đại diện" (01/12) → ảnh đầu của `anh`. */
 export type AnhAlbumCt = { anh?: unknown; duongDan?: string | null; loai?: string | null; chuThich?: string | null; laBia?: boolean | null };
 export function srcAnhAlbum(a: AnhAlbumCt): string | null {
   if (a.anh && typeof a.anh === "object" && (a.anh as { url?: string }).url) return (a.anh as { url: string }).url;
   return a.duongDan?.trim() || null;
 }
-export function anhBiaCongTrinh(ct: { album?: AnhAlbumCt[] | null; anh?: unknown }): { url: string; alt: string } | null {
+export function anhBiaCongTrinh(ct: { album?: AnhAlbumCt[] | null; anh?: unknown; anhDaiDien?: unknown }): { url: string; alt: string } | null {
+  const dd = ct.anhDaiDien && typeof ct.anhDaiDien === "object" ? (ct.anhDaiDien as { url?: string | null; alt?: string | null }) : null;
+  if (dd?.url) return { url: dd.url, alt: dd.alt ?? "" };
   const bia = (ct.album ?? []).find((a) => a.laBia && srcAnhAlbum(a));
   if (bia) return { url: srcAnhAlbum(bia)!, alt: bia.chuThich ?? "" };
   const a = anhDau(ct.anh);

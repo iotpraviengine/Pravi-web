@@ -359,7 +359,7 @@ async function congTrinhTuongTu(payload: Awaited<ReturnType<typeof layPayload>>,
     depth: 1,
     sort: ["-ngay", "-id"],
     overrideAccess: false,
-    select: { ten: true, diaDiem: true, loaiKhongGian: true, vaiTro: true, thongTinNhanh: true, cauHinh: true, album: true, anh: true, baiViet: true, buocDiemAnh: true, xacMinh: true },
+    select: { ten: true, diaDiem: true, loaiKhongGian: true, vaiTro: true, thongTinNhanh: true, cauHinh: true, album: true, anh: true, anhDaiDien: true, baiViet: true, buocDiemAnh: true, xacMinh: true },
   });
   const buoc = (c: { thongTinNhanh?: { nhan: string; giaTri: string }[] | null }) =>
     (c.thongTinNhanh ?? []).find((t) => t.nhan === "Màn hình")?.giaTri.match(/P\s?(\d+(?:\.\d+)?)/i)?.[1] ?? null;

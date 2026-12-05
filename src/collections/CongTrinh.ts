@@ -62,6 +62,15 @@ export const CongTrinh: CollectionConfig = {
     { name: "nam", label: "Năm", type: "number", min: 2000, max: 2100, admin: { description: "Để trống: giao diện hiện \"Chờ sếp điền\"." } },
     { name: "tomTat", label: "Tóm tắt", type: "textarea" },
     { name: "anh", label: "Ảnh (ảnh đầu là ảnh bìa)", type: "upload", relationTo: "media", hasMany: true },
+    {
+      // 05/12 (Mạnh duyệt): ảnh hiện trên thẻ trước khi khách bấm — chọn riêng theo tiêu chí ảnh đại diện (rõ chủ thể ở cỡ nhỏ,
+      // nét, sáng, nền gọn, ít chữ), có thể khác ảnh đầu thư viện. Gợi ý: .scratch/anh-dai-dien/bao-cao.html. Trống: dùng ảnh đầu.
+      name: "anhDaiDien",
+      label: "Ảnh đại diện (thẻ danh sách)",
+      type: "upload",
+      relationTo: "media",
+      admin: { description: "Ảnh hiện trên thẻ ở trang Dự án, trang chủ, dự án liên quan. Để trống: dùng ảnh đầu tiên ở trên." },
+    },
     { name: "sanPhamDaDung", label: "Sản phẩm đã dùng", type: "relationship", relationTo: "san-pham", hasMany: true },
     {
       // Hồ sơ công trình (01/12, Mạnh: "khách nhìn nhanh biết SKV làm gì, quy mô, kết quả"): biên tập từ bài dự án gốc, chỉ dữ
