@@ -131,7 +131,6 @@ export default async function SanPhamPage({ searchParams }: Props) {
           </ol>
         </nav>
       </div>
-      {macDinh ? <ChonTheoNhuCau cay={cay} ds={ds} /> : null}
       <DaiLogoChay />
 
       <BoLocCot
@@ -147,8 +146,12 @@ export default async function SanPhamPage({ searchParams }: Props) {
         soKq={r.kq.length}
         tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}
         loiTat={
-          trang === 1 && !macDinh ? (
-            <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />
+          trang === 1 ? (
+            macDinh ? (
+              <ChonTheoNhuCau cay={cay} ds={ds} />
+            ) : (
+              <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />
+            )
           ) : null
         }
       >

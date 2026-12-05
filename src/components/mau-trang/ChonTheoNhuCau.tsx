@@ -10,6 +10,8 @@ import c from "./chon-theo-nhu-cau.module.css";
  * duyệt PA A 05/12 — mẫu .scratch/chon-theo-nhu-cau/). Sáu lối vào theo việc khách cần, mỗi lối mở trang nhóm / giải pháp có sẵn.
  * Không ô gõ tự do. Số sản phẩm đếm từ dữ liệu bộ lọc (sản phẩm công khai), không ghi cứng; nhóm chưa xuất bản thì bỏ lối đó.
  * Chỉ hiện ở trạng thái mặc định (trang 1, chưa chọn nhóm/lọc) — khi đó thay dải "Tìm giải pháp màn hình LED".
+ * 05/12 (Mạnh chê bản 6 ô viền "lạc với hub cũ", chọn PA A): trình bày như dải chữ gợi ý cũ — đặt trong cột kết quả, phía trên
+ * hàng "Tất cả sản phẩm · Sắp xếp", chữ đậm + số xám, không khung/thẻ; bộ lọc và lưới sản phẩm vẫn là phần chính.
  */
 type Loi = { can: string; slug: string; mo: (dem: (slug: string) => number | null) => string | null };
 
@@ -38,22 +40,19 @@ export function ChonTheoNhuCau({ cay, ds }: { cay: CayNhom; ds: SpLoc[] }) {
   const o = LOI.filter((x) => theoSlug.has(x.slug));
   if (o.length < 3) return null;
   return (
-    <section className={c.khoi} aria-labelledby="chon-theo-nhu-cau">
-      <h2 id="chon-theo-nhu-cau" className={c.tieu}>
-        Chọn thiết bị theo nhu cầu
-      </h2>
-      <ul className={c.luoi}>
+    <nav className={c.dai} aria-labelledby="chon-theo-nhu-cau">
+      <span id="chon-theo-nhu-cau" className={c.nhan}>
+        Chọn theo nhu cầu:
+      </span>
+      <ul className={c.ds}>
         {o.map((x) => {
           const mo = x.mo(dem);
           return (
             <li key={x.slug}>
-              <a href={duongDanChuan(x.slug)} className={c.o}>
-                <b>{x.can}</b>
-                {mo ? <span>{mo}</span> : null}
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M6 3.5 10.5 8 6 12.5" />
-                </svg>
+              <a href={duongDanChuan(x.slug)} className={c.lk}>
+                {x.can}
               </a>
+              {mo ? <span className={c.so}>{mo}</span> : null}
             </li>
           );
         })}
@@ -61,6 +60,6 @@ export function ChonTheoNhuCau({ cay, ds }: { cay: CayNhom; ds: SpLoc[] }) {
       <p className={c.lienHe}>
         Chưa chắc chọn gì? <a href="/bao-gia/?nguon=chon-theo-nhu-cau">Gửi nhu cầu để SKV tư vấn</a>
       </p>
-    </section>
+    </nav>
   );
 }
