@@ -9,6 +9,7 @@ import {
   TheSanPham,
 } from "@/components/mau-trang/chung";
 import { DaiLogoChay } from "@/components/mau-trang/DaiLogoChay";
+import { ChonTheoNhuCau } from "@/components/mau-trang/ChonTheoNhuCau";
 import { GoiYGiaiPhap } from "@/components/mau-trang/GoiYGiaiPhap";
 import s from "@/components/mau-trang/mau-trang.module.css";
 import {
@@ -91,6 +92,8 @@ export default async function SanPhamPage({ searchParams }: Props) {
     .map((i) => theoId.get(i))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
   const nhomChon = r.nhom.find((n) => n.chon);
+  // Trạng thái mặc định (trang 1, chưa chọn nhóm/lọc): mục "Chọn thiết bị theo nhu cầu" thay dải gợi ý giải pháp.
+  const macDinh = trang === 1 && !t.nhom && !coLocNhieu(t);
   const url = absolute("/san-pham/");
   const lk = (n: number) => `/san-pham/${chuoiNhieu({ ...r.t, trang: n })}`;
 
@@ -129,6 +132,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
         </nav>
         <h1 className={`${s.tenSp} ${k.tieuDeTrang}`}>Sản phẩm</h1>
       </div>
+      {macDinh ? <ChonTheoNhuCau cay={cay} ds={ds} /> : null}
       <DaiLogoChay />
 
       <BoLocCot
@@ -144,7 +148,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
         soKq={r.kq.length}
         tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}
         loiTat={
-          trang === 1 ? (
+          trang === 1 && !macDinh ? (
             <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />
           ) : null
         }
