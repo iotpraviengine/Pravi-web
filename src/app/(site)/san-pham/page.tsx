@@ -24,6 +24,7 @@ import { tongSoTrang } from "@/lib/phanTrang";
 import { absolute, siteUrl } from "@/lib/site";
 
 import k from "./san-pham.module.css";
+import { BannerThuongHieu } from "@/components/BannerThuongHieu";
 
 /**
  * /san-pham/ (T100, T105 — FR-017, FR-018): tuyến cố định kế nhiệm trang WordPress /san-pham/ (trang:9).
@@ -94,7 +95,9 @@ export default async function SanPhamPage({ searchParams }: Props) {
   const lk = (n: number) => `/san-pham/${chuoiNhieu({ ...t, trang: n })}`;
 
   return (
-    <main className="container">
+    <>
+      <BannerThuongHieu />
+      <main className="container">
       <JsonLd
         nodes={[
           {
@@ -115,7 +118,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
           },
         ]}
       />
-      <div className={`${s.dau} ${k.dauGon}`}>
+      <div className="sr-only">
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
@@ -177,5 +180,6 @@ export default async function SanPhamPage({ searchParams }: Props) {
         ) : null}
       </BoLocCot>
     </main>
+      </>
   );
 }

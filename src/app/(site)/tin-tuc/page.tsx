@@ -27,6 +27,6 @@ export const instant = false;
 export default async function TinTuc({ searchParams }: Props) {
   const trang = await trangSo(searchParams);
   return (
-    <DanhSachBai tieuDe="Tin tức" moTa="Tin sản phẩm, dự án và kiến thức kỹ thuật từ SKV Lighting." goc="/tin-tuc/" trang={trang} />
+    <DanhSachBai tieuDe="Tin tức" moTa="Tin sản phẩm, dự án và kiến thức kỹ thuật từ SKV Lighting." goc="/tin-tuc/" trang={trang} banner />
   );
 }
