@@ -9,6 +9,7 @@
  */
 import { coBuocTrong, hopMoiTruong, KHOANG_BUOC, MOI_TRUONG, sapXepTheo, thuocNhom, type MoiTruong, type NguCanh, type SpLoc } from "./boLocSanPham";
 import type { NutNhom } from "./cayNhom";
+import { coDieuKienTT, docDieuKienTT, ghiDieuKienTT, HO_SO_LOC, hoSoCua, hopDieuKienTT, nhanChipTT, tinhOThongSo, type DieuKienTT, type OThongSo } from "./hoSoLoc";
 import { NHOM_AN } from "./nhomAn";
 
 export { NHOM_AN };
@@ -26,6 +27,8 @@ export type ThamSoNhieu = {
   hang: string[];
   moiTruong: MoiTruong | null;
   buoc: string | null;
+  /** Thông số theo loại (05/12, src/lib/hoSoLoc.ts): `f.<hồ sơ>.<thuộc tính>` → mã khoảng. */
+  tt: DieuKienTT;
   sx: KieuSapXep;
   trang: number;
 };
@@ -73,12 +76,13 @@ export function docThamSoNhieu(sp: Record<string, string | string[] | undefined>
     hang,
     moiTruong: MOI_TRUONG.some((m) => m.giaTri === mt) ? (mt as MoiTruong) : null,
     buoc: KHOANG_BUOC.some((k) => k.giaTri === buoc) ? buoc : null,
+    tt: docDieuKienTT(sp),
     sx: SAP_XEP.some((x) => x.giaTri === sx) ? (sx as KieuSapXep) : "mac-dinh",
     trang: Number.isInteger(trang) && trang >= 1 ? trang : 1,
   };
 }
 
-export const coLocNhieu = (t: ThamSoNhieu) => Boolean(t.nhom || t.loai.length || t.hang.length || t.moiTruong || t.buoc);
+export const coLocNhieu = (t: ThamSoNhieu) => Boolean(t.nhom || t.loai.length || t.hang.length || t.moiTruong || t.buoc || coDieuKienTT(t.tt));
 
 /** Chuỗi truy vấn chuẩn (thứ tự cố định, bỏ mặc định) — một URL cho một trạng thái. */
 export function chuoiNhieu(t: Partial<ThamSoNhieu>): string {
@@ -88,13 +92,15 @@ export function chuoiNhieu(t: Partial<ThamSoNhieu>): string {
   for (const h of t.hang ?? []) p.append("hang", h);
   if (t.moiTruong) p.set("moiTruong", t.moiTruong);
   if (t.buoc) p.set("buoc", t.buoc);
+  ghiDieuKienTT(p, t.tt);
   if (t.sx && t.sx !== "mac-dinh") p.set("sx", t.sx);
   if (t.trang && t.trang > 1) p.set("trang", String(t.trang));
   const s = p.toString();
   return s ? `?${s}` : "";
 }
 
-type Khoa = "nhom" | "loai" | "hang" | "moiTruong" | "buoc";
+/** `f.…`: một ô thông số theo loại (khóa URL). */
+type Khoa = "nhom" | "loai" | "hang" | "moiTruong" | "buoc" | `f.${string}`;
 
 /** Áp mọi điều kiện trừ ô `bo` ("nhom" bỏ cả nhóm lẫn loại). */
 export function apNhieu(ds: SpLoc[], t: ThamSoNhieu, nc: NguCanh, bo?: Khoa): SpLoc[] {
@@ -107,7 +113,8 @@ export function apNhieu(ds: SpLoc[], t: ThamSoNhieu, nc: NguCanh, bo?: Khoa): Sp
       (!loai.length || loai.some((l) => thuocNhom(sp, nc.cay, l.id))) &&
       (!hang || hang.has(id(sp.thuongHieu) ?? -1)) &&
       (bo === "moiTruong" || !t.moiTruong || hopMoiTruong(sp, t.moiTruong)) &&
-      (bo === "buoc" || !t.buoc || coBuocTrong(sp, t.buoc)),
+      (bo === "buoc" || !t.buoc || coBuocTrong(sp, t.buoc)) &&
+      hopDieuKienTT(sp, t.tt, nc.cay, bo),
   );
 }
 
@@ -127,6 +134,12 @@ export type KetQuaNhieu = {
   /** Ô thông số: chỉ khi đã chọn nhóm và nhóm có dữ liệu đã đối chiếu. `phu`: "x/y sản phẩm có dữ liệu". */
   moiTruong: { ds: LuaChonNhieu[]; phu: string } | null;
   buoc: { ds: LuaChonNhieu[]; phu: string } | null;
+  /** Ô thông số theo loại (chỉ khi đã chọn nhóm), theo thứ tự hồ sơ. */
+  thongSo: OThongSo[];
+  /** Phạm vi còn sản phẩm KHÔNG thuộc hồ sơ của các ô thông số (vd tích cả Card nhận): cụm phải có tiêu đề + ghi chú. */
+  thongSoTron: boolean;
+  /** Đang lọc thông số mà kết quả còn loại khác: số theo loại + lối "Chỉ xem <loại>" (spec 05/12). */
+  ghiChuTT: { theoLoai: { nhan: string; so: number }[]; chiXem: { nhan: string; t: ThamSoNhieu }[] } | null;
   chip: ChipNhieu[];
 };
 
@@ -134,8 +147,18 @@ export function sapXepNhieu(ds: SpLoc[], nc: NguCanh, sx: KieuSapXep): SpLoc[] {
   return sapXepTheo(ds, nc, sx === "mac-dinh" ? undefined : sx);
 }
 
-export function tinhNhieu(tatCa: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNhieu {
+export function tinhNhieu(tatCa: SpLoc[], t0: ThamSoNhieu, nc: NguCanh): KetQuaNhieu {
   const ds = boNhomAn(tatCa, nc);
+  // Phạm vi nhóm + loại (chưa áp hãng, thông số): ô thông số chỉ hiện khi đã chọn nhóm; bỏ điều kiện của loại không còn trong
+  // phạm vi (đổi nhóm/loại) — một trạng thái, một URL.
+  const phamVi = t0.nhom ? apNhieu(ds, { ...t0, hang: [], moiTruong: null, buoc: null, tt: {} }, nc) : [];
+  const ttSach = Object.fromEntries(
+    Object.entries(t0.tt).filter(([url]) => {
+      const hs = HO_SO_LOC.find((h) => url.startsWith(`f.${h.id}.`));
+      return hs && phamVi.some((sp) => hoSoCua(sp, nc.cay)?.id === hs.id);
+    }),
+  );
+  const t: ThamSoNhieu = { ...t0, tt: ttSach };
   const kq = sapXepNhieu(apNhieu(ds, t, nc), nc, t.sx);
   const choNhom = apNhieu(ds, t, nc, "nhom");
   const choLoai = apNhieu(ds, t, nc, "loai");
@@ -159,16 +182,18 @@ export function tinhNhieu(tatCa: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNh
     .filter((x) => x.chon || apNhieu(ds, { ...t, hang: [], moiTruong: null, buoc: null, loai: [] }, nc).some((sp) => nc.hangTheoSlug.get(x.giaTri)!.ids.includes(id(sp.thuongHieu) ?? -1)));
   let moiTruong: KetQuaNhieu["moiTruong"] = null;
   let buoc: KetQuaNhieu["buoc"] = null;
+  // Ô màn LED (05/12): xét đúng loại đang tích (không bỏ "loai") và cần ≥ 5 sản phẩm, ≥ 50 % có dữ liệu — trước đây chỉ cần
+  // MỘT sản phẩm của cả nhóm lớn có bước là hiện, nên tích Bộ xử lý + Card nhận vẫn thấy "Bước điểm ảnh" (0/67).
+  const duDuLieu = (co: (sp: SpLoc) => boolean) => phamVi.length >= 5 && phamVi.filter(co).length * 2 >= phamVi.length;
   if (t.nhom) {
-    const trongNhom = apNhieu(ds, { ...t, loai: [], hang: [], moiTruong: null, buoc: null }, nc);
-    if (trongNhom.some((sp) => sp.moiTruong)) {
+    if (t.moiTruong || duDuLieu((sp) => Boolean(sp.moiTruong))) {
       const tap = apNhieu(ds, t, nc, "moiTruong");
       moiTruong = {
         ds: MOI_TRUONG.map((m) => ({ giaTri: m.giaTri, nhan: m.nhan, so: tap.filter((sp) => hopMoiTruong(sp, m.giaTri)).length, chon: t.moiTruong === m.giaTri })),
         phu: `${tap.filter((sp) => sp.moiTruong).length}/${tap.length} sản phẩm có dữ liệu theo tài liệu hãng`,
       };
     }
-    if (trongNhom.some((sp) => sp.buoc?.length)) {
+    if (t.buoc || duDuLieu((sp) => Boolean(sp.buoc?.length))) {
       const tap = apNhieu(ds, t, nc, "buoc");
       buoc = {
         ds: KHOANG_BUOC.map((k) => ({ giaTri: k.giaTri, nhan: k.nhan, so: tap.filter((sp) => coBuocTrong(sp, k.giaTri)).length, chon: t.buoc === k.giaTri })),
@@ -176,13 +201,35 @@ export function tinhNhieu(tatCa: SpLoc[], t: ThamSoNhieu, nc: NguCanh): KetQuaNh
       };
     }
   }
+  const thongSo = t.nhom ? tinhOThongSo(phamVi, t.tt, nc.cay, (url) => apNhieu(ds, t, nc, url as Khoa)) : [];
+  const hsHien = new Set(thongSo.map((o) => o.hoSo));
+  const thongSoTron = thongSo.length > 0 && phamVi.some((sp) => !hsHien.has(hoSoCua(sp, nc.cay)?.id ?? ""));
   const goc0 = { ...t, trang: 1 };
   const chip: ChipNhieu[] = [];
   const nNhom = t.nhom ? theoSlug(nc, t.nhom) : undefined;
-  if (nNhom) chip.push({ khoa: "nhom", nhan: nNhom.ten, t: { ...goc0, nhom: null, loai: [], moiTruong: null, buoc: null } });
+  if (nNhom) chip.push({ khoa: "nhom", nhan: nNhom.ten, t: { ...goc0, nhom: null, loai: [], moiTruong: null, buoc: null, tt: {} } });
   for (const l of t.loai) chip.push({ khoa: "loai", nhan: theoSlug(nc, l)?.ten ?? l, t: { ...goc0, loai: t.loai.filter((x) => x !== l) } });
   for (const h of t.hang) chip.push({ khoa: "hang", nhan: nc.hangTheoSlug.get(h)?.ten ?? h, t: { ...goc0, hang: t.hang.filter((x) => x !== h) } });
   if (t.moiTruong) chip.push({ khoa: "moiTruong", nhan: MOI_TRUONG.find((m) => m.giaTri === t.moiTruong)!.nhan, t: { ...goc0, moiTruong: null } });
   if (t.buoc) chip.push({ khoa: "buoc", nhan: `Bước ${KHOANG_BUOC.find((k) => k.giaTri === t.buoc)!.nhan.toLocaleLowerCase("vi")}`, t: { ...goc0, buoc: null } });
-  return { t, kq, tong: ds.length, soTatCa: choNhom.length, nhom, hang, moiTruong, buoc, chip };
+  for (const [url, ma] of Object.entries(t.tt))
+    for (const m of ma) {
+      const nhan = nhanChipTT(url, m);
+      if (nhan) chip.push({ khoa: url as Khoa, nhan, t: { ...goc0, tt: { ...t.tt, [url]: ma.filter((x) => x !== m) } } });
+    }
+  // Thông số chỉ lọc loại tương ứng: nếu kết quả còn loại khác, nói rõ số theo loại và cho lối "Chỉ xem <loại>".
+  let ghiChuTT: KetQuaNhieu["ghiChuTT"] = null;
+  if (nNhom && coDieuKienTT(t.tt)) {
+    const theoLoai = conCua(nc, nNhom)
+      .map((c) => ({ nhan: c.ten, so: kq.filter((sp) => thuocNhom(sp, nc.cay, c.id)).length }))
+      .filter((x) => x.so > 0);
+    const hsDang = HO_SO_LOC.filter((h) => Object.keys(t.tt).some((u) => u.startsWith(`f.${h.id}.`)));
+    const chiXem = hsDang
+      .map((h) => conCua(nc, nNhom).find((c) => h.nhom.includes(c.slug)))
+      .filter((c): c is NutNhom => Boolean(c))
+      .filter((c) => !(t.loai.length === 1 && t.loai[0] === c.slug))
+      .map((c) => ({ nhan: c.ten, t: { ...goc0, loai: [c.slug] } }));
+    if (theoLoai.length > 1) ghiChuTT = { theoLoai, chiXem };
+  }
+  return { t, kq, tong: ds.length, soTatCa: choNhom.length, nhom, hang, moiTruong, buoc, thongSo, thongSoTron, ghiChuTT, chip };
 }

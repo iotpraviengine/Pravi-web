@@ -92,7 +92,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
   const nhomChon = r.nhom.find((n) => n.chon);
   const url = absolute("/san-pham/");
-  const lk = (n: number) => `/san-pham/${chuoiNhieu({ ...t, trang: n })}`;
+  const lk = (n: number) => `/san-pham/${chuoiNhieu({ ...r.t, trang: n })}`;
 
   return (
     <>
@@ -132,11 +132,14 @@ export default async function SanPhamPage({ searchParams }: Props) {
       <DaiLogoChay />
 
       <BoLocCot
-        t={t}
+        t={r.t}
         nhom={r.nhom}
         hang={r.hang}
         moiTruong={r.moiTruong}
         buoc={r.buoc}
+        thongSo={r.thongSo}
+        thongSoTron={r.thongSoTron}
+        ghiChuTT={r.ghiChuTT}
         chip={r.chip}
         soKq={r.kq.length}
         tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}

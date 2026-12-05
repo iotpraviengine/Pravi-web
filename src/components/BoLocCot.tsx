@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition, type ReactNode
 
 import { chuoiNhieu, SAP_XEP, type ChipNhieu, type KieuSapXep, type LuaChonNhieu, type NhomNhieu, type ThamSoNhieu } from "@/lib/boLocNhieu";
 import type { MoiTruong } from "@/lib/boLocSanPham";
+import type { OThongSo } from "@/lib/hoSoLoc";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 
 import k from "./BoLocCot.module.css";
@@ -21,6 +22,11 @@ type Props = {
   hang: LuaChonNhieu[];
   moiTruong: { ds: LuaChonNhieu[]; phu: string } | null;
   buoc: { ds: LuaChonNhieu[]; phu: string } | null;
+  /** Ô thông số theo loại (src/lib/hoSoLoc.ts): tải điểm ảnh, cổng Ethernet ra, công suất… */
+  thongSo: OThongSo[];
+  thongSoTron: boolean;
+  /** Đang lọc thông số mà kết quả còn loại khác: số theo loại + "Chỉ xem <loại>". */
+  ghiChuTT: { theoLoai: { nhan: string; so: number }[]; chiXem: { nhan: string; t: ThamSoNhieu }[] } | null;
   chip: ChipNhieu[];
   soKq: number;
   /** Tiêu đề khối kết quả: tên nhóm đang chọn hoặc "Tất cả sản phẩm". */
@@ -33,7 +39,7 @@ type Props = {
 const GOC = "/san-pham/";
 const HANG_DAU = 8;
 
-export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, loiTat, children }: Props) {
+export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron, ghiChuTT, chip, soKq, tieuDe, loiTat, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -63,6 +69,11 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
   }, [moTam, dong]);
 
   const hangHien = moHang ? hang : hang.filter((h, i) => i < HANG_DAU || h.chon);
+  const cumTT = [...new Set(thongSo.map((o) => o.hoSo))].map((hoSo) => {
+    const o = thongSo.filter((x) => x.hoSo === hoSo);
+    return { hoSo, nhanHoSo: o[0].nhanHoSo, o };
+  });
+  const o_ = (name: string, x: LuaChonNhieu, doi: () => void) => o(name, "checkbox", x, doi);
   const o = (name: string, type: "checkbox" | "radio", x: LuaChonNhieu, doi: () => void) => (
     <li key={x.giaTri}>
       <label className={`${k.lc} ${x.so || x.chon ? "" : k.tat}`}>
@@ -118,7 +129,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
           <ul className={k.ds}>
             <li>
               <label className={k.lc}>
-                <input key={`nhom--${!t.nhom}`} type="radio" name="nhom" value="" defaultChecked={!t.nhom} onChange={() => di({ ...t, nhom: null, loai: [], moiTruong: null, buoc: null })} />
+                <input key={`nhom--${!t.nhom}`} type="radio" name="nhom" value="" defaultChecked={!t.nhom} onChange={() => di({ ...t, nhom: null, loai: [], moiTruong: null, buoc: null, tt: {} })} />
                 <span>Tất cả</span>
                 {/* 26/11: /san-pham/ bỏ số tổng — chỉ hiện số theo nhóm và số kết quả khi đang lọc. */}
               </label>
@@ -133,7 +144,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
                     value={n.giaTri}
                     defaultChecked={n.chon}
                     disabled={!n.so && !n.chon}
-                    onChange={() => di({ ...t, nhom: n.giaTri, loai: [], moiTruong: null, buoc: null })}
+                    onChange={() => di({ ...t, nhom: n.giaTri, loai: [], moiTruong: null, buoc: null, tt: {} })}
                   />
                   <span>{n.nhan}</span>
                   <em>{dinhDangSo(n.so)}</em>
@@ -147,6 +158,48 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
             ))}
           </ul>
         </fieldset>
+
+        {/* Thông số theo loại (05/12, spec .scratch/bo-loc-thong-minh): ngay dưới Nhóm, trước Hãng. Nhiều loại → mỗi loại một cụm
+            thu gọn được; điều kiện của cụm chỉ lọc loại đó (các loại khác vẫn hiện) — nói rõ ngay trên các cụm. */}
+        {moiTruong ? radioThuocTinh("moiTruong", "Trong nhà / ngoài trời", moiTruong) : null}
+        {buoc ? radioThuocTinh("buoc", "Bước điểm ảnh", buoc) : null}
+        {cumTT.length ? (
+          <div className={k.cumTT}>
+            {cumTT.length > 1 ? <p className={k.phu}>Thông số chỉ lọc loại thiết bị tương ứng; các loại khác vẫn hiển thị.</p> : null}
+            {cumTT.map((c) => {
+              const dangChon = c.o.some((o) => o.ds.some((x) => x.chon));
+              const noiDung = c.o.map((o) => (
+                <fieldset key={o.url} className={k.o}>
+                  <legend>
+                    {o.nhan}
+                    {o.ds.some((x) => x.chon) ? <small> · đã chọn {o.ds.filter((x) => x.chon).length}</small> : null}
+                  </legend>
+                  <ul className={k.ds}>
+                    {o.ds.map((x) => o_(o.url, x, () => di({ ...t, tt: { ...t.tt, [o.url]: lap(t.tt[o.url] ?? [], x.giaTri) } })))}
+                  </ul>
+                  <p className={k.phu}>
+                    {o.phu} theo tài liệu hãng.
+                    {o.ds.some((x) => x.chon) ? " Sản phẩm thiếu thông số này không nằm trong kết quả." : null}
+                  </p>
+                </fieldset>
+              ));
+              return cumTT.length > 1 ? (
+                <details key={c.hoSo} className={k.cum} open={dangChon || undefined}>
+                  <summary>Thông số {c.nhanHoSo.charAt(0).toLocaleLowerCase("vi") + c.nhanHoSo.slice(1)}</summary>
+                  {noiDung}
+                </details>
+              ) : thongSoTron ? (
+                <div key={c.hoSo}>
+                  <p className={k.tenCum}>Thông số {c.nhanHoSo.charAt(0).toLocaleLowerCase("vi") + c.nhanHoSo.slice(1)}</p>
+                  <p className={k.phu}>Chỉ lọc {c.nhanHoSo.charAt(0).toLocaleLowerCase("vi") + c.nhanHoSo.slice(1)}; các loại khác vẫn hiển thị.</p>
+                  {noiDung}
+                </div>
+              ) : (
+                <div key={c.hoSo}>{noiDung}</div>
+              );
+            })}
+          </div>
+        ) : null}
 
         {hang.length ? (
           <fieldset className={k.o}>
@@ -162,9 +215,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
           </fieldset>
         ) : null}
 
-        {moiTruong ? radioThuocTinh("moiTruong", "Trong nhà / ngoài trời", moiTruong) : null}
-        {buoc ? radioThuocTinh("buoc", "Bước điểm ảnh", buoc) : null}
-        {!t.nhom ? <p className={k.goiY}>Chọn một nhóm thiết bị để lọc thêm theo thông số (bước điểm ảnh, trong nhà / ngoài trời…).</p> : null}
+        {!t.nhom ? <p className={k.goiY}>Chọn một nhóm thiết bị để lọc theo thông số của loại đó (tải điểm ảnh, công suất, bước điểm ảnh…).</p> : null}
 
         <noscript>
           <button type="submit" className="btn btn-primary">
@@ -173,7 +224,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
         </noscript>
         <div className={k.chanTam}>
           {chip.length ? (
-            <button type="button" className={k.xoa} onClick={() => di({ ...t, nhom: null, loai: [], hang: [], moiTruong: null, buoc: null })}>
+            <button type="button" className={k.xoa} onClick={() => di({ ...t, nhom: null, loai: [], hang: [], moiTruong: null, buoc: null, tt: {} })}>
               Xóa bộ lọc
             </button>
           ) : null}
@@ -234,7 +285,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
                   href={GOC + chuoiNhieu({ sx: t.sx })}
                   onClick={(e) => {
                     e.preventDefault();
-                    di({ ...t, nhom: null, loai: [], hang: [], moiTruong: null, buoc: null });
+                    di({ ...t, nhom: null, loai: [], hang: [], moiTruong: null, buoc: null, tt: {} });
                   }}
                 >
                   Xóa bộ lọc
@@ -243,6 +294,23 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, chip, soKq, tieuDe, l
             </ul>
           ) : null}
         </div>
+        {ghiChuTT ? (
+          <p className={k.ghiChuTT}>
+            Thông số chỉ lọc loại tương ứng: {ghiChuTT.theoLoai.map((x) => `${x.nhan} ${dinhDangSo(x.so)}`).join(" · ")}.
+            {ghiChuTT.chiXem.map((c) => (
+              <a
+                key={c.nhan}
+                href={GOC + chuoiNhieu(c.t)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  di(c.t);
+                }}
+              >
+                Chỉ xem {c.nhan.charAt(0).toLocaleLowerCase("vi") + c.nhan.slice(1)}
+              </a>
+            ))}
+          </p>
+        ) : null}
         <div className={k.luoi} aria-busy={dangTai || undefined}>
           {soKq ? children : <p className={k.trong}>Không có sản phẩm thỏa mọi điều kiện đã chọn. Bỏ bớt một điều kiện, hoặc nhắn Zalo để kỹ thuật SKV tư vấn.</p>}
         </div>

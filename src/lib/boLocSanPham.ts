@@ -14,6 +14,7 @@
  * Tệp này thuần (không đọc DB) để dùng được cả ở máy chủ lẫn trình duyệt.
  */
 import type { CayNhom, NutNhom } from "./cayNhom";
+import { coDieuKienTT, docDieuKienTT, ghiDieuKienTT, hoSoCua, hopDieuKienTT, nhanChipTT, timKhoaUrl, type DieuKienTT, type KhoaThuocTinh } from "./hoSoLoc";
 
 export type MoiTruong = "trong-nha" | "ngoai-troi";
 export const MOI_TRUONG: { giaTri: MoiTruong; nhan: string }[] = [
@@ -38,7 +39,7 @@ export const SAP_XEP_LOC: { giaTri: SapXepLoc | ""; nhan: string }[] = [
   { giaTri: "buoc", nhan: "Bước điểm ảnh nhỏ → lớn" },
 ];
 
-export type ThamSoLoc = { nhom: string | null; hang: string | null; moiTruong: MoiTruong | null; buoc: string | null; trang: number; sx?: SapXepLoc };
+export type ThamSoLoc = { nhom: string | null; hang: string | null; moiTruong: MoiTruong | null; buoc: string | null; trang: number; sx?: SapXepLoc; tt?: DieuKienTT };
 export const THAM_SO_LOC = ["nhom", "hang", "moiTruong", "buoc"] as const;
 export type KhoaLoc = (typeof THAM_SO_LOC)[number];
 
@@ -61,10 +62,11 @@ export function docThamSo(sp: Record<string, string | string[] | undefined>): Th
     buoc: KHOANG_BUOC.some((k) => k.giaTri === buoc) ? buoc : null,
     trang: Number.isInteger(trang) && trang >= 1 ? trang : 1,
     ...(sx === "ten" || sx === "buoc" ? { sx: sx as SapXepLoc } : {}),
+    ...(coDieuKienTT(docDieuKienTT(sp)) ? { tt: docDieuKienTT(sp) } : {}),
   };
 }
 
-export const coLoc = (t: Partial<ThamSoLoc>) => Boolean(t.nhom || t.hang || t.moiTruong || t.buoc);
+export const coLoc = (t: Partial<ThamSoLoc>) => Boolean(t.nhom || t.hang || t.moiTruong || t.buoc || coDieuKienTT(t.tt));
 
 /** Chuỗi truy vấn chuẩn (thứ tự cố định, bỏ ô trống, bỏ trang 1) — một URL cho một trạng thái lọc. */
 export function chuoiLoc(t: Partial<ThamSoLoc>): string {
@@ -73,6 +75,7 @@ export function chuoiLoc(t: Partial<ThamSoLoc>): string {
   if (t.hang) p.set("hang", t.hang);
   if (t.moiTruong) p.set("moiTruong", t.moiTruong);
   if (t.buoc) p.set("buoc", t.buoc);
+  ghiDieuKienTT(p, t.tt);
   if (t.sx) p.set("sx", t.sx);
   if (t.trang && t.trang > 1) p.set("trang", String(t.trang));
   const s = p.toString();
@@ -91,6 +94,8 @@ export type SpLoc = {
   thuongHieu?: Ref;
   buoc?: number[] | null;
   moiTruong?: "trong-nha" | "ngoai-troi" | "ca-hai" | null;
+  /** Thuộc tính theo loại (tải điểm ảnh, cổng Ethernet ra, công suất điện) — src/lib/hoSoLoc.ts. */
+  tt?: Partial<Record<KhoaThuocTinh, number[]>> | null;
 };
 
 /** Hãng trong ô Hãng. `ids`: các bản ghi thương hiệu gộp chung (cùng tên khi so không phân biệt hoa thường, dấu cách). */
@@ -144,7 +149,7 @@ export function timNhom(nc: NguCanh, slug: string | null): NutNhom | undefined {
 export const trongPhamVi = (ds: SpLoc[], nc: NguCanh) => (nc.phamVi === null ? ds : ds.filter((sp) => thuocNhom(sp, nc.cay, nc.phamVi!)));
 
 /** Áp các điều kiện (trừ ô `bo`) lên tập đã trong phạm vi. Giá trị không có trong ngữ cảnh → không khớp sản phẩm nào. */
-export function apLoc(ds: SpLoc[], t: Partial<ThamSoLoc>, nc: NguCanh, bo?: KhoaLoc): SpLoc[] {
+export function apLoc(ds: SpLoc[], t: Partial<ThamSoLoc>, nc: NguCanh, bo?: KhoaLoc | `f.${string}`): SpLoc[] {
   const nhom = bo !== "nhom" && t.nhom ? (timNhom(nc, t.nhom)?.id ?? -1) : null;
   const hang = bo !== "hang" && t.hang ? new Set(nc.hangTheoSlug.get(t.hang)?.ids ?? []) : null;
   return ds.filter(
@@ -152,7 +157,8 @@ export function apLoc(ds: SpLoc[], t: Partial<ThamSoLoc>, nc: NguCanh, bo?: Khoa
       (nhom === null || (nhom >= 0 && thuocNhom(sp, nc.cay, nhom))) &&
       (hang === null || hang.has(id(sp.thuongHieu) ?? -1)) &&
       (bo === "moiTruong" || !t.moiTruong || hopMoiTruong(sp, t.moiTruong)) &&
-      (bo === "buoc" || !t.buoc || coBuocTrong(sp, t.buoc)),
+      (bo === "buoc" || !t.buoc || coBuocTrong(sp, t.buoc)) &&
+      hopDieuKienTT(sp, t.tt, nc.cay, bo),
   );
 }
 
@@ -209,6 +215,14 @@ export function lamSach(ds: SpLoc[], t0: ThamSoLoc, nc: NguCanh): { t: ThamSoLoc
     if (nhan === null) continue;
     if (apLoc(ds, { ...t, [k]: g }, nc).length) Object.assign(t, { [k]: g });
     else boDi.push(nhan);
+  }
+  // Thông số theo loại (05/12): giữ ô còn ra kết quả khi ghép với các điều kiện trên; không còn → bỏ, báo.
+  for (const [url, ma] of Object.entries(t0.tt ?? {})) {
+    // Khóa của loại không có trong phạm vi (đổi nhóm) → bỏ im lặng.
+    if (!ma.length || !ds.some((sp) => hoSoCua(sp, nc.cay)?.id === timKhoaUrl(url)?.hs.id)) continue;
+    const thu = { ...t, tt: { ...(t.tt ?? {}), [url]: ma } };
+    if (apLoc(ds, thu, nc).length) Object.assign(t, { tt: thu.tt });
+    else boDi.push(ma.map((m) => nhanChipTT(url, m) ?? m).join(", "));
   }
   if (boDi.length) t.trang = 1;
   return { t, boDi };
@@ -325,6 +339,11 @@ export function tinhBoLoc(tatCa: SpLoc[], t0: ThamSoLoc, nc: NguCanh): KetQuaLoc
   if (t.hang) chip.push({ khoa: "hang", nhan: nc.hangTheoSlug.get(t.hang)!.ten, t: { ...goc, hang: null } });
   if (t.moiTruong) chip.push({ khoa: "moiTruong", nhan: nhanMt(t.moiTruong), t: { ...goc, moiTruong: null } });
   if (t.buoc) chip.push({ khoa: "buoc", nhan: `Bước ${nhanKhoang(t.buoc).toLocaleLowerCase("vi")}`, t: { ...goc, buoc: null } });
+  for (const [url, ma] of Object.entries(t.tt ?? {}))
+    for (const m of ma) {
+      const nhan = nhanChipTT(url, m);
+      if (nhan) chip.push({ khoa: `${url}=${m}`, nhan, t: { ...goc, tt: { ...t.tt, [url]: ma.filter((x) => x !== m) } } });
+    }
 
   return { t, boDi, kq, tong: ds.length, truong: hien, chip };
 }
