@@ -74,20 +74,10 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
     return { hoSo, nhanHoSo: o[0].nhanHoSo, o };
   });
   const o_ = (name: string, x: LuaChonNhieu, doi: () => void) => o(name, "checkbox", x, doi);
-  /** `boChon`: radio đang chọn được bấm lại (không phát onChange) → bỏ chọn. */
-  const o = (name: string, type: "checkbox" | "radio", x: LuaChonNhieu, doi: () => void, boChon?: () => void) => (
+  const o = (name: string, type: "checkbox" | "radio", x: LuaChonNhieu, doi: () => void) => (
     <li key={x.giaTri}>
       <label className={`${k.lc} ${x.so || x.chon ? "" : k.tat}`}>
-        <input
-          key={`${name}-${x.giaTri}-${x.chon}`}
-          type={type}
-          name={name}
-          value={x.giaTri}
-          defaultChecked={x.chon}
-          disabled={!x.so && !x.chon}
-          onChange={doi}
-          onClick={boChon ? (e) => e.currentTarget.checked && boChon() : undefined}
-        />
+        <input key={`${name}-${x.giaTri}-${x.chon}`} type={type} name={name} value={x.giaTri} defaultChecked={x.chon} disabled={!x.so && !x.chon} onChange={doi} />
         <span>{x.nhan}</span>
         <em>{dinhDangSo(x.so)}</em>
       </label>
@@ -163,7 +153,33 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
                   // 05/12: danh mục con chọn một (radio group). Chọn mục khác thì thay mục đang chọn; bấm lại mục đang chọn (chuột,
                   // Space) thì bỏ chọn, về cả nhóm cha. Phím mũi tên đổi mục như radio thường.
                   <ul className={`${k.ds} ${k.con}`} role="radiogroup" aria-label={`Loại trong ${n.nhan}`}>
-                    {n.con.map((c) => o("loai", "radio", c, () => di({ ...t, loai: [c.giaTri] }), c.chon ? () => di({ ...t, loai: [] }) : undefined))}
+                    {n.con.map((c) => {
+                      const boChon = () => di({ ...t, loai: [] });
+                      return (
+                        <li key={c.giaTri}>
+                          <label className={`${k.lc} ${c.so || c.chon ? "" : k.tat}`}>
+                            {/* Key cố định + checked theo dữ liệu: đổi mục bằng phím mũi tên không dựng lại ô, focus giữ nguyên. */}
+                            <input
+                              type="radio"
+                              name="loai"
+                              value={c.giaTri}
+                              checked={c.chon}
+                              disabled={!c.so && !c.chon}
+                              onChange={() => di({ ...t, loai: [c.giaTri] })}
+                              onClick={() => c.chon && boChon()}
+                              onKeyDown={(e) => {
+                                if (e.key === " " && c.chon) {
+                                  e.preventDefault();
+                                  boChon();
+                                }
+                              }}
+                            />
+                            <span>{c.nhan}</span>
+                            <em>{dinhDangSo(c.so)}</em>
+                          </label>
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : null}
               </li>
