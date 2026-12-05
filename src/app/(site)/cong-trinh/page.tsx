@@ -8,7 +8,7 @@ import { anhBiaCongTrinh, dichCongTrinh, NHAN_KHONG_GIAN, nhanKhongGian, type An
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { docSoTrang, MOI_TRANG_CONG_TRINH, tongSoTrang } from "@/lib/phanTrang";
 import { siteUrl } from "@/lib/site";
-import { BannerThuongHieu } from "@/components/BannerThuongHieu";
+import { BannerTrang } from "@/components/BannerTrang";
 
 /**
  * /cong-trinh/ "Dự án và công trình" (T069; làm lại 01/12; tối ưu 02/12 theo yêu cầu của Mạnh):
@@ -91,7 +91,7 @@ export default async function CongTrinhPage({ searchParams }: Props) {
 
   return (
     <>
-      <BannerThuongHieu />
+      <BannerTrang loai="du-an" soDuAn={tong} />
       <main className="container">
       <div className="sr-only">
         <nav aria-label="Vị trí trang">
@@ -102,8 +102,6 @@ export default async function CongTrinhPage({ searchParams }: Props) {
             <li aria-current="page">Dự án</li>
           </ol>
         </nav>
-        <h1 className={s.tenSp}>Dự án và công trình</h1>
-        <p className={s.danDuAn}>Các công trình lắp đặt và dự án cung cấp thiết bị của SKV.</p>
       </div>
       {loc.length > 1 ? (
         <nav className={s.locDuAn} aria-label="Lọc theo không gian" aria-describedby="goi-y-loc" data-loc-nav="" suppressHydrationWarning>

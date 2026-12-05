@@ -1,0 +1,346 @@
+/* Banner riêng 3 trang tổng (mẫu .scratch/banner-3-trang/, chốt 05/12). Máy tính tối thiểu 160 px, điện thoại tự giãn theo chữ.
+   Vùng hình bên phải: mép trái cắt theo elip (clip-path), nét cam chạy song song cách mép --lech. */
+.bn {
+  --rx: 660px;
+  --ry: 220px;
+  --lech: 12px;
+  --cot: 680px;
+  position: relative;
+  overflow: hidden;
+  background: #faf7f2;
+  border-bottom: 1px solid #ece6de;
+}
+.trong {
+  min-height: 160px;
+  padding-left: max(var(--gutter), calc((100% - var(--container)) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--cot);
+  gap: 40px;
+  align-items: stretch;
+}
+.chu {
+  min-width: 0;
+  align-self: center;
+  padding-block: 24px;
+}
+.chu h1,
+.chu p {
+  margin: 0;
+}
+.tieu {
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  max-width: 680px;
+  color: var(--ink, #1d1d1f);
+}
+.phu {
+  margin-top: 10px !important;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #424245;
+  max-width: 600px;
+  text-wrap: pretty;
+}
+.phuDt {
+  display: none;
+}
+.cta {
+  margin-top: 10px !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+.cta a {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.cta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cta a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Sản phẩm: logo hãng là thông tin phụ (xám, thấp) */
+.hang {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 14px !important;
+}
+.hangLogo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hangLogo img {
+  height: 14px;
+  width: auto;
+  display: block;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.hangLogo img[data-hang="pixelhue"] {
+  height: 19px;
+}
+.hangLogo img[data-hang="boe"] {
+  height: 15px;
+}
+.hangThem {
+  font-size: 13px;
+  color: #6e6e73;
+  white-space: nowrap;
+}
+
+/* Dự án: số là dòng phụ, nhỏ hơn H1 */
+.so {
+  margin-top: 10px !important;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #424245;
+  text-wrap: pretty;
+}
+.soLon {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+
+/* vùng hình */
+.hinh {
+  position: relative;
+  min-height: 160px;
+}
+.cat {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  clip-path: ellipse(var(--rx) var(--ry) at 100% 50%);
+}
+.net {
+  position: absolute;
+  left: calc(100% - var(--rx) - var(--lech));
+  top: calc(50% - var(--ry) - var(--lech));
+  width: calc(2 * (var(--rx) + var(--lech)));
+  height: calc(2 * (var(--ry) + var(--lech)));
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+}
+.catSp {
+  background: #f1ebe3;
+}
+.catSp img {
+  position: absolute;
+  width: auto;
+  filter: drop-shadow(0 8px 8px #0002);
+}
+.den {
+  left: 150px;
+  bottom: 12px;
+  height: 138px;
+}
+.led {
+  left: 262px;
+  bottom: 20px;
+  height: 106px;
+}
+.bxl {
+  left: 486px;
+  bottom: 16px;
+  height: 50px;
+}
+.catAnh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.giai-phap .catAnh img {
+  object-position: 50% 34%; /* dải thấp: hàng đèn moving head + phần lớn màn LED */
+}
+.du-an .catAnh img {
+  object-position: 50% 40%;
+}
+.catAnh figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 12px 10px;
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.66));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1360px) {
+  .bn {
+    --rx: 560px;
+    --cot: 560px;
+  }
+  .trong {
+    gap: 32px;
+  }
+  .den {
+    left: 96px;
+  }
+  .led {
+    left: 204px;
+  }
+  .bxl {
+    left: 420px;
+  }
+  .tieu {
+    font-size: 30px;
+  }
+}
+@media (max-width: 1023px) {
+  .bn {
+    --rx: 316px;
+    --ry: 200px;
+    --cot: 340px;
+  }
+  .trong {
+    gap: 24px;
+  }
+  .tieu {
+    font-size: 28px;
+  }
+  .giai-phap .phu {
+    display: none;
+  }
+  .bxl {
+    display: none;
+  }
+  .den {
+    left: 62px;
+    height: 122px;
+  }
+  .led {
+    left: 150px;
+    height: 92px;
+  }
+  .hangLogo img:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* điện thoại: tự giãn theo chữ */
+@media (max-width: 639px) {
+  .bn {
+    --rx: 120px;
+    --ry: 100px;
+    --lech: 6px;
+  }
+  .trong {
+    min-height: 120px;
+    padding-left: 16px;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    gap: 12px;
+  }
+  .chu {
+    padding-block: 16px;
+  }
+  .hinh {
+    min-height: 120px;
+  }
+  .tieu {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .hang,
+  .phu {
+    display: none;
+  }
+  .phuDt {
+    display: block;
+    margin-top: 6px !important;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #424245;
+  }
+  .cta {
+    margin-top: 8px !important;
+    font-size: 14px;
+  }
+  .cta a {
+    min-height: 32px;
+  }
+  .den,
+  .bxl {
+    display: none;
+  }
+  .catSp .led {
+    left: auto;
+    right: 8px;
+    bottom: 50%;
+    transform: translateY(50%);
+    height: auto;
+    width: 96px;
+  }
+  /* Giải pháp, Dự án: ảnh không gian cần chiều ngang, không ép vào cột 36% hay cắt bởi elip */
+  .giai-phap .trong,
+  .du-an .trong {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+    gap: 0;
+  }
+  .giai-phap .chu,
+  .du-an .chu {
+    padding: 16px 16px 14px;
+  }
+  .giai-phap .hinh,
+  .du-an .hinh {
+    min-height: 0;
+    aspect-ratio: 2.35 / 1;
+    margin: 0 16px 16px;
+  }
+  .giai-phap .cat,
+  .du-an .cat {
+    clip-path: none;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .giai-phap .net,
+  .du-an .net,
+  .catAnh figcaption {
+    display: none;
+  }
+  .giai-phap .catAnh img {
+    object-position: 50% 40%;
+  }
+  .du-an .catAnh img {
+    object-position: 50% 55%;
+  }
+  .so {
+    margin-top: 8px !important;
+    font-size: 15px;
+  }
+  .soLon {
+    font-size: 22px;
+  }
+}
+@media (max-width: 379px) {
+  .tieu {
+    font-size: 20px;
+  }
+}
