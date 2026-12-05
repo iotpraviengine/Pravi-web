@@ -20,7 +20,7 @@ import {
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
 import { docCayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
-import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
+import { tongSoTrang } from "@/lib/phanTrang";
 import { absolute, siteUrl } from "@/lib/site";
 
 import k from "./san-pham.module.css";
@@ -38,6 +38,9 @@ type Props = {
 
 const MO_TA =
   "Màn hình LED, bộ xử lý hình ảnh, linh kiện màn LED, đèn sân khấu, thiết bị hiệu ứng và vật tư SKV Lighting cung cấp — lọc theo nhóm, hãng, thông số.";
+
+// 12 thẻ: 3 hàng trên lưới 4 cột, 6 hàng trên điện thoại 2 cột.
+const MOI_TRANG = 12;
 
 async function docTrang(sp: Record<string, string | string[] | undefined>) {
   const payload = await layPayload();
@@ -74,7 +77,7 @@ export const instant = false;
 export default async function SanPhamPage({ searchParams }: Props) {
   const { t, ds, nc, cay } = await docTrang(await searchParams);
   const r = tinhNhieu(ds, t, nc);
-  const soTrang = tongSoTrang(r.kq.length);
+  const soTrang = tongSoTrang(r.kq.length, MOI_TRANG);
   const trang = Math.min(t.trang, soTrang);
   const idsTrang = r.kq
     .slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG)
