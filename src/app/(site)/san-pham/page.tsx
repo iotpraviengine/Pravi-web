@@ -148,7 +148,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
         loiTat={
           trang === 1 ? (
             macDinh ? (
-              <ChonTheoNhuCau cay={cay} ds={ds} />
+              <ChonTheoNhuCau cay={cay} />
             ) : (
               <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />
             )
