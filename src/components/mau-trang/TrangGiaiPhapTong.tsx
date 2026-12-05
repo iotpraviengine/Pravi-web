@@ -8,7 +8,7 @@ import { absolute } from "@/lib/site";
 
 import { chuThuong, layBaiCongKhai, ngayVN, type AnhCongKhai, type TheBai } from "./chung";
 import g from "./giai-phap-tong.module.css";
-import { BannerThuongHieu } from "@/components/BannerThuongHieu";
+import { BannerTrang } from "@/components/BannerTrang";
 
 /**
  * /giai-phap/ (25/11, người dùng; tham khảo cách Nam Long AV chia giải pháp theo ứng dụng): đầu trang gọn (Trang chủ › Giải
@@ -91,7 +91,7 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
   const url = absolute(goc);
   return (
     <>
-      <BannerThuongHieu />
+      <BannerTrang loai="giai-phap" />
       <main className={`container ${g.trang}`}>
       <JsonLd
         nodes={[
@@ -114,11 +114,6 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
           <li aria-current="page">Giải pháp</li>
         </ol>
       </nav>
-      <header className="sr-only">
-        <h1 className={g.tieuDe}>Giải pháp</h1>
-        <p className={g.moTa}>Chọn không gian sử dụng để xem cấu hình màn LED, đèn gợi ý và công trình SKV đã làm.</p>
-      </header>
-
       {kg.length ? (
         <section className={g.khoi} aria-labelledby="khong-gian">
           <h2 id="khong-gian" className={g.tenKhoi}>

@@ -24,7 +24,7 @@ import { tongSoTrang } from "@/lib/phanTrang";
 import { absolute, siteUrl } from "@/lib/site";
 
 import k from "./san-pham.module.css";
-import { BannerThuongHieu } from "@/components/BannerThuongHieu";
+import { BannerTrang } from "@/components/BannerTrang";
 
 /**
  * /san-pham/ (T100, T105 — FR-017, FR-018): tuyến cố định kế nhiệm trang WordPress /san-pham/ (trang:9).
@@ -96,7 +96,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
 
   return (
     <>
-      <BannerThuongHieu />
+      <BannerTrang loai="san-pham" soHang={nc.hangTheoSlug.size} />
       <main className="container">
       <JsonLd
         nodes={[
@@ -127,7 +127,6 @@ export default async function SanPhamPage({ searchParams }: Props) {
             <li aria-current="page">Sản phẩm</li>
           </ol>
         </nav>
-        <h1 className={`${s.tenSp} ${k.tieuDeTrang}`}>Sản phẩm</h1>
       </div>
       <DaiLogoChay />
 
