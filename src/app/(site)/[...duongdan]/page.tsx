@@ -19,6 +19,7 @@ import { TrangVeSkv } from "@/components/mau-trang/ve-skv/TrangVeSkv";
 import { TrangGiaiPhapTong } from "@/components/mau-trang/TrangGiaiPhapTong";
 import { TrangVideo } from "@/components/mau-trang/ve-skv/TrangVideo";
 import { TrangViecLam } from "@/components/mau-trang/ve-skv/TrangViecLam";
+import { catMoTa, moTaChuyenMuc, moTaTuHtml } from "@/lib/moTaTuDong";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docHeaderTrang, HEADER_TRANG, layTrangDaXacThuc, type TrangDaTra } from "@/lib/layTrang";
 import { coLoc, docThamSo } from "@/lib/boLocSanPham";
@@ -60,7 +61,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
           ? { tieuDe: d.seo?.tieuDe || null, moTa: String(d.seo?.moTa || d.moTa) }
           : // Văn chưa duyệt, hoặc nhóm mới chưa có văn (Fable S-09): câu tự sinh không mang số liệu.
             { tieuDe: d.canDuyetVan === false ? d.seo?.tieuDe || null : null, moTa: `${String(d.ten ?? "")} do SKV Lighting phân phối, tư vấn và lắp đặt. Xem các sản phẩm trong nhóm và liên hệ để nhận báo giá.` }
-        : { tieuDe: d.seo?.tieuDe || null, moTa: (d.seo?.moTa as string | null | undefined) || (typeof d.tomTat === "string" ? d.tomTat : null) || null };
+        : {
+            tieuDe: d.seo?.tieuDe || null,
+            // Rà soát 07/12 mục 9: chưa có Mô tả SEO / tóm tắt → mô tả chuyên mục, rồi đoạn văn đầu của nội dung (không cho sản phẩm).
+            moTa:
+              (d.seo?.moTa as string | null | undefined) ||
+              (typeof d.tomTat === "string" && d.tomTat.trim() ? d.tomTat : null) ||
+              (trang.loai === "chuyen-muc" ? (typeof d.moTa === "string" && d.moTa.trim() ? catMoTa(d.moTa) : moTaChuyenMuc(String(d.ten ?? trang.slug))) : moTaTuHtml(typeof d.noiDung === "string" ? d.noiDung : null)),
+          };
   const ten = String(d.tieuDe || d.ten || trang.slug);
   const n = trang.loai === "nhom-san-pham" || trang.loai === "chuyen-muc" ? await soTrang(searchParams) : 1;
   const hauTo = n > 1 ? ` – trang ${n}` : "";
