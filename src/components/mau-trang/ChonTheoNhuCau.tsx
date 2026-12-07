@@ -3,22 +3,20 @@ import Link from "next/link";
 import type { CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 
-import g from "./goi-y-giai-phap.module.css";
+import g from "./chon-theo-nhu-cau.module.css";
+import { DaiCuonNgang } from "./DaiCuonNgang";
 
 /**
- * "Chọn theo nhu cầu" ở /san-pham/ (Mạnh chọn 03/12: lối vào theo việc khách cần, giúp đỡ chọn sai). 05/12, sau hai vòng góp ý
- * ("ban đầu chỗ này chỉ có mấy cái hub nhỏ, dài khoảng 1 dòng, gọn lắm"): MỘT dòng liên kết chữ ngắn, cùng kiểu dải gợi ý giải
- * pháp cũ (goi-y-giai-phap.module.css) — không số đếm, không mô tả, không khung. Đặt trong cột kết quả, trên hàng "Tất cả sản phẩm
- * · Sắp xếp"; chỉ ở trạng thái mặc định (trang 1, chưa chọn nhóm/lọc), khi đó thay dải "Tìm giải pháp màn hình LED".
- * Mỗi lối mở trang giải pháp / nhóm có sẵn; nhóm chưa xuất bản thì bỏ lối đó.
+ * Hub giải pháp gọn trên /san-pham/, dưới thanh Bộ lọc / Sắp xếp, ngay trên lưới: bốn không gian và lối xem thêm, không lặp nhóm thiết bị đã có ở bộ lọc.
+ * Chỉ hiện ở trạng thái mặc định, trang 1. Trang chưa xuất bản tự bỏ khỏi danh sách.
+ * Liên kết chuyển trang (không phải nút lọc). "Sân khấu–sự kiện" → /man-hinh-led-san-khau/ (còn trang riêng /man-hinh-led-su-kien/
+ * cho sự kiện dựng tạm — vào qua "Xem thêm"). Đối chiếu 07/12: cả 4 trang công khai, trả 200.
  */
 const LOI = [
-  { ten: "Hội trường, phòng họp", slug: "man-hinh-led-hoi-truong" },
-  { ten: "Sân khấu, sự kiện", slug: "man-hinh-led-san-khau" },
-  { ten: "Bộ xử lý hình ảnh", slug: "bo-xu-ly-hinh-anh" },
-  { ten: "Linh kiện màn LED", slug: "phu-kien-man-led" },
-  { ten: "Đèn sân khấu", slug: "den-san-khau" },
-  { ten: "Khói, tuyết, lửa, pháo", slug: "thiet-bi-hieu-ung-san-khau" },
+  { ten: "Hội trường", slug: "man-hinh-led-hoi-truong" },
+  { ten: "Phòng họp", slug: "man-hinh-led-phong-hop" },
+  { ten: "Sân khấu–sự kiện", slug: "man-hinh-led-san-khau" },
+  { ten: "Quảng cáo", slug: "man-hinh-led-quang-cao" },
 ];
 
 export function ChonTheoNhuCau({ cay }: { cay: CayNhom }) {
@@ -28,22 +26,23 @@ export function ChonTheoNhuCau({ cay }: { cay: CayNhom }) {
   return (
     <nav className={g.dai} aria-labelledby="chon-theo-nhu-cau">
       <span id="chon-theo-nhu-cau" className={g.nhan}>
-        Chọn theo nhu cầu:
+        Giải pháp:
       </span>
-      <ul className={g.ds}>
-        {o.map((x, i) => (
+      <DaiCuonNgang className={g.ds}>
+        {o.map((x) => (
           <li key={x.slug}>
             <Link className={g.lk} href={duongDanChuan(x.slug)} prefetch={false}>
               {x.ten}
             </Link>
-            {i < o.length - 1 ? (
-              <span className={g.cham} aria-hidden="true">
-                ·
-              </span>
-            ) : null}
           </li>
         ))}
-      </ul>
+        <li>
+          <Link className={g.them} href="/giai-phap/" prefetch={false}>
+            Xem thêm<span className="sr-only"> giải pháp</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </li>
+      </DaiCuonNgang>
     </nav>
   );
 }

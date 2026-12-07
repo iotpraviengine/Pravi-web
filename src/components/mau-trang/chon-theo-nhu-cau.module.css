@@ -1,0 +1,97 @@
+/* Hub "Giải pháp:" trên /san-pham/ (07/12): dưới thanh Bộ lọc / Sắp xếp, ngay trên lưới. Phần phụ, không giống bộ lọc thứ hai:
+   nhãn nhỏ màu phụ, liên kết viên thuốc nền trắng viền mảnh, chữ thường (400); không khối nền, không bóng, không icon.
+   Luôn một hàng: nhãn cố định đầu dải, danh sách liên kết cuộn ngang riêng khi thiếu chỗ (lộ một phần mục kế tiếp để biết
+   vuốt được), không làm cả trang tràn ngang. Mỗi tên giữ nguyên (nowrap). Vùng bấm 44px trên cảm ứng / màn hẹp.
+   Desktop: đệm gọn (viên 10px, cách 6px) để hub + Sắp xếp vừa một hàng từ khổ 1280 (cột kết quả ~896px). */
+.dai {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.nhan {
+  flex: none;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.ds {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  /* Đệm 4px để vòng focus (outline 2px + lệch 2px) không bị khung cuộn cắt. */
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 4px;
+  scrollbar-width: none;
+  list-style: none;
+}
+.ds::-webkit-scrollbar {
+  display: none;
+}
+.ds li {
+  flex: none;
+}
+.lk,
+.them {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.lk {
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 400;
+}
+.lk:hover {
+  border-color: var(--line-control);
+  background: var(--bg-alt);
+}
+.them {
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--text-2);
+  font-weight: 400;
+}
+.them:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lk:focus-visible,
+.them:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 899px), (pointer: coarse) {
+  .dai {
+    gap: 6px;
+  }
+  .ds {
+    gap: 6px;
+  }
+  .lk,
+  .them {
+    min-height: 44px;
+  }
+  .lk {
+    padding: 0 12px;
+  }
+}

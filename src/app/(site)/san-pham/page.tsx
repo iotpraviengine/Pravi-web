@@ -145,15 +145,9 @@ export default async function SanPhamPage({ searchParams }: Props) {
         chip={r.chip}
         soKq={r.kq.length}
         tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}
-        loiTat={
-          trang === 1 ? (
-            macDinh ? (
-              <ChonTheoNhuCau cay={cay} />
-            ) : (
-              <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />
-            )
-          ) : null
-        }
+        anTieuDe={!nhomChon}
+        hub={trang === 1 && macDinh ? <ChonTheoNhuCau cay={cay} /> : null}
+        loiTat={trang === 1 && !macDinh ? <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} /> : null}
       >
         <div className={k.luoiSp}>
           {theSapXep.map((x, i) => (

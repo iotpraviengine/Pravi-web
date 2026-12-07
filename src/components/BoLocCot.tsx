@@ -33,13 +33,17 @@ type Props = {
   tieuDe: string;
   /** Dải lối tắt (giải pháp) đặt trên hàng tiêu đề/sắp xếp, tách khỏi bộ lọc — do trang truyền vào. */
   loiTat?: ReactNode;
+  /** Tiêu đề mặc định ("Tất cả sản phẩm") chỉ để trình đọc màn hình; không chiếm hàng trên lưới. */
+  anTieuDe?: boolean;
+  /** Hub giải pháp: nằm trong thanh Sắp xếp — cùng hàng khi cột kết quả đủ rộng, tự xuống hàng dưới khi hẹp. */
+  hub?: ReactNode;
   children: ReactNode;
 };
 
 const GOC = "/san-pham/";
 const HANG_DAU = 8;
 
-export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron, ghiChuTT, chip, soKq, tieuDe, loiTat, children }: Props) {
+export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron, ghiChuTT, chip, soKq, tieuDe, loiTat, anTieuDe, hub, children }: Props) {
   const router = useRouter();
   const [dangTai, batDau] = useTransition();
   const [moTam, datMoTam] = useState(false);
@@ -263,7 +267,6 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
       </form>
 
       <section className={k.ketQua} aria-labelledby="kq-san-pham">
-        {loiTat}
         <div className={k.thanh}>
           <button ref={nutMo} type="button" className={k.nutMo} aria-expanded={moTam} onClick={() => datMoTam(true)}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -271,7 +274,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
             </svg>
             Bộ lọc{chip.length ? ` (${chip.length})` : ""}
           </button>
-          <h2 id="kq-san-pham" className={k.tieuDe}>
+          <h2 id="kq-san-pham" className={anTieuDe ? "sr-only" : k.tieuDe}>
             {tieuDe}
           </h2>
           <p className={k.dem} role="status" aria-live="polite">
@@ -287,6 +290,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
               ))}
             </select>
           </label>
+          {hub ? <div className={k.hub}>{hub}</div> : null}
           {chip.length ? (
             <ul className={k.chips} aria-label="Điều kiện đang lọc">
               {chip.map((c) => (
@@ -339,6 +343,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
             ))}
           </p>
         ) : null}
+        {loiTat ? <div className={k.loiTat}>{loiTat}</div> : null}
         <div className={k.luoi} aria-busy={dangTai || undefined}>
           {soKq ? children : <p className={k.trong}>Không có sản phẩm thỏa mọi điều kiện đã chọn. Bỏ bớt một điều kiện, hoặc nhắn Zalo để kỹ thuật SKV tư vấn.</p>}
         </div>

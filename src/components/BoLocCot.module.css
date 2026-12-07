@@ -229,6 +229,44 @@
   opacity: 0.45;
   pointer-events: none;
 }
+/* Hub giải pháp (07/12) trong thanh Sắp xếp. Không dùng breakpoint theo màn hình: thanh wrap-reverse, hub đứng đầu thứ tự flex.
+   Cột kết quả (đã trừ sidebar) đủ chỗ cho hub + Sắp xếp (cách ≥24px) → một hàng, hub trái, Sắp xếp phải.
+   Không đủ → hub tự rơi xuống hàng dưới (wrap-reverse đảo thứ tự hàng), hàng trên là Bộ lọc / Sắp xếp; hub cuộn ngang riêng.
+   Ngắt hàng dựa vào bề rộng nội dung của hub (flex-basis auto), nên không phải co chữ hay ép nút. */
+.thanh:has(.hub:not(:empty)) {
+  flex-wrap: wrap-reverse;
+  column-gap: 24px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+.hub {
+  order: -1;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.hub:empty {
+  display: none;
+}
+.thanh:has(.hub:not(:empty)) .sapXep {
+  flex-shrink: 0;
+}
+/* Gợi ý giải pháp khi đang lọc: dưới thanh, ngay trên lưới. */
+.ketQua:has(.loiTat) .thanh {
+  margin-bottom: 10px;
+}
+.loiTat {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+/* Số kết quả rỗng (chưa lọc) không chiếm chỗ trong thanh nhưng vẫn là vùng thông báo cho trình đọc màn hình. */
+.dem:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .trong {
   padding: 40px 0;
   color: var(--text-2);
@@ -278,8 +316,28 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* Nút Bộ lọc gọn bên trái, ô Sắp xếp chiếm phần còn lại; cùng cao 44px, chữ 15px, không ngắt dòng. */
+  .nutMo {
+    flex: none;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .sapXep,
+  .thanh:has(.hub:not(:empty)) .sapXep {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 0;
+  }
+  /* Có nút Bộ lọc (≤899px): hub luôn chiếm trọn hàng dưới. */
+  .hub {
+    flex-basis: 100%;
+  }
   .sapXep select {
-    max-width: 52vw;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    text-overflow: ellipsis;
   }
   .cot {
     position: fixed;
