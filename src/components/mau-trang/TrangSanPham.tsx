@@ -226,7 +226,8 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const daGiaTri = new Set<string>();
   const giaTriChuan = (h: HangThongSo) => giaTriHienThi(h).toLowerCase().replace(/,/g, ".").replace(/\s+/g, "");
   const daLoai = new Set<number>(); // mỗi loại thông số (một dòng trong danh sách ưu tiên) chỉ lấy một ô
-  const thongSoChinh = khongTrung(congKhai.length ? congKhai : (gocR as { thongSo?: HangThongSo[] | null } | null)?.thongSo?.filter((h) => h.ten && h.giaTri && !/^(giá|price|thương hiệu|xuất xứ|bảo hành)\b/i.test(h.ten.trim())) ?? [])
+  // Ô thông số chính chỉ lấy hàng đã đối chiếu tài liệu hãng (rà soát 07/12 mục 3), không lấy thongSo SKV chưa đối chiếu.
+  const thongSoChinh = khongTrung(congKhai.filter((h) => h.ten && h.giaTri && !/^(giá|price|thương hiệu|xuất xứ|bảo hành)\b/i.test(h.ten.trim())))
     .map((h, i) => ({ h: { ...h, ten: nhanSach(h.ten) }, i }))
     .filter(({ h }) => !/^(model|mẫu|mã|mã model|mã sản phẩm|tên sản phẩm|hãng|thương hiệu)$/i.test(h.ten))
     .filter(({ h }) => giaTriO(h).length <= 28 && h.ten.length <= 40)
@@ -270,13 +271,9 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
     .replace(/^\s*<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i, (m, t) => (chuThuan(t).toLowerCase() === sp.ten.trim().toLowerCase() ? "" : m))
     .replace(/<p[^>]*>(?:(?!<\/p>)[\s\S])*?<\/p>/gi, (m) => (/(bạn (đang )?quan tâm|hãy cùng (skv )?tìm hiểu|qua bài viết (dưới đây|này)|liên hệ ngay)/i.test(chuThuan(m)) ? "" : m))
     .replace(/<li[^>]*>(?:(?!<\/li>)[\s\S])*?<\/li>/gi, (m) => (/:\s*$/.test(chuThuan(m)) || !chuThuan(m) ? "" : m));
-  // Chưa có hàng đối chiếu tài liệu hãng → hiện thông số SKV đã đăng (ghi rõ nguồn là SKV, chưa đối chiếu).
-  // Bỏ dòng tiêu đề bảng lẫn vào dữ liệu cũ ("Hạng mục | Thông số") và dòng giá.
-  const thongSoSkv = congKhai.length
-    ? []
-    : khongTrung(
-        (goc?.thongSo ?? []).filter((h) => h.ten && h.giaTri && !/^(giá|price)\b/i.test(h.ten.trim()) && !/^(hạng mục|thông số( kỹ thuật)?|specifications?)$/i.test(h.ten.trim())),
-      );
+  // Rà soát 07/12 mục 3 (hiến pháp: thông số chỉ từ tài liệu hãng): KHÔNG còn hiện thông số SKV tổng hợp chưa đối chiếu.
+  // Chưa có hàng đối chiếu tài liệu hãng → bảng trống, hiện "Chưa có tài liệu hãng" (CHUA_CO_TAI_LIEU). Dữ liệu `thongSo` giữ nguyên.
+  const thongSoSkv: HangThongSo[] = [];
   const bangHien = congKhai.length ? congKhai : thongSoSkv;
   // Rà trình bày 01/12 (Mạnh): bảng ngắn (≤ 6 dòng) hiện ĐỦ ngay cạnh phần giới thiệu, thay 4 ô thông số chính — không lặp lại
   // thành bảng riêng phía dưới. Dữ liệu, đơn vị, điều kiện giữ nguyên (giaTriHienThi, không cắt ngoặc).
