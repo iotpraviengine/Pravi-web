@@ -27,6 +27,8 @@
   margin: 0;
   /* Đệm 4px để vòng focus (outline 2px + lệch 2px) không bị khung cuộn cắt. */
   padding: 4px;
+  /* relative: chữ sr-only (position: absolute) trong "Xem thêm" phải nằm trong khung cuộn, không đẩy trang rộng ra (rà soát 07/12: tràn 118px). */
+  position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-padding-inline: 4px;
