@@ -10,7 +10,7 @@
 import { coBuocTrong, hopMoiTruong, KHOANG_BUOC, MOI_TRUONG, sapXepTheo, thuocNhom, type MoiTruong, type NguCanh, type SpLoc } from "./boLocSanPham";
 import type { NutNhom } from "./cayNhom";
 import { coDieuKienTT, docDieuKienTT, ghiDieuKienTT, HO_SO_LOC, hoSoCua, hopDieuKienTT, nhanChipTT, tinhOThongSo, type DieuKienTT, type OThongSo } from "./hoSoLoc";
-import { NHOM_AN } from "./nhomAn";
+import { NHOM_AN, NHOM_CON_AN } from "./nhomAn";
 
 export { NHOM_AN };
 
@@ -42,7 +42,7 @@ const id = (x: unknown): number | null => (x === null || x === undefined ? null 
 const goc = (nc: NguCanh) => nc.cay.con(null).filter((n) => n.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(n.slug));
 /** Bỏ sản phẩm thuộc các nhóm ẩn. */
 export function boNhomAn(ds: SpLoc[], nc: NguCanh): SpLoc[] {
-  const an = nc.cay.con(null).filter((n) => NHOM_AN.has(n.slug));
+  const an = [...nc.cay.theoId.values()].filter((n) => (n.cha === null && NHOM_AN.has(n.slug)) || (n.cha !== null && NHOM_CON_AN.has(n.slug)));
   return an.length ? ds.filter((sp) => !an.some((n) => thuocNhom(sp, nc.cay, n.id))) : ds;
 }
 const conCua = (nc: NguCanh, n: NutNhom) => nc.cay.con(n.id).filter((c) => c.loaiNhom !== "khac");

@@ -5,6 +5,7 @@
 import type { Payload } from "payload";
 
 import { duongDanChuan } from "./chuanHoaUrl";
+import { NHOM_CON_AN } from "./nhomAn";
 
 export type LoaiNhom = "loai-thiet-bi" | "ung-dung" | "hang" | "dong" | "khac";
 export type NutNhom = { id: number; ten: string; slug: string; cha: number | null; loaiNhom: LoaiNhom; thuTu: number };
@@ -33,7 +34,9 @@ export async function docCayNhom(payload: Payload): Promise<CayNhom> {
   }));
   const theoId = new Map(ds.map((n) => [n.id, n]));
   const sapXep = (a: NutNhom, b: NutNhom) => a.thuTu - b.thuTu || a.ten.localeCompare(b.ten, "vi");
-  const con = (id: number | null) => ds.filter((n) => n.cha === id).sort(sapXep);
+  // Nhóm con ẩn (NHOM_CON_AN) không là "con" của nhóm cha: không lên menu, ô Loại, số đếm; trang riêng của nó vẫn dùng conChau(chính nó).
+  const an = (n: NutNhom) => n.cha !== null && NHOM_CON_AN.has(n.slug);
+  const con = (id: number | null) => ds.filter((n) => n.cha === id && !an(n)).sort(sapXep);
   const chuoiCha = (id: number) => {
     const out: NutNhom[] = [];
     for (let n = theoId.get(id), i = 0; n && i < 10; n = n.cha ? theoId.get(n.cha) : undefined, i++) out.unshift(n);
@@ -41,7 +44,7 @@ export async function docCayNhom(payload: Payload): Promise<CayNhom> {
   };
   const conChau = (id: number) => {
     const out = [id];
-    for (let i = 0; i < out.length; i++) for (const c of ds) if (c.cha === out[i] && !out.includes(c.id)) out.push(c.id);
+    for (let i = 0; i < out.length; i++) for (const c of ds) if (c.cha === out[i] && !an(c) && !out.includes(c.id)) out.push(c.id);
     return out;
   };
   return { theoId, con, chuoiCha, conChau };
