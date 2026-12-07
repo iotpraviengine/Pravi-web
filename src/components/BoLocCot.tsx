@@ -283,7 +283,8 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
           <label className={k.sapXep}>
             <span>Sắp xếp</span>
             <select key={t.sx} name="sx" form="loc-san-pham" defaultValue={t.sx} onChange={(e) => batDau(() => router.push(GOC + chuoiNhieu({ ...t, sx: e.currentTarget.value as KieuSapXep, trang: 1 }), { scroll: false }))}>
-              {SAP_XEP.map((x) => (
+              {/* Sắp xếp theo bước điểm ảnh chỉ có khi nhóm đang xem có dữ liệu bước (ẩn ở đèn, hiệu ứng…) — rà soát 07/12 mục 6. */}
+              {SAP_XEP.filter((x) => x.giaTri !== "buoc" || !t.nhom || buoc || t.sx === "buoc").map((x) => (
                 <option key={x.giaTri} value={x.giaTri}>
                   {x.nhan}
                 </option>

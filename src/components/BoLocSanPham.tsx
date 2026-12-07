@@ -200,7 +200,8 @@ export function BoLocSanPham({ goc, t, truong, chip, soKq, boDi, phu, gon, thanh
                   >
                     <option value="">{o.nhan}: tất cả</option>
                     {o.ds.map((x) => (
-                      <option key={x.giaTri} value={x.giaTri}>
+                      // Lựa chọn (0) không bấm được, trừ lựa chọn đang chọn (để còn thấy và bỏ) — rà soát 07/12 mục 6.
+                      <option key={x.giaTri} value={x.giaTri} disabled={!x.so && !x.chon}>
                         {x.nhan} ({dinhDangSo(x.so)})
                       </option>
                     ))}

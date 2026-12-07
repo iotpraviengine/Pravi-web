@@ -257,7 +257,9 @@ export function nhanChipTT(url: string, ma: string): string | null {
 }
 
 /** Ngưỡng hiện một ô (spec): ≥ 5 sản phẩm của hồ sơ trong phạm vi, ≥ 50 % có dữ liệu, ≥ 2 khoảng có sản phẩm. */
-export const NGUONG = { soToiThieu: 5, phuToiThieu: 0.5, khoangToiThieu: 2 };
+/** hoSoToiThieu (rà soát 07/12 mục 6): ô thông số chỉ hiện khi gần như cả phạm vi cùng một loại hồ sơ (đã chọn đúng loại) —
+ * nhóm cha "Tất cả" gồm cả switcher, card nhận (67/106 là bộ xử lý video) thì không hiện "Tải điểm ảnh". */
+export const NGUONG = { soToiThieu: 5, phuToiThieu: 0.5, khoangToiThieu: 2, hoSoToiThieu: 0.9 };
 
 export type OThongSo = {
   url: string;
@@ -282,7 +284,7 @@ export function tinhOThongSo(phamVi: SpCoTT[], d: DieuKienTT, cay: CayNhom, dem:
       const chon = d[url] ?? [];
       const coDl = cua.filter((sp) => sp.tt?.[tt.khoa]?.length);
       const theoKhoang = tt.khoang.map((k) => coDl.filter((sp) => sp.tt![tt.khoa]!.some((v) => trongKhoangSo(v, k))).length);
-      const dat = cua.length >= NGUONG.soToiThieu && coDl.length >= cua.length * (tt.phuToiThieu ?? NGUONG.phuToiThieu) && theoKhoang.filter((x) => x > 0).length >= NGUONG.khoangToiThieu;
+      const dat = cua.length >= NGUONG.soToiThieu && cua.length >= phamVi.length * NGUONG.hoSoToiThieu && coDl.length >= cua.length * (tt.phuToiThieu ?? NGUONG.phuToiThieu) && theoKhoang.filter((x) => x > 0).length >= NGUONG.khoangToiThieu;
       if (!dat && !chon.length) continue;
       const tap = dem(url).filter((sp) => hoSoCua(sp, cay)?.id === hs.id);
       out.push({
