@@ -8,7 +8,8 @@ import d from "./dai-logo.module.css";
  * Dải logo thương hiệu chạy ngang (trang /san-pham/, 25/11, theo dải "Thương hiệu" của Nam Long AV). Chỉ CSS, không cần
  * JavaScript: hai bản danh sách nối đuôi, dịch -50% trong 60 s (~34 px/giây), lặp liền. Rê chuột hoặc focus bàn phím → dừng; focus còn
  * chuyển dải sang cuộn thường để logo đang chọn nằm trong khung. Màn cảm ứng và chế độ giảm chuyển động: dải tĩnh, vuốt/cuộn
- * ngang. Người dùng 25/11: dải nền sáng hòa với trang, logo màu gốc bản cho nền sáng (public/images/brands/logos/*-light.png,
+ * ngang. Người dùng 25/11: dải nền sáng hòa với trang, logo màu gốc bản cho nền sáng (rà soát 07/12 mục 8: dùng bản webp thu nhỏ
+ * public/images/menu/logo-sang/*.webp, ~84 KB cả 11 hãng, thay PNG gốc *-light.png ~700 KB; đủ nét ở màn 2x,
  * ưu tiên ThuongHieu.logoNenSang nếu đã tải lên).
  * Cỡ logo cân theo diện tích (logo dài hẹp lại, logo vuông cao lên) để các hãng trông ngang nhau.
  */
@@ -44,7 +45,7 @@ export async function DaiLogoChay() {
     .map((h) => {
       const cms = h.logoNenSang && typeof h.logoNenSang === "object" ? h.logoNenSang.url : null;
       const goc = h.slug.replace(/-mled$/, "");
-      return { ...h, logo: cms || (TI_LE[goc] ? `/images/brands/logos/${goc}-light.png` : null), href: dd.get(h.slug) ?? "/thuong-hieu/" };
+      return { ...h, logo: cms || (TI_LE[goc] ? `/images/menu/logo-sang/${goc}.webp` : null), href: dd.get(h.slug) ?? "/thuong-hieu/" };
     });
   if (!ds.length) return null;
   const danhSach = (phu: boolean) => (
