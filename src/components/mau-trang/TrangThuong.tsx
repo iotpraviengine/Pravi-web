@@ -3,7 +3,7 @@ import Link from "next/link";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 
-import { layPayload } from "./chung";
+import { chuThuong, layPayload } from "./chung";
 import type { CauHoi } from "@/fields/xacMinh";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 
@@ -27,7 +27,14 @@ export async function TrangThuong({ doc }: { doc: Record<string, unknown> }) {
   const cha = slugCha
     .map((sl) => (chaR?.docs as unknown as { tieuDe: string; slug: string }[] | undefined)?.find((d) => d.slug === sl))
     .filter((x): x is { tieuDe: string; slug: string } => Boolean(x));
-  const noiDung = t.noiDung ? lamSachHtml(t.noiDung).html : "";
+  // Rà soát 07/12: trang chỉ một H1 (tiêu đề). H1 trong nội dung CMS lặp tiêu đề thì bỏ, H1 khác hạ thành H2 (như bài viết 55094c6).
+  const rong0 = new RegExp(`[${String.fromCharCode(0x200b)}-${String.fromCharCode(0x200d)}${String.fromCharCode(0xfeff)}]`, "g");
+  const chuan = (x: string) => x.replace(rong0, "").replace(/\s+/g, "").toLowerCase();
+  const noiDung = t.noiDung
+    ? lamSachHtml(t.noiDung).html.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi, (_m, tt: string | undefined, ben: string) =>
+        chuan(chuThuong(ben)) === chuan(t.tieuDe) ? "" : `<h2${tt ?? ""}>${ben}</h2>`,
+      )
+    : "";
   // Trang cấp 1 nằm trong menu con của một mục (Lắp đặt màn LED dưới Dịch vụ): breadcrumb qua mục đó (sườn FR-018).
   const href = duongDanChuan(t.slug);
   const dh = await docDieuHuong();

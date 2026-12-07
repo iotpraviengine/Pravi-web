@@ -1,17 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { GOI_Y_NHOM } from "@/lib/goiYNhom";
 import { HOTLINE, HOTLINE_TEL } from "@/lib/lienHe";
 
 export const metadata: Metadata = { title: "Không tìm thấy trang", robots: { index: false, follow: true } };
 
-const NHOM: [string, string][] = [
-  ["Màn hình LED", "/man-hinh-led/"],
-  ["Bộ xử lý hình ảnh", "/bo-xu-ly-hinh-anh-va-dieu-khien/"],
-  ["Linh kiện màn LED", "/phu-kien-man-led/"],
-  ["Đèn sân khấu", "/den-san-khau/"],
-  ["Thiết bị hiệu ứng", "/thiet-bi-hieu-ung-san-khau/"],
-];
+const NHOM = GOI_Y_NHOM;
 
 /**
  * Trang "không tìm thấy" dựng trong khung site (T084). Mã 404/410 thật do proxy trả bằng trang viết sẵn cùng nội dung

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { BanChupUrl, type BangUrl } from "@/lib/bangUrl";
 import { duongDanChuan, khoaTra, laDangChuan } from "@/lib/chuanHoaUrl";
+import { GOI_Y_NHOM } from "@/lib/goiYNhom";
 import { HEADER_TRANG } from "@/lib/layTrang";
 import { docSoTrang, TUYEN_CO_DINH_PHAN_TRANG } from "@/lib/phanTrang";
 import { maNoiBo } from "@/lib/maNoiBo";
@@ -38,14 +39,6 @@ const banChup = new BanChupUrl({
   },
 }, 0);
 
-/** Nhóm sản phẩm lớn gợi ý trên trang 404/410 (T084) — viết sẵn, không đọc DB (trang lỗi phải chạy cả khi DB lỗi). */
-const GOI_Y_NHOM: [string, string][] = [
-  ["Màn hình LED", "/man-hinh-led/"],
-  ["Bộ xử lý hình ảnh", "/bo-xu-ly-hinh-anh-va-dieu-khien/"],
-  ["Linh kiện màn LED", "/phu-kien-man-led/"],
-  ["Đèn sân khấu", "/den-san-khau/"],
-  ["Thiết bị hiệu ứng", "/thiet-bi-hieu-ung-san-khau/"],
-];
 
 const HTML_LOI = (tieuDe: string, loiNhan: string, goiY = true) => `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
