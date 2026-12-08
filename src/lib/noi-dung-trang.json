@@ -139,7 +139,7 @@
       ]
     },
     "switcher": {
-      "moDau": "Switcher là thiết bị đứng trước bộ xử lý màn LED: nhận nhiều nguồn (laptop, camera, media server), xếp lớp, xem trước rồi chuyển cảnh mượt lên màn. PixelHue P10, P20 cho sự kiện vừa và nhỏ; P80 cho chương trình lớn hơn.",
+      "moDau": "Switcher là thiết bị đứng trước bộ xử lý màn LED: nhận nhiều nguồn (laptop, camera, media server), xếp lớp, xem trước rồi chuyển cảnh mượt lên màn. Các dòng switcher PixelHue: P10, P20, P80.",
       "cachChon": [
         {
           "tieuDe": "Bao nhiêu nguồn vào",
