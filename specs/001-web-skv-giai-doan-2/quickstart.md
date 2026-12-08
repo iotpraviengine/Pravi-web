@@ -95,7 +95,8 @@ LED" + "ngoài trời" + 3–6 mm → chỉ sản phẩm thỏa cả ba (giá tr
 ```bash
 npm run quet:a11y -- --thu 100     # đo thử 100 trang để ước thời gian
 npm run quet:a11y                  # toàn bộ URL trong sitemap ở 390 và 1440 px + mọi mẫu trang ở 1024 px; chạy tiếp được
-npm run test:lighthouse            # điện thoại 4G: LCP < 2,5 s, CLS < 0,1 trên trang chủ và 5 trang sản phẩm
+npm run test:lighthouse            # dò hồi quy (12 trang, 4G chậm mô phỏng) — KHÔNG phải ngưỡng SC-003 (ADR 0001); đo local qua HTTPS/HTTP2
+# Ngưỡng SC-003: Core Web Vitals người dùng thật trên điện thoại, LCP p75 < 2,5 s, CLS p75 < 0,1 (Search Console, sau ngày chuyển — T097)
 npx playwright test tests/e2e/mau-trang.spec.ts   # mọi mẫu trang: H1, nội dung, liên hệ, không tràn; sitemap, robots, llms.txt, JSON-LD, 404
 # (bỏ `npm run test:nojs` từ 21/11 — hiến pháp 2.0.0 không còn yêu cầu chạy khi tắt JavaScript)
 ```

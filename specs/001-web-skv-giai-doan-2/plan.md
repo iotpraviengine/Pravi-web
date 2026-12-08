@@ -32,7 +32,7 @@ phổ biến tại Việt Nam
 
 **Project Type**: web application một khối (Next.js + Payload cùng tiến trình)
 
-**Performance Goals**: LCP < 2,5 s trên điện thoại 4G (SC-003), CLS < 0,1; trang sản phẩm/bài trả HTML có bộ nhớ đệm,
+**Performance Goals**: LCP < 2,5 s trên điện thoại 4G (SC-003), CLS < 0,1 — đo bằng Core Web Vitals người dùng thật, p75 (ADR 0001); trang sản phẩm/bài trả HTML có bộ nhớ đệm,
 làm mới ≤ 1 phút sau khi xuất bản; ~1.000 lượt xem/ngày hiện tại, chịu được gấp 10
 
 **Constraints**: không build trên VPS (build trên máy tính → image Docker); sức chứa VPS phải **đo** trước khi chép dữ liệu

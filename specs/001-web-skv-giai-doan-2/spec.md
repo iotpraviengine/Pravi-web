@@ -211,7 +211,10 @@ Khách vào trang sản phẩm màn LED, lọc theo trong nhà / ngoài trời, 
   Console, chuyển hướng Rank Math và danh sách PDF; không còn dòng nào chưa phân loại) trả về đúng nội dung mong đợi
   hoặc 301 một bước tới đúng đích; 0 trang lỗi 404 trong danh mục.
 - **SC-002**: Sau 8 tuần chạy site mới, lượt nhấp từ Google đạt ít nhất 90% mức trung bình 8 tuần trước khi chuyển.
-- **SC-003**: Trên điện thoại, nội dung chính của trang chủ và trang sản phẩm hiện trong dưới 2,5 giây ở mạng 4G.
+- **SC-003**: Trên điện thoại, nội dung chính của trang chủ và trang sản phẩm hiện trong dưới 2,5 giây ở mạng 4G. Đo bằng
+  Core Web Vitals của người dùng thật trên điện thoại (Search Console/CrUX, không đủ dữ liệu thì Cloudflare Web Analytics):
+  LCP p75 < 2,5 s và CLS p75 < 0,1, chu kỳ 28 ngày sau ngày chuyển. Lighthouse 4G chậm mô phỏng chỉ dùng dò hồi quy, không
+  phải ngưỡng đạt (người dùng chốt 08/12, `docs/adr/0001-sc003-do-bang-core-web-vitals-thuc.md`).
 - **SC-004**: Một nhân viên mới thêm xong một sản phẩm đầy đủ trong dưới 10 phút, không cần người lập trình.
 - **SC-005**: 100% trang công khai (toàn bộ URL trong sitemap) không có lỗi khả năng truy cập mức AA khi kiểm tra tự
   động ở khổ điện thoại 390 px và máy tính 1440 px; mọi mẫu trang thêm khổ 1024 px.
