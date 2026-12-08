@@ -116,10 +116,11 @@
   color: var(--text);
   text-decoration: none;
 }
-/* 05/12 (Mạnh duyệt mẫu 03/12): thẻ Dự án / Tin tức / Giải pháp dùng chung 3:2, chữ dưới ảnh. */
+/* 05/12 (Mạnh duyệt mẫu 03/12): chữ dưới ảnh. 08/12: ảnh bìa bài giải pháp phần lớn 16:9 có chữ in sẵn sát mép —
+   khung 3:2 cắt mất chữ, nên khung theo 16:9 (ảnh chụp tỷ lệ khác vẫn cover, cắt nhẹ). */
 .baiAnh {
   display: block;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   margin-bottom: 6px;
   overflow: hidden;
   border-radius: var(--radius-md);
