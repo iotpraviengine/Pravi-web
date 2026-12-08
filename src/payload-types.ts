@@ -866,6 +866,10 @@ export interface CongTrinh {
   nam?: number | null;
   tomTat?: string | null;
   anh?: (number | Media)[] | null;
+  /**
+   * Ảnh hiện trên thẻ ở trang Dự án, trang chủ, dự án liên quan. Để trống: dùng ảnh đầu tiên ở trên.
+   */
+  anhDaiDien?: (number | null) | Media;
   sanPhamDaDung?: (number | SanPham)[] | null;
   vaiTro?: ('thi-cong' | 'cung-cap') | null;
   hangMuc?: string | null;
@@ -1723,6 +1727,7 @@ export interface CongTrinhSelect<T extends boolean = true> {
   nam?: T;
   tomTat?: T;
   anh?: T;
+  anhDaiDien?: T;
   sanPhamDaDung?: T;
   vaiTro?: T;
   hangMuc?: T;
