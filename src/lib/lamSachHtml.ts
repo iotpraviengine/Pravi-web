@@ -48,7 +48,11 @@ export function lamSachHtmlNhap(html: string): { html: string; ghi: GhiChuLamSac
 function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: GhiChuLamSach } {
   // Nội dung BÊN TRONG iframe (vd span bookmark của TinyMCE) không bao giờ hiển thị và bị escape thêm một lớp mỗi lần làm
   // sạch (&lt; → &amp;lt; → &amp;amp;lt;…) — bỏ hẳn để làm sạch là phép bất biến (Codex P5-05: lưu lại không đổi nội dung).
-  const truoc = nguon.replace(/(<iframe\b[^>]*>)[\s\S]*?(<\/iframe>)/gi, "$1$2");
+  const truoc = nguon
+    .replace(/(<iframe\b[^>]*>)[\s\S]*?(<\/iframe>)/gi, "$1$2")
+    // Khung chú thích ảnh WordPress cũ <dl id="attachment_…"><dt>ảnh</dt></dl> không phải danh sách định nghĩa (axe
+    // definition-list, quét 08/12: có <br> lẫn giữa dt) → khối div. Bất biến: lần sau không còn dl.
+    .replace(/<dl\b([^>]*\bid="attachment_[^"]*"[^>]*)>([\s\S]*?)<\/dl>/gi, (_m, tt: string, ben: string) => `<div${tt}>${ben.replace(/<(\/?)d[td]\b[^>]*>/gi, "<$1div>")}</div>`);
   const sach = sanitizeHtml(truoc, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "figure", "figcaption", "iframe", "h1", "h2", "video", "source"]),
     allowedAttributes: {
@@ -87,6 +91,10 @@ function lamSachTrong(nguon: string, ghi: GhiChuLamSach): { html: string; ghi: G
       // iframe nhúng thiếu tiêu đề (axe frame-title) → tiêu đề chung; bất biến khi làm sạch lại.
       iframe: (tag, attribs) => {
         if (!attribs.title) attribs.title = /youtu/i.test(attribs.src ?? "") ? "Video YouTube" : "Nội dung nhúng";
+        // Khung YouTube cũ không có allow → trình phát báo lỗi console "Permissions policy violation: compute-pressure"
+        // (quét 08/12). Cùng quyền như VideoYoutube.tsx, thêm compute-pressure; bất biến khi làm sạch lại.
+        if (/youtu/i.test(attribs.src ?? "") && !attribs.allow)
+          attribs.allow = "accelerometer; autoplay; clipboard-write; compute-pressure; encrypted-media; gyroscope; picture-in-picture";
         return { tagName: tag, attribs };
       },
     },

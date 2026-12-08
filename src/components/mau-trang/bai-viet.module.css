@@ -112,7 +112,8 @@
 .anhDau figcaption { margin-top: 12px; font-size: 14px; line-height: 1.625; color: var(--lx-muted); }
 
 /* .prose-article */
-.prose { min-width: 0; max-width: var(--cot-doc); color: var(--lx-body); font-size: 17px; line-height: 1.625; }
+/* overflow-wrap (T085): URL/email dài viết thẳng trong bài cũ ("http://skv.lighting/") tràn ngang 11 px ở 390 px; globals .prose đã có, mẫu bài thì chưa. */
+.prose { min-width: 0; max-width: var(--cot-doc); color: var(--lx-body); font-size: 17px; line-height: 1.625; overflow-wrap: anywhere; }
 @media (min-width: 640px) { .prose { font-size: 19px; } }
 @media (min-width: 1024px) { .prose { font-size: 20px; } }
 .prose > * + * { margin-top: 24px; }

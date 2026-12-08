@@ -26,3 +26,18 @@ describe("lamSachHtml", () => {
     expect(ghi.shortcodeBo).toEqual(["vc_row", "vc_column", "vc_column", "vc_row"]);
   });
 });
+
+describe("T085 a11y (quét 08/12)", () => {
+  it("khung chú thích ảnh WordPress <dl id=attachment_…> thành div, bất biến", () => {
+    const vao = '<dl id="attachment_21521"><br><dt><figure><img src="/a.jpg" alt="x"></figure></dt><br></dl>';
+    const ra = lamSachHtml(vao).html;
+    expect(ra).not.toMatch(/<\/?d[ltd]\b/);
+    expect(ra).toContain('<div id="attachment_21521">');
+    expect(lamSachHtml(ra).html).toBe(ra);
+  });
+  it("iframe YouTube thiếu allow được bổ sung compute-pressure, bất biến", () => {
+    const ra = lamSachHtml('<p><iframe src="https://www.youtube-nocookie.com/embed/abc" width="560" height="315"></iframe></p>').html;
+    expect(ra).toMatch(/allow="[^"]*compute-pressure/);
+    expect(lamSachHtml(ra).html).toBe(ra);
+  });
+});

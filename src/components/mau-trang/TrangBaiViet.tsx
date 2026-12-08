@@ -279,7 +279,16 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
     })
     // Bảng cuộn ngang trong khung (không tràn trang trên điện thoại). tabindex + role/nhãn (T085, axe scrollable-region-focusable):
     // người dùng bàn phím cuộn được bảng rộng hơn khung.
-    .replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="bang-cuon" tabindex="0" role="region" aria-label="Bảng (cuộn ngang để xem hết)">${t}</div>`)
+    // Chỉ bọc bảng NGOÀI CÙNG: bài cũ có bảng lồng bảng (bảng đặt ảnh) — regex không tham lam đóng </div> ở bảng con, HTML vỡ,
+    // React báo lỗi hydrate #418 (quét 08/12, bài "ảo thuật gia… 4D").
+    .replace(/<table\b|<\/table>/gi, (() => {
+      let sau = 0;
+      return (the: string) => {
+        if (the[1] !== "/") return sau++ === 0 ? `<div class="bang-cuon" tabindex="0" role="region" aria-label="Bảng (cuộn ngang để xem hết)">${the}` : the;
+        if (sau === 0) return the; // </table> thừa: bỏ qua, không làm lệch đếm
+        return --sau === 0 ? `${the}</div>` : the;
+      };
+    })())
     // Trang dự án: ảnh đứng đầu bài là ảnh bìa đã hiện lớn ở đầu trang → bỏ bản lặp.
     .replace(ct && anhBia ? /^\s*<figure class="anh-bai">[\s\S]*?<\/figure>/ : /(?!)/, "")
     // Trang tin (02/12): ảnh đầu thân bài trùng tệp với ảnh đại diện (đã hiện ngay dưới đầu bài) → bỏ bản lặp đó, chỉ một lần.
