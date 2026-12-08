@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { demSanPham, type CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
+import { NHOM_AN } from "@/lib/nhomAn";
 
 import { layPayload } from "./chung";
 import m from "./nhom.module.css";
@@ -18,7 +19,8 @@ export async function CotDanhMuc({ cay, idMo, idDangXem, baoGia, giua }: { cay: 
     await Promise.all(
       cay
         .con(null)
-        .filter((g) => g.loaiNhom === "loai-thiet-bi")
+        // Nhóm ẩn (Màn hình LED — Mạnh chốt 28/11, nhắc lại 08/12) không vào cây, như menu, /san-pham/ và trang chủ.
+        .filter((g) => g.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(g.slug))
         .map(async (g) => ({
           ...g,
           so: await demSanPham(payload, cay, g.id),

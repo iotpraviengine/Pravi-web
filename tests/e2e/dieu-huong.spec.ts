@@ -108,6 +108,22 @@ test("/san-pham/: 5 nhóm lớn theo loại thiết bị (trừ Màn hình LED) 
   for (let i = 1; i < cap.length; i++) expect(cap[i] - cap[i - 1]).toBeLessThanOrEqual(1);
 });
 
+test("cột Danh mục sản phẩm ở trang nhóm: 5 nhóm lớn, không có Màn hình LED (Mạnh 08/12), nhánh đang xem còn đủ nhóm con", async ({ page }, ti) => {
+  test.skip((page.viewportSize()?.width ?? 1440) < 1100, "cây danh mục ẩn trên màn hẹp");
+  await page.goto("/den-san-khau/");
+  const cay = page.locator('nav[aria-labelledby="cay-dm"]');
+  await expect(cay.locator(":scope > ul > li > a > span:first-child")).toHaveText([
+    "Bộ xử lý hình ảnh & điều khiển",
+    "Linh kiện màn LED",
+    "Đèn sân khấu",
+    "Thiết bị hiệu ứng",
+    "Vật tư tiêu hao",
+  ]);
+  await expect(cay.getByRole("link", { name: /Màn hình LED/ })).toHaveCount(0);
+  expect(await cay.locator("ul ul a").count()).toBeGreaterThan(2);
+  void ti;
+});
+
 test("breadcrumb theo cây sườn: sản phẩm theo nhóm chính, nhóm ứng dụng dưới Giải pháp, hãng dưới Thương hiệu", async ({ page }) => {
   const bc = async (u: string) => {
     await page.goto(u);
