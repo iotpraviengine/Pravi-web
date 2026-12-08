@@ -30,6 +30,7 @@ import h from "./hang.module.css";
 import m from "./nhom.module.css";
 import { CotDanhMuc } from "./CotDanhMuc";
 import { TrangHang } from "./TrangHang";
+import v from "./switcher.module.css";
 
 /**
  * Mẫu trang nhóm sản phẩm (T044, FR-018): breadcrumb theo cây sườn (Sản phẩm / Giải pháp / Thương hiệu → nhóm cha),
@@ -56,6 +57,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // Văn nhóm chưa duyệt không hiện (Codex P3-18) — trang đọc phiên bản bằng overrideAccess nên lọc tại đây.
   // id ép về số: tài liệu đọc từ bảng phiên bản có thể mang id dạng chuỗi, cây nhóm khóa theo số.
   const n = { ...n0, id: Number(n0.id), moTa: n0.canDuyetVan === false ? n0.moTa : null };
+  const mauSwitcher = n.slug === "switcher";
   const payload = await layPayload();
   const cay = await docCayNhom(payload);
   // Trang hãng (Mạnh chốt 30/11): mẫu riêng TrangHang — giới thiệu, chứng nhận, sản phẩm tiêu biểu; lọc toàn bộ ở kho /san-pham/.
@@ -216,7 +218,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const lienKet = (k: number) => duongDanChuan(n.slug) + chuoiLoc({ ...bl.t, trang: k });
   const luoiSp = (
     <>
-      <div className={`${s.luoi} ${m.luoiSp}`}>
+      <div className={`${s.luoi} ${m.luoiSp} ${mauSwitcher ? v.luoi : ""}`}>
         {spR.docs.map((x, i) => (
           <TheSanPham key={x.id} sp={x} anhChon={laHang ? anhSp[i] : undefined} som={i < 4} />
         ))}
@@ -230,7 +232,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   );
 
   return (
-    <main className="container">
+    <main className={`container ${mauSwitcher ? v.trang : ""}`}>
       <JsonLd
         nodes={[
           {
@@ -247,7 +249,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           },
         ]}
       />
-      <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""} ${coCot ? m.dauGon : ""}`}>
+      <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""} ${coCot ? m.dauGon : ""} ${mauSwitcher ? v.gioiThieu : ""}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
             <li>
@@ -263,7 +265,23 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </nav>
         {/* 25/11: đầu trang gọn, căn trái (bỏ khối căn giữa cao). Trang hãng: ô logo + số liệu bên phải; trang nhóm sản phẩm:
             ô hãng chuyển sang cột phải. */}
-        {laHang ? (
+        {mauSwitcher ? (
+          <div className={v.banTrungBay}>
+            <div className={v.loiDan}>
+              <h1>{n.ten}</h1>
+              {gioiThieu ? <p>{gioiThieu}</p> : null}
+              {/* Mẫu này bỏ cột phải nên nút báo giá duy nhất của trang nhóm (quyết định A 27/11) chuyển lên đầu trang. */}
+              <a className={`${m.nutBaoGia} ${v.baoGia}`} href={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`}>
+                Yêu cầu báo giá <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <figure className={v.thietBi}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh thiết bị tĩnh, tách nền, giữ trọn hình */}
+              <img src="/images/categories/switcher-p20.png" alt="Switcher PixelHue P20" width="554" height="220" />
+              <figcaption>PixelHue P20</figcaption>
+            </figure>
+          </div>
+        ) : laHang ? (
           <div className={h.dau}>
             {logoSang ? (
               <span className={h.logo}>
@@ -300,7 +318,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         )}
       </div>
 
-      <div className={coCot ? m.boCuc : undefined}>
+      <div className={mauSwitcher ? v.noiDung : coCot ? m.boCuc : undefined}>
         <div className={m.chinh}>
           {/* Nhóm có nhóm con: hàng ô "Các loại …" (ảnh, tên, số sản phẩm) như trang danh mục Nam Long. */}
           {dong.length && laHang ? (
@@ -351,7 +369,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           ) : null}
 
           {hangNhom.length > 2 ? (
-            <nav className={m.hangNhom} aria-label="Loại thiết bị">
+            <nav className={`${m.hangNhom} ${mauSwitcher ? v.loai : ""}`} aria-label="Loại thiết bị">
               <ul>
                 {hangNhom.map((x) => (
                   <li key={x.id}>
@@ -430,7 +448,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
       </section>
         </div>
 
-        {coCot ? (
+        {coCot && !mauSwitcher ? (
           <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} baoGia={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
         ) : null}
       </div>

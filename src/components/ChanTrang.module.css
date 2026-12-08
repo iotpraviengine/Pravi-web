@@ -268,10 +268,18 @@
     padding-bottom: 12px;
   }
   .nhom li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding-block: 9px;
   }
   .duoi {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .chinhSach a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

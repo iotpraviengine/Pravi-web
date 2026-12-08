@@ -1,0 +1,136 @@
+/* Mẫu nhóm Switcher (chỉ slug "switcher"): đầu trang căn trái theo khung chung — breadcrumb, H1 + giới thiệu bên trái,
+   ảnh máy PixelHue P20 bên phải. Không có cột danh mục: đường về nhóm cha nằm ở breadcrumb và hàng loại thiết bị. */
+/* Luật chung (mau-trang.module.css) căn giữa đầu trang bằng :is(.dau:not(:has(…))) — độ ưu tiên 0,3,0 — nên cần main.trang. */
+main.trang .gioiThieu.gioiThieu {
+  text-align: left;
+}
+main.trang .gioiThieu.gioiThieu :global(.breadcrumb) {
+  justify-content: flex-start;
+}
+.banTrungBay {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+.loiDan {
+  min-width: 0;
+}
+.loiDan h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.loiDan p {
+  max-width: 60ch;
+  margin: 14px 0 0;
+  color: var(--text-soft, #424245);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.loiDan .baoGia {
+  margin-top: 20px;
+}
+.thietBi {
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+}
+.thietBi img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.thietBi figcaption {
+  margin-top: 8px;
+  color: var(--text-2, #6e6e73);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+/* Hàng loại thiết bị: ô bấm 44 px, ô đang xem nền mực chữ trắng. */
+.trang .loai {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.trang .loai ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.trang .loai li::before {
+  display: none;
+}
+.trang .loai li > a,
+.trang .loai li > span[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--control, #e8e8ed);
+  color: var(--text, #1d1d1f);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color var(--dur-fast, 0.15s) var(--ease, ease);
+}
+.trang .loai li > a:hover {
+  background: var(--control-hover, #dcdce1);
+}
+.trang .loai li > a:focus-visible {
+  outline: 2px solid var(--accent, #d23a1f);
+  outline-offset: 2px;
+}
+.trang .loai li > span[aria-current] {
+  background: var(--text, #1d1d1f);
+  color: #fff;
+  font-weight: 600;
+}
+.trang .loai li > span[aria-current] > span {
+  color: #ffffffb8;
+}
+
+/* Không có cột phải: lưới dùng hết bề ngang, 4 cột ở màn rộng. */
+@media (min-width: 1100px) {
+  .luoi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .banTrungBay {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .loiDan p {
+    font-size: 1rem;
+  }
+  .thietBi {
+    justify-self: start;
+    max-width: 220px;
+  }
+  .thietBi figcaption {
+    text-align: left;
+  }
+  .trang .loai ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trang .loai li > a,
+  .trang .loai li > span[aria-current] {
+    justify-content: center;
+    width: 100%;
+    padding: 0 8px;
+    font-size: 0.875rem;
+    white-space: normal;
+    text-align: center;
+  }
+}
