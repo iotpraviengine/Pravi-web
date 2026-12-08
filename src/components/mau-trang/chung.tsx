@@ -7,6 +7,7 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { AnhWp } from "@/components/AnhWp";
 
 import s from "./mau-trang.module.css";
+import { ThanhPhanTrang } from "./ThanhPhanTrang";
 
 /** Phần dùng chung của mẫu trang sản phẩm / nhóm. Dữ liệu liên quan luôn đọc lại với quyền KHÁCH (overrideAccess: false). */
 
@@ -144,34 +145,5 @@ export function PhanTrang({ goc, trang, soTrang, neo }: { goc: string; trang: nu
   if (soTrang <= 1) return null;
   // `neo` (23/11): chuyển trang thì về thẳng đầu danh sách (ví dụ #bai-viet), không phải đầu trang.
   const lienKet = (k: number) => goc + (k > 1 ? `${goc.includes("?") ? "&" : "?"}trang=${k}` : "") + (neo ? `#${neo}` : "");
-  // Danh sách dài: hiện trang đầu, cuối và lân cận trang hiện tại.
-  const hien = Array.from({ length: soTrang }, (_, i) => i + 1).filter((k) => k === 1 || k === soTrang || Math.abs(k - trang) <= 2);
-  return (
-    <nav className={s.phanTrang} aria-label="Phân trang">
-      {trang > 1 ? (
-        <a href={lienKet(trang - 1)} rel="prev">
-          ← Trang trước
-        </a>
-      ) : null}
-      <ol>
-        {hien.map((k, i) => (
-          <li key={k}>
-            {i > 0 && k - hien[i - 1] > 1 ? <span aria-hidden="true">…</span> : null}
-            {k === trang ? (
-              <span aria-current="page">{k}</span>
-            ) : (
-              <a href={lienKet(k)} aria-label={`Trang ${k}`}>
-                {k}
-              </a>
-            )}
-          </li>
-        ))}
-      </ol>
-      {trang < soTrang ? (
-        <a href={lienKet(trang + 1)} rel="next">
-          Trang sau →
-        </a>
-      ) : null}
-    </nav>
-  );
+  return <ThanhPhanTrang trang={trang} soTrang={soTrang} lienKet={lienKet} />;
 }

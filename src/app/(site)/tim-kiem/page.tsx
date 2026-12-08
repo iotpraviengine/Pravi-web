@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { AnhWp } from "@/components/AnhWp";
 import { anhDau, chuThuong, layBaiCongKhai, layPayload, ngayVN, type AnhCongKhai, type TheBai } from "@/components/mau-trang/chung";
+import { ThanhPhanTrang } from "@/components/mau-trang/ThanhPhanTrang";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { docSoTrang } from "@/lib/phanTrang";
@@ -120,40 +121,7 @@ function DsBai({ ds }: { ds: TheBai[] }) {
 }
 
 function PhanTrang({ q, loai, trang, soTrang }: { q: string; loai: LoaiRieng; trang: number; soTrang: number }) {
-  if (soTrang <= 1) return null;
-  const hien = Array.from({ length: soTrang }, (_, i) => i + 1).filter((n) => n === 1 || n === soTrang || Math.abs(n - trang) <= 1);
-  return (
-    <nav className={k.phanTrang} aria-label="Phân trang kết quả">
-      {trang > 1 ? (
-        <a href={duongDan(q, loai, trang - 1)} rel="prev" data-dh className={k.nutTrang}>
-          <span aria-hidden="true">←</span> Trước
-        </a>
-      ) : null}
-      <ol>
-        {hien.map((n, i) => (
-          <li key={n}>
-            {i > 0 && n - hien[i - 1] > 1 ? (
-              <span className={k.cach} aria-hidden="true">
-                …
-              </span>
-            ) : null}
-            {n === trang ? (
-              <span aria-current="page">{n}</span>
-            ) : (
-              <a href={duongDan(q, loai, n)} aria-label={`Trang ${n}`} data-dh>
-                {n}
-              </a>
-            )}
-          </li>
-        ))}
-      </ol>
-      {trang < soTrang ? (
-        <a href={duongDan(q, loai, trang + 1)} rel="next" data-dh className={k.nutTrang}>
-          Sau <span aria-hidden="true">→</span>
-        </a>
-      ) : null}
-    </nav>
-  );
+  return <ThanhPhanTrang trang={trang} soTrang={soTrang} lienKet={(n) => duongDan(q, loai, n)} nhan="Phân trang kết quả" dh />;
 }
 
 export default async function TimKiem({ searchParams }: Props) {

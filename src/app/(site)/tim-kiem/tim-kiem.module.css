@@ -435,59 +435,6 @@ main.trang :global(.breadcrumb) {
   font-weight: 600;
 }
 
-/* ---------- phân trang ---------- */
-.phanTrang {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 28px;
-}
-.phanTrang ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.phanTrang li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.phanTrang a,
-.phanTrang span[aria-current="page"] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--bg-alt);
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease);
-}
-.phanTrang a:hover {
-  background: var(--control);
-}
-.phanTrang span[aria-current="page"] {
-  background: var(--text);
-  color: var(--bg);
-  font-weight: 600;
-}
-.nutTrang {
-  font-weight: 600;
-}
-.cach {
-  color: var(--text-2);
-}
-
 @media (max-width: 479px) {
   .nutTim {
     padding-inline: 18px;

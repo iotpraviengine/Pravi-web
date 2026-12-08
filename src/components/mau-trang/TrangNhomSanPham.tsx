@@ -24,6 +24,7 @@ import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } 
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
+import { ThanhPhanTrang } from "./ThanhPhanTrang";
 import s from "./mau-trang.module.css";
 import h from "./hang.module.css";
 import m from "./nhom.module.css";
@@ -425,33 +426,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         )}
         </>
         )}
-        {soTrang > 1 ? (
-          <nav className={s.phanTrang} aria-label="Phân trang">
-            {trang > 1 ? (
-              <a href={lienKet(trang - 1)} rel="prev">
-                ← Trang trước
-              </a>
-            ) : null}
-            <ol>
-              {Array.from({ length: soTrang }, (_, i) => i + 1).map((k) => (
-                <li key={k}>
-                  {k === trang ? (
-                    <span aria-current="page">{k}</span>
-                  ) : (
-                    <a href={lienKet(k)} aria-label={`Trang ${k}`}>
-                      {k}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ol>
-            {trang < soTrang ? (
-              <a href={lienKet(trang + 1)} rel="next">
-                Trang sau →
-              </a>
-            ) : null}
-          </nav>
-        ) : null}
+        <ThanhPhanTrang trang={trang} soTrang={soTrang} lienKet={lienKet} />
       </section>
         </div>
 

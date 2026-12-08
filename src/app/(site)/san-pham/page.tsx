@@ -11,7 +11,7 @@ import {
 import { DaiLogoChay } from "@/components/mau-trang/DaiLogoChay";
 import { ChonTheoNhuCau } from "@/components/mau-trang/ChonTheoNhuCau";
 import { GoiYGiaiPhap } from "@/components/mau-trang/GoiYGiaiPhap";
-import s from "@/components/mau-trang/mau-trang.module.css";
+import { ThanhPhanTrang } from "@/components/mau-trang/ThanhPhanTrang";
 import {
   chuoiNhieu,
   coLocNhieu,
@@ -154,33 +154,7 @@ export default async function SanPhamPage({ searchParams }: Props) {
             <TheSanPham key={x.id} sp={x} som={i < 4} />
           ))}
         </div>
-        {soTrang > 1 ? (
-          <nav className={s.phanTrang} aria-label="Phân trang sản phẩm">
-            {trang > 1 ? (
-              <a href={lk(trang - 1)} rel="prev">
-                ← Trang trước
-              </a>
-            ) : null}
-            <ol>
-              {Array.from({ length: soTrang }, (_, i) => i + 1).map((n) => (
-                <li key={n}>
-                  {n === trang ? (
-                    <span aria-current="page">{n}</span>
-                  ) : (
-                    <a href={lk(n)} aria-label={`Trang ${n}`}>
-                      {n}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ol>
-            {trang < soTrang ? (
-              <a href={lk(trang + 1)} rel="next">
-                Trang sau →
-              </a>
-            ) : null}
-          </nav>
-        ) : null}
+        <ThanhPhanTrang trang={trang} soTrang={soTrang} lienKet={lk} nhan="Phân trang sản phẩm" />
       </BoLocCot>
     </main>
       </>
