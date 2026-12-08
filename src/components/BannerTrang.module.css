@@ -332,7 +332,8 @@
     font-size: 15px;
   }
   .soLon {
-    font-size: 22px;
+    /* T085: 24 px là chữ lớn theo WCAG (cam #e85a0a trên nền kem 3,33:1 chỉ đạt ngưỡng 3:1 của chữ lớn); 22 px bị tính chữ thường. */
+    font-size: 24px;
   }
 }
 @media (max-width: 379px) {

@@ -125,7 +125,8 @@
 .prose :global(h4) { margin: 32px 0 8px; font-size: 1em; font-weight: 600; color: var(--lx-ink); }
 .prose :global(p) { margin-bottom: 0; }
 .prose :global(strong), .prose :global(b) { font-weight: 600; color: var(--lx-ink); }
-.prose :global(a) { color: var(--lx-red); text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--lx-red) 30%, transparent); }
+/* T085: gạch chân luôn hiện (globals đặt a { text-decoration: none }); thiếu dòng này thì liên kết chỉ khác chữ ở màu 2,35:1 (axe link-in-text-block). */
+.prose :global(a) { color: var(--lx-red); text-decoration-line: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--lx-red) 30%, transparent); }
 .prose :global(a:hover) { text-decoration-color: var(--lx-red); }
 .prose :global(ul), .prose :global(ol) { padding-left: 24px; display: grid; gap: 8px; }
 .prose :global(ul) { list-style: disc; }
@@ -144,6 +145,9 @@
 .prose :global(.bang-cuon) { overflow-x: auto; border: 1px solid var(--lx-line); border-radius: 8px; }
 .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
 .prose :global(thead) { background: var(--lx-ink); color: #fff; }
+/* T085: liên kết trên hàng tiêu đề nền tối (bảng so sánh) — đỏ trên #1d1d1f chỉ 3,49:1 → chữ trắng, gạch chân. */
+.prose :global(thead a) { color: inherit; text-decoration-color: currentColor; }
+.prose :global(.bang-cuon:focus-visible) { outline: 3px solid var(--lx-red); outline-offset: 2px; }
 .prose :global(th) { text-align: left; font-weight: 600; padding: 12px; }
 .prose :global(td) { padding: 12px; border-top: 1px solid var(--lx-line); vertical-align: top; }
 .prose :global(tbody tr:hover) { background: color-mix(in srgb, var(--lx-subtle) 40%, #fff); }

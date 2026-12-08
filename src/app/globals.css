@@ -316,6 +316,11 @@ button {
 .muted {
   color: var(--text-2);
 }
+/* T085: liên kết nằm giữa đoạn chữ phụ ("…hoặc Liên hệ") chỉ khác màu 1,05:1 → luôn gạch chân (axe link-in-text-block). */
+p.muted a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .small {
   font-size: var(--step-small);
   line-height: 1.43;

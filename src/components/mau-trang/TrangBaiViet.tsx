@@ -277,8 +277,9 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       if (ten) mucLuc.push({ id, ten });
       return idCu ? `<h2${thuocTinh}>${ben}</h2>` : `<h2${thuocTinh ?? ""} id="${id}">${ben}</h2>`;
     })
-    // Bảng cuộn ngang trong khung (không tràn trang trên điện thoại).
-    .replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="bang-cuon">${t}</div>`)
+    // Bảng cuộn ngang trong khung (không tràn trang trên điện thoại). tabindex + role/nhãn (T085, axe scrollable-region-focusable):
+    // người dùng bàn phím cuộn được bảng rộng hơn khung.
+    .replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="bang-cuon" tabindex="0" role="region" aria-label="Bảng (cuộn ngang để xem hết)">${t}</div>`)
     // Trang dự án: ảnh đứng đầu bài là ảnh bìa đã hiện lớn ở đầu trang → bỏ bản lặp.
     .replace(ct && anhBia ? /^\s*<figure class="anh-bai">[\s\S]*?<\/figure>/ : /(?!)/, "")
     // Trang tin (02/12): ảnh đầu thân bài trùng tệp với ảnh đại diện (đã hiện ngay dưới đầu bài) → bỏ bản lặp đó, chỉ một lần.

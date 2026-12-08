@@ -33,8 +33,9 @@ export function ThuVienAnh({ anh, ten }: { anh: AnhTv[]; ten: string }) {
           className={s.chinh}
           onClick={() => hop.current?.showModal()}
           aria-label={
+            // T085 (axe label-content-name-mismatch): tên phải chứa chữ hiện trên nút ("1/5" ở góc ảnh, màn hẹp).
             anh.length > 1
-              ? `Xem ảnh lớn: ${ten} (${anh.length} ảnh)`
+              ? `Xem ảnh lớn: ${ten}, ảnh ${i + 1}/${anh.length}` // không đặt trong ngoặc: axe tách dấu ")" sai, vẫn báo lệch
               : `Xem ảnh lớn: ${ten}`
           }
         >
