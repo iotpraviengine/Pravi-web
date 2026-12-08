@@ -117,7 +117,7 @@
   text-decoration: none;
 }
 /* 05/12 (Mạnh duyệt mẫu 03/12): chữ dưới ảnh. 08/12: ảnh bìa bài giải pháp phần lớn 16:9 có chữ in sẵn sát mép —
-   khung 3:2 cắt mất chữ, nên khung theo 16:9 (ảnh chụp tỷ lệ khác vẫn cover, cắt nhẹ). */
+   khung 3:2 cắt mất chữ, nên khung theo 16:9 (KHUNG_THE; ảnh lệch xa như 4:3 hiện trọn — NGUONG_THE trong AnhWp). */
 .baiAnh {
   display: block;
   aspect-ratio: 16 / 9;

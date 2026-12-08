@@ -9,7 +9,7 @@ import { absolute } from "@/lib/site";
 
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 
-import { AnhWp } from "@/components/AnhWp";
+import { AnhWp, KHUNG_THE, NGUONG_THE } from "@/components/AnhWp";
 import { nhanChuyenMuc } from "@/lib/chuyenMucGon";
 
 import { chuThuong, layBaiCongKhai, layPayload, ngayVN, PhanTrang, type AnhCongKhai, type TheBai } from "./chung";
@@ -37,7 +37,7 @@ function TheTin({ bai, boMuc }: { bai: TheBai; boMuc?: number | string }) {
   const coTrich = tomTat.length >= 60 && !tomTat.toLowerCase().startsWith(tieuDe.toLowerCase().slice(0, 30));
   return (
     <a className={t.the} href={duongDanChuan(bai.slug)}>
-      <span className={t.anh}>{anh?.url ? <AnhWp src={anh.url} alt="" khung={3 / 2} sizes="(min-width: 1024px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
+      <span className={t.anh}>{anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1024px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
       <span className={t.than}>
         {cm ? <span className={t.muc}>{nhanChuyenMuc(cm.ten, cm.slug)}</span> : null}
         <h2 className={t.ten}>{tieuDe}</h2>

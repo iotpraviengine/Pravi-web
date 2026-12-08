@@ -4,7 +4,7 @@ import { getPayload } from "payload";
 
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 
-import { AnhWp } from "@/components/AnhWp";
+import { AnhWp, KHUNG_THE, NGUONG_THE } from "@/components/AnhWp";
 
 import s from "./mau-trang.module.css";
 import { ThanhPhanTrang } from "./ThanhPhanTrang";
@@ -121,7 +121,7 @@ export function TheBaiViet({ bai, cap = "h2" }: { bai: TheBai; cap?: "h2" | "h3"
   return (
     <a className={s.theBai} href={duongDanChuan(bai.slug)}>
       <span className={s.theBaiAnh}>
-        {anh?.url ? <AnhWp src={anh.url} alt="" khung={3 / 2} sizes="(min-width: 1024px) 400px, 100vw" /> : null}
+        {anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1024px) 400px, 100vw" /> : null}
         {/* Fable X-07: bài nhập từ WordPress đều mang loại mặc định "tin-tuc" → chỉ hiện nhãn khi biên tập đã chọn loại khác. */}
         {bai.loaiBai && bai.loaiBai !== "tin-tuc" && NHAN_LOAI_BAI[bai.loaiBai] ? <span className={s.theBaiNhan}>{NHAN_LOAI_BAI[bai.loaiBai]}</span> : null}
       </span>

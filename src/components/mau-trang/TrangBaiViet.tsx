@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import { AnhWp } from "@/components/AnhWp";
+import { AnhWp, KHUNG_THE, NGUONG_THE } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
 import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
@@ -710,7 +710,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                   <li key={x.id}>
                     <a href={duongDanChuan(x.slug)}>
                       {/* AnhWp (03/12): có srcset và hiện trọn ảnh khi tỷ lệ lệch xa khung 16:9 (poster, banner rất ngang). */}
-                      {a?.url ? <AnhWp src={a.url} alt="" khung={3 / 2} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" /> : null}
+                      {a?.url ? <AnhWp src={a.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" /> : null}
                       <span className={s.chu}>
                         <b>{x.tieuDe}</b>
                         {x.ngayDang ? <time dateTime={x.ngayDang}>{ngayVN(x.ngayDang)}</time> : null}
