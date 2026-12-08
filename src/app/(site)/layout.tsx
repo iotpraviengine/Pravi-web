@@ -15,7 +15,9 @@ import "../globals.css";
 import s from "./khung.module.css";
 
 // Font có đủ dấu tiếng Việt, tải về và phục vụ từ chính site (hiến pháp III).
-const face = Familjen_Grotesk({ variable: "--font-face", subsets: ["latin", "vietnamese"], display: "swap" });
+// T087 (08/12): thêm "latin-ext" chỉ để Next PRELOAD tệp này — trang nào cũng tải nó (ă, đ, ơ, ư… khớp unicode-range latin-ext
+// trước) nhưng trước đây tìm thấy muộn, đổi font giữa chừng làm thân bài dịch xuống (CLS 0,109 ở bài tin khi đo local).
+const face = Familjen_Grotesk({ variable: "--font-face", subsets: ["latin", "latin-ext", "vietnamese"], display: "swap" });
 
 // Chỉ tên miền chính sau ngày chuyển mới cho index; máy tính và môi trường thử luôn noindex (contracts/duong-dan.md).
 const choIndex = process.env.SITE_ENV === "chinh";

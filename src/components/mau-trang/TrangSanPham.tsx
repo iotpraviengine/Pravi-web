@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
@@ -15,6 +16,7 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docLienHe } from "@/lib/lienHe";
 import { thongSoHopLe } from "@/lib/nguonHopLe";
 import { CHUA_CO_TAI_LIEU, giaTriHienThi, seoCongKhaiSanPham } from "@/lib/sanPhamCongKhai";
+import { tag } from "@/lib/revalidate";
 import { absolute } from "@/lib/site";
 import { urlThuocHang, type HangThongSo } from "@/lib/thongSoCongKhai";
 
@@ -95,7 +97,20 @@ const GAP_JS = `(function(){var d=document.currentScript&&document.currentScript
 
 type TaiLieuCk = { id: number | string; ten: string; tenBan?: string | null; urlHang?: string | null; file?: { url?: string | null } | number | null };
 
+/**
+ * Trang sản phẩm có bộ nhớ đệm (T087, 08/12): trước đây mỗi lượt tải chạy ~10 lượt truy vấn nối tiếp (TTFB 0,5–0,9 s trên moi).
+ * Khóa đệm là nội dung phiên bản đã xuất bản (`doc`, bất biến theo mã phiên bản — layTrang.ts), nên sửa sản phẩm ra phiên bản
+ * mới = khóa mới. Dữ liệu liên quan (hãng, nhóm, công trình, bài, tài liệu, sản phẩm cùng nhóm) làm mới theo tag `tim-kiem`
+ * — mọi lần lưu nội dung có URL, hãng, tài liệu đều gọi `lamMoi(tag.timKiem)` (hết hạn ngay) — và tối đa vài phút (cacheLife).
+ */
 export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
+  "use cache";
+  cacheTag(tag.timKiem, tag.global("lien-he"));
+  cacheLife("minutes");
+  return <TrangSanPhamTho doc={doc} />;
+}
+
+async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   const sp = doc as unknown as DocSp;
   const payload = await layPayload();
   const lh = await docLienHe();
@@ -389,7 +404,12 @@ export async function TrangSanPham({ doc }: { doc: Record<string, unknown> }) {
   const slugLogo = coHang ? hang!.slug.replace(/-mled$/, "") : "";
   const logoHang =
     (coHang ? anhDau([(hang as { logoNenSang?: unknown }).logoNenSang]) : null) ??
-    (slugLogo && /^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? { url: `/images/brands/logos/${slugLogo}-light.png` } : null);
+    // T087 (08/12): ưu tiên bản webp thu nhỏ public/images/menu/logo-sang/ (logo cao 16–18 px; PNG gốc tới 49 KB, tải ưu tiên cao trước ảnh LCP).
+    (slugLogo && /^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "menu", "logo-sang", `${slugLogo}.webp`))
+      ? { url: `/images/menu/logo-sang/${slugLogo}.webp` }
+      : slugLogo && /^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`))
+        ? { url: `/images/brands/logos/${slugLogo}-light.png` }
+        : null);
   const coTaiLieu = catalog.length + tlHang.length > 0;
   // Tài liệu: một hàng mỗi tệp — nhãn loại tệp theo đuôi đường dẫn, không đoán.
   const duoiTep = (u: string) => (/\.(pdf|zip|rar|exe|dwg|docx?|xlsx?)(?:$|[?#])/i.exec(u)?.[1] ?? "").toUpperCase();

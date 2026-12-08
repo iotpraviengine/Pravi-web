@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import { AnhWp } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,6 +11,7 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
 import { docLienHe } from "@/lib/lienHe";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
+import { anhDapUng } from "@/lib/anhWp";
 import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
@@ -248,6 +250,13 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const tep = ((tepR?.docs ?? []) as unknown as { id: number | string; ten: string; file?: { url?: string | null } | null }[]).filter((t) => t.file && typeof t.file === "object" && t.file.url);
   const sp = spR?.docs ?? [];
   const anh = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as AnhCongKhai) : null;
+  // T087 (08/12): kích thước thật của ảnh đại diện để giữ chỗ trước khi ảnh tải (đầu bài tin) — không có thì thân bài bị đẩy
+  // xuống ~200 px khi ảnh về (CLS 0,109 ở 4G, cả trên moi). anhDapUng chỉ đọc đầu tệp uploads, có nhớ đệm.
+  const kichAnh = !ct && anh?.url ? await anhDapUng(anh.url) : null;
+  const giuCho =
+    kichAnh?.width && kichAnh.height
+      ? { width: kichAnh.width, height: kichAnh.height, className: s.giuCho, style: { "--w": kichAnh.width, "--h": kichAnh.height } as CSSProperties }
+      : {};
   // Trang dự án (01/12): ảnh bìa lớn = ảnh đầu của công trình (không có thì ảnh đại diện bài).
   const anhBia = ct ? (anhDau(ct.anh) ?? anh) : null;
 
@@ -458,7 +467,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
             {anh?.url ? (
               <figure className={s.anhDau}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
-                <img src={anh.url} alt={anh.alt || ""} decoding="async" fetchPriority="high" />
+                <img src={anh.url} alt={anh.alt || ""} decoding="async" fetchPriority="high" {...giuCho} />
                 {b.chuThichAnh?.trim() ? <figcaption>{b.chuThichAnh}</figcaption> : null}
               </figure>
             ) : null}

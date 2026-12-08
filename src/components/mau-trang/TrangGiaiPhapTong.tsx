@@ -125,8 +125,19 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
                 <a className={g.o} href={x.href}>
                   <span className={g.oAnh} aria-hidden="true">
                     {x.anh ? (
+                      // T087 (08/12): ô rộng ≤ 46vw (điện thoại) / ~280 px (máy tính) — cỡ 600 px đủ nét ở màn 3x, nhẹ hơn ~35%.
                       // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/
-                      <img src={x.anh} alt="" width={x.w} height={x.h} loading={i < 6 ? undefined : "lazy"} decoding="async" style={x.viTri ? { objectPosition: x.viTri } : undefined} />
+                      <img
+                        src={x.anh}
+                        srcSet={x.w > 600 ? `${x.anh.replace(/\.webp$/, "-600.webp")} 600w, ${x.anh} ${x.w}w` : undefined}
+                        sizes={x.w > 600 ? "(max-width: 680px) 46vw, 300px" : undefined}
+                        alt=""
+                        width={x.w}
+                        height={x.h}
+                        loading={i < 6 ? undefined : "lazy"}
+                        decoding="async"
+                        style={x.viTri ? { objectPosition: x.viTri } : undefined}
+                      />
                     ) : null}
                   </span>
                   <span className={g.oTen}>{x.ten}</span>

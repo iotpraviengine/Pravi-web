@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- ảnh tĩnh trong public/ (như các trang con), không qua next/image */
 import Link from "next/link";
+import { cacheLife, cacheTag } from "next/cache";
 import { connection } from "next/server";
 
 import { AnhWp } from "@/components/AnhWp";
@@ -13,6 +14,7 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { nutToChuc, nutWebsite } from "@/lib/duLieuCauTruc";
 import { docLienHe } from "@/lib/lienHe";
 import { NHOM_AN } from "@/lib/nhomAn";
+import { tag } from "@/lib/revalidate";
 import { laTuyenCoDinhDaDung } from "@/lib/tuyenDanhRieng";
 
 import s from "@/app/(site)/trang-chu.module.css";
@@ -57,7 +59,8 @@ const ANH_NHOM: Record<string, { src: string; ten: string }> = {
   "thiet-bi-phu-tro": { src: "/trang-chu/nhom/vat-tu.webp", ten: "Dung dịch tạo khói DJPOWER PRO-C" },
 };
 
-/** Logo nền sáng có sẵn trong public (khi hãng chưa tải logo nền sáng lên CMS). */
+/** Logo nền sáng có sẵn trong public (khi hãng chưa tải logo nền sáng lên CMS). T087 (08/12): bản webp thu nhỏ public/images/menu/logo-sang/
+ * như dải logo /san-pham/ (rà soát 07/12 mục 8) thay PNG gốc *-light.png (~420 KB cả dải → ~80 KB); cỡ hiển thị không đổi (≤ 160×40 px). */
 const LOGO_SANG = new Set(["boe", "djpower", "filmbase", "g-energy", "gloshine", "ledman", "magnimage", "muxwave", "novastar", "pixelhue", "yellow-river"]);
 
 /** Loại bài không đưa vào "Kiến thức" (bài dự án đã ở phần Công trình; tin sự kiện, nội bộ không phải kiến thức). */
@@ -77,6 +80,19 @@ const namCua = (ct: CtTC) => ct.nam ?? (ct.ngay ? new Date(ct.ngay).getUTCFullYe
 
 export async function TrangChuDayDu() {
   await connection();
+  const { lh, khongGian, lkGiaiPhap, congTrinh, nhom, tongSp, hang, lkThuongHieu, kienThuc } = await docDuLieuTrangChu();
+  return <ThanTrangChu {...{ lh, khongGian, lkGiaiPhap, congTrinh, nhom, tongSp, hang, lkThuongHieu, kienThuc }} />;
+}
+
+/**
+ * Dữ liệu trang chủ có bộ nhớ đệm (T087, 08/12): trước đây mỗi lượt tải chạy 5 lượt truy vấn nối tiếp + 6 phép đếm sản phẩm
+ * (TTFB ~1,2 s trên moi, LCP mô phỏng 4G 3,6 s). Làm mới khi nội dung đổi — mọi lần lưu sản phẩm/bài/nhóm/công trình/trang và
+ * hãng gọi `lamMoi(tag.timKiem)` (hết hạn ngay), global Trang chủ/Liên hệ có tag riêng — và tối đa vài phút (cacheLife).
+ */
+async function docDuLieuTrangChu() {
+  "use cache";
+  cacheTag(tag.timKiem, tag.global("trang-chu"), tag.global("lien-he"));
+  cacheLife("minutes");
   const payload = await layPayload();
   const [tc, lh, hangR, ctR, cay, cmR] = await Promise.all([
     payload.findGlobal({ slug: "trang-chu", depth: 0 }) as Promise<unknown> as Promise<TrangChuDuLieu>,
@@ -157,7 +173,7 @@ export async function TrangChuDayDu() {
     .map((h) => ({
       ten: h.ten,
       chinh: h.vaiTro === "nha-phan-phoi-chinh-thuc",
-      logo: (h.logoNenSang && typeof h.logoNenSang === "object" ? h.logoNenSang.url : null) || (LOGO_SANG.has(h.slug) ? `/images/brands/logos/${h.slug}-light.png` : null),
+      logo: (h.logoNenSang && typeof h.logoNenSang === "object" ? h.logoNenSang.url : null) || (LOGO_SANG.has(h.slug) ? `/images/menu/logo-sang/${h.slug}.webp` : null),
     }))
     .filter((h): h is { ten: string; chinh: boolean; logo: string } => Boolean(h.logo))
     .sort((a, b) => Number(b.chinh) - Number(a.chinh));
@@ -180,7 +196,10 @@ export async function TrangChuDayDu() {
     .filter((b) => idHddn === undefined || !((b.chuyenMuc as unknown[] | null) ?? []).some((c) => String(idCua(c as never)) === String(idHddn)))
     .slice(0, 3);
 
+  return { lh, khongGian, lkGiaiPhap, congTrinh, nhom, tongSp, hang, lkThuongHieu, kienThuc };
+}
 
+function ThanTrangChu({ lh, khongGian, lkGiaiPhap, congTrinh, nhom, tongSp, hang, lkThuongHieu, kienThuc }: Awaited<ReturnType<typeof docDuLieuTrangChu>>) {
   return (
     <main className={s.trang}>
       <JsonLd nodes={[nutToChuc(lh), nutWebsite()]} />
