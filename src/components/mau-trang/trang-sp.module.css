@@ -621,8 +621,11 @@
   font-size: 17px;
   color: var(--text-2);
 }
+/* T085: liên kết giữa câu ("…nhắn Zalo") phải gạch chân, không chỉ khác màu (axe link-in-text-block, quét 08/12). */
 .trong a {
   color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* 6. Video: dải tối riêng, video 8/12 + chữ 4/12 */
