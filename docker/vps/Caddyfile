@@ -96,5 +96,7 @@ moi.skv.lighting {
 	import skv_gd2
 }
 
-# NGÀY CHUYỂN (T095, theo docs/ngay-chuyen.md): trong khối `skv.lighting { ... }` thay `import skv_site` bằng `import skv_gd2`.
-# Quay lui: đổi lại `import skv_site`, `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`, xoá cache Cloudflare.
+# NGÀY CHUYỂN (T095, theo docs/ngay-chuyen.md): tạo bản mới bằng scripts/caddy-ngay-chuyen.sh — dời snippet (skv_gd2) lên TRƯỚC
+# khối `skv.lighting` (Caddy chỉ import được snippet khai báo trước chỗ dùng; chỉ đổi `import skv_site` → `import skv_gd2` bị từ
+# chối, diễn tập 08/12), đổi import và thêm HSTS + Permissions-Policy. Nạp bằng `docker cp` + `caddy reload --config
+# /tmp/Caddyfile.moi` (container có thể đang thấy tệp cũ — docs/ngay-chuyen.md, Phát hiện 2). Quay lui: bản `quaylui` của script.
