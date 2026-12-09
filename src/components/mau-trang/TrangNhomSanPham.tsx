@@ -24,7 +24,7 @@ import { khongGianGiaiPhap } from "@/lib/heThongKhongGian";
 import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiHoiDap } from "./KhoiHoiDap";
-import { docKhongGian, KhoiBaiKhongGian, KhoiDuAnKhongGian, KhoiHeThong, MucLucKhongGian } from "./KhoiKhongGian";
+import { docKhongGian, moDauKhongGian, KhoiBaiKhongGian, KhoiDuAnKhongGian, KhoiHeThong, MucLucKhongGian } from "./KhoiKhongGian";
 import { MoRong } from "./MoRong";
 import { ThanhPhanTrang } from "./ThanhPhanTrang";
 import s from "./mau-trang.module.css";
@@ -136,7 +136,9 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // Nội dung viết sẵn (src/lib/noi-dung-trang.json): câu mở đầu nhóm, cách chọn; trang giải pháp: bài toán, cấu hình điển hình.
   const nd = noiDungNhom(n.slug);
   const ndGp = laGiaiPhap ? noiDungGiaiPhap(n.slug) : undefined;
-  const gioiThieu = (laHang ? th?.gioiThieu : null) || n.moTa || ndGp?.baiToan || nd?.moDau || (laHang && dongTen.length ? `${n.ten} tại SKV Lighting: ${dongTen.slice(0, 3).join(" · ")}.` : null);
+  let gioiThieu = (laHang ? th?.gioiThieu : null) || n.moTa || ndGp?.baiToan || nd?.moDau || (laHang && dongTen.length ? `${n.ten} tại SKV Lighting: ${dongTen.slice(0, 3).join(" · ")}.` : null);
+  // Trang giải pháp chưa có văn đã duyệt (3 trang mới 09/12): câu mở đầu dựng từ số và tên công trình thật.
+  if (dKg && !gioiThieu) gioiThieu = moDauKhongGian(dKg, kgCfg!.khongGian[0]);
   // Trang nhóm: có sản phẩm của ít nhất một hãng thật → ô "Hãng SKV cung cấp" bên phải đầu trang (cân màn đầu).
   // Trang giải pháp: "Thương hiệu phù hợp" đứng sau "Dự án SKV đã làm" (bản trình sếp, Codex 21/11) — không đặt ở đầu trang.
   const coHangPhai = !laHang && !laGiaiPhap && spGon.some((x) => x.thuongHieu !== null);

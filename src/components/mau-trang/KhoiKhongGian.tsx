@@ -101,6 +101,18 @@ export async function docKhongGian(kg: KhongGianGiaiPhap, cay: Cay, spIds: numbe
 
 type DuLieu = Awaited<ReturnType<typeof docKhongGian>>;
 
+/**
+ * Câu mở đầu khi trang chưa có văn đã duyệt (3 trang mới 09/12, Mạnh: "dựa vào dữ liệu"): chỉ dựng từ dữ kiện có trong CSDL —
+ * số công trình cùng loại không gian và tên nơi lắp của các công trình mới nhất. Không có công trình thì không có câu.
+ */
+export function moDauKhongGian(d: DuLieu, loai: string): string | null {
+  if (!d.duAn.tong) return null;
+  const noi = [...new Set(d.duAn.ds.map(({ c }) => (c.diaDiem ?? "").split(",")[0].trim()).filter(Boolean))].slice(0, 3);
+  const nhan = NHAN_KHONG_GIAN[loai]?.toLowerCase() ?? "";
+  const nhu = noi.length ? `, như ${noi.length > 1 ? `${noi.slice(0, -1).join(", ")} và ${noi[noi.length - 1]}` : noi[0]}` : "";
+  return `SKV đã làm ${dinhDangSo(d.duAn.tong)} công trình ${nhan}${nhu}. Trang này gom thiết bị cần cho một hệ màn LED, các dự án đã làm và bài viết liên quan.`;
+}
+
 /** Hàng "Trên trang này" ngay dưới đầu trang: khách thấy ngay trang có những gì và nhảy tới phần mình cần. */
 export function MucLucKhongGian({ d, soSp }: { d: DuLieu; soSp: number }) {
   const muc = [
@@ -135,7 +147,7 @@ export function KhoiHeThong({ d, tenKhongGian }: { d: DuLieu; tenKhongGian: stri
         Thiết bị cho một hệ {tenKhongGian}
       </h2>
       <p className={s.dongDan}>
-        {d.heThong.some((b) => b.nhom.startsWith("man-hinh-led")) ? "Một màn LED chạy được cần đủ các thiết bị dưới đây." : "Các thiết bị thường dùng cùng nhau."} {d.heThong.some((b) => b.sp.length) ? "Model ghi theo cấu hình điển hình; số lượng và dòng máy SKV chốt sau khảo sát." : "Dòng máy và số lượng SKV chọn sau khảo sát."}
+        {d.heThong.some((b) => b.nhom.startsWith("man-hinh-led")) ? "Một màn LED chạy được cần đủ các thiết bị dưới đây." : "Các thiết bị thường dùng cùng nhau."} {d.heThong.some((b) => b.sp.length) ? "Model lấy từ cấu hình điển hình và các công trình SKV đã lắp; số lượng, dòng máy chốt sau khảo sát." : "Dòng máy và số lượng SKV chọn sau khảo sát."}
       </p>
       <ol className={k.buoc}>
         {d.heThong.map((b, i) => {

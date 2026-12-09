@@ -33,15 +33,16 @@ import { HeroCongTrinh } from "./HeroCongTrinh";
  * - hãng: ThuongHieu `hienTrangChu`; kiến thức: 3 bài mới nhất (trừ bài dự án, sự kiện, tin nội bộ); Zalo: global LienHe.
  * Phần nào không có dữ liệu thì không hiện. Không có nút báo giá hay nút số điện thoại (người dùng 25/11).
  */
-/** Ô không gian của bản thử: nhãn, ảnh cắt tay, trang giải pháp ứng viên (ô dẫn tới trang đầu tiên đang sống). */
+/** Ô không gian của bản thử: nhãn, ảnh cắt tay, trang giải pháp ứng viên (ô dẫn tới trang đầu tiên đang sống). 09/12: Trường học,
+ * Thể thao, Nhà hàng–tiệc cưới dẫn tới trang giải pháp theo không gian mới (src/lib/heThongKhongGian.ts). */
 const KHONG_GIAN: { loai: string; ten: string; anh: string; dich: string[] }[] = [
   { loai: "hoi-truong", ten: "Hội trường", anh: "/trang-chu/khong-gian/hoi-truong.webp", dich: ["/man-hinh-led-hoi-truong/", "/giai-phap-man-hinh-led-hoi-truong/"] },
   { loai: "phong-hop", ten: "Phòng họp", anh: "/trang-chu/khong-gian/phong-hop.webp", dich: ["/man-hinh-led-phong-hop/"] },
   { loai: "san-khau-su-kien", ten: "Sân khấu, sự kiện", anh: "/trang-chu/khong-gian/san-khau-su-kien.webp", dich: ["/man-hinh-led-su-kien/", "/man-hinh-led-san-khau/"] },
-  { loai: "tiec-cuoi-nha-hang", ten: "Nhà hàng, tiệc cưới", anh: "/trang-chu/khong-gian/tiec-cuoi-nha-hang.webp", dich: [] },
-  { loai: "truong-hoc-co-quan", ten: "Trường học, cơ quan", anh: "/trang-chu/khong-gian/truong-hoc-co-quan.webp", dich: ["/giai-phap-man-hinh-led-truong-hoc/"] },
+  { loai: "tiec-cuoi-nha-hang", ten: "Nhà hàng, tiệc cưới", anh: "/trang-chu/khong-gian/tiec-cuoi-nha-hang.webp", dich: ["/man-hinh-led-nha-hang-tiec-cuoi/"] },
+  { loai: "truong-hoc-co-quan", ten: "Trường học, cơ quan", anh: "/trang-chu/khong-gian/truong-hoc-co-quan.webp", dich: ["/man-hinh-led-truong-hoc/", "/giai-phap-man-hinh-led-truong-hoc/"] },
   { loai: "quang-cao-ngoai-troi", ten: "Quảng cáo ngoài trời", anh: "/trang-chu/khong-gian/quang-cao-ngoai-troi.webp", dich: ["/man-hinh-led-quang-cao/"] },
-  { loai: "the-thao-cong-cong", ten: "Thể thao, công cộng", anh: "/trang-chu/khong-gian/the-thao-cong-cong.webp", dich: ["/giai-phap-man-hinh-led-san-van-dong/", "/man-hinh-led-san-van-dong/"] },
+  { loai: "the-thao-cong-cong", ten: "Thể thao, công cộng", anh: "/trang-chu/khong-gian/the-thao-cong-cong.webp", dich: ["/man-hinh-led-the-thao-cong-cong/", "/giai-phap-man-hinh-led-san-van-dong/"] },
 ];
 
 /**
