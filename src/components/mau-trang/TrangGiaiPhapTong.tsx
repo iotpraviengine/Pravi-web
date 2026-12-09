@@ -33,6 +33,10 @@ const KHONG_GIAN: Record<string, { ten: string; phamVi: string; anh: string; w: 
   "/man-hinh-led-su-kien/": { ten: "Sự kiện", phamVi: "Sự kiện, triển lãm dựng tạm rồi tháo", anh: "/images/solutions/san-khau-su-kien.webp", w: 800, h: 534, viTri: "50% 40%" },
   "/man-hinh-led-quang-cao/": { ten: "Quảng cáo", phamVi: "Biển quảng cáo trong nhà, ngoài trời", anh: "/images/solutions/quang-cao-ngoai-troi-3.webp", w: 809, h: 609 },
   "/man-hinh-led-karaoke-bar/": { ten: "Karaoke, bar", phamVi: "Màn LED phòng hát, sân khấu DJ", anh: "/images/solutions/bar-karaoke-3.webp", w: 512, h: 341 },
+  // 3 trang giải pháp mới 09/12 (src/migrations/20261209_100000_giai_phap_khong_gian_moi.ts).
+  "/man-hinh-led-truong-hoc/": { ten: "Trường học", phamVi: "Hội trường, sân trường, giảng đường", anh: "/images/solutions/truong-hoc-co-quan.webp", w: 800, h: 450 },
+  "/man-hinh-led-the-thao-cong-cong/": { ten: "Thể thao, công cộng", phamVi: "Nhà thi đấu, sân vận động, bến xe", anh: "/images/solutions/the-thao-cong-cong.webp", w: 800, h: 450 },
+  "/man-hinh-led-nha-hang-tiec-cuoi/": { ten: "Nhà hàng, tiệc cưới", phamVi: "Sảnh tiệc, sân khấu nhà hàng", anh: "/images/solutions/tiec-cuoi-nha-hang-4.webp", w: 900, h: 1126, viTri: "50% 55%" },
   "/den-karaoke-ktv/": { ten: "Đèn karaoke – KTV", phamVi: "Đèn đổi màu, laser cho phòng hát", anh: "/images/solutions/bar-karaoke.webp", w: 800, h: 1067, viTri: "50% 30%" },
 };
 

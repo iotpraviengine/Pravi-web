@@ -83,6 +83,8 @@ import * as migration_20261202_130000_bai_mau_chuyen_canh from './20261202_13000
 import * as migration_20261203_090000_bo_doc_quyen_phan_phoi from './20261203_090000_bo_doc_quyen_phan_phoi';
 import * as migration_20261205_150000_anh_dai_dien_cong_trinh from './20261205_150000_anh_dai_dien_cong_trinh';
 import * as migration_20261207_090000_go_cart_checkout from './20261207_090000_go_cart_checkout';
+import * as migration_20261209_100000_giai_phap_khong_gian_moi from './20261209_100000_giai_phap_khong_gian_moi';
+import * as migration_20261209_100100_menu_giai_phap_khong_gian from './20261209_100100_menu_giai_phap_khong_gian';
 export const migrations = [
   {
     up: migration_20261119_034459_khoi_tao.up,
@@ -503,5 +505,15 @@ export const migrations = [
     up: migration_20261207_090000_go_cart_checkout.up,
     down: migration_20261207_090000_go_cart_checkout.down,
     name: '20261207_090000_go_cart_checkout',
+  },
+  {
+    up: migration_20261209_100000_giai_phap_khong_gian_moi.up,
+    down: migration_20261209_100000_giai_phap_khong_gian_moi.down,
+    name: '20261209_100000_giai_phap_khong_gian_moi',
+  },
+  {
+    up: migration_20261209_100100_menu_giai_phap_khong_gian.up,
+    down: migration_20261209_100100_menu_giai_phap_khong_gian.down,
+    name: '20261209_100100_menu_giai_phap_khong_gian',
   },
 ];

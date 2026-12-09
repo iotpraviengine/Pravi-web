@@ -1,0 +1,332 @@
+/* Trang giải pháp theo không gian (09/12, KhoiKhongGian.tsx). Theo DESIGN.md: thẻ không viền không bóng, đỏ chỉ ở liên kết,
+   điện thoại: danh sách ảnh trái cho dự án và bài viết, dải cuộn ngang 42% cho thiết bị. */
+
+.khoi {
+  scroll-margin-top: 88px;
+}
+
+/* ---- Hàng "Trên trang này" ---- */
+.mucLuc {
+  margin-top: 20px;
+}
+.mucLuc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mucLuc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.mucLuc a span {
+  color: var(--text-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.mucLuc a:hover {
+  border-color: var(--text);
+}
+.mucLuc a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 639px) {
+  .mucLuc ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter, 16px));
+    padding-inline: var(--gutter, 16px);
+    scrollbar-width: none;
+  }
+  .mucLuc ul::-webkit-scrollbar {
+    display: none;
+  }
+  .mucLuc li {
+    flex: none;
+  }
+  .mucLuc a {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}
+
+/* ---- Chuỗi thiết bị ---- */
+.buoc {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.mot {
+  display: grid;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.dauBuoc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+.so {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.5em;
+}
+.chuBuoc h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.khi {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 400;
+  vertical-align: 1px;
+}
+.chuBuoc p {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.lienKet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lienKet span {
+  transition: transform 0.2s var(--ease);
+}
+.lienKet:hover span {
+  transform: translateX(4px);
+}
+.lienKet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.dai {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 0 calc(1.5em + 16px);
+  list-style: none;
+}
+.sp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.spAnh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 10%;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.spAnh img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.spTen {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.sp:hover .spTen,
+.sp:focus-visible .spTen {
+  color: var(--accent);
+}
+.sp:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+@media (max-width: 1039px) {
+  .dai {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-left: 0;
+  }
+}
+@media (max-width: 639px) {
+  .mot {
+    padding: 20px 0;
+    gap: 12px;
+  }
+  .dauBuoc {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .lienKet {
+    grid-column: 2;
+    min-height: 40px;
+  }
+  .chuBuoc h3 {
+    font-size: 16px;
+  }
+  .khi {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .dai {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 16px);
+    margin-inline: calc(-1 * var(--gutter, 16px));
+    padding-inline: var(--gutter, 16px);
+    scrollbar-width: none;
+  }
+  .dai::-webkit-scrollbar {
+    display: none;
+  }
+  .dai > li {
+    flex: 0 0 42%;
+    scroll-snap-align: start;
+  }
+  .spTen {
+    font-size: 14px;
+  }
+}
+
+/* ---- Thẻ dự án / bài viết: khung 16:9, ảnh dự án hiện trọn (contain trên nền xám) ---- */
+.luoiDuAn {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.the {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.anh {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+.anh img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.chu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ten {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.phu {
+  color: var(--text-2);
+  font-size: 14px;
+}
+a.the:hover .ten,
+a.the:focus-visible .ten {
+  color: var(--accent);
+}
+a.the:hover .anh img:not([data-tron]) {
+  transform: scale(1.035);
+}
+a.the:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@media (max-width: 1039px) {
+  .luoiDuAn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+}
+@media (max-width: 639px) {
+  .luoiDuAn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .the {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .anh {
+    flex: 0 0 112px;
+    border-radius: 4px;
+  }
+  .ten {
+    font-size: 15px;
+  }
+  .phu {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anh img,
+  .lienKet span,
+  .mucLuc a {
+    transition: none;
+  }
+  a.the:hover .anh img {
+    transform: none;
+  }
+}
