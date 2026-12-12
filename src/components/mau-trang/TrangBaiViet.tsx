@@ -8,6 +8,7 @@ import { cauHoiCongKhai, type CauHoi } from "@/fields/xacMinh";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
+import { ganLienKetSanPhamVaoBai } from "@/lib/lienKetSanPhamMayChu";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 import { anhDapUng } from "@/lib/anhWp";
 import { absolute } from "@/lib/site";
@@ -270,7 +271,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const daDung = new Set<string>([...htmlSach.matchAll(/\sid="([^"]+)"/gi)].map((m) => m[1]));
   const coDan = Boolean(b.tomTat?.trim()) && !ct;
   const doanDan = coDan ? tachDoanDan(chuThuong(b.tomTat!), tachDoan(htmlSach)) : { dan: b.tomTat ? chuThuong(b.tomTat) : "", html: tachDoan(htmlSach) };
-  const noiDung = doanDan.html
+  const noiDungTho = doanDan.html
     .replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_m, thuocTinh: string | undefined, ben: string) => {
       const ten = chuThuong(ben);
       const idCu = (thuocTinh ?? "").match(/\sid="([^"]+)"/i)?.[1];
@@ -304,6 +305,9 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
       const src = f.match(/<img[^>]*\ssrc="([^"]+)"/i)?.[1];
       return src && tenTep(src) === tenTep(anh!.url!) ? "" : f;
     });
+  // Mạnh 12/12: tên sản phẩm có trong kho → link sang trang sản phẩm (lần nhắc đầu, ngoài tiêu đề và link sẵn có). Chỉ lúc
+  // hiển thị, không ghi CSDL — quy tắc khớp ở src/lib/lienKetSanPham.ts.
+  const noiDung = await ganLienKetSanPhamVaoBai(noiDungTho);
 
   const traLoi = b.traLoiNhanh?.doan?.trim() ? b.traLoiNhanh : null;
   const yChinh = (traLoi?.yChinh ?? []).map((x) => x.y?.trim()).filter(Boolean) as string[];
