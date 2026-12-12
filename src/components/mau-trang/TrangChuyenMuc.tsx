@@ -13,9 +13,10 @@ import { AnhWp, KHUNG_THE, NGUONG_THE } from "@/components/AnhWp";
 import { nhanChuyenMuc } from "@/lib/chuyenMucGon";
 
 import { chuThuong, layBaiCongKhai, layPayload, ngayVN, PhanTrang, type AnhCongKhai, type TheBai } from "./chung";
-import t from "./DanhSachBai.module.css";
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
 import { BannerThuongHieu } from "@/components/BannerThuongHieu";
+import { HangChia, kh, KhoiBanner, KhoiGioiThieu, KhoiTran, KhungHub, lopHub } from "@/components/khung-hub/KhungHub";
+import { TheKhung } from "@/components/khung-hub/TheKhung";
 
 /**
  * Danh sách bài (T068, T069): dùng cho trang chuyên mục (`chuyenMuc` có giá trị) và tuyến cố định /tin-tuc/ (mọi bài).
@@ -26,29 +27,23 @@ import { BannerThuongHieu } from "@/components/BannerThuongHieu";
  */
 type CmTin = { id: number | string; ten: string; slug: string };
 
-function TheTin({ bai, boMuc }: { bai: TheBai; boMuc?: number | string }) {
-  const anh = bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null;
-  const cm = (Array.isArray(bai.chuyenMuc) ? (bai.chuyenMuc as unknown[]) : []).filter(
-    (c): c is CmTin => Boolean(c && typeof c === "object" && (c as CmTin).ten) && String((c as CmTin).id) !== String(boMuc),
-  )[0];
+const anhCua = (bai: TheBai) => (bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null);
+/** Thẻ bài (bản mẫu 12/12, quy tắc 7): khung ảnh chỉ có logo, không dải; dưới khung ngày đăng + tiêu đề (+ trích với tin nổi bật). */
+function TheTin({ bai, sizes = "(min-width: 1100px) 380px, (min-width: 641px) 45vw, 100vw", noiBat = false }: { bai: TheBai; boMuc?: number | string; sizes?: string; noiBat?: boolean }) {
+  const anh = anhCua(bai);
   const tieuDe = bai.tieuDe.trim();
-  const tomTat = bai.tomTat ? chuThuong(bai.tomTat) : "";
-  // Trích chỉ hiện khi bổ sung thông tin: đủ dài và không lặp lại tiêu đề.
+  const tomTat = noiBat && bai.tomTat ? chuThuong(bai.tomTat) : "";
   const coTrich = tomTat.length >= 60 && !tomTat.toLowerCase().startsWith(tieuDe.toLowerCase().slice(0, 30));
   return (
-    <a className={t.the} href={duongDanChuan(bai.slug)}>
-      <span className={t.anh}>{anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1024px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
-      <span className={t.than}>
-        {cm ? <span className={t.muc}>{nhanChuyenMuc(cm.ten, cm.slug)}</span> : null}
-        <h2 className={t.ten}>{tieuDe}</h2>
-        {coTrich ? <span className={t.tomTat}>{tomTat}</span> : null}
-        {bai.ngayDang ? (
-          <time className={t.ngay} dateTime={bai.ngayDang}>
-            {ngayVN(bai.ngayDang)}
-          </time>
-        ) : null}
-      </span>
-    </a>
+    <TheKhung
+      href={duongDanChuan(bai.slug)}
+      anhUrl={anh?.url}
+      anh={anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes={sizes} /> : null}
+      truocTieuDe={bai.ngayDang ? <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time> : null}
+      tieuDe={tieuDe}
+      sauTieuDe={coTrich ? <p>{tomTat}</p> : null}
+      them={noiBat ? kh.noiBat : ""}
+    />
   );
 }
 
@@ -88,10 +83,37 @@ export async function DanhSachBai({
   const dsCm = (cmR.docs as unknown as CmTin[]).map((c) => ({ ...c, href: duongDanChuan(c.slug) }));
   // URL của CHÍNH trang danh sách này (kể cả ?trang=N) — cùng quy tắc với canonical và liên kết phân trang (Codex P5-09).
   const url = absolute(goc) + (trang > 1 ? `?trang=${trang}` : "");
+  // Trang /tin-tuc/ trang 1: tin nổi bật + "Mới nhất" (2 bài) thành hàng 2/3–1/3, lưới bên dưới là phần còn lại (mẫu duyệt).
+  const coNoiBat = banner && trang === 1 && r.docs.length >= 4;
+  const luoi = coNoiBat ? r.docs.slice(3) : r.docs;
+  const duongDan = (
+        <nav aria-label="Vị trí trang" className={banner ? "sr-only" : kh.dem}>
+          <ol className="breadcrumb">
+            <li>
+              <Link href="/" prefetch={false}>
+                Trang chủ
+              </Link>
+            </li>
+            {laTin && cha?.href ? (
+              <li>
+                <Link href={cha.href} prefetch={false}>
+                  {cha.nhan}
+                </Link>
+              </li>
+            ) : null}
+            {chuyenMuc !== undefined && laTin && !chaRieng ? (
+              <li>
+                <Link href="/tin-tuc/" prefetch={false}>
+                  Tin tức
+                </Link>
+              </li>
+            ) : null}
+            <li aria-current="page">{tieuDe}</li>
+          </ol>
+        </nav>
+  );
   return (
-    <>
-      {banner ? <BannerThuongHieu /> : null}
-      <main className={`container ${t.trang}`}>
+    <KhungHub>
       <JsonLd
         nodes={[
           {
@@ -107,64 +129,73 @@ export async function DanhSachBai({
           },
         ]}
       />
-      <nav aria-label="Vị trí trang" className={banner ? "sr-only" : undefined}>
-        <ol className="breadcrumb">
-          <li>
-            <Link href="/" prefetch={false}>
-              Trang chủ
-            </Link>
-          </li>
-          {laTin && cha?.href ? (
-            <li>
-              <Link href={cha.href} prefetch={false}>
-                {cha.nhan}
-              </Link>
-            </li>
-          ) : null}
-          {chuyenMuc !== undefined && laTin && !chaRieng ? (
-            <li>
-              <Link href="/tin-tuc/" prefetch={false}>
-                Tin tức
-              </Link>
-            </li>
-          ) : null}
-          <li aria-current="page">{tieuDe}</li>
-        </ol>
-      </nav>
-      <header className={banner ? "sr-only" : t.dau}>
-        <h1 className={t.tieuDe}>{tieuDe}</h1>
-        {moTa ? <p className={t.moTa}>{moTa}</p> : null}
-      </header>
-      {trang === 1 && laCap1 ? <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} /> : null}
-      <section id="bai-viet" className={t.vung} aria-label={`Bài viết: ${tieuDe}`}>
-        {laTin && dsCm.length ? (
-          <nav className={t.tab} aria-label="Chuyên mục">
-            <ul>
-              {[{ id: "tat-ca", ten: "Tất cả", slug: "", href: "/tin-tuc/" }, ...dsCm].map((c) => (
-                <li key={c.href}>
-                  <a href={`${c.href}#bai-viet`} aria-current={c.href === goc ? "page" : undefined}>
-                    {c.slug ? nhanChuyenMuc(c.ten, c.slug) : c.ten}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
-        <p className={t.so}>
-          {r.tong ? `${dinhDangSo(r.tong)} bài viết` : "Chưa có bài viết."}
-          {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
-        </p>
-        <div className={t.luoi}>
-          {r.docs.map((x) => (
-            <TheTin key={x.id} bai={x} boMuc={chuyenMuc} />
-          ))}
+      {banner ? (
+        <>
+          {/* /tin-tuc/: dải thương hiệu (banner có sẵn) là khối đầu; đường dẫn + H1 giữ cho trình đọc màn hình như trước. */}
+          <KhoiBanner>
+            <BannerThuongHieu />
+          </KhoiBanner>
+          {duongDan}
+          <header className="sr-only">
+            <h1>{tieuDe}</h1>
+            {moTa ? <p>{moTa}</p> : null}
+          </header>
+        </>
+      ) : (
+        <KhoiGioiThieu tieuDe={tieuDe} moTa={moTa} truoc={duongDan} rieng />
+      )}
+      {coNoiBat ? (
+        <HangChia>
+          <section aria-label="Tin nổi bật" style={{ display: "flex" }}>
+            <TheTin bai={r.docs[0]} noiBat sizes="(min-width: 1100px) 780px, 92vw" />
+          </section>
+          <aside className={kh.moiNhat} aria-labelledby="moi-nhat">
+            <h2 id="moi-nhat">Mới nhất</h2>
+            {r.docs.slice(1, 3).map((x) => (
+              <TheTin key={x.id} bai={x} sizes="(min-width: 1100px) 420px, (min-width: 641px) 45vw, 100vw" />
+            ))}
+          </aside>
+        </HangChia>
+      ) : null}
+      {trang === 1 && laCap1 ? (
+        <div className={lopHub} data-hub="">
+          <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} />
         </div>
-        <div className={t.phan}>
+      ) : null}
+      <KhoiTran id="bai-viet" nhan={`Bài viết: ${tieuDe}`}>
+        <div className={kh.dauKhoi}>
+          {laTin && dsCm.length ? (
+            <nav aria-label="Chuyên mục">
+              <ul className={kh.chon} data-chon="">
+                {[{ id: "tat-ca", ten: "Tất cả", slug: "", href: "/tin-tuc/" }, ...dsCm].map((c) => (
+                  <li key={c.href}>
+                    <a href={`${c.href}#bai-viet`} aria-current={c.href === goc ? "page" : undefined}>
+                      {c.slug ? nhanChuyenMuc(c.ten, c.slug) : c.ten}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+          <p className={kh.dem}>
+            {r.tong ? `${dinhDangSo(r.tong)} bài viết` : "Chưa có bài viết."}
+            {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
+          </p>
+        </div>
+        {luoi.length ? (
+          <ul className={kh.luoi}>
+            {luoi.map((x) => (
+              <li key={x.id}>
+                <TheTin bai={x} boMuc={chuyenMuc} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <div className={kh.phanTrang}>
           <PhanTrang goc={goc} trang={trang} soTrang={soTrang} neo="bai-viet" />
         </div>
-      </section>
-    </main>
-      </>
+      </KhoiTran>
+    </KhungHub>
   );
 }
 

@@ -5,8 +5,11 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import type { KhongGianGiaiPhap } from "@/lib/heThongKhongGian";
 
 import { anhDau, idCua, laySanPhamCongKhai, layPayload, ngayVN, type TheBai, type TheSp } from "./chung";
-import { anhBiaCongTrinh, dichCongTrinh, NHAN_KHONG_GIAN, type AnhAlbumCt, type CongTrinhCongKhai } from "./TrangCongTrinh";
+import { anhBiaCongTrinh, dichCongTrinh, NHAN_KHONG_GIAN } from "./TrangCongTrinh";
 import { tieuDeGon } from "./TrangGiaiPhapTong";
+import { kh, KhoiTran } from "@/components/khung-hub/KhungHub";
+import { GhiChuDauDuAn, lopThe, TheKhung } from "@/components/khung-hub/TheKhung";
+import { CHON_CT, TheCongTrinh, type CtThe as CtTheChung } from "@/components/khung-hub/TheCongTrinh";
 import k from "./khong-gian.module.css";
 import s from "./mau-trang.module.css";
 
@@ -20,7 +23,7 @@ const SO_BAI = 6;
 const SO_SP = 4;
 
 type Cay = Awaited<ReturnType<typeof docCayNhom>>;
-type CtThe = CongTrinhCongKhai & { album?: AnhAlbumCt[] | null; anh?: unknown; anhDaiDien?: unknown };
+type CtThe = CtTheChung & { anh?: unknown; anhDaiDien?: unknown };
 
 export async function docKhongGian(kg: KhongGianGiaiPhap, cay: Cay, spIds: number[], coDanhSach: boolean) {
   const payload = await layPayload();
@@ -47,7 +50,7 @@ export async function docKhongGian(kg: KhongGianGiaiPhap, cay: Cay, spIds: numbe
       sort: ["-ngay", "-id"],
       depth: 1,
       overrideAccess: false,
-      select: { ten: true, diaDiem: true, loaiKhongGian: true, nam: true, anh: true, anhDaiDien: true, album: true, slug: true, baiViet: true },
+      select: CHON_CT,
     }),
     // Bài dự án của mọi công trình: không lặp ở phần bài viết (đã có ở phần dự án hoặc trang Dự án).
     payload.find({ collection: "cong-trinh", limit: 0, pagination: false, depth: 0, overrideAccess: false, select: { baiViet: true } }),
@@ -195,83 +198,73 @@ export function KhoiHeThong({ d, tenKhongGian }: { d: DuLieu; tenKhongGian: stri
   );
 }
 
-/** Dự án SKV đã làm ở không gian này: thẻ ảnh 16:9 hiện trọn ảnh, không cắt (Mạnh 09/12), dẫn tới danh sách đã lọc. */
+/**
+ * Dự án SKV đã làm ở không gian này (12/12, ảnh tham chiếu): phần nằm trên nền be của khung hub, mỗi dự án một thẻ trắng
+ * (nhãn không gian + địa điểm ở góc ảnh, năm, tên, nút mũi tên); dẫn tới danh sách đã lọc.
+ */
 export async function KhoiDuAnKhongGian({ d, loai }: { d: DuLieu; loai: string }) {
   if (!d.duAn.ds.length) return null;
   const nhan = NHAN_KHONG_GIAN[loai]?.toLowerCase() ?? "";
   return (
-    <section id="du-an" className={`${s.khoiLon} ${k.khoi}`} aria-labelledby="tieu-de-du-an">
-      <div className={s.dauKhoi}>
-        <h2 id="tieu-de-du-an" className={s.tieuDeKhoi}>
-          Dự án SKV đã làm
-        </h2>
-        <a className={s.xemTatCa} href={`/cong-trinh/?khong-gian=${loai}`}>
-          {d.duAn.tong > d.duAn.ds.length ? `Xem tất cả ${dinhDangSo(d.duAn.tong)} dự án ${nhan}` : `Dự án ${nhan}`} <span aria-hidden="true">→</span>
+    <KhoiTran
+      id="du-an"
+      tieuDe="Dự án SKV đã làm"
+      idTieuDe="tieu-de-du-an"
+      phai={
+        <a className={kh.lkVien} href={`/cong-trinh/?khong-gian=${loai}`}>
+          {d.duAn.tong > d.duAn.ds.length ? `Xem tất cả ${dinhDangSo(d.duAn.tong)} dự án ${nhan}` : `Dự án ${nhan}`}
         </a>
-      </div>
-      <ul className={k.luoiDuAn}>
-        {d.duAn.ds.map(({ c, dich, anh }) => {
-          const than = (
-            <>
-              <span className={k.anh}>{anh ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={0.995} sizes="(min-width: 1040px) 400px, (min-width: 640px) 46vw, 112px" /> : null}</span>
-              <span className={k.chu}>
-                <span className={k.ten}>{c.ten}</span>
-                {[c.diaDiem, c.nam].filter(Boolean).length ? <span className={k.phu}>{[c.diaDiem, c.nam].filter(Boolean).join(" · ")}</span> : null}
-              </span>
-            </>
-          );
-          return (
-            <li key={c.id}>
-              {dich ? (
-                <a className={k.the} href={dich}>
-                  {than}
-                </a>
-              ) : (
-                <div className={k.the}>{than}</div>
-              )}
-            </li>
-          );
-        })}
+      }
+    >
+      <GhiChuDauDuAn />
+      <ul className={`${kh.luoi} ${lopThe.luoiDuAn}`}>
+        {d.duAn.ds.map(({ c, dich, anh }, i) => (
+          <li key={c.id}>
+            <TheCongTrinh
+              ct={c as CtThe}
+              i={i + 3}
+              dich={dich}
+              anhNode={anh ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={0.995} sizes="(min-width: 1100px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}
+            />
+          </li>
+        ))}
       </ul>
-    </section>
+    </KhoiTran>
   );
 }
 
-/** Bài viết về không gian: bài giải pháp, tin, hướng dẫn — thẻ 16:9 như các thẻ bài khác của site. */
+/** Bài viết về không gian: thẻ trắng như các thẻ bài khác của khung (ngày đăng dạng nhãn nhỏ). */
 export async function KhoiBaiKhongGian({ d, tenKhongGian }: { d: DuLieu; tenKhongGian: string }) {
   if (!d.bai.ds.length) return null;
   return (
-    <section id="bai-viet" className={`${s.khoiLon} ${k.khoi}`} aria-labelledby="tieu-de-bai-viet">
-      <div className={s.dauKhoi}>
-        <h2 id="tieu-de-bai-viet" className={s.tieuDeKhoi}>
-          Bài viết về {tenKhongGian}
-        </h2>
-        {d.bai.xemThem ? (
-          <a className={s.xemTatCa} href={d.bai.xemThem}>
-            Xem thêm bài viết <span aria-hidden="true">→</span>
+    <KhoiTran
+      id="bai-viet"
+      tieuDe={`Bài viết về ${tenKhongGian}`}
+      idTieuDe="tieu-de-bai-viet"
+      phai={
+        d.bai.xemThem ? (
+          <a className={kh.lkVien} href={d.bai.xemThem}>
+            Xem thêm bài viết
           </a>
-        ) : null}
-      </div>
-      <ul className={k.luoiDuAn}>
+        ) : null
+      }
+    >
+      <ul className={kh.luoi}>
         {d.bai.ds.map((b) => {
           const a = b.anhDaiDien && typeof b.anhDaiDien === "object" ? (b.anhDaiDien as { url?: string | null }) : null;
           return (
             <li key={b.id}>
-              <a className={k.the} href={duongDanChuan(b.slug)}>
-                <span className={k.anh}>{a?.url ? <AnhWp src={a.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1040px) 400px, (min-width: 640px) 46vw, 112px" /> : null}</span>
-                <span className={k.chu}>
-                  <span className={k.ten}>{tieuDeGon(b.tieuDe)}</span>
-                  {b.ngayDang ? (
-                    <time className={k.phu} dateTime={b.ngayDang}>
-                      {ngayVN(b.ngayDang)}
-                    </time>
-                  ) : null}
-                </span>
-              </a>
+              <TheKhung
+                href={duongDanChuan(b.slug)}
+                anhUrl={a?.url}
+                anh={a?.url ? <AnhWp src={a.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1100px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}
+                truocTieuDe={b.ngayDang ? <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time> : null}
+                tieuDe={tieuDeGon(b.tieuDe)}
+              />
             </li>
           );
         })}
       </ul>
-    </section>
+    </KhoiTran>
   );
 }

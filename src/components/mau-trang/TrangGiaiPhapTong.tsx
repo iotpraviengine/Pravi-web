@@ -6,9 +6,12 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docDieuHuong, mucCuaTrang } from "@/lib/dieuHuong";
 import { absolute } from "@/lib/site";
 
-import { chuThuong, layBaiCongKhai, ngayVN, type AnhCongKhai, type TheBai } from "./chung";
-import g from "./giai-phap-tong.module.css";
+import { layBaiCongKhai, ngayVN, type AnhCongKhai, type TheBai } from "./chung";
 import { BannerTrang } from "@/components/BannerTrang";
+import { kh, KhoiBanner, KhoiTran, KhungHub } from "@/components/khung-hub/KhungHub";
+import { DaiGiaiPhap, GhiChuDauDuAn, lopThe, TheKhung } from "@/components/khung-hub/TheKhung";
+import { dinhDangSo } from "@/lib/dinhDangSo";
+import { layCongTrinhCoAnh, TheCongTrinh } from "@/components/khung-hub/TheCongTrinh";
 
 /**
  * /giai-phap/ (25/11, người dùng; tham khảo cách Nam Long AV chia giải pháp theo ứng dụng): đầu trang gọn (Trang chủ › Giải
@@ -62,22 +65,18 @@ export function tieuDeGon(t: string): string {
   return s.replace(/\bLed\b/g, "LED").replace(/\bled\b/g, "LED");
 }
 
+/** Thẻ bài (cùng khung thẻ với công trình): ảnh 16:9, ngày đăng dạng nhãn nhỏ, tiêu đề. */
 function TheBaiGp({ bai }: { bai: TheBai }) {
   const anh = bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null;
-  const tieuDe = tieuDeGon(bai.tieuDe);
-  const trich = bai.tomTat ? chuThuong(bai.tomTat) : "";
   return (
     <li>
-      <a className={g.bai} href={duongDanChuan(bai.slug)}>
-        <span className={g.baiAnh}>{anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1024px) 420px, (min-width: 641px) 45vw, 100vw" /> : null}</span>
-        <span className={g.baiTen}>{tieuDe}</span>
-        {trich ? <span className={g.baiTrich}>{trich}</span> : null}
-        {bai.ngayDang ? (
-          <time className={g.baiNgay} dateTime={bai.ngayDang}>
-            {ngayVN(bai.ngayDang)}
-          </time>
-        ) : null}
-      </a>
+      <TheKhung
+        href={duongDanChuan(bai.slug)}
+        anhUrl={anh?.url}
+        anh={anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1100px) 380px, (min-width: 641px) 45vw, 100vw" /> : null}
+        truocTieuDe={bai.ngayDang ? <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time> : null}
+        tieuDe={tieuDeGon(bai.tieuDe)}
+      />
     </li>
   );
 }
@@ -85,7 +84,7 @@ function TheBaiGp({ bai }: { bai: TheBai }) {
 export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> }) {
   const c = doc as unknown as { id: number | string; ten: string; slug: string };
   const goc = duongDanChuan(c.slug);
-  const [dh, r] = await Promise.all([docDieuHuong(), layBaiCongKhai({ chuyenMuc: { in: [c.id] } }, 60, 1)]);
+  const [dh, r, ct] = await Promise.all([docDieuHuong(), layBaiCongKhai({ chuyenMuc: { in: [c.id] } }, 60, 1), layCongTrinhCoAnh(3)]);
   const muc = mucCuaTrang(dh, goc);
   const kg = (muc?.con ?? []).map((x) => ({ href: x.href, ...(KHONG_GIAN[x.href] ?? { ten: x.nhan, phamVi: "", anh: "", w: 4, h: 3 }) }));
   // Bài đã là một ô không gian (Trường học chưa có nhóm ứng dụng, ô dẫn thẳng tới bài tư vấn) thì không lặp ở danh sách bài.
@@ -94,9 +93,10 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
   const DAU = 6;
   const url = absolute(goc);
   return (
-    <>
-      <BannerTrang loai="giai-phap" />
-      <main className={`container ${g.trang}`}>
+    <KhungHub>
+      <KhoiBanner>
+        <BannerTrang loai="giai-phap" />
+      </KhoiBanner>
       <JsonLd
         nodes={[
           {
@@ -118,18 +118,20 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
           <li aria-current="page">Giải pháp</li>
         </ol>
       </nav>
+
       {kg.length ? (
-        <section className={g.khoi} aria-labelledby="khong-gian">
-          <h2 id="khong-gian" className={g.tenKhoi}>
-            Theo không gian sử dụng
-          </h2>
-          <ul className={g.luoi}>
+        <KhoiTran tieuDe="Theo không gian sử dụng" idTieuDe="khong-gian">
+          {/* Ô ảnh nhỏ đồng đều: 4 cột máy tính, 2 cột điện thoại; mỗi ô là một thẻ trắng riêng. */}
+          <ul className={`${kh.luoi} ${kh.luoi4} ${kh.hai}`}>
             {kg.map((x, i) => (
               <li key={x.href}>
-                <a className={g.o} href={x.href}>
-                  <span className={g.oAnh} aria-hidden="true">
-                    {x.anh ? (
-                      // T087 (08/12): ô rộng ≤ 46vw (điện thoại) / ~280 px (máy tính) — cỡ 600 px đủ nét ở màn 3x, nhẹ hơn ~35%.
+                <TheKhung
+                  href={x.href}
+                  anhUrl={x.anh}
+                  oNho
+                  anh={
+                    x.anh ? (
+                      // T087 (08/12): ô rộng ≤ 46vw (điện thoại) / ~280 px (máy tính) — cỡ 600 px đủ nét ở màn 3x.
                       // eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trong public/
                       <img
                         src={x.anh}
@@ -138,47 +140,61 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
                         alt=""
                         width={x.w}
                         height={x.h}
-                        loading={i < 6 ? undefined : "lazy"}
+                        loading={i < 8 ? undefined : "lazy"}
                         decoding="async"
-                        style={x.viTri ? { objectPosition: x.viTri } : undefined}
                       />
-                    ) : null}
-                  </span>
-                  <span className={g.oTen}>{x.ten}</span>
-                  {x.phamVi ? <span className={g.oPhamVi}>{x.phamVi}</span> : null}
-                </a>
+                    ) : null
+                  }
+                  dai={x.phamVi ? <DaiGiaiPhap moTa={x.phamVi} /> : null}
+                  tieuDe={x.ten}
+                />
               </li>
             ))}
           </ul>
-        </section>
+        </KhoiTran>
+      ) : null}
+
+      {ct.ds.length ? (
+        <KhoiTran
+          tieuDe="Công trình SKV đã bàn giao"
+          idTieuDe="cong-trinh"
+          moTa="Ảnh chụp tại công trình."
+          phai={
+            <Link className={kh.lkVien} href="/cong-trinh/" prefetch={false}>
+              Xem tất cả {dinhDangSo(ct.tong)} dự án
+            </Link>
+          }
+        >
+          <GhiChuDauDuAn />
+          <ul className={`${kh.luoi} ${lopThe.luoiDuAn}`}>
+            {ct.ds.map((x, i) => (
+              <li key={x.id}>
+                <TheCongTrinh ct={x} baiSong={ct.baiSong} i={i + 3} />
+              </li>
+            ))}
+          </ul>
+        </KhoiTran>
       ) : null}
 
       {bai.length ? (
-        <section className={g.khoi} aria-labelledby="tu-van">
-          <div className={g.dauKhoi}>
-            <h2 id="tu-van" className={g.tenKhoi}>
-              Tư vấn và hướng dẫn
-            </h2>
-            <span className={g.dem}>{bai.length} bài</span>
-          </div>
-          <ul className={g.luoiBai}>
+        <KhoiTran tieuDe="Tư vấn và hướng dẫn" idTieuDe="tu-van" moTa={`${bai.length} bài`}>
+          <ul className={kh.luoi}>
             {bai.slice(0, DAU).map((b) => (
               <TheBaiGp key={b.id} bai={b} />
             ))}
           </ul>
           {bai.length > DAU ? (
-            <details className={g.xemThem}>
+            <details className={kh.xemThem}>
               <summary>Xem thêm {bai.length - DAU} bài</summary>
-              <ul className={g.luoiBai}>
+              <ul className={kh.luoi}>
                 {bai.slice(DAU).map((b) => (
                   <TheBaiGp key={b.id} bai={b} />
                 ))}
               </ul>
             </details>
           ) : null}
-        </section>
+        </KhoiTran>
       ) : null}
-    </main>
-      </>
+    </KhungHub>
   );
 }

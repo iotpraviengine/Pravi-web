@@ -1,0 +1,435 @@
+{
+ "_ghi": "ĐỀ XUẤT CHỜ DUYỆT (12/12, đọc từ bài viết trong CSDL local). KHÔNG phải dữ liệu đã xác nhận; chỉ hiện khi xem với ?ghichu. Không ghi vào CSDL.",
+ "ts": {
+  "4": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "cung cấp, lắp đặt màn hình led P3 cao cấp cho sân khấu sự kiện",
+   "dx": "Màn LED P3",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "5": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Thiết kế, cung cấp và lắp đặt màn hình LED; cung cấp đèn sân khấu",
+   "cau": "tư vấn khách hàng sử dụng tại trường quay Bình Minh dòng màn hình led P3.91 Indoor; hạng mục có đèn sân khấu",
+   "dx": "Màn LED P3.91 indoor, đèn sân khấu",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "12": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED, tivi quầy vé và ghế chờ",
+   "cau": "“2 màn hình led cỡ lớn” … “màn hình Tivi LG 50 inch cho các quầy vé” (bài viết có P4.81 indoor)",
+   "dx": "Màn LED P4.81 indoor, tivi",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "16": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED và đèn sân khấu",
+   "cau": "Hạng mục: “Cung cấp và lắp đặt màn hình LED và đèn sân khấu” — bài viết không nêu bước điểm ảnh",
+   "dx": "Màn LED, đèn sân khấu",
+   "trangThai": "cần bạn bổ sung bước điểm ảnh"
+  },
+  "17": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Thiết kế logo, in kính logo và cung cấp đèn chiếu logo",
+   "cau": "Hạng mục: “Thiết kế logo, in kính logo và cung cấp đèn chiếu logo” — không có màn LED",
+   "dx": "Đèn chiếu logo",
+   "trangThai": "đề xuất (thiết bị khác, không phải màn LED) — cần bạn duyệt"
+  },
+  "20": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "lắp đặt hệ thống 2 màn hình led P1.86 … P2.0 indoor",
+   "dx": "2 màn LED P1.86 và P2.0",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "21": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Tư vấn giải pháp, cung cấp và lắp đặt hệ thống màn hình LED",
+   "cau": "lắp đặt hệ thống 7 màn hình led P3.076 indoor cao cấp",
+   "dx": "Màn LED P3.076 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "22": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "cung cấp màn hình led P4 indoor cho dự án lần này",
+   "dx": "Màn LED P4 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "24": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt hệ thống màn hình LED",
+   "cau": "lắp đặt hệ thống 3 màn hình led hội trường dòng P3 indoor",
+   "dx": "Màn LED P3 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "25": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "dòng màn hình led P4 Indoor cao cấp",
+   "dx": "Màn LED P4 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "29": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "hoàn thành dự án lắp đặt màn hình led P4 indoor tại hội trường KCN Quang Minh",
+   "dx": "Màn LED P4 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "35": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "Loại màn hình: Màn hình led P5 Indoor",
+   "dx": "Màn LED P5 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "42": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt màn hình LED",
+   "cau": "hoàn thành thi công màn hình LED P2.5 Indoor tại Trường Trung cấp Cảnh sát Nhân dân 6",
+   "dx": "Màn LED P2.5 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  },
+  "43": {
+   "hienCo": "cột bước điểm ảnh trống; hạng mục: Cung cấp và lắp đặt 2 màn hình LED indoor (P4 và P3)",
+   "cau": "Hạng mục: “Cung cấp và lắp đặt 2 màn hình LED indoor (P4 và P3)”; bài viết: “bộ đôi màn hình led P3 và P4 indoor”",
+   "dx": "2 màn LED P3 và P4 indoor",
+   "trangThai": "đề xuất từ bài viết — cần bạn duyệt"
+  }
+ },
+ "nam": {
+  "1": {
+   "dang": "2021-06-23",
+   "namDang": "2021",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "2": {
+   "dang": "2021-06-16",
+   "namDang": "2021",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "3": {
+   "dang": "2021-06-27",
+   "namDang": "2021",
+   "loai": "vuaqua",
+   "cau": "Mới đây, SKV Lighting đã tiếp tục đảm nhiệm dự án lắp đặt màn hình led P2.5 hội họp cao cấp tại tòa tháp ITC Hà Nội.",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "4": {
+   "dang": "2021-06-30",
+   "namDang": "2021",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "5": {
+   "dang": "2021-06-15",
+   "namDang": "2021",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "6": {
+   "dang": "2023-10-25",
+   "namDang": "2023",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "7": {
+   "dang": "2025-03-28",
+   "namDang": "2025",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "8": {
+   "dang": "2025-01-22",
+   "namDang": "2025",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "9": {
+   "dang": "2024-10-31",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "10": {
+   "dang": "2024-06-03",
+   "namDang": "2024",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã tiến hành cung cấp và lắp đặt hoàn thiện hệ thống màn hình LED P4 indoor cho nhà hàng Mỹ Hạnh Garden Restaurant, tọa lạc tại thị trấn Lương Sơn,",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "11": {
+   "dang": "2024-06-06",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "12": {
+   "dang": "2023-12-20",
+   "namDang": "2023",
+   "loai": "ngay",
+   "cau": "Ngày 16/12/2023 SKV đã bàn giao toàn bộ các hạng mục thi công",
+   "namBaiNeu": 2023,
+   "dangLai2021": false
+  },
+  "13": {
+   "dang": "2023-10-29",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Mới đây, 100m2 cabin led sự kiện dòng màn hình led lưới P3.91 outdoor nhà SKV chưa kịp nhập kho đã xuất ngay đến tay đối tác lớn SAIGONLED - Một trong những đơn",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "14": {
+   "dang": "2023-12-10",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Dưới đây là 1 số hình ảnh/video về quá trình lắp đặt và chạy thử nghiệm sản phẩm trực tiếp tại SKV vừa qua!",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "15": {
+   "dang": "2023-09-26",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, đội ngũ nhân viên nhà SKV đã trực tiếp lắp ráp 35m2 cabin led P3.91 outdoor dòng Eco Series cung cấp cho đối tác tại Nghệ An.",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "16": {
+   "dang": "2023-06-12",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Trong đó phải kể đến như dự án cung cấp, lắp đặt màn hình led và đèn sân khấu tại Trung tâm Văn hóa tỉnh Điện Biên mới đây.",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "17": {
+   "dang": "2021-06-15",
+   "namDang": "2021",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "18": {
+   "dang": "2023-08-08",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Mới đây, nhà trường đã lựa chọn SKV Lighting là nhà thầu uy tín, chất lượng để thực hiện dự án lắp đặt màn hình Led cao cấp tại sân trường, nhằm mang đến những ",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "19": {
+   "dang": "2024-04-04",
+   "namDang": "2024",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, đội ngũ kỹ thuật nhà SKV đã hoàn thành xong dự án cung cấp, lắp đặt hệ thống màn hình led P2 indoor cỡ lớn 100m2 tại trung tâm văn hóa tỉnh Ninh Bình -",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "20": {
+   "dang": "2023-11-10",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa mới đây, SKV đã hoàn thành xong công trình thi công hệ thống 2 màn hình led hội họp cho Học Viện Quốc Phòng - số 93 Hoàng Quốc Việt, Cầu Giấy, Hà Nội.",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "21": {
+   "dang": "2024-01-15",
+   "namDang": "2024",
+   "loai": "moc",
+   "cau": "Dự án đã dần hoàn thiện và đưa vào hoạt động … trong những tháng đầu năm 2024",
+   "namBaiNeu": 2024,
+   "dangLai2021": false
+  },
+  "22": {
+   "dang": "2023-09-26",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Mới đây, ban quản lý Bến Xe Giáp Bát đã tin tưởng lựa chọn SKV là đơn vị cung cấp màn hình led P4 indoor cho dự án lần này.",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "23": {
+   "dang": "2023-09-05",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV Lighting đã hoàn thành công trình lắp đặt Màn Hình Led P3.91 Outdoor tại dự án  Dự Án Rue De Charme số 214 Nguyễn Xiển - Tới đây sẽ trở thành tuyến",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "24": {
+   "dang": "2023-10-25",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã hoàn thành công trình cung cấp và lắp đặt hệ thống 3 màn hình led hội trường dòng P3 indoor tại UBND huyện Yên Phong, tỉnh Bắc Ninh .",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "25": {
+   "dang": "2023-08-28",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Thi Công Lắp Đặt Hệ Thống Màn Hình Led Tại Nhà Hàng Phương Đông, Vừa qua, SKV Lighting đã tiến hành thi công lắp đặt hệ thống màn hình LED cho đối tác Nhà Hàng ",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "26": {
+   "dang": "2024-01-23",
+   "namDang": "2024",
+   "loai": "ngay",
+   "cau": "kịp thời bàn giao … sự kiện … vừa được diễn ra vào sáng ngày 23/01/2024",
+   "namBaiNeu": 2024,
+   "dangLai2021": false
+  },
+  "27": {
+   "dang": "2023-11-26",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Mới đây, SKV đã tiến hành cung cấp và lắp đặt màn hình led GOB P1.86 cho đối tác Megasound tại s ố 7 Đào Duy Anh, Phương Liên, Đống Đa, Hà Nội.",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "28": {
+   "dang": "2023-10-29",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã được lựa chọn trở thành nhà cung cấp và lắp đặt hệ thống 2 màn hình led ngoài trời và màn hình led hội họp trong nhà , trong dự án cải tạo phòng",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "29": {
+   "dang": "2024-12-17",
+   "namDang": "2024",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, đội ngũ kỹ thuật viên chuyên nghiệp nhà SKV đã hoàn thành dự án lắp đặt màn hình led P4 indoor tại hội trường KCN Quang Minh trong thời gian ngắn, đảm ",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "30": {
+   "dang": "2023-11-16",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã tiến hành cung cấp và lắp đặt hoàn thiện 1 siêu phẩm màn hình led P1.538 indoor cho đối tác VIP tại Tràng Tiền Plaza, số 24 P.",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "31": {
+   "dang": "2023-10-25",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, đội ngũ thi công nhà SKV đã hoàn thành xong công trình lắp đặt Màn Hình LED hội trường dòng P2.5 indoor cao cấp cho Bộ Tư Lệnh Bộ Đội Biên Phòng, số 4 ",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "32": {
+   "dang": "2023-12-21",
+   "namDang": "2023",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV Lighting đã tiến hành thi công và lắp đặt hoàn thiện bộ 2 màn hình led P3.91 indoor tại nhà thi đấu huyện Thanh Trì trước thềm sự kiện giải bóng rổ",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "33": {
+   "dang": "2024-02-19",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "34": {
+   "dang": "2024-12-01",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "35": {
+   "dang": "2021-06-22",
+   "namDang": "2021",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": true
+  },
+  "36": {
+   "dang": "2025-01-16",
+   "namDang": "2025",
+   "loai": "moc",
+   "cau": "thi công, lắp đặt … mở đầu cho chuỗi các dự án màn hình led trong năm 2025",
+   "namBaiNeu": 2025,
+   "dangLai2021": false
+  },
+  "37": {
+   "dang": "2024-07-30",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "38": {
+   "dang": "2024-12-10",
+   "namDang": "2024",
+   "loai": "vuaqua",
+   "cau": "Ngân hàng BIDV chi nhánh Quang Minh, Mê Linh, Hà Nội vừa qua đã phối hợp cùng SKV triển khai lắp đặt màn hình LED phòng họp với các tiêu chuẩn kỹ thuật cao, đáp",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "39": {
+   "dang": "2024-12-19",
+   "namDang": "2024",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã hoàn thành thi công và lắp đặt màn hình LED P2.5 indoor tại Ecopark Hưng Yên – khu đô thị nổi tiếng với không gian sống xanh, trong lành và tiện",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "40": {
+   "dang": "2024-07-30",
+   "namDang": "2024",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã tiến hành thi công màn hình led P2.5 indoor, kích thước 2240x6080mm cho Học viện Đào tạo Quốc tế TAKI (TAKI Academy), tại tòa nhà thương mại MAC",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "41": {
+   "dang": "2024-01-23",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "42": {
+   "dang": "2025-03-17",
+   "namDang": "2025",
+   "loai": "vuaqua",
+   "cau": "Vừa qua, SKV đã tiếp tục khẳng định vị thế trong lĩnh vực màn hình LED chuyên nghiệp khi hoàn thành thi công màn hình LED P2.5 Indoor tại Trường Trung cấp Cảnh ",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  },
+  "43": {
+   "dang": "2024-11-24",
+   "namDang": "2024",
+   "loai": "khong",
+   "cau": "",
+   "namBaiNeu": null,
+   "dangLai2021": false
+  }
+ }
+}

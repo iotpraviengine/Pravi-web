@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { idCua, layPayload, PhanTrang } from "@/components/mau-trang/chung";
-import s from "@/components/mau-trang/mau-trang.module.css";
-import { anhBiaCongTrinh, dichCongTrinh, NHAN_KHONG_GIAN, nhanKhongGian, type AnhAlbumCt, type CongTrinhCongKhai } from "@/components/mau-trang/TrangCongTrinh";
+import { layPayload, PhanTrang } from "@/components/mau-trang/chung";
+import { BannerTrang } from "@/components/BannerTrang";
+import { kh, KhoiBanner, KhoiTran, KhungHub } from "@/components/khung-hub/KhungHub";
+import { baiSongCua, CHON_CT, TheCongTrinh, type CtThe } from "@/components/khung-hub/TheCongTrinh";
+import { GhiChuDauDuAn, lopThe } from "@/components/khung-hub/TheKhung";
+import { NHAN_KHONG_GIAN } from "@/components/mau-trang/TrangCongTrinh";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { docSoTrang, MOI_TRANG_CONG_TRINH, tongSoTrang } from "@/lib/phanTrang";
 import { siteUrl } from "@/lib/site";
-import { BannerTrang } from "@/components/BannerTrang";
 
 /**
  * /cong-trinh/ "Dự án và công trình" (T069; làm lại 01/12; tối ưu 02/12 theo yêu cầu của Mạnh):
@@ -42,16 +44,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export const instant = false;
 
-type Ct = CongTrinhCongKhai & { album?: AnhAlbumCt[] | null; vaiTro?: string | null; hangMuc?: string | null };
-
-/** Vai trò SKV theo hồ sơ (vaiTro + hạng mục biên tập từ bài gốc); không đủ căn cứ thì không ghi. */
-function vaiTroSkv(c: Ct): string | null {
-  if (c.vaiTro === "cung-cap") return "Cung cấp thiết bị";
-  if (c.vaiTro !== "thi-cong") return null;
-  const hm = (c.hangMuc ?? "").toLowerCase();
-  return /cung cấp/.test(hm) && /lắp|thi công/.test(hm) ? "Cung cấp và lắp đặt" : "Thi công lắp đặt";
-}
-
 export default async function CongTrinhPage({ searchParams }: Props) {
   const { trang, kg, kgLa } = await docLoc(searchParams);
   const payload = await layPayload();
@@ -72,27 +64,23 @@ export default async function CongTrinhPage({ searchParams }: Props) {
         sort: ["-ngay", "-id"],
         depth: 1,
         overrideAccess: false,
-        select: { ten: true, diaDiem: true, loaiKhongGian: true, buocDiemAnh: true, anh: true, anhDaiDien: true, album: true, vaiTro: true, hangMuc: true, slug: true, baiViet: true, xacMinh: true },
+        select: CHON_CT,
       });
   const soKq = r?.totalDocs ?? 0;
   const soTrang = tongSoTrang(soKq, MOI_TRANG_CONG_TRINH);
   // Proxy đã trả 404 cho ?trang vượt phạm vi (cùng quy tắc); đây là lớp phòng thêm.
   if (r && trang > soTrang && trang > 1) notFound();
   // Bước điểm ảnh: collection tự ẩn với khách khi chưa xác minh (beforeRead cần xacMinh trong select).
-  const ds = (r?.docs ?? []) as unknown as Ct[];
-  // Bài dự án gắn với công trình: chỉ trỏ tới khi bài đang xuất bản (đọc với quyền khách).
-  const idsBai = ds.map((c) => idCua(c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
-  const baiR = idsBai.length
-    ? await payload.find({ collection: "bai-viet", where: { id: { in: idsBai } }, limit: idsBai.length, depth: 0, overrideAccess: false, select: { slug: true } })
-    : null;
-  const baiSong = new Map(((baiR?.docs ?? []) as unknown as { id: number | string; slug: string }[]).map((b) => [String(b.id), b.slug]));
+  const ds = (r?.docs ?? []) as unknown as CtThe[];
+  const baiSong = await baiSongCua(ds);
   const goc = kg ? `/cong-trinh/?khong-gian=${kg}` : "/cong-trinh/";
   const nhanKg = kg ? NHAN_KHONG_GIAN[kg].toLowerCase() : "";
 
   return (
-    <>
-      <BannerTrang loai="du-an" soDuAn={tong} />
-      <main className="container">
+    <KhungHub>
+      <KhoiBanner>
+        <BannerTrang loai="du-an" soDuAn={tong} />
+      </KhoiBanner>
       <div className="sr-only">
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
@@ -103,37 +91,28 @@ export default async function CongTrinhPage({ searchParams }: Props) {
           </ol>
         </nav>
       </div>
-      {loc.length > 1 ? (
-        <nav className={s.locDuAn} aria-label="Lọc theo không gian" aria-describedby="goi-y-loc" data-loc-nav="" suppressHydrationWarning>
-          <p id="goi-y-loc" className={s.goiYLoc}>
-            Vuốt ngang để xem thêm nhóm
-          </p>
-          <ul data-loc-du-an="" suppressHydrationWarning>
-            <li>
-              <Link href="/cong-trinh/" prefetch={false} scroll={false} aria-current={kg || kgLa ? undefined : "page"}>
-                Tất cả <span>{dinhDangSo(tong)}</span>
-              </Link>
-            </li>
-            {loc.map((k) => (
-              <li key={k}>
-                <Link href={`/cong-trinh/?khong-gian=${k}`} prefetch={false} scroll={false} aria-current={kg === k ? "page" : undefined}>
-                  {NHAN_KHONG_GIAN[k]} <span>{dem.get(k)}</span>
+      {/* Một khối: hàng lọc + số kết quả + lưới + phân trang (như mẫu duyệt). */}
+      <KhoiTran id="ds-du-an" nhan="Danh sách dự án">
+        {loc.length > 1 ? (
+          <nav className={kh.dauKhoi} aria-label="Lọc theo không gian">
+            {/* Chọn nhóm dùng Link scroll={false}: trang không nhảy lên đầu; điện thoại hàng nút cuộn ngang, nhóm đang chọn được cuộn tới. */}
+            <ul className={kh.chon} data-chon="">
+              <li>
+                <Link href="/cong-trinh/" prefetch={false} scroll={false} aria-current={kg || kgLa ? undefined : "page"}>
+                  Tất cả <small>{dinhDangSo(tong)}</small>
                 </Link>
               </li>
-            ))}
-          </ul>
-          {/* Hàng lọc: đo tràn để hiện mép mờ / dòng gợi ý; nhóm đang chọn nằm ngoài vùng nhìn thì cuộn ngang tới (không cuộn cả
-              trang). Chọn nhóm dùng Link scroll={false}: trang không nhảy lên đầu, hàng lọc giữ nguyên vị trí cuộn ngang. */}
-          <script
-            dangerouslySetInnerHTML={{
-              __html:
-                '(function(){var n=document.querySelector("[data-loc-nav]"),u=n&&n.querySelector("ul");if(!u)return;function d(){var t=u.scrollWidth>u.clientWidth+1;n.toggleAttribute("data-tran",t);u.toggleAttribute("data-trai",t&&u.scrollLeft>2);u.toggleAttribute("data-phai",t&&u.scrollLeft+u.clientWidth<u.scrollWidth-2)}var a=u.querySelector("[aria-current=page]");if(a&&u.scrollWidth>u.clientWidth){var l=a.parentElement.offsetLeft;if(l+a.offsetWidth>u.clientWidth-40)u.scrollLeft=l-24}d();u.addEventListener("scroll",d,{passive:true});u.addEventListener("focusin",function(e){var x=e.target.closest("li");if(!x)return;var r=x.getBoundingClientRect(),q=u.getBoundingClientRect();if(r.right>q.right-8)u.scrollLeft+=r.right-q.right+24;else if(r.left<q.left+8)u.scrollLeft-=q.left-r.left+24});addEventListener("resize",d);new MutationObserver(d).observe(u,{subtree:true,attributes:true,attributeFilter:["aria-current"]})})()',
-            }}
-          />
-        </nav>
-      ) : null}
-      <section id="ds-du-an" className={s.khoiDuAn} aria-labelledby="ket-qua-du-an">
-        <p id="ket-qua-du-an" className={s.ketQuaDuAn} aria-live="polite">
+              {loc.map((k) => (
+                <li key={k}>
+                  <Link href={`/cong-trinh/?khong-gian=${k}`} prefetch={false} scroll={false} aria-current={kg === k ? "page" : undefined}>
+                    {NHAN_KHONG_GIAN[k]} <small>{dem.get(k)}</small>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+        <p id="ket-qua-du-an" className={kh.dem} aria-live="polite" style={{ marginBottom: 16 }}>
           {kgLa ? (
             <>Không có nhóm không gian này.</>
           ) : kg ? (
@@ -141,70 +120,47 @@ export default async function CongTrinhPage({ searchParams }: Props) {
               <b>
                 {dinhDangSo(soKq)} công trình {nhanKg}
               </b>
-              <span>
-                {" "}
-                · trong tổng {dinhDangSo(tong)} dự án{soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""} ·{" "}
-                <Link href="/cong-trinh/" prefetch={false} scroll={false}>
-                  Xóa lọc
-                </Link>
-              </span>
+              {" "}· trong tổng {dinhDangSo(tong)} dự án{soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""} ·{" "}
+              <Link href="/cong-trinh/" prefetch={false} scroll={false}>
+                Xóa lọc
+              </Link>
             </>
           ) : (
             <>
               <b>{dinhDangSo(tong)} dự án và công trình</b>
-              {soTrang > 1 ? <span> · trang {trang}/{soTrang}</span> : null}
+              {soTrang > 1 ? <> · trang {trang}/{soTrang}</> : null}
             </>
           )}
         </p>
+        <GhiChuDauDuAn />
         {!ds.length ? (
-          <div className={s.trongDuAn}>
-            {kgLa ? null : <p>Chưa có công trình trong nhóm này.</p>}
+          <p className={kh.rong}>
+            {kgLa ? null : <>Chưa có công trình trong nhóm này. </>}
             <Link href="/cong-trinh/" prefetch={false}>
               Xem tất cả {dinhDangSo(tong)} dự án
             </Link>
-          </div>
+          </p>
         ) : null}
-        <div className={s.luoiDuAn}>
-          {ds.map((ct, i) => {
-            const dich = dichCongTrinh(ct, baiSong);
-            // Ảnh đại diện: ảnh hoàn thiện đã chọn trong album (01/12), không có thì ảnh đầu.
-            const anh = anhBiaCongTrinh(ct);
-            const nho = [kg ? null : nhanKhongGian(ct.loaiKhongGian), vaiTroSkv(ct), ct.buocDiemAnh].filter(Boolean).join(" · ");
-            const than = (
-              <>
-                <span className={s.anhDuAn}>
-                  {anh ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- ảnh công trình (thư viện hoặc ảnh bài cũ)
-                    <img src={anh.url} alt="" width={600} height={400} loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" />
-                  ) : null}
-                </span>
-                <h2>{ct.ten}</h2>
-                {ct.diaDiem ? <p className={s.theHang}>{ct.diaDiem}</p> : null}
-                {nho ? <p className={s.theNhoDuAn}>{nho}</p> : null}
-              </>
-            );
-            return dich ? (
-              <a key={ct.id} className={s.theDuAn} href={dich}>
-                {than}
-              </a>
-            ) : (
-              <div key={ct.id} className={s.theDuAn}>
-                {than}
-              </div>
-            );
-          })}
+        {ds.length ? (
+          <ul className={`${kh.luoi} ${lopThe.luoiDuAn}`}>
+            {ds.map((ct, i) => (
+              <li key={ct.id}>
+                <TheCongTrinh ct={ct} baiSong={baiSong} i={i} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <div className={kh.phanTrang}>
+          <PhanTrang goc={goc} trang={trang} soTrang={soTrang} neo="ds-du-an" />
         </div>
-        <PhanTrang goc={goc} trang={trang} soTrang={soTrang} neo="ds-du-an" />
-      </section>
-      {/* Mở chi tiết rồi bấm Back: về đúng bộ lọc, trang (nằm trong URL) và vị trí cuộn đã xem — lưu khi rời trang, khôi phục khi
-          quay lại bằng Back/Forward (lưới ảnh giữ chỗ bằng aspect-ratio nên chiều cao trang đã ổn định ở thời điểm này). */}
+      </KhoiTran>
+      {/* Mở chi tiết rồi bấm Back: về đúng bộ lọc, trang (nằm trong URL) và vị trí cuộn đã xem. */}
       <script
         dangerouslySetInnerHTML={{
           __html:
             '(function(){var k="skv-cuon:"+location.pathname+location.search;try{var n=performance.getEntriesByType("navigation")[0];var y=sessionStorage.getItem(k);if(y!==null&&n&&n.type==="back_forward"){history.scrollRestoration="manual";scrollTo(0,+y)}}catch(e){}addEventListener("pagehide",function(){try{sessionStorage.setItem(k,String(scrollY))}catch(e){}})})()',
         }}
       />
-    </main>
-      </>
+    </KhungHub>
   );
 }

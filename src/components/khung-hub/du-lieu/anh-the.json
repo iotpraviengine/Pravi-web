@@ -1,0 +1,7202 @@
+{
+ "_ghi": "Dấu nước theo từng ảnh thẻ (xem bằng mắt, không đoán từ tên tệp). Khóa = đường dẫn ẢNH GỐC đã chuẩn hóa (bỏ đuôi .webp sinh thêm, bỏ hậu tố cỡ -600 / -800x450) — một ảnh dùng nhiều nơi tra cùng một khóa. dau: sle = có dấu \"SKV Lighting & Effect\" → ẩn logo gắn thêm; skv = chỉ có chữ/logo SKV → giữ logo, chờ Mạnh quyết; khong = không thấy dấu → logo trần; chua = chưa xác minh → giữ logo, chờ duyệt. nhom (lượt 1): 169 dùng được, lech = cần bản 16:9, doc = ảnh dọc. Ảnh không có trong danh sách: coi như chưa rà, giữ logo.",
+ "dem": {
+  "skv": 505,
+  "khong": 189,
+  "sle": 202
+ },
+ "anh": {
+  "/images/projects/man-hinh-led-hoi-truong-p3-indoor-tai-bac-ninh/0.webp": {
+   "ma": "CT7",
+   "dau": "skv",
+   "ghi": "chữ chèn \"SKV Thi Công…\" trên ảnh",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2025/03/Man-Hinh-LED-Tai-Truong-Trung-Cap-Canh-Sat-Nhan-Dan-6-2.jpg": {
+   "ma": "CT42",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2025/01/Man-Hinh-Led-P2.5-Indoor-Tai-Viet-Yen-3.jpg": {
+   "ma": "CT8",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2025/01/Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-11.jpg": {
+   "ma": "CT36",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/12/Thi-Cong-Man-Hinh-Led-P2.5-Indoor-Ecopark-1.jpg": {
+   "ma": "CT39",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/12/Man-Hinh-LED-Hoi-Truong-Tai-KCN-Quang-Minh.jpg": {
+   "ma": "CT29",
+   "dau": "khong",
+   "ghi": "Toàn ảnh 2560x1920 và 4 góc phóng to: không có dấu nước nào. Chỉ có cảnh thi công màn LED.",
+   "tiLe": "1.334",
+   "nhom": "lech",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)"
+  },
+  "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-bidv-quang-minh/2.webp": {
+   "ma": "CT38",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-man-hinh-led-tai-viet-yen-bac-giang/1.webp": {
+   "ma": "CT34",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/11/Man-Hinh-Led-Tai-Vien-Thiet-Ke3.jpg": {
+   "ma": "CT43",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/man-hinh-led-p2-indoor-tai-phong-hop-ben-xe-giap-bat/4.webp": {
+   "ma": "CT9",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/thi-cong-man-hinh-led-p2-5-indoor-tai-taki-academy-ha-noi/5.webp": {
+   "ma": "CT40",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-7.jpg": {
+   "ma": "CT37",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam-1.jpg": {
+   "ma": "CT11",
+   "dau": "skv",
+   "tiLe": "1.774",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh-5.jpg": {
+   "ma": "CT10",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh-2.jpg": {
+   "ma": "CT19",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-man-hinh-led-p5-outdoor-tai-truong-thcs-phuong-cach-quoc-oai/4.webp": {
+   "ma": "CT33",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi-10.jpg": {
+   "ma": "CT41",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-man-hinh-led-co-lon-p2-5-indoor-tai-hoc-vien-chinh-sach/4.webp": {
+   "ma": "CT26",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/01/7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long-1.jpg": {
+   "ma": "CT21",
+   "dau": "skv",
+   "tiLe": "1.336",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-man-hinh-led-p3-91-indoor-tai-nha-thi-dau-huyen-thanh-tri/4.webp": {
+   "ma": "CT32",
+   "dau": "khong",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-ban-giao-du-an-lap-dat-man-hinh-led-tivi-ghe-cho-tai-ben-xe-my-dinh/1.webp": {
+   "ma": "CT12",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/12/SKV-Cung-Cap-40m2-Cabin-Led-GOB-P3.076-Cho-Doi-Tac-SaiGonLED-2.jpg": {
+   "ma": "CT14",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-man-hinh-led-gob-p1-86-cho-doi-tac-megasound-ha-noi/0.webp": {
+   "ma": "CT27",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/11/Thi-cong-lap-dat-man-hinh-led-P1.538-tai-trang-tien-Plaza-9.jpg": {
+   "ma": "CT30",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-he-thong-2-man-hinh-led-tai-hoc-vien-quoc-phong-ha-noi/0.webp": {
+   "ma": "CT20",
+   "dau": "khong",
+   "ghi": "logo SKV nằm trong nội dung màn LED",
+   "tiLe": "1.772",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/10/lap-dat-man-hinh-led-P2-indoor-o-50-hang-bun-10.jpg": {
+   "ma": "CT28",
+   "dau": "skv",
+   "tiLe": "1.329",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-cung-cap-100m2-man-hinh-led-luoi-p3-91-outdoor-cho-saigonled/0.webp": {
+   "ma": "CT13",
+   "dau": "skv",
+   "ghi": "ảnh sản phẩm nền trắng, logo SKV lớn",
+   "tiLe": "1.459",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-man-hinh-led-p2-5-tai-bo-tu-lenh-bo-doi-bien-phong-ha-noi/0.webp": {
+   "ma": "CT31",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/10/SKV-thi-cong-lap-dat-man-hinh-Led-P3-tai-UBND-huyen-Yen-Phong-Bac-Ninh-5.jpg": {
+   "ma": "CT24",
+   "dau": "skv",
+   "tiLe": "1.336",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/10/Cabinh-led-P4-outdoor-2-cua.jpg": {
+   "ma": "CT6",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-thi-cong-he-thong-man-hinh-led-tai-ben-xe-giap-bat-ha-noi/0.webp": {
+   "ma": "CT22",
+   "dau": "skv",
+   "tiLe": "1.334",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor-5.jpg": {
+   "ma": "CT15",
+   "dau": "skv",
+   "tiLe": "1.770",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/09/SKV-thi-cong-man-hinh-led-tai-du-an-Rue-De-Charme-8.jpg": {
+   "ma": "CT23",
+   "dau": "skv",
+   "ghi": "logo SKV có nền trắng",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-11.jpg": {
+   "ma": "CT25",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-15.jpg": {
+   "ma": "CT18",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/skv-lighting-cung-cap-lap-dat-man-hinh-led-va-den-san-khau-tai-trung-tam-van-hoa-tinh-dien-bien/0.webp": {
+   "ma": "GP4",
+   "dau": "khong",
+   "tiLe": "1.775",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/lap-dat-man-hinh-led-su-kien-tai-trung-tam-tcsk-tp-vinh/0.webp": {
+   "ma": "CT4",
+   "dau": "khong",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p2.5-hoi-hop-tai-toa-thap-itc-ha-noi.png": {
+   "ma": "CT3",
+   "dau": "khong",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi-3.png": {
+   "ma": "CT1",
+   "dau": "khong",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/thi-cong-lap-dat-man-hinh-led-tai-cong-trinh-monaza-tran-duy-hung/0.webp": {
+   "ma": "CT35",
+   "dau": "skv",
+   "ghi": "chữ chèn \"MODULE SKV P5…\" trên ảnh",
+   "tiLe": "1.346",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/lap-dat-man-hinh-led-hoi-truong-leyard-gxy2-5-tai-dien-bien/0.webp": {
+   "ma": "CT2",
+   "dau": "khong",
+   "ghi": "logo SKV nằm trong nội dung màn LED",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/06/skv-lighting-thiet-ke-va-cung-cap-den-chieu-logo-cho-khach-hang-2.jpg": {
+   "ma": "CT17",
+   "dau": "khong",
+   "tiLe": "0.750",
+   "nhom": "doc",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/projects/lap-dat-man-hinh-led-va-den-san-khau-tai-truong-quay-binh-minh/0.webp": {
+   "ma": "CT5",
+   "dau": "khong",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/hoi-truong.webp": {
+   "ma": "GP1",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/phong-hop.webp": {
+   "ma": "GP2",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/truong-hoc-co-quan.webp": {
+   "ma": "GP3",
+   "dau": "skv",
+   "tiLe": "1.775",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/san-khau-su-kien.webp": {
+   "ma": "GP5",
+   "dau": "sle",
+   "tiLe": "1.500",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/quang-cao-ngoai-troi-3.webp": {
+   "ma": "GP6",
+   "dau": "khong",
+   "tiLe": "1.327",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/the-thao-cong-cong.webp": {
+   "ma": "GP7",
+   "dau": "skv",
+   "ghi": "Góc trên phải có logo SKV mờ màu cam (chỉ chữ SKV, không có dòng \"Lighting & Effect\"). Băng rôn \"NHANH HƠN\" là vật trong cảnh.",
+   "tiLe": "1.775",
+   "nhom": "169",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)"
+  },
+  "/images/solutions/tiec-cuoi-nha-hang-4.webp": {
+   "ma": "GP8",
+   "dau": "khong",
+   "tiLe": "0.800",
+   "nhom": "doc",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/bar-karaoke-3.webp": {
+   "ma": "GP9",
+   "dau": "khong",
+   "tiLe": "1.501",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/images/solutions/bar-karaoke.webp": {
+   "ma": "GP10",
+   "dau": "sle",
+   "tiLe": "0.750",
+   "nhom": "doc",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/Den-Chieu-Gobo-Chi-Dan-Nha-Xuong.jpg": {
+   "ma": "TIN47",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2025/09/Giai-phap-man-hinh-led-hoi-truong-SKV-lighting.jpg": {
+   "ma": "TV2",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/11/Giai-phap-man-hinh-led-hop-truc-tuyen.jpg": {
+   "ma": "TV3",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/11/Giai-phap-man-hinh-LED-toa-nha-Cao-oc.jpg": {
+   "ma": "TV4",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/07/man-hinh-led-dam-cuoi.jpg": {
+   "ma": "TV5",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/10/Giai-phap-man-hinh-LED-benh-vien.jpg": {
+   "ma": "TV6",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/07/man-hinh-led-quan-cafe-bong-da-quan-nhau.jpg": {
+   "ma": "TV7",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/10/Giai-phap-man-hinh-LED-san-van-dong-Nha-thi-dau.jpg": {
+   "ma": "TV8",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/06/Giai-phap-man-hinh-LED-trung-tam-thuong-mai-1.jpg": {
+   "ma": "TV9",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2024/06/Giai-phap-man-hinh-led-truong-hoc-1.webp": {
+   "ma": "TV10",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2023/08/man-hinh-led-tai-san-bay-5.jpg": {
+   "ma": "TV11",
+   "dau": "skv",
+   "tiLe": "1.333",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/10/top-man-hinh-led-lon-nhat-the-gioi-hatuba-7.jpg": {
+   "ma": "TV12",
+   "dau": "khong",
+   "tiLe": "1.520",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/10/dsc00382-1577244241-width1200height800-1.jpg": {
+   "ma": "TV13",
+   "dau": "khong",
+   "tiLe": "1.502",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/08/nen-dung-man-hinh-led-quang-cao-hay-billboard-truyen-thong-skv.jpg": {
+   "ma": "TV14",
+   "dau": "khong",
+   "tiLe": "1.742",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2021/10/man-hinh-ghep-cho-phong-hop-truc-tuyen-3-min-1.jpg": {
+   "ma": "TV15",
+   "dau": "khong",
+   "tiLe": "1.500",
+   "nhom": "lech",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/11/Nhieu-nguon-hinh-chuyen-canh-man-hinh-LED-sao-cho-muot.jpg": {
+   "ma": "TIN1",
+   "dau": "khong",
+   "tiLe": "1.781",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/11/Review-PIXELHUE-Q8-–-Bo-Xu-Ly-Hinh-Anh-LED-Chuyen-Nghiep.jpg": {
+   "ma": "TIN2",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/11/Review-May-Khoi-DJPOWER-DSK-2000.jpg": {
+   "ma": "TIN3",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/PIXELHUE-P10-P20-va-P80-Ba-lua-chon-dang-chu-y-cho-he-thong-xu-ly-hinh-anh-LED.jpg": {
+   "ma": "TIN4",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Review-PIXELHUE-U5-Mini.jpg": {
+   "ma": "TIN5",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/skv-review-may-phun-khoi-haze-djpower-dfz800.jpg": {
+   "ma": "TIN6",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/skv-review-pixelhue-go-4k-danh-gia-tu-goc-nhin-thuc-te.jpg": {
+   "ma": "TIN7",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Cach-Chon-den-BEAM-SPOT-WASH-Cho-San-Khau.jpg": {
+   "ma": "TIN8",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Man-LED-cang-sang-hinh-anh-cang-dep.jpg": {
+   "ma": "TIN9",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Man-LED-Rental-va-Installation-khac-nhau-o-dau.jpg": {
+   "ma": "TIN10",
+   "dau": "skv",
+   "ghi": "chữ SKV LIGHTING trong thiết kế ảnh",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Dung-dich-tao-khoi-goc-nuoc-va-goc-dau-Khac-nhau-nhu-the-nao.jpg": {
+   "ma": "TIN11",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Talkshow-Tro-Chuyen-Cung-Chuyen-Gia-Hang-PIXELHUE-NovaStar.jpg": {
+   "ma": "TIN12",
+   "dau": "skv",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/skv-ngay-20-10.jpg": {
+   "ma": "TIN13",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/skv-lighting-tong-ket-plase-show-ha-noi-2026.jpg": {
+   "ma": "TIN14",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Ngay-3-PLASE-SHOW-HA-NOI-2026.jpg": {
+   "ma": "TIN15",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/ngay-2-plase-show-ha-noi-2026.jpg": {
+   "ma": "TIN16",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Kham-pha-gian-hang-SKV-Lighting-tai-PLASE-Show-Ha-Noi-2026.jpg": {
+   "ma": "TIN17",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/plase-show-ha-noi-2026-dau-an-ngay-khai-mac.jpg": {
+   "ma": "TIN18",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/chao-mung-quy-khach-hang-va-doi-tac-den-voi-gian-hang-skv-lighting-tai-plase-show-ha-noi-2026.jpg": {
+   "ma": "TIN19",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/dang-ky-tham-quan-gian-hang-skv-tai-plase-show-2026.jpg": {
+   "ma": "TIN20",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/thu-moi-skv-lighting-tham-du-plase-show-ha-noi-2026-2.jpg": {
+   "ma": "TIN21",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/CAP-NHAT-TIEN-DO-THI-CONG-GIAN-HANG-SKV-LIGHTING-TAI-PLASE-SHOW-HA-NOI-2026.jpg": {
+   "ma": "TIN22",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/SKV-Lighting-tham-du-PLASE-Show-Ha-Noi-2026-Mang-den-nhung-thiet-bi-nao.jpg": {
+   "ma": "TIN23",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Phan-biet-Fog-Haze-va-Spark-trong-hieu-ung-san-khau.jpg": {
+   "ma": "TIN24",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/TOP-4-dung-dich-tao-tuyet-DJPOWER-cho-may-phun-tuyet-san-khau.jpg": {
+   "ma": "TIN25",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/10/Co-nen-su-dung-dung-dich-tao-khoi-gia-re.jpg": {
+   "ma": "TIN26",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/May-tao-khoi-Moving-Head.jpg": {
+   "ma": "TIN27",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/May-tao-khoi-bong-bong.jpg": {
+   "ma": "TIN28",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/5-ly-do-nen-su-dung-may-phun-khoi-cho-su-kien-lon.jpg": {
+   "ma": "TIN29",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/SKV-ve-hang-dung-dich-may-khoi-va-hieu-ung-san-khau-DJPOWER.jpg": {
+   "ma": "TIN30",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/Ba-ky-su-SKVLIGHTING-dat-chung-nhan-PixelHue-2026.jpg": {
+   "ma": "TIN31",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/NovaStar-ngung-san-xuat-VC6-VC10-VC16-VC24.jpg": {
+   "ma": "TIN32",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/09/huong-dan-su-dung-may-phun-lua-DMX.jpg": {
+   "ma": "TIN33",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/08/May-phun-phao-dien-hay-phao-hoa-Nen-chon-loai-nao.jpg": {
+   "ma": "TIN34",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/08/May-phun-khoi-nuoc-la-gi.jpg": {
+   "ma": "TIN35",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/Cung-SKV-Tham-quan-cac-gian-hang-tai-InfoComm-Asia-2026.jpg": {
+   "ma": "TIN36",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/Cung-SKV-Lighting-kham-pha-gian-hang-BOE-tai-InfoComm-Asia-2026.jpg": {
+   "ma": "TIN37",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/SKV-Lighting-tham-du-InfoComm-Asia-2026-cung-BOE.jpg": {
+   "ma": "TIN38",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/SKV-Lighting-khep-lai-hanh-trinh-thanh-cong-tai-Trien-lam-NPSE-Show-2026.jpg": {
+   "ma": "TIN39",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/SKV-mang-den-trien-lam-NPSE-Show-2026-Nhung-thiet-bi-nao.jpg": {
+   "ma": "TIN40",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/SKV-Lighting-ghi-dau-an-tai-Trien-lam-NPSE-Show-2026-Thiet-bi-San-khau-Chuyen-nghiep-Mien-Bac.jpg": {
+   "ma": "TIN41",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/07/Den-chieu-Logo-SKV.jpg": {
+   "ma": "TIN42",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/So-sanh-Pixelhue-U5-va-U5-MINI.jpg": {
+   "ma": "TIN43",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/Ly-do-mua-May-Phun-Khoi-Moving-Head-LED-DJPOWER-H-1-PLUS-Cho-San-Khau-Chuyen-Nghiep.jpg": {
+   "ma": "TIN44",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/Tai-Sao-Nen-Chon-SUNG-PHUN-KHOI-DJPOWER-TOPCAT-THANOS-A-1-A-1S-Thay-Cho-Sung-CO2-San-Khau.jpg": {
+   "ma": "TIN45",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/Cong-Nghe-Immediate-Stop-Tren-May-Tao-Khoi-La-Gi.jpg": {
+   "ma": "TIN46",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/Den-Chieu-Gobo-Chi-Dan-Nha-Xe-2.jpg": {
+   "ma": "TIN48",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/Den-Chieu-Gobo-Chi-Dan-Benh-Vien.jpg": {
+   "ma": "TIN49",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/06/So-sanh-NovaStar-MRV412-N-va-MRV416-N-chi-tiet.jpg": {
+   "ma": "TIN50",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/so-sanh-novastar-VC24-pro-va-novastar-VC24.jpg": {
+   "ma": "TIN51",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/So-Sanh-May-Tao-Khoi-Dung-DJPOWER-H-20V-Va-DJPOWER-H-IP20V.jpg": {
+   "ma": "TIN52",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/TOP-May-Phun-Khoi-Dung-DJPOWER-X-FORCE-Chinh-Hang-Tai-SKV.jpg": {
+   "ma": "TIN53",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/TOP-May-Phun-Khoi-DJPOWER-TOPCAT-Chinh-Hang-Duoc-SKV-Lighting-Phan-Phoi-Tai-Viet-Nam.jpg": {
+   "ma": "TIN54",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/SKV-Lighting-Chinh-Thuc-Tro-Thanh-Nha-Phan-Phoi-NovaStar-Chinh-Hang-Tai-Viet-Nam.jpg": {
+   "ma": "TIN55",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/SKV-Chinh-Thuc-Tro-Thanh-Nha-Phan-Phoi-Doc-Quyen-BOE-Tai-Viet-Nam.jpg": {
+   "ma": "TIN56",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/Cong-nghe-Super-Jet-cua-DJPOWER.jpg": {
+   "ma": "TIN57",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/05/So-sanh-Novastar-NV7516-va-DH7516-S.jpg": {
+   "ma": "TIN58",
+   "dau": "sle",
+   "tiLe": "1.778",
+   "nhom": "169",
+   "rà": "11/12 lượt 1"
+  },
+  "/wp-content/uploads/2026/11/6-buoc-lap-dat-man-hinh-led.png": {
+   "ma": "W001",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/"
+   ]
+  },
+  "/wp-content/uploads/2026/11/Dung-Haze-the-nao-de-noi-Beam-ma-khong-lam-mo-san-khau.jpg": {
+   "ma": "W002",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/",
+    "/man-hinh-led-san-khau/"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Tu-van-mua-den-san-khau-hoi-truong-phu-hop-nhat.jpg": {
+   "ma": "W003",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-hoi-truong/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cach-bo-tri-man-hinh-led-hoi-truong-toi-uu-nhat.jpg": {
+   "ma": "W004",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-hoi-truong/",
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cach-lua-chon-den-san-khau-cho-hoi-truong.jpg": {
+   "ma": "W005",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-hoi-truong/",
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Kich-thuoc-man-hinh-led-hoi-truong-1.jpg": {
+   "ma": "W006",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-hoi-truong/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-hoi-truong-skv-7.jpg": {
+   "ma": "W007",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-hoi-truong/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2025/09/Hoi-Nghi-Doi-Tac-MLED-BOE-2025.jpg": {
+   "ma": "W008",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-phong-hop/",
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2024/01/man-hinh-led-pixel-nho-la-lua-chon-tot-nhat-cho-phong-hop-hoi-nghi-1.jpg": {
+   "ma": "W009",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-phong-hop/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2021/10/20190325-tlq1.jpg": {
+   "ma": "W010",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-phong-hop/",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/BIDVtraotangquaTetchothuongbenhbinhvadongbaongheocactinhmiennuiphiaBacthongquacaccoquanbaochi.jpg": {
+   "ma": "W011",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-phong-hop/",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/06/goi-y-phuong-an-dung-man-hinh-led-cho-phong-hop-toi-uu-nhat-1.jpg": {
+   "ma": "W012",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-phong-hop/",
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2025/12/TOP-10-man-hinh-led-trong-nha-duoc-lua-chon-nhieu-nhat-hien-nay.jpg": {
+   "ma": "W013",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-phong-hop/",
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Man-hinh-led-giang-duong-truong-hoc.jpg": {
+   "ma": "W014",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-truong-hoc/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Tu-van-mua-den-vu-truong-quan-bar-phu-hop-nhat.jpg": {
+   "ma": "W015",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-karaoke-bar/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Quan-Bar-Karaoke-Vu-Truong-5.jpg": {
+   "ma": "W016",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-karaoke-bar/",
+    "/den-karaoke-ktv/"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Top-6-den-mini-cho-quan-Karaoke-KTV-dang-mua-hien-nay.jpg": {
+   "ma": "W017",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-karaoke-bar/",
+    "/den-karaoke-ktv/"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Kinh-nghiem-lua-chon-den-Karaoke-–-KTV-gia-dinh-chat-luong-gia-tot.jpg": {
+   "ma": "W018",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-karaoke-bar/",
+    "/den-karaoke-ktv/"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Den-san-khau-quan-bar-karaoke-1.jpg": {
+   "ma": "W019",
+   "dau": "skv",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/man-hinh-led-karaoke-bar/",
+    "/tin-tuc/?trang=10"
+   ],
+   "ghi": "Góc trên trái có logo SKV màu cam (chỉ SKV, không có \"Lighting & Effect\")."
+  },
+  "/wp-content/uploads/2023/08/bong-bong-tren-san-khau-do-may-thoi-tao-ra.jpg": {
+   "ma": "W020",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-karaoke-bar/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2024/04/3-Yeu-Cau-Ky-Thuat-Doi-Voi-Man-Hinh-Led-Chu-Vi-San-Van-Dong-Ngoai-Troi.jpg": {
+   "ma": "W021",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-the-thao-cong-cong/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Man-Hinh-Led-San-Van-Dong.jpg": {
+   "ma": "W022",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-the-thao-cong-cong/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2023/12/ben-xe-my-dinh-1.jpg": {
+   "ma": "W023",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-the-thao-cong-cong/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/10/may-phun-tuyet-cho-nha-hang-quan-cafe-co-an-toan.jpg": {
+   "ma": "W024",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-nha-hang-tiec-cuoi/",
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/03/SKV-Thi-Cong-Man-Hinh-Led-P3.91-Indoor-Tai-Nha-Hang-Tiec-Cuoi-Trung-Son-Da-Nang.jpg": {
+   "ma": "W025",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-nha-hang-tiec-cuoi/",
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Co-Nen-Mua-Den-ARC-LED-Moving-Beam-YR-B1005QA-Cho-Dam-Cuoi.jpg": {
+   "ma": "W026",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-nha-hang-tiec-cuoi/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2021/07/4-8.jpg": {
+   "ma": "W027",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-nha-hang-tiec-cuoi/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-dam-cuoi-4.jpg": {
+   "ma": "W028",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/man-hinh-led-nha-hang-tiec-cuoi/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2021/09/den-san-khau-karaoke.jpg": {
+   "ma": "W029",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/den-karaoke-ktv/",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Boc-Tach-Tinh-Nang-Va-Hieu-Ung-Tu-Den-Moving-Sport-12-Mat-Led-Laser.jpg": {
+   "ma": "W030",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/den-karaoke-ktv/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2026/05/So-sanh-Novastar-NV7512-va-DH7512-S.jpg": {
+   "ma": "W031",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/Man-Hinh-LED-SMD-la-gi.jpg": {
+   "ma": "W032",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/Cong-Nghe-Flip-Chip-LED-La-Gi.jpg": {
+   "ma": "W033",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2023/06/den-par-led.jpg": {
+   "ma": "W034",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/Cac-Cong-Nghe-Man-Hinh-LED-Hien-Nay.jpg": {
+   "ma": "W035",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/Man-hinh-led-IMD-la-gi.jpg": {
+   "ma": "W036",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/Su-khac-biet-giua-man-hinh-LED-COB-COG-GOB-IMD-SMD.jpg": {
+   "ma": "W037",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/man-hinh-led-MIP-la-gi.jpg": {
+   "ma": "W038",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/04/So-sanh-man-hinh-LED-va-QLED.jpg": {
+   "ma": "W039",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/Man-Hinh-LED-3D-Lon-Nhat-Viet-Nam-O-Dau.jpg": {
+   "ma": "W040",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/Cach-ve-lien-ket-man-hinh-LED-bang-bo-xu-ly-NovaStar.jpg": {
+   "ma": "W041",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/Man-Hinh-LED-3D-Ngoai-Troi.jpg": {
+   "ma": "W042",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/Kham-Pha-Quy-Trinh-Kiem-Tra-Man-Hinh-LED-GLOSHINE.jpg": {
+   "ma": "W043",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/ISLE-2026-20-Nam-Ruc-Ro-Gloshine-Show-Cong-Nghe-Trai-Nghiem-2.000㎡.jpg": {
+   "ma": "W044",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/So-sanh-PIXELHUE-P10-vs-PIXELHUE-P20.jpg": {
+   "ma": "W045",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/Ve-cau-hinh-sieu-toc-bang-cach-chup-anh-de-thiet-lap-man-hinh-led.jpg": {
+   "ma": "W046",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/03/Phan-Biet-Cabin-LED-Lien-Ket-Mem-Va-Cabin-LED-Lien-Ket-Cung.jpg": {
+   "ma": "W047",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/Hefei-Intime-in77-Ket-Hop-Cung-BOE-MLED.jpg": {
+   "ma": "W048",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/BOE-Ky-Ket-Hop-Tac-Chien-Luoc-Voi-Tonghua-Technology.jpg": {
+   "ma": "W049",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/BOE-MLED-Toa-Sang-Tai-ISLE-2025.jpg": {
+   "ma": "W050",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/BOE-Crystal-Core-Technology-Vinh-Du-Nhan-Giai-Thuong-Hua-Xian-Award-ICDA.jpg": {
+   "ma": "W051",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/lich-nghi-tet.jpg": {
+   "ma": "W052",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2",
+    "/hoat-dong-doanh-nghiep/"
+   ]
+  },
+  "/wp-content/uploads/2026/02/Danh-gia-Man-hinh-LED-MUXWAVE-S-Series-1.jpg": {
+   "ma": "W053",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/MUXWAVE-gianh-giai-Top-10-thuong-hieu-man-hinh-LED-deo-va-trong-suot.jpg": {
+   "ma": "W054",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/02/danh-gia-man-hinh-led-trong-suot-Muxwave-F-series-1.jpg": {
+   "ma": "W055",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/01/Danh-Gia-Chi-Tiet-Man-Hinh-LED-Trong-Suot-Tang-Hinh.jpg": {
+   "ma": "W056",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/01/Danh-gia-Chi-Tiet-Man-Hinh-LED-Trong-Suot-MUXWAVE-A-Series-1.jpg": {
+   "ma": "W057",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/01/Danh-Gia-Chi-Tiet-Man-Hinh-LED-Trong-Suot-Tang-Hinh-MUXWAVE-P-Series-LED-Poster.jpg": {
+   "ma": "W058",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/01/So-sanh-Chip-man-hinh-LED-Holographic-MUXWAVE-va-man-hinh-LED-trong-suot-thong-thuong.jpg": {
+   "ma": "W059",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Deo-La-Gi.jpg": {
+   "ma": "W060",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2026/01/BOE-MLED-Kien-Tao-AI-Factory-Tuong-Lai-Tai-Trung-Tam-Tinh-Toan-Kinh-Te-So-Bac-Kinh-2025.jpg": {
+   "ma": "W061",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/BOE-MLED-BYB-Series-Doat-Giai-San-Pham-Hien-Thi-Xuat-Sac-Nhat-2025-Tai-SID-Trung-Quoc.jpg": {
+   "ma": "W062",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/Danh-gia-Card-Thu-Tin-Hieu-Man-Led-Novastar-NV7508.jpg": {
+   "ma": "W063",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/trang-tri-may-phun-tuyet-quan-cafe.jpg": {
+   "ma": "W064",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/BOE-MLED-BYH-V1-Series-Dinh-Nghia-Lai-Tieu-Chuan-Man-Hinh-LED-Thuong-Mai-2025.jpg": {
+   "ma": "W065",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/Trien-Lam-BOE-IPC-2025-Bac-Kinh-Cong-Nghe-MLED-MicroLED-Dinh-Hinh-Tuong-Lai-Nganh-Hien-Thi.jpg": {
+   "ma": "W066",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/BOE-MLED-Xuat-Sac-Gianh-Giai-Thuong-Cao-Nhat-Tai-Trien-Lam-Nghe-Nhin-Quoc-Te-2025.jpg": {
+   "ma": "W067",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/​BOE-MLED-Chien-Thang-Giai-Thuong-Best-of-Show-Awards-tai-Trien-Lam-AV-Quoc-Te-2025-voi-San-Pham-Man-Hinh-MicroLED-P0.6-Sieu-Min​.jpg": {
+   "ma": "W068",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/danh-gia-Novastar-VC10-Pro.jpg": {
+   "ma": "W069",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/12/Danh-gia-chi-tiet-Novastar-VC6-Pro.jpg": {
+   "ma": "W070",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/BOE-Gioi-Thieu-San-Pham-MLED-BYH-Pro-2025-Nang-Tam-Tieu-Chuan-Man-Hinh-LED-COB-Chuyen-Nghiep.jpg": {
+   "ma": "W071",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/BOE-va-Shangying-Hop-luc-Kien-tao-Tuong-lai-Moi-cho-Nganh-Dien-anh-So-tai-LHP-Quoc-te-Thuong-Hai-2025.jpg": {
+   "ma": "W072",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/BOE-MLED-Gioi-Thieu-BYH-Ultra.jpg": {
+   "ma": "W073",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/Danh-Gia-Chi-Tiet-Dung-Dich-Tao-Tuyet-SKV-SL02-500ml-Dang-Dac-Cao-Cap.jpg": {
+   "ma": "W074",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/Review-san-pham-SKV-–-Dung-dich-tao-tuyet-SL01-dang-dac.jpg": {
+   "ma": "W075",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/BOE-MLED-Dot-Pha-Ung-Dung-Cong-Nghe-Hien-Thi-Tai-Cac-Ga-Duong-Sat-Trung-Quoc-2025.jpg": {
+   "ma": "W076",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/BOE-MLED-Chien-Thang-Giai-Cong-Nghe-Tu-Nghien-Cuu-Xuat-Sac-Nam-tai-Le-Trao-Giai-Dien-Anh-So-Trung-Khanh-2025.jpg": {
+   "ma": "W077",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/BOE-MLED-Trien-Lam-Cong-Nghe-Tai-Dien-Dan-Kien-Truc-Thong-Minh-Chau-A-Thai-Binh-Duong-2025​.jpg": {
+   "ma": "W078",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/11/Trien-Lam-Nghe-Thuat-So-Son-Hai-Kinh-Bi-Canh-Chuc-Long-2025.jpg": {
+   "ma": "W079",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/Trien-Lam-Cong-Nghe-Hien-Thi-BOE-2025-Dinh-Hinh-Tuong-Lai-Voi-MLED-MicroLED.jpg": {
+   "ma": "W080",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/Kham-Pha-BOE-MLED-BTQ-Series.jpg": {
+   "ma": "W081",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/BOE-MLED-2025-Cong-Nghe-Hien-Thi-Bien-Nha-May-Dien-Cu-Hoai-Bac-Thanh-Khong-Gian-Van-Hoa-So​.jpg": {
+   "ma": "W082",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/BOE-MLED-BTC-ES-Series-2025-Cong-Nghe-Common-Cathode-Thiet-Ke-Khung-Thep-Nhe.jpg": {
+   "ma": "W083",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/BOE-MLED-Ung-Dung-Cong-Nghe-Hien-Thi-Hang-Dau.jpg": {
+   "ma": "W084",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/BOE-Chieu-Sang-Tuong-Lai-Nganh-Hien-Thi-Tai-DIC-EXPO-2025-Shanghai.jpg": {
+   "ma": "W085",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/DIC-EXPO-2025-BOE-Dinh-Hinh-Tuong-Lai-Cong-Nghe-Hien-Thi-Voi-Dot-Pha-COG.jpg": {
+   "ma": "W086",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/Trien-Lam-Cong-Nghe-BOE-MLED-2025-Man-Hinh-Dien-Anh-BTR-Series.jpg": {
+   "ma": "W087",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/Trien-Lam-BOE-IPC-2025-Bac-Kinh-Cong-Nghe-MLED-Va-MicroLED-COG-Dinh-Hinh-Tuong-Lai-Nganh-Hien-Thi.jpg": {
+   "ma": "W088",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/10/BOE-MLED-Bien-Bao-Tang-Tu-Duong-Thanh-Buc-Tranh-Nghe-Thuat-So-2025.jpg": {
+   "ma": "W089",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/09/BOE-2025-Trinh-Dien-MLED-MicroLED.jpg": {
+   "ma": "W090",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/09/BOE-Chinh-Thuc-Dua-Vao-Van-Hanh-Thiet-Bi-Cot-Loi-PH2.jpg": {
+   "ma": "W091",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/09/Trien-Lam-BOE-你好-BOE-2025-Tai-Bac-Kinh-Dot-Pha-Cong-Nghe-MLED-Va-MicroLED.jpg": {
+   "ma": "W092",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/09/BOE-Khai-Truong-Nha-May-MLED-Tai-Chu-Hai-Cot-Moc-Lich-Su-Trong-Nganh-Cong-Nghe-Hien-Thi.jpg": {
+   "ma": "W093",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/09/BOE-Lap-Ky-Luc-Toan-Cau-Voi-Man-Hinh-LED-COB-600m²-Tai-Ai-Cap.jpg": {
+   "ma": "W094",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/09/cau-tao-den-moving-head-beam-san-khau.jpg": {
+   "ma": "W095",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/09/Huong-dan-ve-sinh-may-phun-khoi-dung-cach.jpg": {
+   "ma": "W096",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/08/cac-loai-man-hinh-led-luoi.jpg": {
+   "ma": "W097",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/08/Cach-Lua-Chon-Man-Hinh-LED-Luoi-Phu-Hop-Cho-Nhu-Cau-Su-Dung.jpg": {
+   "ma": "W098",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/08/Ung-Dung-Cua-Man-Hinh-LED-Luoi-Trong-Thuc-Te.jpg": {
+   "ma": "W099",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/Quy-trinh-lap-dat-man-hinh-led-ngoai-troi-bang-cabin-Led.jpg": {
+   "ma": "W100",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/TAI-SAO-NEN-SUA-CHUA-MAN-HINH-LED-TAI-SKV.jpg": {
+   "ma": "W101",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/THUE-MAN-HINH-LED-LUA-CHON-TOI-UU-CHO-DOANH-NGHIEP.jpg": {
+   "ma": "W102",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/TAN-SO-LAM-TUOI-THONG-SO-QUAN-TRONG-TREN-MAN-HINH-LED-SU-KIEN-RENTAL.jpg": {
+   "ma": "W103",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/MAN-HINH-LED-RENTAL-GIAI-PHAP-CHO-MO-HINH-SU-KIEN-HYBRID.jpg": {
+   "ma": "W104",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/XU-HUONG-TICH-HOP-CONG-NGHE-AR-VR-VOI-MAN-HINH-LED-SU-KIEN-RENTAL.jpg": {
+   "ma": "W105",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/MAN-HINH-LED-DEO-P2.jpg": {
+   "ma": "W106",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/5-THONG-SO-KY-THUAT-CAN-LUU-Y-KHI-CHON-MAN-HINH-LED-DEO.jpg": {
+   "ma": "W107",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/5-NGANH-CHUYEN-DOI-TRAI-NGHIEM-KHACH-HANG-BANG-MAN-HINH-LED-DEO.jpg": {
+   "ma": "W108",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/KHI-HIEU-UNG-KHOI-VA-PHAO-HOA-LANH-DJPOWER-TICH-HOP-VOI-CONG-NGHE-MAN-HINH-LED.jpg": {
+   "ma": "W109",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/07/BOT-PHAO-HOA-LANH-DJPOWER-AN-TOAN-THAN-THIEN-VOI-MOI-TRUONG.jpg": {
+   "ma": "W110",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/CACH-LUA-CHON-THIET-BI-HIEU-UNG-SAN-KHAU-DJPOWER-CHO-SAN-KHAU-NHO.jpg": {
+   "ma": "W111",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/4-PHAN-MEM-DIEU-KHIEN-CHUYEN-DUNG-CHO-THIET-BI-HIEU-UNG-SAN-KHAU-DJPOWER.jpg": {
+   "ma": "W112",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/CACH-LUA-CHON-THIET-BI-HIEU-UNG-SAN-KHAU-DJPOWER-PHU-HOP-TUNG-QUY-MO-SU-KIEN.jpg": {
+   "ma": "W113",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/5-THIET-BI-HIEU-UNG-SAN-KHAU-KHONG-THE-THIEU-GIUP-BUNG-NO-TRAI-NGHIEm.jpg": {
+   "ma": "W114",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/KHI-NAO-NEN-SU-DUNG-MAN-HINH-LED-LUOI-MAN-HINH-LED-KINH-MAN-HINH-LED-DEO.jpg": {
+   "ma": "W115",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/5-YEU-TO-KHIEN-MAN-HINH-LED-LUOI-GLOSHINE-PHU-HOP-VOI-KIEN-TRUC-XANH.jpg": {
+   "ma": "W116",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/Tan-dung-kinh-toa-nha-lam-billboard-song-bang-cong-nghe-Filmbase.jpg": {
+   "ma": "W117",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/MAN-HINH-LED-LUOI-GLOSHINE-TICH-HOP-AI-VA-IOT-TUONG-LAI-CUA-HIEN-THI-KIEN-TRUC.jpg": {
+   "ma": "W118",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/MAN-HINH-LED-KINH-FILMBASE-VA-TRIET-LY-KE-CHUYEN-BANG-ANH-SANG.jpg": {
+   "ma": "W119",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/MAN-HINH-LED-LUOI-GLOSHINE-GIAI-PHAP-2-TRONG-1-CHO-CHIEU-SANG-VA-QUANG-CAO.jpg": {
+   "ma": "W120",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3",
+    "/man-hinh-led-quang-cao/"
+   ]
+  },
+  "/wp-content/uploads/2025/06/XU-HUONG-PHAT-TRIEN-CONG-NGHE-CABIN-LED-COB-TRONG-NHA.jpg": {
+   "ma": "W121",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/5-Y-TUONG-UNG-DUNG-MAN-HINH-LED-KINH-FILMBASE-CHO-THUONG-HIEU-BAN-LE-CAO-CAP.jpg": {
+   "ma": "W122",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/5-UU-DIEM-VUOT-TROI-CUA-MAN-HINH-LED-CONG-P2.5.jpg": {
+   "ma": "W123",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/FLMBASE-THIET-LAP-KY-LUC-GUINNESS-VOI-MAN-HINH-LED-BAY-LON-NHAT-THE-GIOI.jpg": {
+   "ma": "W124",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/5-PHAN-MEM-DIEU-KHIEN-MAN-HINH-LED-TOT-NHAT-HIEN-NAY.jpg": {
+   "ma": "W125",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/PHO-CAP-DO-PHAN-GIAI-8k-VOI-CONG-NGHE-MAN-HINH-LED-COB.jpg": {
+   "ma": "W126",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/06/SKV-KET-NOI-THE-GIOI-BANG-CONG-NGHE-HIEN-THI-DINH-CAO.jpg": {
+   "ma": "W127",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/SKV-Prolight-Sound-Guangzhou-2025.jpg": {
+   "ma": "W128",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/CACH-CHON-MAN-HINH-LED-LUOI-GLOSHINE-THEO-NHU-CAU-SU-DUNG.jpg": {
+   "ma": "W129",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-LUOI-GLOSHINE-LUA-CHON-UU-TIEN-CHO-CONG-TRINH-HIEN-DAI.jpg": {
+   "ma": "W130",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Cach-Uoc-Tinh-Chi-Phi-Lap-Dat-Man-Hinh-LED-Co-Dinh-Tron-Goi.jpg": {
+   "ma": "W131",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/TOP-4-LOI-ICH-CUA-DUNG-DICH-TAO-KHOI-DJPOWER.jpg": {
+   "ma": "W132",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Cach-Lua-Chon-Bo-Xu-Ly-Hinh-Anh-Man-Hinh-LED-Toi-Uu-Cho-Thiet-Lap-Cua-Ban.jpg": {
+   "ma": "W133",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Bao-Gia-Man-Hinh-LED-Kinh-Trong-Suot-Cap-nhat-Moi-Nhat-2025.jpg": {
+   "ma": "W134",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Bao-Gia-Thi-Cong-Tron-Goi-Man-Hinh-Led-Dan-Kinh-Trong-Suot.jpg": {
+   "ma": "W135",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/DUNG-DICH-TAO-KHOI-DJPOWER-LUA-CHON-HANG-DAU-TAI-CAC-SAN-KHAU-LON.jpg": {
+   "ma": "W136",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/BOT-PHAO-HOA-LANH-DJPOWER-–-HIEU-UNG-TRINH-CHIEU-DINH-CAO-AN-TOAN-CHO-MOI-SAN-KHAU.jpg": {
+   "ma": "W137",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/THIET-BI-HIEU-UNG-SAN-KHAU-DJPOWER-–-TANG-TRAI-NGHIEM-VA-AN-TOAN.jpg": {
+   "ma": "W138",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-DAN-KINH-MAT-TRUOC-VA-NHUNG-UNG-DUNG-TRONG-TRUYEN-THONG-THUONG-HIEU.jpg": {
+   "ma": "W139",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/COG-Chip-On-Glass-–-Buoc-Tien-Moi-Trong-Cuoc-Dua-Cong-Nghe-LED.jpg": {
+   "ma": "W140",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Man-Hinh-Led-Kinh-Mat-Sau-Ung-Dung-Trong-Nhieu-Khong-Gian-Thuong-Mai.jpg": {
+   "ma": "W141",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Man-hinh-Led-Dan-Kinh-FILMBASE-Su-TIEN-HOA-Cua-Cong-Nghe-Hien-Thi.jpg": {
+   "ma": "W142",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Gloshine-VA-Outdoor-Series-–-Chuan-muc-moi-cho-man-hinh-LED-luoi-ngoai-troi.jpg": {
+   "ma": "W143",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/CAC-TIEU-CHUAN-QUOC-TE-GIUP-KHANG-DINH-VI-THE-CHO-MAN-HINH-LED-KINH-FILMBASE.jpg": {
+   "ma": "W144",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Cong-nghe-dieu-khien-man-hinh-led-kinh-FilmBase-tao-nen-su-khac-biet.jpg": {
+   "ma": "W145",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-KINH-FILMBASE-VA-TRIET-LY-KE-CHUYEN-BANG-ANH-SANG.jpg": {
+   "ma": "W146",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2025/05/5-Diem-Noi-Bat-Cua-Man-Hinh-LED-Trong-Nha-Gloshine-RB-Indoor-Series.jpg": {
+   "ma": "W147",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=3"
+   ]
+  },
+  "/wp-content/uploads/2021/06/Huong-dan-su-dung-va-bao-tri-may-tao-khoi-san-khau-dung-cach-4.jpg": {
+   "ma": "W148",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/05/may-phun-khoi-san-khau-03.jpg": {
+   "ma": "W149",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/may-phun-lua-va-cach-may-tao-hieu-ung-cot-lua-tren-san-khau-2.jpg": {
+   "ma": "W150",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/huong-dan-cach-chon-mua-den-led-laser-phu-hop-tiet-kiem-chi-phi-1.jpg": {
+   "ma": "W151",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cac-loai-den-san-khau-pho-bien.jpg": {
+   "ma": "W152",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/dia-chi-nao-cung-cap-den-chieu-logo-gia-re-chat-luong-tai-ha-noi.jpg": {
+   "ma": "W153",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/kham-pha-phuong-an-quang-ba-thuong-hieu-bang-den-chieu-logo-3.jpg": {
+   "ma": "W154",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/den-chieu-logo-san-pham-ban-chay-nhat-tai-skv-lighting-e1760705985905.jpg": {
+   "ma": "W155",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/diem-danh-cac-thiet-bi-ho-tro-tao-nen-1-san-khau-hoanh-trang-e1623661592376.jpg": {
+   "ma": "W156",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tat-ca-nhung-thong-tin-can-biet-ve-module-led.jpg": {
+   "ma": "W157",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/dau-la-nhung-thong-so-can-quan-tam-khi-mua-module-led-03.png": {
+   "ma": "W158",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/05/man-hinh-led-ngoai-troi-6-1-1-min.jpg": {
+   "ma": "W159",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/skv-lighting-cung-cap-va-thi-cong-man-hinh-led-uy-tin-chuyen-nghiep-1-e1760686623518.jpg": {
+   "ma": "W160",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Den-moving-head-beam-3.jpg": {
+   "ma": "W161",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/den-moving-head-beam-350w-1.jpg": {
+   "ma": "W162",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/SKV-lighting-thi-cong-man-hinh-led-p3-outdoor-cho-tham-my-vien-dong-a-01-e1760684508288.jpg": {
+   "ma": "W163",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/z2541711047643_57c79595df33154ae2895d71c0f7484a-e1760669535606.jpg": {
+   "ma": "W164",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15",
+    "/hoat-dong-doanh-nghiep/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2021/05/50wout-80-600x785-min.jpg": {
+   "ma": "W165",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/Den-chieu-logo-ngoai-troi.jpg": {
+   "ma": "W166",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15"
+   ]
+  },
+  "/wp-content/uploads/2021/06/IMG_2514-min-1204x800-1.jpg": {
+   "ma": "W167",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=15",
+    "/hoat-dong-doanh-nghiep/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2025/04/SKV-to-chuc-sinh-nhat-thang-4-cho-nhan-vien.jpg": {
+   "ma": "W168",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/03/IMG_2118.jpg": {
+   "ma": "W169",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/03/SKV-TAI-ISLE-2025.jpg": {
+   "ma": "W170",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/SKV-Ron-Rang-Khai-Xuan-At-Ty-2025.jpg": {
+   "ma": "W171",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/01/SKV-TONG-KET-NAM-2024-.jpg": {
+   "ma": "W172",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/01/TB-NGHI-TET-AL-2025-avatar.jpg": {
+   "ma": "W173",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/01/Trang-Tri-Van-Phong-Chao-Don-Nam-Moi-2025.jpg": {
+   "ma": "W174",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/12/TB-Nghi-Tet-DL-2025-avatar.jpg": {
+   "ma": "W175",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/11/SKV-Tiep-Doi-Tac-Meiyad.jpg": {
+   "ma": "W176",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/10/SKV-chuc-mung-ngay-phu-nu-viet-nam-1400x788-1.jpg": {
+   "ma": "W177",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/TRUNG-THU-SKV-2024.jpg": {
+   "ma": "W178",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/08/Thong-bao-nghi-le-2-9-SKV-1.jpg": {
+   "ma": "W179",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/08/1I617MR6L_3FKJBM.jpg": {
+   "ma": "W180",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/SKV-To-Chuc-Tang-Qua-Cho-Con-Em-CBNV-Ngay-Quoc-Te-Thieu-Nhi-1-6-4.jpg": {
+   "ma": "W181",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Plase-show-2024-Ha-Noi-8.jpg": {
+   "ma": "W182",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/SKV-Thong-Bao-Lich-Nghi-Le-30-4-1-5.jpg": {
+   "ma": "W183",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/LICH-NGHI-GIO-TO-HUNG-VUONG-10-3.jpg": {
+   "ma": "W184",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/SKV-Chao-Mung-Ngay-Quoc-Te-Phu-Nu-8-3-3.jpg": {
+   "ma": "W185",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc: không có dấu gắn lên ảnh. Logo SKV và chữ \"Tinh Hoa Sân Khấu Việt\" là bảng hiệu trên tường văn phòng, trong cảnh chụp.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/12.jpg": {
+   "ma": "W186",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/trao-doi-ve-san-pham-voi-dai-dien-hang-Novastar.jpg": {
+   "ma": "W187",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Year-End-Party-2023-SKV-Lighting-7.jpg": {
+   "ma": "W188",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/SKV-thong-bao-lich-nghi-tet-nguyen-dan-2024.jpg": {
+   "ma": "W189",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Trang-tri-tet-van-phong-SKV-lighting-1.jpg": {
+   "ma": "W190",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/IMG_9675.jpg": {
+   "ma": "W191",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/z5023760021005_eab0d9044d471679f198c962e231e80a-1.jpg": {
+   "ma": "W192",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/11/SKV-Lighting-vui-choi-trong-chuyen-da-ngoai-tam-dao-5.jpg": {
+   "ma": "W193",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/SKV-da-ngoai-tam-dao-2.jpg": {
+   "ma": "W194",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/khach-tham-quan-gian-hang-SKV-tai-plase-show-HCM-2023-13-e1698129674609.jpg": {
+   "ma": "W195",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/SKV-va-Ledwall-Studio-ky-hop-dong-man-hinh-Led-P2.5-50-met-vuong-1-e1698134020484.jpg": {
+   "ma": "W196",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Logo SKV nằm trên màn LED, bảng cầm tay và áo, đều là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/Tong-quan-trien-lam-Plase-Show-HCM-2023-2.jpg": {
+   "ma": "W197",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/Plase-Show-HCM-2023-Gian-Hang-SKV-Thu-Hut-Hang-Ngan-Luot-Khach-Tham-Quan-e1698129844930.jpg": {
+   "ma": "W198",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Logo SKV nằm trên màn LED sân khấu, bảng cầm tay và áo, đều trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/boc-tham-trao-giai-ngay-3-10-e1698120083875-1.jpg": {
+   "ma": "W199",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/boc-tham-trung-thuong-SKV-tai-su-kien-plase-show-HCM-2023-ngay-2-e1698115743931.jpg": {
+   "ma": "W200",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/393301103_262932073374610_438061172235414150_n-1-e1698113963130.jpeg": {
+   "ma": "W201",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/z4801654712013_c438b5fff207084ebcfa9b249f4464e1-e1698113821651.jpg": {
+   "ma": "W202",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/z4797938577943_56d602d64e4589ba127c8ebd5b305fc7-e1698112798913.jpg": {
+   "ma": "W203",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/like-share-lien-tay-nhan-ngay-qua-khung-skv-1194x800-1.jpg": {
+   "ma": "W204",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/SKV-Plase-Show-HCM-2023-5.jpg": {
+   "ma": "W205",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/SKV-Plase-Show-HCM-2023-4-1280x800-1.jpg": {
+   "ma": "W206",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led.jpg": {
+   "ma": "W207",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/trao-hoa-tai-su-kien-anh-sang-vo-tai-nghe-an-1.jpg": {
+   "ma": "W208",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/10/thu-moi-plase-show-HCM.jpg": {
+   "ma": "W209",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/Tet-trung-thu-2023-SKV-4-1.jpg": {
+   "ma": "W210",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/Tap-the-SKV-Lighting-1-mac-niem-cho-nhung-nan-nhan-vu-chay-chung-cu-mini-tai-khuong-ha.jpg": {
+   "ma": "W211",
+   "dau": "skv",
+   "ghi": "Không có dấu \"SKV Lighting & Effect\". Logo trên tường là vật trong cảnh, nhưng dải chữ cam gắn thêm ở đáy ảnh ghi \"TẬP THỂ SKV LIGHTING…\" là chữ được thiết kế thêm có tên SKV, nên xếp nhóm chỉ có SKV.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/SKV-trao-doi-va-lam-viec-cung-YES_TECH-7-e1694077130891.jpg": {
+   "ma": "W212",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/SKV-Lighting-to-chuc-sinh-nhat-nhan-vien-thang-8-8-min-scaled.jpg": {
+   "ma": "W213",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/happy-hour-tai-skv-lighting.jpg": {
+   "ma": "W214",
+   "dau": "skv",
+   "ghi": "Góc trên trái có logo SKV màu cam kèm dòng nhỏ \"Tinh Hoa Sân Khấu Việt\", là logo gắn lên ảnh, không có \"Lighting & Effect\". Logo vàng trên tường và bảng #SKVLED là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Man-hinh-LED-Gloshine-RB-Indoor-Series-Pha-vo-gioi-han-tao-hinh-hien-thi.jpg": {
+   "ma": "W215",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/LAM-SAO-MAN-HINH-LED-KINH-FILMBASE-GIU-DUOC-DO-TRONG-SUOT-MA-VAN-HIEN-THI-RO-NET.jpg": {
+   "ma": "W216",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-KINH-3D-FILMBASE-CUOC-CACH-MANG-VE-CONG-NGHE-TRUYEN-THONG.jpg": {
+   "ma": "W217",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Danh-Gia-Tinh-Nang-Va-Hieu-Suat-Man-Hinh-LED-Gloshine-RB-Outdoor-Series.jpg": {
+   "ma": "W218",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Nhung-Cai-Tien-Ky-Thuat-Dang-Chu-Y-Cua-Man-Hinh-LED-Gloshine-RB-Outdoor-Series.jpg": {
+   "ma": "W219",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/TAI-SAO-NEN-CHON-MAN-HINH-LED-KINH-FILMBASE-CHO-MAT-DUNG-TOA-NHA.jpg": {
+   "ma": "W220",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/CAC-DONG-SAN-PHAM-MAN-HINH-LED-KINH-FILMBASE.jpg": {
+   "ma": "W221",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/FILMBASE-–-Dan-Dau-MAN-HINH-LED-KINH-VA-VAT-LIEU-HIEN-THI-XANH.jpg": {
+   "ma": "W222",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-COB-VA-SU-TROI-DAY-CUA-CONG-NGHE-HDR.jpg": {
+   "ma": "W223",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-COB-KHONG-VIEN-BUOC-TIEN-THI-GIAC-TRONG-KY-NGUYEN-HIEN-THI-MOI.jpg": {
+   "ma": "W224",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/MAN-HINH-LED-COB-CO-THE-THAY-THE-MAN-HINH-LCD-O-TRUNG-TAM-GIAM-SAT-KHONG.jpg": {
+   "ma": "W225",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/XU-HUONG-MAN-HINH-LED-COB.jpg": {
+   "ma": "W226",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/Cong-nghe-chong-phan-chieu-tren-man-hinh-LED-COB-1.jpg": {
+   "ma": "W227",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/05/7-CONG-NGHE-MAN-HINH-LED-COB-CUOC-DUA-HIEN-THI-TREN-TOAN-CAU.jpg": {
+   "ma": "W228",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/UNG-DUNG-CONG-NGHE-AI-TRONG-MAN-HINH-LED-COB.jpg": {
+   "ma": "W229",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/HUONG-DAN-LAP-DAT-MAN-HINH-LED-COB-TU-A-–-Z.jpg": {
+   "ma": "W230",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/SKV-Tham-Quan-Plase-Show-HCM-2025-1.jpg": {
+   "ma": "W231",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/VI-SAO-BOE-DANG-DAN-DAU-THI-TRUONG-MAN-HINH-LED-COB-CAO-CAP.jpg": {
+   "ma": "W232",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/Gia-Tri-Cua-Man-Hinh-LED-Film-Dan-Kinh-Va-Tinh-Ung-Dung-Cua-No.jpg": {
+   "ma": "W233",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/So-Sanh-Man-Hinh-LED-Kinh-Media-Glass-va-Man-Hinh-Led-Dan-Kinh-Led-Film.jpg": {
+   "ma": "W234",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/Quy-Trinh-Thi-Cong-Man-Hinh-Led-Dan-Kinh-Chuyen-Nghiep.jpg": {
+   "ma": "W235",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/Man-hinh-LED-COB-BOE-Ultra-–-Chuan-muc-hien-thi-sieu-cao-cap.jpg": {
+   "ma": "W236",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/MAN-HINH-LED-COB-BOE-PRO.jpg": {
+   "ma": "W237",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/Man-hinh-LED-COB-BOE-Standard-Chat-luong-hien-thi-vuot-tam-gia-toi-uu.jpg": {
+   "ma": "W238",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/04/SKV-Phan-Phoi-Man-Hinh-LED-FilmBase-Tai-Viet-Nam-3.jpg": {
+   "ma": "W239",
+   "dau": "sle",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/03/SKV-Thi-Cong-Man-Hinh-LED-Hoi-Truong-P3-Indoor-Tai-Bac-Ninh-2.jpg": {
+   "ma": "W240",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/03/Man-Hinh-LED-Tai-Truong-Trung-Cap-Canh-Sat-Nhan-Dan-6.jpg": {
+   "ma": "W241",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/03/Trien-lam-cong-nghe-ISLE-2025.jpg": {
+   "ma": "W242",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/03/ILSE-2025-VisionX.jpg": {
+   "ma": "W243",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/Trien-lam-ISLE-2025.jpg": {
+   "ma": "W244",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/SKV-Tham-Du-ISLE-2025-AVATAR.jpg": {
+   "ma": "W245",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/man-hinh-led-Ledman-X-series.jpg": {
+   "ma": "W246",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/Cong-Nghe-Chia-LEDMAN-Khang-Dinh-Vi-The-Dan-Dau-Tai-ISE-2025-.jpg": {
+   "ma": "W247",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/REVIEW-Cabin-Led-Ledman-DS-1.2-indoor.jpg": {
+   "ma": "W248",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/Phan-Mem-VMP-Novastar.jpg": {
+   "ma": "W249",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/Novastar-MX-Series.jpg": {
+   "ma": "W250",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/Cach-Tang-Thang-Do-Xam-Cho-Man-Hinh-Led-10.jpg": {
+   "ma": "W251",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/Novastar-VX2000-Pro-9.jpg": {
+   "ma": "W252",
+   "dau": "skv",
+   "ghi": "Góc trên trái có logo SKV màu cam gắn lên ảnh (chỉ SKV).",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/02/NovaStar-Kompass-FX-Series.jpg": {
+   "ma": "W253",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/01/Thi-cong-cong-trinh-man-Led-p2.5-tai-viet-yen-bac-giang.jpg": {
+   "ma": "W254",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2025/01/SKV-Thi-Cong-Man-Hinh-LED-COB-DS1.2-Indoor-Tai-Cau-Giay-Ha-Noi.jpg": {
+   "ma": "W255",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/12/Novastar-ET-Series.jpg": {
+   "ma": "W256",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/12/SKV-Thi-Cong-MHL-Ecopark-Cover.jpg": {
+   "ma": "W257",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/12/Man-Hinh-LED-Hoi-Truong-Tai-KCN-Quang-Minh-3.jpg": {
+   "ma": "W258",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/12/Man-Hinh-Led-P2.5-Indoor-Tai-Ngan-Hang-BIDV-Quang-Minh.jpg": {
+   "ma": "W259",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/12/thi-cong-man-hinh-led-viet-yen-bac-giang-cover.png": {
+   "ma": "W260",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/11/z6066170233915_c87667fc8d35eb25e435ffe8cdc55dad.jpg": {
+   "ma": "W261",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/11/May-phun-tuyet-3000W-Moving-su-dung-nhung-dau.jpg": {
+   "ma": "W262",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/11/Thi-cong-lap-dat-man-hinh-Led-P2-phong-hop-ben-xe-giap-bat.jpg": {
+   "ma": "W263",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Huong-dan-su-dung-may-phun-tuyet-2000W.jpg": {
+   "ma": "W264",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2024/10/So-Sanh-May-Phun-Tuyet-SKV-SM1500-P-va-SKV-SM2000-N.jpg": {
+   "ma": "W265",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=4"
+   ]
+  },
+  "/wp-content/uploads/2021/07/lap-dat-man-hinh-led-leyard-gxy2.5-2.jpg": {
+   "ma": "W266",
+   "dau": "khong",
+   "ghi": "logo SKV nằm trong nội dung màn LED",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/07/tim-hieu-vai-tro-cua-may-khoi-thu-kin-ong-gio-1.jpg": {
+   "ma": "W267",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/07/thi-cong-lap-dat-man-hinh-led-tai-dien-bien.png": {
+   "ma": "W268",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/07/skv-lighting-phan-phoi-man-hinh-led-leyard-tai-viet-nam.jpg": {
+   "ma": "W269",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2023/06/Moving-Head-Beam-260W_4.jpg": {
+   "ma": "W270",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/07/lap-dat-man-hinh-led-su-kien-tai-trung-tam-tcsk-tp-vinh-min-e1625106251499.png": {
+   "ma": "W271",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/to-chuc-sinh-nhat-nhan-vien-skv-thang-6.png": {
+   "ma": "W272",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14",
+    "/hoat-dong-doanh-nghiep/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p3-cao-cap-tai-KCN-Song-Cong.png": {
+   "ma": "W273",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-truong-p3-tai-tp-nha-trang-khanh-hoa.png": {
+   "ma": "W274",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/05/5v-70a-czcl.jpg": {
+   "ma": "W275",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p2.5-hoi-hop-tai-toa-thap-itc-ha-noi-2.jpg": {
+   "ma": "W276",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cac-loai-cabin-led-thuong-dung-nhat-hien-nay-3.jpg": {
+   "ma": "W277",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cac-buoc-lap-dat-den-roi-ngoai-troi.jpg": {
+   "ma": "W278",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/6-tieu-chi-lua-chon-den-roi-ngoai-troi-chuan-xac-100.jpg": {
+   "ma": "W279",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tim-hieu-cau-tao-den-roi-ngoai-troi-3-e1624356567751.jpg": {
+   "ma": "W280",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/vai-tro-va-nhung-luu-y-khi-mua-cabin-led-man-hinh.jpg": {
+   "ma": "W281",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/kham-pha-tinh-nang-uu-viet-cua-den-par-led-54x3w-fullcolor-3.jpg": {
+   "ma": "W282",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Chữ \"SKV SAGI-F54\" in trên thân đèn và bảng hiệu SKV phía sau đều là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/122009769_2116216301844229_4481568490696537691_n.jpg": {
+   "ma": "W283",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14",
+    "/hoat-dong-doanh-nghiep/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p3-hoi-hop-tai-ubnd-xa-trung-chau-ha-noi.png": {
+   "ma": "W284",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p3-hoi-hop-tai-ubnd-dan-phuong-ha-noi.png": {
+   "ma": "W285",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-hop-p2-cao-cap-tai-bo-y-te-ha-noi.png": {
+   "ma": "W286",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/quy-trinh-bao-duong-bao-tri-man-hinh-led-ngoai-troi-dinh-ky.jpg": {
+   "ma": "W287",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/quy-trinh-cung-cap-dich-vu-thi-cong-lap-dat-man-hinh-led-3.png": {
+   "ma": "W288",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/huong-dan-su-dung-ban-dieu-khien-dmx512-don-gian-762x400-1.jpg": {
+   "ma": "W289",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/dia-chi-phan-phoi-khung-truss-nhom-chat-luong-gia-re-768x576-1.jpg": {
+   "ma": "W290",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-cabin-led-cho-trung-tam-to-chuc-su-kien.png": {
+   "ma": "W291",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/ban-giao-man-hinh-led-p3-ngoai-troi-cho-gia-toc-thai-binh-1.png": {
+   "ma": "W292",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/thi-cong-man-hinh-led-tai-nha-hang-viet-hang-quang-ninh.png": {
+   "ma": "W293",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-tai-monaza-tran-duy-hung.png": {
+   "ma": "W294",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/den-chieu-logo-canh-quan.jpg": {
+   "ma": "W295",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tong-hop-cac-loai-ban-dieu-khien-anh-sang-hay-dung-nhat-2.jpg": {
+   "ma": "W296",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tong-hop-cac-linh-kien-de-co-man-hinh-led-hoan-chinh-1.jpg": {
+   "ma": "W297",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-cho-so-thong-tin-va-truyen-thong-tinh-dien-bien.jpg": {
+   "ma": "W298",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-truong-cong-ty-nhiet-dien-ha-noi-scaled.jpg": {
+   "ma": "W299",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-cao-cap-tai-toa-thap-doanh-nhan-anh-quan-1-1-scaled.jpg": {
+   "ma": "W300",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/den-follow-va-nhung-thong-tin-can-biet-3.png": {
+   "ma": "W301",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cabin-led-va-cac-loai-cabin-led-hien-co-tren-thi-truong-hien-nay-1.jpg": {
+   "ma": "W302",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/diem-danh-nhung-loai-den-san-khau-dung-trong-tiec-cuoi.png": {
+   "ma": "W303",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/chuan-ket-noi-tin-hieu-bo-xu-ly-hinh-anh-e1624264545606.png": {
+   "ma": "W304",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2023/05/man-hinh-led-ngoai-troi-1.jpg": {
+   "ma": "W305",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/4-yeu-to-anh-huong-den-gia-bo-xu-ly-hinh-anh-man-hinh-led-2.jpg": {
+   "ma": "W306",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/nhung-thong-tin-can-biet-ve-bo-xu-ly-hinh-anh.png": {
+   "ma": "W307",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cach-tang-tuoi-tho-man-hinh-led-hieu-qua-ben-bi.jpg": {
+   "ma": "W308",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cac-yeu-to-anh-huong-den-tuoi-tho-man-hinh-led-2.jpg": {
+   "ma": "W309",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/6-uu-diem-noi-bat-cua-den-laser-san-khau-01.jpg": {
+   "ma": "W310",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tong-hop-nhung-thong-tin-can-biet-ve-cau-tao-man-hinh-led.jpg": {
+   "ma": "W311",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cach-phan-biet-man-hinh-led-trong-nha-va-man-hinh-led-ngoai-troi-4.jpg": {
+   "ma": "W312",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/nhung-dieu-thu-vi-ve-bo-xu-ly-hinh-anh-video-1.png": {
+   "ma": "W313",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cach-phan-biet-man-hinh-led-trong-nha-va-man-hinh-led-ngoai-troi-1.jpg": {
+   "ma": "W314",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/cach-khac-phuc-loi-phat-sinh-tu-den-chieu-logo-2.jpg": {
+   "ma": "W315",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/nhung-uu-diem-cua-den-logo-ngoai-troi-1.jpg": {
+   "ma": "W316",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/5-quy-tac-can-biet-khi-thiet-ke-san-khau-su-kien-647x400-1.jpg": {
+   "ma": "W317",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tu-van-chon-mua-man-hinh-led-trong-nha-phu-hop-tiet-kiem.jpg": {
+   "ma": "W318",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/5-buoc-mua-man-hinh-led-gia-re-chat-luong-cao-2.png": {
+   "ma": "W319",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tim-hieu-su-khac-biet-giua-2-dong-may-phun-khoi-san-khau-01.png-1.webp": {
+   "ma": "W320",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-hoi-truong-leyard-gxy-2-5-tai-dien-bien.jpg": {
+   "ma": "W321",
+   "dau": "khong",
+   "ghi": "logo trong nội dung màn LED",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-va-den-san-khau-tai-truong-quay-binh-minh-scaled.jpg": {
+   "ma": "W322",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/skv-lighting-thiet-ke-va-cung-cap-den-chieu-logo-cho-khach-hang-5-scaled.jpg": {
+   "ma": "W323",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14"
+   ]
+  },
+  "/wp-content/uploads/2021/06/loi-ich-cua-man-hinh-led-ngoai-troi-cho-san-khau.jpg": {
+   "ma": "W324",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=14",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/z2862844054995_afecff78042f7274286f0cb485f8fc9b.jpg": {
+   "ma": "W325",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/hoat-dong-doanh-nghiep/?trang=2"
+   ]
+  },
+  "/wp-content/uploads/2021/10/dsc00382-1577244241-width1200height800.jpg": {
+   "ma": "W326",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/breakthrough-elephant-hologram1.jpg": {
+   "ma": "W327",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2023/08/den-san-khau.jpg": {
+   "ma": "W328",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/image9.jpg": {
+   "ma": "W329",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/06/diem-danh-cac-thiet-bi-ho-tro-tao-nen-1-san-khau-hoanh-trang-2.jpg": {
+   "ma": "W330",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/may-phun-hieu-ung-cot-lua-san-khau.jpg": {
+   "ma": "W331",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/824pjure91-cover2-yBGr.png": {
+   "ma": "W332",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/bangkok-cglb-mice-bangkok-convention-centre-2000x925-1.jpg": {
+   "ma": "W333",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/hinh-9-7-nnn-crop-1536206963596643778034.jpg": {
+   "ma": "W334",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/nghe-thuat-mua-tuong-tac-den-led-trong-su-kien-2.png": {
+   "ma": "W335",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/building-logo-projection-service-500x500-1.jpg": {
+   "ma": "W336",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/robot-ignition-CONTENT-2018-652x367-1.jpg": {
+   "ma": "W337",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/3-yeu-to-tao-nen-thanh-cong-cua-san-khau-am-nhac-nghe-thuat-2.jpg": {
+   "ma": "W338",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2023/08/hieu-ung-may-khoi.jpg": {
+   "ma": "W339",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/man-hinh-led-p3-ngoai-troi-4.jpg": {
+   "ma": "W340",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/IMG_2514-min-602x400-1.jpg": {
+   "ma": "W341",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/07/thi-cong-lap-dat-man-hinh-led-tai-ubnd-tp-dien-bien.jpg": {
+   "ma": "W342",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/06/tim-hieu-su-khac-biet-giua-2-dong-may-phun-khoi-san-khau-01-1.jpg": {
+   "ma": "W343",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2024/03/5-che-do-dieu-khien-pho-bien-cua-den-san-khau-2.jpg": {
+   "ma": "W344",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/3-yeu-to-tao-nen-thanh-cong-cua-san-khau-am-nhac-nghe-thuat.jpg": {
+   "ma": "W345",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/man-hinh-ghep-lcd-va-led-2-1024x359-1.jpg": {
+   "ma": "W346",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2025/01/Man-Hinh-Led-P2.5-Indoor-Tai-Viet-Yen.jpg": {
+   "ma": "W347",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/MedBoard-1366x768-compressor.jpg": {
+   "ma": "W348",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/10/digital-signage-hotel2.jpg": {
+   "ma": "W349",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/z1494281188694_64c54ebb11234c2687e4b29ff76773e4.jpg": {
+   "ma": "W350",
+   "dau": "khong",
+   "ghi": "Không có dấu SKV. Logo chữ S chiếu xuống sàn và biển quán là của nhà hàng trong cảnh. Góc dưới phải có dấu logo của chính nhà hàng đó (thương hiệu khác, không phải SKV).",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/07/tu-van-lap-dat-man-hinh-led-tiec-cuoi-chat-luong-gia-tot-2.jpg": {
+   "ma": "W351",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/09/e.jpg": {
+   "ma": "W352",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-San-Khau-Nen-Chon-Loai-Nao-1.jpg": {
+   "ma": "W353",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/Led-Screen.jpg": {
+   "ma": "W354",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/cabin-man-hinh-led.jpg": {
+   "ma": "W355",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/thiet-bi-hieu-ung-1.jpg": {
+   "ma": "W356",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/den-san-khau-vu-truong-1.jpg": {
+   "ma": "W357",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/den-san-khau-phong-tra-1.jpg": {
+   "ma": "W358",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/man-hinh-led-dam-cuoi-2.jpeg": {
+   "ma": "W359",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/man-hinh-led-trong-nha-3.jpg": {
+   "ma": "W360",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/06/lap-dat-man-hinh-led-p3-hoi-hop-tai-ubnd-dan-phuong-ha-noi-1.png": {
+   "ma": "W361",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/thiet-bi-hieu-ung-san-khau-trung-thu-1.jpg-1.webp": {
+   "ma": "W362",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/Man-hinh-led-gia-re.jpg": {
+   "ma": "W363",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/09/cac-cach-phan-loai-man-hinh-led-2.jpg": {
+   "ma": "W364",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/08/may-phun-khoi-lanh-san-khau-skv-1-768x432.jpg-1.webp": {
+   "ma": "W365",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/06/CO2-Cannon-Hire.jpg": {
+   "ma": "W366",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/Man-hinh-led-san-khau-chung-toi-la-chien-si.jpg": {
+   "ma": "W367",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/cach-chon-den-moving-head-cho-he-thong-anh-sang.jpg": {
+   "ma": "W368",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/mayphuntuyet3000w3.jpg": {
+   "ma": "W369",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/08/mayphungbongbong.jpg": {
+   "ma": "W370",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/07/Tong-hop-nhung-thong-tin-can-biet-ve-den-san-khau.jpg": {
+   "ma": "W371",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/07/xuat-hang-man-hinh-led-glux-3-leyard-cho-khach-hang-phu-tho-scaled.jpg": {
+   "ma": "W372",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2021/07/SKV-nhap-kho-so-luong-lon-man-hinh-led-GLux-chinh-hang-Leyard-1-min.jpg": {
+   "ma": "W373",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=13"
+   ]
+  },
+  "/wp-content/uploads/2023/06/skv-lighting-1-6-1.jpg": {
+   "ma": "W374",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Logo SKV và \"Tinh Hoa Sân Khấu Việt\" là bảng hiệu trên tường, trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/?trang=2",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2022/02/LZH00418-scaled.jpg": {
+   "ma": "W375",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/?trang=2",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/gs2-scaled.jpg": {
+   "ma": "W376",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/hoat-dong-doanh-nghiep/?trang=2",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Ung-dung-may-phun-tuyet-2000W-SKV-SM2000-N.jpg": {
+   "ma": "W377",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/SmartLCT-la-gi.jpg": {
+   "ma": "W378",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/man-hinh-led-tinh-va-man-hinh-led-quet.jpg": {
+   "ma": "W379",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/5-Yeu-To-Quyet-Dinh-Hieu-Ung-Tuyet-Roi-Dep-Trong-Moi-Khong-Gian.jpg": {
+   "ma": "W380",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Gia-Dung-Dich-Tuyet-Co-Dat-Khong-Mua-O-Dau.jpg": {
+   "ma": "W381",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Top-cac-dia-diem-checkin-tuyet-roi-dep-mat-cho-gioi-tre-tai-Ha-Noi.jpg": {
+   "ma": "W382",
+   "dau": "skv",
+   "ghi": "Góc trên phải có logo SKV màu cam gắn lên ảnh (chỉ SKV).",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Huong-dan-su-dung-may-phu-tuyet-1500W.jpg": {
+   "ma": "W383",
+   "dau": "skv",
+   "ghi": "Góc trên phải có logo SKV màu cam gắn lên ảnh (chỉ SKV). Chữ \"#SKVLighting\" nằm trên bục xoay trong cảnh, không phải dấu nước.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Bi-Quyet-Su-Dung-May-Phun-Tuyet-Tieu-Hao-It-Dung-Dich.jpg": {
+   "ma": "W384",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc phóng to: không có logo hay dấu nước SKV nào. Đây là ảnh minh họa có chữ tiêu đề.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/5-Loi-ich-Kinh-Doanh-Khi-Dau-Tu-May-Phun-Tuyet.jpg": {
+   "ma": "W385",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/u-Van-Lua-Chon-May-Phun-Tuyet-Nhan-Tao.jpg": {
+   "ma": "W386",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Doanh-So-May-Phun-Tuyet-Tang-Vot-Truoc-Du-Kien.jpg": {
+   "ma": "W387",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Nguon-sang-Halogen-HID-LED-Laser.jpg": {
+   "ma": "W388",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/10/Cong-nghe-nguon-sang-Laser-trong-den-san-khau.jpg": {
+   "ma": "W389",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Giao-thuc-sACN-la-gi.jpg": {
+   "ma": "W390",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/ArtNet-La-Gi.jpg": {
+   "ma": "W391",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/DMX-Digital-Multiplex-la-gi.jpg": {
+   "ma": "W392",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Cac-Yeu-To-Anh-Huong-Den-Do-Sang-Cua-Den-San-Khau.jpg": {
+   "ma": "W393",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/he-mau-CMY-la-gi.jpg": {
+   "ma": "W394",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Dimmer-la-gi.jpg": {
+   "ma": "W395",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/gobo-la-gi.jpg": {
+   "ma": "W396",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-moving-head-Fine-Art-FINE-1700Ultra-BSWF.jpg": {
+   "ma": "W397",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-EKLights-Kx-100.jpg": {
+   "ma": "W398",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Light-EKLights-TERMINATOR-660W.jpg": {
+   "ma": "W399",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Mega-Lite-470W-XMLITE-MEGAPLUS480.jpg": {
+   "ma": "W400",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-ACME-SUPERNOVA-XA-2000-BSWF-IP.jpg": {
+   "ma": "W401",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Mana-Profile-ACME-XA-600-BSWF-IP.jpg": {
+   "ma": "W402",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Profile-LED-600W-XMLITE-Exp600.jpg": {
+   "ma": "W403",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Led-Profile-1000W-XMLITE-C10.jpg": {
+   "ma": "W404",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-moving-head-Fineart-FINE-600-BSW-IP.jpg": {
+   "ma": "W405",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Beam-Letelees-LE-BEAM-300-5.jpg": {
+   "ma": "W406",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Beam-VLTG-TV-NE380BSW-3in1.jpg": {
+   "ma": "W407",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Light-Sky-Super-Scope-Max-1200w-LED-BSWP.jpg": {
+   "ma": "W408",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-Light-Sky-Mini-Luna-Aqua-.jpg": {
+   "ma": "W409",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/MINI-LASER-AQUA.jpg": {
+   "ma": "W410",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-Moving-Head-BSW-LED-Litelees-LE-BSW-500.jpg": {
+   "ma": "W411",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Den-LiteLess-Super-Hero-420-Plus.jpg": {
+   "ma": "W412",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Riview-Den-Led-COB-Pixel-Wall-Wash-VLTG-LX-L148.jpg": {
+   "ma": "W413",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/VLTG-TV-LED800-BSWF.jpg": {
+   "ma": "W414",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Phan-Mem-RESOLUME-ARENA-dieu-khien-man-hinh-led.jpg": {
+   "ma": "W415",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/phan-mem-Ledset-dieu-khien-man-hinh-led.jpg": {
+   "ma": "W416",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Phan-Mem-Dieu-Khien-LED-4U.jpg": {
+   "ma": "W417",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/phan-mem-LED-EDIT-tai-cai-dat-va-su-dung.jpg": {
+   "ma": "W418",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/phan-mem-LED-Arkaos-Grandvj-cai-dat-va-thiet-lap.jpg": {
+   "ma": "W419",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Phan-Mem-LED-Studio-la-gi-Huong-Dan-Cai-Dat-Va-Su-Dung.jpg": {
+   "ma": "W420",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Phan-mem-LEDShow-la-gi-Huong-dan-tai-va-cai-dat.jpg": {
+   "ma": "W421",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-Led-P2.5-Indoor-Tai-Hoc-Vien-Taki-Academy-Ha-Noi-9.jpg": {
+   "ma": "W422",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/07/Thi-Cong-Man-Hinh-LED-P10-Outdoor-Tai-UBND-Huyen-Yen-Phong-Bac-Ninh-13.jpg": {
+   "ma": "W423",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/07/Man-Hinh-LED-Tiet-Kiem-Nang-Luong.jpg": {
+   "ma": "W424",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Cong-Optical-OPT-La-Gi.jpg": {
+   "ma": "W425",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Cong-DVI-La-Gi.jpg": {
+   "ma": "W426",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Cong-Ethernet-La-Gi.jpg": {
+   "ma": "W427",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Cong-Displayport-La-Gi.jpg": {
+   "ma": "W428",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Cong-HDMI-La-Gi.jpg": {
+   "ma": "W429",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Chung-nhan-FCC-la-Gi.jpg": {
+   "ma": "W430",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=5"
+   ]
+  },
+  "/wp-content/uploads/2023/08/Hieu-ung-khoi-nang-om-sat-mat-san-khau-gia-tang-suc-hut-cho-tiet-muc-bieu-dien.jpg": {
+   "ma": "W431",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/Tu-van-chon-mua-may-phun-khoi.jpg": {
+   "ma": "W432",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/May-tao-khoi-phim-truong-quay-MV-ca-nhac-2.jpg": {
+   "ma": "W433",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-tao-khoi-mua-o-dau-uy-tin.jpg": {
+   "ma": "W434",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-khoi-1500w-dung.jpg": {
+   "ma": "W435",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-khoi-skv.jpg": {
+   "ma": "W436",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-khoi-nang-111.jpg": {
+   "ma": "W437",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/thu-khoi-bao-chay-1.jpg": {
+   "ma": "W438",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-khoi-nang-2.jpg": {
+   "ma": "W439",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/nen-thue-hay-mua-may-tao-khoi.jpg": {
+   "ma": "W440",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/hieu-ung-khoi-haze-san-khau.jpg": {
+   "ma": "W441",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-tuyet-cho-khu-vui-choi.png": {
+   "ma": "W442",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/05/may-phun-khoi-skv-500w-led-6.jpg": {
+   "ma": "W443",
+   "dau": "skv",
+   "ghi": "Góc trên trái có logo SKV màu cam gắn lên ảnh (chỉ SKV). Bảng \"#SKVLighting\" là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=12",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-tuyet-ket-hop-man-hinh-led-1.jpg": {
+   "ma": "W444",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/tao-hieu-ung-doc-dao-tren-san-catwalk-voi-may-phun-tuyet-3.jpg": {
+   "ma": "W445",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/lap-dat-man-hinh-led-truong-thpt-thach-that-skv-11.jpg": {
+   "ma": "W446",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/Hieu-ung-tao-khoi-san-khau.webp": {
+   "ma": "W447",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-bong-bong-skv-bb02-1.jpg": {
+   "ma": "W448",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/hieu-ung-tuyet-roi.jpg": {
+   "ma": "W449",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/hieu-ung-tuyet-roi-1.jpg": {
+   "ma": "W450",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/08/SKV_Trien_lam_wedding_Fair_2023-3-3.png": {
+   "ma": "W451",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/07/su-kien-trien-lam-ung-hoa-201.jpg": {
+   "ma": "W452",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Logo SKV trên vách gian hàng, màn LED, bảng cầm tay và áo đều là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/07/su-kien-trien-lam-ung-hoa-1.jpg": {
+   "ma": "W453",
+   "dau": "khong",
+   "ghi": "logo trong nội dung màn LED",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/07/Boi-canh-su-kien-wedding-fair-2023-e1690256449365.jpg": {
+   "ma": "W454",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/06/20220125024019183-min.jpg": {
+   "ma": "W455",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/06/IMG20230515163546-min-scaled.jpg": {
+   "ma": "W456",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/05/z4374355764951_0ee5b23ac6d251202ff2dbd611ab85a9-1-e1684980725262.jpg": {
+   "ma": "W457",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/z2374763169304_3c075bbe65b770e2ee4db31da4aec810.jpg": {
+   "ma": "W458",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/11%404x-1-scaled.jpg": {
+   "ma": "W459",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/5414e6416e7ea420fd6f.jpg": {
+   "ma": "W460",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/thiet-ke-logo.jpeg": {
+   "ma": "W461",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/tuoi-tho.jpg": {
+   "ma": "W462",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/trang-tri-shop-2.jpg": {
+   "ma": "W463",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/MUA-1-DUOC-3-2.png": {
+   "ma": "W464",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/6-100w.jpg": {
+   "ma": "W465",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12",
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/12/skv-goc-chieu.jpg": {
+   "ma": "W466",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/11/3784145f6f16a448fd07-1-scaled.jpg": {
+   "ma": "W467",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/nha-hat-trung-tam-tiec-cuoi-va-su-kien-star-galaxy.jpg": {
+   "ma": "W468",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/media.jpg": {
+   "ma": "W469",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/te.jpg": {
+   "ma": "W470",
+   "dau": "khong",
+   "ghi": "logo trong nội dung màn LED",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/quang-cao-ngoai-troi.jpg": {
+   "ma": "W471",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/IMG_20191212_163840.jpg": {
+   "ma": "W472",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/loi-the-tu-quang-cao-man-hinh-led-3.jpg": {
+   "ma": "W473",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2024/09/Cac-Yeu-To-Anh-Huong-Den-Do-Sang-Cua-Den-San-Khau-2.jpg": {
+   "ma": "W474",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/07/5-8.jpg": {
+   "ma": "W475",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2023/10/Bieu-dien-am-nhac-tren-san-khau-su-kien-ket-hop-man-hinh-led-va-anh-sang-1.jpg": {
+   "ma": "W476",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/to-chuc-le-ra-mat-san-pham-moi-e1535224631348-640x480-1.jpg": {
+   "ma": "W477",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2021/10/13019473019423799625706265608086.jpg": {
+   "ma": "W478",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=12"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Cong-Nghe-Ultra-Viewing-Angle-La-Gi.jpg": {
+   "ma": "W479",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/AOI-La-Gi.jpg": {
+   "ma": "W480",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/smt-La-Gi.jpg": {
+   "ma": "W481",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/CO-CQ-la-gi.jpg": {
+   "ma": "W482",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Packing-List-la-gi.jpg": {
+   "ma": "W483",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Tieu-chuan-RoHS.jpg": {
+   "ma": "W484",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/CE-la-gi.jpg": {
+   "ma": "W485",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Den-Hat-San-Khau.jpg": {
+   "ma": "W486",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Thi-Cong-Man-Hinh-LED-Phong-Hop-P1.5-Indoor-Tai-VPF-Viet-Nam.jpg": {
+   "ma": "W487",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/RGB-la-gi.jpg": {
+   "ma": "W488",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Co-nen-thue-den-trang-tri-cho-su-kien.jpg": {
+   "ma": "W489",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Top-nhung-Den-laser-nhay-theo-nhac-duoc-lua-chon-nhieu-nhat.jpg": {
+   "ma": "W490",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/SKV-Thi-Cong-Man-Hinh-Led-P4-Indoor-Tai-Nha-Hang-My-Hanh-Garden-Restaurant-Hoa-Binh.jpg": {
+   "ma": "W491",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/06/Chan-den-san-khau-la-gi.jpg": {
+   "ma": "W492",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/ap-rap-Cabin-Led-P3.91-Outdoor-Tai-Kho-SVK.jpg": {
+   "ma": "W493",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Thue-Man-Hinh-LED-San-Khau-Gia-Re.jpg": {
+   "ma": "W494",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/dia-chi-cho-thue-man-hinh-led-tai-Ha-Noi-uy-tin.jpg": {
+   "ma": "W495",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Mua-man-hinh-led-TPHCM.jpg": {
+   "ma": "W496",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Man-Hinh-LED-P1.53-Indoor-Cho-Nhu-Cau-Nao.jpg": {
+   "ma": "W497",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Co-may-loai-may-khoi-1500W.jpg": {
+   "ma": "W498",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Den-Dan-Loi-San-Khau-La-Gi.jpg": {
+   "ma": "W499",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/So-sanh-man-hinh-ghep-LED-va-man-hinh-ghep-LCD.jpg": {
+   "ma": "W500",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Thue-may-tao-khoi-uy-tin-gia-re-tai-Ha-Noi.jpg": {
+   "ma": "W501",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Matrix-Led-8x8-1.jpg": {
+   "ma": "W502",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Mua-man-hinh-led-tai-ha-noi-o-dau-uy-tin.jpg": {
+   "ma": "W503",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Module-led-ma-tran-5.jpg": {
+   "ma": "W504",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Man-Hinh-LED-Lon-Nhat-Viet-Nam.jpg": {
+   "ma": "W505",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Thu-tuc-nhap-khau-man-hinh-LED-moi-nhat-2024.jpg": {
+   "ma": "W506",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Tong-hop-Video-hieu-ung-man-hinh-led-dep-nhat-hien-nay.jpg": {
+   "ma": "W507",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Huong-dan-cach-tai-cai-dat-va-su-dung-phan-mem-Vmix.jpg": {
+   "ma": "W508",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Phan-mem-vMix-la-gi.jpg": {
+   "ma": "W509",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/But-trinh-chieu-man-hinh-led-la-gi.jpg": {
+   "ma": "W510",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Top-3-loai-man-hinh-trong-thang-may-thong-dung-nhat-2024.jpg": {
+   "ma": "W511",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/man-hinh-led-thang-may-la-gi.jpg": {
+   "ma": "W512",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/man-hinh-led-trong-thang-may.jpg": {
+   "ma": "W513",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Den-Laser-San-Khau-Can-Trong-Khi-Su-Dung-Thiet-Bi-Ghi-Hinh.jpg": {
+   "ma": "W514",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Box-Da-Nang-Novastar-MFN300-B-Co-Nhung-Chuc-Nang-Gi.jpg": {
+   "ma": "W515",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Phuong-phap-ket-noi-Box-Da-Nang-Novastar-MFN300-B-cho-man-led.jpg": {
+   "ma": "W516",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Card-Novastar-MON300-Phu-Hop-Cho-Cac-He-Thong-Man-Hinh-Led-Nao.jpg": {
+   "ma": "W517",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Chuc-Nang-Dac-Trung-Cua-Card-Man-Hinh-Led-Novastar-MON.jpg": {
+   "ma": "W518",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/05/Man-hinh-led-bi-nhieu-tin-hieu.jpg": {
+   "ma": "W519",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Do-tre-Latency-la-gi.jpg": {
+   "ma": "W520",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/6-Ly-Do-Can-Dau-Tu-Bo-Xu-Ly-H-Series-Cho-Du-An-Man-Hinh-LED-Co-Lon.jpg": {
+   "ma": "W521",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Top-5-Man-Hinh-Led-Phu-Hop-Cho-Trung-Tam-Mua-Sam.jpg": {
+   "ma": "W522",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Card-Phat-Tin-Hieu-Man-Hinh-LED-Dac-Diem-va-Chuc-Nang.jpg": {
+   "ma": "W523",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2024/04/3-Cach-Cai-Thien-Do-Ro-Net-Cua-Man-Hinh-Led-FullColor.jpg": {
+   "ma": "W524",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=6"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-hoi-truong-skv-1.jpg": {
+   "ma": "W525",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-hoi-truong-skv-6.jpg": {
+   "ma": "W526",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-dam-cuoi.jpg": {
+   "ma": "W527",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-quang-cao-ngoai-troi-skv-4.jpg": {
+   "ma": "W528",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11",
+    "/man-hinh-led-quang-cao/"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-led-quang-cao-ngoai-troi-skv-6.jpeg": {
+   "ma": "W529",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/10/mayphungbongbong.jpg": {
+   "ma": "W530",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/hieu-ung-may-phun-tuyet-tren-san-khau-2.jpg": {
+   "ma": "W531",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/So-sanh-may-phun-tuyet-3000W-va-3000W-moving.jpg": {
+   "ma": "W532",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/SKV-lap-dat-man0hinh-led-ben-xe-giap-bat-2-1067x800-1.jpg": {
+   "ma": "W533",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/skv-lap-dat-cabin-led-p3-indoor-2.jpg": {
+   "ma": "W534",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/hieu-ung-tuyet-cho-le-hoi-mua-dong.jpeg": {
+   "ma": "W535",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/canh-phim-co-hieu-ung-tuyet-roi-lang-man.jpeg": {
+   "ma": "W536",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/hieu-ung-kim-tuyen-trong-khai-truong-tuyet-dep.jpg": {
+   "ma": "W537",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/hieu-ung-kim-tuyen-trong-dam-cuoi.jpg": {
+   "ma": "W538",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/may-phun-kim-tuyen-SKV-C05-6.jpg": {
+   "ma": "W539",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/hieu-ung-tuyet-roi-san-khau-2.jpg": {
+   "ma": "W540",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/hieu-ung-tuyet-roi-san-khau-9.jpg": {
+   "ma": "W541",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/mua-man-hinh-led-gob-3.jpg": {
+   "ma": "W542",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/may-phun-tuyet-cho-khu-vui-choi.jpg": {
+   "ma": "W543",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/man-hinh-led-gob-skvlighting.jpg": {
+   "ma": "W544",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/man-hinh-led-gob-skvlighting-2.jpg": {
+   "ma": "W545",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/man-hinh-led-GOB-SKV-tai-trien-lam.jpg": {
+   "ma": "W546",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/man-hinh-led-GOB-cho-hoi-hop.jpg": {
+   "ma": "W547",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/kha-nang-hien-thi-man-hinh-Led-GOB.jpg": {
+   "ma": "W548",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/man-hinh-led-GOB-cho-khong-gian-trong-nha.jpg": {
+   "ma": "W549",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/Man-hinh-led-GOB-do-SKV-tai-tro-tai-triem-lam-ung-hoa.jpg": {
+   "ma": "W550",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/man-hinh-led-gob-1.jpg": {
+   "ma": "W551",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/cong-nghe-cabin-man-hinh-led-yestech-4-1.jpg": {
+   "ma": "W552",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2021/05/DJI_0383.jpg": {
+   "ma": "W553",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/09/SKV-thi-cong-he-thong-man-hinh-led-214-nguyen-xien-Cover.jpg": {
+   "ma": "W554",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/sga-bong-bong-scaled-1.jpg": {
+   "ma": "W555",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2021/05/may-phun-khoi-skv-400w-4.jpg": {
+   "ma": "W556",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2021/05/may-phun-khoi-skv-400w-8.jpg": {
+   "ma": "W557",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-tuyet-5000w-cong-suat-lon.jpg": {
+   "ma": "W558",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-tuyet-cong-suat-lon-1.jpg": {
+   "ma": "W559",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/dung-dich-tuyet-chinh-hang-1.jpg": {
+   "ma": "W560",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/thi-cong-lap-dat-man-hinh-led-nha-hang-phuong-dong-12.jpg": {
+   "ma": "W561",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/nen-mua-hay-thue-may-phun-tuyet.jpg": {
+   "ma": "W562",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/bao-gia-man-hinh-led.jpg": {
+   "ma": "W563",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/thong-tin-can-biet-ve-may-phun-tuyet.jpg": {
+   "ma": "W564",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11",
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-tuyet-cho-khu-vui-choi-5.jpg": {
+   "ma": "W565",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/hieu-ung-tuyet-roi-nhan-tao-check-in-cuc-dep.jpg": {
+   "ma": "W566",
+   "dau": "khong",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/may-phun-tuyet-1500W.jpg": {
+   "ma": "W567",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/he-thong-ong-gio-toa-chung-cu-1.jpg": {
+   "ma": "W568",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/thu-kin-ong-gio-2.jpeg": {
+   "ma": "W569",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2023/08/hieu-ung-khoi-phong-tra-1.jpg": {
+   "ma": "W570",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=11"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Man-hinh-quang-cao-chan-dung-Giai-phap-thu-hut-khach-hang-hieu-qua.jpg": {
+   "ma": "W571",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7",
+    "/man-hinh-led-quang-cao/"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Phan-Mem-VNNOX-Care.jpg": {
+   "ma": "W572",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Cach-Lap-Dat-Card-Nhan-Tin-Hieu-Man-Hinh-LED.jpg": {
+   "ma": "W573",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Yeu-To-Can-Xem-Xet-Khi-Lua-Chon-Card-Nhan-Tin-Hieu-Led.jpg": {
+   "ma": "W574",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Card-Nhan-Tin-Hieu-Man-Hinh-LED-La-Gi.jpg": {
+   "ma": "W575",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Chuc-nang-Mapping-card-nhan-tin-hieu-led-Novastar.jpg": {
+   "ma": "W576",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Phan-Mem-NovaLCT-1.jpg": {
+   "ma": "W577",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Man-Hinh-LED-San-La-Gi.jpg": {
+   "ma": "W578",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Cach-Ket-Noi-Cac-Loai-Tin-Hieu-Den-Man-Hinh-LED.jpg": {
+   "ma": "W579",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Man-Hinh-Led-Bi-Mo-Nguyen-nhan-Anh-Huong-va-Cach-Khac-Phuc.jpg": {
+   "ma": "W580",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Thuong-Hieu-Cung-Cap-Giai-Phap-Dieu-Khien-Man-Hinh-Led-Uy-Tin.jpg": {
+   "ma": "W581",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Kham-pha-cau-truc-co-ban-cua-he-thong-dieu-khien-LED.jpg": {
+   "ma": "W582",
+   "dau": "skv",
+   "ghi": "Góc trên phải có logo SKV màu cam gắn lên ảnh (chỉ SKV).",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/luu-y-khi-lap-dat-va-sua-chua-man-hinh-led-cong.jpg": {
+   "ma": "W583",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Nhung-bien-phap-bao-ve-man-hinh-LED-khoi-nhung-moi-de-doa-mang-va-hacking.jpg": {
+   "ma": "W584",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Cac-Yeu-To-Can-Xem-Xet-Khi-Mua-Den-Beam-Cho-San-Khau.jpg": {
+   "ma": "W585",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Cach-tao-cac-lop-voi-nguon-dau-vao-cho-Novastar-H-Series.jpg": {
+   "ma": "W586",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Nen-Thue-den-san-khau-hay-mua-moi.jpg": {
+   "ma": "W587",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Y-Nghia-cua-chi-so-chong-nuoc-cua-den-san-khau.jpg": {
+   "ma": "W588",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Den-led-san-khau-cau-xoay-cam-bien-nhac-la-gi.jpg": {
+   "ma": "W589",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Huong-Dan-Chon-Den-San-Khau-Ngoai-Troi-Phu-Hop-Cho-Moi-Su-Kien.jpg": {
+   "ma": "W590",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Review-Danh-Gia-Toan-Dien-Ve-Bo-Xu-Ly-Hinh-Anh-Novastar-H9.jpg": {
+   "ma": "W591",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/SKV-Thi-Cong-100m2-Man-Hinh-Led-P2-Indoor-Tai-Trung-Tam-Van-Hoa-Tinh-Ninh-Binh.jpg": {
+   "ma": "W592",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/04/Danh-gia-bo-xu-ly-hinh-anh-novastar-H5.jpg": {
+   "ma": "W593",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Review-Danh-Gia-Ve-Bo-Xu-Ly-Hinh-Anh-Novastar-H2.jpg": {
+   "ma": "W594",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Danh-gia-novastar-VC10.jpg": {
+   "ma": "W595",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Phan-Mem-ViPlex-Handy-Novastar-Thong-Tin-Tong-Quan-Cach-Su-Dung.jpg": {
+   "ma": "W596",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Thong-Tin-Tong-Quan-Cach-Su-Dung-Phan-Mem-ViPlex-Express-Novastar.jpg": {
+   "ma": "W597",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Phan-mem-VNNOX-Novastar.jpg": {
+   "ma": "W598",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Phan-Biet-Bo-Xu-Ly-Hinh-Anh-va-Bo-Dieu-Khien-Man-Hinh-LED.jpg": {
+   "ma": "W599",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Ung-dung-cua-novastar-VC4.jpg": {
+   "ma": "W600",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Danh-gia-novastar-VC4-6.jpg": {
+   "ma": "W601",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Chuc-Nang-Hot-Plug-Trong-Bo-Xu-Ly-Hinh-Anh-Novastar-H-Series-La-Gi-2.jpg": {
+   "ma": "W602",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Tong-Quan-Ve-Bo-Xu-Ly-Hinh-Anh-Novastar-H-Series.jpg": {
+   "ma": "W603",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/So-Sanh-bo-xu-ly-Novastar-VC2-VC4-VC6-VC10.jpg": {
+   "ma": "W604",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Tai-Sao-Can-Dau-Tu-Bo-Phat-Da-Phuong-Tien-Novastar-Taurus-Cho-Man-Hinh-LED.jpg": {
+   "ma": "W605",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/So-Sanh-Bo-Phat-Da-Phuong-Tien-Novastar-Taurus-TB1-4G-va-TB2-4G.jpg": {
+   "ma": "W606",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Novastar-VC2-su-dung-dieu-khien-man-led-nao.jpg": {
+   "ma": "W607",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Danh-gia-bo-xu-ly-hinh-anh-Novastar-VC2.jpg": {
+   "ma": "W608",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Tong-quan-ve-Trinh-Phat-Da-Phuong-Tien-Novastar-Taurus-Series-1.jpg": {
+   "ma": "W609",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Novastar-MCTRL600-duoc-su-dung-cho-he-thong-man-LED-nao.jpg": {
+   "ma": "W610",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Huong-Dan-Su-Dung-Va-Luu-Y-Lap-Dat-Bo-Chuyen-Doi-Soi-Quang-Novastar-CVT10.jpg": {
+   "ma": "W611",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/So-Sanh-Bo-Chuyen-Doi-Soi-Quang-Novastar-CVT10-S-va-CVT10-M.jpg": {
+   "ma": "W612",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Bo-Chuyen-Doi-Soi-Quang-La-Gi-1.jpg": {
+   "ma": "W613",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Danh-gia-Novastar-MCTRL600.jpg": {
+   "ma": "W614",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Novastar-MCTRL600-Lua-chon-ly-tuong-cho-man-hinh-LED-quang-cao.jpg": {
+   "ma": "W615",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7",
+    "/man-hinh-led-quang-cao/"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Online-Hay-Offline.jpg": {
+   "ma": "W616",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cac-Yeu-Cau-Ve-Thong-So-Ky-Thuat-Doi-Voi-Man-Hinh-LED-Quang-Cao.jpg": {
+   "ma": "W617",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7",
+    "/man-hinh-led-quang-cao/"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Led-7-doan-la-gi-cau-tao-va-nguyen-ly-hoat-dong.jpg": {
+   "ma": "W618",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Khung-man-hinh-led-la-gi.jpg": {
+   "ma": "W619",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Poster-La-Gi.jpg": {
+   "ma": "W620",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Phong-Ngua-Chay-No-Man-Hinh-LED-3.jpg": {
+   "ma": "W621",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cac-Loai-Vat-Lieu-San-Xuat-Tu-Cabin-Led.jpg": {
+   "ma": "W622",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Hinh-Khoi-La-Gi.jpg": {
+   "ma": "W623",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Su-Dung-Man-Hinh-Led-Lam-Phong-Nen-Trong-San-Xuat-Ao.jpg": {
+   "ma": "W624",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/PCB-va-FPC-la-gi.jpg": {
+   "ma": "W625",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/man-hinh-led-di-dong-la-gi.jpg": {
+   "ma": "W626",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2024/03/man-hinh-led-tuong-tac-4.jpg": {
+   "ma": "W627",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=7"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Tong-Hop-Cac-Bo-Xu-Ly-Hinh-Anh-Dong-V-Series-Chinh-Hang-Novastar.jpg": {
+   "ma": "W628",
+   "dau": "skv",
+   "ghi": "Không có logo hay dấu \"SKV Lighting & Effect\". Đây là ảnh đồ họa, chân ảnh in thông tin công ty có chữ \"SKV Lighting\" và \"SKV Tinh Hoa Sân Khấu Việt\", là chữ được thiết kế thêm có tên SKV, nên xếp nhóm chỉ có SKV.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Nhung-loi-man-hinh-Led-thuong-gap.jpg": {
+   "ma": "W629",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/man-hinh-led-3d-skv-2.jpg": {
+   "ma": "W630",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/So-sanh-may-phun-tuyet-1500W-cao-cap-SKV-va-gia-re-2.jpg": {
+   "ma": "W631",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/SKV-Cung-Cap-40m2-Cabin-Led-GOB-P3.076-Cho-Doi-Tac.jpg": {
+   "ma": "W632",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/SKV-cung-cap-may-phun-tuyet-tai-214-nguyen-xien-11-1.jpg": {
+   "ma": "W633",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Thuong-hieu-yellowriver-1.jpg": {
+   "ma": "W634",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Boc-Tach-Dac-Diem-Cau-Tao-Va-Chuc-Nang-Cua-Den-Moving-Head-Beam-380w-1.jpg": {
+   "ma": "W635",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Kham-Pha-Chuc-Nang-Cac-Dong-Den-San-Khau-Chuyen-Nghiep.jpg": {
+   "ma": "W636",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/huong-dan-mua-den-par-led.jpg": {
+   "ma": "W637",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/top-5-den-par-led-san-khau-dang-tot-nhat.jpg": {
+   "ma": "W638",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Mua-den-san-khau-o-dau-uy-tin.jpg": {
+   "ma": "W639",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Nhung-loi-co-ban-hay-gap-khi-su-dung-Den-Moving-Head-Beam-2.jpg": {
+   "ma": "W640",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Nhung-Loi-Hay-Gap-Khi-Su-Dung-Den-Par-Led-Va-Cach-Khac-Phuc-5.jpg": {
+   "ma": "W641",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/SKV-thi-cong-man-hinh-LED-GOB-P1.86-tai-MEGASOUND-2.jpg": {
+   "ma": "W642",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Thi-cong-lap-dat-man-hinh-led-P1.538-tai-Trang-Tien-Plaza-4-1.jpg": {
+   "ma": "W643",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Trang-tien-Plaza.jpg": {
+   "ma": "W644",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Den-Par-Led-24x10w-4in1-YR-P1024QD-1.jpg": {
+   "ma": "W645",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Biển \"#SKVLighting\" gắn trên tường là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Kham-pha-Den-Par-Led-54-RGBW-Slim-YR-P0354S-YellowRiver.jpg": {
+   "ma": "W646",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Den-moving-head-beam-230-YR-230BM-YellowRiver-1.jpg": {
+   "ma": "W647",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Biển \"#SKVLighting\" và bảng hiệu SKV trên tường là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Tinh-nang-Zoom-noi-bat-tren-den-Par-Led-18x10w-YR-N18Z-4in1-RGBW.jpg": {
+   "ma": "W648",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/tong-hop-den-par-led-pho-bien-nhat-6.jpg": {
+   "ma": "W649",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/thi-cong-lap-dat-man-hinh-led-o-hoc-vien-quoc-phong.jpg": {
+   "ma": "W650",
+   "dau": "khong",
+   "ghi": "logo trong nội dung màn LED",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/so-sanh-den-par-led-54x3w-7.jpg": {
+   "ma": "W651",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/So-sanh-den-par-cob-led-4x50W-YR-D04M-va-YR-N04M-4.jpg": {
+   "ma": "W652",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2021/06/Yellow-River-5-e1699439154389.jpg": {
+   "ma": "W653",
+   "dau": "khong",
+   "ghi": "Không có dấu gắn lên ảnh. Logo SKV là một phần nội dung của giấy chứng nhận Yellow River (tên đơn vị được cấp), không phải dấu nước.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Man-hinh-led-trong-suot-len-tran-cac-toa-nha-noi-bat.jpg": {
+   "ma": "W654",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10",
+    "/man-hinh-led-quang-cao/"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Man-hinh-led-trong-suot-lam-noi-bat-cac-cua-hang.jpg": {
+   "ma": "W655",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/So-sang-man-hinh-led-trong-suot-va-truyen-thong.jpg": {
+   "ma": "W656",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Man-hinh-led-trong-suot-man-hinh-led-luoi-tai-trung-tam-thuong-mai.jpg": {
+   "ma": "W657",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/man-hinh-led-trong-suot-la-gi.jpg": {
+   "ma": "W658",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/11/Nhung-luu-y-khi-lua-chon-dung-dich-tuyet.jpg": {
+   "ma": "W659",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/May-phun-tuyet-nhan-tao-cho-mua-noel.jpg": {
+   "ma": "W660",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/may-phun-tuyet-cho-noel.jpg": {
+   "ma": "W661",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-luoi-trong-suot-p391-outdoor.jpg": {
+   "ma": "W662",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/thi-cong-lap-dat-man-hinh-led-P2-indoor-o-50-hang-bun.jpg": {
+   "ma": "W663",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/may-phun-tuyet-cho-truong-dai-hoc-712x400-1.jpg": {
+   "ma": "W664",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/Cabinh-led-P4-outdoor-2-cua-2.jpg": {
+   "ma": "W665",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/thi-cong-lap-dat-man-hinh-Led-P2.5-indoor-cho-bo-tu-lenh-bien-phong-6-1.jpg": {
+   "ma": "W666",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2023/10/man-hinh-Led-cho-le-hoi-halowen-3.jpg": {
+   "ma": "W667",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=10"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Hieu-Chinh-Man-Hinh-Led-La-Gi.jpg": {
+   "ma": "W668",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Hieu-chuan-tung-diem-anh-man-hinh-led-la-gi.jpg": {
+   "ma": "W669",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Chi-so-hoan-mau-CRI-la-gi.jpg": {
+   "ma": "W670",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Do-sau-mau-man-led-la-gi.jpg": {
+   "ma": "W671",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Do-Chinh-Xac-Mau-Sac-La-Gi.jpg": {
+   "ma": "W672",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Rap-Chieu-Phim.jpg": {
+   "ma": "W673",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Do-sang-man-hinh-led-la-gi.jpg": {
+   "ma": "W674",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Huong-dan-cach-thay-bong-den-cho-den-Beam-230.jpg": {
+   "ma": "W675",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/5-che-do-dieu-khien-pho-bien-cua-den-san-khau.jpg": {
+   "ma": "W676",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Do-tuong-phan-la-gi-Cach-chon-do-tuong-phan-man-Led-phu-hop.jpg": {
+   "ma": "W677",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Den-beam-230.jpg": {
+   "ma": "W678",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Top-5-Phan-Mem-Dieu-Khien-Man-Hinh-LED-Pho-Bien-De-Dung.jpg": {
+   "ma": "W679",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/man-hinh-led-tron-la-gi.jpg": {
+   "ma": "W680",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Chon-kich-thuoc-man-hinh-Led.jpg": {
+   "ma": "W681",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cong-Ket-Noi-Pho-Bien-Cua-Bo-Xu-Ly-Video.jpg": {
+   "ma": "W682",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Tai-Sao-Can-Su-Dung-Bo-Xu-Ly-Video-Cho-Man-Hinh-LED.jpg": {
+   "ma": "W683",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cach-Lua-Chon-Bo-Xu-Ly-Video-Man-Hinh-LED-Phu-Hop.jpg": {
+   "ma": "W684",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/man-hinh-led-chay-chu-la-gi.jpg": {
+   "ma": "W685",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cac-Phuong-Phap-Lap-Dat-Man-Hinh-LED-Pho-Bien-18.jpg": {
+   "ma": "W686",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Nhung-Van-De-Lien-Quan-Den-Man-Hinh-Led-Cong.jpg": {
+   "ma": "W687",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Soft-Module-Led-Dac-Diem-San-Xuat-Chuc-Nang-Ung-Dung.jpg": {
+   "ma": "W688",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Man-Hinh-Led-Cong-nhung-thong-Tin-Can-Biet.jpg": {
+   "ma": "W689",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Hien-tuong-nhieu-song-nuoc-khi-quay-chup-man-hinh-led.jpg": {
+   "ma": "W690",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Bao-Tri-Man-Hinh-Led-Phia-Truoc-Phia-Sau.jpg": {
+   "ma": "W691",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Cach-Tinh-Do-Phan-Giai-Cua-Man-Hinh-LED-4.jpg": {
+   "ma": "W692",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Chuc-Nang-va-Vai-Tro-cua-IC-Dieu-Khien-trong-Man-Hinh-LED.jpg": {
+   "ma": "W693",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Khac-Phuc-Su-Co-Man-Hinh-Led-Bi-Den.jpg": {
+   "ma": "W694",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Giai-Phap-Giam-Thieu-O-Nhiem-Anh-Sang-Tu-Man-Hinh-Led.jpg": {
+   "ma": "W695",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/03/Co-Nen-Man-Hinh-Led-Pixel-Nho-Cho-Phong-Dieu-Khien.jpg": {
+   "ma": "W696",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Lap-dat-man-hinh-led-phong-dieu-khien.jpg": {
+   "ma": "W697",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Nen-chon-den-Par-Led-hay-den-Par-Halogen.jpg": {
+   "ma": "W698",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Cach-Bao-Ve-Man-Hinh-Led-Cua-Ban-Khoi-Do-Am-4.jpg": {
+   "ma": "W699",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Anh-huong-cua-hieu-ung-Moire-den-hien-thi-va-trai-nghiem-man-LED.jpg": {
+   "ma": "W700",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Loi-Moire-tren-man-hinh-LED.jpg": {
+   "ma": "W701",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Nhung-Luu-Y-Khi-Su-Dung-Va-Bao-Tri-Ban-Dieu-Khien-Anh-Sang.jpg": {
+   "ma": "W702",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/den-chop-den-nhay-la-gi.jpg": {
+   "ma": "W703",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Su-khac-biet-giua-den-moving-head-beam-va-Par-Led.jpg": {
+   "ma": "W704",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/RDM-la-gi-Vai-tro-cua-RDM.jpg": {
+   "ma": "W705",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Loi-May-Phun-Khoi-Qua-Manh-Hoac-Qua-Yeu.jpg": {
+   "ma": "W706",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Bi-Quyet-Lap-Trinh-Va-Dieu-Khien-He-Thong-Den-Moving-Head-Beam.jpg": {
+   "ma": "W707",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/May-phun-khoi-khong-tao-ra-khoi.jpg": {
+   "ma": "W708",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/LED-Video-Processor-Dinh-Nghia-Tinh-nang-Va-Nhiem-Vu.jpg": {
+   "ma": "W709",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Yeu-To-Anh-Huong-Den-Muc-Tieu-Thu-Dien-Nang-Cua-Man-LED-1.jpg": {
+   "ma": "W710",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Phan-loai-Cach-Thuc-Hoat-Dong-Thiet-Lap-va-Danh-Gia-Bo-dieu-khien-LED-Novastar.jpg": {
+   "ma": "W711",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/5-Meo-De-tiet-kiem-Muc-Dien-Nang-Tieu-Thu-Cua-Man-Led.jpg": {
+   "ma": "W712",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Bo-dieu-khien-man-hinh-LED-Novastar-Loi-ich-Cac-bien-phap-an-toan-khi-su-dung.jpg": {
+   "ma": "W713",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/The-gui-va-the-nhan-tin-hieu-man-hinh-LED-Novastar.jpg": {
+   "ma": "W714",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Huong-dan-bao-duong-may-phun-khoi.jpg": {
+   "ma": "W715",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc phóng to: không có logo hay dấu nước. Chữ \"SKV-1500W DMX\" in trên thân máy, là vật trong cảnh.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/sua-loi-may-phun-khoi-phun-ra-nuoc.jpg": {
+   "ma": "W716",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Thi-Cong-Man-Hinh-Led-P5-Outdoor-Tai-Truong-THCS-Phuong-Cach.jpg": {
+   "ma": "W717",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Bit-depth-la-gi.jpg": {
+   "ma": "W718",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Cong-nghe-Pixel-Sharing-Engines-cua-Ledman.jpg": {
+   "ma": "W719",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Tim-hieu-Cong-Nghe-Virtual-COB-Trong-Dong-DS-Indoor-Series-Ledman.jpg": {
+   "ma": "W720",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Man-hinh-Led-co-tuoi-tho-bao-lau.jpg": {
+   "ma": "W721",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/4-Dac-Tinh-cua-Dong-KCII-Indoor-Cua-Thuong-Hieu-Ledman.jpg": {
+   "ma": "W722",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Ice-Screen-Man-Hinh-LED-Bang-Tan-Nhiet.jpg": {
+   "ma": "W723",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Man-hinh-MicroLED-la-gi.jpg": {
+   "ma": "W724",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=8"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Pixel-Pitch-la-gi.jpg": {
+   "ma": "W725",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/loi-man-hinh-led-chet-diem-anh.jpg": {
+   "ma": "W726",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Huong-Dan-Cach-Ve-Sinh-Man-Hinh-LED.jpg": {
+   "ma": "W727",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Loi-Man-Hinh-Led-Bi-Nhiem-Tu.jpg": {
+   "ma": "W728",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Nhiet-Do-Mau-trong-Man-Hinh-LED.jpg": {
+   "ma": "W729",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/khac-biet-giua-cong-nghe-LED-COB-thong-thuong-va-Chip-Lat-COB.jpg": {
+   "ma": "W730",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Nhung-Dieu-Can-Biet-Ve-Cong-Nghe-Hien-Thi-Super-COB-cua-Ledman.jpg": {
+   "ma": "W731",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/02/Cong-Nghe-Man-Hinh-Led-COB-va-Super-COB-tu-Ledman.jpg": {
+   "ma": "W732",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-p2.5-hoi-truong-cho-hoc-vien-chinh-sach-6.jpg": {
+   "ma": "W733",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Lap-dat-man-hinh-led-P5-Indoor-Tai-Nha-Hang-Hoai-Duc-Ha-Noi.jpg": {
+   "ma": "W734",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/thi-cong-lap-dat-7-Man-Hinh-Led-Tai-To-Hop-Khach-San-5-sao-Sea-Stars-Ha-Long.jpg": {
+   "ma": "W735",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Tieu-chuan-chong-nuoc-phu-hop-cho-man-hinh-Led.jpg": {
+   "ma": "W736",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Nhung-dac-tinh-noi-bat-cua-man-hinh-led-cho-thue.jpg": {
+   "ma": "W737",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Chuc-Nang-SPOT-BEAM-WASH-Trong-Den-san-khau-la-gi-2.jpg": {
+   "ma": "W738",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/May-Phun-Phao-Dien-Lanh-Tat-Ca-Nhung-Thong-Tin-Can-Biet.jpg": {
+   "ma": "W739",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc phóng to: không có logo hay dấu nước SKV nào.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Bo-Dieu-Khien-DMX-Nhung-Thong-Tin-Can-Biet-Cho-Nguoi-Moi.jpg": {
+   "ma": "W740",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Tim-hieu-ve-Goc-nhin-man-hinh-led-va-cach-dat-duoc-goc-nhin-toi-uu-4.jpg": {
+   "ma": "W741",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/SKV-Thi-Cong-Man-Hinh-Led-P3-Indoor-Tai-Thanh-Xuan-Ha-Noi.jpg": {
+   "ma": "W742",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Top-Cac-Dong-Man-Hinh-Led-Studio-Duoc-Ua-Chuong-Nhat.jpg": {
+   "ma": "W743",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/nen-mua-den-san-khau-cu-hay-moi.jpg": {
+   "ma": "W744",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/Man-hinh-led-cho-phim-truong-Studio-4.jpg": {
+   "ma": "W745",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc phóng to: không có logo hay dấu nước SKV nào.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2024/01/So-Sanh-Nhanh-Cac-Cong-Nghe-Man-hinh-LED-SMD-DIP-COB-va-GOB.jpg": {
+   "ma": "W746",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/6-Yeu-To-Anh-Huong-Den-Gia-Man-Hinh-LED-4.jpg": {
+   "ma": "W747",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Ty-le-khung-hinh-cua-man-hinh-Led.jpg": {
+   "ma": "W748",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/phuong-phap-cai-thien-toc-do-lam-moi-cua-man-hinh-led.jpg": {
+   "ma": "W749",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Toc-Do-Lam-Moi-Va-Giai-Nghia-Cac-Chi-So-1920Hz-3840Hz-va-7680Hz-Trong-Man-Hinh-LED.jpg": {
+   "ma": "W750",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Tam-quan-trong-cua-do-phan-giai-man-hinh-led.jpg": {
+   "ma": "W751",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Yeu-to-anh-huong-den-do-phan-giai-man-hinh-Led.jpg": {
+   "ma": "W752",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/khung-treo-den-san-khau-1.jpg": {
+   "ma": "W753",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Thang-Do-Xam-Man-Hinh-Led-Nhung-Thong-Tin-Can-Biet-p2.jpg": {
+   "ma": "W754",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Thang-Do-Xam-Man-Hinh-Led-Nhung-Thong-Tin-Can-Biet-p1.jpg": {
+   "ma": "W755",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/4-Van-De-Nhat-Dinh-Can-Luu-Tam-Truoc-Khi-Mua-Man-Hinh-LED-2.jpg": {
+   "ma": "W756",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc phóng to: không có logo hay dấu nước SKV nào.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Diem-Khac-Biet-Giua-Man-Hinh-Led-Tuong-Tac-Va-Man-Hinh-LED-Truyen-Thong-2.jpg": {
+   "ma": "W757",
+   "dau": "khong",
+   "ghi": "Toàn ảnh và 4 góc phóng to: không có logo hay dấu nước SKV nào.",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Den-chiet-danh-mat-san-khau.jpg": {
+   "ma": "W758",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/5-Tieu-Chi-Danh-Gia-Chat-Luong-Man-Hinh-LED-Trong-Suot-2.jpg": {
+   "ma": "W759",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/nhung-luu-y-khi-khi-van-chuyen-va-lap-dat-man-Led-trong-suot.jpg": {
+   "ma": "W760",
+   "dau": "skv",
+   "ghi": "Góc trên phải có logo SKV màu cam gắn lên ảnh (chỉ SKV).",
+   "rà": "12/12 lượt 3 (ảnh gốc cỡ lớn + 4 góc phóng to)",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Man-Hinh-Led-Trong-Suot-Dot-Nhien-Bi-Nhiem-Nuoc-2.jpg": {
+   "ma": "W761",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/cac-bien-phap-an-toan-cho-man-hinh-led-ngoai-troi.jpg": {
+   "ma": "W762",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Leyard-4.jpg": {
+   "ma": "W763",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/cabin-module-led-Leyard-MG-Series-6-e1703497432780.jpg": {
+   "ma": "W764",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Man-Hinh-LED-P3.91-Indoor-Tai-Nha-Thi-Dau-Huyen-Thanh-Tri-8.jpg": {
+   "ma": "W765",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Thi-cong-lap-dat-man-hinh-Led-Tivi-Ghe-cho-ben-xe-khach-My-Dinh.jpg": {
+   "ma": "W766",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/cho-thue-may-phun-tuyet-gia-re-tai-ha-noi.jpg": {
+   "ma": "W767",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/den-san-khau-mini.jpg": {
+   "ma": "W768",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Tai-sao-nen-mua-den-Moving-Head-Beam-450w-YRV-–-B450.jpg": {
+   "ma": "W769",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/nhung-tieu-chi-lua-chon-man-hinh-Led-san-khau.jpg": {
+   "ma": "W770",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2023/12/Chuc-nang-tinh-chinh-luu-luong-Diem-khac-biet-tao-nen-gia-tri-cua-may-phun-tuyet-1500w-SKV.jpg": {
+   "ma": "W771",
+   "dau": "skv",
+   "rà": "12/12 lượt 2",
+   "dung": [
+    "/tin-tuc/?trang=9"
+   ]
+  },
+  "/wp-content/uploads/2021/06/z2541716743312_3b2b68903475113769aa349042113516-scaled-e1760669047598.jpg": {
+   "ma": "SN1",
+   "dau": "khong",
+   "ghi": "Ảnh đại diện mới gắn cho bài tiệc sinh nhật theo quý (ảnh đính kèm WP #2727 của bài #2707). Xem cỡ gốc: không có dấu nước; không có logo SKV trong ảnh.",
+   "rà": "12/12 lượt 3",
+   "dung": [
+    "/tin-tuc/?trang=15",
+    "/hoat-dong-doanh-nghiep/?trang=2"
+   ]
+  }
+ }
+}

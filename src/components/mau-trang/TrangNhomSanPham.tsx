@@ -24,6 +24,7 @@ import { khongGianGiaiPhap } from "@/lib/heThongKhongGian";
 import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiHoiDap } from "./KhoiHoiDap";
+import { KhoiBoc, KhungHub } from "@/components/khung-hub/KhungHub";
 import { docKhongGian, moDauKhongGian, KhoiBaiKhongGian, KhoiDuAnKhongGian, KhoiHeThong, MucLucKhongGian } from "./KhoiKhongGian";
 import { MoRong } from "./MoRong";
 import { ThanhPhanTrang } from "./ThanhPhanTrang";
@@ -229,8 +230,11 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
     </>
   );
 
-  return (
-    <main className={`container ${mauSwitcher ? v.trang : ""}`}>
+  // 12/12: trang giải pháp theo không gian (hub con của Giải pháp) dùng khung hub + nền geo2 như /giai-phap/; danh mục
+  // sản phẩm, trang hãng và mẫu switcher giữ nguyên bố cục cũ (laKg = false → KhoiBoc trả nguyên phần bên trong).
+  const laKg = Boolean(dKg) && !mauSwitcher;
+  const than = (
+    <>
       <JsonLd
         nodes={[
           {
@@ -247,6 +251,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           },
         ]}
       />
+      <KhoiBoc bat={laKg}>
       <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""} ${coCot ? m.dauGon : ""} ${mauSwitcher ? v.gioiThieu : ""}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
@@ -317,7 +322,9 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
       </div>
 
       {dKg ? <MucLucKhongGian d={dKg} soSp={coDsSp ? bl.tong : 0} /> : null}
+      </KhoiBoc>
 
+      <KhoiBoc bat={laKg}>
       <div className={mauSwitcher ? v.noiDung : coCot ? m.boCuc : undefined}>
         <div className={m.chinh}>
           {/* Nhóm có nhóm con: hàng ô "Các loại …" (ảnh, tên, số sản phẩm) như trang danh mục Nam Long. */}
@@ -454,9 +461,13 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} baoGia={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
         ) : null}
       </div>
+      </KhoiBoc>
       {dKg ? (
         <>
-          <KhoiHeThong d={dKg} tenKhongGian={thuongDau(n.ten)} />
+          <KhoiBoc bat={laKg}>
+            <KhoiHeThong d={dKg} tenKhongGian={thuongDau(n.ten)} />
+          </KhoiBoc>
+          {/* Dự án, bài viết: phần nằm trên nền be, mỗi mục một thẻ trắng (tự mang data-hub). */}
           <KhoiDuAnKhongGian d={dKg} loai={kgCfg!.khongGian[0]} />
           <KhoiBaiKhongGian d={dKg} tenKhongGian={thuongDau(n.ten)} />
         </>
@@ -464,6 +475,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
       {/* Thiết kế lại 23/11: danh sách sản phẩm lên trước; hướng dẫn chọn, cấu hình, sai lầm thường gặp gom sau danh sách,
           dài thì thu gọn ("Xem thêm"). */}
       {ndGp?.cauHinh?.length || (!laHang && nd?.cachChon?.length) || ndGp?.luuY?.length ? (
+        <KhoiBoc bat={laKg}>
         <div className={s.vungHuongDan}>
           <MoRong cao={720} nhan="hướng dẫn">
       {ndGp?.cauHinh?.length ? (
@@ -519,6 +531,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
       ) : null}
           </MoRong>
         </div>
+        </KhoiBoc>
       ) : null}
       {/* Trang hãng 27/11: dòng "Phân phối chính hãng" đã ở đầu trang — khối cuối chỉ hiện khi có chi tiết giấy đã xác minh. */}
       {coPhanPhoiHang && (coGiay || !laHang) ? (
@@ -547,11 +560,22 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </section>
       ) : null}
       {dKg ? null : <KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"} />}
-      {laGiaiPhap ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} tieuDe="Thương hiệu phù hợp" /> : null}
-      {laGiaiPhap ? <KhoiQuyTrinh /> : null}
+      {laGiaiPhap ? (
+        <KhoiBoc bat={laKg}>
+          <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} tieuDe="Thương hiệu phù hợp" />
+        </KhoiBoc>
+      ) : null}
+      {laGiaiPhap ? (
+        <KhoiBoc bat={laKg}>
+          <KhoiQuyTrinh />
+        </KhoiBoc>
+      ) : null}
       {dKg ? null : <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${thuongDau(n.ten)}`} />}
       {laHang && th ? <KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} /> : null}
-      <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
-    </main>
+      <KhoiBoc bat={laKg}>
+        <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
+      </KhoiBoc>
+    </>
   );
+  return laKg ? <KhungHub>{than}</KhungHub> : <main className={`container ${mauSwitcher ? v.trang : ""}`}>{than}</main>;
 }
