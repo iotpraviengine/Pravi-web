@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { cacheTag } from "next/cache";
 import QRCode from "qrcode";
 
 import { FormBaoGia } from "@/components/FormBaoGia";
 import { KhoiDau, KhungHub, Mui } from "@/components/khung-hub/KhungHub";
 import { layPayload } from "@/components/mau-trang/chung";
 import { docLienHe } from "@/lib/lienHe";
+import { tag } from "@/lib/revalidate";
 import { siteUrl, TEN_HIEN_THI } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,6 +18,8 @@ export const metadata: Metadata = {
 
 /** Tên các hãng SKV là nhà phân phối chính thức (ThuongHieu.vaiTro) — dòng "Phân phối chính hãng" của bảng liên hệ. */
 async function hangPhanPhoi(): Promise<string[]> {
+  "use cache"; // bản production dựng sẵn /lien-he: đọc CSDL không cache làm hỏng prerender
+  cacheTag(tag.timKiem); // ThuongHieu afterChange làm mới tag này
   try {
     const payload = await layPayload();
     const r = await payload.find({ collection: "thuong-hieu", where: { vaiTro: { equals: "nha-phan-phoi-chinh-thuc" } }, limit: 12, depth: 0, sort: ["ten"], overrideAccess: false, select: { ten: true } });
