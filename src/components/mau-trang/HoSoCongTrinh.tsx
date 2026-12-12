@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liên kết nội bộ dùng thẻ a thường (không prefetch), như phần còn lại của khung hub */
 import type { CSSProperties } from "react";
+import type { Where } from "payload";
 
 import { JsonLd } from "@/components/JsonLd";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -10,9 +11,10 @@ import { absolute } from "@/lib/site";
 import XAC_NHAN from "@/components/khung-hub/du-lieu/da-xac-nhan.json";
 import { KhoiDauMo, KhungHub, LienHeGon, Mui } from "@/components/khung-hub/KhungHub";
 import { CHON_CT, TheCongTrinh, type CtThe } from "@/components/khung-hub/TheCongTrinh";
+import { TheTin } from "@/components/khung-hub/TheKhung";
 
 import { AlbumCongTrinh, type AnhAlbum } from "./AlbumCongTrinh";
-import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, type Ref } from "./chung";
+import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, ngayVN, type Ref } from "./chung";
 import { anhBiaCongTrinh, dichCongTrinh, nhanKhongGian, srcAnhAlbum, type AnhAlbumCt } from "./TrangCongTrinh";
 
 /**
@@ -141,7 +143,7 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
     ...(ketQuaNgan ? [{ ten: "Kết quả bàn giao", gt: ketQuaNgan }] : []),
   ].filter((x, i, ds) => x.gt.trim() && x.ten.trim() && ds.findIndex((y) => y.ten === x.ten) === i && !meta.some((m) => m.gt.trim().toLowerCase() === x.gt.trim().toLowerCase()));
   const loaiTuVan = /đèn chiếu|đèn sân khấu/i.test(ct.ten) && !/LED/.test(ct.ten) ? "Đèn sân khấu" : "Màn hình LED";
-  const tuongTu = await congTrinhTuongTu(payload, ct);
+  const [tuongTu, baiVe] = await Promise.all([congTrinhTuongTu(payload, ct), baiVeDuAn(payload, ct, bai.id)]);
   const coCongViec = Boolean(ct.yeuCau?.length || ct.giaiPhap?.length || (ct.ketQua?.length && !ketQuaNgan) || bang.length);
   // Mục cuối của đường dẫn: tên nơi lắp ("nhà hàng Mỹ Hạnh Garden") thay cho cả tên dự án dài.
   const tenNgan = ct.ten.split(/ tại /i)[1]?.split(",")[0]?.trim() || ct.ten;
@@ -309,6 +311,29 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
         </section>
       ) : null}
 
+      {baiVe.length ? (
+        <section className="khoi trang" aria-labelledby="bai-ve" data-trong="">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Bài viết</p>
+              <h2 id="bai-ve">Đọc thêm về dự án này</h2>
+            </div>
+          </div>
+          <div className="luoi-the">
+            {baiVe.map((b, i) => (
+              <TheTin
+                key={b.id}
+                i={i}
+                href={duongDanChuan(b.slug)}
+                anhUrl={b.anh}
+                tieuDe={b.tieuDe}
+                ngay={[b.ngayDang ? ngayVN(b.ngayDang) : "", b.nhan].filter(Boolean).join(" · ")}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {tuongTu.length ? (
         <section className="khoi sang" aria-labelledby="khac" data-trong="">
           <div className="dau-muc" data-hien="">
@@ -336,6 +361,74 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
       />
     </KhungHub>
   );
+}
+
+type BaiVe = { id: number; tieuDe: string; slug: string; ngayDang?: string | null; anh?: string | null; nhan: string };
+const khongDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/\s+/g, " ").trim();
+// Tên tỉnh/thành và tên chung chung: quá rộng để coi là "nói về dự án này".
+const TEN_RONG = /^(ha noi|tp\.? ?hcm|bac ninh|bac giang|dien bien|hung yen|hoa binh|ninh binh|ha long|da nang|doi tac.*)$/;
+// Bài chỉ nhắc tên công trình trong danh sách quảng cáo (mua ở đâu, tiêu chí chọn…): không tính.
+const BAI_LIET_KE = /mua màn hình|ở đâu|địa chỉ|uy tín|tiêu chí|báo giá/i;
+
+/**
+ * Bài viết khác về dự án (Mạnh 12/12: thêm góc nhìn ngoài thiết bị và quá trình lắp): bài cùng nơi lắp (tên nơi lắp trong
+ * tiêu đề), bài có nhắc tới nơi lắp trong nội dung (chỉ khi tên nơi lắp đủ riêng, từ 3 chữ: "Cầu Giấy" là cả quận), rồi tối đa
+ * 2 bài về thiết bị của dự án (mã thiết bị đứng riêng trong tiêu đề: VC2 không khớp VC24). Chỉ ghép lúc hiển thị, không ghi
+ * vào CSDL. Tối đa 4 bài.
+ */
+async function baiVeDuAn(payload: Awaited<ReturnType<typeof layPayload>>, ct: CongTrinhHoSo, idBai: number | string): Promise<BaiVe[]> {
+  const tai = (ct.ten.split(/ tại /i)[1] ?? ct.ten.split(/ cho /i)[1] ?? "").trim();
+  const noi = [tai.split(",")[0], ct.diaDiem?.split(",")[0]]
+    .map((x) => x?.trim() ?? "")
+    .filter((x, i, ds) => x.length >= 6 && !TEN_RONG.test(khongDau(x)) && ds.findIndex((y) => khongDau(y ?? "") === khongDau(x)) === i);
+  const ma = [...new Set([ct.ten, ...(ct.cauHinh ?? []).map((c) => c.thietBi)].flatMap((s) => s.match(/\b[A-Z]{2,}[A-Z0-9]*\d[\w.]*\b/g) ?? []))].filter(
+    (x) => !/^(SMD|IP|MBI)/.test(x),
+  );
+  if (!noi.length && !ma.length) return [];
+  const tim = async (where: Where[]) =>
+    where.length
+      ? ((
+          await payload.find({
+            collection: "bai-viet",
+            where: { and: [{ id: { not_equals: idBai } }, { or: where }] },
+            limit: 12,
+            depth: 0,
+            sort: ["-ngayDang", "-id"],
+            overrideAccess: false,
+            select: { tieuDe: true, slug: true, ngayDang: true, anhDaiDien: true },
+          })
+        ).docs as unknown as { id: number; tieuDe: string; slug: string; ngayDang?: string | null; anhDaiDien?: number | null }[])
+      : [];
+  const [cungNoi, veThietBi, nhacToi] = await Promise.all([
+    tim(noi.map((x) => ({ tieuDe: { contains: x } }))),
+    tim(ma.map((x) => ({ tieuDe: { contains: x } }))),
+    tim(noi.filter((x) => x.split(/\s+/).length >= 3).map((x) => ({ noiDung: { contains: x } }))),
+  ]);
+  const daCo = new Set<number>();
+  const ds: (Omit<BaiVe, "anh"> & { idAnh?: number | null })[] = [];
+  const them = (r: typeof cungNoi, nhan: string, loc?: (t: string) => boolean) => {
+    for (const b of r) {
+      if (daCo.has(b.id) || (loc && !loc(b.tieuDe))) continue;
+      daCo.add(b.id);
+      ds.push({ id: b.id, tieuDe: (b.tieuDe ?? "").trim(), slug: b.slug, ngayDang: b.ngayDang, nhan, idAnh: b.anhDaiDien });
+    }
+  };
+  them(cungNoi, "Cùng nơi lắp");
+  them(nhacToi, "Có nhắc tới dự án", (t) => !BAI_LIET_KE.test(t));
+  const truocTb = ds.length;
+  const dungMa = (t: string) => ma.some((m) => new RegExp(`(?<![\\w.])${m.replace(/\./g, "\\.")}(?![\\w.])`).test(t));
+  them(veThietBi, "Về thiết bị", dungMa);
+  const chon = [...ds.slice(0, Math.min(truocTb, 4)), ...ds.slice(truocTb, truocTb + 2)].slice(0, 4);
+  const idsAnh = chon.map((b) => b.idAnh).filter((x): x is number => typeof x === "number");
+  const anh = idsAnh.length
+    ? new Map(
+        ((await payload.find({ collection: "media", where: { id: { in: idsAnh } }, limit: idsAnh.length, depth: 0, overrideAccess: false, pagination: false, select: { url: true, duongDanCu: true, filename: true } })).docs as unknown as {
+          id: number;
+          url?: string | null;
+        }[]).map((m) => [m.id, m.url ?? null]),
+      )
+    : new Map<number, string | null>();
+  return chon.map(({ idAnh, ...b }) => ({ ...b, anh: typeof idAnh === "number" ? (anh.get(idAnh) ?? null) : null }));
 }
 
 /** Dòng phụ của thẻ công trình: không gian (hoặc "Cung cấp thiết bị") · địa điểm. */
