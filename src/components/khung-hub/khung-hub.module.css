@@ -69,41 +69,6 @@
   height: 44px;
   background: #efede8;
 }
-/* Nút liên hệ: trên máy tính hiện thành viên cam "Nhắn Zalo" (cùng nút mở hộp liên hệ của nút nổi, nhãn đọc màn hình giữ nguyên). */
-@media (min-width: 761px) {
-  :global(body):has(.vung) > :global(header) > nav[aria-label="Liên hệ nhanh"],
-  :global(body):has(.vung) > :global(header) > nav[aria-label="Liên hệ nhanh"] > button {
-    display: flex !important;
-  }
-  :global(body):has(.vung) > :global(header) > nav[aria-label="Liên hệ nhanh"] > button {
-    align-items: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 0 20px 0 12px;
-    border-radius: 999px;
-    background: #c94c07;
-    color: #fff;
-    font-size: 0;
-  }
-  :global(body):has(.vung) > :global(header) > nav[aria-label="Liên hệ nhanh"] > button::before {
-    content: "Zalo";
-    padding: 4px 5px;
-    border-radius: 7px;
-    background: #0068ff;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  :global(body):has(.vung) > :global(header) > nav[aria-label="Liên hệ nhanh"] > button::after {
-    content: "Nhắn Zalo";
-    font-size: 15px;
-    font-weight: 600;
-  }
-  :global(body):has(.vung) > :global(header) > nav[aria-label="Liên hệ nhanh"] > button:hover {
-    background: #b24306;
-  }
-}
 @media (max-width: 760px) {
   :global(body):has(.vung) > :global(header) {
     top: 10px;

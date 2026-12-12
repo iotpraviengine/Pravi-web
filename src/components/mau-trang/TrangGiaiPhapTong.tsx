@@ -9,7 +9,7 @@ import { absolute } from "@/lib/site";
 import { layBaiCongKhai, ngayVN, type AnhCongKhai, type TheBai } from "./chung";
 import { BannerTrang } from "@/components/BannerTrang";
 import { kh, KhoiBanner, KhoiTran, KhungHub } from "@/components/khung-hub/KhungHub";
-import { DaiGiaiPhap, GhiChuDauDuAn, lopThe, TheKhung } from "@/components/khung-hub/TheKhung";
+import { GhiChuDauDuAn, lopThe, TheKhung } from "@/components/khung-hub/TheKhung";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { layCongTrinhCoAnh, TheCongTrinh } from "@/components/khung-hub/TheCongTrinh";
 
@@ -23,8 +23,8 @@ import { layCongTrinhCoAnh, TheCongTrinh } from "@/components/khung-hub/TheCongT
 
 /** Tên ngắn, phạm vi (phân biệt nhóm gần nhau, vd Sân khấu ↔ Sự kiện), ảnh — theo đường dẫn trang nhóm. */
 const KHONG_GIAN: Record<string, { ten: string; phamVi: string; anh: string; w: number; h: number; viTri?: string }> = {
-  "/man-hinh-led-hoi-truong/": { ten: "Hội trường", phamVi: "Hội trường, phòng lễ nhiều hàng ghế", anh: "/images/solutions/hoi-truong.webp", w: 800, h: 600 },
-  "/man-hinh-led-phong-hop/": { ten: "Phòng họp", phamVi: "Phòng họp, họp trực tuyến", anh: "/images/solutions/phong-hop.webp", w: 800, h: 600 },
+  "/man-hinh-led-hoi-truong/": { ten: "Hội trường", phamVi: "Phòng lễ, hội nghị nhiều hàng ghế", anh: "/images/solutions/hoi-truong.webp", w: 800, h: 600 },
+  "/man-hinh-led-phong-hop/": { ten: "Phòng họp", phamVi: "Họp nội bộ, họp trực tuyến", anh: "/images/solutions/phong-hop.webp", w: 800, h: 600 },
   "/giai-phap-man-hinh-led-truong-hoc/": { ten: "Trường học", phamVi: "Hội trường, sân trường, lớp học", anh: "/images/solutions/truong-hoc-co-quan.webp", w: 800, h: 450 },
   "/man-hinh-led-san-khau/": {
     ten: "Sân khấu",
@@ -33,13 +33,13 @@ const KHONG_GIAN: Record<string, { ten: string; phamVi: string; anh: string; w: 
     w: 1400,
     h: 788,
   },
-  "/man-hinh-led-su-kien/": { ten: "Sự kiện", phamVi: "Sự kiện, triển lãm dựng tạm rồi tháo", anh: "/images/solutions/san-khau-su-kien.webp", w: 800, h: 534, viTri: "50% 40%" },
-  "/man-hinh-led-quang-cao/": { ten: "Quảng cáo", phamVi: "Biển quảng cáo trong nhà, ngoài trời", anh: "/images/solutions/quang-cao-ngoai-troi-3.webp", w: 809, h: 609 },
+  "/man-hinh-led-su-kien/": { ten: "Sự kiện", phamVi: "Triển lãm, lễ ra mắt dựng tạm rồi tháo", anh: "/images/solutions/san-khau-su-kien.webp", w: 800, h: 534, viTri: "50% 40%" },
+  "/man-hinh-led-quang-cao/": { ten: "Quảng cáo", phamVi: "Biển quảng cáo trong nhà và ngoài trời", anh: "/images/solutions/quang-cao-ngoai-troi-3.webp", w: 809, h: 609 },
   "/man-hinh-led-karaoke-bar/": { ten: "Karaoke, bar", phamVi: "Màn LED phòng hát, sân khấu DJ", anh: "/images/solutions/bar-karaoke-3.webp", w: 512, h: 341 },
   // 3 trang giải pháp mới 09/12 (src/migrations/20261209_100000_giai_phap_khong_gian_moi.ts).
   "/man-hinh-led-truong-hoc/": { ten: "Trường học", phamVi: "Hội trường, sân trường, giảng đường", anh: "/images/solutions/truong-hoc-co-quan.webp", w: 800, h: 450 },
   "/man-hinh-led-the-thao-cong-cong/": { ten: "Thể thao, công cộng", phamVi: "Nhà thi đấu, sân vận động, bến xe", anh: "/images/solutions/the-thao-cong-cong.webp", w: 800, h: 450 },
-  "/man-hinh-led-nha-hang-tiec-cuoi/": { ten: "Nhà hàng, tiệc cưới", phamVi: "Sảnh tiệc, sân khấu nhà hàng", anh: "/images/solutions/tiec-cuoi-nha-hang-4.webp", w: 900, h: 1126, viTri: "50% 55%" },
+  "/man-hinh-led-nha-hang-tiec-cuoi/": { ten: "Nhà hàng, tiệc cưới", phamVi: "Sảnh tiệc cưới, sân khấu nhà hàng", anh: "/images/solutions/tiec-cuoi-nha-hang-4.webp", w: 900, h: 1126, viTri: "50% 55%" },
   "/den-karaoke-ktv/": { ten: "Đèn karaoke – KTV", phamVi: "Đèn đổi màu, laser cho phòng hát", anh: "/images/solutions/bar-karaoke.webp", w: 800, h: 1067, viTri: "50% 30%" },
 };
 
@@ -129,6 +129,8 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
                   href={x.href}
                   anhUrl={x.anh}
                   oNho
+                  anLogoNeuCoNhanDien
+                  them={lopThe.gp}
                   anh={
                     x.anh ? (
                       // T087 (08/12): ô rộng ≤ 46vw (điện thoại) / ~280 px (máy tính) — cỡ 600 px đủ nét ở màn 3x.
@@ -145,8 +147,8 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
                       />
                     ) : null
                   }
-                  dai={x.phamVi ? <DaiGiaiPhap moTa={x.phamVi} /> : null}
                   tieuDe={x.ten}
+                  sauTieuDe={x.phamVi ? <p>{x.phamVi}</p> : null}
                 />
               </li>
             ))}

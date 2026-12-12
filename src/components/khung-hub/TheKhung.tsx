@@ -32,6 +32,9 @@ export const khoaAnh = (url?: string | null) => {
 const duongAnh = khoaAnh;
 /** Quy tắc 8: chỉ ẩn logo gắn thêm khi ảnh đã được rà là có dấu "SKV Lighting & Effect". Ảnh chưa rà / chỉ có "SKV": giữ logo. */
 export const coDauSkvLighting = (url?: string | null) => DS_ANH[duongAnh(url)]?.dau === "sle";
+/** Riêng thẻ Giải pháp (Mạnh chốt 12/12): ảnh đã có logo/dấu SKV nhận diện rõ (nhóm sle hoặc skv) thì không gắn thêm logo.
+ *  Ảnh không dấu gắn logo trần; ảnh chưa rõ (chua) hoặc chưa rà giữ logo, chờ duyệt. */
+export const coNhanDienSkv = (url?: string | null) => ["sle", "skv"].includes(DS_ANH[duongAnh(url)]?.dau ?? "");
 
 export function TheKhung({
   href,
@@ -43,6 +46,7 @@ export function TheKhung({
   sauTieuDe,
   ghiChu,
   oNho = false,
+  anLogoNeuCoNhanDien = false,
   them = "",
 }: {
   href?: string | null;
@@ -57,13 +61,15 @@ export function TheKhung({
   ghiChu?: ReactNode;
   /** Ô nhỏ (Giải pháp 2 cột trên điện thoại). */
   oNho?: boolean;
+  /** Thẻ Giải pháp: ẩn logo gắn thêm khi ảnh đã có logo/dấu SKV (coNhanDienSkv). */
+  anLogoNeuCoNhanDien?: boolean;
   them?: string;
 }) {
   const than = (
     <>
       <span className={t.khung}>
         <span className={t.oAnh}>{anh}</span>
-        {coDauSkvLighting(anhUrl) ? null : (
+        {coDauSkvLighting(anhUrl) || (anLogoNeuCoNhanDien && coNhanDienSkv(anhUrl)) ? null : (
           // eslint-disable-next-line @next/next/no-img-element -- logo SVG tĩnh
           <img className={t.logo} src="/images/brand/skv-logo-chinh-thuc.svg" alt="" width={40} height={25} />
         )}
@@ -91,16 +97,6 @@ export function TheKhung({
     </>
   ) : (
     the
-  );
-}
-
-/** Dải Giải pháp (quy tắc 6): "SKV Group · Giải pháp" + câu mô tả; tên không gian nằm dưới khung, không lặp. */
-export function DaiGiaiPhap({ moTa }: { moTa: string }) {
-  return (
-    <span className={`${t.dai} ${t.daiGp}`}>
-      <i className={t.kt}>SKV&nbsp;Group · Giải&nbsp;pháp</i>
-      <span className={t.ts}>{moTa}</span>
-    </span>
   );
 }
 

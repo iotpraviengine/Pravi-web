@@ -71,13 +71,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </div>
           </details>
           {/* Người dùng 21/11: bỏ số điện thoại ở đầu trang (hotline vẫn ở chân trang, thanh gọi nhanh trên điện thoại, trang báo giá). */}
-          {/* 28/11 (Mạnh): điện thoại — nút "Zalo" đầu trang mở hộp liên hệ 3 lựa chọn của nút nổi (#hop-zalo, tấm trượt từ dưới);
-              máy tính (> 760 px) bỏ nút này vì đã có nút nổi góc phải. */}
-          <nav className={s.lienHe} aria-label="Liên hệ nhanh">
-            <button type="button" popoverTarget="hop-zalo" className={`${s.nutDau} ${s.zaloDau}`} aria-label="Zalo, gọi điện hoặc để lại số cho SKV">
-              Zalo
-            </button>
-          </nav>
+          {/* 12/12 (Mạnh): bỏ nút Zalo ở thanh đầu trang trên mọi trang, máy tính lẫn điện thoại; liên hệ qua nút nổi góc phải. */}
           <MenuChinh muc={dh.muc} phu={dh.mucChan} />
         </header>
         <div id="noi-dung">{children}</div>
