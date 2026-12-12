@@ -92,3 +92,16 @@ a.the:hover, a.the:focus-visible, .dai-them a:hover, .nut-vien:hover, .nut-trang
 }
 /* Chữ nhãn "SKV Group · năm" trong dải: mẫu để 10px, nâng lên 11px cho dễ đọc. */
 .khuon-dai .kt, .the .khung.anh-hep .khuon-dai .kt { font-size: 11px !important; }
+
+/* Trang chủ · "Tin mới từ SKV": mẫu cho ảnh tin (anh/tin/) lấp kín khung; ảnh thật nằm ở /wp-content/ nên lọt luật đó và bị
+   thu nhỏ lùi 10px giữa nền mờ. Cho mọi ảnh tin lấp kín như mẫu; khung theo tỉ lệ ảnh thật 16:9 (mẫu 3:2 vì ảnh mẫu 3:2) để đầy khung, không cắt chữ trên ảnh. */
+body:has(main[data-trang="chu"]) .tin-3 .the .khung { aspect-ratio: 16 / 9; }
+body:has(main[data-trang="chu"]) .tin-3 .the .khung.co-nen-mo > img,
+body:has(main[data-trang="chu"]) .tin-3 .the .khung > img:not(.khuon-logo img) {
+  inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: contain !important; border-radius: 0 !important;
+}
+/* Trang Tin tức: cùng lý do như trên — khung theo ảnh thật 16:9, ảnh lấp kín khung. */
+main[data-trang="tin"] a.the .khung { aspect-ratio: 16 / 9; }
+main[data-trang="tin"] a.the .khung > img {
+  inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: contain !important; border-radius: 0 !important;
+}
