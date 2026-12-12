@@ -107,6 +107,20 @@ export function KhoiDau({ muc, tieuDe, dan }: { muc: { ten: string; href?: strin
   );
 }
 
+/**
+ * Khối đầu trang mang banner đã thiết kế trên moi (BannerTrang / BannerThuongHieu, chốt 05/12). Mạnh 12/12: khi đưa bản GUDRIX 2
+ * lên moi phải GIỮ banner của moi, nên 4 trang Sản phẩm, Giải pháp, Dự án, Tin tức dùng khối này thay KhoiDau chữ lớn.
+ * Mang `data-khoi-dau` để header của layout nằm trên banner như các trang G2 khác. `h1An`: H1 ẩn cho banner không có H1 (Tin tức).
+ */
+export function KhoiBanner({ children, h1An }: { children: ReactNode; h1An?: string }) {
+  return (
+    <section data-khoi-dau="" className="khoi trang khoi-banner">
+      {h1An ? <h1 className="sr-only">{h1An}</h1> : null}
+      {children}
+    </section>
+  );
+}
+
 /** Giữ để trang nhóm sản phẩm cũ còn biên dịch: nay chỉ trả nguyên phần bên trong (khối do từng trang tự dựng theo mẫu). */
 export function KhoiBoc({ children }: { bat?: boolean; children: ReactNode; id?: string }) {
   return <>{children}</>;

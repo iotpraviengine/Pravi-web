@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { BannerTrang } from "@/components/BannerTrang";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { layPayload } from "@/components/mau-trang/chung";
-import { KhoiDau, KhungHub, LienHeGon, PhanTrangG2 } from "@/components/khung-hub/KhungHub";
+import { KhoiBanner, KhungHub, LienHeGon, PhanTrangG2 } from "@/components/khung-hub/KhungHub";
 import { baiSongCua, CHON_CT, TheCongTrinh, type CtThe } from "@/components/khung-hub/TheCongTrinh";
 import { GhiChuDauDuAn } from "@/components/khung-hub/TheKhung";
 import { NHAN_KHONG_GIAN } from "@/components/mau-trang/TrangCongTrinh";
@@ -85,7 +86,10 @@ export default async function CongTrinhPage({ searchParams }: Props) {
 
   return (
     <KhungHub>
-      <KhoiDau muc={[{ ten: "Trang chủ", href: "/" }, { ten: "Dự án" }]} tieuDe="Dự án SKV đã bàn giao" dan={`${dinhDangSo(tong)} dự án. Ảnh chụp tại công trình, lọc theo loại không gian.`} />
+      {/* Banner moi (chốt 05/12) — Mạnh 12/12: giữ banner moi khi đưa GUDRIX 2 lên. */}
+      <KhoiBanner>
+        <BannerTrang loai="du-an" soDuAn={tong} />
+      </KhoiBanner>
       <section className="khoi sang" aria-labelledby="ds-da" data-trong="">
         <h2 id="ds-da" className="an-chu">
           Danh sách dự án

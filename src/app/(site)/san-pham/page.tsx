@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { KhoiBanner } from "@/components/khung-hub/KhungHub";
+import { BannerTrang } from "@/components/BannerTrang";
 
 import { BoLocCot } from "@/components/BoLocCot";
 import { JsonLd } from "@/components/JsonLd";
@@ -121,30 +122,10 @@ export default async function SanPhamPage({ searchParams }: Props) {
           },
         ]}
       />
-      {/* data-khoi-dau: khối đầu trang nhận thanh menu (QUY-UOC-KHOI-DAU.md); mẫu g2-san-pham.html: băng chữ trái, ba ảnh thiết bị phải. */}
-      <section className="khoi trang dau-sang" data-khoi-dau="" aria-labelledby="t">
-        <div className="bang">
-          <div className="bang-chu">
-            <nav className="duong" aria-label="Đường dẫn">
-              <Link href="/" prefetch={false}>
-                Trang chủ
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Sản phẩm</span>
-            </nav>
-            <h1 id="t">Thiết bị cho màn LED và sân khấu</h1>
-            <p className="bang-phu">Bộ xử lý · Linh kiện màn LED · Đèn · Hiệu ứng</p>
-          </div>
-          <div className="bang-anh" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh nhỏ trong public/, giữ trọn hình thiết bị */}
-            <img src="/images/g2/nhom/den-san-khau.webp" alt="" className="a1" width={640} height={640} decoding="async" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- như trên */}
-            <img src="/images/g2/nhom/bo-xu-ly.webp" alt="" className="a2" width={640} height={640} decoding="async" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- như trên */}
-            <img src="/images/g2/nhom/hieu-ung.webp" alt="" className="a3" width={640} height={640} decoding="async" />
-          </div>
-        </div>
-      </section>
+      {/* Banner đã thiết kế trên moi (BannerTrang, chốt 05/12) — Mạnh 12/12: giữ banner moi khi đưa GUDRIX 2 lên. */}
+      <KhoiBanner>
+        <BannerTrang loai="san-pham" soHang={nc.hangTheoSlug.size} />
+      </KhoiBanner>
 
       <DaiLogoG2 />
 

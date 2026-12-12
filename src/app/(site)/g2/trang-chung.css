@@ -105,3 +105,18 @@ main[data-trang="tin"] a.the .khung { aspect-ratio: 16 / 9; }
 main[data-trang="tin"] a.the .khung > img {
   inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: contain !important; border-radius: 0 !important;
 }
+
+/* Khối đầu mang banner của moi (KhoiBanner, Mạnh 12/12 "giữ banner trên moi"): banner nằm trọn trong khối trắng, dưới thanh menu. */
+.khoi.khoi-banner { background: #fff; }
+.khoi.khoi-banner > section { border-radius: calc(var(--bo) - 8px); border: 0; overflow: hidden; }
+.khoi.khoi-banner > section > div { padding-left: clamp(20px, 3vw, 40px); }
+@media (min-width: 901px) {
+  .khoi.khoi-banner { padding-top: calc(var(--dem) + var(--cao-dau) + 24px) !important; }
+}
+/* Chữ H1 trong banner giữ đúng cỡ của banner moi (BannerTrang.module.css), không theo H1 chữ lớn của mẫu G2. */
+main .khoi.khoi-banner { --c-h1: 34px; } /* main h1 dùng font-size: var(--c-h1) !important */
+main .khoi.khoi-banner h1:not(.sr-only) { line-height: 1.18; letter-spacing: -0.03em; max-width: 680px; }
+@media (max-width: 1360px) { main .khoi.khoi-banner { --c-h1: 30px; } }
+@media (max-width: 1023px) { main .khoi.khoi-banner { --c-h1: 28px; } }
+@media (max-width: 639px) { main .khoi.khoi-banner { --c-h1: 22px; } }
+@media (max-width: 379px) { main .khoi.khoi-banner { --c-h1: 20px; } }

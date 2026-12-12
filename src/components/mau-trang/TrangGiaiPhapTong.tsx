@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- liên kết nội bộ dùng thẻ a thường (không prefetch), như phần còn lại của khung hub */
+import { BannerTrang } from "@/components/BannerTrang";
 import { JsonLd } from "@/components/JsonLd";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { docDieuHuong, mucCuaTrang } from "@/lib/dieuHuong";
@@ -6,7 +7,7 @@ import { absolute } from "@/lib/site";
 
 import type { CSSProperties } from "react";
 
-import { KhoiDau, KhungHub, LienHeGon, Mui } from "@/components/khung-hub/KhungHub";
+import { KhoiBanner, KhungHub, LienHeGon, Mui } from "@/components/khung-hub/KhungHub";
 import { TheGiaiPhap } from "@/components/khung-hub/TheKhung";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { layCongTrinhCoAnh } from "@/components/khung-hub/TheCongTrinh";
@@ -73,7 +74,10 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
   const url = absolute(goc);
   return (
     <KhungHub>
-      <KhoiDau muc={[{ ten: "Trang chủ", href: "/" }, { ten: "Giải pháp" }]} tieuDe="Giải pháp theo không gian" dan="Mỗi không gian một cách chọn màn, đèn và bộ xử lý. Bắt đầu từ công trình giống của bạn." />
+      {/* Banner moi (chốt 05/12) — Mạnh 12/12: giữ banner moi khi đưa GUDRIX 2 lên. */}
+      <KhoiBanner>
+        <BannerTrang loai="giai-phap" />
+      </KhoiBanner>
       <JsonLd
         nodes={[
           {

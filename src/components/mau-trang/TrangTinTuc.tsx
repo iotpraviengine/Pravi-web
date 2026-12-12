@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 
+import { BannerThuongHieu } from "@/components/BannerThuongHieu";
 import { JsonLd } from "@/components/JsonLd";
-import { KhoiDau, KhungHub, LienHeGon, Mui, PhanTrangG2 } from "@/components/khung-hub/KhungHub";
+import { KhoiBanner, KhungHub, LienHeGon, Mui, PhanTrangG2 } from "@/components/khung-hub/KhungHub";
 import { AnhThe, TheTin } from "@/components/khung-hub/TheKhung";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { MUC_TIN, phanMucTin, type KhoaMucTin } from "@/lib/mucTin";
@@ -129,7 +130,6 @@ export async function TrangTinTuc({ trang, muc }: { trang: number; muc: KhoaMucT
   const a = (b: Bai) => (b.anh ? anh.get(b.anh) : undefined);
 
   const tieuDe = muc ? tenMuc(muc) : "Tin tức SKV";
-  const moTa = muc ? MUC_TIN.find((m) => m.khoa === muc)?.dan : "Triển lãm, hoạt động công ty, giải pháp theo không gian và kiến thức sản phẩm từ SKV.";
   const url = absolute(hrefMuc(muc, trang));
   const hienThi = [...dau, ...khoiMuc.flatMap((m) => m.ds), ...luoi];
 
@@ -150,7 +150,10 @@ export async function TrangTinTuc({ trang, muc }: { trang: number; muc: KhoaMucT
           },
         ]}
       />
-      <KhoiDau muc={[{ ten: "Trang chủ", href: "/" }, ...(muc ? [{ ten: "Tin tức", href: "/tin-tuc/" }] : []), { ten: tieuDe }]} tieuDe={tieuDe} dan={moTa} />
+      {/* Dải thương hiệu của moi (BannerThuongHieu) — Mạnh 12/12: giữ banner moi khi đưa GUDRIX 2 lên; H1 ẩn như trên moi. */}
+      <KhoiBanner h1An={tieuDe}>
+        <BannerThuongHieu />
+      </KhoiBanner>
 
       <section className="khoi sang tt" aria-label="Tin tức" data-trong="">
         <nav className="loc" aria-label="Mục tin">
