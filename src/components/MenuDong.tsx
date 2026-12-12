@@ -1,175 +1,167 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { G2OTim } from "./G2OTim";
 
 /**
- * Tăng cường cho MenuChinh (không bắt buộc — tắt JavaScript menu vẫn chạy bằng `<details>`):
- * - mở một `<details>` thì đóng các cái khác (trừ cái chứa nó); bấm ra ngoài thì đóng hết;
- * - Esc đóng menu đang mở và trả focus về nút của nó;
- * - máy tính có chuột (23/11): rê vào mục cha mở sau 80 ms, rời ra đóng sau 220 ms (đi chéo xuống bảng không bị đóng);
- *   cú bấm ngay sau khi rê mở không làm đóng bảng;
- * - phím ↓ trên mục cha (tên hoặc mũi tên) mở bảng và vào liên kết đầu; ↑/↓ đi giữa các liên kết trong bảng;
- * - đánh dấu `aria-current="page"` cho liên kết trùng trang đang xem và `data-dang` cho mục cha chứa nó;
- * - đặt --dau-cao (chiều cao đầu trang) cho ngăn kéo điện thoại.
+ * Hành vi của đầu trang (dựng lại g2-menu.js + g2-tim.js của mẫu; markup có sẵn ở MenuChinh.tsx):
+ * - điện thoại (≤ 900 px): nút Menu bật/tắt `.dau.mo`, lớp phủ `.lop-phu`, khóa cuộn (html.khoa-cuon); Esc, bấm lớp phủ, bấm
+ *   một mục, hoặc quay về khổ máy tính thì đóng;
+ * - máy tính: thanh nổi `.dau-noi` hiện (`.hien`) khi khối đầu trang (`[data-khoi-dau]`, không có thì chính header) cuộn khuất
+ *   phía trên; ẩn thì không nhận focus (inert);
+ * - ô tìm `.o-tim` mở ngay dưới nút kính lúp bấm (máy tính) hoặc phủ cả màn (điện thoại, html.dang-tim);
+ * - đánh dấu `aria-current="page"` cho mục đang xem.
+ * Không có JavaScript: nút kính lúp là liên kết tới /tim-kiem/, <noscript> ở MenuChinh mở sẵn bảng sáu mục.
  */
-export function MenuDong() {
+export function MenuDong({ zaloUrl }: { zaloUrl: string }) {
+  const duong = usePathname();
+  const [timMo, datTimMo] = useState(false);
+  const [vitri, datVitri] = useState<{ top: number; right: number } | null>(null);
+  const nutMo = useRef<HTMLElement | null>(null);
+
+  const dongTim = useCallback(() => {
+    datTimMo(false);
+    nutMo.current?.focus();
+  }, []);
+
+  // Mục đang xem: trùng địa chỉ hoặc nằm dưới địa chỉ của mục.
+  // Trang ở gốc (chi tiết sản phẩm, trang không gian, chi tiết dự án, bài tin) không nằm dưới địa chỉ mục: tra theo dấu của <main>
+  // (data-g2 cụm Sản phẩm, data-trang cụm hub) để tô đúng mục như mẫu.
   useEffect(() => {
-    const ds = () => [...document.querySelectorAll<HTMLDetailsElement>("[data-menu] details, details[data-menu]")];
-    const dongTru = (giu?: Element | null) => {
-      for (const d of ds()) if (d.open && !(giu && (d === giu || d.contains(giu)))) d.open = false;
-    };
-    const dau = document.querySelector<HTMLElement>("header");
-    const datCao = () => {
-      if (dau) document.documentElement.style.setProperty("--dau-cao", `${Math.round(dau.getBoundingClientRect().bottom)}px`);
-    };
-    const khiMo = (e: Event) => {
-      const d = e.target as HTMLDetailsElement;
-      if (d.open) {
-        dongTru(d);
-        if (d.hasAttribute("data-menu")) datCao();
-      }
-      // Ô tìm ở đầu trang: mở là gõ được ngay (Fable kiểm 21/11).
-      if (d.open && d.hasAttribute("data-tim")) d.querySelector<HTMLInputElement>("input[type=search]")?.focus();
-    };
-    const khiBam = (e: MouseEvent) => {
-      const t = e.target as Element;
-      if (!t.closest("[data-menu]")) dongTru();
-    };
-    const lienKet = (d: Element) => [...d.querySelectorAll<HTMLAnchorElement>(":scope > div a[href]")];
-    const khiPhim = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key === "Escape") {
-        const mo = ds().filter((d) => d.open);
-        if (!mo.length) return;
-        // Trả focus về nút của menu NGOÀI CÙNG (ngăn kéo điện thoại có nhóm con lồng bên trong).
-        const ngoai = mo.find((d) => !d.parentElement?.closest("details")) ?? mo[0];
-        dongTru();
-        ngoai.querySelector("summary")?.focus();
-        return;
-      }
-      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-      // Tên mục (liên kết tới trang tổng, 23/11): ↓ mở bảng của mục đó và vào liên kết đầu.
-      if (t.hasAttribute("data-ten-muc") && e.key === "ArrowDown") {
-        const bang = t.parentElement?.querySelector<HTMLDetailsElement>(":scope > details");
-        const dau = bang && lienKet(bang)[0];
-        if (!bang || !dau) return;
-        e.preventDefault();
-        bang.open = true;
-        dau.focus();
-        return;
-      }
-      const d = t.closest<HTMLDetailsElement>("nav[data-menu] details");
-      if (!d) return;
-      const lk = lienKet(d);
-      if (!lk.length) return;
-      if (t.tagName === "SUMMARY") {
-        if (e.key !== "ArrowDown") return;
-        e.preventDefault();
-        d.open = true;
-        lk[0].focus();
-        return;
-      }
-      const i = lk.indexOf(t as HTMLAnchorElement);
-      if (i < 0) return;
-      e.preventDefault();
-      if (e.key === "ArrowUp" && i === 0) d.querySelector("summary")?.focus();
-      else lk[Math.min(lk.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))].focus();
-    };
-
-    const duong = location.pathname;
-    for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-menu] a[href]")) {
-      if (a.getAttribute("href") === duong) {
-        a.setAttribute("aria-current", "page");
-        a.closest("nav[data-menu] details")?.setAttribute("data-dang", "");
-      }
-    }
-    for (const d of document.querySelectorAll<HTMLElement>("nav[data-menu] details[data-goc]")) {
-      if (d.dataset.goc && d.dataset.goc !== "/" && duong.startsWith(d.dataset.goc)) d.setAttribute("data-dang", "");
-    }
-
-    // Focus rời khỏi một menu đang mở (Tab ra ngoài) → đóng, để bảng xổ không che phần tử đang focus (WCAG 2.4.11, Fable S-06).
-    const khiRoi = (e: FocusEvent) => {
-      const d = e.currentTarget as HTMLDetailsElement;
-      const toi = e.relatedTarget as Node | null;
-      if (d.open && toi && !d.contains(toi)) d.open = false;
-    };
-    const tat = ds();
-    tat.forEach((d) => {
-      d.addEventListener("toggle", khiMo);
-      d.addEventListener("focusout", khiRoi);
+    const ds = document.querySelectorAll<HTMLAnchorElement>("a[data-muc]");
+    const m = document.querySelector<HTMLElement>("main");
+    const theoTrang: Record<string, string> = { "san-pham": "/san-pham/", "nhom-sp": "/san-pham/", "ct-sp": "/san-pham/", kg: "/giai-phap/", ct: "/cong-trinh/", bai: "/tin-tuc/", lh: "/lien-he/" };
+    const khop = [...ds].some((a) => {
+      const h = a.getAttribute("href") ?? "";
+      return h && h !== "/" && duong.startsWith(h);
     });
-
-    // Ô tìm: mở và focus NGAY trong cú bấm (sự kiện toggle đến muộn, phím gõ liền sau cú bấm rơi vào <summary> — rà 28/11).
-    const huyTim: (() => void)[] = [];
-    for (const d of document.querySelectorAll<HTMLDetailsElement>("details[data-tim]")) {
-      const sm = d.querySelector("summary");
-      const o = d.querySelector<HTMLInputElement>("input[type=search]");
-      if (!sm || !o) continue;
-      const bamTim = (e: MouseEvent) => {
-        if (d.open) return;
-        e.preventDefault();
-        d.open = true;
-        o.focus();
-      };
-      sm.addEventListener("click", bamTim);
-      huyTim.push(() => sm.removeEventListener("click", bamTim));
+    const duPhong = khop ? null : theoTrang[m?.dataset.g2 ?? ""] ?? theoTrang[m?.dataset.trang ?? ""] ?? null;
+    for (const a of ds) {
+      const h = a.getAttribute("href") ?? "";
+      if (h && (duong.startsWith(h) || h === duPhong)) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     }
+  }, [duong]);
 
-    // Rê chuột (chỉ thiết bị có chuột thật).
-    const coChuot = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const huy: (() => void)[] = [];
-    if (coChuot) {
-      for (const li of document.querySelectorAll<HTMLElement>("nav[data-menu] [data-tha]")) {
-        const d = li.querySelector("details");
-        const sm = d?.querySelector("summary");
-        if (!d || !sm) continue;
-        let hen = 0;
-        let moLuc = 0;
-        const vao = () => {
-          clearTimeout(hen);
-          hen = window.setTimeout(() => {
-            if (!d.open) {
-              d.open = true;
-              moLuc = Date.now();
-            }
-          }, 80);
-        };
-        const ra = () => {
-          clearTimeout(hen);
-          hen = window.setTimeout(() => {
-            if (!d.contains(document.activeElement)) d.open = false;
-          }, 220);
-        };
-        const bam = (e: MouseEvent) => {
-          if (d.open && Date.now() - moLuc < 700) e.preventDefault();
-        };
-        li.addEventListener("pointerenter", vao);
-        li.addEventListener("pointerleave", ra);
-        sm.addEventListener("click", bam);
-        huy.push(() => {
-          clearTimeout(hen);
-          li.removeEventListener("pointerenter", vao);
-          li.removeEventListener("pointerleave", ra);
-          sm.removeEventListener("click", bam);
-        });
-      }
-    }
-
-    document.addEventListener("click", khiBam);
-    document.addEventListener("keydown", khiPhim);
-    addEventListener("resize", datCao);
-    datCao();
+  // Thanh đầu trang điện thoại chỉ nổi bóng khi đã cuộn quá 100px (g2-hieu-ung.js của mẫu: html.da-cuon).
+  useEffect(() => {
+    const goc = document.documentElement;
+    const xet = () => goc.classList.toggle("da-cuon", scrollY > 100);
+    addEventListener("scroll", xet, { passive: true });
+    xet();
     return () => {
-      tat.forEach((d) => {
-        d.removeEventListener("toggle", khiMo);
-        d.removeEventListener("focusout", khiRoi);
-      });
-      huy.forEach((f) => f());
-      huyTim.forEach((f) => f());
-      document.removeEventListener("click", khiBam);
-      document.removeEventListener("keydown", khiPhim);
-      removeEventListener("resize", datCao);
+      removeEventListener("scroll", xet);
+      goc.classList.remove("da-cuon");
     };
   }, []);
-  return null;
+
+  // Menu điện thoại.
+  useEffect(() => {
+    const dau = document.querySelector<HTMLElement>("[data-dau]");
+    const nut = document.querySelector<HTMLButtonElement>("[data-nut-menu]");
+    const phu = document.querySelector<HTMLElement>("[data-lop-phu]");
+    if (!dau || !nut || !phu) return;
+    const dat = (mo: boolean) => {
+      dau.classList.toggle("mo", mo);
+      nut.setAttribute("aria-expanded", String(mo));
+      phu.hidden = !mo;
+      document.documentElement.classList.toggle("khoa-cuon", mo);
+    };
+    const bam = () => dat(!dau.classList.contains("mo"));
+    const dongPhu = () => dat(false);
+    const phim = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && dau.classList.contains("mo")) {
+        dat(false);
+        nut.focus();
+      }
+    };
+    const khiBamNav = (e: MouseEvent) => {
+      if ((e.target as Element).closest("a")) dat(false);
+    };
+    const nav = dau.querySelector("nav");
+    const mq = matchMedia("(min-width: 901px)");
+    const khiDoiKho = (e: MediaQueryListEvent) => {
+      if (e.matches) dat(false);
+    };
+    nut.addEventListener("click", bam);
+    phu.addEventListener("click", dongPhu);
+    addEventListener("keydown", phim);
+    nav?.addEventListener("click", khiBamNav as EventListener);
+    mq.addEventListener("change", khiDoiKho);
+    return () => {
+      nut.removeEventListener("click", bam);
+      phu.removeEventListener("click", dongPhu);
+      removeEventListener("keydown", phim);
+      nav?.removeEventListener("click", khiBamNav as EventListener);
+      mq.removeEventListener("change", khiDoiKho);
+      dat(false);
+    };
+  }, []);
+
+  // Thanh nổi (máy tính): theo dõi khối đầu trang; chạy lại khi đổi trang vì khối đầu đổi theo trang.
+  useEffect(() => {
+    const noi = document.querySelector<HTMLElement>("[data-noi]");
+    if (!noi) return;
+    const khoiDau = document.querySelector<HTMLElement>("[data-khoi-dau]") ?? document.querySelector<HTMLElement>("[data-dau]");
+    const hien = (v: boolean) => {
+      noi.classList.toggle("hien", v);
+      noi.inert = !v;
+      noi.setAttribute("aria-hidden", String(!v));
+    };
+    hien(false);
+    if (!khoiDau) return;
+    const qs = new IntersectionObserver(([e]) => hien(!e.isIntersecting && e.boundingClientRect.top < 0));
+    qs.observe(khoiDau);
+    return () => qs.disconnect();
+  }, [duong]);
+
+  // Nút kính lúp (đầu trang và thanh nổi).
+  useEffect(() => {
+    const nuts = [...document.querySelectorAll<HTMLElement>("[data-nut-tim]")];
+    const gan = nuts.map((nut) => {
+      nut.setAttribute("role", "button");
+      nut.setAttribute("aria-haspopup", "dialog");
+      nut.setAttribute("aria-expanded", "false");
+      const bam = (e: MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const dangMo = document.documentElement.classList.contains("dang-tim");
+        if (dangMo) {
+          datTimMo(false);
+          return;
+        }
+        nutMo.current = nut;
+        const r = nut.getBoundingClientRect();
+        datVitri(innerWidth > 900 ? { top: r.bottom + 10, right: Math.max(10, innerWidth - r.right - 10) } : null);
+        datTimMo(true);
+      };
+      nut.addEventListener("click", bam);
+      return () => nut.removeEventListener("click", bam);
+    });
+    return () => gan.forEach((g) => g());
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dang-tim", timMo);
+    for (const n of document.querySelectorAll<HTMLElement>("[data-nut-tim]")) n.setAttribute("aria-expanded", String(timMo));
+    if (!timMo) return;
+    const phim = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dongTim();
+    };
+    const ngoai = (e: MouseEvent) => {
+      const t = e.target as Element;
+      if (!t.closest("#o-tim") && !t.closest("[data-nut-tim]")) datTimMo(false);
+    };
+    addEventListener("keydown", phim);
+    document.addEventListener("click", ngoai);
+    return () => {
+      removeEventListener("keydown", phim);
+      document.removeEventListener("click", ngoai);
+      document.documentElement.classList.remove("dang-tim");
+    };
+  }, [timMo, dongTim]);
+
+  return <G2OTim mo={timMo} vitri={vitri} dong={dongTim} zaloUrl={zaloUrl} />;
 }

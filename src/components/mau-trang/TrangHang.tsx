@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 
 import { GiayPhongTo, NutXemGiay } from "@/components/GiayPhongTo";
 import { JsonLd } from "@/components/JsonLd";
-import { XemThemTieuBieu } from "@/components/XemThemTieuBieu";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { chonAnhThietBi } from "@/lib/anhThietBi";
 import { thuocNhom, trongPhamVi } from "@/lib/boLocSanPham";
 import { docDuLieuLoc } from "@/lib/boLocMayChu";
-import { docCayNhom, viTriNhom, type CayNhom } from "@/lib/cayNhom";
+import { demSanPham, docCayNhom, viTriNhom, type CayNhom } from "@/lib/cayNhom";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { docLienHe } from "@/lib/lienHe";
@@ -16,11 +16,16 @@ import { absolute } from "@/lib/site";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } from "./chung";
+import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, type Ref } from "./chung";
+import { dongPhu, type HangThongSoGon } from "./dong-phu-sp";
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiTaiLieuHang } from "./KhoiLienQuan";
 import { KhoiHoiDap } from "./KhoiHoiDap";
-import s from "./mau-trang.module.css";
+import g from "./g2.module.css";
 import h from "./hang.module.css";
+import { TheSpG2 } from "./TheSpG2";
+import { CotDanhMuc } from "./CotDanhMuc";
+import { HienDanG2 } from "./HienDanG2";
+import "@/app/(site)/g2/trang-san-pham.css";
 
 /**
  * Trang hãng (Mạnh chốt 30/11): giúp khách hiểu thương hiệu, xem chứng nhận, sản phẩm tiêu biểu và tài liệu. Tìm/lọc toàn bộ
@@ -45,49 +50,6 @@ type ThuongHieuDoc = Parameters<typeof phanPhoiHien>[0] & {
   sanPhamTieuBieu?: (number | { id: number })[] | null;
   anhGioiThieu?: { id?: string; anh?: { url?: string | null; width?: number | null; height?: number | null } | number | null; chuThich?: string | null; nguonUrl?: string | null }[] | null;
 };
-type HangThongSoGon = { ten?: string | null; giaTri?: string | null; donVi?: string | null };
-
-/**
- * Dòng phụ dưới tên sản phẩm: sức tải của thiết bị, chỉ từ hàng thông số công khai (đã đối chiếu, nguồn hợp lệ), kèm đơn vị.
- * Ưu tiên sức tải cả thiết bị, rồi sức tải mỗi card; bỏ sức tải "mỗi cổng". Không có thì không hiện dòng phụ.
- */
-function dongPhu(ts: HangThongSoGon[] | null | undefined): string | null {
-  const ds = (ts ?? []).filter((x) => x.ten && x.giaTri?.trim());
-  const laTai = (x: HangThongSoGon) => /sức tải|khả năng tải|dung lượng tải|tải tối đa/i.test(x.ten!);
-  const moiCong = (x: HangThongSoGon) => /mỗi cổng|per port/i.test(x.ten!);
-  const tai = ds.find((x) => laTai(x) && /thiết bị/i.test(x.ten!)) ?? ds.find((x) => laTai(x) && !moiCong(x));
-  if (!tai) {
-    // Fable 02/12: bộ xử lý dạng cắm card (H series) không có một con số "tải tối đa" → dùng số cổng Input tối đa trong cùng bảng
-    // thông số công khai (thuật ngữ GLOSSARY.md). Không có thì không hiện dòng phụ (không tự điền).
-    const vao = ds.find((x) => /^(số )?cổng (vào|input) tối đa$/i.test(x.ten!.trim()));
-    const so = vao?.giaTri!.trim().match(/^(\d[\d.]*)/)?.[1];
-    return so ? `Tối đa ${so} cổng Input` : null;
-  }
-  // Số điểm ảnh từ 1 triệu viết "x,y triệu pixel" (tối đa 2 chữ số lẻ, cắt bớt không làm tròn lên); dưới 1 triệu giữ số đầy đủ.
-  // Giá trị có phần giải thích kèm (vd "10,4 triệu pixel – (W–H) 16384…") → chỉ lấy phần đầu. Không đổi giá trị kỹ thuật;
-  // chỉ thống nhất chữ đơn vị "pixel" → "điểm ảnh" (rà 30/11).
-  const gt = tai.giaTri!.trim().split(/\s+[–-]\s+|\s*\(|;/)[0].trim();
-  const dv = (tai.donVi?.trim() ?? "").replace(/\bpixels?\b/i, "điểm ảnh");
-  const moiCard = /mỗi card/i.test(tai.ten!);
-  let v: string;
-  const kichThuoc = /^(\d+)\s*[×x]\s*(\d+)/.exec(gt);
-  if (kichThuoc) {
-    // Sức tải dạng rộng × cao (card nhận, vd A10s Pro "512×512@60Hz"): giữ kích thước, điều kiện tần số/độ sâu màu để ở trang
-    // sản phẩm.
-    v = `Tải tối đa ${kichThuoc[1]} × ${kichThuoc[2]} điểm ảnh${moiCard ? " mỗi card" : ""}`;
-  } else {
-    let so = gt.replace(/\bpixels?\b/i, "điểm ảnh");
-    let donVi = dv;
-    if (/^\d+$/.test(gt) && /^điểm ảnh$/i.test(dv)) {
-      const n = Number(gt);
-      so = n >= 1_000_000 ? `${(Math.floor(n / 10_000) / 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} triệu` : dinhDangSo(n);
-      donVi = "điểm ảnh";
-    }
-    v = `Tải tối đa ${so}${donVi ? ` ${donVi}` : ""}${moiCard ? " mỗi card" : ""}`;
-  }
-  return v.length > 44 ? `${v.slice(0, 43).trimEnd()}…` : v;
-}
-
 /** Giải pháp (nhóm thuộc cây "ứng dụng") có sản phẩm của hãng — chỉ nhóm đang xuất bản, kèm số sản phẩm. */
 function giaiPhapCuaHang(cay: CayNhom, dsHang: Parameters<typeof thuocNhom>[0][]) {
   return [...cay.theoId.values()]
@@ -99,6 +61,10 @@ function giaiPhapCuaHang(cay: CayNhom, dsHang: Parameters<typeof thuocNhom>[0][]
 }
 
 const idCua = (x: number | { id: number }) => Number(typeof x === "object" ? x.id : x);
+/** Khối dùng chung có sẵn (dự án, tài liệu, bài viết, hỏi đáp) đặt trong khối sáng bo góc; khối rỗng tự ẩn (g.bao:empty). */
+const bao = (x: ReactNode) => <div className={`khoi sang ${g.bao}`}>{x}</div>;
+/** Bỏ tên hãng lặp ở cuối tên dòng ("Bộ xử lý hình ảnh NovaStar" → "Bộ xử lý hình ảnh"). */
+const boHangTrongTen = (t: string, hang: string) => (t.length > hang.length + 1 && t.toLowerCase().endsWith(` ${hang.toLowerCase()}`) ? t.slice(0, -(hang.length + 1)) : t);
 
 export async function TrangHang({ n }: { n: { id: number; ten: string; slug: string; moTa?: string | null; hoiDap?: CauHoi[] | null } }) {
   const payload = await layPayload();
@@ -184,8 +150,19 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
     .filter(Boolean)
     .join(" · ");
 
+  // Các dòng sản phẩm của hãng (nhóm con của nhóm hãng, có sản phẩm): hàng viên "Dòng" như hàng "Hãng" của mẫu nhóm sản phẩm.
+  const dong = (
+    await Promise.all(
+      cay
+        .con(n.id)
+        .filter((c) => c.loaiNhom !== "khac")
+        .map(async (c) => ({ id: c.id, ten: boHangTrongTen(c.ten, n.ten), href: duongDanChuan(c.slug), so: await demSanPham(payload, cay, c.id) })),
+    )
+  ).filter((c) => c.so > 0);
+
   return (
-    <main className="container">
+    <main data-g2="nhom-sp">
+      <HienDanG2 />
       <JsonLd
         nodes={[
           {
@@ -199,130 +176,176 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
           },
         ]}
       />
-      <div className={`${s.dau} ${h.vo}`}>
-        <nav aria-label="Vị trí trang">
-          <ol className="breadcrumb">
-            <li>
+      {/* Mẫu g2-nhom-san-pham.html: đường dẫn + H1 bên trái, câu giới thiệu bên phải. */}
+      <section className="khoi trang dau-sang" data-khoi-dau="" aria-labelledby="t">
+        <div className="day">
+          <div>
+            <nav className="duong" aria-label="Đường dẫn">
               <Link href="/" prefetch={false}>
                 Trang chủ
               </Link>
-            </li>
-            {viTri.map((v) => (
-              <li key={v.href}>
-                <a href={v.href}>{v.ten}</a>
-              </li>
-            ))}
-            <li aria-current="page">{n.ten}</li>
-          </ol>
-        </nav>
-        <div className={`${h.dauHai} ${giay?.url ? h.coGiay : ""}`}>
-          <div className={h.cotChu}>
-            {logoSang ? (
-              // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng
-              <img className={h.logoNho} src={logoSang} alt={`Logo ${n.ten}`} decoding="async" />
-            ) : null}
-            <h1 className={h.ten}>{n.ten}</h1>
-            {gioiThieu ? <p className={h.moTa}>{gioiThieu}</p> : null}
-            {gioiThieuDayDu ? (
-              // Giới thiệu hãng đầy đủ (Mạnh 30/11), đóng sẵn; HTML đã làm sạch khi lưu.
-              <details className={h.docThem}>
-                <summary>Tìm hiểu thêm về {n.ten}</summary>
-                <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
-                {anhHang.length ? (
-                  <ul className={h.dsAnhHang} aria-label={`Ảnh ${n.ten} công bố`}>
-                    {anhHang.map((x) => (
-                      <li key={x.id ?? x.url}>
-                        <figure>
-                          <a href={x.url} className={h.anhHang}>
-                            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh hãng trong thư viện media */}
-                            <img src={x.url} alt={x.chuThich} width={x.w ?? undefined} height={x.h ?? undefined} loading="lazy" decoding="async" />
-                          </a>
-                          <figcaption>
-                            {x.chuThich}
-                            {x.nguonUrl ? (
-                              <>
-                                {" · "}
-                                <a href={x.nguonUrl} rel="noopener nofollow">
-                                  Nguồn: {n.ten}
-                                </a>
-                              </>
-                            ) : null}
-                          </figcaption>
-                        </figure>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </details>
-            ) : null}
-            {quanHe ? (
-              // Rà 30/11 (lượt cuối): ba phần tách rõ — danh nghĩa (tiếng Việt theo giấy, bỏ nguyên văn tiếng Anh trong ngoặc),
-              // ngày hiệu lực (từ hồ sơ đã xác minh), "Xem chứng nhận". Nguyên văn tiếng Anh vẫn có trong chú thích hộp xem giấy.
-              <ul className={h.doiTac}>
-                <li className={h.doiTacTen}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12.5 10 17 19 7" />
-                  </svg>
-                  {quanHe.replace(/\s*\([^)]*\)\s*$/, "")}
-                </li>
-                {coGiay && hs?.hieuLucDen ? <li className={h.hieuLuc}>Hiệu lực đến {ngayVN(hs.hieuLucDen)}</li> : null}
-                {giay?.url ? (
-                  <li>
-                    <NutXemGiay id="giay-chung-nhan" />
-                  </li>
-                ) : null}
-                {/* Fable 02/12: tên trên giấy là pháp nhân (Hồ Gia) — nói rõ đó là SKV Lighting, theo thông tin doanh nghiệp ở chân trang. */}
-                {coGiay && giay?.url && lh.congTy ? <li className={h.phapNhan}>Giấy cấp cho {lh.congTy} (SKV Lighting)</li> : null}
-              </ul>
-            ) : null}
-            {dieuHuong.length > 1 ? (
-              <nav className={h.nhanh} aria-label={`Trên trang ${n.ten}`}>
-                <ul>
-                  {dieuHuong.map((d) => (
-                    <li key={d.href}>
-                      <a href={d.href}>{d.nhan}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ) : null}
+              {viTri.map((v) => (
+                <Fragment key={v.href}>
+                  <span aria-hidden="true">/</span>
+                  <a href={v.href}>{v.ten}</a>
+                </Fragment>
+              ))}
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{n.ten}</span>
+            </nav>
+            <h1 id="t">{n.ten}</h1>
           </div>
-          {giay?.url ? (
-            <figure className={h.giayLon}>
-              <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${n.ten}`} chuThich={chuThichGiay} />
-            </figure>
-          ) : null}
+          {gioiThieu ? <p className="dan">{gioiThieu}</p> : null}
         </div>
-      </div>
+      </section>
 
       {docs.length || khoHang ? (
-        <section id="san-pham" className={h.khoiSpHang} aria-labelledby="tieu-de-sp">
-          <div className={h.dauKhoiHang}>
-            <h2 id="tieu-de-sp" className={h.tieuDeVua}>
-              {docs.length ? `Sản phẩm ${n.ten} tiêu biểu` : `Sản phẩm ${n.ten}`}
-            </h2>
-            {khoHang ? (
-              <a className={h.xemKho} href={khoHang}>
-                Xem toàn bộ {dinhDangSo(soKho)} sản phẩm {n.ten} <span aria-hidden="true">→</span>
-              </a>
+        <section id="san-pham" className="khoi sang" aria-labelledby="ds-nsp">
+          <h2 id="ds-nsp" className="an-chu">
+            {docs.length ? `Sản phẩm ${n.ten} tiêu biểu` : `Sản phẩm ${n.ten}`}
+          </h2>
+          <div className="cong-cu" data-hien="">
+            <form className="tim-form" action="/tim-kiem/" method="get" role="search">
+              <label className="tim-sp">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+                <input type="search" name="q" placeholder={`Tìm theo tên hoặc mã ${n.ten}`} aria-label={`Tìm sản phẩm ${n.ten} theo tên hoặc mã`} autoComplete="off" />
+              </label>
+            </form>
+            {dong.length > 1 ? (
+              <div className="hang-loc">
+                <span className="nhan-loc">Dòng</span>
+                <div className="loc" role="group" aria-label={`Dòng sản phẩm ${n.ten}`}>
+                  {dong.map((d) => (
+                    <a key={d.id} href={d.href} title={`${dinhDangSo(d.so)} sản phẩm`}>
+                      {d.ten}
+                    </a>
+                  ))}
+                </div>
+              </div>
             ) : null}
+            <p className="dem">
+              {docs.length ? (
+                <>
+                  <b>{dinhDangSo(docs.length)}</b> sản phẩm tiêu biểu
+                </>
+              ) : null}
+              {khoHang ? (
+                <>
+                  {docs.length ? " · " : ""}
+                  <a className="xoa-loc" href={khoHang}>
+                    Xem toàn bộ {dinhDangSo(soKho)} sản phẩm {n.ten} →
+                  </a>
+                </>
+              ) : null}
+            </p>
           </div>
           {docs.length ? (
-            <XemThemTieuBieu soHien={4} tong={docs.length}>
+            <div className="luoi-the bon" id="ds">
               {docs.map((x, i) => (
-                <TheSanPham key={x.id} sp={x} anhChon={anhSp[i]} som={i < 4} phu={dongPhu(tsTheoId.get(Number(x.id)))} />
+                <TheSpG2 key={x.id} sp={x} anhChon={anhSp[i]} som={i < 4} chiSo={i} phu={dongPhu(tsTheoId.get(Number(x.id))) ?? undefined} />
               ))}
-            </XemThemTieuBieu>
+            </div>
           ) : null}
         </section>
       ) : null}
 
+      {/* Giới thiệu hãng, phân phối chính hãng, giấy chứng nhận, điều hướng nhanh: dữ liệu thật của trang hãng (mẫu không có). */}
+      {logoSang || gioiThieuDayDu || quanHe || giay?.url || dieuHuong.length > 1 ? (
+        <section className="khoi trang" aria-labelledby="ve-hang">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Về hãng</p>
+              <h2 id="ve-hang">{n.ten} tại SKV</h2>
+            </div>
+          </div>
+          <div className={`${h.dauHai} ${giay?.url ? h.coGiay : ""}`}>
+            <div className={h.cotChu}>
+              {logoSang ? (
+                // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng
+                <img className={h.logoNho} src={logoSang} alt={`Logo ${n.ten}`} decoding="async" />
+              ) : null}
+              {gioiThieuDayDu ? (
+                // Giới thiệu hãng đầy đủ (Mạnh 30/11), đóng sẵn; HTML đã làm sạch khi lưu.
+                <details className={h.docThem}>
+                  <summary>Tìm hiểu thêm về {n.ten}</summary>
+                  <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
+                  {anhHang.length ? (
+                    <ul className={h.dsAnhHang} aria-label={`Ảnh ${n.ten} công bố`}>
+                      {anhHang.map((x) => (
+                        <li key={x.id ?? x.url}>
+                          <figure>
+                            <a href={x.url} className={h.anhHang}>
+                              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh hãng trong thư viện media */}
+                              <img src={x.url} alt={x.chuThich} width={x.w ?? undefined} height={x.h ?? undefined} loading="lazy" decoding="async" />
+                            </a>
+                            <figcaption>
+                              {x.chuThich}
+                              {x.nguonUrl ? (
+                                <>
+                                  {" · "}
+                                  <a href={x.nguonUrl} rel="noopener nofollow">
+                                    Nguồn: {n.ten}
+                                  </a>
+                                </>
+                              ) : null}
+                            </figcaption>
+                          </figure>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </details>
+              ) : null}
+              {quanHe ? (
+                // Ba phần tách rõ — danh nghĩa (tiếng Việt theo giấy), ngày hiệu lực (hồ sơ đã xác minh), "Xem chứng nhận".
+                <ul className={h.doiTac}>
+                  <li className={h.doiTacTen}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12.5 10 17 19 7" />
+                    </svg>
+                    {quanHe.replace(/\s*\([^)]*\)\s*$/, "")}
+                  </li>
+                  {coGiay && hs?.hieuLucDen ? <li className={h.hieuLuc}>Hiệu lực đến {ngayVN(hs.hieuLucDen)}</li> : null}
+                  {giay?.url ? (
+                    <li>
+                      <NutXemGiay id="giay-chung-nhan" />
+                    </li>
+                  ) : null}
+                  {/* Fable 02/12: tên trên giấy là pháp nhân (Hồ Gia) — nói rõ đó là SKV Lighting, theo thông tin doanh nghiệp ở chân trang. */}
+                  {coGiay && giay?.url && lh.congTy ? <li className={h.phapNhan}>Giấy cấp cho {lh.congTy} (SKV Lighting)</li> : null}
+                </ul>
+              ) : null}
+              {dieuHuong.length > 1 ? (
+                <nav className={h.nhanh} aria-label={`Trên trang ${n.ten}`}>
+                  <ul>
+                    {dieuHuong.map((d) => (
+                      <li key={d.href}>
+                        <a href={d.href}>{d.nhan}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+            </div>
+            {giay?.url ? (
+              <figure className={h.giayLon}>
+                <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${n.ten}`} chuThich={chuThichGiay} />
+              </figure>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
       {giaiPhap.length ? (
-        <section className={h.khoiHang} aria-labelledby="giai-phap-hang">
-          <div className={h.dauKhoiHang}>
-            <h2 id="giai-phap-hang" className={h.tieuDeVua}>
-              Giải pháp có dùng {n.ten}
-            </h2>
+        <section className="khoi trang" aria-labelledby="giai-phap-hang">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Giải pháp</p>
+              <h2 id="giai-phap-hang">Giải pháp có dùng {n.ten}</h2>
+            </div>
           </div>
           <ul className={h.dsGiaiPhap}>
             {giaiPhap.map((g) => (
@@ -336,10 +359,11 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
           </ul>
         </section>
       ) : null}
-      <KhoiDuAnDung spIds={spIds} tieuDe={`Dự án dùng ${n.ten}`} />
-      {th ? <KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} gioiHan={6} gon /> : null}
-      <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={`Bài viết về ${n.ten}`} xemThem={`/tim-kiem/?q=${encodeURIComponent(n.ten)}&loai=bai-viet`} gon />
-      <KhoiHoiDap ds={[...(n.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
+      {bao(<KhoiDuAnDung spIds={spIds} tieuDe={`Dự án dùng ${n.ten}`} />)}
+      {th ? bao(<KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} gioiHan={6} gon />) : null}
+      {bao(<KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={`Bài viết về ${n.ten}`} xemThem={`/tim-kiem/?q=${encodeURIComponent(n.ten)}&loai=bai-viet`} gon />)}
+      {bao(<KhoiHoiDap ds={[...(n.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />)}
+      <CotDanhMuc ten={n.ten} slug={n.slug} giuHoa />
     </main>
   );
 }

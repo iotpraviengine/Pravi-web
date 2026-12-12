@@ -1,51 +1,35 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
-import { dinhDangSo } from "@/lib/dinhDangSo";
 import { MOI_TRANG, tongSoTrang } from "@/lib/phanTrang";
 import { absolute } from "@/lib/site";
 
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 
-import { AnhWp, KHUNG_THE, NGUONG_THE } from "@/components/AnhWp";
 import { nhanChuyenMuc } from "@/lib/chuyenMucGon";
 
-import { chuThuong, layBaiCongKhai, layPayload, ngayVN, PhanTrang, type AnhCongKhai, type TheBai } from "./chung";
+import { chuThuong, layBaiCongKhai, layPayload, ngayVN, type AnhCongKhai, type TheBai } from "./chung";
 import { DanhSachTrongMuc } from "./DanhSachTrongMuc";
-import { BannerThuongHieu } from "@/components/BannerThuongHieu";
-import { HangChia, kh, KhoiBanner, KhoiGioiThieu, KhoiTran, KhungHub, lopHub } from "@/components/khung-hub/KhungHub";
-import { TheKhung } from "@/components/khung-hub/TheKhung";
+import { KhoiDau, KhungHub, LienHeGon, Mui, PhanTrangG2 } from "@/components/khung-hub/KhungHub";
+import { AnhThe, TheTin } from "@/components/khung-hub/TheKhung";
 
 /**
  * Danh sách bài (T068, T069): dùng cho trang chuyên mục (`chuyenMuc` có giá trị) và tuyến cố định /tin-tuc/ (mọi bài).
  * Mã 404 cho ?trang vượt phạm vi do proxy quyết; notFound() ở đây chỉ là lớp phòng thủ khi gọi thẳng.
- * Làm lại 23/11 (người dùng): đầu trang thấp, căn trái trong khung chung; tab chuyên mục ngay dưới tiêu đề (nhãn gọn);
- * số bài và lưới 3/2/1 cột ngay dưới tab; thẻ gồm ảnh cùng tỷ lệ, chuyên mục nhỏ, tiêu đề, trích ngắn (khi có), ngày.
- * Đổi tab hoặc trang thì về neo #bai-viet (đầu vùng danh sách, tab vẫn trong tầm mắt).
+ * 12/12 theo mẫu g2-tin-tuc.html: khối đầu "Tin tức SKV", một tin nổi bật (ảnh trái, chữ phải), hàng lọc theo chủ đề (liên kết tới trang
+ * chuyên mục), các nhóm tin theo chủ đề (tên nhóm + số tin, lưới thẻ Tin), phân trang bằng liên kết, khối Zalo cuối trang.
+ * Mẫu có thêm một danh sách chữ "Kiến thức" (bài cũ) — web thật gom mọi bài vào lưới thẻ theo chủ đề nên không dựng riêng.
  */
 type CmTin = { id: number | string; ten: string; slug: string };
+type CmBai = { id?: number | string; ten?: string; slug?: string };
 
 const anhCua = (bai: TheBai) => (bai.anhDaiDien && typeof bai.anhDaiDien === "object" ? (bai.anhDaiDien as AnhCongKhai) : null);
-/** Thẻ bài (bản mẫu 12/12, quy tắc 7): khung ảnh chỉ có logo, không dải; dưới khung ngày đăng + tiêu đề (+ trích với tin nổi bật). */
-function TheTin({ bai, sizes = "(min-width: 1100px) 380px, (min-width: 641px) 45vw, 100vw", noiBat = false }: { bai: TheBai; boMuc?: number | string; sizes?: string; noiBat?: boolean }) {
-  const anh = anhCua(bai);
-  const tieuDe = bai.tieuDe.trim();
-  const tomTat = noiBat && bai.tomTat ? chuThuong(bai.tomTat) : "";
-  const coTrich = tomTat.length >= 60 && !tomTat.toLowerCase().startsWith(tieuDe.toLowerCase().slice(0, 30));
-  return (
-    <TheKhung
-      href={duongDanChuan(bai.slug)}
-      anhUrl={anh?.url}
-      anh={anh?.url ? <AnhWp src={anh.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes={sizes} /> : null}
-      truocTieuDe={bai.ngayDang ? <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time> : null}
-      tieuDe={tieuDe}
-      sauTieuDe={coTrich ? <p>{tomTat}</p> : null}
-      them={noiBat ? kh.noiBat : ""}
-    />
-  );
-}
+const cmDau = (bai: TheBai): CmBai | null => {
+  const ds = Array.isArray(bai.chuyenMuc) ? (bai.chuyenMuc as unknown[]) : [];
+  const x = ds.find((d) => d && typeof d === "object");
+  return (x as CmBai) ?? null;
+};
 
 export async function DanhSachBai({
   tieuDe,
@@ -60,7 +44,7 @@ export async function DanhSachBai({
   goc: string;
   trang: number;
   chuyenMuc?: number | string;
-  /** Trang tổng /tin-tuc/: hiện dải thương hiệu, ẩn đường dẫn + tên trang khỏi mắt (giữ cho trình đọc màn hình). */
+  /** Trang tổng /tin-tuc/: có tin nổi bật ở trang 1. */
   banner?: boolean;
 }) {
   const payload = await layPayload();
@@ -72,48 +56,40 @@ export async function DanhSachBai({
   // Chuyên mục là mục menu cấp 1 (Giải pháp) thì là trang tổng mục riêng: không nằm dưới Tin tức, giữ khối mục con.
   const laCap1 = tatCaMuc(dh).some((m) => m.href === goc);
   const laTin = !laCap1;
-  // Mục cha trong menu của /tin-tuc/ (người dùng 23/11: Tin tức nằm trong Tài nguyên) — breadcrumb theo đúng menu.
-  const chaTin = dh.muc.find((m) => m.con.some((c) => c.href === "/tin-tuc/"));
-  // Chuyên mục có chỗ riêng trong menu (Hoạt động doanh nghiệp nằm trong Về SKV) → breadcrumb theo mục cha đó, khớp mục
-  // menu đang sáng; chuyên mục không có trong menu → Tài nguyên › Tin tức › chuyên mục.
-  const chaRieng = chuyenMuc !== undefined ? dh.muc.find((m) => m.con.some((c) => c.href === goc)) : undefined;
-  const cha = chaRieng ?? chaTin;
   const soTrang = tongSoTrang(r.tong);
   if (trang < 1 || trang > soTrang) notFound();
   const dsCm = (cmR.docs as unknown as CmTin[]).map((c) => ({ ...c, href: duongDanChuan(c.slug) }));
   // URL của CHÍNH trang danh sách này (kể cả ?trang=N) — cùng quy tắc với canonical và liên kết phân trang (Codex P5-09).
   const url = absolute(goc) + (trang > 1 ? `?trang=${trang}` : "");
-  // Trang /tin-tuc/ trang 1: tin nổi bật + "Mới nhất" (2 bài) thành hàng 2/3–1/3, lưới bên dưới là phần còn lại (mẫu duyệt).
-  const coNoiBat = banner && trang === 1 && r.docs.length >= 4;
-  const luoi = coNoiBat ? r.docs.slice(3) : r.docs;
-  const duongDan = (
-        <nav aria-label="Vị trí trang" className={banner ? "sr-only" : kh.dem}>
-          <ol className="breadcrumb">
-            <li>
-              <Link href="/" prefetch={false}>
-                Trang chủ
-              </Link>
-            </li>
-            {laTin && cha?.href ? (
-              <li>
-                <Link href={cha.href} prefetch={false}>
-                  {cha.nhan}
-                </Link>
-              </li>
-            ) : null}
-            {chuyenMuc !== undefined && laTin && !chaRieng ? (
-              <li>
-                <Link href="/tin-tuc/" prefetch={false}>
-                  Tin tức
-                </Link>
-              </li>
-            ) : null}
-            <li aria-current="page">{tieuDe}</li>
-          </ol>
-        </nav>
-  );
+  // Trang /tin-tuc/ trang 1: một tin nổi bật, phần còn lại chia nhóm theo chủ đề.
+  const coNoiBat = banner && trang === 1 && r.docs.length >= 1;
+  const luoi = coNoiBat ? r.docs.slice(1) : r.docs;
+  const nb = coNoiBat ? r.docs[0] : null;
+  const nbAnh = nb ? anhCua(nb) : null;
+  const nbTomTat = nb?.tomTat ? chuThuong(nb.tomTat) : "";
+  const nbCm = nb ? cmDau(nb) : null;
+
+  // Nhóm theo chủ đề (chủ đề đầu của bài), giữ thứ tự xuất hiện (mới nhất trước).
+  const nhom: { khoa: string; ten: string; ds: TheBai[] }[] = [];
+  for (const b of luoi) {
+    const c = cmDau(b);
+    const khoa = c?.slug ?? "khac";
+    let n = nhom.find((x) => x.khoa === khoa);
+    if (!n) {
+      n = { khoa, ten: c?.ten ? nhanChuyenMuc(c.ten, c.slug) : "Tin khác", ds: [] };
+      nhom.push(n);
+    }
+    n.ds.push(b);
+  }
+  const lienKetTrang = (k: number) => goc + (k > 1 ? `?trang=${k}` : "") + "#ds";
+  const muc = [
+    { ten: "Trang chủ", href: "/" },
+    ...(laTin && chuyenMuc !== undefined ? [{ ten: "Tin tức", href: "/tin-tuc/" }] : []),
+    { ten: tieuDe },
+  ];
+
   return (
-    <KhungHub>
+    <KhungHub trang="tin">
       <JsonLd
         nodes={[
           {
@@ -129,72 +105,64 @@ export async function DanhSachBai({
           },
         ]}
       />
-      {banner ? (
-        <>
-          {/* /tin-tuc/: dải thương hiệu (banner có sẵn) là khối đầu; đường dẫn + H1 giữ cho trình đọc màn hình như trước. */}
-          <KhoiBanner>
-            <BannerThuongHieu />
-          </KhoiBanner>
-          {duongDan}
-          <header className="sr-only">
-            <h1>{tieuDe}</h1>
-            {moTa ? <p>{moTa}</p> : null}
-          </header>
-        </>
-      ) : (
-        <KhoiGioiThieu tieuDe={tieuDe} moTa={moTa} truoc={duongDan} rieng />
-      )}
-      {coNoiBat ? (
-        <HangChia>
-          <section aria-label="Tin nổi bật" style={{ display: "flex" }}>
-            <TheTin bai={r.docs[0]} noiBat sizes="(min-width: 1100px) 780px, 92vw" />
-          </section>
-          <aside className={kh.moiNhat} aria-labelledby="moi-nhat">
-            <h2 id="moi-nhat">Mới nhất</h2>
-            {r.docs.slice(1, 3).map((x) => (
-              <TheTin key={x.id} bai={x} sizes="(min-width: 1100px) 420px, (min-width: 641px) 45vw, 100vw" />
-            ))}
-          </aside>
-        </HangChia>
-      ) : null}
+      <KhoiDau muc={muc} tieuDe={tieuDe} dan={moTa} />
       {trang === 1 && laCap1 ? (
-        <div className={lopHub} data-hub="">
+        <section className="khoi sang">
           <DanhSachTrongMuc href={goc} tieuDe={goc === "/giai-phap/" ? "Giải pháp theo ứng dụng" : "Trong mục này"} />
-        </div>
+        </section>
       ) : null}
-      <KhoiTran id="bai-viet" nhan={`Bài viết: ${tieuDe}`}>
-        <div className={kh.dauKhoi}>
-          {laTin && dsCm.length ? (
-            <nav aria-label="Chuyên mục">
-              <ul className={kh.chon} data-chon="">
-                {[{ id: "tat-ca", ten: "Tất cả", slug: "", href: "/tin-tuc/" }, ...dsCm].map((c) => (
-                  <li key={c.href}>
-                    <a href={`${c.href}#bai-viet`} aria-current={c.href === goc ? "page" : undefined}>
-                      {c.slug ? nhanChuyenMuc(c.ten, c.slug) : c.ten}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
-          <p className={kh.dem}>
-            {r.tong ? `${dinhDangSo(r.tong)} bài viết` : "Chưa có bài viết."}
-            {soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}
-          </p>
-        </div>
-        {luoi.length ? (
-          <ul className={kh.luoi}>
-            {luoi.map((x) => (
-              <li key={x.id}>
-                <TheTin bai={x} boMuc={chuyenMuc} />
-              </li>
-            ))}
-          </ul>
+      <section className="khoi sang" aria-label="Danh sách tin" data-trong="">
+        {nb ? (
+          <a className="tin-noi" href={duongDanChuan(nb.slug)} data-hien="">
+            <div className="khung">{nbAnh?.url ? <AnhThe src={nbAnh.url} alt={nb.tieuDe.trim()} sizes="(min-width: 1100px) 640px, 92vw" som /> : null}</div>
+            <div className="chu">
+              <p className="phu">
+                {nb.ngayDang ? ngayVN(nb.ngayDang) : null}
+                {nb.ngayDang && nbCm?.ten ? " · " : null}
+                {nbCm?.ten ? nhanChuyenMuc(nbCm.ten, nbCm.slug) : null}
+              </p>
+              <h2>{nb.tieuDe.trim()}</h2>
+              {nbTomTat ? <p className="dan">{nbTomTat.length > 220 ? nbTomTat.slice(0, 217).trimEnd() + "…" : nbTomTat}</p> : null}
+              <span className="nut-vien">
+                Đọc tin <Mui />
+              </span>
+            </div>
+          </a>
         ) : null}
-        <div className={kh.phanTrang}>
-          <PhanTrang goc={goc} trang={trang} soTrang={soTrang} neo="bai-viet" />
+        {laTin && dsCm.length ? (
+          <div className="loc" role="group" aria-label="Lọc theo chủ đề">
+            {[{ id: "tat-ca", ten: "Tất cả", slug: "", href: "/tin-tuc/" }, ...dsCm].map((c) => (
+              <a key={c.href} href={`${c.href}#ds`} aria-current={c.href === goc ? "page" : undefined}>
+                {c.slug ? nhanChuyenMuc(c.ten, c.slug) : c.ten}
+              </a>
+            ))}
+          </div>
+        ) : null}
+        <div id="ds">
+          {!r.tong ? <p className="ket-qua-loc">Chưa có bài viết.</p> : null}
+          {nhom.map((n) => (
+            <div className="hub-tin" data-cd={n.khoa} key={n.khoa}>
+              <div className="dau-hub">
+                <h2>{n.ten}</h2>
+                <span className="so">{n.ds.length} tin</span>
+              </div>
+              <div className="luoi-the">
+                {n.ds.map((b, i) => {
+                  const a = anhCua(b);
+                  return <TheTin key={b.id} i={i} cd={n.khoa} href={duongDanChuan(b.slug)} anhUrl={a?.url} alt={b.tieuDe.trim()} ngay={ngayVN(b.ngayDang)} ngayIso={b.ngayDang} tieuDe={b.tieuDe.trim()} />;
+                })}
+              </div>
+            </div>
+          ))}
         </div>
-      </KhoiTran>
+        <PhanTrangG2 trang={trang} soTrang={soTrang} lienKet={lienKetTrang} />
+      </section>
+      <LienHeGon
+        tieuDe="Muốn gặp SKV ở triển lãm tới?"
+        dan="Nhắn Zalo để hẹn gặp kỹ thuật SKV, xem thiết bị chạy thật tại gian hàng hoặc showroom."
+        ds={["Thiết bị bạn muốn xem", "Thời gian dự kiến ghé gian hàng", "Công trình đang chuẩn bị (nếu có)"]}
+        nut="Nhắn Zalo cho SKV"
+      />
     </KhungHub>
   );
 }

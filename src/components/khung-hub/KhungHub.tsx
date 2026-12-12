@@ -1,116 +1,163 @@
-import type { ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 
-import { NenHub } from "./NenHub";
-import k from "./khung-hub.module.css";
+import { dayTrang } from "@/lib/phanTrang";
+
+import "@/app/(site)/g2/trang-hub.css";
+
+import { HienDanG2 } from "@/components/mau-trang/HienDanG2";
+
+import { HieuUngKhung } from "./HieuUngKhung";
 
 /**
- * Khung hub dùng chung cho Giải pháp, Dự án, Tin tức. 12/12: theo bản mẫu Mạnh duyệt (Thiết kế web SKV/mau-3-phong-cach/
- * .scratch/mau-bkg-tham-khao/mau.html — nền "A · Mạch kẻ", thẻ cách A dải dưới ảnh). Nền be liền, các phần xếp một cột.
- * Con trực tiếp mang `data-hub` là một hàng khối (NenHub đo các hàng này); con khác (đường dẫn ẩn, JSON-LD, script) không tính.
- * Cụm Sản phẩm không dùng module này.
+ * Khung các trang Giải pháp, Dự án, Tin tức, Liên hệ theo bản mẫu GUDRIX 2 (12/12, Mạnh: "giống hệt 8093").
+ * Mẫu: `body.co-le > main > section.khoi…` — nên đây là một `<main data-co-le>` có CÁC KHỐI LÀ CON TRỰC TIẾP (main là lưới, khe 10px
+ * của layout chung). `trang` đặt tên cho CSS riêng của trang (g2/trang-hub.css, chép từ thẻ <style> của file mẫu).
+ * Cụm Sản phẩm không dùng khung này.
  */
-export const lopHub = k.hub;
-export const lopHubBanner = k.hubBanner;
-export { k as kh };
+export type TenTrangHub = "kg" | "ct" | "tin" | "bai" | "lh";
 
-export function KhungHub({ children }: { children: ReactNode }) {
+export function KhungHub({ children, trang }: { children: ReactNode; trang?: TenTrangHub }) {
   return (
-    <main className={k.vung} data-trang-hub="">
+    <main data-co-le="" data-trang={trang}>
       {/* Chế độ ghi chú duyệt dữ liệu (?ghichu): hiện giá trị đề xuất có viền đứt + ghi chú nguồn; mặc định tắt. */}
-      <script dangerouslySetInnerHTML={{ __html: "if(/[?&]ghichu(=|&|$)/.test(location.search))document.body.classList.add(\"ghichu\")" }} />
-      <NenHub />
-      <div className={k.trong} data-khung-hub="">
-        {children}
-      </div>
-      {/* Hàng nút chọn cuộn ngang: nút đang chọn nằm ngoài vùng nhìn thì cuộn ngang tới nó (không cuộn cả trang). */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            'document.querySelectorAll("[data-khung-hub] ul[data-chon]").forEach(function(u){var a=u.querySelector("[aria-current=page]");if(a&&u.scrollWidth>u.clientWidth){var l=a.parentElement.offsetLeft-u.offsetLeft;if(l+a.offsetWidth>u.clientWidth-40)u.scrollLeft=l-24}})',
-        }}
-      />
+      <script dangerouslySetInnerHTML={{ __html: 'if(/[?&]ghichu(=|&|$)/.test(location.search))document.body.classList.add("ghichu")' }} />
+      {children}
+      {/* Ảnh luôn hiện đủ, không cắt (g2-du-anh.js của mẫu): ảnh lệch tỉ lệ khung được lấp bằng chính ảnh làm mờ. */}
+      <HieuUngKhung />
+      {/* Hiện dần khi cuộn ([data-hien], chung.js của mẫu). */}
+      <HienDanG2 />
     </main>
   );
 }
 
-/**
- * Phần nằm thẳng trên nền be (lưới thẻ): tiêu đề + câu phụ + liên kết bên phải, rồi nội dung; không có khối trắng bao (ảnh
- * tham chiếu 12/12 — mỗi thẻ là khung trắng riêng). Phần đọc dài vẫn dùng khối trắng (lopHub).
- */
-export function KhoiTran({
-  id,
-  tieuDe,
-  idTieuDe,
-  moTa,
-  phai,
-  children,
-  nhan,
-}: {
-  id?: string;
-  tieuDe?: string;
-  idTieuDe?: string;
-  moTa?: ReactNode;
-  phai?: ReactNode;
-  children: ReactNode;
-  nhan?: string;
-}) {
+/** Mũi tên của mẫu (`svg.mui`): nút viền, dải liên kết. */
+export function Mui() {
   return (
-    <section className={k.khoiTran} data-hub="" id={id} aria-labelledby={tieuDe ? idTieuDe : undefined} aria-label={tieuDe ? undefined : nhan} style={id ? { scrollMarginTop: "calc(var(--dau-cao, 64px) + 24px)" } : undefined}>
-      {tieuDe || phai ? (
-        <div className={k.dauKhoi}>
-          {tieuDe ? (
-            <div>
-              <h2 id={idTieuDe}>{tieuDe}</h2>
-              {moTa ? <p className={k.mt}>{moTa}</p> : null}
-            </div>
-          ) : null}
-          {phai}
-        </div>
-      ) : null}
+    <svg className="mui" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+/** Nút cam của mẫu (`a.nut-zalo` + chấm Zalo xanh). Web thật: mở hộp liên hệ của nút nổi (#hop-zalo), không rời trang. */
+export function NutZalo({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <button type="button" className={`nut-zalo ${className}`.trim()} popoverTarget="hop-zalo">
+      <span className="cham-zalo" aria-hidden="true">
+        Zalo
+      </span>
       {children}
+    </button>
+  );
+}
+
+/**
+ * Khối kêu gọi cuối trang của mẫu (`section.khoi.trang.lh-gon`): nhãn, tiêu đề, câu dẫn bên trái; danh sách 3 ý + nút Zalo bên phải.
+ * Chữ lấy đúng chữ mẫu của từng trang (truyền vào).
+ */
+export function LienHeGon({ tieuDe, dan, ds, nut }: { tieuDe: string; dan: string; ds: [string, string, string]; nut: string }) {
+  return (
+    <section className="khoi trang lh-gon" aria-labelledby="lh">
+      <div data-hien="">
+        <p className="nhan">Nhắn Zalo cho SKV</p>
+        <h2 id="lh">{tieuDe}</h2>
+        <p className="dan">{dan}</p>
+      </div>
+      <div data-hien="" style={{ "--i": 1 } as CSSProperties}>
+        <ol className="gui-gon">
+          {ds.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ol>
+        <NutZalo>{nut}</NutZalo>
+      </div>
     </section>
   );
 }
 
-/** Banner ảnh có sẵn của trang, đặt làm khối đầu trong khung (giữ nguyên component banner). */
-export function KhoiBanner({ children }: { children: ReactNode }) {
+/** Đường dẫn của mẫu: `nav.duong` (Trang chủ / … / trang hiện tại), các con nằm thẳng trong nav. */
+export function DuongDan({ muc }: { muc: { ten: string; href?: string }[] }) {
   return (
-    <div className={k.hubBanner} data-hub="">
-      {children}
-    </div>
+    <nav className="duong" aria-label="Đường dẫn">
+      {muc.map((m, i) => (
+        <Fragment key={m.ten + i}>
+          {i > 0 ? <span aria-hidden="true">/</span> : null}
+          {m.href && i < muc.length - 1 ? <a href={m.href}>{m.ten}</a> : <span aria-current="page">{m.ten}</span>}
+        </Fragment>
+      ))}
+    </nav>
   );
 }
 
 /**
- * Bọc một phần có sẵn thành một khối của khung (chỉ khi `bat`); tắt thì trả nguyên phần đó — dùng cho component dùng chung
- * với trang khác (ví dụ TrangNhomSanPham: chỉ trang không gian giải pháp bật khung, danh mục sản phẩm giữ nguyên).
+ * Khối đầu trang sáng của mẫu (`section.khoi.trang.dau-sang`): đường dẫn + H1 bên trái, câu dẫn bên phải.
+ * Mang `data-khoi-dau` (quy ước lop-chung: header của layout đặt đè lên khối đầu tiên).
  */
-export function KhoiBoc({ bat, children, id }: { bat: boolean; children: ReactNode; id?: string }) {
-  return bat ? (
-    <div className={k.hub} data-hub="" id={id}>
-      {children}
-    </div>
-  ) : (
-    <>{children}</>
+export function KhoiDau({ muc, tieuDe, dan }: { muc: { ten: string; href?: string }[]; tieuDe: string; dan?: ReactNode }) {
+  return (
+    <section data-khoi-dau="" className="khoi trang dau-sang" aria-labelledby="t">
+      <div className="day">
+        <div>
+          <DuongDan muc={muc} />
+          <h1 id="t">{tieuDe}</h1>
+        </div>
+        {dan ? <p className="dan">{dan}</p> : null}
+      </div>
+    </section>
   );
 }
 
-/** Hàng chia 2/3–1/3 (≤1100 px xếp chồng, vẫn tính là một hàng cho lớp nền). */
-export function HangChia({ children }: { children: ReactNode }) {
+/** Giữ để trang nhóm sản phẩm cũ còn biên dịch: nay chỉ trả nguyên phần bên trong (khối do từng trang tự dựng theo mẫu). */
+export function KhoiBoc({ children }: { bat?: boolean; children: ReactNode; id?: string }) {
+  return <>{children}</>;
+}
+
+/**
+ * Phân trang của mẫu (`nav.trang-so`): ô tròn, trang hiện tại nền đen; web thật là liên kết thường (?trang=N), chạy cả khi tắt JavaScript.
+ * `lienKet(k)` trả địa chỉ trang k.
+ */
+export function PhanTrangG2({ trang, soTrang, lienKet }: { trang: number; soTrang: number; lienKet: (k: number) => string }) {
+  if (soTrang <= 1) return null;
+  const day = dayTrang(trang, soTrang);
   return (
-    <div className={k.hang21} data-hub="" data-hang="">
-      {children}
-    </div>
+    <nav className="trang-so" aria-label="Trang">
+      {trang > 1 ? (
+        <a href={lienKet(trang - 1)} rel="prev" aria-label="Trang trước">
+          ←
+        </a>
+      ) : null}
+      {day.map((k, i) =>
+        k === null ? (
+          <span key={"c" + i} className="dau-cham" aria-hidden="true">
+            …
+          </span>
+        ) : k === trang ? (
+          <span key={k} aria-current="page">
+            {k}
+          </span>
+        ) : (
+          <a key={k} href={lienKet(k)} aria-label={"Trang " + k}>
+            {k}
+          </a>
+        ),
+      )}
+      {trang < soTrang ? (
+        <a href={lienKet(trang + 1)} rel="next" aria-label="Trang sau">
+          →
+        </a>
+      ) : null}
+    </nav>
   );
 }
 
-/** Khối giới thiệu: H1 + một câu; `truoc` đặt phía trên H1 (ví dụ đường dẫn của trang chuyên mục). */
-export function KhoiGioiThieu({ tieuDe, moTa, truoc, rieng = false }: { tieuDe: string; moTa?: ReactNode; truoc?: ReactNode; rieng?: boolean }) {
+/**
+ * Khối đầu trang tự dựng nội dung (trang chi tiết dự án: đường dẫn + H1 + dải thông tin + ảnh bìa nằm trong cùng một khối trắng).
+ * `loai`/`sp`: hộp liên hệ nút nổi đọc để điền sẵn "Model quan tâm" (HopLienHe).
+ */
+export function KhoiDauMo({ children, loai, sp, lop = "khoi trang" }: { children: ReactNode; loai?: string; sp?: string; lop?: string }) {
   return (
-    <section className={`${k.hub} ${k.gt}`} aria-labelledby="tieu-de-trang" {...(rieng ? { "data-hub": "" } : {})}>
-      {truoc}
-      <h1 id="tieu-de-trang">{tieuDe}</h1>
-      {moTa ? <p className={k.mt}>{moTa}</p> : null}
+    <section data-khoi-dau="" className={lop} aria-labelledby="t" data-tu-van-loai={loai} data-tu-van-sp={sp}>
+      {children}
     </section>
   );
 }

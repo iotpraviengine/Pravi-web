@@ -1,0 +1,166 @@
+/* Chép nguyên từ mẫu GUDRIX 2 (mau-3-phong-cach/g2-menu.css, http://localhost:8093) — Mạnh 12/12: web local phải giống hệt mẫu. Sửa ở đây chỉ khi cần cho Next. */
+/* GUDRIX bản 2: phần dùng chung cho cả trang chủ và trang con, nạp sau cùng.
+   Menu điện thoại, nút Zalo đủ tương phản, tiêu đề lớn không chạm dấu. */
+.nut-zalo { background: var(--cam-dam); }
+.nut-zalo:hover { background: #a83f05; }
+h1 { line-height: 1.04 !important; letter-spacing: -0.03em !important; }
+.nut-menu { display: none; }
+.lop-phu { position: fixed; inset: 0; z-index: 55; background: rgba(12,12,11,.45); }
+.lop-phu[hidden] { display: none; }
+html.khoa-cuon, html.khoa-cuon body { overflow: hidden; }
+.dau-noi { position: fixed; z-index: 50; top: 10px; left: 50%; width: min(1180px, calc(100% - 20px)); transform: translate(-50%, -140%); display: flex; align-items: center; gap: 24px; padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--den, #1d1d1f); border: 1px solid var(--ke-nhe); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); transition: transform .45s var(--em); }
+.dau-noi.hien { transform: translate(-50%, 0); }
+.dau-noi .logo { white-space: nowrap; }
+.dau-noi nav { display: flex; gap: 2px; margin-inline: auto; }
+.dau-noi nav a { padding: 10px 16px; border-radius: 999px; font-size: 15px; transition: background-color .2s; }
+.dau-noi nav a:hover, .dau-noi nav a[aria-current] { background: var(--tam); }
+.dau-noi .nut-zalo { min-height: 44px; }
+.dau-noi .nut-tim { margin-left: 0; }
+@media (max-width: 900px) { .dau-noi { display: none; } }
+
+@media (max-width: 900px) {
+  /* Đầu trang dính: thanh trắng nổi trên mọi trang */
+  .dau { position: fixed !important; z-index: 60 !important; top: 6px; left: 6px; right: 6px; margin: 0 !important; padding: 5px 5px 5px 14px !important; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--den, #1d1d1f) !important; border: 1px solid var(--ke-nhe); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); display: flex; align-items: center; gap: 6px; }
+  .dau .logo { margin-right: auto; white-space: nowrap; font-size: 16px; gap: 8px; }
+  .dau .logo img { width: 40px; }
+  .dau .nut-zalo, .nut-menu { white-space: nowrap; }
+  .dau .nut-zalo { min-height: 44px; padding: 0 12px 0 10px; font-size: 0; gap: 8px; }
+  .dau .nut-zalo::after { content: "Zalo"; font-size: 15px; }
+  .dau .nut-zalo .cham-zalo { font-size: 9px; }
+  .nut-menu { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(20,20,19,.16); background: #fff; color: var(--den, #1d1d1f); font: 600 15px/1 var(--font); cursor: pointer; }
+  .nut-menu i { position: relative; width: 14px; height: 10px; }
+  .nut-menu i::before, .nut-menu i::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .3s var(--em), top .3s var(--em); }
+  .nut-menu i::before { top: 1px; }
+  .nut-menu i::after { top: 7px; }
+  .dau.mo .nut-menu i::before { top: 4px; transform: rotate(45deg); }
+  .dau.mo .nut-menu i::after { top: 4px; transform: rotate(-45deg); }
+  .dau nav { display: none !important; }
+  .dau.mo nav { display: flex !important; position: absolute; top: calc(100% + 6px); left: 0; right: 0; flex-direction: column; gap: 2px; margin: 0; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  .dau.mo nav a { padding: 15px 16px !important; border-radius: 12px; font-size: 18px !important; font-weight: 500; color: var(--den, #1d1d1f) !important; opacity: 1 !important; background: transparent !important; }
+  .dau.mo nav a[aria-current] { background: #f4f2ed !important; }
+  .dau .nut-tim { width: 44px; height: 44px; border: 1px solid rgba(20,20,19,.16); background: #fff; color: var(--den, #1d1d1f); }
+  /* Màn hẹp: nút Menu chỉ còn biểu tượng (tên vẫn đọc được bằng trình đọc màn hình) */
+  @media (max-width: 420px) { .nut-menu { font-size: 0; padding: 0; width: 44px; justify-content: center; } }
+  /* Chừa chỗ cho thanh dính */
+  body { padding-top: 66px !important; }
+  /* Chữ phụ tối thiểu 14px, tên 16px */
+  .the-sp h3, .the-da h3 { font-size: 16px !important; }
+  .the-sp .hang, .the-da .nam, .the-da .loai, .the-nhom .so { font-size: 14px !important; }
+}
+
+/* Không có kính mờ thì dùng nền trắng đặc */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dau-noi { background: rgba(255,255,255,.97); }
+  @media (max-width: 900px) { .dau { background: rgba(255,255,255,.97) !important; } }
+}
+
+/* ---------- Nút và ô tìm kiếm (theo moi.skv.lighting) ---------- */
+.nut-tim { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 0; padding: 0; cursor: pointer; color: inherit; background: color-mix(in srgb, currentColor 12%, transparent); transition: background-color .2s; }
+.nut-tim:hover, .nut-tim[aria-expanded="true"] { background: color-mix(in srgb, currentColor 22%, transparent); }
+.nut-tim svg { width: 19px; height: 19px; }
+.dau .nut-tim { margin-left: auto; }
+.dau nav + .nut-tim, .dau-noi nav + .nut-tim { margin-left: 0; }
+.o-tim { position: fixed; z-index: 1000; top: 80px; right: 20px; width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 100px); overflow: auto; background: #fff; color: var(--den, #1d1d1f); border-radius: 18px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 24px 60px rgba(0,0,0,.22); padding: 10px; }
+.o-tim[hidden] { display: none; }
+.o-tim-form { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 6px 0 14px; border-radius: 12px; background: #f4f2ed; border: 2px solid transparent; }
+.o-tim-form:focus-within { border-color: var(--den); }
+.o-tim-icon { display: grid; color: #5b5a56; }
+.o-tim-icon svg { width: 18px; height: 18px; }
+.o-tim-form input { flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; font: 400 16px/1.2 var(--font); color: inherit; outline: none; }
+.o-tim-form input::-webkit-search-cancel-button { display: none; }
+.o-tim-xoa, .o-tim-dong { min-height: 40px; min-width: 40px; border: 0; border-radius: 10px; background: transparent; font: 600 15px var(--font); color: #5b5a56; cursor: pointer; }
+.o-tim-xoa { font-size: 22px; line-height: 1; }
+.o-tim-xoa:hover, .o-tim-dong:hover { background: var(--tam-2, #e9e6df); color: var(--den, #1d1d1f); }
+.o-tim-dong { padding: 0 12px; }
+.o-tim-kq { padding: 6px 4px 4px; }
+.o-tim-nhom { margin: 12px 10px 4px; font-size: 13px; font-weight: 600; color: #5b5a56; }
+.o-tim-muc { display: block; padding: 10px; border-radius: 10px; }
+.o-tim-muc:hover, .o-tim-muc:focus-visible { background: #f4f2ed; }
+.o-tim-muc b { display: block; font-weight: 500; font-size: 15px; line-height: 1.35; }
+.o-tim-muc span { display: block; margin-top: 2px; font-size: 13px; color: #5b5a56; }
+.o-tim-goi { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 0 0 6px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(20,20,19,.14); background: #fff; font: 500 14px var(--font); color: inherit; cursor: pointer; }
+.o-tim-goi:hover { background: var(--den, #1d1d1f); color: #fff; }
+.o-tim-het { display: flex; align-items: center; min-height: 48px; margin-top: 8px; padding: 0 10px; border-top: 1px solid var(--ke-nhe); font-weight: 600; font-size: 15px; color: var(--den); text-decoration: underline; text-underline-offset: 3px; }
+.o-tim-trong { padding: 14px 10px 4px; }
+.o-tim-trong p { color: #5b5a56; margin-bottom: 14px; }
+@media (max-width: 900px) {
+  .o-tim { inset: 0; top: 0 !important; right: 0 !important; width: auto; max-height: none; border-radius: 0; border: 0; padding: 12px; }
+  html.dang-tim, html.dang-tim body { overflow: hidden; }
+}
+
+/* ---------- Chân trang theo web thật ---------- */
+.chan-moi { margin-top: 72px; border-radius: var(--bo, 22px); background: var(--den); color: #b9b7b0; padding: clamp(28px, 4vw, 56px) clamp(20px, 3.6vw, 56px) 28px; font-size: 15px; }
+.chan-moi .tren { display: grid; grid-template-columns: 4fr 3fr 2fr 2fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.chan-moi .ten { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.chan-moi .ten img { width: 46px; }
+.chan-moi .mo-ta { margin-top: 14px; max-width: 40ch; line-height: 1.55; }
+.chan-moi .mxh { display: flex; gap: 8px; margin-top: 20px; }
+.chan-moi .mxh a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: #fff; transition: background-color .2s; }
+.chan-moi .mxh a:hover { background: rgba(255,255,255,.18); }
+.chan-moi .mxh svg { width: 18px; height: 18px; }
+.chan-moi h3 { color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.chan-moi li a { display: inline-block; padding: 6px 0; transition: color .2s; }
+.chan-moi li a:hover { color: #fff; }
+.chan-moi .cty { padding-top: 24px; font-size: 14px; line-height: 1.7; }
+.chan-moi .cty b { color: #e6e4de; font-weight: 600; }
+.chan-moi .day { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font-size: 13px; color: #8b8983; }
+.chan-moi .day a:hover { color: #fff; }
+.chan-moi .ghi { margin-left: auto; }
+@media (max-width: 900px) {
+  .chan-moi { margin-top: 40px; }
+  .chan-moi .tren { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .chan-moi .tren > :first-child { grid-column: 1 / -1; }
+  .chan-moi .ghi { margin-left: 0; }
+  /* Vùng chạm tối thiểu 44px cho liên kết chân trang */
+  .chan-moi li a, .chan-moi .day a, .chan-moi .ten { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+  .chan-moi .day { gap: 0 20px; align-items: center; }
+}
+/* Màn 901–1200px (máy tính bảng ngang, laptop nhỏ): menu, logo và nút Zalo không xuống dòng */
+.dau .logo, .dau nav a, .dau .nut-zalo, .dau-noi .logo, .dau-noi nav a, .dau-noi .nut-zalo { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .dau, .dau-noi { gap: 14px; }
+  .dau nav a, .dau-noi nav a { padding: 10px 11px; font-size: 14px; }
+}
+/* Dòng chữ trên hàng nút Zalo, email, YouTube, TikTok */
+.chan-moi .nhan-mxh { margin-top: 22px; font-size: 14px; font-weight: 600; color: #fff; }
+.chan-moi .nhan-mxh + .mxh { margin-top: 10px; }
+/* Phương án chân trang nền sáng (09/12): xám ấm đậm hơn nền trang một bậc, chữ đen */
+.chan-moi.sang { background: #d6d2c8; color: var(--mo); }
+.chan-moi.sang .tren { border-bottom-color: rgba(20,20,19,.14); }
+.chan-moi.sang .ten, .chan-moi.sang h3, .chan-moi.sang .nhan-mxh, .chan-moi.sang .cty b { color: var(--den, #1d1d1f); }
+.chan-moi.sang .mxh a { background: #fff; color: var(--den, #1d1d1f); }
+.chan-moi.sang .mxh a:hover { background: var(--den, #1d1d1f); color: #fff; }
+.chan-moi.sang li a:hover, .chan-moi.sang .day a:hover { color: var(--den, #1d1d1f); }
+.chan-moi.sang .day { color: #5b5a56; }
+/* Phương án nền trắng có viền */
+.chan-moi.trang { background: #fff; color: var(--mo); border: 1px solid var(--ke-nhe); }
+.chan-moi.trang .tren { border-bottom-color: var(--ke-nhe); }
+.chan-moi.trang .ten, .chan-moi.trang h3, .chan-moi.trang .nhan-mxh, .chan-moi.trang .cty b { color: var(--den, #1d1d1f); }
+.chan-moi.trang .mxh a { background: var(--tam-2, #e9e6df); color: var(--den, #1d1d1f); }
+.chan-moi.trang .mxh a:hover { background: var(--den, #1d1d1f); color: #fff; }
+.chan-moi.trang li a:hover, .chan-moi.trang .day a:hover { color: var(--den, #1d1d1f); }
+.chan-moi.trang .day { color: #5b5a56; }
+
+/* ===== Lung linh (09/12, lần 9): nhẹ, không cắt ảnh, không cuộn tua, tắt khi giảm chuyển động ===== */
+/* 1. Nền lưới chấm LED rất mờ, gợi mặt module điểm ảnh */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgba(20,20,19,.085) 1px, transparent 1.5px) 0 0 / 18px 18px;
+  -webkit-mask: linear-gradient(180deg, #000, rgba(0,0,0,.35) 60%, #000); mask: linear-gradient(180deg, #000, rgba(0,0,0,.35) 60%, #000); }
+/* 2. Vệt sáng ấm theo con trỏ ở khối mở đầu (chỉ chuột, chỉ máy tính) */
+html .mo-dau, html .dau-sang { --x: 70%; --y: 20%; --sang: 0;
+  background-image: radial-gradient(560px circle at var(--x) var(--y), rgba(232,90,10,calc(.075 * var(--sang))), transparent 62%),
+                    radial-gradient(circle, rgba(20,20,19,calc(.10 * var(--sang))) 1px, transparent 1.5px);
+  background-size: 100% 100%, 18px 18px; transition: --sang .5s; }
+@property --sang { syntax: "<number>"; inherits: true; initial-value: 0; }
+html .mo-dau.dang-sang, html .dau-sang.dang-sang { --sang: 1; }
+/* 3. Ánh lướt trên nút Zalo khi rê chuột */
+.nut-zalo { position: relative; overflow: hidden; isolation: isolate; }
+.nut-zalo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); transform: translateX(-120%); }
+@media (hover: hover) { .nut-zalo:hover::after { transform: translateX(120%); transition: transform .7s cubic-bezier(.2,.7,.2,1); } }
+/* 4. Thẻ nhấc lên mềm hơn (không phóng ảnh) */
+.the, .the-sp, .the-da, .the-gp, .the-nhom { transition-timing-function: cubic-bezier(.2,.8,.2,1) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html .mo-dau, html .dau-sang { transition: none; }
+  .nut-zalo::after { display: none; }
+}

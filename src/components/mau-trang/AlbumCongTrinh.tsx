@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 import s from "./ho-so-cong-trinh.module.css";
 
@@ -11,7 +11,7 @@ import s from "./ho-so-cong-trinh.module.css";
  */
 export type AnhAlbum = { src: string; chuThich: string; loai: string };
 
-export function AlbumCongTrinh({ anh, nhom, cot = 3 }: { anh: AnhAlbum[]; nhom: string; cot?: 2 | 3 }) {
+export function AlbumCongTrinh({ anh, nhom }: { anh: AnhAlbum[]; nhom: string; cot?: 2 | 3 }) {
   const hop = useRef<HTMLDialogElement>(null);
   const nutMo = useRef<HTMLElement | null>(null);
   const [i, setI] = useState(0);
@@ -36,19 +36,18 @@ export function AlbumCongTrinh({ anh, nhom, cot = 3 }: { anh: AnhAlbum[]; nhom: 
   const x = anh[i];
   return (
     <>
-      <ul className={`${s.album} ${cot === 2 ? s.album2 : ""}`} aria-label={nhom}>
+      {/* Mẫu g2-chi-tiet-du-an: lưới 2 cột figure > .anh > img + figcaption; bấm ảnh mở xem lớn. */}
+      <div className="cap" role="list" aria-label={nhom}>
         {anh.map((a, k) => (
-          <li key={a.src + k}>
-            <figure>
-              <a href={a.src} className={s.anhMo} onClick={(e) => mo(k, e)} aria-label={`Xem lớn: ${a.chuThich || nhom}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình (thư viện hoặc ảnh bài cũ) */}
-                <img src={a.src} alt={a.chuThich} loading="lazy" decoding="async" />
-              </a>
-              {a.chuThich ? <figcaption>{a.chuThich}</figcaption> : null}
-            </figure>
-          </li>
+          <figure key={a.src + k} role="listitem" data-hien="" style={{ "--i": k % 2 } as CSSProperties}>
+            <a href={a.src} className="anh" onClick={(e) => mo(k, e)} aria-label={`Xem lớn: ${a.chuThich || nhom}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình (thư viện hoặc ảnh bài cũ) */}
+              <img src={a.src} alt={a.chuThich} loading="lazy" decoding="async" />
+            </a>
+            {a.chuThich ? <figcaption>{a.chuThich}</figcaption> : null}
+          </figure>
         ))}
-      </ul>
+      </div>
       <dialog
         ref={hop}
         className={s.xemLon}

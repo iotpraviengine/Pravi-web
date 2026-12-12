@@ -1,11 +1,8 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 
 import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties } from "react";
 
-import { AnhWp } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
 import { phanPhoiHien, type CauHoi } from "@/fields/xacMinh";
 import { docCayNhom, viTriNhom } from "@/lib/cayNhom";
@@ -20,19 +17,22 @@ import { tag } from "@/lib/revalidate";
 import { absolute } from "@/lib/site";
 import { urlThuocHang, type HangThongSo } from "@/lib/thongSoCongKhai";
 
-import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, type AnhCongKhai, type Ref, type TheSp } from "./chung";
+import { idCua, idsCua, laySanPhamCongKhai, layPayload, type AnhCongKhai, type Ref, type TheSp } from "./chung";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { MoRong } from "./MoRong";
 import { NutChepBaoGia } from "./NutChepBaoGia";
-import { ThuVienAnh, type AnhTv } from "./ThuVienAnh";
+import { AnhSpG2, type AnhSp as AnhTv } from "./AnhSpG2";
 import { VideoSp } from "./VideoSp";
 import { CuonSp } from "./CuonSp";
-import { GapSp } from "./GapSp";
+import { HienDanG2 } from "./HienDanG2";
+import { layDongPhu } from "./dong-phu-sp";
+import "@/app/(site)/g2/trang-san-pham.css";
 import { KhoiBaiLienQuan } from "./KhoiLienQuan";
 import { dichCongTrinh, type CongTrinhCongKhai } from "./TrangCongTrinh";
-import sp2 from "./trang-sp.module.css";
+import g from "./g2.module.css";
+import { TheSpG2 } from "./TheSpG2";
 
 /**
  * Mẫu trang sản phẩm (T043) — hiến pháp II:
@@ -87,13 +87,6 @@ type DocSp = {
   baoGia?: { maBaoGia?: string | null; ngan?: string | null; dayDu?: string | null } | null;
   seo?: { moTa?: string | null } | null;
 };
-
-/**
- * Gập phần dài trên màn hẹp (người dùng 26/11): chạy ngay sau mỗi <details data-gap> khi trình duyệt đọc HTML, trước lần vẽ
- * đầu — dưới 861px gập khối lại (trừ khi #neo trên đường dẫn nằm trong khối). Máy tính và tắt JavaScript: khối mở sẵn.
- * Chuyển trang phía client và bấm liên kết #neo do GapSp lo.
- */
-const GAP_JS = `(function(){var d=document.currentScript&&document.currentScript.previousElementSibling;if(!d||d.tagName!=="DETAILS")return;d.setAttribute("data-gap-da","");if(!matchMedia("(max-width: 860px)").matches)return;var h=location.hash.slice(1),t=null;try{t=h?document.getElementById(decodeURIComponent(h)):null}catch(e){}if(!(t&&d.contains(t)))d.removeAttribute("open")})()`;
 
 type TaiLieuCk = { id: number | string; ten: string; tenBan?: string | null; urlHang?: string | null; file?: { url?: string | null } | number | null };
 
@@ -292,7 +285,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   const bangHien = congKhai.length ? congKhai : thongSoSkv;
   // Rà trình bày 01/12 (Mạnh): bảng ngắn (≤ 6 dòng) hiện ĐỦ ngay cạnh phần giới thiệu, thay 4 ô thông số chính — không lặp lại
   // thành bảng riêng phía dưới. Dữ liệu, đơn vị, điều kiện giữ nguyên (giaTriHienThi, không cắt ngoặc).
-  const tsNgan = bangHien.length >= 1 && bangHien.length <= 6;
   const coCard = bangHien.some((h) => /^kiến trúc$/i.test(h.ten.trim()) && /cắm rút|modular/i.test(h.giaTri));
   // Gom theo nhóm thông số (thongSoTheoNhom chỉ nhận hàng đã đối chiếu; bảng SKV cũng cần gom nên gom tại đây).
   // Mẫu 26/11: mỗi nhóm một hàng — gom mọi dòng cùng tên nhóm (dữ liệu cũ hay xen kẽ nhóm), giữ thứ tự xuất hiện đầu.
@@ -310,7 +302,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   // 02/12 (Mạnh): mỗi nhóm thông số là một mục đóng/mở riêng — mặc định mở nhóm có tên đầu tiên (thường "Tổng quan"), các nhóm
   // khác thu gọn; bỏ cách chia "hiện trước vài nhóm + Xem đầy đủ". Bảng không chia nhóm hiện hết, không giấu dòng nào.
   const soNhomTen = nhomBang.filter((g) => g.nhom).length;
-  const nhomMoDau = nhomBang.findIndex((g) => g.nhom);
   const coTimTs = bangHien.length > 12 || soNhomTen >= 2;
   // Gợi ý ô tìm theo loại thiết bị (nhóm khớp đầu tiên thắng, cùng chuỗi loại với bảng 4 ô ở trên).
   const goiYTim =
@@ -361,7 +352,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
       if (ten) vaiTroDk.set(String(d.id), ten);
     }
   }
-  const soDkMay = Math.min(4, dkCo.length);
   // Liên quan theo nhóm (không chọn tay): trước đây lấy 4 rồi lọc ảnh — máy tính giữ đúng các thẻ đó, thẻ thêm xếp sau.
   const lqChonTay = idLienQuan.length > 0 && (lienQuanR?.docs.length ?? 0) >= 2;
   // Cùng nhóm chính (vd "Bộ xử lý hình ảnh"), không theo nhóm lớn — nhóm lớn gồm cả bộ chuyển quang, switcher.
@@ -382,34 +372,12 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   const lqMay = (lqChonTay ? lqDocs : lqDocs.slice(0, 4)).filter(coAnhThe).slice(0, 4);
   const lqThem = (lqChonTay ? lqDocs.filter(coAnhThe).slice(4) : lqDocs.slice(4).filter(coAnhThe)).slice(0, 6 - lqMay.length);
   const lienQuan = [...lqMay, ...lqThem];
-  const soLqMay = lqMay.length;
   // Bảng "Thông số chính" (chỉ hiện trên màn hẹp, thay các ô số lớn): dòng chọn tay có nguồn, không có thì dùng bộ tự chọn.
   const bangChinh = thongSoNoiBat.length
     ? thongSoNoiBat.map((h) => ({ ten: nhanO(h as { ten: string; nhom?: string | null }), giaTri: h.giaTri }))
     : thongSoChinh.length >= 2
       ? thongSoChinh.map((h) => ({ ten: nhanO(h), giaTri: giaTriHienThi(h) }))
       : [];
-  const gap = (khoa: string, tieuDe: string, noi: ReactNode, dai = false) => (
-    <Fragment key={khoa}>
-      {/* GAP_JS bỏ "open" trên màn hẹp trước khi React gắn vào trang — bỏ qua cảnh báo lệch thuộc tính khi hydrate. */}
-      <details open data-gap="" className={sp2.gap} suppressHydrationWarning>
-        <summary className={dai ? `container ${sp2.khung} ${sp2.gapTieu}` : sp2.gapTieu}>{tieuDe}</summary>
-        {noi}
-      </details>
-      <script dangerouslySetInnerHTML={{ __html: GAP_JS }} />
-    </Fragment>
-  );
-  // Logo hãng (nền sáng) cạnh loại thiết bị ở đầu trang; không có logo thì ghi tên hãng.
-  // Logo hãng nền sáng: ảnh trong CMS, không có thì logo tĩnh public/images/brands/logos/<hãng>-light.png (như dải logo).
-  const slugLogo = coHang ? hang!.slug.replace(/-mled$/, "") : "";
-  const logoHang =
-    (coHang ? anhDau([(hang as { logoNenSang?: unknown }).logoNenSang]) : null) ??
-    // T087 (08/12): ưu tiên bản webp thu nhỏ public/images/menu/logo-sang/ (logo cao 16–18 px; PNG gốc tới 49 KB, tải ưu tiên cao trước ảnh LCP).
-    (slugLogo && /^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "menu", "logo-sang", `${slugLogo}.webp`))
-      ? { url: `/images/menu/logo-sang/${slugLogo}.webp` }
-      : slugLogo && /^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`))
-        ? { url: `/images/brands/logos/${slugLogo}-light.png` }
-        : null);
   const coTaiLieu = catalog.length + tlHang.length > 0;
   // Tài liệu: một hàng mỗi tệp — nhãn loại tệp theo đuôi đường dẫn, không đoán.
   const duoiTep = (u: string) => (/\.(pdf|zip|rar|exe|dwg|docx?|xlsx?)(?:$|[?#])/i.exec(u)?.[1] ?? "").toUpperCase();
@@ -424,16 +392,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
       return { id: String(t.id), ten: t.ten, phu: [`Trên web ${coHang ? hang!.ten : "hãng"}`, t.tenBan].filter(Boolean).join(" · "), href: t.urlHang!, nhan: d ? `Mở ${d}` : "Mở trang", taiVe: false, nhanTep: d || "WEB" };
     }),
   ];
-  // Thanh mục bám: chỉ các phần có nội dung, theo thứ tự trang.
-  const mucLucSp = [
-    diemNoiBat.length ? ["#dac-diem", "Đặc điểm"] : null,
-    noiDungSach ? ["#gioi-thieu", "Giới thiệu"] : null,
-    ["#thong-so", "Thông số"],
-    video.length ? ["#video", "Video"] : null,
-    coTaiLieu ? ["#tai-ve", "Tài liệu"] : null,
-    duAn.length ? ["#du-an-da-dung", "Dự án"] : null,
-    dungKem.length ? ["#dung-kem", "Dùng kèm"] : null,
-  ].filter(Boolean) as [string, string][];
   // Ô giá trị: giá trị có nhiều ý tách bằng xuống dòng (dữ liệu nhập sẵn như vậy, ví dụ danh sách card) thì hiện thành danh sách
   // chữ gọn trong ô và dòng đó xếp nhãn trên, giá trị dưới trên điện thoại; giá trị một ý giữ nguyên chữ.
   // Dữ liệu cũ (H5/H9/H15, nhập từ tài liệu hãng) ngăn ý bằng " · ": từ 3 ý trở lên cũng hiện thành danh sách; 2 ý giữ một dòng.
@@ -452,7 +410,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
         <th scope="row">{h.ten.trim().replace(/\s*:\s*$/, "")}</th>
         <td>
           {ds.length > 1 ? (
-            <ul className={ds.length >= 8 ? `${sp2.dsGt} ${sp2.dsGtNhieu}` : sp2.dsGt}>
+            <ul className={ds.length >= 8 ? "ds-gt ds-gt-nhieu" : "ds-gt"}>
               {ds.map((x, i) => (
                 <li key={i}>{x}</li>
               ))}
@@ -464,46 +422,35 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
       </tr>
     );
   };
-  const nhomTs = (g: (typeof nhomBang)[number], k: number) =>
-    g.nhom ? (
-      <details key={k} className={sp2.nhomTs} data-nhom-ts="" open={k === nhomMoDau} suppressHydrationWarning>
-        <summary aria-expanded={k === nhomMoDau} suppressHydrationWarning>
-          <h3>{g.nhom}</h3>
-          <span className={sp2.demNhom}>{g.hang.length} dòng</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true" className={sp2.muiTen}>
-            <path d="M4 6l4 4 4-4" />
-          </svg>
-        </summary>
-        <table className={sp2.bang}>
-          <tbody>{g.hang.map(dongTs)}</tbody>
-        </table>
-      </details>
-    ) : (
-      <div key={k} className={`${sp2.nhomTs} ${sp2.nhomTsTron}`} data-nhom-ts="">
-        <table className={sp2.bang}>
-          <caption className="sr-only">Thông số kỹ thuật {sp.ten}</caption>
-          <tbody>{g.hang.map(dongTs)}</tbody>
-        </table>
-      </div>
-    );
-  const theSp = (x: TheSp, chiHep = false, vaiTro?: string) => {
-    const a = anhDau(x.anh);
+  // Ô số lớn của mẫu (.so-nhanh): giá trị ngắn từ thông số chính đã đối chiếu; không đủ thì dùng bảng "thông số nổi bật" chọn tay.
+  const soNhanh = (thongSoChinh.length >= 2 ? thongSoChinh.map((h) => ({ ten: nhanO(h), giaTri: giaTriO(h) })) : bangChinh.filter((h) => h.giaTri.length <= 28)).slice(0, 4);
+  const theDungKem = dungKem.slice(0, 4);
+  const theLienQuan = lienQuan.slice(0, 4);
+  const dongPhuThe = await layDongPhu([...theDungKem, ...theLienQuan].map((x) => x.id));
+  const theSp = (x: TheSp, i: number, vaiTro?: string) => {
     const h = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
-    return (
-      <li key={x.id} className={chiHep ? sp2.chiHep : undefined}>
-        <a href={duongDanChuan(x.slug)}>
-          <span className={sp2.theAnh}>{a ? <AnhWp src={a.url!} alt="" sizes="(min-width: 1024px) 280px, 45vw" /> : null}</span>
-          <div>
-            <h3>{x.ten}</h3>
-            {h && h.slug !== "chua-ro-hang" && h.ten ? <span className={sp2.phu}>{vaiTro ? `${h.ten} · ${vaiTro}` : h.ten}</span> : vaiTro ? <span className={sp2.phu}>{vaiTro}</span> : null}
-          </div>
-        </a>
-      </li>
-    );
+    const tenHang = h && h.slug !== "chua-ro-hang" && h.ten ? h.ten : null;
+    const phu = vaiTro ? (tenHang ? tenHang + " · " + vaiTro : vaiTro) : (dongPhuThe.get(String(x.id)) ?? undefined);
+    return <TheSpG2 key={x.id} sp={x} chiSo={i} phu={phu} />;
   };
+  const loaiCuoi = viTri.length ? viTri[viTri.length - 1] : null;
+  const mui = (
+    <svg className="mui" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+  const nutZalo = (nhan: string) => (
+    <a className="nut-zalo" href={lh.zaloUrl}>
+      <span className="cham-zalo" aria-hidden="true">
+        Zalo
+      </span>
+      {nhan}
+    </a>
+  );
 
   return (
-    <main className={sp2.trang}>
+    <main data-g2="ct-sp">
+      <HienDanG2 />
       <JsonLd
         nodes={[
           {
@@ -527,437 +474,352 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
         ]}
       />
 
-      {/* 1. Đầu trang (mẫu 26/11): ảnh trái, khối thông tin phải, hai cột bằng nhau. */}
-      <div className={`container ${sp2.khung}`}>
+      {/* Mẫu g2-chi-tiet-san-pham.html: khối đầu trắng — đường dẫn, ảnh trái (7fr), thông tin phải (5fr). */}
+      <section className="khoi trang" data-khoi-dau="" aria-labelledby="t">
         {/* Hộp liên hệ ở nút nổi (28/11) đọc mốc này để chọn sẵn loại sản phẩm + tên sản phẩm trong form "Để lại số". */}
         <span hidden data-tu-van-loai={viTri.find((v) => v.href !== "/san-pham/")?.ten ?? ""} data-tu-van-sp={sp.ten} />
-        <nav aria-label="Vị trí trang">
-          <ol className={`breadcrumb ${sp2.viTri}`}>
-            <li>
-              <Link href="/" prefetch={false}>
-                Trang chủ
-              </Link>
-            </li>
-            {viTri.map((v) => (
-              <li key={v.href}>
-                <a href={v.href}>{v.ten}</a>
-              </li>
-            ))}
-            <li aria-current="page">{sp.ten}</li>
-          </ol>
+        <nav className="duong" aria-label="Đường dẫn">
+          <Link href="/" prefetch={false}>
+            Trang chủ
+          </Link>
+          {viTri.map((v) => (
+            <Fragment key={v.href}>
+              <span aria-hidden="true">/</span>
+              <a href={v.href}>{v.ten}</a>
+            </Fragment>
+          ))}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{sp.ten}</span>
         </nav>
-        <section className={sp2.dau} data-sp-dau="" aria-labelledby="ten-sp">
-          <div className={`${sp2.thongTin} ${sp2.tren}`} data-lop="chu">
-            {viTri.length || coHang ? (
-              <p className={sp2.hangSp}>
-                {coHang && logoHang?.url ? (
-                  nhomHang ? (
-                    <a href={duongDanChuan(nhomHang.slug)} className={sp2.logoHang}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- logo hãng nhỏ */}
-                      <img src={logoHang.url} alt={hang!.ten} height={18} decoding="async" />
-                    </a>
-                  ) : (
-                    <span className={sp2.logoHang}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- logo hãng nhỏ */}
-                      <img src={logoHang.url} alt={hang!.ten} height={18} decoding="async" />
-                    </span>
-                  )
-                ) : coHang ? (
-                  nhomHang ? (
-                    <a href={duongDanChuan(nhomHang.slug)}>{hang!.ten}</a>
-                  ) : (
-                    <span>{hang!.ten}</span>
-                  )
-                ) : null}
-                {coHang && !logoHang?.url && viTri.length ? <span aria-hidden="true">·</span> : null}
-                {viTri.length ? <a href={viTri[viTri.length - 1].href}>{viTri[viTri.length - 1].ten}</a> : null}
-              </p>
-            ) : null}
-            <h1 id="ten-sp" className={sp2.ten}>
-              {sp.ten}
-            </h1>
-            {sp.trangThai === "ngung-ban" ? <p className={sp2.ngung}>Đã ngừng kinh doanh</p> : null}
-            {moTaNganSach ? (
-              <div className={sp2.dan} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} />
-            ) : chuan.doanDau || tomTat ? (
-              <p className={sp2.dan} data-tom-tat="">
-                {chuan.doanDau || tomTat}
-              </p>
-            ) : null}
-          </div>
-          {/* Ảnh đứng giữa hai khối chữ trong DOM: điện thoại đọc tên → câu giới thiệu → ảnh → thông số chính → nút (thứ tự Tab
-              trùng thứ tự nhìn); máy tính lưới đặt ảnh sang trái, hai khối chữ chồng ở cột phải như cũ. */}
-          <div className={sp2.anh} data-lop="anh">
+        <div className="sp-chinh">
+          <div className="bo-anh" data-hien="">
             {anhTv.length ? (
-              <ThuVienAnh anh={anhTv} ten={sp.ten} />
+              <AnhSpG2 anh={anhTv} ten={sp.ten} />
             ) : (
-              <div className={sp2.chuaAnh}>
+              <div className="anh-lon khong-anh">
                 <span>Chưa có ảnh</span>
               </div>
             )}
           </div>
-          <div className={`${sp2.thongTin} ${sp2.duoi}`} data-lop="chu">
-            {tsNgan ? (
-              <div id="thong-so" className={sp2.tsNganKhoi}>
-                <h2 className="sr-only">Thông số kỹ thuật</h2>
-                <dl className={sp2.tsNgan} data-thong-so-chinh="">
-                  {bangHien.map((h, i) => (
-                    <div key={i}>
-                      <dt>{h.ten.trim().replace(/\s*:\s*$/, "")}</dt>
-                      <dd>{giaTriHienThi(h)}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} /> : null}
-              </div>
-            ) : thongSoChinh.length >= 2 ? (
-              <ul className={sp2.chinh} aria-label="Thông số chính" data-thong-so-chinh="">
-                {thongSoChinh.slice(0, 4).map((h, i) => (
-                  <li key={i}>
-                    <b data-k="gia-tri">{giaTriO(h)}</b>
-                    <span data-k="ten">{nhanO(h)}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {!tsNgan && bangChinh.length >= 2 ? (
-              <table className={sp2.bangChinh} data-thong-so-chinh="">
-                <caption>Thông số chính</caption>
-                <tbody>
-                  {bangChinh.map((h, i) => (
-                    <tr key={i}>
-                      <th scope="row">{h.ten}</th>
-                      <td>{h.giaTri}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : null}
-            {/* 02/12: máy dạng cắm card — mức tối đa phụ thuộc card lắp (dòng "Kiến trúc" của tài liệu ghi cắm rút / modular). */}
-            {coCard && !tsNgan && (thongSoChinh.length >= 2 || bangChinh.length >= 2) ? (
-              <p className={sp2.tuyCard}>Mức tối đa khi lắp đủ card tương ứng; card chọn theo cấu hình từng công trình.</p>
-            ) : null}
-            {thongSoNoiBat.length >= 2 && tlTsnb ? (
-              <p className={`${sp2.nguonDau} ${sp2.nguonChinh}`}>
-                {`Thông số chính theo tài liệu ${tlTsnb.ten}${tlTsnb.tenBan && /^v?\d/i.test(tlTsnb.tenBan) ? `, ${tlTsnb.tenBan}` : ""}`}
+          <div className="sp-chu" data-hien="" style={{ "--i": 1 } as CSSProperties}>
+            {coHang ? (
+              <p className="nhan">{nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>{hang!.ten}</a> : hang!.ten}</p>
+            ) : loaiCuoi ? (
+              <p className="nhan">
+                <a href={loaiCuoi.href}>{loaiCuoi.ten}</a>
               </p>
             ) : null}
+            <h1 id="t">{sp.ten}</h1>
+            {sp.trangThai === "ngung-ban" ? <p className="nguon ngung">Đã ngừng kinh doanh</p> : null}
+            {moTaNganSach ? (
+              <div className="dan" style={{ marginTop: 18 }} data-van="mo-ta-ngan" dangerouslySetInnerHTML={{ __html: moTaNganSach }} />
+            ) : chuan.doanDau || tomTat ? (
+              <p className="dan" style={{ marginTop: 18 }} data-tom-tat="">
+                {chuan.doanDau || tomTat}
+              </p>
+            ) : null}
+            {soNhanh.length >= 2 ? (
+              <dl className="so-nhanh" data-thong-so-chinh="">
+                {soNhanh.map((h, i) => (
+                  <div key={i}>
+                    <dt>{h.ten}</dt>
+                    <dd>{h.giaTri}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <div className="hanh-dong" data-sp-moc="">
+              {nutZalo(`Hỏi SKV về ${sp.ten}`)}
+              <a className="nut-vien" href="#ts">
+                Thông số {mui}
+              </a>
+              <a className="nut-vien" href={baoGia}>
+                Yêu cầu báo giá {mui}
+              </a>
+              {coTaiLieu ? (
+                <a className="nut-vien" href="#tl">
+                  {catalog.length ? "Tải catalogue" : "Xem tài liệu"} {mui}
+                </a>
+              ) : null}
+            </div>
+            {coCard && bangHien.length ? (
+              <div className="di-kem">
+                <h2>Lưu ý cấu hình</h2>
+                <p>Mức tối đa khi lắp đủ card tương ứng; card chọn theo cấu hình từng công trình.</p>
+              </div>
+            ) : null}
             {bangHien.length ? (
-              <p className={`${sp2.nguonDau} ${thongSoNoiBat.length >= 2 && tlTsnb ? sp2.anHep : ""}`}>
-                <a href="#thong-so">
-                  {congKhai.length && nguon[0]
+              <p className="nguon">
+                {thongSoNoiBat.length >= 2 && tlTsnb
+                  ? `Thông số chính theo tài liệu ${tlTsnb.ten}${tlTsnb.tenBan && /^v?\d/i.test(tlTsnb.tenBan) ? `, ${tlTsnb.tenBan}` : ""}`
+                  : congKhai.length && nguon[0]
                     ? `Thông số theo tài liệu ${coHang ? hang!.ten : "hãng"}${nguon[0].tenBan && /^v?\d/i.test(nguon[0].tenBan) ? `, ${nguon[0].tenBan}` : ""}`
                     : congKhai.length
                       ? "Thông số theo tài liệu hãng"
                       : "Thông số SKV tổng hợp, chưa đối chiếu tài liệu hãng"}
-                </a>
               </p>
             ) : null}
-            <div className={sp2.hanhDong} data-sp-moc="">
-              {/* Người dùng 27/11 (quyết định A): nút "Yêu cầu báo giá" DUY NHẤT của trang, mở /bao-gia/ điền sẵn tên + mã model.
-                  Không số điện thoại cạnh nút, không nút trên thanh bám, không khối kêu gọi cuối trang. */}
-              <a className={sp2.nut} href={baoGia}>
-                Yêu cầu báo giá <span aria-hidden="true">→</span>
-              </a>
-              {coTaiLieu ? (
-                <a className={`${sp2.nut} ${sp2.vien}`} href="#tai-ve">
-                  {catalog.length ? "Tải catalogue" : "Xem tài liệu"}
-                </a>
-              ) : bangHien.length && !tsNgan ? (
-                <a className={`${sp2.nut} ${sp2.vien}`} href="#thong-so">
-                  Xem thông số
-                </a>
-              ) : null}
-            </div>
             {coPhanPhoi ? (
-              <p className={sp2.phanPhoi}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5 10 17 19 7" />
-                </svg>
-                <span>
-                  {`SKV Lighting là ${nhanPhanPhoi} ${hang!.ten}`}
-                  {coGiayPp && nhomHang ? (
-                    <>
-                      {" · "}
-                      <a href={duongDanChuan(nhomHang.slug)}>giấy chứng nhận</a>
-                    </>
-                  ) : null}
-                </span>
+              <p className="nguon">
+                {`SKV Lighting là ${nhanPhanPhoi} ${hang!.ten}`}
+                {coGiayPp && nhomHang ? (
+                  <>
+                    {" · "}
+                    <a href={duongDanChuan(nhomHang.slug)}>giấy chứng nhận</a>
+                  </>
+                ) : null}
               </p>
             ) : null}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      {/* 2. Thanh mục bám: ảnh nhỏ + tên hiện khi đầu trang đã khuất. Không nút báo giá (người dùng 27/11: một nút duy nhất ở đầu trang). */}
-      {mucLucSp.length > 1 ? (
-        <nav className={sp2.thanh} aria-label="Trên trang" data-sp-thanh="">
-          <div className={`container ${sp2.khung}`}>
-            <span className={sp2.thanhTen}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nhỏ sản phẩm */}
-              {anhTv[0] ? <img src={anhTv[0].nho} alt="" width={36} height={36} loading="lazy" decoding="async" /> : null}
-              <b>{sp.ten}</b>
-            </span>
-            <ul>
-              {mucLucSp.map(([href, nhan]) => (
-                <li key={href}>
-                  <a href={href}>{nhan}</a>
-                </li>
-              ))}
-            </ul>
+      {sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
+        <section className="khoi sang" aria-labelledby="thay-the">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Đã ngừng kinh doanh</p>
+              <h2 id="thay-the">Sản phẩm thay thế</h2>
+            </div>
           </div>
-        </nav>
+          <div className="luoi-the bon">{theSp(thayTheR.docs[0], 0)}</div>
+        </section>
       ) : null}
 
-      <CuonSp />
-      <GapSp />
-      <div className={`container ${sp2.khung}`}>
-        {sp.trangThai === "ngung-ban" && thayTheR?.docs[0] ? (
-          <section className={sp2.phan} aria-labelledby="thay-the">
-            <h2 id="thay-the">Sản phẩm thay thế</h2>
-            <ul className={sp2.kem}>{theSp(thayTheR.docs[0])}</ul>
-          </section>
-        ) : null}
-
-        {/* 3–4. Đặc điểm nổi bật + Giới thiệu: màn hẹp gộp vào một khối gập "Giới thiệu và tính năng". */}
-        {/* 3. Đặc điểm nổi bật: luôn hiện, kể cả điện thoại (Fable 02/12: thanh mục có "Đặc điểm" mà điện thoại không thấy
-            vì nằm trong lớp gập). Chỉ phần Giới thiệu dài mới gập trên màn hẹp. */}
-        {diemNoiBat.length ? (
-          <section className={sp2.phan} aria-labelledby="dac-diem">
-            <h2 id="dac-diem">Đặc điểm nổi bật</h2>
-            {/* 02/12 (Mạnh): điện thoại hiện sẵn 3 đặc điểm đầu (thứ tự trong CMS = mức quan trọng), còn lại mở bằng "Xem thêm tính
-                năng"; máy tính luôn mở đủ (GAP_JS chỉ gập trên màn hẹp, lớp .ddThem ẩn nút trên màn rộng). */}
-            <ul className={sp2.dd}>
-              {diemNoiBat.slice(0, 3).map((d, i) => (
-                <li key={d.id ?? i}>
-                  <h3>{d.tieuDe}</h3>
-                  {d.moTa?.trim() ? <p>{d.moTa}</p> : null}
-                </li>
-              ))}
-            </ul>
-            {diemNoiBat.length > 3 ? (
-              <>
-                <details open className={sp2.ddThem} suppressHydrationWarning>
-                  <summary>
-                    <span className={sp2.chuMo}>Xem thêm tính năng ({diemNoiBat.length - 3})</span>
-                    <span className={sp2.chuThu}>Thu gọn</span>
-                  </summary>
-                  <ul className={sp2.dd}>
-                    {diemNoiBat.slice(3).map((d, i) => (
-                      <li key={d.id ?? i + 3}>
-                        <h3>{d.tieuDe}</h3>
-                        {d.moTa?.trim() ? <p>{d.moTa}</p> : null}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-                <script dangerouslySetInnerHTML={{ __html: GAP_JS }} />
-              </>
-            ) : null}
-          </section>
-        ) : null}
-
-        {noiDungSach
-          ? gap(
-              "gioi-thieu",
-              "Giới thiệu",
-              <>
-        {/* 4. Giới thiệu: cột đọc thu gọn được + ô tư vấn bám bên phải. */}
-        {noiDungSach ? (
-          <section className={sp2.phan} aria-labelledby="gioi-thieu">
-            <h2 id="gioi-thieu">Giới thiệu</h2>
-            <div className={sp2.gt}>
-              <div className={sp2.doc}>
-                <MoRong nhan="giới thiệu" cao={460}>
-                  <div className="prose" data-van="noi-dung" dangerouslySetInnerHTML={{ __html: noiDungSach }} />
-                </MoRong>
-              </div>
-              <aside className={sp2.ben} aria-label="Tư vấn cấu hình">
-                <p className={sp2.benTieu}>Cần tư vấn cấu hình?</p>
-                <p>Gửi kích thước, không gian hoặc số lượng cần dùng, kỹ thuật SKV đề xuất cấu hình phù hợp.</p>
-                <a className={`${sp2.lk} ${sp2.do}`} href={lh.zaloUrl}>
-                  Nhắn Zalo cho SKV
-                </a>
-              </aside>
-            </div>
-          </section>
-        ) : null}
-              </>,
-            )
-          : null}
-
-        {/* 5. Thông số kỹ thuật (02/12): tiêu đề, nguồn, nút chép, ô tìm và các nhóm chung một khối rộng vừa đọc; mỗi nhóm đóng/mở
-            riêng, tên nhóm nằm trên các dòng. Bảng ngắn đã hiện đủ ở đầu trang (tsNgan) thì không lặp lại phần này. */}
-        {tsNgan ? null : gap(
-          "thong-so",
-          "Thông số đầy đủ",
-        <section className={sp2.phan} aria-labelledby="thong-so">
-          <div className={sp2.tsKhoi} data-ts-khoi="">
-          <div className={sp2.tsDau}>
+      {/* Đặc điểm nổi bật (điểm nổi bật có nguồn tài liệu hãng hợp lệ): dữ liệu thật, đặt trước thông số. */}
+      {diemNoiBat.length ? (
+        <section className="khoi trang dac-diem" id="dac-diem" aria-labelledby="dd">
+          <div className="dau-muc" data-hien="">
             <div>
-              <h2 id="thong-so">Thông số kỹ thuật</h2>
-              {bangHien.length && (nguon.length || nguonUrl.length) ? (
-                <p className={sp2.ghi} data-nguon="">
-                  {bangHien.length} dòng theo tài liệu hãng:{" "}
-                  {nguon.map((t, i) => (
-                    <span key={t.id}>
-                      {i ? "; " : ""}
-                      {t.urlHang ? <a href={t.urlHang}>{t.ten}</a> : t.ten}
-                      {t.tenBan ? (/^v?\d/i.test(t.tenBan) ? `, bản ${t.tenBan}` : ` (${t.tenBan})`) : ""}
-                    </span>
-                  ))}
-                  {nguonUrl.map((u, i) => (
-                    <span key={u}>
-                      {i || nguon.length ? "; " : ""}
-                      <a href={u}>{new URL(u).hostname}</a>
-                    </span>
-                  ))}
-                  .
-                </p>
-              ) : null}
-              {bangHien.length && thongSoSkv.length ? (
-                <p className={sp2.ghi} data-nguon="skv">
-                  Thông số do SKV Lighting tổng hợp, chưa đối chiếu tài liệu hãng. Cần số chính xác cho dự án, hãy <a href={lh.zaloUrl}>nhắn Zalo cho SKV</a>.
-                </p>
-              ) : null}
-              {/* 30/11: chép thông số sang phần mềm báo giá (trường "Thông số cho báo giá"); trống thì không hiện. */}
-              {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} /> : null}
+              <p className="nhan">Tính năng</p>
+              <h2 id="dd">Đặc điểm nổi bật</h2>
             </div>
           </div>
+          <ul className="ds-dd">
+            {diemNoiBat.map((d, i) => (
+              <li key={d.id ?? i} data-hien="" style={{ "--i": i % 3 } as CSSProperties}>
+                <h3>{d.tieuDe}</h3>
+                {d.moTa?.trim() ? <p>{d.moTa}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {noiDungSach ? (
+        <section className="khoi trang gioi-thieu" id="gioi-thieu" aria-labelledby="gt">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Giới thiệu</p>
+              <h2 id="gt">Giới thiệu {sp.ten}</h2>
+            </div>
+          </div>
+          <div className="gt-doc" data-hien="">
+            <MoRong nhan="giới thiệu" cao={460}>
+              <div className="prose" data-van="noi-dung" dangerouslySetInnerHTML={{ __html: noiDungSach }} />
+            </MoRong>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="khoi sang ts" id="ts" aria-labelledby="tsh">
+        <div data-hien="">
+          <p className="nhan">Thông số</p>
+          <h2 id="tsh">Thông số kỹ thuật</h2>
+          {bangHien.length && (nguon.length || nguonUrl.length) ? (
+            <p className="nguon" data-nguon="">
+              {bangHien.length} dòng theo tài liệu hãng:{" "}
+              {nguon.map((t, i) => (
+                <span key={t.id}>
+                  {i ? "; " : ""}
+                  {t.urlHang ? <a href={t.urlHang}>{t.ten}</a> : t.ten}
+                  {t.tenBan ? (/^v?\d/i.test(t.tenBan) ? `, bản ${t.tenBan}` : ` (${t.tenBan})`) : ""}
+                </span>
+              ))}
+              {nguonUrl.map((u, i) => (
+                <span key={u}>
+                  {i || nguon.length ? "; " : ""}
+                  <a href={u}>{new URL(u).hostname}</a>
+                </span>
+              ))}
+              .
+            </p>
+          ) : null}
+          {bangHien.length && thongSoSkv.length ? (
+            <p className="nguon" data-nguon="skv">
+              Thông số do SKV Lighting tổng hợp, chưa đối chiếu tài liệu hãng. Cần số chính xác cho dự án, hãy <a href={lh.zaloUrl}>nhắn Zalo cho SKV</a>.
+            </p>
+          ) : null}
+          {/* 30/11: chép thông số sang phần mềm báo giá (trường "Thông số cho báo giá"); trống thì không hiện. */}
+          {sp.baoGia?.dayDu?.trim() ? <NutChepBaoGia ngan={sp.baoGia.ngan ?? ""} dayDu={sp.baoGia.dayDu} /> : null}
+        </div>
+        <div className="ts-bang" data-hien="" data-ts-khoi="" style={{ "--i": 1 } as CSSProperties}>
           {bangHien.length ? (
             <>
               {coTimTs ? (
-                <div className={sp2.tsCongCu}>
-                  <label className={sp2.timTs}>
-                    <span className="sr-only">Tìm trong thông số</span>
-                    <input type="search" placeholder={goiYTim} data-loc-ts="" autoComplete="off" />
-                  </label>
-                  {soNhomTen >= 2 ? (
-                    <button type="button" className={sp2.moTatCa} data-mo-tat-ca="" aria-expanded="false" hidden>
-                      Mở tất cả
-                    </button>
-                  ) : null}
-                </div>
+                <label className="tim-ts">
+                  <span className="sr-only">Tìm trong thông số</span>
+                  <input type="search" placeholder={goiYTim} data-loc-ts="" autoComplete="off" />
+                </label>
               ) : null}
-              <p className={sp2.demTim} data-loc-dem="" aria-live="polite" />
-              <p className={sp2.tsTrong} data-ts-trong="" hidden>
+              <p className="dem-tim" data-loc-dem="" aria-live="polite" />
+              <p className="ts-trong" data-ts-trong="" hidden>
                 Không tìm thấy thông số phù hợp.{" "}
                 <button type="button" data-xoa-tim="">
                   Xóa tìm kiếm
                 </button>
               </p>
-              <div className={sp2.bangTs}>{nhomBang.map((g, i) => nhomTs(g, i))}</div>
+              {nhomBang.map((g, k) => (
+                <div key={k} data-nhom-ts="">
+                  {g.nhom ? <h3>{g.nhom}</h3> : null}
+                  <table className="bang">
+                    {g.nhom ? null : <caption className="sr-only">Thông số kỹ thuật {sp.ten}</caption>}
+                    <tbody>{g.hang.map(dongTs)}</tbody>
+                  </table>
+                </div>
+              ))}
             </>
           ) : (
-            <p className={sp2.trong}>
+            <p className="ts-trong">
               {CHUA_CO_TAI_LIEU}. <a href={lh.zaloUrl}>Nhắn Zalo cho SKV</a> để nhận thông số chính hãng.
             </p>
           )}
-          </div>
-        </section>,
-        )}
-      </div>
+        </div>
+      </section>
 
-      {/* 6. Video: dải tối riêng; video đầu lớn (bấm phát tại chỗ, tắt JS thì mở YouTube), video khác dạng liên kết. */}
-      {video.length
-        ? gap(
-            "video",
-            "Video",
-        <section data-hien="" className={`theme-dark ${sp2.vidDai}`} aria-labelledby="video">
-          <div className={`container ${sp2.khung} ${sp2.vidLuoi}`}>
-            <VideoSp id={video[0]} ten={tenVideo[0] ?? `Video ${sp.ten}`} lop={sp2.vid} lopNut={sp2.nutPhat} />
+      {coTaiLieu ? (
+        <section className="khoi trang tai-lieu" id="tl" aria-labelledby="tl-h">
+          <div className="dau-muc" data-hien="">
             <div>
-              <h2 id="video">Video</h2>
-              <p>{tenVideo[0] ?? `Video ${sp.ten}`}</p>
-              <a className={sp2.lk} href={`https://www.youtube.com/watch?v=${video[0]}`} target="_blank" rel="noopener">
-                Xem trên YouTube
-              </a>
-              {video.length > 1 ? (
-                <ul className={sp2.vidKhac} aria-label="Video khác">
-                  {video.slice(1).map((id, k) => (
-                    <li key={id}>
-                      <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bìa YouTube */}
-                        <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} width={96} height={54} alt="" loading="lazy" decoding="async" />
-                        <span>{tenVideo[k + 1] ?? `Video ${sp.ten} (${k + 2})`}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+              <p className="nhan">Cho kỹ thuật viên</p>
+              <h2 id="tl-h">{catalog.length ? "Catalogue và tài liệu" : "Tài liệu và phần mềm"}</h2>
             </div>
           </div>
-        </section>,
-            true,
-          )
-        : null}
+          <ul className="ds-tl">
+            {taiLieu.map((t) => (
+              <li key={t.id}>
+                <div>
+                  <b>{t.ten}</b>
+                  <span>{t.phu}</span>
+                </div>
+                <a className="nut-vien" href={t.href} {...(t.taiVe ? { download: "" } : { target: "_blank", rel: "noopener" })}>
+                  {t.nhan} {mui}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
-      <div className={`container ${sp2.khung}`}>
-        {/* 7. Catalogue và tài liệu: một hàng mỗi tệp, nhãn loại tệp, nút tải/mở. */}
-        {coTaiLieu
-          ? gap(
-              "tai-ve",
-              "Tài liệu và phần mềm",
-          <section className={sp2.phan} aria-labelledby="tai-ve">
-            <h2 id="tai-ve">{catalog.length ? "Catalogue và tài liệu" : "Tài liệu"}</h2>
-            <ul className={sp2.tl}>
-              {taiLieu.map((t) => (
-                <li key={t.id}>
-                  <a href={t.href} {...(t.taiVe ? { download: "" } : { target: "_blank", rel: "noopener" })}>
-                    <span className={sp2.tep} aria-hidden="true">
-                      {t.nhanTep}
-                    </span>
-                    <span>
-                      <b>{t.ten}</b>
-                      <span className={sp2.phu}>{t.phu}</span>
-                    </span>
-                    <em>
-                      {t.nhan} <span aria-hidden="true">{t.taiVe ? "↓" : "↗"}</span>
-                    </em>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>,
-            )
-          : null}
+      {video.length ? (
+        <section className="khoi trang video-sp" id="video" aria-labelledby="vd">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Video</p>
+              <h2 id="vd">Video {sp.ten}</h2>
+            </div>
+            <a className="nut-vien" href={`https://www.youtube.com/watch?v=${video[0]}`} target="_blank" rel="noopener">
+              Xem trên YouTube {mui}
+            </a>
+          </div>
+          <div className="vid-luoi" data-hien="">
+            <VideoSp id={video[0]} ten={tenVideo[0] ?? `Video ${sp.ten}`} lop="vid-sp" lopNut="nut-phat" />
+            {video.length > 1 ? (
+              <ul className="vid-khac" aria-label="Video khác">
+                {video.slice(1).map((id, k) => (
+                  <li key={id}>
+                    <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bìa YouTube */}
+                      <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} width={96} height={54} alt="" loading="lazy" decoding="async" />
+                      <span>{tenVideo[k + 1] ?? `Video ${sp.ten} (${k + 2})`}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
-        {duAn.length ? (
-          <section data-hien="" className={sp2.phan} aria-labelledby="du-an-da-dung">
-            <h2 id="du-an-da-dung">Dự án đã dùng</h2>
-            <ul className={sp2.duAn}>
-              {duAn.map(({ c, dich }) => (
-                <li key={c.id}>
-                  <a href={dich}>{c.ten}</a>
+      {duAn.length ? (
+        <section className="khoi trang tai-lieu" id="du-an-da-dung" aria-labelledby="da">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Công trình</p>
+              <h2 id="da">Dự án đã dùng</h2>
+            </div>
+          </div>
+          <ul className="ds-tl">
+            {duAn.map(({ c, dich }) => (
+              <li key={c.id}>
+                <div>
+                  <b>{c.ten}</b>
                   {[c.diaDiem, c.nam].filter(Boolean).length ? <span>{[c.diaDiem, c.nam].filter(Boolean).join(" · ")}</span> : null}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+                </div>
+                <a className="nut-vien" href={dich}>
+                  Xem dự án {mui}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
+      <div className={`khoi sang ${g.bao}`}>
         <KhoiHoiDap ds={sp.hoiDap} />
-
-        {/* 8. Dùng kèm / liên quan: lưới 4 thẻ nền xám, ảnh nền trắng. */}
-        {dungKem.length ? (
-          <section data-hien="" className={sp2.phan} aria-labelledby="dung-kem">
-            <h2 id="dung-kem">Dùng kèm với</h2>
-            <p className={sp2.ghiKhoi}>Thiết bị dùng cùng trong một cấu hình màn LED; chọn loại và số lượng theo màn của từng công trình.</p>
-            <ul className={sp2.kem}>{dungKem.map((x, i) => theSp(x, i >= soDkMay, vaiTroDk.get(String(x.id))))}</ul>
-          </section>
-        ) : null}
-
-        {lienQuan.length ? (
-          <section data-hien="" className={sp2.phan} aria-labelledby="lien-quan">
-            <h2 id="lien-quan">Lựa chọn khác cùng loại</h2>
-            <p className={sp2.ghiKhoi}>Không bắt buộc mua cùng; so sánh theo nhu cầu và cấu hình trước khi chọn.</p>
-            <ul className={sp2.kem}>{lienQuan.map((x, i) => theSp(x, i >= soLqMay))}</ul>
-          </section>
-        ) : null}
-
-        <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
-
       </div>
+
+      {theDungKem.length ? (
+        <section className="khoi sang" id="dung-kem" aria-labelledby="dk">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Dùng kèm</p>
+              <h2 id="dk">Dùng kèm với</h2>
+              <p className="dan">Thiết bị dùng cùng trong một cấu hình màn LED; chọn loại và số lượng theo màn của từng công trình.</p>
+            </div>
+          </div>
+          <div className="luoi-the bon">{theDungKem.map((x, i) => theSp(x, i, vaiTroDk.get(String(x.id))))}</div>
+        </section>
+      ) : null}
+
+      {theLienQuan.length ? (
+        <section className="khoi sang" aria-labelledby="cn">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Cùng nhóm</p>
+              <h2 id="cn">Lựa chọn khác cùng loại</h2>
+            </div>
+            {loaiCuoi ? (
+              <a className="nut-vien" href={loaiCuoi.href}>
+                Xem cả nhóm {mui}
+              </a>
+            ) : null}
+          </div>
+          <div className="luoi-the bon">{theLienQuan.map((x, i) => theSp(x, i))}</div>
+        </section>
+      ) : null}
+
+      <div className={`khoi sang ${g.bao}`}>
+        <KhoiBaiLienQuan spIds={[Number(sp.id)]} id="bai-lien-quan" tieuDe="Bài viết liên quan" />
+      </div>
+
+      {/* Khối cuối theo mẫu (lh-gon): nền trắng, nút Nhắn Zalo cam. */}
+      <section className="khoi trang lh-gon" aria-labelledby="lh">
+        <div data-hien="">
+          <p className="nhan">Nhắn Zalo cho SKV</p>
+          <h2 id="lh">Hỏi SKV về {sp.ten}</h2>
+          <p className="dan">Hỏi giá, hàng có sẵn, hoặc nhờ kỹ thuật SKV xem {sp.ten} có hợp với cấu hình của bạn.</p>
+        </div>
+        <div data-hien="" style={{ "--i": 1 } as CSSProperties}>
+          <ol className="gui-gon">
+            <li>Kích thước và độ phân giải màn</li>
+            <li>Số nguồn vào và loại cổng</li>
+            <li>Thời gian cần hàng</li>
+          </ol>
+          {nutZalo(`Hỏi SKV về ${sp.ten}`)}
+        </div>
+      </section>
+      <CuonSp />
     </main>
   );
 }

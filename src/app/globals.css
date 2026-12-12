@@ -227,6 +227,12 @@ button {
   top: 12px;
 }
 
+/* Menu hoặc ô tìm đang mở trên điện thoại: khóa cuộn trang (MenuDong đặt/bỏ lớp này). */
+html.khoa-cuon,
+html.khoa-cuon body {
+  overflow: hidden;
+}
+
 /* ---------- layout ---------- */
 
 .container {

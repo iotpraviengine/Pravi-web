@@ -6,12 +6,12 @@ import { JsonLd } from "@/components/JsonLd";
 import {
   laySanPhamCongKhai,
   layPayload,
-  TheSanPham,
 } from "@/components/mau-trang/chung";
-import { DaiLogoChay } from "@/components/mau-trang/DaiLogoChay";
-import { ChonTheoNhuCau } from "@/components/mau-trang/ChonTheoNhuCau";
-import { GoiYGiaiPhap } from "@/components/mau-trang/GoiYGiaiPhap";
-import { ThanhPhanTrang } from "@/components/mau-trang/ThanhPhanTrang";
+import { DaiLogoG2 } from "@/components/mau-trang/DaiLogoG2";
+import { GoiYGiaiPhapG2 } from "@/components/mau-trang/GoiYGiaiPhapG2";
+import { HienDanG2 } from "@/components/mau-trang/HienDanG2";
+import { PhanTrangG2 } from "@/components/mau-trang/PhanTrangG2";
+import { layDongPhu } from "@/components/mau-trang/dong-phu-sp";
 import {
   chuoiNhieu,
   coLocNhieu,
@@ -24,8 +24,10 @@ import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { tongSoTrang } from "@/lib/phanTrang";
 import { absolute, siteUrl } from "@/lib/site";
 
-import k from "./san-pham.module.css";
-import { BannerTrang } from "@/components/BannerTrang";
+import { TheSpG2 } from "@/components/mau-trang/TheSpG2";
+import { docLienHe } from "@/lib/lienHe";
+
+import "@/app/(site)/g2/trang-san-pham.css";
 
 /**
  * /san-pham/ (T100, T105 — FR-017, FR-018): tuyến cố định kế nhiệm trang WordPress /san-pham/ (trang:9).
@@ -91,16 +93,14 @@ export default async function SanPhamPage({ searchParams }: Props) {
   const theSapXep = idsTrang
     .map((i) => theoId.get(i))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const nhomChon = r.nhom.find((n) => n.chon);
-  // Trạng thái mặc định (trang 1, chưa chọn nhóm/lọc): mục "Chọn thiết bị theo nhu cầu" thay dải gợi ý giải pháp.
-  const macDinh = trang === 1 && !t.nhom && !coLocNhieu(t);
   const url = absolute("/san-pham/");
   const lk = (n: number) => `/san-pham/${chuoiNhieu({ ...r.t, trang: n })}`;
+  const [lh, dongPhu] = await Promise.all([docLienHe(), layDongPhu(idsTrang)]);
+  const nhomChon = r.nhom.find((n) => n.chon);
 
   return (
-    <>
-      <BannerTrang loai="san-pham" soHang={nc.hangTheoSlug.size} />
-      <main className="container">
+    <main data-g2="san-pham">
+      <HienDanG2 />
       <JsonLd
         nodes={[
           {
@@ -121,42 +121,57 @@ export default async function SanPhamPage({ searchParams }: Props) {
           },
         ]}
       />
-      <div className="sr-only">
-        <nav aria-label="Vị trí trang">
-          <ol className="breadcrumb">
-            <li>
-              <Link href="/">Trang chủ</Link>
-            </li>
-            <li aria-current="page">Sản phẩm</li>
-          </ol>
-        </nav>
-      </div>
-      <DaiLogoChay />
-
-      <BoLocCot
-        t={r.t}
-        nhom={r.nhom}
-        hang={r.hang}
-        moiTruong={r.moiTruong}
-        buoc={r.buoc}
-        thongSo={r.thongSo}
-        thongSoTron={r.thongSoTron}
-        ghiChuTT={r.ghiChuTT}
-        chip={r.chip}
-        soKq={r.kq.length}
-        tieuDe={nhomChon?.nhan ?? "Tất cả sản phẩm"}
-        anTieuDe={!nhomChon}
-        hub={trang === 1 && macDinh ? <ChonTheoNhuCau cay={cay} /> : null}
-        loiTat={trang === 1 && !macDinh ? <GoiYGiaiPhap cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} /> : null}
-      >
-        <div className={k.luoiSp}>
-          {theSapXep.map((x, i) => (
-            <TheSanPham key={x.id} sp={x} som={i < 4} />
-          ))}
+      {/* data-khoi-dau: khối đầu trang nhận thanh menu (QUY-UOC-KHOI-DAU.md); mẫu g2-san-pham.html: băng chữ trái, ba ảnh thiết bị phải. */}
+      <section className="khoi trang dau-sang" data-khoi-dau="" aria-labelledby="t">
+        <div className="bang">
+          <div className="bang-chu">
+            <nav className="duong" aria-label="Đường dẫn">
+              <Link href="/" prefetch={false}>
+                Trang chủ
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Sản phẩm</span>
+            </nav>
+            <h1 id="t">Thiết bị cho màn LED và sân khấu</h1>
+            <p className="bang-phu">Bộ xử lý · Linh kiện màn LED · Đèn · Hiệu ứng</p>
+          </div>
+          <div className="bang-anh" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh nhỏ trong public/, giữ trọn hình thiết bị */}
+            <img src="/images/g2/nhom/den-san-khau.webp" alt="" className="a1" width={640} height={640} decoding="async" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- như trên */}
+            <img src="/images/g2/nhom/bo-xu-ly.webp" alt="" className="a2" width={640} height={640} decoding="async" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- như trên */}
+            <img src="/images/g2/nhom/hieu-ung.webp" alt="" className="a3" width={640} height={640} decoding="async" />
+          </div>
         </div>
-        <ThanhPhanTrang trang={trang} soTrang={soTrang} lienKet={lk} nhan="Phân trang sản phẩm" />
-      </BoLocCot>
+      </section>
+
+      <DaiLogoG2 />
+
+      <section className="khoi sang than-sp" id="san-pham" aria-labelledby="ds-t">
+        <h2 id="ds-t" className="an-chu">
+          {nhomChon?.nhan ?? "Tất cả sản phẩm"}
+        </h2>
+        <BoLocCot
+          t={r.t}
+          nhom={r.nhom}
+          hang={r.hang}
+          moiTruong={r.moiTruong}
+          buoc={r.buoc}
+          thongSo={r.thongSo}
+          thongSoTron={r.thongSoTron}
+          ghiChuTT={r.ghiChuTT}
+          chip={r.chip}
+          soKq={r.kq.length}
+          zaloUrl={lh.zaloUrl}
+          loiTat={<GoiYGiaiPhapG2 cay={cay} nhom={t.nhom} coLoc={coLocNhieu(t)} />}
+          phanTrang={<PhanTrangG2 trang={trang} soTrang={soTrang} lienKet={lk} />}
+        >
+          {theSapXep.map((x, i) => (
+            <TheSpG2 key={x.id} sp={x} som={i < 4} chiSo={i} phu={dongPhu.get(String(x.id)) ?? undefined} />
+          ))}
+        </BoLocCot>
+      </section>
     </main>
-      </>
   );
 }

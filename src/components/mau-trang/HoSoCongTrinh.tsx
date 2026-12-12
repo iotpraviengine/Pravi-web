@@ -1,4 +1,5 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- liên kết nội bộ dùng thẻ a thường (không prefetch), như phần còn lại của khung hub */
+import type { CSSProperties } from "react";
 
 import { JsonLd } from "@/components/JsonLd";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
@@ -6,18 +7,20 @@ import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { absolute } from "@/lib/site";
 
+import XAC_NHAN from "@/components/khung-hub/du-lieu/da-xac-nhan.json";
+import { KhoiDauMo, KhungHub, LienHeGon, Mui } from "@/components/khung-hub/KhungHub";
+import { CHON_CT, TheCongTrinh, type CtThe } from "@/components/khung-hub/TheCongTrinh";
+
 import { AlbumCongTrinh, type AnhAlbum } from "./AlbumCongTrinh";
-import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, ngayVN, type Ref } from "./chung";
-import s from "./ho-so-cong-trinh.module.css";
-import { anhBiaCongTrinh, nhanKhongGian, srcAnhAlbum, type AnhAlbumCt } from "./TrangCongTrinh";
-import { VideoYoutube } from "./VideoYoutube";
+import { anhDau, idCua, idsCua, laySanPhamCongKhai, layPayload, type Ref } from "./chung";
+import { anhBiaCongTrinh, dichCongTrinh, nhanKhongGian, srcAnhAlbum, type AnhAlbumCt } from "./TrangCongTrinh";
 
 /**
- * Hồ sơ công trình (01/12, Mạnh): trang của bài dự án khi công trình đã có "Hồ sơ công trình" trong CMS. Mạch đọc:
- * vị trí ngắn → tên dự án → ảnh hoàn thiện + "Thông tin dự án" (cạnh nhau trên máy tính) + nút tư vấn → yêu cầu → giải pháp
- * (kèm bản vẽ) → kết quả → hình ảnh, video → cấu hình kỹ thuật + sản phẩm → nút tư vấn → công trình tương tự.
- * Mục trống thì không hiện (không có tiêu đề rỗng). Nội dung bài cũ giữ nguyên trong CMS, không hiện ở mẫu này.
+ * Chi tiết dự án theo mẫu g2-chi-tiet-du-an.html (12/12, Mạnh: "giống hệt 8093"): khối đầu (đường dẫn + H1 + câu dẫn, dải 4 thông tin,
+ * ảnh bìa 16:9 + bảng thông số), "SKV đã làm gì" (yêu cầu, giải pháp, kết quả), "Quá trình lắp đặt" (ảnh 2 cột + nút xem video),
+ * "Dự án SKV khác" (3 thẻ), khối Zalo. Dùng khi công trình đã có "Hồ sơ công trình" trong CMS (01/12). Mục trống thì không hiện.
  * Bước điểm ảnh, diện tích, năm, sản phẩm đã dùng: chỉ có khi kỹ thuật đã xác minh (collection tự ẩn với khách).
+ * Mẫu không có "Thiết bị đã dùng/tham khảo" (liên kết sản phẩm) — web thật giữ lại một hàng thẻ nhỏ vì là liên kết nội bộ có giá trị.
  */
 export type CongTrinhHoSo = {
   id: number;
@@ -45,18 +48,14 @@ export const coHoSo = (ct: CongTrinhHoSo) => Boolean(ct.moDau?.trim() || ct.giai
 
 type BaiGon = { id: number | string; tieuDe: string; slug: string; ngayDang?: string | null; sanPhamLienQuan?: Ref[] | null };
 
-const NHOM_ANH: { loai: string; ten: string }[] = [
-  { loai: "hoan-thien", ten: "Hoàn thiện" },
-  { loai: "thi-cong", ten: "Thi công" },
-  { loai: "thiet-bi", ten: "Thiết bị" },
-  { loai: "khac", ten: "Khác" },
-];
+const NHAN_LOAI_ANH: Record<string, string> = { "ban-ve": "Bản vẽ", "hoan-thien": "Hoàn thiện", "thi-cong": "Thi công", "thiet-bi": "Thiết bị", khac: "" };
+const THU_TU_ANH = ["thi-cong", "thiet-bi", "ban-ve", "hoan-thien", "khac"];
 
 function BangCuon({ bang, nhan }: { bang: string[][]; nhan: string }) {
   if (!bang.length) return null;
   const [dau, ...than] = bang;
   return (
-    <div className={s.bangCuon} role="region" aria-label={nhan} tabIndex={0}>
+    <div className="bang-cuon-ct" role="region" aria-label={nhan} tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -87,23 +86,24 @@ function BangCuon({ bang, nhan }: { bang: string[][]; nhan: string }) {
   );
 }
 
-function NutTuVan({ ten, phu }: { ten: string; phu?: boolean }) {
-  // Mở hộp liên hệ chung (nút nổi): Zalo · Gọi điện · Để lại số. Tên dự án đi theo [data-tu-van-sp] vào ô "Model quan tâm".
-  return (
-    <button type="button" className={`${s.nutTuVan} ${phu ? s.nutTuVanPhu : ""}`} popoverTarget="hop-zalo" aria-label={`Tư vấn công trình tương tự ${ten}`}>
-      Tư vấn công trình tương tự
-    </button>
-  );
-}
+const Doan = ({ ds }: { ds: { doan: string }[] }) => (
+  <>
+    {ds.map((d, i) => (
+      <p key={i}>{d.doan}</p>
+    ))}
+  </>
+);
 
 export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: BaiGon; url: string }) {
   const payload = await layPayload();
   const bia = anhBiaCongTrinh(ct);
   const album = (ct.album ?? [])
     .map((a) => ({ src: srcAnhAlbum(a), chuThich: a.chuThich?.trim() ?? "", loai: a.loai ?? "khac", laBia: Boolean(a.laBia) }))
-    .filter((a): a is AnhAlbum & { laBia: boolean } => Boolean(a.src));
-  const banVe = album.filter((a) => a.loai === "ban-ve");
-  const nhomAnh = NHOM_ANH.map((n) => ({ ...n, anh: album.filter((a) => a.loai === n.loai && !(a.laBia && a.src === bia?.url)) })).filter((n) => n.anh.length);
+    .filter((a): a is AnhAlbum & { laBia: boolean } => Boolean(a.src))
+    .filter((a) => !(a.laBia && a.src === bia?.url))
+    // Ảnh không có chú thích: ghi tên nhóm (Bản vẽ, Thi công…) để dưới ảnh luôn có chữ như mẫu.
+    .map((a) => ({ ...a, chuThich: a.chuThich || NHAN_LOAI_ANH[a.loai] || "" }))
+    .sort((x, y) => THU_TU_ANH.indexOf(x.loai) - THU_TU_ANH.indexOf(y.loai));
   const video = (ct.video ?? []).filter((v) => /^[\w-]{6,20}$/.test(v.youtubeId ?? ""));
   const bang = Array.isArray(ct.moRong?.bang) ? (ct.moRong!.bang as unknown[]).filter(Array.isArray).map((h) => (h as unknown[]).map((c) => String(c ?? ""))) : [];
 
@@ -111,37 +111,44 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
   const idsSp = [...new Set([...idsCua(ct.sanPhamDaDung), ...idsCua(bai.sanPhamLienQuan)].map(String))];
   const sp = idsSp.length ? (await laySanPhamCongKhai({ id: { in: idsSp } }, 12)).docs : [];
   const spTheoThuTu = idsSp.map((i) => sp.find((x) => String(x.id) === i)).filter((x): x is (typeof sp)[number] => Boolean(x));
-  // Họp 03/12 (Mạnh chốt): chỉ ghi "đã dùng" khi đã xác nhận. `sanPhamDaDung` chỉ còn khi công trình đã xác minh (hook beforeRead
-  // xóa với khách); sản phẩm gắn với bài là thiết bị tham khảo, không khẳng định đã lắp ở công trình này.
+  // Họp 03/12 (Mạnh chốt): chỉ ghi "đã dùng" khi đã xác nhận; sản phẩm gắn với bài là thiết bị tham khảo.
   const idsDaDung = new Set(idsCua(ct.sanPhamDaDung).map(String));
   const nhomSp = [
     { ten: "Thiết bị đã dùng", ds: spTheoThuTu.filter((x) => idsDaDung.has(String(x.id))) },
     { ten: "Thiết bị tham khảo", ds: spTheoThuTu.filter((x) => !idsDaDung.has(String(x.id))) },
   ].filter((n) => n.ds.length);
 
-  // Fable 02/12: "Địa điểm" và "Vị trí lắp" gần như trùng → có vị trí lắp (cụ thể hơn) thì hiện nó dưới nhãn "Địa điểm".
+  // Dải 4 thông tin (mẫu: Không gian · Địa điểm · Năm · Hạng mục): lấy đủ 4 ô có dữ liệu, thiếu thì lấy tiếp ô khác.
   const viTriLap = (ct.thongTinNhanh ?? []).find((t) => t.nhan === "Vị trí lắp")?.giaTri;
-  // Kết quả chỉ một câu ngắn: đưa vào khối thông tin, không dựng mục riêng có tiêu đề cho một dòng.
+  const namXacNhan = ct.nam ?? ((XAC_NHAN as { nam: Record<string, string> }).nam[String(ct.id)] ? Number((XAC_NHAN as { nam: Record<string, string> }).nam[String(ct.id)]) : null);
+  const hangMucSkv = ct.vaiTro === "cung-cap" ? [ct.hangMuc, "cung cấp thiết bị cho đối tác"].filter(Boolean).join(" — ") : (ct.hangMuc ?? "");
   const ketQuaNgan = ct.ketQua?.length === 1 && ct.ketQua[0].doan.length <= 140 ? ct.ketQua[0].doan : null;
-  const thongTin: { ten: string; gt: string }[] = [
-    { ten: "Địa điểm", gt: viTriLap ?? ct.diaDiem ?? "" },
+  const ungVien: { ten: string; gt: string }[] = [
     { ten: "Không gian", gt: nhanKhongGian(ct.loaiKhongGian) ?? "" },
-    ...(ct.thongTinNhanh ?? []).filter((t) => t.nhan !== "Vị trí lắp").map((t) => ({ ten: t.nhan, gt: t.giaTri })),
+    { ten: "Địa điểm", gt: viTriLap ?? ct.diaDiem ?? "" },
+    { ten: "Năm", gt: namXacNhan ? String(namXacNhan) : "" },
+    { ten: "Hạng mục", gt: hangMucSkv },
     { ten: "Bước điểm ảnh", gt: ct.buocDiemAnh ?? "" },
     { ten: "Diện tích màn", gt: typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : "" },
-    { ten: "Năm", gt: typeof ct.nam === "number" ? String(ct.nam) : "" },
-    { ten: "Hạng mục SKV thực hiện", gt: ct.vaiTro === "cung-cap" ? [ct.hangMuc, "cung cấp thiết bị cho đối tác"].filter(Boolean).join(" — ") : (ct.hangMuc ?? "") },
-    { ten: "Kết quả bàn giao", gt: ketQuaNgan ?? "" },
-  ].filter((x, i, ds) => x.gt.trim() && ds.findIndex((y) => y.ten === x.ten) === i);
-
-  // Cấu hình: bỏ dòng lặp lại đúng giá trị đã có ở "Thông tin dự án" (rà trình bày 01/12).
-  const daCo = new Set(thongTin.map((x) => x.gt.trim().toLowerCase()));
-  const cauHinh = (ct.cauHinh ?? []).filter((c) => !daCo.has(c.thietBi.trim().toLowerCase()));
+  ].filter((x) => x.gt.trim());
+  const meta = ungVien.slice(0, 4);
+  const daNeu = new Set(meta.map((x) => x.ten));
+  // Bảng thông số bên phải ảnh bìa (mẫu: Màn hình, Kích thước, Card nhận, Bộ xử lý, Bộ nguồn, Thời gian thi công): các dòng còn lại.
+  const dongBang: { ten: string; gt: string }[] = [
+    ...ungVien.filter((x) => !daNeu.has(x.ten)),
+    ...(ct.thongTinNhanh ?? []).filter((t) => t.nhan !== "Vị trí lắp").map((t) => ({ ten: t.nhan, gt: t.giaTri })),
+    ...(ct.cauHinh ?? []).map((c) => ({ ten: c.hangMuc, gt: c.thietBi })),
+    ...(ketQuaNgan ? [{ ten: "Kết quả bàn giao", gt: ketQuaNgan }] : []),
+  ].filter((x, i, ds) => x.gt.trim() && x.ten.trim() && ds.findIndex((y) => y.ten === x.ten) === i && !meta.some((m) => m.gt.trim().toLowerCase() === x.gt.trim().toLowerCase()));
   const loaiTuVan = /đèn chiếu|đèn sân khấu/i.test(ct.ten) && !/LED/.test(ct.ten) ? "Đèn sân khấu" : "Màn hình LED";
   const tuongTu = await congTrinhTuongTu(payload, ct);
+  const coCongViec = Boolean(ct.yeuCau?.length || ct.giaiPhap?.length || (ct.ketQua?.length && !ketQuaNgan) || bang.length);
+  // Mục cuối của đường dẫn: tên nơi lắp ("nhà hàng Mỹ Hạnh Garden") thay cho cả tên dự án dài.
+  const tenNgan = ct.ten.split(/ tại /i)[1]?.split(",")[0]?.trim() || ct.ten;
+  const tenLienHe = nhanKhongGian(ct.loaiKhongGian);
 
   return (
-    <main className={s.trang}>
+    <KhungHub trang="ct">
       <JsonLd
         nodes={[
           {
@@ -158,188 +165,176 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
           },
         ]}
       />
-      <div className={s.khung} data-tu-van-loai={loaiTuVan} data-tu-van-sp={`Công trình tương tự: ${ct.ten}`}>
-        <nav aria-label="Vị trí trang" className={s.viTri}>
-          <ol className="breadcrumb">
-            <li>
-              <Link href="/" prefetch={false}>
-                Trang chủ
-              </Link>
-            </li>
-            <li>
-              <Link href="/cong-trinh/" prefetch={false}>
-                Dự án
-              </Link>
-            </li>
-            {/* Tên dự án đứng ngay dưới (H1): mục cuối chỉ cho trình đọc màn hình, vị trí trang nhìn thấy gọn "Trang chủ › Dự án". */}
-            <li aria-current="page" className="sr-only">
-              {ct.ten}
-            </li>
-          </ol>
-        </nav>
-
-        <header className={s.dau}>
-          <h1>{ct.ten}</h1>
-          {ct.moDau ? <p className={s.moDau}>{ct.moDau}</p> : null}
-        </header>
-
-        <section className={s.tongQuan} aria-labelledby="thong-tin-du-an">
-          {bia ? (
-            <figure className={s.bia}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình */}
-              <img src={bia.url} alt={bia.alt || ct.ten} decoding="async" fetchPriority="high" />
-            </figure>
-          ) : null}
-          <div className={s.thongTin}>
-            <h2 id="thong-tin-du-an">Thông tin dự án</h2>
-            <dl>
-              {thongTin.map((x) => (
-                <div key={x.ten}>
-                  <dt>{x.ten}</dt>
-                  <dd>{x.gt}</dd>
-                </div>
-              ))}
-            </dl>
-            <NutTuVan ten={ct.ten} />
+      <KhoiDauMo loai={loaiTuVan} sp={`Công trình tương tự: ${ct.ten}`}>
+        <div className="da-dau" data-hien="">
+          <div>
+            <nav className="duong" aria-label="Đường dẫn">
+              <a href="/">Trang chủ</a>
+              <span aria-hidden="true">/</span>
+              <a href="/cong-trinh/">Dự án</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{tenNgan}</span>
+            </nav>
+            <h1 id="t">{bai.tieuDe || ct.ten}</h1>
           </div>
-        </section>
-
-        {ct.yeuCau?.length ? (
-          <section className={s.muc} aria-labelledby="yeu-cau">
-            <h2 id="yeu-cau">Yêu cầu của công trình</h2>
-            <div className={s.chu}>
-              {ct.yeuCau.map((d, i) => (
-                <p key={i}>{d.doan}</p>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {ct.giaiPhap?.length || banVe.length ? (
-          <section className={`${s.muc} ${banVe.length ? s.giaiPhapBanVe : ""}`} aria-labelledby="giai-phap">
-            <h2 id="giai-phap">Giải pháp SKV triển khai</h2>
-            {/* Có bản vẽ: chữ trái, bản vẽ phải trên máy tính (Fable 02/12: nửa phải bỏ trống); điện thoại mỗi bản vẽ một hàng. */}
-            <div className={s.chu}>
-              {(ct.giaiPhap ?? []).map((d, i) => (
-                <p key={i}>{d.doan}</p>
-              ))}
-            </div>
-            {banVe.length ? <AlbumCongTrinh anh={banVe} nhom="Bản vẽ" cot={2} /> : null}
-          </section>
-        ) : null}
-
-        {ct.ketQua?.length && !ketQuaNgan ? (
-          <section className={s.muc} aria-labelledby="ket-qua">
-            <h2 id="ket-qua">Kết quả bàn giao</h2>
-            <div className={s.chu}>
-              {ct.ketQua.map((d, i) => (
-                <p key={i}>{d.doan}</p>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {nhomAnh.length || video.length ? (
-          <section className={s.muc} aria-labelledby="hinh-anh">
-            <h2 id="hinh-anh">{video.length && nhomAnh.length ? "Hình ảnh và video" : video.length ? "Video" : "Hình ảnh"}</h2>
-            {video.length ? (
-              <div className={`${s.dsVideo} ${video.length === 1 ? s.motVideo : ""}`}>
-                {video.map((v) => (
-                  <VideoYoutube key={v.youtubeId} id={v.youtubeId} moTa={v.moTa?.trim() || `Video công trình ${ct.ten}`} />
-                ))}
-              </div>
-            ) : null}
-            {nhomAnh.map((n) => (
-              <div key={n.loai} className={s.nhomAnh}>
-                {nhomAnh.length > 1 ? <h3>{n.ten}</h3> : null}
-                <AlbumCongTrinh anh={n.anh} nhom={`Ảnh ${n.ten.toLowerCase()}`} />
+          {ct.moDau ? <p className="dan">{ct.moDau}</p> : null}
+        </div>
+        {meta.length ? (
+          <dl className="meta" data-hien="" style={{ "--i": 1 } as CSSProperties}>
+            {meta.map((x) => (
+              <div key={x.ten}>
+                <dt>{x.ten}</dt>
+                <dd>{x.gt}</dd>
               </div>
             ))}
-          </section>
+          </dl>
         ) : null}
+        {bia || dongBang.length ? (
+          <div className="dau-ct" data-hien="" style={{ "--i": 2 } as CSSProperties}>
+            {bia ? (
+              <figure className="anh-dau">
+                {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình */}
+                <img src={bia.url} alt={bia.alt || ct.ten} fetchPriority="high" decoding="async" />
+              </figure>
+            ) : (
+              <div />
+            )}
+            {dongBang.length ? (
+              <table className="bang">
+                <tbody>
+                  {dongBang.map((x) => (
+                    <tr key={x.ten}>
+                      <th>{x.ten}</th>
+                      <td>{x.gt}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
+          </div>
+        ) : null}
+      </KhoiDauMo>
 
-        {cauHinh.length || spTheoThuTu.length || bang.length ? (
-          <section className={s.muc} aria-labelledby="cau-hinh">
-            <h2 id="cau-hinh">Cấu hình kỹ thuật</h2>
-            {cauHinh.length ? (
-              <dl className={s.dsNhan}>
-                {cauHinh.map((c, i) => (
-                  <div key={i}>
-                    <dt>{c.hangMuc}</dt>
-                    <dd>{c.thietBi}</dd>
+      {coCongViec ? (
+        <section className="khoi sang tt" aria-labelledby="cv">
+          <div data-hien="">
+            <p className="nhan">Công việc</p>
+            <h2 id="cv">SKV đã làm gì</h2>
+          </div>
+          <div data-hien="" style={{ "--i": 1 } as CSSProperties}>
+            <ol className="buoc-da">
+              {ct.yeuCau?.length ? (
+                <li>
+                  <h3>Yêu cầu</h3>
+                  <div>
+                    <Doan ds={ct.yeuCau} />
                   </div>
-                ))}
-              </dl>
-            ) : null}
-            {nhomSp.map((n) => (
-              <div key={n.ten}>
-                <h3 className={s.tieuDePhu}>{n.ten}</h3>
-                <ul className={s.dsSp}>
-                  {n.ds.map((x) => {
-                    const a = anhDau(x.anh);
-                    const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
-                    return (
-                      <li key={x.id}>
-                        <a href={duongDanChuan(x.slug)}>
-                          {/* eslint-disable-next-line @next/next/no-img-element -- ảnh sản phẩm */}
-                          <span className={s.dsSpAnh}>{a?.url ? <img src={a.url} alt="" loading="lazy" decoding="async" /> : null}</span>
-                          <span>
-                            <b>{x.ten}</b>
-                            {th && th.slug !== "chua-ro-hang" && th.ten ? <span className={s.dsSpHang}>{th.ten}</span> : null}
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+                </li>
+              ) : null}
+              {ct.giaiPhap?.length ? (
+                <li>
+                  <h3>Giải pháp</h3>
+                  <div>
+                    <Doan ds={ct.giaiPhap} />
+                  </div>
+                </li>
+              ) : null}
+              {ct.ketQua?.length && !ketQuaNgan ? (
+                <li>
+                  <h3>Kết quả</h3>
+                  <div>
+                    <Doan ds={ct.ketQua} />
+                  </div>
+                </li>
+              ) : null}
+            </ol>
             {bang.length ? (
-              <details className={s.moRong}>
+              <details className="mo-rong-ct">
                 <summary>{ct.moRong?.tieuDe?.trim() || "Bảng tham khảo"}</summary>
-                <p className={s.goiY}>Vuốt ngang trong bảng để xem đủ các cột.</p>
                 <BangCuon nhan={ct.moRong?.tieuDe?.trim() || "Bảng tham khảo"} bang={bang} />
               </details>
             ) : null}
-          </section>
-        ) : null}
-
-        <section className={s.ketThuc} aria-labelledby="tu-van">
-          <div>
-            <h2 id="tu-van">Cần làm công trình tương tự?</h2>
-            <p>Gửi kích thước, ảnh hiện trạng hoặc yêu cầu sử dụng, kỹ thuật SKV tư vấn cấu hình phù hợp.</p>
           </div>
-          <NutTuVan ten={ct.ten} />
         </section>
-      </div>
+      ) : null}
+
+      {album.length || video.length ? (
+        <section className="khoi trang" aria-labelledby="tc">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Thi công</p>
+              <h2 id="tc">Quá trình lắp đặt</h2>
+            </div>
+            {video.length ? (
+              <a className="nut-vien" href={`https://www.youtube.com/watch?v=${encodeURIComponent(video[0].youtubeId)}`}>
+                Xem video dự án <Mui />
+              </a>
+            ) : null}
+          </div>
+          {album.length ? <AlbumCongTrinh anh={album} nhom="Ảnh công trình" /> : null}
+        </section>
+      ) : null}
+
+      {nhomSp.length ? (
+        <section className="khoi trang khoi-thiet-bi" aria-labelledby="thiet-bi" data-trong="">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Thiết bị</p>
+              <h2 id="thiet-bi">{nhomSp.length === 1 ? nhomSp[0].ten : "Thiết bị trong công trình"}</h2>
+            </div>
+          </div>
+          {nhomSp.map((n) => (
+            <div key={n.ten}>
+              {nhomSp.length > 1 ? <h3 className="ten-nhom-tb">{n.ten}</h3> : null}
+              <div className="luoi-the">
+                {n.ds.map((x, i) => {
+                  const a = anhDau(x.anh);
+                  const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
+                  return (
+                    <a key={x.id} className="the vuong" data-hien="" style={{ "--i": i % 3 } as CSSProperties} href={duongDanChuan(x.slug)}>
+                      <div className="khung">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh sản phẩm */}
+                        {a?.url ? <img src={a.url} alt={x.ten} loading="lazy" decoding="async" /> : null}
+                      </div>
+                      <div className="chu">
+                        {th && th.slug !== "chua-ro-hang" && th.ten ? <p className="phu">{th.ten}</p> : null}
+                        <h3>{x.ten}</h3>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       {tuongTu.length ? (
-        <section className={s.tuongTu} aria-labelledby="cong-trinh-tuong-tu">
-          <div className={s.khung}>
-            <h2 id="cong-trinh-tuong-tu">Công trình tương tự</h2>
-            <ul>
-              {tuongTu.map((x) => (
-                <li key={x.id}>
-                  <a href={x.dich}>
-                    <span className={s.tuongTuAnh}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình */}
-                      {x.anh ? <img src={x.anh} alt="" loading="lazy" decoding="async" /> : null}
-                    </span>
-                    <b>{x.ten}</b>
-                    <span className={s.tuongTuPhu}>{x.phu}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <section className="khoi sang" aria-labelledby="khac" data-trong="">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Dự án khác</p>
+              <h2 id="khac">Dự án SKV khác</h2>
+            </div>
+            <a className="nut-vien" href="/cong-trinh/">
+              Tất cả dự án <Mui />
+            </a>
+          </div>
+          <div className="luoi-the">
+            {tuongTu.map((x, i) => (
+              <TheCongTrinh key={x.ct.id} ct={x.ct} dich={x.dich} i={i} />
+            ))}
           </div>
         </section>
       ) : null}
-      {bai.ngayDang ? (
-        <p className={`${s.khung} ${s.ngay}`}>
-          Đăng ngày <time dateTime={bai.ngayDang}>{ngayVN(bai.ngayDang)}</time>
-        </p>
-      ) : null}
-    </main>
+
+      <LienHeGon
+        tieuDe={tenLienHe ? `Làm màn LED cho ${tenLienHe.toLowerCase()}?` : "Cần làm công trình tương tự?"}
+        dan="Gửi SKV ảnh và kích thước vị trí lắp, kỹ thuật SKV đề xuất cấu hình màn và bộ xử lý."
+        ds={["Kích thước vị trí lắp, ảnh mặt bằng", "Loại không gian, khoảng cách người xem", "Ngân sách dự kiến"]}
+        nut="Gửi ảnh mặt bằng"
+      />
+    </KhungHub>
   );
 }
 
@@ -348,10 +343,10 @@ export const dongPhuCongTrinh = (c: { vaiTro?: string | null; loaiKhongGian?: st
   [c.vaiTro === "cung-cap" ? "Cung cấp thiết bị" : boKhongGian ? null : nhanKhongGian(c.loaiKhongGian), c.diaDiem, c.buocDiemAnh].filter(Boolean).join(" · ");
 
 /**
- * 3 công trình tương tự: cùng không gian (3 điểm), cùng bước điểm ảnh trong "Màn hình" (2), chung mã thiết bị trong cấu hình
- * (1), cùng vai trò (1); hoà điểm thì mới hơn trước. Chỉ công trình có bài đang xuất bản.
+ * 3 công trình khác: cùng không gian (3 điểm), cùng bước điểm ảnh trong "Màn hình" (2), chung mã thiết bị trong cấu hình
+ * (1), cùng vai trò (1); hoà điểm thì mới hơn trước. Chỉ công trình có đích sống (bài đang xuất bản hoặc trang riêng).
  */
-async function congTrinhTuongTu(payload: Awaited<ReturnType<typeof layPayload>>, ct: CongTrinhHoSo) {
+async function congTrinhTuongTu(payload: Awaited<ReturnType<typeof layPayload>>, ct: CongTrinhHoSo): Promise<{ ct: CtThe; dich: string }[]> {
   const r = await payload.find({
     collection: "cong-trinh",
     where: { id: { not_equals: ct.id } },
@@ -359,14 +354,14 @@ async function congTrinhTuongTu(payload: Awaited<ReturnType<typeof layPayload>>,
     depth: 1,
     sort: ["-ngay", "-id"],
     overrideAccess: false,
-    select: { ten: true, diaDiem: true, loaiKhongGian: true, vaiTro: true, thongTinNhanh: true, cauHinh: true, album: true, anh: true, anhDaiDien: true, baiViet: true, buocDiemAnh: true, xacMinh: true },
+    select: CHON_CT,
   });
   const buoc = (c: { thongTinNhanh?: { nhan: string; giaTri: string }[] | null }) =>
     (c.thongTinNhanh ?? []).find((t) => t.nhan === "Màn hình")?.giaTri.match(/P\s?(\d+(?:\.\d+)?)/i)?.[1] ?? null;
   const ma = (c: { cauHinh?: { thietBi: string }[] | null }) => new Set((c.cauHinh ?? []).flatMap((x) => x.thietBi.match(/\b[A-Z]{1,4}\d{2,5}[A-Z0-9-]*\b/g) ?? []));
   const b0 = buoc(ct);
   const m0 = ma(ct);
-  const ds = (r.docs as unknown as (CongTrinhHoSo & { baiViet?: unknown })[])
+  const ds = (r.docs as unknown as (CongTrinhHoSo & CtThe)[])
     .map((c) => {
       let diem = 0;
       if (c.loaiKhongGian && c.loaiKhongGian === ct.loaiKhongGian) diem += 3;
@@ -377,7 +372,7 @@ async function congTrinhTuongTu(payload: Awaited<ReturnType<typeof layPayload>>,
     })
     .filter((x) => x.diem >= 3)
     .sort((a, b) => b.diem - a.diem)
-    .slice(0, 6);
+    .slice(0, 8);
   const idsBai = ds.map((x) => idCua(x.c.baiViet as never)).filter((x): x is number | string => x !== null && x !== undefined);
   const bai = idsBai.length
     ? ((await payload.find({ collection: "bai-viet", where: { id: { in: idsBai } }, limit: idsBai.length, depth: 0, overrideAccess: false, select: { slug: true } })).docs as unknown as {
@@ -385,11 +380,9 @@ async function congTrinhTuongTu(payload: Awaited<ReturnType<typeof layPayload>>,
         slug: string;
       }[])
     : [];
+  const baiSong = new Map(bai.map((b) => [String(b.id), b.slug]));
   return ds
-    .map(({ c }) => {
-      const b = bai.find((x) => String(x.id) === String(idCua(c.baiViet as never)));
-      return b ? { id: c.id, ten: c.ten, dich: duongDanChuan(b.slug), anh: anhBiaCongTrinh(c)?.url ?? null, phu: dongPhuCongTrinh(c) } : null;
-    })
-    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+    .map(({ c }) => ({ ct: c as unknown as CtThe, dich: dichCongTrinh(c as never, baiSong) }))
+    .filter((x): x is { ct: CtThe; dich: string } => Boolean(x.dich))
     .slice(0, 3);
 }

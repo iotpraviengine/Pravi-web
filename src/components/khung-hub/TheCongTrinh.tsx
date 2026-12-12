@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import DE_XUAT from "./du-lieu/de-xuat-cho-duyet.json";
 import XAC_NHAN from "./du-lieu/da-xac-nhan.json";
-import { DaiDuAn, GhiChuThe, TheKhung } from "./TheKhung";
+import { AnhThe, GhiChuThe, TheDuAn } from "./TheKhung";
 
 export type CtThe = CongTrinhCongKhai & { album?: AnhAlbumCt[] | null; vaiTro?: string | null; hangMuc?: string | null; ngay?: string | null };
 
@@ -55,37 +55,29 @@ export function loaiTuDuLieu(ten?: string | null, hangMuc?: string | null): stri
 type DeXuat = { ts: Record<string, { dx: string; cau: string; trangThai: string }>; nam: Record<string, unknown> };
 type XacNhan = { ts: Record<string, string>; nam: Record<string, string> };
 
-/** Thẻ công trình (bản mẫu 12/12): khung ảnh + dải Dự án dưới ảnh; dưới khung chỉ tên công trình (không lặp năm). */
+/** Thẻ công trình (mẫu g2-du-an): ảnh 16:9 + logo + dải Dự án; dưới ảnh tên công trình (nhãn không gian · năm chỉ hiện trên điện thoại). */
 export function TheCongTrinh({ ct, baiSong, i, dich: dichSan, anhNode }: { ct: CtThe; baiSong?: Map<string, string>; i: number; dich?: string | null; anhNode?: ReactNode }) {
   const dich = dichSan !== undefined ? dichSan : dichCongTrinh(ct, baiSong ?? new Map());
   const anh = anhBiaCongTrinh(ct);
   const id = String(ct.id);
-  const xn = (XAC_NHAN as XacNhan);
+  const xn = XAC_NHAN as XacNhan;
   const dx = (DE_XUAT as unknown as DeXuat).ts[id];
   const namDang = ct.ngay ? new Date(ct.ngay).getFullYear() : null;
   const loai = xn.ts[id] ?? loaiTuDuLieu(ct.ten, ct.hangMuc);
   return (
-    <TheKhung
+    <TheDuAn
+      i={i}
       href={dich}
       anhUrl={anh?.url}
-      anh={
-        anhNode ??
-        (anh ? (
-          // eslint-disable-next-line @next/next/no-img-element -- ảnh công trình (thư viện hoặc ảnh bài cũ)
-          <img src={anh.url} alt="" width={600} height={338} loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" />
-        ) : null)
-      }
-      dai={
-        <DaiDuAn
-          nam={xn.nam[id] ?? null}
-          namDeXuat={namDang && !Number.isNaN(namDang) ? String(namDang) : null}
-          khongGian={nhanKhongGian(ct.loaiKhongGian) ?? "Công trình"}
-          loai={loai}
-          loaiDeXuat={loai ? null : (dx?.dx ?? null)}
-          diaDiem={ct.diaDiem}
-        />
-      }
-      tieuDe={ct.ten}
+      anh={anhNode ?? (anh ? <AnhThe src={anh.url} alt={ct.ten} som={i < 3} /> : null)}
+      ten={ct.ten}
+      kg={ct.loaiKhongGian}
+      kgTen={nhanKhongGian(ct.loaiKhongGian) ?? "Công trình"}
+      nam={xn.nam[id] ?? null}
+      namDeXuat={namDang && !Number.isNaN(namDang) ? String(namDang) : null}
+      loai={loai}
+      loaiDeXuat={loai ? null : (dx?.dx ?? null)}
+      diaDiem={ct.diaDiem}
       ghiChu={
         !loai && dx ? (
           <GhiChuThe>

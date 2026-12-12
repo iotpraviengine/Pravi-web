@@ -1,0 +1,92 @@
+/* Chép nguyên từ mẫu GUDRIX 2 (mau-3-phong-cach/g2-the.css, http://localhost:8093) — Mạnh 12/12: web local phải giống hệt mẫu. Sửa ở đây chỉ khi cần cho Next. */
+/* --- Mẫu thẻ đã chốt (khung-the-mau.html): căn trái, không có chữ "Xem" --- */
+.luoi-the { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.luoi-the.bon { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.luoi-the.sau { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.luoi-the.hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.the { display: flex; flex-direction: column; background: #fff; color: var(--den); border: 1px solid var(--ke-nhe); border-radius: 10px; overflow: hidden; transition: box-shadow .3s, transform .3s var(--em); }
+.the:hover { box-shadow: 0 14px 34px rgba(20,20,19,.12); transform: translateY(-3px); }
+.the .khung { aspect-ratio: 16 / 9; overflow: hidden; background: var(--den); }
+.the.vuong .khung { aspect-ratio: 1; background: #fff; border-bottom: 1px solid var(--ke-nhe); }
+.the .khung img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--em); }
+.the.vuong .khung img { object-fit: contain; padding: 8%; }
+.the:hover .khung img { transform: none; }
+.the .chu { flex: 1; display: flex; flex-direction: column; padding: 12px 16px 16px; }
+.the .phu { font-size: 14px; color: var(--mo); }
+.the h3 { margin-top: 6px; font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(18px * 1.35 * 2); }
+.the:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.the[hidden] { display: none; }
+.the.o-toi { background: var(--den); color: #fff; border: 0; justify-content: flex-end; padding: 24px; }
+.the.o-toi b { font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.03em; line-height: 1.1; font-weight: 600; }
+.the.o-toi span { margin-top: 10px; color: var(--mo-toi); font-size: 15px; }
+.the.o-toi:hover h3, .the.o-toi:hover b { color: #fff; }
+@media (max-width: 1100px) { .luoi-the.sau { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .luoi-the, .luoi-the.bon, .luoi-the.sau, .luoi-the.hai { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .the .chu { padding: 12px 12px 14px; }
+  .the .phu { font-size: 13px !important; }
+  .the h3 { font-size: 15px !important; min-height: calc(15px * 1.35 * 2); }
+  .the.o-toi { padding: 14px; }
+}
+.the.o-sang { background: var(--tam-2, #e9e6df); color: var(--den); border: 0; justify-content: flex-end; padding: 24px; }
+.the.o-sang b { font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.03em; line-height: 1.1; font-weight: 600; }
+.the.o-sang span { margin-top: 10px; color: var(--mo); font-size: 15px; }
+/* ảnh bìa dọc (áp phích): đặt vừa khung trên nền tối, không cắt chữ */
+.the.dung .khung img { object-fit: contain; }
+@media (max-width: 900px) { .the.o-sang { padding: 14px; } .the.o-toi span, .the.o-sang span { font-size: 13px; } }
+/* Nhãn loại không gian · năm cho thẻ dự án (đặt dưới ảnh, không đè lên ảnh) */
+.the .nhan-da { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: var(--tam-2); color: var(--mo); font-size: 13px; font-weight: 500; line-height: 1; }
+.the .khung img { transition: transform .5s var(--em); }
+.the:hover .khung img { transform: none; }
+@media (max-width: 900px) { .the .nhan-da { font-size: 12px; min-height: 24px; padding: 0 8px; } }
+/* Điện thoại: tiêu đề thẻ hiện tới 4 dòng để không mất địa danh; nhãn không gian · năm được xuống dòng thay vì bị cắt */
+@media (max-width: 900px) {
+  .the h3 { -webkit-line-clamp: 4; min-height: calc(15px * 1.35 * 3); }
+  .the.vuong h3 { -webkit-line-clamp: 2; min-height: calc(15px * 1.35 * 2); }
+  .the .nhan-da { max-width: 100%; white-space: normal; line-height: 1.3; padding-block: 4px; border-radius: 12px; }
+  /* Tiêu đề tin dài: thẻ hẹp trên điện thoại, cho hiện đủ thay vì cắt "…" */
+  .the-tin h3, .tin-3 .the h3 { -webkit-line-clamp: 6; }
+}
+/* Ảnh bìa dọc (áp phích, giấy chứng nhận): thu vừa khung, đặt giữa, bo góc, trên nền xám ấm thay vì nền đen; không phóng to khi rê chuột */
+.the.dung .khung { position: relative; background: var(--tam-2, #e9e6df); }
+.the.dung .khung img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: fill; border-radius: 6px; }
+.the.dung:hover .khung img { transform: none; }
+
+/* ===== Ảnh đầy đủ, không cắt (g2-du-anh.js) ===== */
+.du-anh { object-fit: contain !important; object-position: center !important; z-index: 1; }
+.co-nen-mo { overflow: hidden; background-color: var(--tam-2) !important; }
+.anh-mo { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: center / cover no-repeat; filter: blur(26px) saturate(.85) brightness(1.08); transform: scale(1.2); opacity: .9; }
+/* Khung đổi ảnh (mở đầu, không gian): nền mờ đi theo ảnh đang hiện */
+.mo-khung > .anh-mo, .kg-khung > .anh-mo { opacity: 0; transition: opacity .8s ease; }
+.mo-khung > .dang + .anh-mo, .kg-khung > .dang + .anh-mo { opacity: .9; }
+/* Không phóng to ảnh khi rê chuột (phóng to cũng là cắt) */
+.the:hover .khung img.du-anh { transform: none; }
+/* Thứ tự lớp trong khung có chữ đè ảnh: nền mờ (0) < ảnh (1) < lớp tối (2) < chữ, nút (3) */
+.anh-mo { position: absolute !important; z-index: 0 !important; }
+.co-nen-mo::after { z-index: 2; }
+.co-nen-mo > :not(img):not(video):not(.anh-mo) { z-index: 3; }
+.the-gp:hover img.du-anh { transform: none; }
+
+/* Khung theo tỉ lệ ảnh: thẻ tin 3:2, thẻ giải pháp 4:3 (bớt phần phải lấp nền mờ) */
+.the-tin .khung { aspect-ratio: 3 / 2; }
+.the-43 .khung { aspect-ratio: 4 / 3; }
+/* Ảnh trong thẻ lệch tỉ lệ: thu vừa khung, đặt giữa, bo góc (không nền mờ).
+   Dư trên dưới: nền trắng như thẻ. Dư hai bên (ảnh dọc, giấy chứng nhận): nền xám ấm nhạt. */
+.khung-giua { position: relative; }
+.khung-trang { background: var(--tam-2, #e9e6df) !important; }
+.khung-xam { background: var(--tam-2, #e9e6df) !important; }
+.vua-khung { position: absolute; inset: 0; margin: auto; width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; object-fit: fill !important; border-radius: 6px; }
+/* Thẻ sản phẩm dùng ảnh đại diện nền cam (đã đổi logo SKV mới): ảnh vuông thiết kế sẵn, phủ kín khung, không đệm */
+.the.vuong.cam .khung img { padding: 0; object-fit: contain; }
+/* Gọn khoảng trống (09/12): tiêu đề thẻ không giữ sẵn chỗ cho dòng trống; các thẻ cùng hàng vẫn cao bằng nhau nhờ lưới */
+.the h3 { min-height: 0 !important; }
+/* 09/12 lần 8: ảnh tin tức đều nhau. Mọi ảnh tin nằm giữa một nền xám ấm cùng cỡ (khung 3:2, lề 10px), không cắt;
+   ảnh ngang, ảnh vuông hay áp phích dọc đều có cùng khung nên hàng thẻ trông đều. */
+.the-tin .khung, .tin-3 .the .khung { position: relative; background: var(--tam-2, #e9e6df) !important; }
+.the-tin .khung img, .tin-3 .the .khung img { position: absolute !important; inset: 10px; margin: auto; width: auto !important; height: auto !important; max-width: calc(100% - 20px); max-height: calc(100% - 20px); object-fit: fill !important; border-radius: 6px; transform: none !important; }
+/* Dòng thông số dưới tên sản phẩm (lần 10) */
+.the .ts-the { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--mo, #5d5b56); font-variant-numeric: tabular-nums; }
+/* Lần 23 (Fable): nền mờ nhạt hơn (phủ trắng, bớt màu) để không trông như viền ố; ảnh tin chạm mép khung */
+.anh-mo { filter: blur(26px) saturate(.6) brightness(1.18) !important; opacity: .6 !important; }
+.co-nen-mo { background-color: #fff !important; }
+.the .khung.co-nen-mo > img[src*="anh/tin/"], .the .khung.co-nen-mo > img[data-goc*="anh/tin/"], .the-tin .khung.co-nen-mo > img { max-width: 100% !important; max-height: 100% !important; inset: 0 !important; margin: auto !important; }

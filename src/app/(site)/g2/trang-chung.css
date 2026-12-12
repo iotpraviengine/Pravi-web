@@ -1,0 +1,94 @@
+/* Lớp chung (lop-chung, 12/12 v2): nối header của layout (MenuChinh.tsx) vào khối đầu trang. CSS của mẫu (chung, g2, g2-menu…) vẫn là nguồn chính;
+   file này chỉ chứa phần mẫu không có vì mẫu đặt `<header class="dau">` BÊN TRONG khối đầu. Quy ước: .scratch/ap-gudrix-2/v2/QUY-UOC-KHOI-DAU.md */
+
+:root { --cao-dau: 51.25px; } /* cao header: viên menu 4 + (10 + 15×1.55 + 10) + 4 */
+@media (min-width: 901px) and (max-width: 1200px) { :root { --cao-dau: 49.7px; } } /* g2-menu.css: chữ 14px */
+
+body { position: relative; }
+
+/* Trang có lề hai bên (mẫu `body.co-le`): trang đặt data-co-le lên <main>. */
+body:has([data-co-le]) { padding-inline: max(var(--ho), calc((100% - 1240px) / 2)); }
+
+/* Không để luật cũ của web đè lên CSS mẫu */
+.dau a:hover, .dau-noi a:hover, .chan-moi a:hover, .o-tim a:hover { text-decoration: none; }
+body { letter-spacing: normal; }
+
+/* ---------- Máy tính: header đè lên khối đầu trang ---------- */
+[data-khoi-dau] { position: relative; anchor-name: --khoi-dau; }
+@media (min-width: 901px) {
+  /* Chừa chỗ cho header (mẫu: header nằm trong khối, trước phần chữ). */
+  [data-khoi-dau] { padding-top: calc(var(--dem) + var(--cao-dau)) !important; }
+  [data-khoi-dau="mo-dau"] { padding-top: calc(16px + var(--cao-dau)) !important; } /* trang chủ: `.dau { padding: 16px var(--dem) 0 }`, khối `padding: 0` */
+
+  body:has([data-khoi-dau]) > .dau {
+    position: absolute; z-index: 40; margin: 0;
+    top: calc(var(--ho) + var(--dem)); left: calc(var(--ho) + var(--dem)); right: calc(var(--ho) + var(--dem)); /* dự phòng khi chưa có anchor positioning */
+  }
+  body:has([data-khoi-dau="mo-dau"]) > .dau { top: calc(var(--ho) + 16px); }
+  @supports (anchor-name: --a) {
+    body:has([data-khoi-dau]) > .dau {
+      position-anchor: --khoi-dau;
+      top: calc(anchor(top) + var(--dem)); left: calc(anchor(left) + var(--dem)); right: calc(anchor(right) + var(--dem));
+    }
+    body:has([data-khoi-dau="mo-dau"]) > .dau { top: calc(anchor(top) + 16px); }
+  }
+
+  /* Trang không có khối đầu mang data-khoi-dau (tài nguyên, tìm kiếm, 404…): header là khối trắng bo góc nằm trên cùng. */
+  body:not(:has([data-khoi-dau])) > .dau {
+    position: relative; z-index: 40; margin-bottom: var(--ho); padding: 10px var(--dem);
+    border-radius: var(--bo); background: #fff; color: var(--den);
+  }
+}
+
+/* Đường dẫn cách thanh menu như mẫu (g2-hieu-ung lần 31) cả khi trước nó có phần tử phụ (vd span neo) chứ không phải header. */
+main > section.khoi[data-khoi-dau] > .duong:first-of-type { margin-top: 32px; }
+@media (max-width: 900px) {
+  main > section.khoi[data-khoi-dau] > .duong:first-of-type { margin-top: 14px; }
+}
+
+/* Thẻ, nút, ô liên kết của mẫu: globals.css gạch chân mọi a:hover → tên thẻ 2 dòng bị 2 gạch (một của thẻ a, một của h3).
+   Mẫu chỉ gạch chân tên (h3) khi rê chuột, nên bỏ gạch chân của chính thẻ a. */
+a.the:hover, a.the:focus-visible, .dai-them a:hover, .nut-vien:hover, .nut-trang:hover, .nut-zalo:hover, .tron:hover, .loc a:hover, .ds-kg a:hover { text-decoration: none; }
+
+/* ===== Dải trên ảnh thẻ (Giải pháp, Dự án, trang chủ) · dải trắng cũ + chùm đèn (Mạnh chốt 12/12) =====
+   Giữ dải gốc: nền trắng 96%, viền đen 3px mép trên, cạnh chéo thẳng dốc xuống (trên-trái → dưới-phải), góc dưới nhọn.
+   Chỉ bo cong góc trên (chỗ mép trên gặp cạnh chéo) và thêm vài tia sáng ấm toả từ góc đó như đèn sân khấu, mờ dần về phía chữ.
+   Nền vẽ ở ::before (nghiêng 20°), tia ở ::after; bỏ clip-path cũ để bo được góc. */
+.khuon-dai, .the .khung .khuon-dai, .the .khung.anh-hep .khuon-dai {
+  clip-path: none !important;
+  background: transparent !important;
+  border-top: 0 !important;
+  isolation: isolate;
+  padding-right: 48px !important;
+}
+.khuon-dai > * { position: relative; z-index: 1; }
+.khuon-dai::before, .khuon-dai::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  z-index: 0;
+  top: 0; bottom: 0; left: -60px; right: 0;
+  height: auto !important;
+  transform: skewX(20deg);
+  transform-origin: bottom left;
+  border-radius: 0 20px 0 0;
+  pointer-events: none;
+}
+.khuon-dai::before {
+  background: radial-gradient(90% 120% at 100% 0%, #fff4e2 0%, rgba(255, 255, 255, 0.96) 55%) !important;
+  border-top: 3px solid var(--den, #1d1d1f);
+}
+.khuon-dai::after {
+  background: repeating-conic-gradient(from 200deg at 100% 0%, rgba(201, 140, 40, 0.13) 0deg 3deg, transparent 3deg 12deg);
+  -webkit-mask-image: radial-gradient(120% 130% at 100% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(120% 130% at 100% 0%, #000 0%, transparent 75%);
+}
+/* Điện thoại: dải thẻ Dự án chỉ giữ tên không gian + loại màn (bỏ dòng "SKV Group · năm" và địa điểm). */
+@media (max-width: 600px) {
+  .the:not(.co-dai-gp) .khuon-dai .kt, .khuon-dai .dia { display: none !important; }
+  .khuon-dai, .the .khung .khuon-dai, .the .khung.anh-hep .khuon-dai { padding: 9px 34px 9px 12px !important; gap: 1px; }
+  .khuon-dai::before, .khuon-dai::after { border-radius: 0 14px 0 0; }
+  .khuon-dai::before { border-top-width: 2px; }
+}
+/* Chữ nhãn "SKV Group · năm" trong dải: mẫu để 10px, nâng lên 11px cho dễ đọc. */
+.khuon-dai .kt, .the .khung.anh-hep .khuon-dai .kt { font-size: 11px !important; }

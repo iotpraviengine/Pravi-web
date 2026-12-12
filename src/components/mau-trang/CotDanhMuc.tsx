@@ -1,74 +1,54 @@
-import type { ReactNode } from "react";
-
-import { demSanPham, type CayNhom } from "@/lib/cayNhom";
-import { duongDanChuan } from "@/lib/chuanHoaUrl";
-import { dinhDangSo } from "@/lib/dinhDangSo";
-import { NHOM_AN } from "@/lib/nhomAn";
-
-import { layPayload } from "./chung";
-import m from "./nhom.module.css";
+import { docLienHe } from "@/lib/lienHe";
 
 /**
- * Cột phải dùng chung cho trang nhóm sản phẩm và trang sản phẩm (25/11, bố cục kiểu Nam Long AV): cây "Danh mục sản phẩm"
- * (6 nhóm lớn có số sản phẩm; nhánh `idMo` mở ra nhóm con, mục `idDangXem` được đánh dấu), chỗ chèn ô riêng của trang
- * (`giua`: ô hãng), ô báo giá + gọi. Trên điện thoại cây ẩn (menu đầu trang đã đủ), các ô còn lại xuống dưới nội dung.
+ * Khối cuối trang nhóm / trang hãng theo mẫu g2-nhom-san-pham.html (`section.khoi.trang.lh-gon`): nhãn "Nhắn Zalo cho SKV", tiêu đề,
+ * mô tả, ba ý khách nên gửi, nút Zalo cam. Nhóm bộ xử lý dùng đúng chữ mẫu; nhóm khác dùng cùng khung với chữ chung. Giữ thêm
+ * nút "Yêu cầu báo giá" (chức năng báo giá cũ, quyết định A 27/11) khi có đường dẫn `baoGia`.
  */
-export async function CotDanhMuc({ cay, idMo, idDangXem, baoGia, giua }: { cay: CayNhom; idMo: number | null; idDangXem: number | null; baoGia: string; giua?: ReactNode }) {
-  const payload = await layPayload();
-  const cayDm = (
-    await Promise.all(
-      cay
-        .con(null)
-        // Nhóm ẩn (Màn hình LED — Mạnh chốt 28/11, nhắc lại 08/12) không vào cây, như menu, /san-pham/ và trang chủ.
-        .filter((g) => g.loaiNhom === "loai-thiet-bi" && !NHOM_AN.has(g.slug))
-        .map(async (g) => ({
-          ...g,
-          so: await demSanPham(payload, cay, g.id),
-          con:
-            g.id === idMo
-              ? (await Promise.all(cay.con(g.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) })))).filter((c) => c.so > 0)
-              : [],
-        })),
-    )
-  ).filter((g) => g.so > 0);
+const MAU_XU_LY = {
+  tieuDe: "Chưa chắc chọn bộ xử lý nào?",
+  dan: "Gửi kích thước màn và số nguồn tín hiệu, kỹ thuật SKV chọn bộ xử lý vừa đủ.",
+  y: ["Kích thước và độ phân giải màn", "Số nguồn vào: máy tính, camera, đầu phát", "Cần chia cửa sổ, chuyển cảnh hay không"],
+  nut: "Hỏi SKV chọn bộ xử lý",
+};
+
+export async function CotDanhMuc({ ten, slug, baoGia, giuHoa }: { ten: string; slug: string; baoGia?: string; giuHoa?: boolean }) {
+  const lh = await docLienHe();
+  const thuong = giuHoa ? ten : ten.charAt(0).toLocaleLowerCase("vi") + ten.slice(1);
+  const c =
+    slug === "bo-xu-ly-hinh-anh-va-dieu-khien"
+      ? MAU_XU_LY
+      : {
+          tieuDe: "Cần tư vấn cấu hình?",
+          dan: `Gửi kích thước, nơi lắp đặt và số lượng cần dùng, kỹ thuật SKV tư vấn ${thuong} phù hợp.`,
+          y: ["Kích thước và nơi lắp đặt", "Số lượng và loại thiết bị đang dùng", "Thời gian cần hàng"],
+          nut: `Hỏi SKV về ${thuong}`,
+        };
   return (
-    <aside className={m.cot} aria-label="Danh mục và liên hệ">
-      <nav className={m.cay} aria-labelledby="cay-dm">
-        <h2 id="cay-dm" className={m.tieuDeCot}>
-          Danh mục sản phẩm
-        </h2>
-        <ul>
-          {cayDm.map((g) => (
-            <li key={g.id}>
-              <a href={duongDanChuan(g.slug)} className={m.cayLk} aria-current={g.id === idDangXem ? "page" : undefined} data-mo={g.con.length ? "" : undefined}>
-                <span>{g.ten}</span>
-                <span className={m.caySo}>{dinhDangSo(g.so)}</span>
-              </a>
-              {g.con.length ? (
-                <ul className={m.cayCon}>
-                  {g.con.map((c) => (
-                    <li key={c.id}>
-                      <a href={duongDanChuan(c.slug)} className={m.cayLkCon} aria-current={c.id === idDangXem ? "page" : undefined}>
-                        <span>{c.ten}</span>
-                        <span className={m.caySo}>{dinhDangSo(c.so)}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {giua}
-      {/* Người dùng 27/11 (quyết định A): nút "Yêu cầu báo giá" duy nhất của trang nhóm; không nút gọi / số điện thoại. */}
-      <div className={m.oBaoGia}>
-        <p className={m.oBaoGiaTieuDe}>Cần tư vấn cấu hình?</p>
-        <p className={m.oBaoGiaVan}>Gửi kích thước, nơi lắp đặt; kỹ thuật SKV tư vấn cấu hình và báo giá.</p>
-        <a className={m.nutBaoGia} href={baoGia}>
-          Yêu cầu báo giá <span aria-hidden="true">→</span>
-        </a>
+    <section className="khoi trang lh-gon" aria-labelledby="lh">
+      <div data-hien="">
+        <p className="nhan">Nhắn Zalo cho SKV</p>
+        <h2 id="lh">{c.tieuDe}</h2>
+        <p className="dan">{c.dan}</p>
       </div>
-    </aside>
+      <div data-hien="" style={{ "--i": 1 } as React.CSSProperties}>
+        <ol className="gui-gon">
+          {c.y.map((y) => (
+            <li key={y}>{y}</li>
+          ))}
+        </ol>
+        <a className="nut-zalo" href={lh.zaloUrl}>
+          <span className="cham-zalo" aria-hidden="true">
+            Zalo
+          </span>
+          {c.nut}
+        </a>
+        {baoGia ? (
+          <a className="nut-vien nut-bao-gia" href={baoGia}>
+            Yêu cầu báo giá <span aria-hidden="true">→</span>
+          </a>
+        ) : null}
+      </div>
+    </section>
   );
 }

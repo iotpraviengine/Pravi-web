@@ -1,356 +1,25 @@
-/* Đầu trang và chân trang dùng chung (T057). */
-.dau {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px max(var(--gutter, 16px), calc((100% - var(--container, 1180px)) / 2));
-  background: var(--glass);
-  /* Như .nav trang chủ. -webkit- đặt TRƯỚC: bộ nén CSS gộp hai dòng và chỉ giữ dòng sau (Fable kiểm 21/11). */
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-}
-.thuongHieu {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-}
-/* Logo elip SKV (26/11): theo chiều cao để elip đủ nét; tỉ lệ 1487:925 giữ bằng width auto. */
-.thuongHieu img {
-  width: auto;
-  height: 32px;
-  flex: none;
-}
-@media (min-width: 1100px) {
-  .thuongHieu img {
-    height: 36px;
-  }
-}
-.lienHe {
-  order: 2;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.nutDau {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  justify-content: center;
-  padding: 0 12px;
-  border-radius: 999px;
-  color: var(--text);
-  font-size: var(--step-small);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  white-space: nowrap;
-}
-/* Nút "Zalo" đầu trang là <button> mở hộp liên hệ (28/11): bỏ kiểu nút mặc định; chỉ hiện trên điện thoại. */
-.zaloDau {
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  cursor: pointer;
-}
-@media (min-width: 761px) {
-  .lienHe {
-    display: none !important;
-  }
-}
-.nutDau:hover {
-  background: var(--bg-alt);
-}
-.nutChinh {
-  background: var(--accent);
-  color: #fff;
-}
-.nutChinh:hover {
-  background: var(--accent-hover);
-}
-@media (max-width: 560px) {
-  .anNho,
-  .nutChinh {
-    display: none;
-  }
-}
-.chan {
-  /* Không viền: tách khỏi nội dung bằng khoảng trống và nền một bậc tông (như trang chủ). */
-  margin-top: clamp(72px, 9vw, 128px);
-  padding: clamp(40px, 5vw, 64px) max(var(--gutter, 16px), calc((100% - var(--container, 1180px)) / 2)) 96px;
-  background: var(--bg-alt);
-  font-size: var(--step-small);
-  color: var(--text-2);
-}
-.chan p + p {
-  margin-top: 6px;
-}
-.chan a {
-  color: var(--text);
-}
-@media (min-width: 761px) {
-  .chan {
-    padding-bottom: 32px;
-  }
-}
-
-/* Đầu trang theo sườn (FR-018). < 1100 px: logo · gọi/Zalo · nút Menu (ô tìm kiếm trong bảng menu).
-   ≥ 1100 px: lưới 3 cột — hàng 1 logo · ô tìm kiếm · liên hệ, hàng 2 menu (MenuChinh.module.css đặt grid-column). */
-.dau {
-  flex-wrap: nowrap;
-}
-.timMayTinh {
-  display: none;
-}
-@media (max-width: 1099px) {
-  .lienHe {
-    margin-left: auto;
-  }
-}
-/* ≥ 1100 px: MỘT hàng như .nav của trang chủ đã duyệt (21/11) — logo · menu giữa · nút tìm · hotline + Nhận báo giá. */
-@media (min-width: 1100px) {
-  .dau {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    align-items: center;
-    column-gap: 12px;
-    min-height: 64px;
-    padding-block: 0;
-  }
-  .timMayTinh {
-    display: block;
-    position: relative;
-    order: 6;
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .lienHe {
-    order: 7;
-    grid-column: 4;
-    grid-row: 1;
-  }
-}
-@media (min-width: 1100px) and (max-width: 1279px) {
-  .anNho,
-  .zaloDau {
-    display: none;
-  }
-}
-.nutTimDau {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  color: var(--text);
-  cursor: pointer;
-  list-style: none;
-}
-.nutTimDau::-webkit-details-marker {
-  display: none;
-}
-.nutTimDau:hover,
-.timMayTinh[open] > .nutTimDau {
-  background: var(--bg-alt);
-}
-.nutTimDau svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-.bangTim {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 60;
-  width: min(440px, 80vw);
-  padding: 8px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--bong-noi);
-}
-.cotChan {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-  gap: 24px;
-  margin-bottom: 24px;
-}
-.cotChan ul,
-.chinhSach ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.cotChan li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  color: var(--text-2);
-  text-decoration: none;
-}
-.cotChan li a:hover {
-  color: var(--text);
-}
-.tieuDeCot {
-  margin: 0 0 6px;
-  font-size: var(--step-small);
-}
-.tieuDeCot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: none;
-}
-.chinhSach ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  margin-bottom: 12px;
-}
-.chinhSach a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--text-2);
-}
-@media (max-width: 420px) {
-  .tenThuongHieu {
-    display: none;
-  }
-}
-.menuChan ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
-}
-.menuChan a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-/* Chân trang theo sườn v5 (21/11): khối thương hiệu | 5 cột; hàng dưới: trang khác · chính sách · bản quyền. */
-.chanTren {
-  display: grid;
-  gap: clamp(32px, 5vw, 64px);
-}
-@media (min-width: 1000px) {
-  .chanTren {
-    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2.2fr);
-  }
-}
-.chanHang {
-  display: grid;
-  align-content: start;
-  gap: 16px;
-}
-.chanLogo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text);
-  font-size: var(--step-lead);
-  font-weight: 600;
-  text-decoration: none;
-}
-.chanLogo img {
-  width: 40px;
-  height: auto;
-}
-.chanCongTy {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--step-body);
-  line-height: 1.45;
-  max-width: 36ch;
-}
-.chanThongTin {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-}
-.chanThongTin div {
-  display: grid;
-  gap: 2px;
-}
-.chanThongTin dt {
-  color: var(--text-3);
-}
-.chanThongTin dd {
-  margin: 0;
-  color: var(--text);
-  line-height: 1.45;
-}
-.chanThongTin a {
-  text-decoration: none;
-}
-.chanThongTin a:hover {
-  text-decoration: underline;
-}
-.chanMxh {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.chanMxh a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: var(--control);
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease);
-}
-.chanMxh a:hover {
-  background: var(--control-hover);
-}
-.chanDuoi {
-  display: grid;
-  gap: 4px;
-  margin-top: clamp(32px, 5vw, 56px);
-}
-.chanDuoi .chinhSach ul {
-  margin-bottom: 0;
-}
-.banQuyen {
-  margin: 8px 0 0;
-  color: var(--text-3);
-}
-
-/* Máy tính: 5 cột chân trang trên một hàng (Sản phẩm · Giải pháp · Thương hiệu · Tài nguyên · Về SKV). */
-@media (min-width: 1000px) {
-  .chanTren .cotChan {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* Tỉ lệ trình bày theo luxwave.vn (21/11, người dùng: "lấy tỉ lệ trình bày như web luxwave, không giống trang chủ cũng được").
-   Đo luxwave.vn ở 1440 px: khung 1440 gồm lề 40 (nội dung 1360), khối py-16/24 (64/96 px), H1 48, H2 36, H3 thẻ 18,
-   cột chữ mở đầu max-w-2xl/3xl (~720), đầu khối cách lưới mb-10 (40), lưới cách 24. Màu và font giữ của SKV. */
+/* Khung chung của web (áp GUDRIX 2, 12/12): nền xám ấm #e3e0d9, khe 10px quanh các khối, mã màu dùng chung.
+   Đầu trang, thanh nổi, menu điện thoại, chân trang: markup ở src/components/MenuChinh.tsx, ChanTrang.tsx; CSS là CSS mẫu g2/*.css. */
 .than {
+  /* Mã màu và cỡ của mẫu GUDRIX 2 (tiền tố g2 để không đụng biến cũ của từng trang). */
+  --g2-nen: #e3e0d9;
+  --g2-khoi: #f4f2ed;
+  --g2-o: #e9e6df;
+  --g2-den: #1d1d1f;
+  --g2-mo: #5b5a56;
+  --g2-ke: rgba(20, 20, 19, 0.14);
+  --g2-ke-nhe: rgba(20, 20, 19, 0.08);
+  --g2-cam: #c94c07;
+  --g2-cam-dam: #a83f05;
+  --g2-bo: 22px;
+  --g2-bo-2: 14px;
+  --g2-ho: 10px;
+  --g2-dem: clamp(16px, 2.6vw, 40px);
+
+  /* Bề cao đầu trang cho cột lọc dính, mục lục, neo cuộn: máy tính có thanh nổi (10px + ~58px), điện thoại có thanh dính. */
+  --dau-cao: 78px;
+
+  /* Tỉ lệ trình bày các trang con (21/11, theo luxwave.vn; giữ nguyên cho các trang đang dùng). */
   --container: 1360px;
   --h2-trang: clamp(1.5rem, 1.05rem + 1.4vw, 2.25rem);
   --h3-the: 1.125rem;
@@ -358,10 +27,17 @@
   --khoang-dau-khoi: clamp(24px, 2.8vw, 40px);
   --khoang-luoi: clamp(16px, 1.7vw, 24px);
   --cot-chu: 720px;
+  /* v2 (12/12): nền, đệm 10px quanh trang và đệm trên của điện thoại do CSS mẫu lo (g2.css `body`, g2-menu.css `body { padding-top: 66px }`). */
+}
+@media (max-width: 900px) {
+  .than {
+    --g2-bo: 18px;
+    --g2-bo-2: 12px;
+    --dau-cao: 70px;
+  }
 }
 
-/* Cột hẹp (trang thường, dự án, liên hệ): trước đây bám mép trái của khung 1360 nên cả trang lệch trái.
-   Người dùng 21/11 hỏi "sao lệch hết về bên trái" → cột chữ 780 px nằm giữa; chữ đọc dài trong cột vẫn căn trái. */
+/* Cột hẹp (trang thường, dự án, liên hệ): cột chữ nằm giữa; chữ đọc dài trong cột vẫn căn trái. */
 .than :global(.container-narrow) > * {
   margin-inline: auto;
 }
@@ -369,7 +45,7 @@
   justify-content: center;
 }
 
-/* Rà /impeccable 21/11: H2 trong bài (64 px) lớn hơn H1 bài (56 px) → H2 bài theo cỡ H2 trang con (≤ 36 px), H3 ≤ 22 px. */
+/* H2 trong bài không lớn hơn H1 bài: H2 theo cỡ H2 trang con (≤ 36 px), H3 ≤ 22 px. */
 .than :global(.prose) h2 {
   font-size: var(--h2-trang);
   line-height: 1.2;

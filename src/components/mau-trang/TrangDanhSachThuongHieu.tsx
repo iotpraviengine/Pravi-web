@@ -2,17 +2,19 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
 import { dinhDangSo } from "@/lib/dinhDangSo";
-import { logoHang } from "@/lib/logoHang";
 import { absolute } from "@/lib/site";
 
 import { demSanPham, docCayNhom } from "@/lib/cayNhom";
 
 import { layPayload } from "./chung";
 import { duongDanTrangHang } from "./KhoiLienQuan";
-import s from "./mau-trang.module.css";
+import { HienDanG2 } from "./HienDanG2";
+import "@/app/(site)/g2/trang-san-pham.css";
 import { laHangMucThuongHieu } from "@/lib/hangChinhThuc";
 
-type Hang = { id: number; ten: string; slug: string; gioiThieu?: string | null; trongTam?: boolean | null; logoNenToi?: unknown };
+type Hang = { id: number; ten: string; slug: string; gioiThieu?: string | null; trongTam?: boolean | null; logoNenSang?: { url?: string | null } | number | null };
+/** Logo bản nền sáng có sẵn trong public/images/menu/logo-sang/ (cùng dải logo trang Sản phẩm). */
+const CO_LOGO = new Set(["boe", "djpower", "filmbase", "g-energy", "gloshine", "ledman", "magnimage", "muxwave", "novastar", "pixelhue", "yellow-river"]);
 
 /**
  * Trang "Thương hiệu" (/thuong-hieu/, 21/11) — thay nội dung WordPress cũ (một cột ảnh và logo xếp dọc, lệch trái).
@@ -22,7 +24,7 @@ type Hang = { id: number; ten: string; slug: string; gioiThieu?: string | null; 
 export async function TrangDanhSachThuongHieu() {
   const payload = await layPayload();
   const [hR, dd, cay] = await Promise.all([
-    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 1, sort: ["thuTu", "ten"], overrideAccess: false, select: { ten: true, slug: true, gioiThieu: true, trongTam: true, logoNenToi: true } }),
+    payload.find({ collection: "thuong-hieu", limit: 0, pagination: false, depth: 1, sort: ["thuTu", "ten"], overrideAccess: false, select: { ten: true, slug: true, gioiThieu: true, trongTam: true, logoNenSang: true } }),
     duongDanTrangHang(payload),
     docCayNhom(payload),
   ]);
@@ -44,8 +46,15 @@ export async function TrangDanhSachThuongHieu() {
   const coSp = ds.map((h, i) => ({ ...h, so: thongTin[i].so, mo: thongTin[i].mo, href: dd.get(h.slug) ?? null })).filter((h) => h.so > 0);
   const tongSp = coSp.reduce((t, h) => t + h.so, 0);
 
+  const logoCua = (h: Hang) => {
+    const cms = h.logoNenSang && typeof h.logoNenSang === "object" ? h.logoNenSang.url : null;
+    const goc = h.slug.replace(/-mled$/, "");
+    return cms || (CO_LOGO.has(goc) ? `/images/menu/logo-sang/${goc}.webp` : null);
+  };
+
   return (
-    <main className="container">
+    <main data-g2="nhom-sp">
+      <HienDanG2 />
       <JsonLd
         nodes={[
           {
@@ -56,67 +65,65 @@ export async function TrangDanhSachThuongHieu() {
           },
         ]}
       />
-      <div className={s.dau}>
-        <nav aria-label="Vị trí trang">
-          <ol className="breadcrumb">
-            <li>
+      <section className="khoi trang dau-sang" data-khoi-dau="" aria-labelledby="t">
+        <div className="day">
+          <div>
+            <nav className="duong" aria-label="Đường dẫn">
               <Link href="/" prefetch={false}>
                 Trang chủ
               </Link>
-            </li>
-            <li aria-current="page">Thương hiệu</li>
-          </ol>
-        </nav>
-        {/* Fable C2: không khẳng định SKV phân phối cả danh sách — khớp ô "Hãng SKV cung cấp" ở trang nhóm. */}
-        <h1 className={s.tenSp}>Các hãng SKV cung cấp</h1>
-        <p className={s.dongDanLon}>
-          {dinhDangSo(tongSp)} sản phẩm của {coSp.length} hãng: bộ xử lý hình ảnh, màn hình LED, đèn sân khấu và thiết bị hiệu ứng. Mỗi hãng có trang riêng với các dòng sản phẩm, tài liệu và tin tức.
-        </p>
-      </div>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Thương hiệu</span>
+            </nav>
+            {/* Fable C2: không khẳng định SKV phân phối cả danh sách — khớp ô "Hãng SKV cung cấp" ở trang nhóm. */}
+            <h1 id="t">Các hãng SKV cung cấp</h1>
+          </div>
+          <p className="dan">
+            {dinhDangSo(tongSp)} sản phẩm của {coSp.length} hãng: bộ xử lý hình ảnh, màn hình LED, đèn sân khấu và thiết bị hiệu ứng. Mỗi hãng có trang riêng với các dòng sản phẩm, tài liệu và tin tức.
+          </p>
+        </div>
+      </section>
 
       {/* Người dùng 23/11: một danh sách chung, không tách "hãng trọng tâm" / "hãng khác"; thứ tự theo thuTu trong CMS. */}
       {coSp.length ? (
-        <section className={s.khoiLon} aria-label="Danh sách hãng">
-          <ul className={s.luoiHangLon}>
-            {coSp.map((h) => (
-              <li key={h.id}>
-                <TheHang h={h} lon />
-              </li>
-            ))}
-          </ul>
+        <section className="khoi sang" aria-labelledby="ds-hang">
+          <h2 id="ds-hang" className="an-chu">
+            Danh sách hãng
+          </h2>
+          <div className="luoi-the bon">
+            {coSp.map((h, i) => {
+              const logo = logoCua(h);
+              const noi = (
+                <>
+                  <div className="khung">
+                    {logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng
+                      <img src={logo} alt={h.ten} loading="lazy" />
+                    ) : (
+                      <span className="ten-hang">{h.ten}</span>
+                    )}
+                  </div>
+                  <div className="chu">
+                    <h3>{h.ten}</h3>
+                    <p className="ts-the">{[`${dinhDangSo(h.so)} sản phẩm`, h.mo].filter(Boolean).join(" · ")}</p>
+                  </div>
+                </>
+              );
+              const st = { "--i": i % 4 } as React.CSSProperties;
+              return h.href ? (
+                <a key={h.id} className="the vuong" data-hien="" style={st} href={h.href}>
+                  {noi}
+                </a>
+              ) : (
+                // Fable S2: hãng chưa có trang riêng — không trông như liên kết.
+                <div key={h.id} className="the vuong khong-lk" data-hien="" style={st}>
+                  {noi}
+                </div>
+              );
+            })}
+          </div>
         </section>
       ) : null}
-
     </main>
-  );
-}
-
-function TheHang({ h, lon = false }: { h: Hang & { so: number; mo: string; href: string | null }; lon?: boolean }) {
-  const logo = logoHang(h.slug, h.logoNenToi);
-  const noi = (
-    <>
-      {logo ? (
-        <span className={s.logoHangO}>
-          <img src={logo} alt="" loading="lazy" decoding="async" />
-        </span>
-      ) : null}
-      <span className={s.tenHang}>{h.ten}</span>
-      {/* Người dùng 21/11: hiện giới thiệu hãng; chưa có thì dòng dựng từ các dòng sản phẩm. */}
-      {lon && (h.gioiThieu || h.mo) ? <span className={s.gioiThieuHang}>{h.gioiThieu || h.mo}</span> : null}
-      <span className={s.chanHang}>
-        <span>{dinhDangSo(h.so)} sản phẩm</span>
-        {h.href ? <span aria-hidden="true">→</span> : null}
-      </span>
-    </>
-  );
-  // Logo hãng là bản cho nền tối (chữ trắng) → thẻ hãng giữ nền tối trên trang con nền sáng (rà /impeccable 21/11).
-  const lop = `${lon ? s.theHangLon : s.theHangNho} theme-dark`;
-  return h.href ? (
-    <a className={lop} href={h.href}>
-      {noi}
-    </a>
-  ) : (
-    // Fable S2: hãng chưa có trang riêng — không trông như liên kết (không mũi tên, không đổi nền khi rê chuột).
-    <div className={`${lop} ${s.theKhongLink}`}>{noi}</div>
   );
 }

@@ -1,0 +1,407 @@
+/* Khung GUDRIX 2 dùng chung cho cụm Sản phẩm (12/12): nền xám ấm, các khối bo 22px (trắng / sáng), breadcrumb, H1 lớn, nút.
+   Mẫu: mau-3-phong-cach/g2.css + g2-san-pham.html. Token: nền #e3e0d9 · khối sáng #f4f2ed · ô #e9e6df · đen #1d1d1f ·
+   chữ phụ #5b5a56 · kẻ rgba(20,20,19,.14) · cam #c94c07 chỉ cho nút Zalo. Biến cũ của web (--bg, --text…) đặt lại trong phạm vi
+   .nen để các thành phần dùng chung (lọc, phân trang, hỏi đáp…) tự hợp tông. */
+.nen {
+  --g2-nen: #e3e0d9;
+  --g2-tam: #f4f2ed;
+  --g2-o: #e9e6df;
+  --g2-den: #1d1d1f;
+  --g2-mo: #5b5a56;
+  --g2-ke: rgba(20, 20, 19, 0.14);
+  --g2-ke-nhe: rgba(20, 20, 19, 0.08);
+  --g2-cam: #c94c07;
+  --g2-cam-dam: #a83f05;
+  --g2-bo: 22px;
+  --g2-bo-2: 14px;
+  --g2-ho: 10px;
+  --g2-dem: clamp(16px, 2.6vw, 40px);
+  --g2-em: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --bg: #f4f2ed;
+  --bg-alt: #e9e6df;
+  --card: #fff;
+  --text: #1d1d1f;
+  --text-2: #5b5a56;
+  --text-3: #5b5a56;
+  --line: rgba(20, 20, 19, 0.14);
+  --line-control: rgba(20, 20, 19, 0.35);
+  --control: #dedad1;
+  --link: #1d1d1f;
+  --accent: #1d1d1f;
+  --accent-hover: #000;
+  --radius-xl: 22px;
+  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  color: var(--g2-den);
+  min-width: 0;
+}
+.nen > * {
+  min-width: 0;
+}
+.khoi {
+  position: relative;
+  padding: var(--g2-dem);
+  border-radius: var(--g2-bo);
+}
+.sang {
+  background: var(--g2-tam);
+}
+.trang {
+  background: #fff;
+  --bg: #fff;
+}
+.an {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- đầu trang sáng: breadcrumb + H1 + mô tả ---- */
+.duong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--g2-mo);
+}
+.duong li {
+  display: inline-flex;
+  gap: 6px;
+}
+.duong li + li::before {
+  content: "/";
+  opacity: 0.6;
+}
+.duong a {
+  color: inherit;
+  text-decoration: none;
+}
+.duong a:hover {
+  color: var(--g2-den);
+}
+.h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.8vw, 72px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.dan {
+  margin: 16px 0 0;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--g2-mo);
+}
+.dau {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-top: clamp(16px, 2.4vw, 32px);
+}
+.dau .dan {
+  margin: 0;
+  justify-self: end;
+}
+@media (max-width: 900px) {
+  .nen {
+    gap: 6px;
+  }
+  .h1 {
+    font-size: 40px;
+  }
+  .dau {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .dau .dan {
+    justify-self: start;
+  }
+}
+
+/* ---- nút ---- */
+.nutZalo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--g2-cam);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    transform 0.25s var(--g2-em);
+}
+.nutZalo:hover {
+  background: var(--g2-cam-dam);
+  color: #fff;
+}
+.nutZalo:active {
+  transform: scale(0.97);
+}
+.nutZalo:focus-visible {
+  outline: 2px solid var(--g2-den);
+  outline-offset: 3px;
+}
+.chamZalo {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 6px;
+  background: #0068ff;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.nutVien {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--g2-ke);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--g2-den);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.nutVien:hover {
+  background: var(--g2-den);
+  color: #fff;
+}
+.nutVien:focus-visible {
+  outline: 2px solid var(--g2-den);
+  outline-offset: 3px;
+}
+.mui {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* ---- viên chọn (bộ lọc dạng viên) ---- */
+.vien {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vien::-webkit-scrollbar {
+  display: none;
+}
+.vien > li {
+  flex: none;
+}
+.vien a,
+.vien span[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--g2-ke);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--g2-den);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.vien a:hover {
+  background: var(--g2-o);
+}
+.vien span[aria-current] {
+  background: var(--g2-den);
+  border-color: var(--g2-den);
+  color: #fff;
+}
+.vien em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ---- lưới thẻ sản phẩm ---- */
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1100px) {
+  .luoi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .luoi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Khối "hỏi SKV" cuối trang (mẫu lh-gon): nền trắng, chữ đen */
+.lienHe {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+.lienHe h2 {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.lienHe .nhan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--g2-mo);
+}
+.lienHe .nhan::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.lienHe ol {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: g;
+}
+.lienHe li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--g2-ke);
+}
+.lienHe li::before {
+  counter-increment: g;
+  content: counter(g);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--g2-o);
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .lienHe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lienHe .nutZalo {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Phân trang dùng chung (thanh-phan-trang): ô viền mảnh, ô hiện tại đen — như mẫu .trang-so */
+.nen nav[aria-label^="Phân trang"] a,
+.nen nav[aria-label^="Phân trang"] li > span:not([class*="cach"]) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--g2-ke);
+}
+.nen nav[aria-label^="Phân trang"] a:hover {
+  background: var(--g2-o);
+}
+.nen nav[aria-label^="Phân trang"] li > span[aria-current="page"] {
+  background: var(--g2-den);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Nhãn chấm trên tiêu đề khối (mẫu .nhan) */
+.nhan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--g2-mo);
+}
+.nhan::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Khối chứa thành phần dùng chung có sẵn (dự án, bài viết, hỏi đáp, hãng…): bỏ khoảng cách cũ của chúng, bỏ khung container */
+.bao:empty {
+  display: none;
+}
+.bao > section,
+.bao > div {
+  margin: 0;
+  padding: 0;
+}
+.bao :global(.container) {
+  max-width: none;
+  margin: 0;
+  padding-inline: 0;
+}
+.bao {
+  text-align: left;
+}
+.bao h2,
+.bao p {
+  text-align: left;
+}
+.bao section > div:first-child {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}

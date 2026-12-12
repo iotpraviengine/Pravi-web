@@ -462,3 +462,114 @@
   .heroCoAnh .heroLuoi:not(.coMucLuc) .anhDau { margin: 0; justify-self: end; }
   .heroCoAnh .heroLuoi:not(.coMucLuc) .anhDau img { max-height: 280px; }
 }
+
+/* ===== 12/12: áp bản mẫu GUDRIX 2 (g2-tin-chi-tiet, g2-chi-tiet-du-an) cho bài viết, tin và trang dự án có bài.
+   Các khối bo 22px, khe 10px: khối trắng chứa đường dẫn + đầu bài (chữ tối, không còn nền gradient tối), khối trắng thân bài,
+   khối sáng #f4f2ed cho thiết bị và bài liên quan. ===== */
+main.trang {
+  --dem-g2: clamp(16px, 2.6vw, 40px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--container, 1180px) + 2 * var(--gutter, 24px));
+  margin-inline: auto;
+  padding: 10px var(--gutter, 24px);
+}
+main.trang .khung,
+main.trang .khungBai,
+main.trang .khungRong {
+  max-width: none;
+  padding-inline: 0;
+}
+main.trang > .vitri {
+  margin: 0;
+  padding: var(--dem-g2) var(--dem-g2) 0;
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+}
+main.trang > .vitri :global(.breadcrumb) {
+  margin: 0;
+  font-size: 14px;
+}
+main.trang .hero {
+  margin: 0;
+  padding: 0 var(--dem-g2) var(--dem-g2);
+  border-radius: 0 0 22px 22px;
+  background: #fff;
+  color: var(--lx-ink);
+}
+main.trang .hero::before {
+  display: none;
+}
+main.trang .hero .khung {
+  padding-block: clamp(20px, 3vw, 40px) 0;
+}
+main.trang .hero .chuyenMuc {
+  color: var(--lx-muted);
+  opacity: 1;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+main.trang .hero .tieuDe {
+  max-width: none;
+  font-size: clamp(30px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+main.trang .hero .dan {
+  color: var(--lx-muted);
+  opacity: 1;
+}
+main.trang .hero .meta {
+  color: var(--lx-muted);
+  opacity: 1;
+}
+main.trang .heroDuAn {
+  padding: 0 var(--dem-g2) var(--dem-g2);
+  border-radius: 0 0 22px 22px;
+  background: #fff;
+}
+main.trang .heroDuAn .khung {
+  padding-top: clamp(20px, 3vw, 40px);
+}
+main.trang .heroDuAn .tieuDeDuAn {
+  max-width: none;
+  font-size: clamp(30px, 3.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+main.trang .biaDuAn img,
+main.trang .anhDau img {
+  border-radius: 14px;
+  border: 0;
+}
+main.trang .thongTinDuAn {
+  border-radius: 14px;
+  background: #f4f2ed;
+}
+main.trang .than {
+  margin-top: 10px;
+  padding: var(--dem-g2);
+  border-radius: 22px;
+  background: #fff;
+}
+main.trang .than > .khungBai,
+main.trang .than > .khungRong {
+  padding-inline: 0;
+}
+main.trang .thietBiDuAn,
+main.trang .lienQuan {
+  margin-top: 10px;
+  padding: var(--dem-g2);
+  border: 0;
+  border-radius: 22px;
+  background: #f4f2ed;
+}
+main.trang .thietBiDuAn > .khung,
+main.trang .lienQuan > .khung,
+main.trang .lienQuan > .khungBai {
+  padding-inline: 0;
+}

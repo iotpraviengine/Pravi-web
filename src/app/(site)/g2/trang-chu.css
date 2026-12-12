@@ -1,0 +1,508 @@
+/* Trang chủ GUDRIX 2 — chép NGUYÊN thẻ <style> của mau-3-phong-cach/gudrix-2.html (http://localhost:8093), 12/12 (Mạnh: giống hệt mẫu).
+   Mọi luật gắn phạm vi trang chủ bằng :where(body:has(main[data-trang="chu"])) (độ ưu tiên +0, nên cân bằng với luật gốc của mẫu);
+   :root và body của mẫu thành body:where(:has(...)). Bỏ các luật chỉ dành cho khối không dùng trên trang chủ (.chan-trang, .lien-he,
+   .the-gui, .lh-trang, .chuyen-mau). Bản sinh tự động từ gudrix-2.html — sửa tay ở dưới dòng "TRUNG HÒA" khi g2.css làm lệch. */
+body:where(:has(main[data-trang="chu"])) { --nen: #e3e0d9; /* nền xám ấm bao quanh các khối */ --tam: #f4f2ed; /* khối sáng */ --tam-2: #e9e6df; /* ô bên trong khối sáng */ --den: #1d1d1f; /* lần 33: một màu đen chung */ --den-2: #1f1f1d; --ke: rgba(20,20,19,.14); --ke-nhe: rgba(20,20,19,.08); --ke-toi: rgba(255,255,255,.14); --mo: #5b5a56; --mo-toi: #b9b7b0; --bo: 22px; /* bo góc khối */ --bo-2: 14px; /* bo góc ô, ảnh bên trong */ --ho: 10px; /* khe giữa các khối */ --dem: clamp(16px, 2.6vw, 40px); }
+body:where(:has(main[data-trang="chu"])) { padding: var(--ho); }
+:where(body:has(main[data-trang="chu"])) main { display: flex; flex-direction: column; gap: 72px; }
+:where(body:has(main[data-trang="chu"])) .muc { padding-inline: var(--dem); }
+:where(body:has(main[data-trang="chu"])) .muc .dau-muc { margin-bottom: 28px; }
+:where(body:has(main[data-trang="chu"])) .khoi { border-radius: var(--bo); padding: var(--dem); overflow: hidden; position: relative; }
+:where(body:has(main[data-trang="chu"])) .sang { background: var(--tam); }
+:where(body:has(main[data-trang="chu"])) .trang { background: #fff; }
+:where(body:has(main[data-trang="chu"])) .toi { background: var(--den); color: #fff; }
+:where(body:has(main[data-trang="chu"])) .nhan { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--mo); margin-bottom: 18px; }
+:where(body:has(main[data-trang="chu"])) .nhan::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+:where(body:has(main[data-trang="chu"])) .toi .nhan,
+:where(body:has(main[data-trang="chu"])) .tren-anh .nhan { color: var(--mo-toi); }
+:where(body:has(main[data-trang="chu"])) h2 { font-size: clamp(32px, 4vw, 60px); line-height: 1; letter-spacing: -0.04em; }
+:where(body:has(main[data-trang="chu"])) .dan { font-size: 18px; line-height: 1.5; color: var(--mo); max-width: 38ch; }
+:where(body:has(main[data-trang="chu"])) .toi .dan { color: var(--mo-toi); }
+:where(body:has(main[data-trang="chu"])) .nut-zalo { background: var(--cam); }
+:where(body:has(main[data-trang="chu"])) .nut-zalo:hover { background: var(--cam-dam); }
+:where(body:has(main[data-trang="chu"])) .nut-vien { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid var(--ke); transition: background-color .25s, color .25s; }
+:where(body:has(main[data-trang="chu"])) .nut-vien:hover { background: var(--den); color: #fff; }
+:where(body:has(main[data-trang="chu"])) .toi .nut-vien,
+:where(body:has(main[data-trang="chu"])) .tren-anh .nut-vien { border-color: rgba(255,255,255,.4); }
+:where(body:has(main[data-trang="chu"])) .toi .nut-vien:hover,
+:where(body:has(main[data-trang="chu"])) .tren-anh .nut-vien:hover { background: #fff; color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .nut-trang { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; background: #fff; color: var(--den); transition: transform .25s var(--em); }
+:where(body:has(main[data-trang="chu"])) .nut-trang:hover { transform: translateY(-2px); }
+:where(body:has(main[data-trang="chu"])) .tron { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--den); color: #fff; flex: none; transition: transform .35s var(--em); }
+:where(body:has(main[data-trang="chu"])) .dau-muc { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(20px, 2.6vw, 36px); }
+:where(body:has(main[data-trang="chu"])) .dau-muc .dan { margin-top: 18px; }
+:where(body:has(main[data-trang="chu"])) .mo-dau { min-height: clamp(560px, 74svh, 760px); display: flex; flex-direction: column; color: var(--den); background: var(--tam); padding: 0; }
+:where(body:has(main[data-trang="chu"])) .mo-luoi { flex: 1; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 3vw, 48px); padding: clamp(20px, 2.4vw, 32px) var(--dem) var(--ho) var(--dem); }
+:where(body:has(main[data-trang="chu"])) .mo-chu { align-self: center; padding-block: clamp(16px, 3vw, 40px); }
+:where(body:has(main[data-trang="chu"])) .mo-dau h1 { font-size: clamp(40px, 5vw, 84px); line-height: .98; letter-spacing: -0.045em; max-width: 11ch; }
+:where(body:has(main[data-trang="chu"])) .mo-dau .phu { margin-top: 24px; font-size: 19px; line-height: 1.45; max-width: 34ch; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .mo-dau .hanh-dong { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+:where(body:has(main[data-trang="chu"])) .mo-anh { align-self: center; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+:where(body:has(main[data-trang="chu"])) .mo-khung { position: relative; aspect-ratio: 16 / 9; border-radius: var(--bo-2); overflow: hidden; background: var(--tam-2); }
+:where(body:has(main[data-trang="chu"])) .mo-khung > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--em); }
+:where(body:has(main[data-trang="chu"])) .mo-khung > img.dang { opacity: 1; }
+:where(body:has(main[data-trang="chu"])) .mo-duoi { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-left: 4px; font-size: 14px; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .mo-duoi .cham { display: flex; flex: none; margin-right: -12px; }
+:where(body:has(main[data-trang="chu"])) .duoi-anh .nut-vien { white-space: nowrap; flex: none; }
+:where(body:has(main[data-trang="chu"])) .mo-duoi .cham button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+:where(body:has(main[data-trang="chu"])) .mo-duoi .cham button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(20,20,19,.24); transition: background-color .2s, transform .2s; }
+:where(body:has(main[data-trang="chu"])) .mo-duoi .cham button[aria-current="true"]::before { background: var(--den); transform: scale(1.25); }
+:where(body:has(main[data-trang="chu"])) .the-so { background: rgba(255,255,255,.94); color: var(--den); border-radius: var(--bo-2); padding: 22px; backdrop-filter: blur(12px); }
+:where(body:has(main[data-trang="chu"])) .the-so .nhan { margin-bottom: 10px; }
+:where(body:has(main[data-trang="chu"])) .the-so b { display: block; font-size: 64px; line-height: 1; letter-spacing: -0.05em; font-weight: 600; }
+:where(body:has(main[data-trang="chu"])) .the-so p { margin-top: 6px; color: var(--mo); font-size: 15px; }
+:where(body:has(main[data-trang="chu"])) .the-so ul { margin-top: 18px; border-top: 1px solid var(--ke); }
+:where(body:has(main[data-trang="chu"])) .the-so li a { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--ke); font-size: 15px; transition: color .2s; }
+:where(body:has(main[data-trang="chu"])) .the-so li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:where(body:has(main[data-trang="chu"])) .the-so li span { color: var(--mo); font-variant-numeric: tabular-nums; }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu .tren { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu .cau { font-size: clamp(26px, 3vw, 44px); line-height: 1.14; letter-spacing: -0.03em; font-weight: 500; max-width: 24ch; }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu .cau span { color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu .lien-chu { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; font-weight: 600; color: var(--den); text-decoration: underline; text-underline-offset: 3px; }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu figure { position: relative; aspect-ratio: 4 / 3; border-radius: var(--bo-2); overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu figure img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+:where(body:has(main[data-trang="chu"])) .gioi-thieu figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 13px; }
+:where(body:has(main[data-trang="chu"])) main h2[id] { scroll-margin-top: 110px; }
+:where(body:has(main[data-trang="chu"])) .so-lieu { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(40px, 5vw, 72px); }
+:where(body:has(main[data-trang="chu"])) .so-lieu a { display: block; border-top: 1px solid var(--ke); padding: 18px 24px 4px 0; transition: border-color .25s; }
+:where(body:has(main[data-trang="chu"])) .so-lieu a:hover { border-top-color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .so-lieu a:hover span { color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .so-lieu b { display: flex !important; align-items: baseline; justify-content: space-between; gap: 12px; }
+:where(body:has(main[data-trang="chu"])) .so-lieu b .mui { width: 22px; height: 22px; flex: none; color: var(--mo); transition: transform .25s var(--em), color .25s; }
+:where(body:has(main[data-trang="chu"])) .so-lieu a:hover b .mui { transform: translateX(4px); color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .so-lieu span { max-width: 28ch !important; }
+:where(body:has(main[data-trang="chu"])) .so-lieu b { display: block; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; letter-spacing: -0.05em; font-weight: 600; font-variant-numeric: tabular-nums; }
+:where(body:has(main[data-trang="chu"])) .so-lieu span { display: block; margin-top: 10px; font-size: 15px; color: var(--mo); max-width: 22ch; }
+:where(body:has(main[data-trang="chu"])) .luoi-sp { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(300px, auto); gap: var(--ho); }
+:where(body:has(main[data-trang="chu"])) .o-sp { grid-column: span 3; position: relative; display: flex; flex-direction: column; border-radius: var(--bo-2); background: var(--tam-2); padding: 22px; overflow: hidden; transition: background-color .3s; }
+:where(body:has(main[data-trang="chu"])) .o-sp:hover { background: #dedad1; }
+:where(body:has(main[data-trang="chu"])) .o-sp.lon { grid-column: span 6; grid-row: span 2; }
+:where(body:has(main[data-trang="chu"])) .o-sp .so { font-size: 14px; color: var(--mo); font-variant-numeric: tabular-nums; }
+:where(body:has(main[data-trang="chu"])) .o-sp h3 { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 4px; max-width: 14ch; }
+:where(body:has(main[data-trang="chu"])) .o-sp.lon h3 { font-size: clamp(28px, 2.8vw, 42px); max-width: 12ch; }
+:where(body:has(main[data-trang="chu"])) .o-sp img { flex: 1; min-height: 0; width: 100%; object-fit: contain; mix-blend-mode: multiply; margin-block: 12px; transition: transform .8s var(--em); }
+:where(body:has(main[data-trang="chu"])) .o-sp:hover img { transform: none; }
+:where(body:has(main[data-trang="chu"])) .o-sp .chan { display: flex; justify-content: space-between; align-items: end; gap: 12px; font-size: 14px; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .o-sp:hover .tron { transform: rotate(-45deg); background: var(--den); color: #fff; }
+:where(body:has(main[data-trang="chu"])) .khong-gian { background: var(--tam); }
+:where(body:has(main[data-trang="chu"])) .khong-gian .than { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: stretch; }
+:where(body:has(main[data-trang="chu"])) .ds-kg { display: flex; flex-direction: column; justify-content: start; align-self: start; border-bottom: 1px solid var(--ke); }
+:where(body:has(main[data-trang="chu"])) .ds-kg a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ke); font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; letter-spacing: -0.02em; color: var(--mo); transition: color .25s, padding .35s var(--em); }
+:where(body:has(main[data-trang="chu"])) .ds-kg a .mui { opacity: 0; transition: opacity .25s, transform .35s var(--em); }
+:where(body:has(main[data-trang="chu"])) .ds-kg a:hover,
+:where(body:has(main[data-trang="chu"])) .ds-kg a:focus-visible,
+:where(body:has(main[data-trang="chu"])) .ds-kg a.dang { color: var(--den); padding-left: 10px; }
+:where(body:has(main[data-trang="chu"])) .ds-kg a.dang .mui,
+:where(body:has(main[data-trang="chu"])) .ds-kg a:hover .mui { opacity: 1; }
+:where(body:has(main[data-trang="chu"])) .anh-kg { position: relative; align-self: start; }
+:where(body:has(main[data-trang="chu"])) .kg-khung { display: grid; align-items: start; }
+:where(body:has(main[data-trang="chu"])) .kg-khung > img,
+:where(body:has(main[data-trang="chu"])) .kg-khung > video { grid-area: 1 / 1; display: block; width: 100%; height: auto; border-radius: var(--bo-2); opacity: 0; visibility: hidden; transition: opacity .6s var(--em), visibility 0s .6s; }
+:where(body:has(main[data-trang="chu"])) .kg-khung > video { aspect-ratio: 16 / 9; background: var(--tam-2); }
+:where(body:has(main[data-trang="chu"])) .kg-khung > .dang { opacity: 1; visibility: visible; transition: opacity .6s var(--em), visibility 0s; }
+:where(body:has(main[data-trang="chu"])) .duoi-anh { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; }
+:where(body:has(main[data-trang="chu"])) .duoi-anh .nut-vien { min-width: 200px; justify-content: center; }
+:where(body:has(main[data-trang="chu"])) .anh-kg.theo-anh { padding-bottom: 64px; }
+:where(body:has(main[data-trang="chu"])) .anh-kg.theo-anh .duoi-anh { position: absolute; left: 0; right: 0; top: calc(var(--cao) + 16px); margin: 0; transition: top .5s var(--em); }
+:where(body:has(main[data-trang="chu"])) .duoi-anh h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.04em; }
+:where(body:has(main[data-trang="chu"])) .cach-lam { display: grid; grid-template-columns: 6fr 6fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+:where(body:has(main[data-trang="chu"])) .cach-lam .buoc li { padding-block: 14px !important; }
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh { border-radius: var(--bo-2); overflow: hidden; position: relative; aspect-ratio: 4 / 3; align-self: center; }
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh { aspect-ratio: 4 / 3 !important; align-self: center; }
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh img { object-fit: contain !important; }
+:where(body:has(main[data-trang="chu"])) .luoi-the.nam-nhom { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+:where(body:has(main[data-trang="chu"])) .logo-hang.muoi { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+:where(body:has(main[data-trang="chu"])) .logo-hang.muoi a { aspect-ratio: 3 / 2; }
+:where(body:has(main[data-trang="chu"])) .lh-gon .nhan { color: var(--mo) !important; }
+:where(body:has(main[data-trang="chu"])) .lh-gon .dan { color: var(--mo) !important; }
+:where(body:has(main[data-trang="chu"])) .lh-gon .gui-gon li { color: var(--den); border-top-color: var(--ke); }
+:where(body:has(main[data-trang="chu"])) .lh-gon .gui-gon li::before { background: var(--tam-2); }
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh figcaption { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.9); font-size: 13px; }
+:where(body:has(main[data-trang="chu"])) .buoc { margin-top: clamp(28px, 4vw, 48px); counter-reset: b; }
+:where(body:has(main[data-trang="chu"])) .buoc li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--ke); }
+:where(body:has(main[data-trang="chu"])) .buoc li::before { counter-increment: b; content: "0" counter(b); font-size: 15px; font-weight: 600; color: var(--mo); font-variant-numeric: tabular-nums; padding-top: 6px; }
+:where(body:has(main[data-trang="chu"])) .buoc h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; line-height: 1.15; }
+:where(body:has(main[data-trang="chu"])) .buoc p { margin-top: 6px; color: var(--mo); max-width: 46ch; }
+:where(body:has(main[data-trang="chu"])) .lien-chu-nho { font-weight: 600; color: var(--den); text-decoration: underline; text-underline-offset: 3px; }
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh img { object-position: 50% 50% !important; }
+:where(body:has(main[data-trang="chu"])) .luoi-da { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--ho); }
+:where(body:has(main[data-trang="chu"])) .the-da .anh { position: relative; aspect-ratio: 4 / 3; border-radius: var(--bo-2); overflow: hidden; background: var(--tam-2); }
+:where(body:has(main[data-trang="chu"])) .the-da img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--em); }
+:where(body:has(main[data-trang="chu"])) .the-da:hover img { transform: none; }
+:where(body:has(main[data-trang="chu"])) .the-da .loai { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 13px; font-weight: 500; }
+:where(body:has(main[data-trang="chu"])) .the-da .tron { position: absolute; right: 12px; bottom: 12px; background: #fff; color: var(--den); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .4s var(--em); }
+:where(body:has(main[data-trang="chu"])) .the-da:hover .tron { opacity: 1; transform: none; }
+:where(body:has(main[data-trang="chu"])) .the-da h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; margin-top: 16px; max-width: 32ch; }
+:where(body:has(main[data-trang="chu"])) .the-da .nam { margin-top: 4px; font-size: 15px; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .hang { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+:where(body:has(main[data-trang="chu"])) .hang .dan { margin-top: 18px; }
+:where(body:has(main[data-trang="chu"])) .hang .nut-vien { margin-top: 28px; }
+:where(body:has(main[data-trang="chu"])) .logo-hang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ke); border: 1px solid var(--ke); border-radius: var(--bo-2); overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .logo-hang a { display: grid; place-items: center; aspect-ratio: 5 / 3; background: #fff; transition: background-color .25s; }
+:where(body:has(main[data-trang="chu"])) .logo-hang a:hover { background: var(--tam); }
+:where(body:has(main[data-trang="chu"])) .nhom-hang { font-size: 14px; font-weight: 500; color: var(--mo); margin: 0 0 10px; }
+:where(body:has(main[data-trang="chu"])) .logo-hang + .nhom-hang { margin-top: 24px; }
+:where(body:has(main[data-trang="chu"])) .logo-hang.hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(body:has(main[data-trang="chu"])) .logo-hang.hai a { aspect-ratio: 5 / 2; }
+:where(body:has(main[data-trang="chu"])) .logo-hang a { position: relative; overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .logo-hang img { position: absolute; inset: 0; margin: auto; max-width: 62%; max-height: 40%; width: auto; height: auto; object-fit: contain; }
+:where(body:has(main[data-trang="chu"])) .tin-3 .the .khung { aspect-ratio: 3 / 2; }
+:where(body:has(main[data-trang="chu"])) .lh-gon { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 64px); align-items: end; }
+:where(body:has(main[data-trang="chu"])) .lh-gon h2 { font-size: clamp(30px, 3.4vw, 52px); max-width: 16ch; }
+:where(body:has(main[data-trang="chu"])) .lh-gon .nhan { color: var(--mo-toi); }
+:where(body:has(main[data-trang="chu"])) .lh-gon .dan { margin-top: 16px; color: #dcdad3; }
+:where(body:has(main[data-trang="chu"])) .gui-gon { margin-bottom: 22px; counter-reset: g; }
+:where(body:has(main[data-trang="chu"])) .gui-gon li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ke-toi); color: #e4e2dc; }
+:where(body:has(main[data-trang="chu"])) .gui-gon li::before { counter-increment: g; content: counter(g); width: 24px; height: 24px; flex: none; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+@media (max-width: 1100px) {
+  :where(body:has(main[data-trang="chu"])) .luoi-sp .o-sp { grid-column: span 6; }
+  :where(body:has(main[data-trang="chu"])) .luoi-sp .o-sp.lon { grid-column: span 12; grid-row: auto; min-height: 420px; }
+}
+@media (max-width: 900px) {
+  body:where(:has(main[data-trang="chu"])) { --bo: 18px; --bo-2: 12px; --ho: 6px; }
+  :where(body:has(main[data-trang="chu"])) .mo-dau { min-height: 0; }
+  :where(body:has(main[data-trang="chu"])) .mo-luoi { grid-template-columns: 1fr; gap: 0; padding: 6px 6px 0; }
+  :where(body:has(main[data-trang="chu"])) .mo-anh { order: -1; }
+  :where(body:has(main[data-trang="chu"])) .mo-khung { border-radius: 12px; }
+  :where(body:has(main[data-trang="chu"])) .mo-duoi { font-size: 13px; padding-inline: 14px 0; }
+  :where(body:has(main[data-trang="chu"])) .mo-duoi .cham { margin-right: 0; }
+  :where(body:has(main[data-trang="chu"])) .mo-chu { padding: 26px 14px 28px; }
+  :where(body:has(main[data-trang="chu"])) .mo-dau h1 { font-size: 44px; }
+  :where(body:has(main[data-trang="chu"])) .mo-dau .phu { font-size: 17px; margin-top: 16px; }
+  :where(body:has(main[data-trang="chu"])) .mo-dau .hanh-dong { margin-top: 24px; }
+  :where(body:has(main[data-trang="chu"])) .the-so { display: none; }
+  :where(body:has(main[data-trang="chu"])) .dau-muc { flex-direction: column; align-items: start; gap: 18px; }
+  :where(body:has(main[data-trang="chu"])) .gioi-thieu .tren { grid-template-columns: 1fr; gap: 0; }
+  :where(body:has(main[data-trang="chu"])) .so-lieu { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  :where(body:has(main[data-trang="chu"])) .so-lieu { grid-template-columns: 1fr; gap: 0; }
+  :where(body:has(main[data-trang="chu"])) .so-lieu a { padding: 16px 0 14px; display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; }
+  :where(body:has(main[data-trang="chu"])) .so-lieu b { font-size: 40px !important; }
+  :where(body:has(main[data-trang="chu"])) .so-lieu b .mui { display: none; }
+  :where(body:has(main[data-trang="chu"])) .so-lieu span { margin-top: 0 !important; }
+  :where(body:has(main[data-trang="chu"])) main h2[id] { scroll-margin-top: 108px; }
+  :where(body:has(main[data-trang="chu"])) .anh-kg { scroll-margin-top: 76px; }
+  :where(body:has(main[data-trang="chu"])) .gioi-thieu figure { margin-top: 24px; }
+  :where(body:has(main[data-trang="chu"])) .luoi-sp { grid-auto-rows: auto; }
+  :where(body:has(main[data-trang="chu"])) .luoi-sp .o-sp { grid-column: span 6; min-height: 230px; padding: 16px; }
+  :where(body:has(main[data-trang="chu"])) .luoi-sp .o-sp.lon { grid-column: span 12; min-height: 0; }
+  :where(body:has(main[data-trang="chu"])) .o-sp h3 { font-size: 18px; }
+  :where(body:has(main[data-trang="chu"])) .o-sp img { flex: none; height: 120px; }
+  :where(body:has(main[data-trang="chu"])) .o-sp.lon img { height: 210px; }
+  :where(body:has(main[data-trang="chu"])) .o-sp .tron { width: 36px; height: 36px; }
+  :where(body:has(main[data-trang="chu"])) .khong-gian .than,
+  :where(body:has(main[data-trang="chu"])) .cach-lam,
+  :where(body:has(main[data-trang="chu"])) .hang,
+  :where(body:has(main[data-trang="chu"])) .lh-gon { grid-template-columns: 1fr; }
+  :where(body:has(main[data-trang="chu"])) .lh-gon .nut-zalo { width: 100%; justify-content: center; }
+  :where(body:has(main[data-trang="chu"])) main { gap: 40px; }
+  :where(body:has(main[data-trang="chu"])) .muc .dau-muc { margin-bottom: 18px; }
+  :where(body:has(main[data-trang="chu"])) .tin-3 .the:first-child { grid-column: 1 / -1; }
+  :where(body:has(main[data-trang="chu"])) .khong-gian .than { gap: 20px; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg { order: 0; }
+  :where(body:has(main[data-trang="chu"])) .anh-kg { order: 2; align-self: stretch; }
+  :where(body:has(main[data-trang="chu"])) .anh-kg.theo-anh { padding-bottom: 72px; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg a { padding: 13px 0; font-size: 20px; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg a:hover,
+  :where(body:has(main[data-trang="chu"])) .ds-kg a:focus-visible,
+  :where(body:has(main[data-trang="chu"])) .ds-kg a.dang { padding-left: 0; }
+  :where(body:has(main[data-trang="chu"])) .duoi-anh h3 { font-size: 26px; }
+  :where(body:has(main[data-trang="chu"])) .duoi-anh .nut-vien { min-height: 44px; min-width: 160px; padding: 0 16px; font-size: 15px; }
+  :where(body:has(main[data-trang="chu"])) .cach-lam .anh { min-height: 0; aspect-ratio: 4 / 3; }
+  :where(body:has(main[data-trang="chu"])) .buoc li { grid-template-columns: 44px 1fr; padding: 18px 0; }
+  :where(body:has(main[data-trang="chu"])) .luoi-da { grid-template-columns: 1fr 1fr; gap: 28px var(--ho); }
+  :where(body:has(main[data-trang="chu"])) .the-da h3 { font-size: 16px; margin-top: 10px; }
+  :where(body:has(main[data-trang="chu"])) .the-da .nam { font-size: 13px; }
+  :where(body:has(main[data-trang="chu"])) .the-da .loai { font-size: 12px; left: 8px; top: 8px; padding: 5px 9px; }
+  :where(body:has(main[data-trang="chu"])) .logo-hang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(body:has(main[data-trang="chu"])) .logo-hang.hai a { aspect-ratio: 2 / 1; }
+  :where(body:has(main[data-trang="chu"])) .logo-hang a { aspect-ratio: 2 / 1; min-width: 0; }
+  :where(body:has(main[data-trang="chu"])) .logo-hang img { max-width: 58%; max-height: 44%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :where(body:has(main[data-trang="chu"])) .gioi-thieu figure,
+    :where(body:has(main[data-trang="chu"])) .kg-khung,
+    :where(body:has(main[data-trang="chu"])) .cach-lam .anh { animation: mo-khung linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes mo-khung { from { clip-path: inset(9% 7% 9% 7% round 28px); } to { clip-path: inset(0 0 0 0 round var(--bo-2)); } }
+    :where(body:has(main[data-trang="chu"])) .buoc li { animation: buoc-sang linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    :where(body:has(main[data-trang="chu"])) .buoc li::before { animation: so-sang linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    @keyframes buoc-sang { from { opacity: .7; border-top-color: var(--ke); } to { opacity: 1; border-top-color: var(--den); } }
+    @keyframes so-sang { from { color: var(--mo); } to { color: var(--den); text-decoration: underline; text-underline-offset: 3px; } }
+  }
+}
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) .luoi-the.nam-nhom { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--dem) * -1); padding-inline: var(--dem); scrollbar-width: none; }
+  :where(body:has(main[data-trang="chu"])) .luoi-the.nam-nhom .the { scroll-snap-align: start; }
+  :where(body:has(main[data-trang="chu"])) .logo-hang.muoi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* TRẬT TỰ MẪU: luật của g2-the / g2-menu / g2-nen-song / g2-hieu-ung / g2-khuon (nạp SAU thẻ <style> của mẫu), chỉ giữ khai báo trùng thuộc tính với thẻ <style>, để thắng luật của nó như ở mẫu. Trích tự động từ 8093. */
+/* g2-the.css */
+:where(body:has(main[data-trang="chu"])) .luoi-the { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px; }
+:where(body:has(main[data-trang="chu"])) .luoi-the.bon { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+:where(body:has(main[data-trang="chu"])) .the { display: flex; flex-direction: column; background: rgb(255, 255, 255); color: var(--den); border: 1px solid var(--ke-nhe); border-radius: 10px; overflow: hidden; transition: box-shadow .3s, transform .3s var(--em); }
+:where(body:has(main[data-trang="chu"])) .the:hover { transform: translateY(-3px); }
+:where(body:has(main[data-trang="chu"])) .the .khung { aspect-ratio: 16 / 9; overflow: hidden; background: var(--den); }
+:where(body:has(main[data-trang="chu"])) .the.vuong .khung { aspect-ratio: 1 / 1; background: rgb(255, 255, 255); border-bottom: 1px solid var(--ke-nhe); }
+:where(body:has(main[data-trang="chu"])) .the .khung img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--em); }
+:where(body:has(main[data-trang="chu"])) .the.vuong .khung img { object-fit: contain; padding: 8%; }
+:where(body:has(main[data-trang="chu"])) .the:hover .khung img { transform: none; }
+:where(body:has(main[data-trang="chu"])) .the .chu { flex: 1 1 0%; display: flex; flex-direction: column; padding: 12px 16px 16px; }
+:where(body:has(main[data-trang="chu"])) .the .phu { font-size: 14px; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .the h3 { margin-top: 6px; font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; display: -webkit-box; overflow: hidden; min-height: calc(48.6px); }
+:where(body:has(main[data-trang="chu"])) .the:hover h3 { text-decoration: underline 1.5px; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) .luoi-the,
+  :where(body:has(main[data-trang="chu"])) .luoi-the.bon { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px; }
+  :where(body:has(main[data-trang="chu"])) .the .chu { padding: 12px 12px 14px; }
+  :where(body:has(main[data-trang="chu"])) .the .phu { font-size: 13px !important; }
+  :where(body:has(main[data-trang="chu"])) .the h3 { font-size: 15px !important; min-height: calc(40.5px); }
+}
+:where(body:has(main[data-trang="chu"])) .the .nhan-da { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0px 10px; border-radius: 999px; background: var(--tam-2); color: var(--mo); font-size: 13px; font-weight: 500; line-height: 1; }
+:where(body:has(main[data-trang="chu"])) .the .khung img { transition: transform .5s var(--em); }
+:where(body:has(main[data-trang="chu"])) .the:hover .khung img { transform: none; }
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) .the .nhan-da { font-size: 12px; min-height: 24px; padding: 0px 8px; }
+}
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) .the h3 { min-height: calc(60.75px); }
+  :where(body:has(main[data-trang="chu"])) .the.vuong h3 { min-height: calc(40.5px); }
+  :where(body:has(main[data-trang="chu"])) .the .nhan-da { max-width: 100%; white-space: normal; line-height: 1.3; padding-block: 4px; border-radius: 12px; }
+}
+:where(body:has(main[data-trang="chu"])) .co-nen-mo { overflow: hidden; background-color: var(--tam-2) !important; }
+:where(body:has(main[data-trang="chu"])) .anh-mo { position: absolute; inset: 0px; z-index: 0; background: center center / cover no-repeat; transform: scale(1.2); opacity: 0.9; }
+:where(body:has(main[data-trang="chu"])) .anh-mo { position: absolute !important; z-index: 0 !important; }
+:where(body:has(main[data-trang="chu"])) .co-nen-mo::after { z-index: 2; }
+:where(body:has(main[data-trang="chu"])) .co-nen-mo > :not(img):not(video):not(.anh-mo) { z-index: 3; }
+:where(body:has(main[data-trang="chu"])) .the h3 { min-height: 0px !important; }
+:where(body:has(main[data-trang="chu"])) .tin-3 .the .khung { position: relative; background: var(--tam-2, #e9e6df) !important; }
+:where(body:has(main[data-trang="chu"])) .tin-3 .the .khung img { inset: 10px; margin: auto; max-width: calc(100% - 20px); max-height: calc(100% - 20px); border-radius: 6px; position: absolute !important; width: auto !important; height: auto !important; object-fit: fill !important; transform: none !important; }
+:where(body:has(main[data-trang="chu"])) .anh-mo { opacity: 0.6 !important; }
+:where(body:has(main[data-trang="chu"])) .co-nen-mo { background-color: rgb(255, 255, 255) !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung.co-nen-mo > img[src*="anh/tin/"] { max-width: 100% !important; max-height: 100% !important; inset: 0px !important; margin: auto !important; }
+/* g2-menu.css */
+:where(body:has(main[data-trang="chu"])) .nut-zalo { background: var(--cam-dam); }
+:where(body:has(main[data-trang="chu"])) .nut-zalo:hover { background: rgb(168, 63, 5); }
+:where(body:has(main[data-trang="chu"])) h1 { line-height: 1.04 !important; letter-spacing: -0.03em !important; }
+:where(body:has(main[data-trang="chu"])) .lop-phu { position: fixed; inset: 0px; z-index: 55; background: rgba(12, 12, 11, 0.45); }
+:where(body:has(main[data-trang="chu"])) .lop-phu[hidden] { display: none; }
+@media (max-width: 900px) {
+  body:where(:has(main[data-trang="chu"])) { padding-top: 66px !important; }
+}
+:where(body:has(main[data-trang="chu"])) .o-tim-form { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 0px 6px 0px 14px; border-radius: 12px; background: rgb(244, 242, 237); border: 2px solid transparent; }
+:where(body:has(main[data-trang="chu"])) .o-tim-form:focus-within { border-color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .o-tim-icon { display: grid; color: rgb(91, 90, 86); }
+:where(body:has(main[data-trang="chu"])) .o-tim-icon svg { width: 18px; height: 18px; }
+:where(body:has(main[data-trang="chu"])) .o-tim-form input { flex: 1 1 0%; min-width: 0px; height: 48px; border: 0px; background: transparent; font: 400 16px/1.2 var(--font); color: inherit; }
+:where(body:has(main[data-trang="chu"])) .o-tim-form input::-webkit-search-cancel-button { display: none; }
+:where(body:has(main[data-trang="chu"])) .o-tim-xoa,
+:where(body:has(main[data-trang="chu"])) .o-tim-dong { min-height: 40px; min-width: 40px; border: 0px; border-radius: 10px; background: transparent; font: 600 15px var(--font); color: rgb(91, 90, 86); cursor: pointer; }
+:where(body:has(main[data-trang="chu"])) .o-tim-xoa { font-size: 22px; line-height: 1; }
+:where(body:has(main[data-trang="chu"])) .o-tim-xoa:hover,
+:where(body:has(main[data-trang="chu"])) .o-tim-dong:hover { background: var(--tam-2, #e9e6df); color: var(--den, #1d1d1f); }
+:where(body:has(main[data-trang="chu"])) .o-tim-dong { padding: 0px 12px; }
+:where(body:has(main[data-trang="chu"])) .o-tim-kq { padding: 6px 4px 4px; }
+html:where(:has(main[data-trang="chu"])) .mo-dau { background-image: radial-gradient(560px circle at var(--x) var(--y), rgba(232,90,10,calc(.075 * var(--sang))), transparent 62%), radial-gradient(circle, rgba(20,20,19,calc(.10 * var(--sang))) 1px, transparent 1.5px); background-size: 100% 100%, 18px 18px; transition: --sang 0.5s; }
+:where(body:has(main[data-trang="chu"])) .nut-zalo { position: relative; overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .nut-zalo::after { content: ""; position: absolute; inset: 0px; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%); transform: translateX(-120%); }
+@media (hover: hover) {
+  :where(body:has(main[data-trang="chu"])) .nut-zalo:hover::after { transform: translateX(120%); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+:where(body:has(main[data-trang="chu"])) .the { transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:where(:has(main[data-trang="chu"])) .mo-dau { transition: none; }
+  :where(body:has(main[data-trang="chu"])) .nut-zalo::after { display: none; }
+}
+/* g2-nen-song.css */
+body:where(:has(main[data-trang="chu"])) { --ho: 16px; }
+body:where(:has(main[data-trang="chu"])) { padding: var(--ho); }
+:where(body:has(main[data-trang="chu"])) main { gap: var(--ho); }
+@media (max-width: 760px) {
+  body:where(:has(main[data-trang="chu"])) { --ho: 10px; }
+}
+/* g2-hieu-ung.css */
+:where(body:has(main[data-trang="chu"])) .mo-chu h1,
+:where(body:has(main[data-trang="chu"])) .mo-chu .phu,
+:where(body:has(main[data-trang="chu"])) .mo-chu .hanh-dong,
+:where(body:has(main[data-trang="chu"])) .mo-anh { animation: hien-len .8s var(--em-vao) both; }
+:where(body:has(main[data-trang="chu"])) .mo-chu h1 { animation-delay: 0.1s; }
+:where(body:has(main[data-trang="chu"])) .mo-chu .phu { animation-delay: 0.22s; }
+:where(body:has(main[data-trang="chu"])) .mo-chu .hanh-dong { animation-delay: 0.34s; }
+:where(body:has(main[data-trang="chu"])) .mo-anh { animation-delay: 0.2s; animation-duration: 1.1s; }
+:where(body:has(main[data-trang="chu"])) .js [data-hien] { transform: translateY(28px); transition-property:; transition-duration:; transition-timing-function:; transition-behavior:; transition-delay: calc(var(--i, 0) * 90ms); }
+:where(body:has(main[data-trang="chu"])) .js [data-hien].da-hien { transform: none; }
+:where(body:has(main[data-trang="chu"])) .nut-vien { padding-right: 6px; gap: 12px; }
+:where(body:has(main[data-trang="chu"])) .nut-vien .mui { width: 14px; height: 14px; padding: 9px; border-radius: 50%; background: var(--den); color: rgb(255, 255, 255); transition: transform .3s var(--em-vao); }
+@media (hover: hover) {
+  :where(body:has(main[data-trang="chu"])) .nut-vien:hover .mui { transform: translateX(3px); }
+}
+:where(body:has(main[data-trang="chu"])) .nut-vien:active { transform: scale(0.97); }
+:where(body:has(main[data-trang="chu"])) i[data-dem] { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  :where(body:has(main[data-trang="chu"])) .muc .luoi-the { grid-auto-flow: column; grid-auto-columns: 76%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--dem) * -1); padding: 2px var(--dem) 10px; scrollbar-width: none; grid-template-columns: none !important; }
+  :where(body:has(main[data-trang="chu"])) .muc .luoi-the::-webkit-scrollbar { display: none; }
+  :where(body:has(main[data-trang="chu"])) .muc .luoi-the > * { scroll-snap-align: start; }
+}
+:where(body:has(main[data-trang="chu"])) .buoc li::before { content: "0" counter(b) " / 04"; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; padding-top: 9px; text-decoration: none; }
+:where(body:has(main[data-trang="chu"])) h1 em { font-weight: 500; color: var(--mo); letter-spacing: -0.02em; }
+html:where(:has(main[data-trang="chu"])) .mo-dau { background-image: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :where(body:has(main[data-trang="chu"])) .mo-chu h1,
+  :where(body:has(main[data-trang="chu"])) .mo-chu .phu,
+  :where(body:has(main[data-trang="chu"])) .mo-chu .hanh-dong,
+  :where(body:has(main[data-trang="chu"])) .mo-anh { animation: auto ease 0s 1 normal none running none; }
+  :where(body:has(main[data-trang="chu"])) .nut-vien .mui { transition: none; }
+}
+:where(body:has(main[data-trang="chu"])) .the { border-radius: var(--bo-2); border-color: var(--ke-nhe); position: relative; }
+:where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang) .khung { margin: 8px 8px 0px; border-radius: calc(var(--bo-2) - 5px); }
+:where(body:has(main[data-trang="chu"])) .the .chu { padding: 14px 16px 16px; }
+:where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang) h3 { padding-right: 34px; }
+:where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang)::after { content: ""; position: absolute; right: 14px; bottom: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--tam-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23141413' stroke-width='1.6'/%3E%3C/svg%3E") center / 14px no-repeat; transition: background-color .3s, transform .3s var(--em-vao); }
+@media (hover: hover) {
+  :where(body:has(main[data-trang="chu"])) .the:hover { transform: translateY(-4px); }
+  :where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang):hover::after { background-color: var(--den); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E"); transform: translateX(2px); }
+}
+:where(body:has(main[data-trang="chu"])) .the:active { transform: scale(0.985); }
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang) .khung { margin: 6px 6px 0px; }
+  :where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang)::after { width: 26px; height: 26px; right: 10px; bottom: 12px; background-size: 12px auto; }
+  :where(body:has(main[data-trang="chu"])) .the:not(.o-toi):not(.o-sang) h3 { padding-right: 28px; }
+}
+:where(body:has(main[data-trang="chu"])) .buoc li::before { white-space: nowrap; text-decoration: none !important; }
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) .buoc li::before { content: "0" counter(b); }
+}
+:where(body:has(main[data-trang="chu"])) :is(h1,
+:where(body:has(main[data-trang="chu"])) h2,
+:where(body:has(main[data-trang="chu"])) h3,
+:where(body:has(main[data-trang="chu"])) .gioi-thieu .cau,
+:where(body:has(main[data-trang="chu"])) .so-lieu b,
+:where(body:has(main[data-trang="chu"])) .the.o-sang b,
+:where(body:has(main[data-trang="chu"])) .dai-them b,
+:where(body:has(main[data-trang="chu"])) .tin-noi h2) { letter-spacing: -0.025em; }
+:where(body:has(main[data-trang="chu"])) h1 { font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; }
+:where(body:has(main[data-trang="chu"])) :is(h1,
+:where(body:has(main[data-trang="chu"])) h2) em { letter-spacing: -0.02em; }
+:where(body:has(main[data-trang="chu"])) .lan { display: inline-grid; line-height: 1.2; height: 1.2em; overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .lan i { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+:where(body:has(main[data-trang="chu"])) a:hover > .lan i,
+:where(body:has(main[data-trang="chu"])) a:focus-visible > .lan i { transform: translateY(-100%); }
+:where(body:has(main[data-trang="chu"])) a[href*="zalo.me"].hut { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  :where(body:has(main[data-trang="chu"])) .lan i { transition: none; }
+  :where(body:has(main[data-trang="chu"])) a:hover > .lan i { transform: none; }
+}
+:where(body:has(main[data-trang="chu"])) .nut-vien { white-space: nowrap; }
+:where(body:has(main[data-trang="chu"])) main > .muc + .muc { padding-top: clamp(28px, 3.9vw, 56px); }
+:where(body:has(main[data-trang="chu"])) .cach-lam { align-items: start; }
+:where(body:has(main[data-trang="chu"])) .cach-lam > .anh,
+:where(body:has(main[data-trang="chu"])) .cach-lam .anh { align-self: start; }
+:where(body:has(main[data-trang="chu"])) main > .muc .the.vuong:not(.cam) .khung { aspect-ratio: 4 / 3; }
+:where(body:has(main[data-trang="chu"])) main > .muc .the.vuong:not(.cam) .khung img { padding: 5% 8%; }
+:where(body:has(main[data-trang="chu"])) main > .muc[data-tho~="tren"] { margin-top: 40px; }
+:where(body:has(main[data-trang="chu"])) main > .muc[data-tho~="duoi"] { margin-bottom: 40px; }
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) main > [data-tho~="tren"] { margin-top: 24px; }
+  :where(body:has(main[data-trang="chu"])) main > [data-tho~="duoi"] { margin-bottom: 24px; }
+}
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) main .luoi-the { gap: 12px !important; }
+}
+:where(body:has(main[data-trang="chu"])) main h1 { font-size: var(--c-h1) !important; }
+:where(body:has(main[data-trang="chu"])) main .mo-dau h1 { font-size: clamp(40px, 5vw, 80px) !important; }
+:where(body:has(main[data-trang="chu"])) main h2 { font-size: var(--c-h2) !important; }
+:where(body:has(main[data-trang="chu"])) main .mo-chu .phu,
+:where(body:has(main[data-trang="chu"])) main .dan { font-size: var(--c-dan) !important; }
+:where(body:has(main[data-trang="chu"])) main section p:not([class]) { font-size: var(--c-than); }
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) main .mo-chu .phu,
+  :where(body:has(main[data-trang="chu"])) main .dan { font-size: 17px !important; }
+}
+:where(body:has(main[data-trang="chu"])) main > [data-trong] { overflow: visible; min-width: 0px; max-width: 100%; }
+:where(body:has(main[data-trang="chu"])) main > [data-trong] .luoi-the { margin-inline: calc(var(--dem) * -1); gap: var(--ho) !important; }
+:where(body:has(main[data-trang="chu"])) main > [data-trong]:has(> .luoi-the:last-child) { padding-bottom: 0px !important; margin-bottom: 0px !important; }
+:where(body:has(main[data-trang="chu"])) main .luoi-the > .the { border-radius: var(--bo) !important; border: 0px !important; }
+:where(body:has(main[data-trang="chu"])) main .luoi-the > .the .khung { border-radius: calc(var(--bo) - 8px) !important; }
+/* g2-khuon.css */
+:where(body:has(main[data-trang="chu"])) .the .khung { position: relative; }
+:where(body:has(main[data-trang="chu"])) .khuon-logo { position: absolute; z-index: 2; top: 10px; left: 10px; display: block; line-height: 0; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-logo img,
+:where(body:has(main[data-trang="chu"])) .khuon-logo img { position: static !important; inset: auto !important; max-width: none !important; max-height: none !important; margin: 0px !important; border-radius: 0px !important; background: none !important; width: 40px !important; height: auto !important; object-fit: contain !important; padding: 0px !important; transform: none !important; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai { position: absolute; z-index: 2; left: 0px; bottom: 0px; width: fit-content; max-width: 58%; padding: 6px 26px 7px 12px; background: rgba(255, 255, 255, 0.95); clip-path: polygon(0px 0px, calc(100% - 16px) 0px, 100% 100%, 0px 100%); display: grid; gap: 1px; line-height: 1.15; color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai::before { content: ""; position: absolute; left: 0px; top: 0px; right: 16px; height: 2px; background: var(--den); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai span { font-size: 13px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .dia { font-size: 11px; font-weight: 600; color: var(--mo); }
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) .khuon-dai { display: none; }
+  :where(body:has(main[data-trang="chu"])) .the .khung .khuon-logo img,
+  :where(body:has(main[data-trang="chu"])) .khuon-logo img { width: 28px !important; }
+}
+:where(body:has(main[data-trang="chu"])) .nhan-da .kg-dt,
+:where(body:has(main[data-trang="chu"])) .nhan-da.chi-dt { width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; position: absolute !important; }
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) .nhan-da .kg-dt,
+  :where(body:has(main[data-trang="chu"])) .nhan-da.chi-dt { width: auto; height: auto; overflow: visible; clip: auto; position: static !important; }
+  :where(body:has(main[data-trang="chu"])) .nhan-da .kg-dt { display: inline; }
+  :where(body:has(main[data-trang="chu"])) .nhan-da,
+  :where(body:has(main[data-trang="chu"])) .nhan-da.chi-dt { display: inline-block !important; }
+}
+:where(body:has(main[data-trang="chu"])) .khuon-dai { max-width: 70%; min-width: 50%; padding: 12px 46px 12px 16px; gap: 2px; background: rgba(255, 255, 255, 0.96); border-top: 3px solid var(--den); clip-path: polygon(0px 0px, calc(100% - 32px) 0px, 100% 100%, 0px 100%); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai::before { display: none; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .kt { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai span { white-space: nowrap; overflow: hidden; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .lon { font-size: clamp(16px, 1.45vw, 21px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.12; white-space: normal; display: -webkit-box; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .ts { font-size: 13px; font-weight: 600; color: var(--den); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .dia { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--mo); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .lon { text-wrap: balance; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .ts { white-space: normal; display: -webkit-box; line-height: 1.25; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai { left: var(--ax, 0px); bottom: auto; top: calc(var(--ay, 0px) + var(--ah, 100%)); transform: translateY(-100%); max-width: calc(var(--aw, 100%) * .7); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai { max-width: min(calc(var(--aw, 100%) * .86), 330px); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai { min-width: 0px; max-width: min(calc(var(--aw, 100%) * .64), 300px); }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .dia { white-space: normal; display: -webkit-box; line-height: 1.3; }
+@container (max-width: 330px) {
+  :where(body:has(main[data-trang="chu"])) .khuon-dai { padding: 8px 30px 8px 12px; clip-path: polygon(0px 0px, calc(100% - 22px) 0px, 100% 100%, 0px 100%); }
+  :where(body:has(main[data-trang="chu"])) .khuon-dai .kt { font-size: 9px; letter-spacing: 0.12em; }
+  :where(body:has(main[data-trang="chu"])) .khuon-dai .lon { font-size: 15px; }
+  :where(body:has(main[data-trang="chu"])) .khuon-dai .ts { font-size: 11.5px; }
+  :where(body:has(main[data-trang="chu"])) .khuon-dai .dia { font-size: 10px; }
+}
+@container (min-width: 331px) and (max-width: 360px) {
+  :where(body:has(main[data-trang="chu"])) .khuon-dai .lon { font-size: 17px; }
+}
+:where(body:has(main[data-trang="chu"])) .khuon-dai { max-width: min(max(calc(var(--aw, 100%) * .64), 215px), var(--aw, 100%), 300px); }
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) .khuon-dai { display: grid !important; }
+  :where(body:has(main[data-trang="chu"])) .nhan-da.chi-dt { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0px, 0px, 0px, 0px) !important; white-space: nowrap !important; }
+}
+@container (max-width: 240px) {
+  :where(body:has(main[data-trang="chu"])) .khuon-dai { display: none !important; }
+}
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai { left: 0px !important; top: auto !important; bottom: 0px !important; transform: none !important; max-width: min(64%, 300px) !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-logo { left: 10px !important; top: 10px !important; }
+@media (max-width: 600px) {
+  :where(body:has(main[data-trang="chu"])) .the .khung .khuon-logo { left: 7px !important; top: 7px !important; }
+}
+:where(body:has(main[data-trang="chu"])) .khuon-dai .lon { align-items: flex-end; min-height: calc(2.24em); overflow: visible; display: flex !important; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .lon .lon-chu { display: block; white-space: normal; overflow: visible; font-variant: inherit; font-weight: inherit; font-size: inherit; font-size-adjust: inherit; letter-spacing: inherit; line-height: 1.12; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai .dia { min-height: 1.3em; }
+:where(body:has(main[data-trang="chu"])) .khuon-dai:has(.dia) .ts { white-space: nowrap; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai { width: min(64%, 300px) !important; min-width: 0px !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .kt { font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0px !important; color: var(--mo) !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .lon { font-size: 18px !important; font-weight: 700 !important; letter-spacing: -0.015em !important; color: var(--den) !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .ts { letter-spacing: -0.005em; font-weight: 500 !important; color: var(--den) !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .dia { font-size: 12px !important; font-weight: 400 !important; letter-spacing: 0px !important; color: var(--mo) !important; }
+@media (max-width: 1100px) {
+  :where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .lon { font-size: 16px !important; }
+  :where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .kt,
+  :where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .dia { font-size: 11px !important; }
+}
+@media (max-width: 720px) {
+  :where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .lon { font-size: 15px !important; }
+}
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai { width: min(76%, 320px) !important; max-width: min(76%, 320px) !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .lon { min-height: 0px !important; }
+:where(body:has(main[data-trang="chu"])) .the .khung .khuon-dai .lon .lon-chu { white-space: nowrap !important; }
+
+/* TRUNG HÒA (viết tay): chỗ web khác mẫu về thẻ HTML hoặc do g2.css (mẫu không nạp). */
+:where(body:has(main[data-trang="chu"])) button.nut-zalo { border: 0; font-family: inherit; line-height: inherit; text-align: start; cursor: pointer; }

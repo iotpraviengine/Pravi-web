@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import { BoLocSanPham } from "@/components/BoLocSanPham";
@@ -25,6 +26,7 @@ import { anhDau, laySanPhamCongKhai, layPayload, ngayVN, TheSanPham, type Ref } 
 import { KhoiBaiLienQuan, KhoiDuAnDung, KhoiHangTrongNhom, KhoiQuyTrinh, KhoiTaiLieuHang, sanPhamGon } from "./KhoiLienQuan";
 import { KhoiHoiDap } from "./KhoiHoiDap";
 import { KhoiBoc, KhungHub } from "@/components/khung-hub/KhungHub";
+import { TrangKhongGianG2 } from "@/components/khung-hub/KhongGianG2";
 import { docKhongGian, moDauKhongGian, KhoiBaiKhongGian, KhoiDuAnKhongGian, KhoiHeThong, MucLucKhongGian } from "./KhoiKhongGian";
 import { MoRong } from "./MoRong";
 import { ThanhPhanTrang } from "./ThanhPhanTrang";
@@ -32,6 +34,12 @@ import s from "./mau-trang.module.css";
 import h from "./hang.module.css";
 import m from "./nhom.module.css";
 import { CotDanhMuc } from "./CotDanhMuc";
+import { HienDanG2 } from "./HienDanG2";
+import { PhanTrangG2 } from "./PhanTrangG2";
+import { layDongPhu } from "./dong-phu-sp";
+import "@/app/(site)/g2/trang-san-pham.css";
+import g from "./g2.module.css";
+import { TheSpG2 } from "./TheSpG2";
 import { TrangHang } from "./TrangHang";
 import v from "./switcher.module.css";
 
@@ -44,6 +52,11 @@ const laGiaiPhapSom = (cay: Awaited<ReturnType<typeof docCayNhom>>, id: number) 
   cay.theoId.get(id)?.loaiNhom === "ung-dung" || cay.chuoiCha(id)[0]?.loaiNhom === "ung-dung";
 const thuongDau = (v: string) => v.charAt(0).toLocaleLowerCase("vi") + v.slice(1);
 
+
+/** Khung bọc tùy chọn: không có lớp thì chỉ trả nội dung (các khối con trực tiếp thuộc <main> để lưới khe 10px của mẫu hoạt động). */
+function Vo({ cls, children }: { cls?: string; children: ReactNode }) {
+  return cls ? <div className={cls}>{children}</div> : <>{children}</>;
+}
 
 export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: Record<string, unknown>; trang?: number; loc?: Record<string, string | string[] | undefined> }) {
   const n0 = doc as unknown as { id: number; ten: string; slug: string; moTa?: string | null; cha?: Ref; canDuyetVan?: boolean | null; hoiDap?: CauHoi[] | null };
@@ -62,6 +75,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // ra nhóm con, kèm số sản phẩm) + ô hãng trong nhóm + ô báo giá. Trang giải pháp giữ một cột.
   const goc = cay.chuoiCha(n.id)[0] ?? cay.theoId.get(n.id);
   const coCot = !laGiaiPhapSom(cay, n.id) && goc?.loaiNhom === "loai-thiet-bi";
+  // 12/12 (áp GUDRIX 2): trang danh mục sản phẩm theo mẫu g2-nhom-san-pham; switcher, giải pháp, hãng giữ bố cục riêng.
+  const moi = coCot && !mauSwitcher;
   // Trang nhóm sản phẩm gọn (03/12, người dùng duyệt bố cục): hàng liên kết "Tất cả · nhóm con" thay ô "Loại" — chọn loại là
   // sang trang của nhóm con. Đường dẫn cũ ?nhom=<nhóm con> chuyển sang trang nhóm con, giữ các điều kiện khác, về trang 1.
   if (coCot && bl0.t.nhom) {
@@ -81,6 +96,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   const trang = bl.boDi.length ? 1 : trang0;
   // Cả khi không lọc cũng xếp bằng sapXep (rà 28/11): thứ tự tên kiểu số (P2 → P2.5 → P10), không theo chuỗi của CSDL.
   const idsLoc = sapXepTheo(bl.kq, duLieuLoc.nc, sx).slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG).map((x) => x.id);
+  const dongPhu = moi ? await layDongPhu(idsLoc) : new Map<string, string | null>();
   const [conDem, spR] = await Promise.all([
     Promise.all(cay.con(n.id).filter((c) => c.loaiNhom !== "khac").map(async (c) => ({ ...c, so: await demSanPham(payload, cay, c.id) }))),
     // Fable F-07: xếp theo thứ tự nhóm con trong sườn rồi theo tên — ở "Đèn sân khấu", đèn đứng trước bàn điều khiển, phụ kiện.
@@ -215,13 +231,33 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
     : bl.truong;
   if (!dangLoc && (trang < 1 || trang > soTrang)) notFound();
   const lienKet = (k: number) => duongDanChuan(n.slug) + chuoiLoc({ ...bl.t, trang: k });
+  // Khối nội dung dùng chung (dự án, bài viết, hỏi đáp…) đặt trong khối sáng bo góc khi áp bố cục mới.
+  const bao = (x: ReactNode) => (moi ? <div className={`khoi sang ${g.bao}`}>{x}</div> : x);
+  const boLocProps = {
+    goc: duongDanChuan(n.slug),
+    t: bl.t,
+    truong: truongHien,
+    boDi: bl.boDi,
+    loai: hangNhom.length > 2 ? hangNhom : [],
+    thongSo: thongSoNhom,
+    sapXep: dsSapXep,
+    dem: { kq: bl.kq.length, tong: bl.tong, trang, soTrang },
+  };
   const luoiSp = (
     <>
-      <div className={`${s.luoi} ${m.luoiSp} ${mauSwitcher ? v.luoi : ""}`}>
-        {spR.docs.map((x, i) => (
-          <TheSanPham key={x.id} sp={x} anhChon={laHang ? anhSp[i] : undefined} som={i < 4} />
-        ))}
-      </div>
+      {moi ? (
+        <div className="luoi-the bon" id="ds">
+          {spR.docs.map((x, i) => (
+            <TheSpG2 key={x.id} sp={x} som={i < 4} chiSo={i} phu={dongPhu.get(String(x.id)) ?? undefined} />
+          ))}
+        </div>
+      ) : (
+        <div className={`${s.luoi} ${m.luoiSp} ${mauSwitcher ? v.luoi : ""}`}>
+          {spR.docs.map((x, i) => (
+            <TheSanPham key={x.id} sp={x} anhChon={laHang ? anhSp[i] : undefined} som={i < 4} />
+          ))}
+        </div>
+      )}
       {dangLoc && bl.kq.length > 0 && !spR.docs.length ? (
         <p>
           Trang này không có sản phẩm. <a href={lienKet(1)}>Về trang đầu của kết quả</a>.
@@ -233,6 +269,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
   // 12/12: trang giải pháp theo không gian (hub con của Giải pháp) dùng khung hub + nền geo2 như /giai-phap/; danh mục
   // sản phẩm, trang hãng và mẫu switcher giữ nguyên bố cục cũ (laKg = false → KhoiBoc trả nguyên phần bên trong).
   const laKg = Boolean(dKg) && !mauSwitcher;
+  // Trang không gian: giao diện theo mẫu g2-giai-phap-hoi-truong do agent hub dựng (khung-hub/KhongGianG2.tsx); các khối cũ bên dưới không còn dùng cho nhánh này.
+  if (laKg) return <TrangKhongGianG2 n={n} gioiThieu={gioiThieu} viTri={viTri} d={dKg!} loai={kgCfg!.khongGian[0]} hoiDap={n0.hoiDap} url={url} />;
   const than = (
     <>
       <JsonLd
@@ -252,6 +290,65 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         ]}
       />
       <KhoiBoc bat={laKg}>
+      {moi ? (
+        /* Mẫu g2-nhom-san-pham.html: khối đầu trang sáng — đường dẫn + H1 bên trái, câu giới thiệu bên phải. */
+        <section className="khoi trang dau-sang" data-khoi-dau="" aria-labelledby="t">
+          <div className="day">
+            <div>
+              <nav className="duong" aria-label="Đường dẫn">
+                <Link href="/" prefetch={false}>
+                  Trang chủ
+                </Link>
+                {viTri.map((v) => (
+                  <Fragment key={v.href}>
+                    <span aria-hidden="true">/</span>
+                    <a href={v.href}>{v.ten}</a>
+                  </Fragment>
+                ))}
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{n.ten}</span>
+              </nav>
+              <h1 id="t">{n.ten}</h1>
+            </div>
+            {gioiThieu ? <p className="dan">{gioiThieu}</p> : null}
+          </div>
+        </section>
+      ) : laKg ? (
+        /* ĐIỂM CẮM KHÔNG GIAN (hub): khối đầu trang giải pháp theo không gian; xem .scratch/ap-gudrix-2/v2/GIAO-DIEM-KHONG-GIAN.md. */
+        <section className={`${g.khoi} ${g.trang}`} data-khoi-dau="" aria-labelledby="tieu-de-nhom">
+          <nav aria-label="Vị trí trang">
+            <ol className={g.duong}>
+              <li>
+                <Link href="/" prefetch={false}>
+                  Trang chủ
+                </Link>
+              </li>
+              {viTri.map((v) => (
+                <li key={v.href}>
+                  <a href={v.href}>{v.ten}</a>
+                </li>
+              ))}
+              <li aria-current="page">{n.ten}</li>
+            </ol>
+          </nav>
+          <div className={g.dau}>
+            <h1 id="tieu-de-nhom" className={g.h1}>
+              {n.ten}
+            </h1>
+            {laKg ? (
+              <div className={g.dan}>
+                {gioiThieu ? <p style={{ margin: "0 0 20px" }}>{gioiThieu}</p> : null}
+                {/* Trang không gian (mẫu g2-giai-phap-hoi-truong): nút cam mở hộp liên hệ Zalo của nút nổi. */}
+                <button type="button" className={g.nutZalo} popoverTarget="hop-zalo">
+                  Gửi mặt bằng {thuongDau(n.ten).replace(/^màn hình led\s+/i, "")} qua Zalo
+                </button>
+              </div>
+            ) : gioiThieu ? (
+              <p className={g.dan}>{gioiThieu}</p>
+            ) : null}
+          </div>
+        </section>
+      ) : (
       <div className={`${s.dau} ${m.dau} ${laHang ? h.vo : ""} ${coCot ? m.dauGon : ""} ${mauSwitcher ? v.gioiThieu : ""}`}>
         <nav aria-label="Vị trí trang">
           <ol className="breadcrumb">
@@ -320,13 +417,14 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         </div>
         )}
       </div>
+      )}
 
       {dKg ? <MucLucKhongGian d={dKg} soSp={coDsSp ? bl.tong : 0} /> : null}
       </KhoiBoc>
 
       <KhoiBoc bat={laKg}>
-      <div className={mauSwitcher ? v.noiDung : coCot ? m.boCuc : undefined}>
-        <div className={m.chinh}>
+      <Vo cls={mauSwitcher ? v.noiDung : moi ? undefined : coCot ? m.boCuc : undefined}>
+        <Vo cls={moi ? undefined : m.chinh}>
           {/* Nhóm có nhóm con: hàng ô "Các loại …" (ảnh, tên, số sản phẩm) như trang danh mục Nam Long. */}
           {dong.length && laHang ? (
             <section className={h.dong} aria-labelledby="dong-san-pham">
@@ -375,7 +473,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
             </section>
           ) : null}
 
-          {hangNhom.length > 2 ? (
+          {hangNhom.length > 2 && !moi ? (
             <nav className={`${m.hangNhom} ${mauSwitcher ? v.loai : ""}`} aria-label="Loại thiết bị">
               <ul>
                 {hangNhom.map((x) => (
@@ -410,26 +508,29 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
             </nav>
           ) : null}
 
-      {coDsSp ? (
+      {coDsSp && moi ? (
+        <section id="san-pham" className="khoi sang" aria-labelledby="ds-nsp">
+          <h2 id="ds-nsp" className="an-chu">
+            Danh sách sản phẩm
+          </h2>
+          <BoLocSanPham {...boLocProps}>
+            {bl.kq.length ? (
+              luoiSp
+            ) : (
+              <div className="trong-sp">
+                <p className="t">Chưa có sản phẩm khớp bộ lọc này</p>
+                <p>SKV có nhiều mã hơn danh sách đang hiện. Nhắn để kỹ thuật SKV kiểm tra hàng theo hãng và nhóm bạn cần.</p>
+              </div>
+            )}
+            <PhanTrangG2 trang={trang} soTrang={soTrang} lienKet={lienKet} />
+          </BoLocSanPham>
+        </section>
+      ) : coDsSp ? (
       <section id="san-pham" className={`${s.khoi} ${m.khoiSp} ${laHang ? h.khoiSp : ""} ${coCot ? m.khoiSpGon : ""}`} aria-label={`Sản phẩm thuộc ${n.ten}`}>
         {coCot ? (
           <>
             <h2 className="sr-only">Sản phẩm</h2>
-            <BoLocSanPham
-              goc={duongDanChuan(n.slug)}
-              t={bl.t}
-              truong={truongHien}
-              chip={bl.chip}
-              soKq={bl.kq.length}
-              boDi={bl.boDi}
-              thanh={{
-                dem: bl.tong
-                  ? `${dangLoc ? `${dinhDangSo(bl.kq.length)} / ${dinhDangSo(bl.tong)}` : dinhDangSo(bl.tong)} sản phẩm${soTrang > 1 ? ` · trang ${trang}/${soTrang}` : ""}`
-                  : "Chưa có sản phẩm đang bán",
-                sapXep: dsSapXep,
-                thongSo: thongSoNhom,
-              }}
-            >
+            <BoLocSanPham {...boLocProps}>
               {luoiSp}
             </BoLocSanPham>
           </>
@@ -444,7 +545,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </span>
         </div>
         {bl.truong.length || dangLoc ? (
-          <BoLocSanPham goc={duongDanChuan(n.slug)} t={bl.t} truong={truongHien} chip={bl.chip} soKq={bl.kq.length} boDi={bl.boDi} gon={laHang}>
+          <BoLocSanPham {...boLocProps} sapXep={[]}>
             {luoiSp}
           </BoLocSanPham>
         ) : (
@@ -455,12 +556,8 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
         <ThanhPhanTrang trang={trang} soTrang={soTrang} lienKet={lienKet} />
       </section>
       ) : null}
-        </div>
-
-        {coCot && !mauSwitcher ? (
-          <CotDanhMuc cay={cay} idMo={goc?.id ?? null} idDangXem={n.id} baoGia={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`} giua={coHangPhai ? <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} gon /> : null} />
-        ) : null}
-      </div>
+        </Vo>
+      </Vo>
       </KhoiBoc>
       {dKg ? (
         <>
@@ -476,7 +573,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           dài thì thu gọn ("Xem thêm"). */}
       {ndGp?.cauHinh?.length || (!laHang && nd?.cachChon?.length) || ndGp?.luuY?.length ? (
         <KhoiBoc bat={laKg}>
-        <div className={s.vungHuongDan}>
+        <div className={moi ? `${g.khoi} ${g.sang} ${g.bao}` : s.vungHuongDan}>
           <MoRong cao={720} nhan="hướng dẫn">
       {ndGp?.cauHinh?.length ? (
         <section className={s.khoiLon} aria-labelledby="cau-hinh">
@@ -559,7 +656,7 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           </div>
         </section>
       ) : null}
-      {dKg ? null : <KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"} />}
+      {dKg ? null : bao(<KhoiDuAnDung spIds={spIds} tieuDe={laHang ? `Dự án dùng ${n.ten}` : laGiaiPhap ? "Dự án SKV đã làm" : "Dự án tiêu biểu"} />)}
       {laGiaiPhap ? (
         <KhoiBoc bat={laKg}>
           <KhoiHangTrongNhom sp={spGon} tenNhom={n.ten} tieuDe="Thương hiệu phù hợp" />
@@ -570,12 +667,17 @@ export async function TrangNhomSanPham({ doc, trang: trang0 = 1, loc }: { doc: R
           <KhoiQuyTrinh />
         </KhoiBoc>
       ) : null}
-      {dKg ? null : <KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${thuongDau(n.ten)}`} />}
+      {dKg ? null : bao(<KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={laHang ? `Tin và bài viết về ${n.ten}` : `Bài viết về ${thuongDau(n.ten)}`} />)}
       {laHang && th ? <KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} /> : null}
       <KhoiBoc bat={laKg}>
-        <KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />
+        {bao(<KhoiHoiDap ds={[...(n0.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />)}
       </KhoiBoc>
+      {/* Khối cuối của mẫu g2-nhom-san-pham (lh-gon): đặt sau cùng ở trang danh mục sản phẩm. */}
+      {moi ? <CotDanhMuc ten={n.ten} slug={n.slug} baoGia={`/bao-gia/?nguon=${encodeURIComponent(n.slug)}`} /> : null}
     </>
   );
-  return laKg ? <KhungHub>{than}</KhungHub> : <main className={`container ${mauSwitcher ? v.trang : ""}`}>{than}</main>;
+  return laKg ? <KhungHub>{than}</KhungHub> : <main data-g2="nhom-sp" className={moi ? undefined : `container ${mauSwitcher ? v.trang : ""}`}>
+      <HienDanG2 />
+      {than}
+    </main>;
 }

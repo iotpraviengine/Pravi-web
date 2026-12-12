@@ -1,7 +1,6 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- liên kết nội bộ dùng thẻ a thường (không prefetch), như phần còn lại của khung hub */
 import type { CSSProperties } from "react";
 
-import { AnhWp, KHUNG_THE, NGUONG_THE } from "@/components/AnhWp";
 import { JsonLd } from "@/components/JsonLd";
 import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
@@ -9,18 +8,16 @@ import { cauHoiCongKhai, type CauHoi } from "@/fields/xacMinh";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
-import { docLienHe } from "@/lib/lienHe";
 import { chuanHoaNoiDungCu } from "@/lib/noiDungCu";
 import { anhDapUng } from "@/lib/anhWp";
 import { absolute } from "@/lib/site";
 import { taoSlug } from "@/lib/taoSlug";
 
-import { anhDau, chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, TheSanPham, type AnhCongKhai, type Ref, type TheBai } from "./chung";
+import { anhDau, chuThuong, idsCua, layBaiCongKhai, laySanPhamCongKhai, layPayload, ngayVN, NHAN_LOAI_BAI, type AnhCongKhai, type Ref, type TheBai } from "./chung";
 import { coHoSo, HoSoCongTrinh, type CongTrinhHoSo } from "./HoSoCongTrinh";
-import { MucLucBai } from "./MucLucBai";
+import { DuongDan, KhoiDauMo, KhungHub, LienHeGon, Mui } from "@/components/khung-hub/KhungHub";
+import { TheTin } from "@/components/khung-hub/TheKhung";
 import { nhanKhongGian } from "./TrangCongTrinh";
-import s from "./bai-viet.module.css";
-import sm from "./mau-trang.module.css";
 
 type LuuY = { id?: string; loai: "luu-y" | "canh-bao" | "meo" | "khuyen-nghi"; tieuDe?: string | null; noiDung: string };
 type Nguon = { id?: string; ten: string; url: string; loai?: string | null; ghiChu?: string | null };
@@ -255,7 +252,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const kichAnh = !ct && anh?.url ? await anhDapUng(anh.url) : null;
   const giuCho =
     kichAnh?.width && kichAnh.height
-      ? { width: kichAnh.width, height: kichAnh.height, className: s.giuCho, style: { "--w": kichAnh.width, "--h": kichAnh.height } as CSSProperties }
+      ? { width: kichAnh.width, height: kichAnh.height }
       : {};
   // Trang dự án (01/12): ảnh bìa lớn = ảnh đầu của công trình (không có thì ảnh đại diện bài).
   const anhBia = ct ? (anhDau(ct.anh) ?? anh) : null;
@@ -317,7 +314,6 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const mucLucDu = [...mucLuc, ...(luuY.length ? [{ id: "luu-y", ten: "Lưu ý" }] : []), ...(faq.length ? [{ id: "cau-hoi", ten: "Câu hỏi thường gặp" }] : [])];
   const coMucLuc = mucLucDu.length >= 3;
   // Một khung chung cho vị trí trang, đầu bài và thân bài → mép trái tiêu đề, chữ, ảnh thẳng nhau; khung căn giữa màn hình.
-  const khungBai = ct ? `${s.khung} ${s.khungRong}` : `${s.khung} ${s.khungBai} ${coMucLuc ? s.coMucLuc : ""}`;
 
   // Bài liên quan: chọn tay trước; trống thì cùng chuyên mục. Bài trước/sau: theo ngày đăng.
   const baiCtCung = ct && !lqChonR?.docs.length ? await baiCongTrinhCung(payload, ct, b.id) : [];
@@ -348,404 +344,371 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
   const nhanMuc = ct
     ? ["Dự án", nhanKhongGian(ct.loaiKhongGian), ct.nam].filter(Boolean).join(" · ")
     : (NHAN_LOAI_CHI_TIET[b.loaiBai ?? ""] ?? cm[0]?.ten ?? NHAN_LOAI_BAI[b.loaiBai ?? "tin-tuc"] ?? "Tin tức");
-  const nhanTheoLoai = !ct && Boolean(NHAN_LOAI_CHI_TIET[b.loaiBai ?? ""]);
-  const lh = ct ? null : await docLienHe();
   const keuGoi = b.keuGoi?.tieuDe?.trim() ? b.keuGoi : null;
   const lienKetCta = keuGoi?.lienKet && /^\/(?!\/)/.test(keuGoi.lienKet) ? keuGoi.lienKet : null;
   const ngayCapNhat = b.ngayCapNhatNoiDung && b.ngayCapNhatNoiDung !== b.ngayDang ? b.ngayCapNhatNoiDung : null;
 
-  return (
-    <main className={`${s.trang} ${ct ? "" : s.trangTin}`}>
-      <JsonLd
-        nodes={[
-          {
-            "@type": laTin ? "NewsArticle" : "Article",
-            "@id": `${url}#bai`,
-            headline: b.tieuDe,
-            url,
-            mainEntityOfPage: url,
-            ...(b.ngayDang ? { datePublished: b.ngayDang } : {}),
-            ...(b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang ? { dateModified: b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang } : {}),
-            ...(anh?.url ? { image: absolute(anh.url) } : {}),
-            ...(tomTatSach ? { description: tomTatSach } : {}),
-            author: b.nguoiViet ? { "@type": "Person", name: b.nguoiViet } : thamChieuToChuc,
-            publisher: thamChieuToChuc,
-            ...(nguon.length ? { citation: nguon.map((n) => ({ "@type": "CreativeWork", name: n.ten, url: n.url })) } : {}),
-          },
-          ...(faq.length
-            ? [{ "@type": "FAQPage", mainEntity: faq.map((c) => ({ "@type": "Question", name: c.hoi, acceptedAnswer: { "@type": "Answer", text: c.dap } })) }]
-            : []),
-        ]}
-      />
+  const ngayHien = b.ngayDang ? ngayVN(b.ngayDang) : "";
+  const tenNganBai = b.tieuDe.length > 52 ? b.tieuDe.slice(0, 52).replace(/\s+\S*$/, "") + "…" : b.tieuDe;
+  const muc = [
+    { ten: "Trang chủ", href: "/" },
+    ...(ct ? [{ ten: "Dự án", href: "/cong-trinh/" }] : cap1 ? [] : [{ ten: "Tin tức", href: "/tin-tuc/" }]),
+    ...(cm[0] && !ct ? [{ ten: cm[0].ten, href: duongDanChuan(cm[0].slug) }] : []),
+    { ten: tenNganBai },
+  ];
+  const jsonLd = (
+    <JsonLd
+      nodes={[
+        {
+          "@type": laTin ? "NewsArticle" : "Article",
+          "@id": `${url}#bai`,
+          headline: b.tieuDe,
+          url,
+          mainEntityOfPage: url,
+          ...(b.ngayDang ? { datePublished: b.ngayDang } : {}),
+          ...(b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang ? { dateModified: b.ngayCapNhatNoiDung || b.ngaySua || b.ngayDang } : {}),
+          ...(anh?.url ? { image: absolute(anh.url) } : {}),
+          ...(tomTatSach ? { description: tomTatSach } : {}),
+          author: b.nguoiViet ? { "@type": "Person", name: b.nguoiViet } : thamChieuToChuc,
+          publisher: thamChieuToChuc,
+          ...(nguon.length ? { citation: nguon.map((n) => ({ "@type": "CreativeWork", name: n.ten, url: n.url })) } : {}),
+        },
+        ...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq.map((c) => ({ "@type": "Question", name: c.hoi, acceptedAnswer: { "@type": "Answer", text: c.dap } })) }] : []),
+      ]}
+    />
+  );
 
-      <div className={`${khungBai} ${s.vitri}`}>
-        <nav aria-label="Vị trí trang">
-          <ol className={`breadcrumb ${ct ? "" : s.vitriGon}`}>
-            <li>
-              <Link href="/" prefetch={false}>
-                Trang chủ
-              </Link>
-            </li>
-            {ct ? (
-              <li>
-                <Link href="/cong-trinh/" prefetch={false}>
-                  Dự án
-                </Link>
+  // Khối bổ sung của bài thật (mẫu không có): lưu ý, hỏi đáp, nguồn, tệp, sản phẩm nhắc tới, chia sẻ, tác giả, bài trước/sau.
+  const khoiThem = (
+    <>
+      {luuY.length ? (
+        <section aria-labelledby="luu-y">
+          <h2 id="luu-y">Cần lưu ý</h2>
+          <ul className="luu-y-ds">
+            {luuY.map((k, i) => (
+              <li key={k.id ?? i} data-loai={k.loai}>
+                <b>{k.tieuDe?.trim() || NHAN_LUU_Y[k.loai]}</b>
+                <span>{k.noiDung}</span>
               </li>
-            ) : cap1 ? null : (
-              <li>
-                <Link href="/tin-tuc/">Tin tức</Link>
-              </li>
-            )}
-            {cm[0] && !ct ? (
-              <li>
-                <a href={duongDanChuan(cm[0].slug)}>{cm[0].ten}</a>
-              </li>
-            ) : null}
-            <li aria-current="page">{b.tieuDe}</li>
-          </ol>
-        </nav>
-      </div>
-
-      <article>
-        {ct ? (
-          <header className={s.heroDuAn}>
-            <div className={`${s.khung} ${s.khungRong}`}>
-              <h1 className={s.tieuDeDuAn}>{b.tieuDe}</h1>
-              <p className={s.metaDuAn}>
-                {[nhanKhongGian(ct.loaiKhongGian), ct.diaDiem].filter(Boolean).join(" · ")}
-                {b.ngayDang ? (
-                  <>
-                    {nhanKhongGian(ct.loaiKhongGian) || ct.diaDiem ? " · " : ""}
-                    <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
-                  </>
-                ) : null}
-              </p>
-              {anhBia?.url ? (
-                <figure className={s.biaDuAn}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình từ thư viện */}
-                  <img src={anhBia.url} alt={anhBia.alt || b.tieuDe} decoding="async" fetchPriority="high" />
-                </figure>
-              ) : null}
-              <ThongTinDuAn ct={ct} />
-            </div>
-          </header>
-        ) : (
-        <header className={`${s.hero} ${anh?.url ? s.heroCoAnh : ""}`}>
-          <div className={`${khungBai} ${s.heroLuoi}`}>
-            <div className={s.heroChu}>
-              <p className={s.chuyenMuc}>
-                {cm[0] && !nhanTheoLoai ? <a href={duongDanChuan(cm[0].slug)}>{nhanMuc}</a> : nhanMuc}
-                {b.ngayDang ? (
-                  <>
-                    <span aria-hidden="true"> · </span>
-                    <time dateTime={b.ngayDang}>{ngayVN(b.ngayDang)}</time>
-                  </>
-                ) : null}
-              </p>
-              <h1 className={s.tieuDe}>{b.tieuDe}</h1>
-              {doanDan.danHtml ? <p className={s.dan} dangerouslySetInnerHTML={{ __html: doanDan.danHtml }} /> : tomTatSach ? <p className={s.dan}>{tomTatSach}</p> : null}
-              {ngayCapNhat || b.nguoiViet || b.kyThuatDuyet ? (
-                <div className={s.meta}>
-                  {ngayCapNhat ? <span>Cập nhật {ngayVN(ngayCapNhat)}</span> : null}
-                  {b.nguoiViet ? (
-                    <span data-tac-gia="">
-                      <span className={s.chuCai} aria-hidden="true">
-                        {chuCai(b.nguoiViet)}
-                      </span>
-                      {b.nguoiViet}
-                      {b.kyThuatDuyet ? <span className={s.phu}>· kỹ thuật duyệt: {b.kyThuatDuyet}</span> : null}
-                    </span>
-                  ) : b.kyThuatDuyet ? (
-                    <span>Kỹ thuật duyệt: {b.kyThuatDuyet}</span>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-            {/* 02/12: ảnh đại diện nằm trong đầu bài (máy tính: cột phải cạnh tiêu đề; điện thoại: dưới đoạn dẫn) — hết mảng trống nửa phải
-                đầu bài, chữ thân bài lên màn đầu. Giữ tỉ lệ gốc, không cắt. */}
-            {anh?.url ? (
-              <figure className={s.anhDau}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
-                <img src={anh.url} alt={anh.alt || ""} decoding="async" fetchPriority="high" {...giuCho} />
-                {b.chuThichAnh?.trim() ? <figcaption>{b.chuThichAnh}</figcaption> : null}
-              </figure>
-            ) : null}
-          </div>
-        </header>
-        )}
-
-        <section className={`${s.than} ${ct ? s.thanDuAn : ""}`}>
-          <div className={khungBai}>
-            <div className={`${s.luoi} ${coMucLuc ? s.coMucLuc : ""}`}>
-              <div className={s.prose}>
-                {traLoi ? (
-                  <aside className={`${s.traLoi} answer-box`} aria-label="Trả lời nhanh">
-                    <p className={s.nhanNho}>Tóm tắt</p>
-                    <p>{traLoi.doan}</p>
-                    {yChinh.length ? (
-                      <ul>
-                        {yChinh.map((y, i) => (
-                          <li key={i}>{y}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </aside>
-                ) : null}
-
-                {coMucLuc ? <MucLucBai muc={mucLucDu} kieu="gon" /> : null}
-
-
-                {noiDung ? <div data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
-
-                {luuY.length ? (
-                  <section className={s.khoi} aria-labelledby="luu-y">
-                    <p className={s.eyebrow}>Lưu ý</p>
-                    <h2 id="luu-y" className={s.h2}>
-                      Cần lưu ý
-                    </h2>
-                    <ul className={s.dsLuuY}>
-                      {luuY.map((k, i) => (
-                        <li key={k.id ?? i} className={s.oLuuY} data-loai={k.loai}>
-                          <b>{k.tieuDe?.trim() || NHAN_LUU_Y[k.loai]}</b>
-                          <span>{k.noiDung}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ) : null}
-
-                {faq.length ? (
-                  <section className={s.khoi} aria-labelledby="cau-hoi">
-                    <p className={s.eyebrow}>FAQ</p>
-                    <h2 id="cau-hoi" className={s.h2}>
-                      Câu hỏi thường gặp
-                    </h2>
-                    <div className={s.faq}>
-                      {faq.map((c, i) => (
-                        <details key={c.id ?? i}>
-                          <summary>{c.hoi}</summary>
-                          <p>{c.dap}</p>
-                        </details>
-                      ))}
-                    </div>
-                  </section>
-                ) : null}
-
-                {nguon.length ? (
-                  <section className={s.nguon} aria-label="Nguồn tham khảo">
-                    <p className={s.nhanNho}>Nguồn tham khảo</p>
-                    <ol>
-                      {nguon.map((n, i) => (
-                        <li key={n.id ?? i}>
-                          <span className={s.so}>{i + 1}.</span>
-                          {n.loai && NHAN_NGUON[n.loai] ? <span className={s.loai}>{NHAN_NGUON[n.loai]}</span> : null}
-                          <span>
-                            <a href={n.url} target="_blank" rel={n.loai === "tin-tuc" ? "noopener noreferrer nofollow" : "noopener noreferrer"}>
-                              <span>{n.ten}</span>
-                              <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                              </svg>
-                            </a>
-                            {n.ghiChu?.trim() ? <span className={s.ghiChu}>{n.ghiChu}</span> : null}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                ) : null}
-
-                {tep.length ? (
-                  <section className={s.khoiNgan} aria-labelledby="tep-dinh-kem">
-                    <h2 id="tep-dinh-kem">Tài liệu tải về</h2>
-                    <ul className={s.dsKhung}>
-                      {tep.map((t) => (
-                        <li key={t.id}>
-                          <a href={t.file!.url!}>
-                            <span>
-                              <span className={s.nhanNho}>PDF</span>
-                              <b>{t.ten}</b>
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ) : null}
-
-                {sp.length ? (
-                  <section className={s.khoiNgan} aria-labelledby="sp-lien-quan">
-                    <h2 id="sp-lien-quan">{laTin ? "Sản phẩm nhắc tới" : "Sản phẩm liên quan"}</h2>
-                    <ul className={s.dsKhung}>
-                      {sp.map((x) => {
-                        const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
-                        // Hãng giữ chỗ "Chưa rõ hãng" không hiện ra khách.
-                        const hang = th && th.slug !== "chua-ro-hang" && th.ten !== "Chưa rõ hãng" ? th.ten : null;
-                        return (
-                          <li key={x.id}>
-                            <a href={duongDanChuan(x.slug)}>
-                              <span>
-                                {hang ? <span className={s.nhanNho}>{hang}</span> : null}
-                                <b>{x.ten}</b>
-                              </span>
-                            </a>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </section>
-                ) : null}
-
-                {lh ? (
-                  <section className={s.cta} aria-labelledby="keu-goi">
-                    <h2 id="keu-goi">{keuGoi?.tieuDe?.trim() || "Cần tư vấn thiết bị cho chương trình của bạn?"}</h2>
-                    <p>{keuGoi?.moTa?.trim() || "Gửi nhu cầu và cấu hình hiện có để kỹ thuật SKV tư vấn giải pháp phù hợp."}</p>
-                    {/* A4 (chốt 27/11): bài viết không có nút gọi, không nút báo giá — nút báo giá chỉ ở chi tiết và nhóm sản phẩm. */}
-                    <div className={s.ctaNut}>
-                      <a href={lh.zaloUrl} target="_blank" rel="noopener noreferrer" className={s.ctaChinh}>
-                        Nhắn Zalo
-                      </a>
-                    </div>
-                    {lienKetCta ? (
-                      <a href={lienKetCta} className={s.ctaThem}>
-                        {keuGoi?.nhanLienKet?.trim() || "Xem sản phẩm liên quan"} →
-                      </a>
-                    ) : null}
-                  </section>
-                ) : null}
-
-                <div className={s.chiaSe}>
-                  <span>Chia sẻ:</span>
-                  <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
-                    Facebook
-                  </a>
-                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
-                </div>
-
-                {b.nguoiViet ? (
-                  <aside className={s.tacGia} aria-label={`Bài viết bởi ${b.nguoiViet}`}>
-                    <span className={s.vong} aria-hidden="true">
-                      {chuCai(b.nguoiViet)}
-                    </span>
-                    <div>
-                      <p className={s.nhanNho}>Bài viết bởi</p>
-                      <p className={s.ten}>{b.nguoiViet}</p>
-                      {b.kyThuatDuyet ? <p className={s.phu}>Kỹ thuật duyệt: {b.kyThuatDuyet}</p> : null}
-                    </div>
-                  </aside>
-                ) : null}
-
-                {!ct && (truoc || sau) ? (
-                  <nav className={s.truocSau} aria-label="Bài trước, bài sau">
-                    {truoc ? (
-                      <a href={duongDanChuan(truoc.slug)}>
-                        <span className={s.nhanNho}>Bài trước</span>
-                        <b>{truoc.tieuDe}</b>
-                      </a>
-                    ) : (
-                      <span />
-                    )}
-                    {sau ? (
-                      <a href={duongDanChuan(sau.slug)} className={s.sau}>
-                        <span className={s.nhanNho}>Bài sau</span>
-                        <b>{sau.tieuDe}</b>
-                      </a>
-                    ) : null}
-                  </nav>
-                ) : null}
-              </div>
-
-              {coMucLuc ? (
-                <aside className={s.ray}>
-                  <div className={s.rayDinh}>
-                    <MucLucBai muc={mucLucDu} kieu="ray" />
-                    {lh ? (
-                      <div className={s.rayLienHe}>
-                        <p>{keuGoi?.tieuDe?.trim() || "Cần tư vấn thiết bị cho chương trình?"}</p>
-                        <a href={lh.zaloUrl} target="_blank" rel="noopener noreferrer" className={s.ctaChinh}>
-                          Nhắn Zalo
-                        </a>
-                      </div>
-                    ) : null}
-                  </div>
-                </aside>
-              ) : null}
-            </div>
-          </div>
+            ))}
+          </ul>
         </section>
-      </article>
-
-      {thietBi.length ? (
-        <section className={s.thietBiDuAn} aria-labelledby="thiet-bi-da-dung">
-          <div className={`${s.khung} ${s.khungRong}`}>
-            <h2 id="thiet-bi-da-dung">Thiết bị đã dùng</h2>
-            <div className={`${sm.luoi} ${s.luoiThietBi}`}>
-              {thietBi.map((x) => (
-                <TheSanPham key={x.id} sp={x} />
-              ))}
-            </div>
+      ) : null}
+      {faq.length ? (
+        <section aria-labelledby="cau-hoi">
+          <h2 id="cau-hoi">Câu hỏi thường gặp</h2>
+          <div className="hoi">
+            {faq.map((c, i) => (
+              <details key={c.id ?? i}>
+                <summary>{c.hoi}</summary>
+                <p>{c.dap}</p>
+              </details>
+            ))}
           </div>
         </section>
       ) : null}
+      {nguon.length ? (
+        <section aria-label="Nguồn tham khảo">
+          <h2>Nguồn tham khảo</h2>
+          <ol className="nguon-ds">
+            {nguon.map((n, i) => (
+              <li key={n.id ?? i}>
+                {n.loai && NHAN_NGUON[n.loai] ? <b>{NHAN_NGUON[n.loai]} · </b> : null}
+                <a href={n.url} target="_blank" rel={n.loai === "tin-tuc" ? "noopener noreferrer nofollow" : "noopener noreferrer"}>
+                  {n.ten}
+                </a>
+                {n.ghiChu?.trim() ? <span className="ghi-chu-ng">{n.ghiChu}</span> : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+      {tep.length ? (
+        <section aria-labelledby="tep-dinh-kem">
+          <h2 id="tep-dinh-kem">Tài liệu tải về</h2>
+          <ul className="ds-lk">
+            {tep.map((t) => (
+              <li key={t.id}>
+                <a href={t.file!.url!}>
+                  <small>PDF</small>
+                  <b>{t.ten}</b>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {sp.length ? (
+        <section aria-labelledby="sp-lien-quan">
+          <h2 id="sp-lien-quan">{laTin ? "Sản phẩm nhắc tới" : "Sản phẩm liên quan"}</h2>
+          <ul className="ds-lk">
+            {sp.map((x) => {
+              const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
+              // Hãng giữ chỗ "Chưa rõ hãng" không hiện ra khách.
+              const hang = th && th.slug !== "chua-ro-hang" && th.ten !== "Chưa rõ hãng" ? th.ten : null;
+              return (
+                <li key={x.id}>
+                  <a href={duongDanChuan(x.slug)}>
+                    {hang ? <small>{hang}</small> : null}
+                    <b>{x.ten}</b>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+      {keuGoi && lienKetCta ? (
+        <p>
+          <a className="nut-vien" href={lienKetCta}>
+            {keuGoi.nhanLienKet?.trim() || "Xem sản phẩm liên quan"} <Mui />
+          </a>
+        </p>
+      ) : null}
+      <div className="chia-se">
+        <span>Chia sẻ:</span>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
+          Facebook
+        </a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </div>
+      {b.nguoiViet ? (
+        <aside className="tac-gia" aria-label={`Bài viết bởi ${b.nguoiViet}`}>
+          <span className="vong" aria-hidden="true">
+            {chuCai(b.nguoiViet)}
+          </span>
+          <div>
+            <p className="phu">Bài viết bởi</p>
+            <p>
+              <b>{b.nguoiViet}</b>
+            </p>
+            {b.kyThuatDuyet ? <p className="phu">Kỹ thuật duyệt: {b.kyThuatDuyet}</p> : null}
+          </div>
+        </aside>
+      ) : b.kyThuatDuyet ? (
+        <p className="phu">Kỹ thuật duyệt: {b.kyThuatDuyet}</p>
+      ) : null}
+      {!ct && (truoc || sau) ? (
+        <nav className="truoc-sau" aria-label="Bài trước, bài sau">
+          {truoc ? (
+            <a href={duongDanChuan(truoc.slug)}>
+              <small>Bài trước</small>
+              <b>{truoc.tieuDe}</b>
+            </a>
+          ) : (
+            <span />
+          )}
+          {sau ? (
+            <a href={duongDanChuan(sau.slug)} className="sau">
+              <small>Bài sau</small>
+              <b>{sau.tieuDe}</b>
+            </a>
+          ) : null}
+        </nav>
+      ) : null}
+    </>
+  );
 
-      {lienQuan.length ? (
-        <section className={`${s.lienQuan} ${ct ? s.lienQuanDuAn : ""}`} aria-labelledby="bai-lien-quan">
-          <div className={ct ? `${s.khung} ${s.khungRong}` : khungBai}>
-            {ct ? (
-              <header>
-                <h2 id="bai-lien-quan">{nhanKhongGian(ct.loaiKhongGian) ? `Dự án ${nhanKhongGian(ct.loaiKhongGian)!.toLowerCase()} khác` : "Dự án khác"}</h2>
-              </header>
-            ) : (
-              <header>
-                <p className={s.eyebrow}>Đọc thêm</p>
-                <h2 id="bai-lien-quan">Bài viết liên quan</h2>
-              </header>
-            )}
-            <ul data-so={lienQuan.length}>
-              {lienQuan.map((x) => {
-                const a = x.anhDaiDien && typeof x.anhDaiDien === "object" ? (x.anhDaiDien as AnhCongKhai) : null;
+  const cardLienQuan = (
+    <div className="luoi-the">
+      {lienQuan.map((x, i) => {
+        const a = x.anhDaiDien && typeof x.anhDaiDien === "object" ? (x.anhDaiDien as AnhCongKhai) : null;
+        return <TheTin key={x.id} i={i} href={duongDanChuan(x.slug)} anhUrl={a?.url} alt={x.tieuDe} ngay={ngayVN(x.ngayDang)} ngayIso={x.ngayDang} tieuDe={x.tieuDe} />;
+      })}
+    </div>
+  );
+
+  /* ---------- Bài dự án chưa có hồ sơ: mẫu g2-chi-tiet-du-an ---------- */
+  if (ct) {
+    const meta = [
+      { ten: "Không gian", gt: nhanKhongGian(ct.loaiKhongGian) },
+      { ten: "Địa điểm", gt: ct.diaDiem || null },
+      { ten: "Năm", gt: typeof ct.nam === "number" ? String(ct.nam) : null },
+      { ten: "Bước điểm ảnh", gt: ct.buocDiemAnh || null },
+      { ten: "Diện tích màn", gt: typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : null },
+    ].filter((x): x is { ten: string; gt: string } => Boolean(x.gt)).slice(0, 4);
+    return (
+      <KhungHub trang="ct">
+        {jsonLd}
+        <KhoiDauMo>
+          <div className="da-dau" data-hien="">
+            <div>
+              <DuongDan muc={muc} />
+              <h1 id="t">{b.tieuDe}</h1>
+            </div>
+            {tomTatSach ? <p className="dan">{tomTatSach}</p> : null}
+          </div>
+          {meta.length ? (
+            <dl className="meta" data-hien="" style={{ "--i": 1 } as CSSProperties}>
+              {meta.map((x) => (
+                <div key={x.ten}>
+                  <dt>{x.ten}</dt>
+                  <dd>{x.gt}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          {anhBia?.url ? (
+            <figure className="anh-dau" data-hien="" style={{ "--i": 2, marginTop: 24 } as CSSProperties}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình từ thư viện */}
+              <img src={anhBia.url} alt={anhBia.alt || b.tieuDe} fetchPriority="high" decoding="async" />
+            </figure>
+          ) : null}
+        </KhoiDauMo>
+        {noiDung || khoiThem ? (
+          <section className="khoi sang" aria-label="Nội dung dự án">
+            {noiDung ? <div className="bai-than-ct" data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+            <div className="bai bai-them" style={{ margin: "32px 0 0", maxWidth: 760 }}>{khoiThem}</div>
+          </section>
+        ) : null}
+        {thietBi.length ? (
+          <section className="khoi trang khoi-thiet-bi" aria-labelledby="thiet-bi-da-dung" data-trong="">
+            <div className="dau-muc" data-hien="">
+              <div>
+                <p className="nhan">Thiết bị</p>
+                <h2 id="thiet-bi-da-dung">Thiết bị đã dùng</h2>
+              </div>
+            </div>
+            <div className="luoi-the">
+              {thietBi.map((x, i) => {
+                const a = anhDau(x.anh);
+                const th = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
                 return (
-                  <li key={x.id}>
-                    <a href={duongDanChuan(x.slug)}>
-                      {/* AnhWp (03/12): có srcset và hiện trọn ảnh khi tỷ lệ lệch xa khung 16:9 (poster, banner rất ngang). */}
-                      {a?.url ? <AnhWp src={a.url} alt="" khung={KHUNG_THE} nguong={NGUONG_THE} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" /> : null}
-                      <span className={s.chu}>
-                        <b>{x.tieuDe}</b>
-                        {x.ngayDang ? <time dateTime={x.ngayDang}>{ngayVN(x.ngayDang)}</time> : null}
-                      </span>
-                    </a>
-                  </li>
+                  <a key={x.id} className="the vuong" data-hien="" style={{ "--i": i % 3 } as CSSProperties} href={duongDanChuan(x.slug)}>
+                    <div className="khung">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh sản phẩm */}
+                      {a?.url ? <img src={a.url} alt={x.ten} loading="lazy" decoding="async" /> : null}
+                    </div>
+                    <div className="chu">
+                      {th && th.slug !== "chua-ro-hang" && th.ten ? <p className="phu">{th.ten}</p> : null}
+                      <h3>{x.ten}</h3>
+                    </div>
+                  </a>
                 );
               })}
-            </ul>
+            </div>
+          </section>
+        ) : null}
+        {lienQuan.length ? (
+          <section className="khoi sang" aria-labelledby="khac" data-trong="">
+            <div className="dau-muc" data-hien="">
+              <div>
+                <p className="nhan">Dự án khác</p>
+                <h2 id="khac">{nhanKhongGian(ct.loaiKhongGian) ? `Dự án ${nhanKhongGian(ct.loaiKhongGian)!.toLowerCase()} khác` : "Dự án SKV khác"}</h2>
+              </div>
+              <a className="nut-vien" href="/cong-trinh/">
+                Tất cả dự án <Mui />
+              </a>
+            </div>
+            {cardLienQuan}
+          </section>
+        ) : null}
+        <LienHeGon
+          tieuDe="Cần làm công trình tương tự?"
+          dan="Gửi SKV ảnh và kích thước vị trí lắp, kỹ thuật SKV đề xuất cấu hình màn và bộ xử lý."
+          ds={["Kích thước vị trí lắp, ảnh mặt bằng", "Loại không gian, khoảng cách người xem", "Ngân sách dự kiến"]}
+          nut="Gửi ảnh mặt bằng"
+        />
+      </KhungHub>
+    );
+  }
+
+  /* ---------- Bài tin, kiến thức, giải pháp: mẫu g2-tin-chi-tiet ---------- */
+  return (
+    <KhungHub trang="bai">
+      {jsonLd}
+      <section data-khoi-dau="" className="khoi trang" aria-labelledby="t">
+        <article className="bai">
+          <header className="bai-dau" data-hien="">
+            <DuongDan muc={muc} />
+            <p className="phu">
+              {ngayHien}
+              {ngayHien && nhanMuc ? " · " : ""}
+              {nhanMuc}
+            </p>
+            <h1 id="t">{b.tieuDe}</h1>
+            {doanDan.danHtml ? <p className="dan" dangerouslySetInnerHTML={{ __html: doanDan.danHtml }} /> : tomTatSach ? <p className="dan">{tomTatSach}</p> : null}
+            {ngayCapNhat || b.nguoiViet ? (
+              <p className="tg">
+                {b.nguoiViet ? <span data-tac-gia="">{b.nguoiViet}</span> : null}
+                {b.nguoiViet && ngayCapNhat ? " · " : null}
+                {ngayCapNhat ? <>Cập nhật {ngayVN(ngayCapNhat)}</> : null}
+              </p>
+            ) : null}
+          </header>
+          {anh?.url ? (
+            <figure className={`bai-anh${b.chuThichAnh?.trim() ? " co-chu-thich" : ""}`} data-hien="" style={{ "--i": 1 } as CSSProperties}>
+              {b.chuThichAnh?.trim() ? (
+                <>
+                  <div className="anh-khung">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện */}
+                    <img src={anh.url} alt={anh.alt || ""} fetchPriority="high" decoding="async" {...giuCho} />
+                  </div>
+                  <figcaption>{b.chuThichAnh}</figcaption>
+                </>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- ảnh đại diện từ thư viện
+                <img src={anh.url} alt={anh.alt || ""} fetchPriority="high" decoding="async" {...giuCho} />
+              )}
+            </figure>
+          ) : null}
+          {traLoi || (coMucLuc && !laTin) ? (
+            <div className="bai-them" style={{ marginTop: "clamp(32px, 4vw, 56px)" }}>
+              {traLoi ? (
+                <aside className="tom-tat answer-box" aria-label="Trả lời nhanh">
+                  <p className="nhan">Tóm tắt</p>
+                  <p>{traLoi.doan}</p>
+                  {yChinh.length ? (
+                    <ul>
+                      {yChinh.map((y, i) => (
+                        <li key={i}>{y}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </aside>
+              ) : null}
+              {coMucLuc && !laTin ? (
+                <nav className="muc-luc-bai" aria-label="Mục lục bài">
+                  <b>Trong bài này</b>
+                  <ol>
+                    {mucLucDu.map((m) => (
+                      <li key={m.id}>
+                        <a href={`#${m.id}`}>{m.ten}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              ) : null}
+            </div>
+          ) : null}
+          {noiDung ? <div className="bai-than" data-van="noi-dung-bai" dangerouslySetInnerHTML={{ __html: noiDung }} /> : null}
+          <div className="bai-them">{khoiThem}</div>
+        </article>
+      </section>
+
+      {lienQuan.length ? (
+        <section className="khoi sang" aria-labelledby="lq" data-trong="">
+          <div className="dau-muc" data-hien="">
+            <div>
+              <p className="nhan">Tin liên quan</p>
+              <h2 id="lq">Đọc thêm</h2>
+            </div>
+            <a className="nut-vien" href="/tin-tuc/">
+              Tất cả tin <Mui />
+            </a>
           </div>
+          {cardLienQuan}
         </section>
       ) : null}
-    </main>
-  );
-}
 
-/** Dải thông tin công trình dưới ảnh bìa (01/12): chỉ ô có dữ liệu; bước điểm ảnh, diện tích chỉ có khi đã xác minh; không có số liệu nào thì không hiện. */
-function ThongTinDuAn({ ct }: { ct: { diaDiem?: string | null; loaiKhongGian?: string | null; buocDiemAnh?: string | null; dienTich?: number | null; nam?: number | null } }) {
-  const o = [
-    { ten: "Địa điểm", gt: ct.diaDiem || null },
-    { ten: "Không gian", gt: nhanKhongGian(ct.loaiKhongGian) },
-    { ten: "Bước điểm ảnh", gt: ct.buocDiemAnh || null },
-    { ten: "Diện tích màn", gt: typeof ct.dienTich === "number" ? `${dinhDangSo(ct.dienTich)} m²` : null },
-    { ten: "Năm", gt: typeof ct.nam === "number" ? String(ct.nam) : null },
-  ].filter((x): x is { ten: string; gt: string } => Boolean(x.gt));
-  // Chỉ có địa điểm + không gian (đã nằm ở dòng dưới tiêu đề) thì không lặp lại thành dải.
-  if (o.length <= 2 && o.every((x) => x.ten === "Địa điểm" || x.ten === "Không gian")) return null;
-  return (
-    <dl className={s.thongTinDuAn}>
-      {o.map((x) => (
-        <div key={x.ten}>
-          <dt>{x.ten}</dt>
-          <dd>{x.gt}</dd>
-        </div>
-      ))}
-    </dl>
+      <LienHeGon
+        tieuDe={keuGoi?.tieuDe?.trim() || "Muốn xem thiết bị chạy thật?"}
+        dan={keuGoi?.moTa?.trim() || "Nhắn Zalo để hẹn kỹ thuật SKV giới thiệu bộ xử lý PixelHue, NovaStar và màn LED."}
+        ds={["Thiết bị bạn muốn xem", "Công trình đang chuẩn bị", "Thời gian thuận tiện"]}
+        nut="Nhắn Zalo cho SKV"
+      />
+    </KhungHub>
   );
 }
