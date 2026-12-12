@@ -1,0 +1,25 @@
+/* Mạnh 12/12: "chuột đi đến đâu thì nổi các khối lên" — khối dưới chuột (hoặc đang focus bàn phím) nổi lên, viền cam SKV, ~180 ms.
+   Không phóng/cắt ảnh (cả khối nhích lên). Giảm chuyển động: chỉ còn viền cam, không nhích. Nạp sau cùng nên dùng !important để thắng
+   các luật hover riêng từng trang (g2.css, g2-the.css, trang-hub.css). */
+:is(.the, .the-sp, .the-nhom, .the-gp, .the-da, .tin-noi, .tt-lon, .tt-nho):not(.khong-lk) {
+  transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s cubic-bezier(.2,.7,.2,1), background-color .18s !important;
+}
+:is(.the, .the-sp, .the-nhom, .the-gp, .the-da, .tin-noi, .tt-lon, .tt-nho):not(.khong-lk):is(:hover, :focus-visible, :has(a:focus-visible)) {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 0 0 2px var(--cam), 0 22px 44px -18px rgba(20,20,19,.35) !important;
+  outline: none;
+}
+
+/* Bảng Sản phẩm: cả nhóm dưới chuột nổi nền, tên nhóm cam; ô logo nhích lên viền cam. */
+.bsp-nhom > li { margin: 0 -6px 6px; padding: 0 6px 8px; border-radius: 10px; transition: background-color .18s, box-shadow .18s; }
+.bsp-nhom > li:is(:hover, :focus-within) { background: var(--tam); box-shadow: inset 3px 0 0 var(--cam); }
+.bsp-nhom > li:is(:hover, :focus-within) > .bsp-dau-nhom { color: var(--cam-dam); }
+.bsp-bang a:focus-visible { outline: 2px solid var(--cam); outline-offset: 1px; }
+.bsp-nhom ul a:is(:hover, :focus-visible) { background: #fff !important; color: var(--cam-dam); }
+.bsp-logo a { transition: border-color .18s, transform .18s, box-shadow .18s; }
+.bsp-logo a:is(:hover, :focus-visible) { border-color: var(--cam); transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(20,20,19,.4); outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.the, .the-sp, .the-nhom, .the-gp, .the-da, .tin-noi, .tt-lon, .tt-nho):not(.khong-lk):is(:hover, :focus-visible, :has(a:focus-visible)),
+  .bsp-logo a:is(:hover, :focus-visible) { transform: none !important; }
+}

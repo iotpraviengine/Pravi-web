@@ -1,0 +1,67 @@
+/* Bảng sổ xuống của mục "Sản phẩm" ở đầu trang (Mạnh 12/12: "để lại cái Sản phẩm sổ xuống giống như cũ").
+   Bố cục theo bảng cũ (MenuChinh.module.css trước b5b2b20): cột logo hãng hẹp bên trái + các nhóm chữ chảy theo cột; màu, bo góc,
+   bóng theo GUDRIX 2. Markup: src/components/BangSanPham.tsx; hành vi: MenuDong. */
+
+/* ---------- mục Sản phẩm trên hàng menu: tên + mũi tên ---------- */
+.bsp-muc { display: flex; align-items: center; }
+.dau nav .bsp-muc > a, .dau-noi nav .bsp-muc > a { padding-right: 8px; }
+.bsp-mo { display: grid; place-items: center; width: 30px; height: 38px; margin-left: -4px; padding: 0 8px 0 0; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.bsp-mo svg { width: 12px; height: 12px; transition: transform .2s; }
+.bsp-mo[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bsp-muc:has(.bsp-mo[aria-expanded="true"]) > a { color: var(--cam-dam); }
+.dau-noi .bsp-mo { height: 40px; }
+
+/* ---------- bảng máy tính ---------- */
+.bsp-bang { position: absolute; z-index: 70; top: calc(100% + 10px); left: 0; right: 0; max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 22px 26px 10px; border-radius: 18px; border: 1px solid var(--ke-nhe); background: #fff; color: var(--den, #1d1d1f); box-shadow: 0 24px 60px -18px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.05); text-align: left; }
+.bsp-bang[hidden] { display: none; }
+/* Cầu nối vô hình: rê chuột từ mục xuống bảng không bị hở. */
+.bsp-bang::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+@media (prefers-reduced-motion: no-preference) { .bsp-bang:not([hidden]) { animation: bsp-hien .16s cubic-bezier(.2,.7,.2,1); } }
+@keyframes bsp-hien { from { opacity: 0; transform: translateY(-4px); } }
+
+.bsp-bang ul, .bsp-dd ul { margin: 0; padding: 0; list-style: none; }
+.bsp-khung { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 28px; }
+.bsp-hang { display: flex; flex-direction: column; gap: 6px; padding-right: 24px; border-right: 1px solid var(--ke-nhe); }
+.bsp-tieu { display: inline-flex; align-items: center; align-self: flex-start; gap: 4px; min-height: 36px; margin: 0; font-size: 15px; font-weight: 700; color: var(--den, #1d1d1f); }
+.bsp-tieu svg { width: 10px; height: 10px; }
+a.bsp-tieu:hover { color: var(--cam-dam); }
+
+.bsp-logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.bsp-logo a { display: grid; place-items: center; height: 42px; padding: 6px; border: 1px solid var(--ke); border-radius: 8px; background: #fff; transition: border-color .2s; }
+.bsp-logo a:hover { border-color: var(--cam); }
+.bsp-logo img { max-width: 100%; max-height: 20px; object-fit: contain; }
+.bsp-logo span { font-size: 13px; font-weight: 700; color: var(--den, #1d1d1f); }
+
+.bsp-nhom { columns: 4; column-gap: 28px; }
+@media (max-width: 1279px) { .bsp-nhom { columns: 3; } }
+.bsp-nhom > li { break-inside: avoid; padding-bottom: 14px; }
+.bsp-bang a.bsp-dau-nhom { display: flex; align-items: center; min-height: 36px; padding: 0 8px; border-radius: 6px; font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--den, #1d1d1f); transition: background-color .2s, color .2s; }
+.bsp-nhom ul a { display: flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 6px; font-size: 14px; line-height: 1.3; color: var(--mo); transition: background-color .2s, color .2s; }
+.bsp-bang a.bsp-dau-nhom:hover, .bsp-nhom ul a:hover { background: var(--tam); color: var(--cam-dam); }
+
+/* ---------- điện thoại: danh sách mở ngay dưới mục Sản phẩm trong menu ---------- */
+.bsp-dd { display: none; }
+@media (min-width: 901px) { .bsp-dd { display: none !important; } }
+@media (max-width: 900px) {
+  .bsp-bang { display: none !important; }
+  .dau.mo nav .bsp-muc { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; }
+  .dau.mo nav .bsp-mo { width: 52px; height: 52px; margin: 0; padding: 0; border-radius: 12px; }
+  .dau.mo nav .bsp-mo:hover { background: var(--tam); }
+  .dau.mo nav .bsp-mo svg { width: 14px; height: 14px; }
+  .dau.mo nav .bsp-dd:not([hidden]) { display: block; grid-column: 1 / -1; padding: 2px 0 10px 12px; }
+  .dau.mo nav .bsp-dd-nhom > li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; }
+  .dau.mo nav .bsp-dd a { padding: 0 12px !important; min-height: 44px; display: flex; align-items: center; font-size: 16px !important; font-weight: 500; border-radius: 10px; }
+  .dau.mo nav .bsp-dd details { display: contents; }
+  .dau.mo nav .bsp-dd summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; list-style: none; color: var(--mo); }
+  .dau.mo nav .bsp-dd summary::-webkit-details-marker { display: none; }
+  .dau.mo nav .bsp-dd summary svg { width: 12px; height: 12px; transition: transform .2s; }
+  .dau.mo nav .bsp-dd details[open] > summary svg { transform: rotate(180deg); }
+  .dau.mo nav .bsp-dd details > ul { grid-column: 1 / -1; padding-left: 12px; }
+  .dau.mo nav .bsp-dd details > ul a { font-size: 15px !important; font-weight: 400; color: var(--mo) !important; min-height: 40px; }
+  .dau.mo nav .bsp-dd-hang { margin-top: 8px; padding: 10px 12px 0; border-top: 1px solid var(--ke-nhe); }
+  .dau.mo nav .bsp-dd-hang .bsp-tieu { padding: 0 !important; font-size: 15px !important; font-weight: 700; }
+  .dau.mo nav .bsp-dd .bsp-logo { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+  .dau.mo nav .bsp-dd .bsp-logo a { height: 44px; padding: 6px !important; justify-content: center; border: 1px solid var(--ke) !important; border-radius: 8px; background: #fff !important; }
+  /* Menu điện thoại dài hơn khi mở Sản phẩm: cho cuộn trong khung. */
+  .dau.mo nav { max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }
+}

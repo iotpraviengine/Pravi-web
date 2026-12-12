@@ -21,6 +21,10 @@ import "./g2/g2-hieu-ung.css";
 import "./g2/g2-khuon.css";
 // Lớp chung (lop-chung): nối header của layout vào khối đầu trang `data-khoi-dau`, dự phòng khi trang không có khối đó, lề co-le.
 import "./g2/trang-chung.css";
+// Bảng sổ xuống của mục Sản phẩm (Mạnh 12/12: như menu cũ).
+import "./g2/menu-san-pham.css";
+// Khối dưới chuột / focus nổi lên viền cam (Mạnh 12/12: "chuột đi đến đâu thì nổi các khối lên").
+import "./g2/hover-hanh-trinh.css";
 import s from "./khung.module.css";
 
 // Font có đủ dấu tiếng Việt, tải về và phục vụ từ chính site (hiến pháp III).
@@ -46,7 +50,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 /**
  * Khung dùng chung cho các trang ngoài trang chủ (T024, T057). Chạy được khi chặn JavaScript.
- * - Đầu trang (GUDRIX 2, 12/12): logo · sáu mục phẳng · nút tìm; điện thoại có thanh dính + nút Menu. Không có nút Zalo ở đầu trang.
+ * - Đầu trang (GUDRIX 2, 12/12): logo · năm mục (Sản phẩm có bảng sổ xuống) · nút tìm; điện thoại có thanh dính + nút Menu. Không có nút Zalo ở đầu trang.
  * - Nút nổi góc phải (Zalo mở hộp nhắn, Gọi) trên mọi kích thước màn hình, vùng chạm ≥ 48 px.
  * - Liên hệ đọc từ global LienHe (có bộ nhớ đệm, làm mới khi sửa).
  * - Chân trang (ChanTrang) đọc global Điều hướng: 4 cột trên khối trắng bo góc.
@@ -55,6 +59,9 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 // Người dùng 21/11: trang con nền sáng ("để nền sáng đi cho dễ chỉnh"); từ 26/11 trang chủ cũng nền sáng.
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [lh, dh] = await Promise.all([docLienHe(), docDieuHuong()]);
+  // Bảng Sản phẩm ở đầu trang: nhóm sản phẩm + cột logo hãng lấy từ global Điều hướng (như menu cũ).
+  const spMuc = dh.muc.find((m) => m.href === "/san-pham/");
+  const sp = spMuc ? { sp: spMuc, hang: dh.muc.find((m) => m.href === "/thuong-hieu/" && m.con.length > 0) } : undefined;
   // Người dùng 22/11: chân trang gọn theo bố cục Apple, dùng chung với trang chủ (ChanTrang); Zalo thành nút nổi có hộp nhắn.
   return (
     <html lang="vi" className={`${face.variable} ${tieuDe.variable}`} data-theme="light">
@@ -65,10 +72,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </a>
         {/* 12/12 (Mạnh, v2 "giống hệt mẫu 8093"): header đúng markup mẫu (header.dau), không nút Zalo; g2/trang-chung.css đặt nó đè lên
             khối đầu trang `data-khoi-dau` (quy ước .scratch/ap-gudrix-2/v2/QUY-UOC-KHOI-DAU.md). Thanh nổi, ô tìm, lớp phủ menu nằm trong LopNoi. */}
-        <DauTrang />
+        <DauTrang sp={sp} />
         <div id="noi-dung">{children}</div>
         <ChanTrang lh={lh} dh={dh} />
-        <LopNoi zaloUrl={lh.zaloUrl} />
+        <LopNoi zaloUrl={lh.zaloUrl} sp={sp} />
         <NutNoi zalo={lh.zalo} zaloUrl={lh.zaloUrl} hotline={lh.hotline} tel={lh.tel} />
       </body>
     </html>

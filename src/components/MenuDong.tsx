@@ -100,6 +100,86 @@ export function MenuDong({ zaloUrl }: { zaloUrl: string }) {
     };
   }, []);
 
+  // Bảng Sản phẩm (BangSanPham.tsx, Mạnh 12/12): máy tính rê chuột mở/đóng có trễ, bấm mũi tên bật/tắt, Esc hoặc bấm ra ngoài
+  // thì đóng; điện thoại mũi tên mở danh sách nhóm ngay dưới mục trong menu. Đổi trang thì đóng hết.
+  useEffect(() => {
+    const mayTinh = matchMedia("(min-width: 901px)");
+    const coChuot = matchMedia("(hover: hover)");
+    const don: (() => void)[] = [];
+    for (const nut of document.querySelectorAll<HTMLButtonElement>("[data-mo-sp]")) {
+      const id = nut.getAttribute("aria-controls") ?? "";
+      const bang = document.getElementById(id);
+      const dd = document.getElementById(`${id}-dd`);
+      const muc = nut.closest<HTMLElement>("[data-muc-sp]");
+      if (!bang || !muc) continue;
+      let hen = 0;
+      const dat = (mo: boolean) => {
+        clearTimeout(hen);
+        if (mayTinh.matches) {
+          bang.hidden = !mo;
+          if (dd) dd.hidden = true;
+        } else {
+          bang.hidden = true;
+          if (dd) dd.hidden = !mo;
+        }
+        nut.setAttribute("aria-expanded", String(mo));
+      };
+      const dangMo = () => nut.getAttribute("aria-expanded") === "true";
+      const bam = (e: MouseEvent) => {
+        e.stopPropagation();
+        dat(!dangMo());
+      };
+      const vao = () => {
+        if (!mayTinh.matches || !coChuot.matches) return;
+        clearTimeout(hen);
+        if (!dangMo()) hen = window.setTimeout(() => dat(true), 80);
+      };
+      const ra = () => {
+        if (!mayTinh.matches || !coChuot.matches) return;
+        clearTimeout(hen);
+        hen = window.setTimeout(() => dat(false), 200);
+      };
+      const phim = (e: KeyboardEvent) => {
+        if (e.key === "Escape" && dangMo() && mayTinh.matches) {
+          dat(false);
+          nut.focus();
+        }
+      };
+      const ngoai = (e: MouseEvent) => {
+        const t = e.target as Node;
+        if (mayTinh.matches && dangMo() && !muc.contains(t) && !bang.contains(t)) dat(false);
+      };
+      const roiFocus = (e: FocusEvent) => {
+        const t = e.relatedTarget as Node | null;
+        if (mayTinh.matches && dangMo() && t && !muc.contains(t) && !bang.contains(t)) dat(false);
+      };
+      const doiKho = () => dat(false);
+      nut.addEventListener("click", bam);
+      for (const el of [muc, bang]) {
+        el.addEventListener("pointerenter", vao);
+        el.addEventListener("pointerleave", ra);
+        el.addEventListener("focusout", roiFocus);
+      }
+      addEventListener("keydown", phim);
+      document.addEventListener("click", ngoai);
+      mayTinh.addEventListener("change", doiKho);
+      don.push(() => {
+        clearTimeout(hen);
+        nut.removeEventListener("click", bam);
+        for (const el of [muc, bang]) {
+          el.removeEventListener("pointerenter", vao);
+          el.removeEventListener("pointerleave", ra);
+          el.removeEventListener("focusout", roiFocus);
+        }
+        removeEventListener("keydown", phim);
+        document.removeEventListener("click", ngoai);
+        mayTinh.removeEventListener("change", doiKho);
+        dat(false);
+      });
+    }
+    return () => don.forEach((d) => d());
+  }, [duong]);
+
   // Thanh nổi (máy tính): theo dõi khối đầu trang; chạy lại khi đổi trang vì khối đầu đổi theo trang.
   useEffect(() => {
     const noi = document.querySelector<HTMLElement>("[data-noi]");
