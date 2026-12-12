@@ -29,6 +29,15 @@
 		route {
 			uri strip_prefix /wp-content/uploads
 			root * /srv/uploads
+			# Ảnh đã xóa chữ/logo SKV cũ (12/12): có bản sạch thì lấy bản sạch, không có thì lấy gốc.
+			# Quay lại ảnh gốc: xóa khối @sach dưới đây (và dòng uploads-sach trong dev.yml), khởi động lại caddy.
+			# Phải bọc trong route riêng: 2 lệnh root cùng cấp bị Caddy gộp nhóm, chỉ chạy lệnh đầu.
+			@sach file {
+				root /srv/uploads-sach
+			}
+			route @sach {
+				root * /srv/uploads-sach
+			}
 			@coTep file
 			header @coTep Cache-Control "public, max-age=31536000, immutable"
 			file_server

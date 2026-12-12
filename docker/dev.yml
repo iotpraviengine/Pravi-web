@@ -42,6 +42,8 @@ services:
     volumes:
       - ./dev/Caddyfile:/etc/caddy/Caddyfile:ro
       - ../du-lieu/uploads:/srv/uploads:ro
+      # Ảnh đã xóa chữ/logo SKV cũ, Caddy ưu tiên khi có (12/12).
+      - ../du-lieu/uploads-da-xoa-logo/anh:/srv/uploads-sach:ro
       - ../media:/srv/media:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
