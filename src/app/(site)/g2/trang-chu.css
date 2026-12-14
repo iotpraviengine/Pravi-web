@@ -506,3 +506,18 @@ html:where(:has(main[data-trang="chu"])) .mo-dau { background-image: none !impor
 
 /* TRUNG HÒA (viết tay): chỗ web khác mẫu về thẻ HTML hoặc do g2.css (mẫu không nạp). */
 :where(body:has(main[data-trang="chu"])) button.nut-zalo { border: 0; font-family: inherit; line-height: inherit; text-align: start; cursor: pointer; }
+
+/* ===== Astra D03 + M02 (14/12): khối "Bạn cần màn LED cho không gian nào?" =====
+   Máy tính: vạch cam trượt tới mục đang chọn. Điện thoại: lựa chọn thành lưới 2 cột gọn, ảnh và nút ngay bên dưới. */
+:where(body:has(main[data-trang="chu"])) .ds-kg { position: relative; }
+:where(body:has(main[data-trang="chu"])) .vach-kg { position: absolute; left: 0; top: 0; width: 3px; border-radius: 2px; background: var(--brand, #e85a0a); pointer-events: none; transition: transform .2s cubic-bezier(.2,0,0,1), height .2s cubic-bezier(.2,0,0,1); }
+@media (max-width: 900px) {
+  :where(body:has(main[data-trang="chu"])) .vach-kg { display: none; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-bottom: 0; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg a { padding: 12px 14px !important; min-height: 48px; font-size: 16px !important; border: 1px solid var(--ke); border-radius: 12px; background: #fff; color: var(--den); }
+  :where(body:has(main[data-trang="chu"])) .ds-kg a .mui { display: none; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg a.dang { border: 2px solid var(--brand, #e85a0a); padding: 11px 13px !important; }
+  :where(body:has(main[data-trang="chu"])) .ds-kg a:last-child:nth-child(even) { grid-column: 1 / -1; }
+  :where(body:has(main[data-trang="chu"])) .khong-gian .than { gap: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) { :where(body:has(main[data-trang="chu"])) .vach-kg { transition: none; } }

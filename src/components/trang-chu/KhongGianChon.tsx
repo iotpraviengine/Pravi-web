@@ -69,10 +69,26 @@ export function KhongGianChon({ ds }: { ds: KhongGianMuc[] }) {
   }, []);
 
   useEffect(choi, [i]);
+  // Astra M02 (14/12): vạch cam trượt tới mục đang chọn (máy tính); điện thoại dùng viền ô (CSS).
+  const dsRef = useRef<HTMLElement>(null);
+  const vach = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const ve = () => {
+      const a = dsRef.current?.querySelectorAll("a")[i];
+      const v = vach.current;
+      if (!a || !v) return;
+      v.style.height = a.offsetHeight + "px";
+      v.style.transform = `translateY(${a.offsetTop}px)`;
+    };
+    ve();
+    addEventListener("resize", ve);
+    return () => removeEventListener("resize", ve);
+  }, [i]);
   const nut = dang.href.startsWith("/cong-trinh") ? "Xem dự án" : "Xem giải pháp";
   return (
     <div className="than">
-      <nav className="ds-kg" aria-label="Không gian" data-hien="">
+      <nav ref={dsRef} className="ds-kg" aria-label="Không gian" data-hien="">
+        <span ref={vach} className="vach-kg" aria-hidden="true" />
         {ds.map((k, idx) => (
           <a
             key={k.loai}
