@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import s from "./ho-so-cong-trinh.module.css";
 
@@ -33,20 +33,81 @@ export function AlbumCongTrinh({ anh, nhom }: { anh: AnhAlbum[]; nhom: string; c
     return () => h.removeEventListener("close", dong);
   }, []);
 
+  // Astra D10 + M06 (14/12): một ảnh lớn + chú thích + trước/sau, hàng ảnh nhỏ có khung cam trượt tới ảnh đang chọn (thay lưới
+  // 7 ảnh lớn). Ảnh lớn bấm mở hộp xem như cũ. Không JavaScript: ảnh lớn là liên kết mở tệp gốc.
+  const [dang, setDang] = useState(0);
+  const hang = useRef<HTMLDivElement>(null);
+  const khung = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const ve = () => {
+      const b = hang.current?.querySelectorAll("button")[dang];
+      const k = khung.current;
+      if (!b || !k) return;
+      k.style.width = b.offsetWidth + "px";
+      k.style.height = b.offsetHeight + "px";
+      k.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+    };
+    ve();
+    addEventListener("resize", ve);
+    return () => removeEventListener("resize", ve);
+  }, [dang]);
+  const chon = (k: number) => {
+    setDang(k);
+    const b = hang.current?.querySelectorAll("button")[k];
+    b?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  const y = anh[dang];
   const x = anh[i];
   return (
     <>
-      {/* Mẫu g2-chi-tiet-du-an: lưới 2 cột figure > .anh > img + figcaption; bấm ảnh mở xem lớn. */}
-      <div className="cap" role="list" aria-label={nhom}>
-        {anh.map((a, k) => (
-          <figure key={a.src + k} role="listitem" data-hien="" style={{ "--i": k % 2 } as CSSProperties}>
-            <a href={a.src} className="anh" onClick={(e) => mo(k, e)} aria-label={`Xem lớn: ${a.chuThich || nhom}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình (thư viện hoặc ảnh bài cũ) */}
-              <img src={a.src} alt={a.chuThich} loading="lazy" decoding="async" />
-            </a>
-            {a.chuThich ? <figcaption>{a.chuThich}</figcaption> : null}
-          </figure>
-        ))}
+      <div className="album-ct" aria-label={nhom} role="group">
+        <figure className="album-lon">
+          <a
+            href={y.src}
+            className="anh"
+            onClick={(e) => {
+              setI(dang);
+              mo(dang, e);
+            }}
+            aria-label={`Xem lớn: ${y.chuThich || nhom}`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh công trình (thư viện hoặc ảnh bài cũ) */}
+            <img key={y.src} src={y.src} alt={y.chuThich} decoding="async" />
+          </a>
+          <figcaption>
+            <span>{y.chuThich || nhom}</span>
+            {anh.length > 1 ? (
+              <span className="album-dk">
+                <button type="button" onClick={() => chon((dang - 1 + anh.length) % anh.length)} aria-label="Ảnh trước">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m15 5-7 7 7 7" />
+                  </svg>
+                </button>
+                <b aria-live="polite">
+                  {dang + 1}/{anh.length}
+                </b>
+                <button type="button" onClick={() => chon((dang + 1) % anh.length)} aria-label="Ảnh sau">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </span>
+            ) : null}
+          </figcaption>
+        </figure>
+        {anh.length > 1 ? (
+          <div className="album-nho-boc">
+            <div className="album-nho" ref={hang}>
+              {anh.map((a, k) => (
+                <button key={a.src + k} type="button" aria-pressed={k === dang} aria-label={`Ảnh ${k + 1}: ${a.chuThich || nhom}`} onClick={() => chon(k)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nhỏ */}
+                  <img src={a.src} alt="" loading="lazy" decoding="async" />
+                </button>
+              ))}
+              <span className="album-khung" ref={khung} aria-hidden="true" />
+            </div>
+          </div>
+        ) : null}
       </div>
       <dialog
         ref={hop}

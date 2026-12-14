@@ -9,7 +9,7 @@ import { dinhDangSo } from "@/lib/dinhDangSo";
 import { absolute } from "@/lib/site";
 
 import XAC_NHAN from "@/components/khung-hub/du-lieu/da-xac-nhan.json";
-import { KhoiDauMo, KhungHub, LienHeGon, Mui } from "@/components/khung-hub/KhungHub";
+import { KhoiDauMo, KhungHub, LienHeGon, Mui, NutZalo } from "@/components/khung-hub/KhungHub";
 import { CHON_CT, TheCongTrinh, type CtThe } from "@/components/khung-hub/TheCongTrinh";
 import { TheTin } from "@/components/khung-hub/TheKhung";
 
@@ -177,7 +177,8 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
               <span aria-hidden="true">/</span>
               <span aria-current="page">{tenNgan}</span>
             </nav>
-            <h1 id="t">{bai.tieuDe || ct.ten}</h1>
+            {/* Astra D10 (14/12): H1 là tên công trình (gọn, đúng chính tả) thay tiêu đề bài cũ viết hoa từng chữ; title SEO giữ nguyên. */}
+            <h1 id="t">{ct.ten || bai.tieuDe}</h1>
           </div>
           {ct.moDau ? <p className="dan">{ct.moDau}</p> : null}
         </div>
@@ -202,16 +203,20 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
               <div />
             )}
             {dongBang.length ? (
-              <table className="bang">
-                <tbody>
-                  {dongBang.map((x) => (
-                    <tr key={x.ten}>
-                      <th>{x.ten}</th>
-                      <td>{x.gt}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="cot-bang">
+                <table className="bang">
+                  <tbody>
+                    {dongBang.map((x) => (
+                      <tr key={x.ten}>
+                        <th>{x.ten}</th>
+                        <td>{x.gt}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {/* Astra D10: nút gửi mặt bằng ngay sau cấu hình, không đợi tới cuối trang. */}
+                <NutZalo className="gui-mb">Gửi ảnh mặt bằng</NutZalo>
+              </div>
             ) : null}
           </div>
         ) : null}
