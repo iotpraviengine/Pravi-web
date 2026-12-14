@@ -528,20 +528,19 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
                 ))}
               </dl>
             ) : null}
+            {/* Astra D07 (14/12): một nút chính hỏi giá qua Zalo; báo giá bằng form, thông số, tài liệu thành liên kết phụ bên dưới. */}
             <div className="hanh-dong" data-sp-moc="">
-              {nutZalo(`Hỏi SKV về ${sp.ten}`)}
-              <a className="nut-vien" href="#ts">
-                Thông số {mui}
-              </a>
-              <a className="nut-vien" href={baoGia}>
-                Yêu cầu báo giá {mui}
-              </a>
+              {nutZalo(`Hỏi giá ${sp.ten}`)}
+            </div>
+            <p className="lien-phu">
+              <a href={baoGia}>Yêu cầu báo giá {mui}</a>
+              <a href="#ts">Thông số {mui}</a>
               {coTaiLieu ? (
-                <a className="nut-vien" href="#tl">
+                <a href="#tl">
                   {catalog.length ? "Tải catalogue" : "Xem tài liệu"} {mui}
                 </a>
               ) : null}
-            </div>
+            </p>
             {coCard && bangHien.length ? (
               <div className="di-kem">
                 <h2>Lưu ý cấu hình</h2>

@@ -90,3 +90,8 @@
 .anh-mo { filter: blur(26px) saturate(.6) brightness(1.18) !important; opacity: .6 !important; }
 .co-nen-mo { background-color: #fff !important; }
 .the .khung.co-nen-mo > img[src*="anh/tin/"], .the .khung.co-nen-mo > img[data-goc*="anh/tin/"], .the-tin .khung.co-nen-mo > img { max-width: 100% !important; max-height: 100% !important; inset: 0 !important; margin: auto !important; }
+
+/* Astra D05 (14/12): thẻ sản phẩm — nhãn hãng nhỏ trên tên, tên 2 dòng giữ chỗ, dòng thông số giữ chỗ để các thẻ cùng hàng bằng nhau. */
+.the.vuong.cam .hang-the { margin: 0 0 2px; font-size: 13px; line-height: 1.3; color: var(--mo, #5d5b56); }
+.the.vuong.cam h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden; min-height: calc(1.3em * 2) !important; }
+.the.vuong.cam .ts-the.trong { min-height: 1.45em; }

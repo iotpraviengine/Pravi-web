@@ -262,3 +262,45 @@ main[data-g2="nhom-sp"] .the.vuong:not(.cam) .khung img { width: 100%; height: 1
 main[data-g2="nhom-sp"] .the.khong-lk:hover { transform: none; box-shadow: none; }
 main[data-g2="nhom-sp"] .the.khong-lk:hover h3 { text-decoration: none; }
 main[data-g2="nhom-sp"] .ten-hang { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+/* ===== Astra D07 (rà soát 14/12, Mạnh duyệt "Làm 6 việc"): đầu trang chi tiết sản phẩm gọn hơn =====
+   Máy tính: ảnh 48 / chữ 52, ảnh nhỏ một hàng. Điện thoại: tên + mô tả trước ảnh, đường dẫn một dòng cuộn ngang.
+   Một nút chính (Zalo hỏi giá), báo giá / thông số / tài liệu là liên kết phụ. Ảnh nhỏ đang chọn: khung cam. */
+main[data-g2="ct-sp"] .sp-chinh { grid-template-columns: 48fr 52fr; }
+main[data-g2="ct-sp"] .bo-anh { max-width: 600px; }
+main[data-g2="ct-sp"] .anh-nho { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(64px, 1fr); overflow-x: auto; scrollbar-width: thin; }
+main[data-g2="ct-sp"] .anh-nho button { transition: border-color .2s cubic-bezier(.2,0,0,1), box-shadow .2s cubic-bezier(.2,0,0,1); }
+main[data-g2="ct-sp"] .anh-nho button[aria-pressed="true"] { border: 2px solid var(--brand, #e85a0a); }
+main[data-g2="ct-sp"] .lien-phu { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; }
+main[data-g2="ct-sp"] .lien-phu a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 15px; border-bottom: 1px solid transparent; }
+main[data-g2="ct-sp"] .lien-phu a:hover { color: var(--brand, #e85a0a); }
+main[data-g2="ct-sp"] .lien-phu .mui { width: 14px; height: 14px; transition: transform .16s cubic-bezier(.2,0,0,1); }
+main[data-g2="ct-sp"] .lien-phu a:hover .mui { transform: translateX(3px); }
+@media (max-width: 900px) {
+  main[data-g2="ct-sp"] .sp-chinh { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  main[data-g2="ct-sp"] .bo-anh { min-width: 0; width: 100%; }
+  main[data-g2="ct-sp"] .sp-chu { display: contents; }
+  main[data-g2="ct-sp"] .sp-chu > * { order: 3; }
+  main[data-g2="ct-sp"] .sp-chu > :is(.nhan, h1, .nguon.ngung) { order: 1; }
+  main[data-g2="ct-sp"] .sp-chu > .dan { order: 1; margin-top: 10px !important; margin-bottom: 18px; }
+  main[data-g2="ct-sp"] .bo-anh { order: 2; max-width: none; }
+  main[data-g2="ct-sp"] .sp-chu > .nhan { margin-bottom: 6px; }
+  main[data-g2="ct-sp"] .anh-nho { grid-auto-columns: 64px; }
+  main[data-g2="ct-sp"] .hanh-dong .nut-zalo { flex: 1; justify-content: center; }
+  main[data-g2="ct-sp"] > section.khoi[data-khoi-dau] > .duong { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin-bottom: 4px; }
+  main[data-g2="ct-sp"] > section.khoi[data-khoi-dau] > .duong::-webkit-scrollbar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main[data-g2="ct-sp"] .anh-nho button, main[data-g2="ct-sp"] .lien-phu .mui { transition: none; }
+}
+
+/* ===== Astra D06 + M04 (14/12): ô tìm theo mã trên lưới /san-pham/; lưới mờ nhẹ khi đang lọc rồi hiện lại 150ms ===== */
+main[data-g2="san-pham"] .cot-kq > .tim-form { margin-bottom: 14px; }
+main[data-g2="san-pham"] .tim-sp { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 6px 0 16px; border-radius: 12px; background: #fff; border: 2px solid var(--ke-nhe, rgba(20,20,19,.08)); color: var(--mo); }
+main[data-g2="san-pham"] .tim-sp:focus-within { border-color: var(--den); }
+main[data-g2="san-pham"] .tim-sp svg { width: 18px; height: 18px; flex: none; }
+main[data-g2="san-pham"] .tim-sp input { flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; font: 400 16px var(--font); color: var(--den); outline: none; }
+main[data-g2="san-pham"] .tim-sp input::-webkit-search-cancel-button { display: none; }
+main[data-g2="san-pham"] .luoi-sp-moi { transition: opacity .15s ease-out; }
+main[data-g2="san-pham"] .luoi-sp-moi[aria-busy="true"] { opacity: .65; }
+@media (prefers-reduced-motion: reduce) { main[data-g2="san-pham"] .luoi-sp-moi { transition: none; } }

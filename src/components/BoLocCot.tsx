@@ -246,6 +246,16 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
       </form>
 
       <div className="cot-kq">
+        {/* Astra D06 (14/12): ô tìm theo tên / mã ngay trên lưới (515 sản phẩm), gửi tới /tim-kiem/ như ô ở trang nhóm. */}
+        <form className="tim-form" action="/tim-kiem/" method="get" role="search">
+          <label className="tim-sp">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <input type="search" name="q" placeholder="Tìm tên hoặc mã, ví dụ P20, VX1000" aria-label="Tìm sản phẩm theo tên hoặc mã" autoComplete="off" />
+          </label>
+        </form>
         <div className="thanh-kq">
           <button ref={nutMo} type="button" className="mo-loc" aria-controls="bo-loc" aria-expanded={moTam} onClick={() => datMoTam(true)}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
