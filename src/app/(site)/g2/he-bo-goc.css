@@ -1,0 +1,58 @@
+/* ===== Astra 6.3 rà lại 17/12 (Mạnh: "bảo astra làm lại") — nạp sau cùng =====
+   1. Hệ bo góc: lưới 4px, 5 bậc như module LED ghép thành màn lớn; bo lồng = bo ngoài − khoảng đệm (24 → đệm 8 → 16 → đệm 8 → 8).
+      Ngoại lệ hình học: nút tròn thật (tìm kiếm, trước/sau, Zalo nổi) giữ 50%. */
+:root {
+  --bo-xs: 4px;   /* chip, nhãn, ảnh rất nhỏ */
+  --bo-sm: 8px;   /* nút, ô nhập, ảnh nhỏ, ảnh trong thẻ */
+  --bo-md: 12px;  /* ảnh đứng riêng, ảnh đầu trang, hộp nhỏ */
+  --bo-lg: 16px;  /* thẻ, ô trong khối */
+  --bo-xl: 24px;  /* khung trang, khối, chân trang */
+  --bo: var(--bo-xl);
+  --bo-2: var(--bo-lg);
+  --radius-sm: var(--bo-sm); --radius-md: var(--bo-md); --radius-lg: var(--bo-lg); --radius-xl: var(--bo-xl);
+}
+@media (max-width: 900px) { :root { --bo: var(--bo-xl); --bo-2: var(--bo-lg); } }
+
+/* Nút và ô nhập: 8px thay viên thuốc */
+:is(.nut-zalo, .nut-vien, .nut-den, .mo-loc, .xoa-tim, .tim-sp, .o-tim-form, .sx select, select, input[type="search"], .album-dk button, .lien-phu a) { border-radius: var(--bo-sm) !important; }
+/* Chip lọc, nhãn, phân trang */
+:is(.loc a, .gp-nhanh a, .chon, .phan-trang a, .phan-trang span, .the-sp .nhan, .nhan-sp) { border-radius: var(--bo-xs) !important; }
+/* Menu đầu trang: khung 12, mục 8 */
+:is(.dau nav, .dau-noi nav) { border-radius: var(--bo-md) !important; }
+:is(.dau nav a, .dau-noi nav a) { border-radius: var(--bo-sm) !important; }
+/* Thẻ 16, ảnh trong thẻ lùi 8px → 8 */
+.the { border-radius: var(--bo-lg) !important; }
+.the .khung { border-radius: var(--bo-sm) !important; }
+.the:not(.o-toi):not(.o-sang) .khung { margin: 8px 8px 0 !important; }
+/* Ảnh đứng riêng và ảnh đầu trang 12 */
+:is(.anh-dau-gp, .anh-dau, .bo-anh .anh-lon, .album-lon .anh, .cap .anh, .anh-kg .kg-khung) { border-radius: var(--bo-md) !important; }
+:is(.anh-nho button, .anh-nho a, .album-nho button, .album-khung) { border-radius: var(--bo-sm) !important; }
+
+/* 2. Nút hỏi giá / gửi mặt bằng: đen gọn thay cam lớn (Mạnh 17/12 không thích nút cam) */
+.nut-zalo { background: #202020 !important; color: #fff; min-height: 48px; padding: 0 20px; font-size: 15px; }
+.nut-zalo:hover { background: #383838 !important; }
+.nut-zalo .cham-zalo { width: 20px; height: 20px; font-size: 6px; }
+main[data-g2="ct-sp"] .hanh-dong .nut-zalo { flex: none !important; width: auto; }
+
+/* 3. Bỏ nút tròn mũi tên trên mọi thẻ: cả thẻ là một liên kết; rê chuột gạch chân tên (nổi + viền cam giữ như 12/12) */
+.the:not(.o-toi):not(.o-sang):not(.the-them)::after { display: none !important; }
+.the:not(.o-toi):not(.o-sang) h3 { padding-right: 0 !important; }
+@media (hover: hover) { .the:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } }
+.the:focus-visible { outline: 2px solid var(--brand, #e85a0a); outline-offset: 3px; }
+
+/* 4. Thẻ gọn: tên + 1 dòng mô tả dưới ảnh */
+.the .mo-the { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--mo, #626262); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.the-gon .chu h3 { font-size: 20px; }
+@media (max-width: 900px) { .the-gon .chu h3 { font-size: 17px; } .the .mo-the { font-size: 13px; } }
+
+/* 5. Trang giải pháp: H1 không ngắt "Màn / hình LED"; khối thiết bị trên điện thoại thành hàng gọn ảnh 72px */
+main .dau-gp { --c-h1: clamp(40px, 4vw, 58px); }
+main .dau-gp h1 { max-width: 14ch; text-wrap: balance; }
+@media (max-width: 900px) {
+  .he-thong .o-ht { grid-template-columns: 1fr !important; gap: 8px !important; }
+  .he-thong .o-ht > a { display: grid !important; grid-template-columns: 72px 1fr; column-gap: 14px; align-items: start; padding: 12px !important; }
+  .he-thong .o-ht > a .so { display: none; }
+  .he-thong .o-ht > a .anh-o { grid-row: 1 / 3; width: 72px !important; height: 72px !important; margin: 0 !important; object-fit: contain; border-radius: var(--bo-sm); }
+  .he-thong .o-ht > a h3 { margin: 0 !important; font-size: 17px !important; }
+  .he-thong .o-ht > a p { margin: 2px 0 0 !important; font-size: 14px; }
+}

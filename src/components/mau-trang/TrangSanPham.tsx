@@ -530,7 +530,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
             {/* Astra D07 (14/12): một nút chính hỏi giá qua Zalo; báo giá bằng form, thông số, tài liệu thành liên kết phụ bên dưới. */}
             <div className="hanh-dong" data-sp-moc="">
-              {nutZalo(`Hỏi giá ${sp.ten}`)}
+              {nutZalo("Nhận báo giá qua Zalo")}
             </div>
             <p className="lien-phu">
               <a href={baoGia}>Yêu cầu báo giá {mui}</a>

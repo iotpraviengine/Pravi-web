@@ -85,9 +85,10 @@ export async function TrangKhongGianG2({
     <KhungHub trang="kg">
       <JsonLd nodes={[{ "@type": "CollectionPage", "@id": `${url}#nhom`, name: n.ten, url, ...(n.moTa ? { description: n.moTa } : {}) }]} />
       <KhoiDauKhongGian ten={n.ten} slug={n.slug} gioiThieu={gioiThieu} viTri={viTri} anhDuPhong={anhDuPhong} />
+      {/* Astra 17/12: công trình thật là bằng chứng mạnh nhất, đưa lên ngay sau phần mở đầu. */}
+      <KhoiDuAnKhongGian d={d} loai={loai} tenNgan={tenNgan} />
       <KhoiNhuCau cauHinh={nd?.cauHinh ?? []} tenNgan={tenNgan} />
       <KhoiHeThong d={d} tenKhongGian={thuong(n.ten)} tenNgan={tenNgan} />
-      <KhoiDuAnKhongGian d={d} loai={loai} tenNgan={tenNgan} />
       <KhoiHoiKhongGian ds={hoiDap} />
       <LienHeGon
         tieuDe={`Gửi mặt bằng ${thuong(tenNgan)}`}

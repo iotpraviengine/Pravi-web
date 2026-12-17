@@ -104,7 +104,7 @@ export async function TrangGiaiPhapTong({ doc }: { doc: Record<string, unknown> 
               i={i}
               href={x.href}
               ten={x.ten}
-              cau={x.cau}
+              moTa={x.phamVi}
               anh={
                 x.anh ? (
                   // T087 (08/12): ô rộng ≤ 46vw (điện thoại) / ~280 px (máy tính) — cỡ 600 px đủ nét ở màn 3x.

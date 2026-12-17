@@ -25,6 +25,7 @@ import "./g2/trang-chung.css";
 import "./g2/menu-san-pham.css";
 // Khối dưới chuột / focus nổi lên viền cam (Mạnh 12/12: "chuột đi đến đâu thì nổi các khối lên").
 import "./g2/hover-hanh-trinh.css";
+import "./g2/he-bo-goc.css";
 import s from "./khung.module.css";
 
 // Font có đủ dấu tiếng Việt, tải về và phục vụ từ chính site (hiến pháp III).

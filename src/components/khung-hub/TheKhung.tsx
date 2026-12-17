@@ -47,22 +47,6 @@ function Logo({ anhUrl, luon = false }: { anhUrl?: string | null; luon?: boolean
   );
 }
 
-/** Xuống dòng theo cụm: "TIỆC CƯỚI, / NHÀ HÀNG" chứ không "TIỆC CƯỚI, NHÀ / HÀNG" (hàm `cum` của g2-khuon.js). */
-function Cum({ t }: { t: string }) {
-  if (!t.includes(",")) return <>{t}</>;
-  const ds = t.split(/,\s*/);
-  return (
-    <>
-      {ds.map((x, i) => (
-        <Fragment key={x + i}>
-          {i > 0 ? ", " : null}
-          <span className="cum">{x}</span>
-        </Fragment>
-      ))}
-    </>
-  );
-}
-
 const kieu = (i: number) => ({ "--i": i % 3 }) as CSSProperties;
 
 /** Ảnh thẻ: `<img>` có srcset từ các cỡ WordPress đã sinh sẵn, width/height thật. */
@@ -78,36 +62,21 @@ export async function AnhThe({ src, alt = "", sizes = "(min-width: 1100px) 380px
  * Thẻ Giải pháp (mẫu g2-giai-phap): ảnh 4:3 + logo trên MỌI thẻ + dải "SKV Group · Giải pháp" và câu ngắn; dưới ảnh: câu + tên không gian.
  * `anh` là phần tử ảnh đã dựng (AnhThe hoặc img).
  */
-export function TheGiaiPhap({ href, anh, ten, cau, i }: { href: string; anh: ReactNode; ten: string; cau?: string; i: number }) {
+export function TheGiaiPhap({ href, anh, ten, moTa, i }: { href: string; anh: ReactNode; ten: string; moTa?: string; i: number }) {
+  // Astra 17/12 (Mạnh: thẻ rối): bỏ dải kem cong + "SKV Group · Giải pháp" + câu khẩu hiệu đè ảnh; ảnh thật để trọn, dưới ảnh là
+  // tên không gian và phạm vi dùng (dữ liệu sẵn có), tối đa 2 dòng.
   return (
-    <a className="the the-43 co-dai-gp" data-hien="" style={kieu(i)} href={href}>
+    <a className="the the-43 the-gon" data-hien="" style={kieu(i)} href={href}>
       <div className="khung">
         {anh}
         <Logo luon />
-        <div className="khuon-dai" aria-hidden="true">
-          <i className="kt">SKV Group · Giải pháp</i>
-          <span className="lon">
-            <span className="lon-chu">
-              <Cum t={ten} />
-            </span>
-          </span>
-          {cau ? <span className="ts">{cau}</span> : null}
-        </div>
       </div>
       <div className="chu">
-        {cau ? <p className="phu">{cau}</p> : null}
         <h3>{ten}</h3>
+        {moTa ? <p className="mo-the">{moTa}</p> : null}
       </div>
     </a>
   );
-}
-
-/** Địa điểm trên dải (g2-khuon.js): từ phần sau " tại " của tên — "Ecopark · Hưng Yên"; không có thì dùng địa điểm của công trình. */
-function diaTrenDai(ten: string, diaDiem?: string | null) {
-  const noi = (ten.split(/ tại /i)[1] || diaDiem || "").trim();
-  const phan = noi.split(",").map((x) => x.trim()).filter(Boolean);
-  const chon = (phan[0] || "").replace(/^(khu đô thị|nhà hàng)\s+/i, "").replace(/\s+huyện\s+/i, " ");
-  return phan.length > 1 ? chon + " · " + phan[phan.length - 1] : chon;
 }
 
 /**
@@ -125,7 +94,6 @@ export function TheDuAn({
   namDeXuat,
   loai,
   loaiDeXuat,
-  diaDiem,
   ghiChu,
   i,
 }: {
@@ -143,7 +111,6 @@ export function TheDuAn({
   ghiChu?: ReactNode;
   i: number;
 }) {
-  const dia = diaTrenDai(ten, diaDiem);
   // Mạnh 12/12: dữ liệu chưa xác nhận thì BỎ khỏi thẻ (không ghi "chưa rõ năm", "Loại thiết bị: chưa xác nhận").
   // Đề xuất vẫn chỉ hiện ở chế độ duyệt ?ghichu (lớp cx-dx).
   const namNhan = nam ? nam : namDeXuat ? <span className="cx-dx">{namDeXuat}</span> : null;
@@ -153,35 +120,15 @@ export function TheDuAn({
       <div className="khung">
         {anh}
         <Logo anhUrl={anhUrl} />
-        <div className="khuon-dai" aria-hidden="true">
-          <i className="kt">
-            SKV Group
-            {nam ? <> · {nam}</> : namDeXuat ? <span className="cx-dx"> · {namDeXuat}</span> : null}
-          </i>
-          <span className="lon">
-            <span className="lon-chu">
-              <Cum t={kgTen} />
-            </span>
-          </span>
-          {loai ? (
-            <span className="ts">{loai}</span>
-          ) : loaiDeXuat ? (
-            <span className="ts">
-              <span className="cx-dx">{loaiDeXuat}</span>
-            </span>
-          ) : null}
-          {dia ? <span className="dia">{dia}</span> : null}
-        </div>
       </div>
+      {/* Astra 17/12: bỏ dải kem đè ảnh; không gian · loại màn · năm thành một dòng dưới tên. */}
       <div className="chu">
-        <p className="nhan-da chi-dt">
-          <span className="kg-dt">
-            {kgTen}
-            {coNam ? <>&nbsp;·&nbsp;</> : null}
-          </span>
-          {namNhan}
-        </p>
         <h3>{ten}</h3>
+        <p className="mo-the">
+          {kgTen}
+          {loai ? <> · {loai}</> : loaiDeXuat ? <span className="cx-dx"> · {loaiDeXuat}</span> : null}
+          {coNam ? <> · {namNhan}</> : null}
+        </p>
         {ghiChu}
       </div>
     </>
