@@ -122,9 +122,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
     .map((h) => ({ ten: h.ten.trim(), giaTri: h.giaTri.trim(), nguonTaiLieu: h.nguonTaiLieu as HangThongSo["nguonTaiLieu"], trangThai: "da-doi-chieu" as const }));
   const tsnbKq = tsnbGoc.length ? await thongSoHopLe(payload, tsnbGoc, sp.thuongHieu) : null;
   const thongSoNoiBat = tsnbKq?.hang ?? [];
-  // Nguồn của bảng "Thông số chính" chọn tay: tài liệu hãng của hàng đầu tiên còn hợp lệ.
-  const idTlTsnb = thongSoNoiBat[0] ? String(typeof thongSoNoiBat[0].nguonTaiLieu === "object" && thongSoNoiBat[0].nguonTaiLieu ? (thongSoNoiBat[0].nguonTaiLieu as { id: number | string }).id : thongSoNoiBat[0].nguonTaiLieu) : "";
-  const tlTsnb = idTlTsnb ? tsnbKq?.taiLieu.get(idTlTsnb) : undefined;
   const idNhom = idsCua(sp.nhom);
   const idLienQuan = idsCua(sp.lienQuan).filter((x) => String(x) !== String(sp.id));
 
@@ -333,7 +330,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   );
   const tenVideo = await Promise.all(video.map((id) => tieuDeVideo(id)));
   const url = absolute(duongDanChuan(sp.slug));
-  const baoGia = `/bao-gia/?sp=${encodeURIComponent(sp.slug)}`;
   // Thẻ sản phẩm dưới cùng: bỏ thẻ không có ảnh (ô xám trống làm dải trông dở dang).
   const coAnhThe = (x: { anh?: unknown }) => Array.isArray(x.anh) && x.anh.some((a) => a && typeof a === "object" && (a as { url?: string }).url);
   // Tối đa 6 thẻ (điện thoại: một hàng vuốt ngang); máy tính vẫn hiện 4 thẻ đầu (CSS ẩn thẻ 5–6).
@@ -528,35 +524,15 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
                 ))}
               </dl>
             ) : null}
-            {/* Astra D07 (14/12): một nút chính hỏi giá qua Zalo; báo giá bằng form, thông số, tài liệu thành liên kết phụ bên dưới. */}
+            {/* Mạnh 17/12 "quá nhiều dữ liệu thừa": chỉ một nút; thông số, tài liệu, nguồn đã có ngay ở các mục bên dưới. */}
             <div className="hanh-dong" data-sp-moc="">
               {nutZalo("Nhận báo giá qua Zalo")}
             </div>
-            <p className="lien-phu">
-              <a href={baoGia}>Yêu cầu báo giá {mui}</a>
-              <a href="#ts">Thông số {mui}</a>
-              {coTaiLieu ? (
-                <a href="#tl">
-                  {catalog.length ? "Tải catalogue" : "Xem tài liệu"} {mui}
-                </a>
-              ) : null}
-            </p>
             {coCard && bangHien.length ? (
               <div className="di-kem">
                 <h2>Lưu ý cấu hình</h2>
                 <p>Mức tối đa khi lắp đủ card tương ứng; card chọn theo cấu hình từng công trình.</p>
               </div>
-            ) : null}
-            {bangHien.length ? (
-              <p className="nguon">
-                {thongSoNoiBat.length >= 2 && tlTsnb
-                  ? `Thông số chính theo tài liệu ${tlTsnb.ten}${tlTsnb.tenBan && /^v?\d/i.test(tlTsnb.tenBan) ? `, ${tlTsnb.tenBan}` : ""}`
-                  : congKhai.length && nguon[0]
-                    ? `Thông số theo tài liệu ${coHang ? hang!.ten : "hãng"}${nguon[0].tenBan && /^v?\d/i.test(nguon[0].tenBan) ? `, ${nguon[0].tenBan}` : ""}`
-                    : congKhai.length
-                      ? "Thông số theo tài liệu hãng"
-                      : "Thông số SKV tổng hợp, chưa đối chiếu tài liệu hãng"}
-              </p>
             ) : null}
             {coPhanPhoi ? (
               <p className="nguon">
