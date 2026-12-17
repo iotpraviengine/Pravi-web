@@ -217,62 +217,25 @@ const LogoKhuon = () => (
   </span>
 );
 
-/** Chữ trên dải khuôn của thẻ Dự án: loại không gian (to), cấu hình màn lấy từ tên (P3 indoor…), nơi lắp đặt, năm — chỉ dùng chữ có sẵn (như g2-khuon.js). */
-function daiDuAn(ten: string, kg: string | null, nam: number | null) {
+/** Dòng dưới tên thẻ Dự án (Astra 17/12, như TheDuAn ở khung-hub): không gian · loại màn lấy từ tên (bỏ nếu tên đã có) · năm. */
+function dongDuAn(ten: string, kg: string | null, nam: number | null) {
   const p = ten.match(/P\d+(?:\.\d+)?(?:\s+(?:indoor|outdoor))?/i);
-  const phan = (ten.split(/ tại /i)[1] || "")
-    .trim()
-    .split(",")
-    .map((x) => x.trim())
-    .filter(Boolean);
-  const chon = (phan[0] || "").replace(/^(khu đô thị|nhà hàng)\s+/i, "").replace(/\s+huyện\s+/i, " ");
-  return {
-    kt: nam ? `SKV Group · ${nam}` : "SKV Group",
-    dong1: kg || "Dự án",
-    ts: p ? `Màn LED ${p[0]}` : "Màn hình LED",
-    dia: phan.length > 1 ? `${chon} · ${phan[phan.length - 1]}` : chon,
-  };
+  return [kg, p && !ten.toLowerCase().includes(p[0].toLowerCase()) ? `Màn LED ${p[0]}` : null, nam ? String(nam) : null].filter(Boolean).join(" · ");
 }
 
 function TheDuAn({ ct, anh, href }: Awaited<ReturnType<typeof docDuLieuTrangChu>>["congTrinh"][number]) {
   const kg = nhanKhongGian(ct.loaiKhongGian);
   const nam = namCua(ct);
-  const d = daiDuAn(ct.ten, kg, nam);
-  const cum = d.dong1.includes(",") ? d.dong1.split(/,\s*/) : null;
+  const dong = dongDuAn(ct.ten, kg, nam);
   return (
     <a className="the" data-hien="" href={href}>
       <div className="khung">
         <img src={anh} alt={ct.ten} loading="lazy" decoding="async" width={1280} height={720} />
         {coDauSkvLighting(anh) ? null : <LogoKhuon />}
-        <div className="khuon-dai" aria-hidden="true">
-          <i className="kt">{d.kt}</i>
-          <span className="lon">
-            <span className="lon-chu">
-              {cum
-                ? cum.map((c, i) => (
-                    <span key={c}>
-                      {i ? ", " : null}
-                      <span className="cum">{c}</span>
-                    </span>
-                  ))
-                : d.dong1}
-            </span>
-          </span>
-          <span className="ts">{d.ts}</span>
-          {d.dia ? <span className="dia">{d.dia}</span> : null}
-        </div>
       </div>
       <div className="chu">
-        {kg || nam ? (
-          <p className="nhan-da chi-dt">
-            <span className="kg-dt">
-              {kg}
-              {kg && nam ? "\u00a0·\u00a0" : null}
-            </span>
-            {nam || ""}
-          </p>
-        ) : null}
         <h3>{ct.ten}</h3>
+        {dong ? <p className="mo-the">{dong}</p> : null}
       </div>
     </a>
   );

@@ -56,3 +56,28 @@ main .dau-gp h1 { max-width: 14ch; text-wrap: balance; }
   .he-thong .o-ht > a h3 { margin: 0 !important; font-size: 17px !important; }
   .he-thong .o-ht > a p { margin: 2px 0 0 !important; font-size: 14px; }
 }
+
+/* ===== Astra tự xem 17/12: 5 lỗi rõ ===== */
+/* Bo góc còn lệch (đo bằng CSS tính toán) */
+html body main .luoi-the > .the { border-radius: var(--bo-lg) !important; }
+html body main .luoi-the > .the .khung { border-radius: var(--bo-sm) !important; }
+html body :is(.khoi, .khoi.mo-dau, .khoi.khong-gian, .chan-trang) { border-radius: var(--bo-xl) !important; }
+html body :is(.mo-khung, .o-ht > a .anh-o) { border-radius: var(--bo-md) !important; }
+html body :is(.trang-so a, .trang-so span, .tt-muc) { border-radius: var(--bo-xs) !important; }
+html body :is(.tim-ts, .tt-xem, .ts button[class*="NutChepBaoGia"], [class*="NutChepBaoGia"] button) { border-radius: var(--bo-sm) !important; }
+html body :is(.tt-lon .khung, .tt-nho .khung) { border-radius: var(--bo-sm) !important; }
+html body .cham-zalo { border-radius: var(--bo-xs) !important; }
+html body :is(header.dau, .dau-noi) { border-radius: var(--bo-md) !important; }
+html body main[data-g2="nhom-sp"] .cong-cu { border-radius: var(--bo-lg) !important; }
+/* Khung cam album: chỉ hiện khi đã đo xong; ảnh đang chọn có viền riêng phòng khi chưa đo */
+main[data-trang="ct"] .album-khung:not([style*="width"]) { display: none; }
+main[data-trang="ct"] .album-nho button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--brand, #e85a0a); }
+
+/* Trang nhóm sản phẩm: khối lọc không được nở theo hàng chip (ô tìm 966px trong màn 390) */
+main[data-g2="nhom-sp"] .cong-cu { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+main[data-g2="nhom-sp"] .cong-cu > *, main[data-g2="nhom-sp"] .hang-loc, main[data-g2="nhom-sp"] .tim-form { min-width: 0; max-width: 100%; }
+main[data-g2="nhom-sp"] .tim-sp { width: 100%; box-sizing: border-box; }
+@media (max-width: 900px) {
+  main[data-g2="nhom-sp"] .hang-loc { width: 100%; }
+  main[data-g2="nhom-sp"] .cong-cu .loc { width: 100%; }
+}

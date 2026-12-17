@@ -679,7 +679,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                   <ol>
                     {mucLucDu.map((m) => (
                       <li key={m.id}>
-                        <a href={`#${m.id}`}>{m.ten}</a>
+                        <a href={`#${m.id}`}>{m.ten.replace(/^\s*\d+\s*[.)]\s*/, "")}</a>
                       </li>
                     ))}
                   </ol>

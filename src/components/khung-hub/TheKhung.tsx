@@ -126,7 +126,7 @@ export function TheDuAn({
         <h3>{ten}</h3>
         <p className="mo-the">
           {kgTen}
-          {loai ? <> · {loai}</> : loaiDeXuat ? <span className="cx-dx"> · {loaiDeXuat}</span> : null}
+          {loai && !ten.toLowerCase().includes(loai.toLowerCase()) ? <> · {loai}</> : loai ? null : loaiDeXuat ? <span className="cx-dx"> · {loaiDeXuat}</span> : null}
           {coNam ? <> · {namNhan}</> : null}
         </p>
         {ghiChu}

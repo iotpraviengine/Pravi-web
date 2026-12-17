@@ -125,6 +125,9 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
   const namXacNhan = ct.nam ?? ((XAC_NHAN as { nam: Record<string, string> }).nam[String(ct.id)] ? Number((XAC_NHAN as { nam: Record<string, string> }).nam[String(ct.id)]) : null);
   const hangMucSkv = ct.vaiTro === "cung-cap" ? [ct.hangMuc, "cung cấp thiết bị cho đối tác"].filter(Boolean).join(" — ") : (ct.hangMuc ?? "");
   const ketQuaNgan = ct.ketQua?.length === 1 && ct.ketQua[0].doan.length <= 140 ? ct.ketQua[0].doan : null;
+  // Astra 17/12 (chữ lặp): đoạn "Giải pháp" chỉ kể lại thiết bị đã có trong bảng cấu hình (≥2 thiết bị, ngắn) thì không nhắc lại.
+  const tbCauHinh = (ct.cauHinh ?? []).map((c) => c.thietBi.trim().toLowerCase()).filter((x) => x.length >= 3);
+  const giaiPhapLoc = (ct.giaiPhap ?? []).filter((g) => !(g.doan.length <= 220 && tbCauHinh.filter((t) => g.doan.toLowerCase().includes(t)).length >= 2));
   const ungVien: { ten: string; gt: string }[] = [
     { ten: "Không gian", gt: nhanKhongGian(ct.loaiKhongGian) ?? "" },
     { ten: "Địa điểm", gt: viTriLap ?? ct.diaDiem ?? "" },
@@ -140,11 +143,12 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
     ...ungVien.filter((x) => !daNeu.has(x.ten)),
     ...(ct.thongTinNhanh ?? []).filter((t) => t.nhan !== "Vị trí lắp").map((t) => ({ ten: t.nhan, gt: t.giaTri })),
     ...(ct.cauHinh ?? []).map((c) => ({ ten: c.hangMuc, gt: c.thietBi })),
-    ...(ketQuaNgan ? [{ ten: "Kết quả bàn giao", gt: ketQuaNgan }] : []),
+    // Bỏ "Kết quả bàn giao" khi chỉ nhắc lại một giá trị đã có (vd "Hoàn thiện trong 02 ngày" ↔ Thời gian thi công 02 ngày).
+    ...(ketQuaNgan && !(ct.thongTinNhanh ?? []).some((t) => t.giaTri.trim().length >= 2 && ketQuaNgan.toLowerCase().includes(t.giaTri.trim().toLowerCase())) ? [{ ten: "Kết quả bàn giao", gt: ketQuaNgan }] : []),
   ].filter((x, i, ds) => x.gt.trim() && x.ten.trim() && ds.findIndex((y) => y.ten === x.ten) === i && !meta.some((m) => m.gt.trim().toLowerCase() === x.gt.trim().toLowerCase()));
   const loaiTuVan = /đèn chiếu|đèn sân khấu/i.test(ct.ten) && !/LED/.test(ct.ten) ? "Đèn sân khấu" : "Màn hình LED";
   const [tuongTu, baiVe] = await Promise.all([congTrinhTuongTu(payload, ct), baiVeDuAn(payload, ct, bai.id)]);
-  const coCongViec = Boolean(ct.yeuCau?.length || ct.giaiPhap?.length || (ct.ketQua?.length && !ketQuaNgan) || bang.length);
+  const coCongViec = Boolean(ct.yeuCau?.length || giaiPhapLoc.length || (ct.ketQua?.length && !ketQuaNgan) || bang.length);
   // Mục cuối của đường dẫn: tên nơi lắp ("nhà hàng Mỹ Hạnh Garden") thay cho cả tên dự án dài.
   const tenNgan = ct.ten.split(/ tại /i)[1]?.split(",")[0]?.trim() || ct.ten;
   const tenLienHe = nhanKhongGian(ct.loaiKhongGian);
@@ -238,11 +242,11 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
                   </div>
                 </li>
               ) : null}
-              {ct.giaiPhap?.length ? (
+              {giaiPhapLoc.length ? (
                 <li>
                   <h3>Giải pháp</h3>
                   <div>
-                    <Doan ds={ct.giaiPhap} />
+                    <Doan ds={giaiPhapLoc} />
                   </div>
                 </li>
               ) : null}

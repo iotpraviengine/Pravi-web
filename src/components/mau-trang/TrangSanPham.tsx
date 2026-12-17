@@ -585,7 +585,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
         <section className="khoi trang gioi-thieu" id="gioi-thieu" aria-labelledby="gt">
           <div className="dau-muc" data-hien="">
             <div>
-              <p className="nhan">Giới thiệu</p>
               <h2 id="gt">Giới thiệu {sp.ten}</h2>
             </div>
           </div>
