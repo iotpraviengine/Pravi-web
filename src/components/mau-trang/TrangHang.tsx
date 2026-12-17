@@ -84,7 +84,10 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
   const soKho = theoHang.length;
   for (const sp of theoHang) tapHang.add(sp.id);
   // Sản phẩm tiêu biểu: đúng thứ tự trong CMS, chỉ sản phẩm công khai của chính hãng, tối đa 8.
-  const ids = (th?.sanPhamTieuBieu ?? []).map(idCua).filter((i) => tapHang.has(i)).slice(0, 8);
+  const ids = (th?.sanPhamTieuBieu ?? [])
+    .map(idCua)
+    .filter((i) => tapHang.has(i))
+    .slice(0, 8);
   const [spR, tsR] = await Promise.all([
     ids.length ? laySanPhamCongKhai({ id: { in: ids } }, 8, 1) : Promise.resolve({ docs: [], tong: 0 }),
     // Thông số đọc bằng quyền khách: hook afterRead chỉ trả hàng công khai có nguồn hợp lệ (src/lib/nguonHopLe.ts).
@@ -109,10 +112,6 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
   );
 
   const spIds = dsHang.map((x) => x.id);
-  const [soTaiLieu, soBai] = await Promise.all([
-    th ? payload.count({ collection: "tai-lieu", where: { and: [{ hang: { equals: th.id } }, { file: { exists: true } }] }, overrideAccess: false }).then((r) => r.totalDocs) : Promise.resolve(0),
-    spIds.length ? payload.count({ collection: "bai-viet", where: { sanPhamLienQuan: { in: spIds } }, overrideAccess: false }).then((r) => r.totalDocs) : Promise.resolve(0),
-  ]);
   const giaiPhap = giaiPhapCuaHang(cay, dsHang);
 
   const coGiay = th ? phanPhoiHien(th) : false;
@@ -140,13 +139,13 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
   const khoHang = th && nc.hangTheoSlug.has(th.slug) ? `/san-pham/?hang=${encodeURIComponent(th.slug)}` : null;
   // Số trên liên kết đếm đúng như kho đếm khi lọc hãng (theo thương hiệu của sản phẩm) — hai nơi luôn cùng một số.
 
-  const dieuHuong = [
-    ...(docs.length || khoHang ? [{ href: "#san-pham", nhan: "Sản phẩm" }] : []),
-    ...(giaiPhap.length ? [{ href: "#giai-phap-hang", nhan: "Giải pháp" }] : []),
-    ...(soTaiLieu ? [{ href: "#tai-lieu-hang", nhan: "Tài liệu" }] : []),
-    ...(soBai ? [{ href: "#bai-lien-quan-nhom", nhan: "Bài viết" }] : []),
-  ];
-  const chuThichGiay = [hs?.phamVi, hs?.donViCap && `Cấp bởi ${hs.donViCap}`, hs?.hieuLucTu && hs?.hieuLucDen ? `Hiệu lực ${ngayVN(hs.hieuLucTu)} – ${ngayVN(hs.hieuLucDen)}` : null]
+  const chuThichGiay = [
+    hs?.phamVi,
+    hs?.donViCap && `Cấp bởi ${hs.donViCap}`,
+    hs?.hieuLucTu && hs?.hieuLucDen ? `Hiệu lực ${ngayVN(hs.hieuLucTu)} – ${ngayVN(hs.hieuLucDen)}` : null,
+    // Fable 02/12: tên trên giấy là pháp nhân (Hồ Gia) — nói rõ đó là SKV Lighting (ghi trong hộp xem giấy).
+    coGiay && lh.congTy ? `Giấy cấp cho ${lh.congTy} (SKV Lighting)` : null,
+  ]
     .filter(Boolean)
     .join(" · ");
 
@@ -171,15 +170,22 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
             name: n.ten,
             url,
             ...(docs.length
-              ? { mainEntity: { "@type": "ItemList", numberOfItems: docs.length, itemListElement: docs.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(duongDanChuan(x.slug)), name: x.ten })) } }
+              ? {
+                  mainEntity: {
+                    "@type": "ItemList",
+                    numberOfItems: docs.length,
+                    itemListElement: docs.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(duongDanChuan(x.slug)), name: x.ten })),
+                  },
+                }
               : {}),
           },
         ]}
       />
-      {/* Mẫu g2-nhom-san-pham.html: đường dẫn + H1 bên trái, câu giới thiệu bên phải. */}
+      {/* Phương án A (Astra 17/12, Mạnh chốt): tên + logo + mô tả bên trái, hồ sơ phân phối thật bên phải, hàng dưới là tổng
+          sản phẩm và các dòng — khách thấy ngay hãng gì, SKV có phân phối không, có những dòng nào. Thiếu dữ liệu thì không dựng. */}
       <section className="khoi trang dau-sang" data-khoi-dau="" aria-labelledby="t">
-        <div className="day">
-          <div>
+        <div className={`day ${h.dauA} ${quanHe ? h.coHoSo : h.khongHoSo}`}>
+          <div className={h.dauTrai}>
             <nav className="duong" aria-label="Đường dẫn">
               <Link href="/" prefetch={false}>
                 Trang chủ
@@ -193,9 +199,59 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
               <span aria-hidden="true">/</span>
               <span aria-current="page">{n.ten}</span>
             </nav>
-            <h1 id="t">{n.ten}</h1>
+            <div className={h.hangTen}>
+              <h1 id="t">{n.ten}</h1>
+              {logoSang ? (
+                // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng
+                <img className={h.logoDau} src={logoSang} alt="" aria-hidden="true" decoding="async" />
+              ) : null}
+            </div>
+            {gioiThieu ? <p className={h.moDau}>{gioiThieu}</p> : null}
           </div>
-          {gioiThieu ? <p className="dan">{gioiThieu}</p> : null}
+          {quanHe ? (
+            <aside className={`${h.hoSo} ${giay?.url ? h.hoSoCoGiay : ""}`} aria-label={`Phân phối ${n.ten} tại SKV`}>
+              {giay?.url ? (
+                <div className={h.giayNho}>
+                  <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${n.ten}`} chuThich={chuThichGiay} />
+                </div>
+              ) : null}
+              {/* Ba phần tách rõ — danh nghĩa (tiếng Việt theo giấy), ngày hiệu lực (hồ sơ đã xác minh), "Xem chứng nhận". */}
+              <ul className={h.doiTac}>
+                <li className={h.doiTacTen}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5 10 17 19 7" />
+                  </svg>
+                  {quanHe.replace(/\s*\([^)]*\)\s*$/, "")}
+                </li>
+                {coGiay && hs?.hieuLucDen ? <li className={h.hieuLuc}>Hiệu lực đến {ngayVN(hs.hieuLucDen)}</li> : null}
+                {giay?.url ? (
+                  <li>
+                    <NutXemGiay id="giay-chung-nhan" />
+                  </li>
+                ) : null}
+              </ul>
+            </aside>
+          ) : null}
+          {khoHang || dong.length > 1 ? (
+            <nav className={h.hangDong} aria-label={`Dòng sản phẩm ${n.ten}`}>
+              {khoHang ? (
+                <a className={h.tongSp} href={khoHang}>
+                  Xem toàn bộ {dinhDangSo(soKho)} sản phẩm →
+                </a>
+              ) : null}
+              {dong.length > 1 ? (
+                <ul>
+                  {dong.map((d) => (
+                    <li key={d.id}>
+                      <a href={d.href} title={`${dinhDangSo(d.so)} sản phẩm`}>
+                        {d.ten}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </nav>
+          ) : null}
         </div>
       </section>
 
@@ -214,33 +270,11 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
                 <input type="search" name="q" placeholder={`Tìm theo tên hoặc mã ${n.ten}`} aria-label={`Tìm sản phẩm ${n.ten} theo tên hoặc mã`} autoComplete="off" />
               </label>
             </form>
-            {dong.length > 1 ? (
-              <div className="hang-loc">
-                <span className="nhan-loc">Dòng</span>
-                <div className="loc" role="group" aria-label={`Dòng sản phẩm ${n.ten}`}>
-                  {dong.map((d) => (
-                    <a key={d.id} href={d.href} title={`${dinhDangSo(d.so)} sản phẩm`}>
-                      {d.ten}
-                    </a>
-                  ))}
-                </div>
-              </div>
+            {docs.length ? (
+              <p className="dem">
+                <b>{dinhDangSo(docs.length)}</b> sản phẩm tiêu biểu
+              </p>
             ) : null}
-            <p className="dem">
-              {docs.length ? (
-                <>
-                  <b>{dinhDangSo(docs.length)}</b> sản phẩm tiêu biểu
-                </>
-              ) : null}
-              {khoHang ? (
-                <>
-                  {docs.length ? " · " : ""}
-                  <a className="xoa-loc" href={khoHang}>
-                    Xem toàn bộ {dinhDangSo(soKho)} sản phẩm {n.ten} →
-                  </a>
-                </>
-              ) : null}
-            </p>
           </div>
           {docs.length ? (
             <div className="luoi-the bon" id="ds">
@@ -252,90 +286,41 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
         </section>
       ) : null}
 
-      {/* Giới thiệu hãng, phân phối chính hãng, giấy chứng nhận, điều hướng nhanh: dữ liệu thật của trang hãng (mẫu không có). */}
-      {logoSang || gioiThieuDayDu || quanHe || giay?.url || dieuHuong.length > 1 ? (
-        <section className="khoi trang" aria-labelledby="ve-hang">
-          <div className="dau-muc" data-hien="">
-            <div>
-              <p className="nhan">Về hãng</p>
-              <h2 id="ve-hang">{n.ten} tại SKV</h2>
-            </div>
-          </div>
-          <div className={`${h.dauHai} ${giay?.url ? h.coGiay : ""}`}>
-            <div className={h.cotChu}>
-              {logoSang ? (
-                // eslint-disable-next-line @next/next/no-img-element -- logo tĩnh nền sáng
-                <img className={h.logoNho} src={logoSang} alt={`Logo ${n.ten}`} decoding="async" />
-              ) : null}
-              {gioiThieuDayDu ? (
-                // Giới thiệu hãng đầy đủ (Mạnh 30/11), đóng sẵn; HTML đã làm sạch khi lưu.
-                <details className={h.docThem}>
-                  <summary>Tìm hiểu thêm về {n.ten}</summary>
-                  <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
-                  {anhHang.length ? (
-                    <ul className={h.dsAnhHang} aria-label={`Ảnh ${n.ten} công bố`}>
-                      {anhHang.map((x) => (
-                        <li key={x.id ?? x.url}>
-                          <figure>
-                            <a href={x.url} className={h.anhHang}>
-                              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh hãng trong thư viện media */}
-                              <img src={x.url} alt={x.chuThich} width={x.w ?? undefined} height={x.h ?? undefined} loading="lazy" decoding="async" />
+      {/* Giới thiệu đầy đủ (Astra 17/12): logo, hồ sơ phân phối và liên kết đã lên đầu trang — ở đây chỉ còn một hàng mở rộng. */}
+      {gioiThieuDayDu ? (
+        <section className={`khoi trang ${h.veHang}`} aria-labelledby="ve-hang">
+          <h2 id="ve-hang" className="an-chu">
+            Về {n.ten}
+          </h2>
+          <details className={h.docThem}>
+            <summary>Tìm hiểu thêm về {n.ten}</summary>
+            <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
+            {anhHang.length ? (
+              <ul className={h.dsAnhHang} aria-label={`Ảnh ${n.ten} công bố`}>
+                {anhHang.map((x) => (
+                  <li key={x.id ?? x.url}>
+                    <figure>
+                      <a href={x.url} className={h.anhHang}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh hãng trong thư viện media */}
+                        <img src={x.url} alt={x.chuThich} width={x.w ?? undefined} height={x.h ?? undefined} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>
+                        {x.chuThich}
+                        {x.nguonUrl ? (
+                          <>
+                            {" · "}
+                            <a href={x.nguonUrl} rel="noopener nofollow">
+                              Nguồn: {n.ten}
                             </a>
-                            <figcaption>
-                              {x.chuThich}
-                              {x.nguonUrl ? (
-                                <>
-                                  {" · "}
-                                  <a href={x.nguonUrl} rel="noopener nofollow">
-                                    Nguồn: {n.ten}
-                                  </a>
-                                </>
-                              ) : null}
-                            </figcaption>
-                          </figure>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </details>
-              ) : null}
-              {quanHe ? (
-                // Ba phần tách rõ — danh nghĩa (tiếng Việt theo giấy), ngày hiệu lực (hồ sơ đã xác minh), "Xem chứng nhận".
-                <ul className={h.doiTac}>
-                  <li className={h.doiTacTen}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12.5 10 17 19 7" />
-                    </svg>
-                    {quanHe.replace(/\s*\([^)]*\)\s*$/, "")}
+                          </>
+                        ) : null}
+                      </figcaption>
+                    </figure>
                   </li>
-                  {coGiay && hs?.hieuLucDen ? <li className={h.hieuLuc}>Hiệu lực đến {ngayVN(hs.hieuLucDen)}</li> : null}
-                  {giay?.url ? (
-                    <li>
-                      <NutXemGiay id="giay-chung-nhan" />
-                    </li>
-                  ) : null}
-                  {/* Fable 02/12: tên trên giấy là pháp nhân (Hồ Gia) — nói rõ đó là SKV Lighting, theo thông tin doanh nghiệp ở chân trang. */}
-                  {coGiay && giay?.url && lh.congTy ? <li className={h.phapNhan}>Giấy cấp cho {lh.congTy} (SKV Lighting)</li> : null}
-                </ul>
-              ) : null}
-              {dieuHuong.length > 1 ? (
-                <nav className={h.nhanh} aria-label={`Trên trang ${n.ten}`}>
-                  <ul>
-                    {dieuHuong.map((d) => (
-                      <li key={d.href}>
-                        <a href={d.href}>{d.nhan}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              ) : null}
-            </div>
-            {giay?.url ? (
-              <figure className={h.giayLon}>
-                <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${n.ten}`} chuThich={chuThichGiay} />
-              </figure>
+                ))}
+              </ul>
             ) : null}
-          </div>
+          </details>
         </section>
       ) : null}
 

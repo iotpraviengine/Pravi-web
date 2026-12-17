@@ -660,3 +660,224 @@
     gap: 12px;
   }
 }
+
+/* ===== Đầu trang hãng phương án A (Astra 17/12, Mạnh chốt) =====
+   Trái: tên + logo cùng hàng, mô tả. Phải: hồ sơ phân phối (giấy thu nhỏ, danh nghĩa, hiệu lực, xem chứng nhận).
+   Dưới: tổng sản phẩm + các dòng. Bo theo hệ 4/8/12/16/24: hộp hồ sơ 12, nút dòng 8, ảnh giấy 4. */
+.dauA.dauA.dauA {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 48px;
+  margin-top: clamp(24px, 3vw, 48px);
+}
+/* Có hồ sơ: chữ trái, hồ sơ phải, hàng dòng sản phẩm hết chiều ngang bên dưới. Không hồ sơ (vd Pixelhue): liên kết tổng
+   và các dòng sang cột phải để không để trống. */
+.dauA.dauA.coHoSo {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  grid-template-areas: "trai hoso" "dong dong";
+}
+.dauA.dauA.khongHoSo {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 520px);
+  grid-template-areas: "trai dong";
+}
+.dauA .dauTrai {
+  grid-area: trai;
+}
+.dauA .hoSo {
+  grid-area: hoso;
+}
+.dauA .hangDong {
+  grid-area: dong;
+}
+.khongHoSo .hangDong {
+  justify-content: flex-end;
+  margin-top: 0;
+}
+.dauTrai {
+  min-width: 0;
+}
+.hangTen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+.hangTen h1 {
+  margin: 0;
+}
+.logoDau {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 200px;
+  max-height: 48px;
+  object-fit: contain;
+}
+.moDau {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.hoSo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line, rgb(0 0 0 / 0.1));
+  border-radius: 12px;
+  background: #fff;
+}
+.hoSoCoGiay {
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+.giayNho img {
+  width: auto;
+  max-width: 100%;
+  max-height: 96px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.hoSo .doiTac {
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+}
+.hoSo .doiTac > li {
+  min-height: 28px;
+}
+.hoSo .doiTac > li:last-child {
+  min-height: 44px;
+}
+.hangDong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 28px;
+}
+.tongSp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tongSp:hover {
+  text-decoration: underline;
+}
+.hangDong ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hangDong ul a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line, rgb(0 0 0 / 0.12));
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.hangDong ul a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tongSp:focus-visible,
+.hangDong ul a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Khối "Về hãng" còn một hàng mở rộng: đệm gọn. */
+.veHang .docThem {
+  margin: 0;
+  max-width: none;
+}
+/* Hàng mở rộng hết chiều ngang (Astra: cao ≥ 52), viền mảnh bo 12 — rõ là bấm được, không thành một liên kết lơ lửng. */
+.veHang .docThem summary {
+  display: flex;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--line, rgb(0 0 0 / 0.12));
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 17px;
+  transition: border-color 0.15s ease;
+}
+.veHang .docThem summary:hover {
+  border-color: var(--accent);
+}
+.veHang .docThem[open] summary {
+  margin-bottom: 16px;
+}
+.veHang .noiDungDayDu {
+  max-width: 72ch;
+}
+@media (max-width: 719px) {
+  .dauA.dauA.dauA,
+  .dauA.dauA.coHoSo,
+  .dauA.dauA.khongHoSo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "trai" "hoso" "dong";
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .hangTen {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logoDau {
+    max-width: 108px;
+    max-height: 32px;
+  }
+  .moDau {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .hoSo,
+  .hoSoCoGiay {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 12px;
+  }
+  .giayNho {
+    display: contents;
+  }
+  .hangDong,
+  .khongHoSo .hangDong {
+    justify-content: flex-start;
+    gap: 4px 16px;
+    margin-top: 0;
+  }
+  .hangDong ul {
+    width: 100%;
+  }
+  .hangDong ul li {
+    flex: 1 1 auto;
+  }
+  .hangDong ul a {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hangDong ul a {
+    transition: none;
+  }
+}
