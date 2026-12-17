@@ -262,7 +262,7 @@ body.co-le { padding-inline: max(var(--ho), calc((100% - 1240px) / 2)); }
 /* ===== Lần 9 (09/12): sửa theo đánh giá Fable + impeccable ===== */
 .an-chu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Viền rõ khi dùng phím Tab */
-:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--den, #1d1d1f); outline-offset: 3px; border-radius: 6px; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--den, #1d1d1f); outline-offset: 3px; }
 .nut-zalo:focus-visible { outline-color: var(--cam-dam, #c94c07); }
 /* Phân trang tĩnh của bản mẫu */
 .trang-so span, .trang-so button { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--ke); font: 500 16px var(--font, inherit); background: none; color: var(--den); }
@@ -271,7 +271,7 @@ body.co-le { padding-inline: max(var(--ho), calc((100% - 1240px) / 2)); }
 /* Đường dẫn: vùng bấm 44px trên điện thoại */
 @media (max-width: 900px) {
   .duong { align-items: center; margin-top: -11px; margin-bottom: 7px; }
-  .duong a { display: inline-flex; align-items: center; min-height: 44px; }
+  .duong a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; flex: none; justify-content: center; }
 }
 /* Cặp ảnh trong bài: cùng một khung 3:2, ảnh hiện trọn trên nền xám ấm (không cắt, không thò thụt) */
 .cap-tin figure, .mot-anh, .cap .anh { aspect-ratio: 3 / 2 !important; height: auto !important; position: relative; background: var(--tam-2, #e9e6df) !important; border-radius: var(--bo-2); overflow: hidden; }

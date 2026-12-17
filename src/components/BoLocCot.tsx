@@ -1,5 +1,6 @@
 "use client";
 
+import { tenHangHienThi } from "@/components/tenHangHienThi";
 import { useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 
@@ -83,7 +84,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
   const o = (name: string, type: "checkbox" | "radio", x: LuaChonNhieu, doi: () => void, lop = "", an = false) => (
     <label key={x.giaTri} className={`chon${lop ? ` ${lop}` : ""}${x.so || x.chon ? "" : " tat"}`} hidden={an || undefined}>
       <input key={`${name}-${x.giaTri}-${x.chon}`} type={type} name={name} value={x.giaTri} defaultChecked={x.chon} disabled={!x.so && !x.chon} onChange={doi} />
-      <span>{x.nhan}</span>
+      <span>{tenHangHienThi(x.nhan)}</span>
       <em>{dinhDangSo(x.so)}</em>
     </label>
   );
@@ -297,7 +298,7 @@ export function BoLocCot({ t, nhom, hang, moiTruong, buoc, thongSo, thongSoTron,
                   di(c.t);
                 }}
               >
-                {c.nhan} ×
+                {tenHangHienThi(c.nhan)} ×
               </a>
             ))}
             <a

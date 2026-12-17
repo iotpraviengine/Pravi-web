@@ -49,7 +49,7 @@
 }
 /* Ảnh bìa dọc (áp phích, giấy chứng nhận): thu vừa khung, đặt giữa, bo góc, trên nền xám ấm thay vì nền đen; không phóng to khi rê chuột */
 .the.dung .khung { position: relative; background: var(--tam-2, #e9e6df); }
-.the.dung .khung img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: fill; border-radius: 6px; }
+.the.dung .khung img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: fill; border-radius: var(--bo-sm); }
 .the.dung:hover .khung img { transform: none; }
 
 /* ===== Ảnh đầy đủ, không cắt (g2-du-anh.js) ===== */
@@ -75,7 +75,7 @@
 .khung-giua { position: relative; }
 .khung-trang { background: var(--tam-2, #e9e6df) !important; }
 .khung-xam { background: var(--tam-2, #e9e6df) !important; }
-.vua-khung { position: absolute; inset: 0; margin: auto; width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; object-fit: fill !important; border-radius: 6px; }
+.vua-khung { position: absolute; inset: 0; margin: auto; width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; object-fit: fill !important; border-radius: var(--bo-sm); }
 /* Thẻ sản phẩm dùng ảnh đại diện nền cam (đã đổi logo SKV mới): ảnh vuông thiết kế sẵn, phủ kín khung, không đệm */
 .the.vuong.cam .khung img { padding: 0; object-fit: contain; }
 /* Gọn khoảng trống (09/12): tiêu đề thẻ không giữ sẵn chỗ cho dòng trống; các thẻ cùng hàng vẫn cao bằng nhau nhờ lưới */
@@ -83,7 +83,7 @@
 /* 09/12 lần 8: ảnh tin tức đều nhau. Mọi ảnh tin nằm giữa một nền xám ấm cùng cỡ (khung 3:2, lề 10px), không cắt;
    ảnh ngang, ảnh vuông hay áp phích dọc đều có cùng khung nên hàng thẻ trông đều. */
 .the-tin .khung, .tin-3 .the .khung { position: relative; background: var(--tam-2, #e9e6df) !important; }
-.the-tin .khung img, .tin-3 .the .khung img { position: absolute !important; inset: 10px; margin: auto; width: auto !important; height: auto !important; max-width: calc(100% - 20px); max-height: calc(100% - 20px); object-fit: fill !important; border-radius: 6px; transform: none !important; }
+.the-tin .khung img, .tin-3 .the .khung img { position: absolute !important; inset: 10px; margin: auto; width: auto !important; height: auto !important; max-width: calc(100% - 20px); max-height: calc(100% - 20px); object-fit: fill !important; border-radius: var(--bo-sm); transform: none !important; }
 /* Dòng thông số dưới tên sản phẩm (lần 10) */
 .the .ts-the { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--mo, #5d5b56); font-variant-numeric: tabular-nums; }
 /* Lần 23 (Fable): nền mờ nhạt hơn (phủ trắng, bớt màu) để không trông như viền ố; ảnh tin chạm mép khung */
@@ -93,5 +93,5 @@
 
 /* Astra D05 (14/12): thẻ sản phẩm — nhãn hãng nhỏ trên tên, tên 2 dòng giữ chỗ, dòng thông số giữ chỗ để các thẻ cùng hàng bằng nhau. */
 .the.vuong.cam .hang-the { margin: 0 0 2px; font-size: 13px; line-height: 1.3; color: var(--mo, #5d5b56); }
-.the.vuong.cam h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden; min-height: calc(1.3em * 2) !important; }
+.the.vuong.cam h3 { display: block; overflow-wrap: anywhere; }
 .the.vuong.cam .ts-the.trong { min-height: 1.45em; }

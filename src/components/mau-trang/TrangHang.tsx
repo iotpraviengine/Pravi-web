@@ -1,3 +1,4 @@
+import { tenHangHienThi } from "@/components/tenHangHienThi";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
@@ -48,7 +49,9 @@ type ThuongHieuDoc = Parameters<typeof phanPhoiHien>[0] & {
   hoiDap?: CauHoi[] | null;
   hoSoPhanPhoi?: HoSo | null;
   sanPhamTieuBieu?: (number | { id: number })[] | null;
-  anhGioiThieu?: { id?: string; anh?: { url?: string | null; width?: number | null; height?: number | null } | number | null; chuThich?: string | null; nguonUrl?: string | null }[] | null;
+  anhGioiThieu?:
+    | { id?: string; anh?: { filename?: string | null; url?: string | null; width?: number | null; height?: number | null } | number | null; chuThich?: string | null; nguonUrl?: string | null }[]
+    | null;
 };
 /** Giải pháp (nhóm thuộc cây "ứng dụng") có sản phẩm của hãng — chỉ nhóm đang xuất bản, kèm số sản phẩm. */
 function giaiPhapCuaHang(cay: CayNhom, dsHang: Parameters<typeof thuocNhom>[0][]) {
@@ -126,6 +129,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
     anhDau([th?.logoNenSang])?.url ??
     (slugLogo === "skv" ? "/images/brand/skv-logo-chinh-thuc.svg" : null) ??
     (/^[a-z0-9-]+$/.test(slugLogo) && existsSync(path.join(process.cwd(), "public", "images", "brands", "logos", `${slugLogo}-light.png`)) ? `/images/brands/logos/${slugLogo}-light.png` : null);
+  const tenHang = tenHangHienThi(n.ten);
   const gioiThieu = th?.gioiThieu?.trim() || n.moTa || null;
   const gioiThieuDayDu = th?.gioiThieuDayDu?.trim() || null;
   // Ảnh giới thiệu hãng (Mạnh 30/11): ảnh hãng công bố — URL Payload bỏ tiền tố serverURL và "/" cuối.
@@ -197,7 +201,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
                 </Fragment>
               ))}
               <span aria-hidden="true">/</span>
-              <span aria-current="page">{n.ten}</span>
+              <span aria-current="page">{tenHang}</span>
             </nav>
             <div className={h.hangTen}>
               <h1 id="t">{n.ten}</h1>
@@ -206,13 +210,13 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
                 <img className={h.logoDau} src={logoSang} alt="" aria-hidden="true" decoding="async" />
               ) : null}
             </div>
-            {gioiThieu ? <p className={h.moDau}>{gioiThieu}</p> : null}
+            {gioiThieu ? <p className={h.moDau}>{tenHangHienThi(gioiThieu)}</p> : null}
           </div>
           {quanHe ? (
-            <aside className={`${h.hoSo} ${giay?.url ? h.hoSoCoGiay : ""}`} aria-label={`Phân phối ${n.ten} tại SKV`}>
+            <aside className={`${h.hoSo} ${giay?.url ? h.hoSoCoGiay : ""}`} aria-label={`Phân phối ${tenHang} tại SKV`}>
               {giay?.url ? (
                 <div className={h.giayNho}>
-                  <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${n.ten}`} chuThich={chuThichGiay} />
+                  <GiayPhongTo id="giay-chung-nhan" src={giay.url} w={giay.width} h={giay.height} alt={giay.alt || `Giấy chứng nhận ${tenHang}`} chuThich={chuThichGiay} />
                 </div>
               ) : null}
               {/* Ba phần tách rõ — danh nghĩa (tiếng Việt theo giấy), ngày hiệu lực (hồ sơ đã xác minh), "Xem chứng nhận". */}
@@ -233,7 +237,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
             </aside>
           ) : null}
           {khoHang || dong.length > 1 ? (
-            <nav className={h.hangDong} aria-label={`Dòng sản phẩm ${n.ten}`}>
+            <nav className={h.hangDong} aria-label={`Dòng sản phẩm ${tenHang}`}>
               {khoHang ? (
                 <a className={h.tongSp} href={khoHang}>
                   Xem toàn bộ {dinhDangSo(soKho)} sản phẩm →
@@ -258,7 +262,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
       {docs.length || khoHang ? (
         <section id="san-pham" className="khoi sang" aria-labelledby="ds-nsp">
           <h2 id="ds-nsp" className="an-chu">
-            {docs.length ? `Sản phẩm ${n.ten} tiêu biểu` : `Sản phẩm ${n.ten}`}
+            {docs.length ? `Sản phẩm ${tenHang} tiêu biểu` : `Sản phẩm ${tenHang}`}
           </h2>
           <div className="cong-cu" data-hien="">
             <form className="tim-form" action="/tim-kiem/" method="get" role="search">
@@ -267,7 +271,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
                   <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.8" />
                   <path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
-                <input type="search" name="q" placeholder={`Tìm theo tên hoặc mã ${n.ten}`} aria-label={`Tìm sản phẩm ${n.ten} theo tên hoặc mã`} autoComplete="off" />
+                <input type="search" name="q" placeholder={`Tìm theo tên hoặc mã ${tenHang}`} aria-label={`Tìm sản phẩm ${tenHang} theo tên hoặc mã`} autoComplete="off" />
               </label>
             </form>
             {docs.length ? (
@@ -290,13 +294,13 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
       {gioiThieuDayDu ? (
         <section className={`khoi trang ${h.veHang}`} aria-labelledby="ve-hang">
           <h2 id="ve-hang" className="an-chu">
-            Về {n.ten}
+            Về {tenHang}
           </h2>
           <details className={h.docThem}>
-            <summary>Tìm hiểu thêm về {n.ten}</summary>
+            <summary>Tìm hiểu thêm về {tenHang}</summary>
             <div className={h.noiDungDayDu} dangerouslySetInnerHTML={{ __html: gioiThieuDayDu }} />
             {anhHang.length ? (
-              <ul className={h.dsAnhHang} aria-label={`Ảnh ${n.ten} công bố`}>
+              <ul className={h.dsAnhHang} aria-label={`Ảnh ${tenHang} công bố`}>
                 {anhHang.map((x) => (
                   <li key={x.id ?? x.url}>
                     <figure>
@@ -310,7 +314,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
                           <>
                             {" · "}
                             <a href={x.nguonUrl} rel="noopener nofollow">
-                              Nguồn: {n.ten}
+                              Nguồn: {tenHang}
                             </a>
                           </>
                         ) : null}
@@ -329,7 +333,7 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
           <div className="dau-muc" data-hien="">
             <div>
               <p className="nhan">Giải pháp</p>
-              <h2 id="giai-phap-hang">Giải pháp có dùng {n.ten}</h2>
+              <h2 id="giai-phap-hang">Giải pháp có dùng {tenHang}</h2>
             </div>
           </div>
           <ul className={h.dsGiaiPhap}>
@@ -344,9 +348,9 @@ export async function TrangHang({ n }: { n: { id: number; ten: string; slug: str
           </ul>
         </section>
       ) : null}
-      {bao(<KhoiDuAnDung spIds={spIds} tieuDe={`Dự án dùng ${n.ten}`} />)}
-      {th ? bao(<KhoiTaiLieuHang hangId={Number(th.id)} tenHang={n.ten} gioiHan={6} gon />) : null}
-      {bao(<KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={`Bài viết về ${n.ten}`} xemThem={`/tim-kiem/?q=${encodeURIComponent(n.ten)}&loai=bai-viet`} gon />)}
+      {bao(<KhoiDuAnDung spIds={spIds} tieuDe={`Dự án dùng ${tenHang}`} />)}
+      {th ? bao(<KhoiTaiLieuHang hangId={Number(th.id)} tenHang={tenHang} gioiHan={6} gon />) : null}
+      {bao(<KhoiBaiLienQuan spIds={spIds} id="bai-lien-quan-nhom" tieuDe={`Bài viết về ${tenHang}`} xemThem={`/tim-kiem/?q=${encodeURIComponent(n.ten)}&loai=bai-viet`} gon />)}
       {bao(<KhoiHoiDap ds={[...(n.hoiDap ?? []), ...(th?.hoiDap ?? [])]} />)}
       <CotDanhMuc ten={n.ten} slug={n.slug} giuHoa />
     </main>

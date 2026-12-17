@@ -61,7 +61,7 @@ main .dau-gp h1 { max-width: 14ch; text-wrap: balance; }
 /* Bo góc còn lệch (đo bằng CSS tính toán) */
 html body main .luoi-the > .the { border-radius: var(--bo-lg) !important; }
 html body main .luoi-the > .the .khung { border-radius: var(--bo-sm) !important; }
-html body :is(.khoi, .khoi.mo-dau, .khoi.khong-gian, .chan-trang) { border-radius: var(--bo-xl) !important; }
+html body :is(.khoi, .khoi.mo-dau, .khoi.khong-gian, .chan-trang, .chan-moi) { border-radius: var(--bo-xl) !important; }
 html body :is(.mo-khung, .o-ht > a .anh-o) { border-radius: var(--bo-md) !important; }
 html body :is(.trang-so a, .trang-so span, .tt-muc) { border-radius: var(--bo-xs) !important; }
 html body :is(.tim-ts, .tt-xem, .ts button[class*="NutChepBaoGia"], [class*="NutChepBaoGia"] button) { border-radius: var(--bo-sm) !important; }

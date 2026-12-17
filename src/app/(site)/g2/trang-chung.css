@@ -120,3 +120,7 @@ main .khoi.khoi-banner h1:not(.sr-only) { line-height: 1.18; letter-spacing: -0.
 @media (max-width: 1023px) { main .khoi.khoi-banner { --c-h1: 28px; } }
 @media (max-width: 639px) { main .khoi.khoi-banner { --c-h1: 22px; } }
 @media (max-width: 379px) { main .khoi.khoi-banner { --c-h1: 20px; } }
+
+/* Viền nằm trong vùng cuộn để không bị cắt khi chuyển bằng Tab. */
+:is(.loc, .gp-nhanh, .duong, .anh-nho) :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.tim-sp input::placeholder { color: var(--mo); opacity: 1; }

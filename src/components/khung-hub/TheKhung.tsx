@@ -113,6 +113,9 @@ export function TheDuAn({
 }) {
   // Mạnh 12/12: dữ liệu chưa xác nhận thì BỎ khỏi thẻ (không ghi "chưa rõ năm", "Loại thiết bị: chưa xác nhận").
   // Đề xuất vẫn chỉ hiện ở chế độ duyệt ?ghichu (lớp cx-dx).
+  // “Màn hình LED P2.5 indoor …” và “Màn LED P2.5 indoor” cùng chỉ một thông số.
+  const rutGon = (s: string) => s.toLowerCase().replace(/màn\s+hình\s+led/g, "màn led");
+  const daCoLoai = loai && rutGon(ten).includes(rutGon(loai));
   const namNhan = nam ? nam : namDeXuat ? <span className="cx-dx">{namDeXuat}</span> : null;
   const coNam = Boolean(nam || namDeXuat);
   const than = (
@@ -126,7 +129,7 @@ export function TheDuAn({
         <h3>{ten}</h3>
         <p className="mo-the">
           {kgTen}
-          {loai && !ten.toLowerCase().includes(loai.toLowerCase()) ? <> · {loai}</> : loai ? null : loaiDeXuat ? <span className="cx-dx"> · {loaiDeXuat}</span> : null}
+          {loai && !daCoLoai ? <> · {loai}</> : loai ? null : loaiDeXuat ? <span className="cx-dx"> · {loaiDeXuat}</span> : null}
           {coNam ? <> · {namNhan}</> : null}
         </p>
         {ghiChu}
@@ -205,8 +208,8 @@ export async function TheTin({
 export function GhiChuDauDuAn() {
   return (
     <p className="gc-dau">
-      Ghi chú duyệt · Năm trên thẻ là năm đăng bài (cột năm thực hiện trong CSDL đang trống), chưa phải năm thực hiện đã xác nhận.
-      Dòng loại thiết bị có viền đứt là đề xuất từ bài viết. Khi tắt ghi chú (bỏ ?ghichu), năm và loại chưa xác nhận không hiện trên thẻ. Bảng duyệt: Thiết kế web SKV/mau-3-phong-cach/.scratch/mau-bkg-tham-khao/bang-duyet-du-lieu.html.
+      Ghi chú duyệt · Năm trên thẻ là năm đăng bài (cột năm thực hiện trong CSDL đang trống), chưa phải năm thực hiện đã xác nhận. Dòng loại thiết bị có viền đứt là đề xuất từ bài viết. Khi tắt ghi
+      chú (bỏ ?ghichu), năm và loại chưa xác nhận không hiện trên thẻ. Bảng duyệt: Thiết kế web SKV/mau-3-phong-cach/.scratch/mau-bkg-tham-khao/bang-duyet-du-lieu.html.
     </p>
   );
 }

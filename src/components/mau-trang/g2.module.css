@@ -12,8 +12,8 @@
   --g2-ke-nhe: rgba(20, 20, 19, 0.08);
   --g2-cam: #c94c07;
   --g2-cam-dam: #a83f05;
-  --g2-bo: 22px;
-  --g2-bo-2: 14px;
+  --g2-bo: var(--bo-xl);
+  --g2-bo-2: var(--bo-lg);
   --g2-ho: 10px;
   --g2-dem: clamp(16px, 2.6vw, 40px);
   --g2-em: cubic-bezier(0.16, 1, 0.3, 1);

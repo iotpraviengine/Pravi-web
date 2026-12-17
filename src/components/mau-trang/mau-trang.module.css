@@ -1081,6 +1081,9 @@
   font-variant-numeric: tabular-nums;
 }
 .xemTatCa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--link);
   text-decoration: none;
 }
@@ -2273,6 +2276,16 @@ main > .nhomKhac {
 }
 
 /* ===== Trang hãng (rà 30/11): tài liệu dạng hàng gọn, bài viết ảnh nhỏ bên trái ===== */
+.khoiGon .dauKhoi {
+  flex-direction: row;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+.khoiGon .dauKhoi .tieuDeGon {
+  --c-h2: clamp(24px, 2.4vw, 36px);
+  margin-right: auto;
+  line-height: 1.2;
+}
 .dsTaiLieuGon {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2280,6 +2293,9 @@ main > .nhomKhac {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.dsTaiLieuGon > li:only-child {
+  grid-column: 1 / -1;
 }
 .dsTaiLieuGon a {
   display: grid;
@@ -2346,7 +2362,7 @@ main > .nhomKhac {
   display: block;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--bo-sm);
   background: var(--bg-alt);
 }
 .anhBaiGon img {

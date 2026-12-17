@@ -632,7 +632,7 @@
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--bo-sm);
   background: var(--bg-alt);
 }
 .anhHang img {

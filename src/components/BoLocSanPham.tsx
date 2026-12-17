@@ -1,5 +1,6 @@
 "use client";
 
+import { tenHangHienThi } from "@/components/tenHangHienThi";
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition, type ReactNode } from "react";
 
@@ -57,7 +58,7 @@ export function BoLocSanPham({ goc, t, truong, boDi, loai, thongSo, sapXep, dem,
     <div className="loc" role="group">
       {ds.map((x) => (
         <a key={x.nhan} href={x.href} aria-current={x.chon ? "page" : undefined} aria-disabled={x.tat || undefined} title={x.ghi} onClick={x.onClick}>
-          {x.nhan}
+          {tenHangHienThi(x.nhan)}
         </a>
       ))}
     </div>
@@ -72,7 +73,7 @@ export function BoLocSanPham({ goc, t, truong, boDi, loai, thongSo, sapXep, dem,
               <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.8" />
               <path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
-            <input type="search" name="q" placeholder="Tìm theo tên hoặc mã, ví dụ P20, VX1000" aria-label="Tìm sản phẩm theo tên hoặc mã" autoComplete="off" />
+            <input type="search" name="q" placeholder="Tìm theo tên hoặc mã" aria-label="Tìm sản phẩm theo tên hoặc mã" autoComplete="off" />
           </label>
         </form>
         {loai.length > 2 ? (

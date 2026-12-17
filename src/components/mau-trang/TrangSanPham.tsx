@@ -1,4 +1,4 @@
-
+import { tenHangHienThi } from "@/components/tenHangHienThi";
 import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
@@ -154,6 +154,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   ]);
 
   const hang = hangR?.docs[0] as (Parameters<typeof phanPhoiHien>[0] & { ten: string; slug: string; hoSoPhanPhoi?: { phamVi?: string | null } | null }) | undefined;
+  const tenHang = hang && tenHangHienThi(hang.ten);
   const coHang = hang && hang.slug !== "chua-ro-hang";
   const nhom = (nhomR?.docs ?? []) as unknown as { ten: string; slug: string }[];
   // FR-018: breadcrumb theo nhóm chính (Sản phẩm → nhóm lớn → hub); chưa có nhóm chính thì theo nhóm đầu như trước.
@@ -499,7 +500,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
           </div>
           <div className="sp-chu" data-hien="" style={{ "--i": 1 } as CSSProperties}>
             {coHang ? (
-              <p className="nhan">{nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>{hang!.ten}</a> : hang!.ten}</p>
+              <p className="nhan">{nhomHang ? <a href={duongDanChuan(nhomHang.slug)}>{tenHang}</a> : tenHang}</p>
             ) : loaiCuoi ? (
               <p className="nhan">
                 <a href={loaiCuoi.href}>{loaiCuoi.ten}</a>
@@ -598,7 +599,6 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
 
       <section className="khoi sang ts" id="ts" aria-labelledby="tsh">
         <div data-hien="">
-          <p className="nhan">Thông số</p>
           <h2 id="tsh">Thông số kỹ thuật</h2>
           {bangHien.length && (nguon.length || nguonUrl.length) ? (
             <p className="nguon" data-nguon="">
