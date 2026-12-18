@@ -1,4 +1,4 @@
-/* Nút chép thông số cho báo giá (30/11): hai nút viên thuốc cùng họ ô tìm thông số bên cạnh — nút chính nền mực (như nút chính
+/* Nút chép thông số cho báo giá (30/11): hai nút cùng họ ô tìm thông số bên cạnh — nút chính nền mực (như nút chính
    của site), nút phụ nền xám nhạt; dòng ghi chú/thông báo chữ phụ 14px. */
 .khoi {
   display: grid;
@@ -17,7 +17,7 @@
   min-height: 44px;
   padding: 0 18px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--bo-sm);
   background: var(--text);
   color: var(--bg);
   font: inherit;

@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { docDieuHuong, tatCaMuc } from "@/lib/dieuHuong";
 import { cauHoiCongKhai, type CauHoi } from "@/fields/xacMinh";
+import { tenHangHienThi } from "@/components/tenHangHienThi";
 import { dinhDangSo } from "@/lib/dinhDangSo";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { lamSachHtml } from "@/lib/lamSachHtml";
@@ -453,7 +454,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
               return (
                 <li key={x.id}>
                   <a href={duongDanChuan(x.slug)}>
-                    {hang ? <small>{hang}</small> : null}
+                    {hang ? <small>{tenHangHienThi(hang)}</small> : null}
                     <b>{x.ten}</b>
                   </a>
                 </li>
@@ -570,10 +571,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
         {thietBi.length ? (
           <section className="khoi trang khoi-thiet-bi" aria-labelledby="thiet-bi-da-dung" data-trong="">
             <div className="dau-muc" data-hien="">
-              <div>
-                <p className="nhan">Thiết bị</p>
-                <h2 id="thiet-bi-da-dung">Thiết bị đã dùng</h2>
-              </div>
+              <h2 id="thiet-bi-da-dung">Thiết bị đã dùng</h2>
             </div>
             <div className="luoi-the">
               {thietBi.map((x, i) => {
@@ -586,7 +584,7 @@ export async function TrangBaiViet({ doc }: { doc: Record<string, unknown> }) {
                       {a?.url ? <img src={a.url} alt={x.ten} loading="lazy" decoding="async" /> : null}
                     </div>
                     <div className="chu">
-                      {th && th.slug !== "chua-ro-hang" && th.ten ? <p className="phu">{th.ten}</p> : null}
+                      {th && th.slug !== "chua-ro-hang" && th.ten ? <p className="phu">{tenHangHienThi(th.ten)}</p> : null}
                       <h3>{x.ten}</h3>
                     </div>
                   </a>

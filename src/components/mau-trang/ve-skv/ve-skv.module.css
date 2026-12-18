@@ -16,6 +16,9 @@
 .trang [hidden] {
   display: none !important;
 }
+.trang :global(.btn) {
+  border-radius: var(--bo-sm);
+}
 /* Khung trang con căn giữa breadcrumb; các trang này căn trái theo cột chữ. */
 .trang nav :global(.breadcrumb) {
   justify-content: flex-start;
@@ -831,7 +834,7 @@ a.oHang:hover {
   min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--line-control); /* taste-skill-ignore: ô nhập (viền ≥ 3:1, WCAG 1.4.11) */
-  border-radius: 999px;
+  border-radius: var(--bo-sm);
   background: var(--bg);
 }
 .oLoc:focus-within {
@@ -860,7 +863,8 @@ a.oHang:hover {
   outline: none;
 }
 .oLoc input::placeholder {
-  color: var(--text-3);
+  color: var(--mo);
+  opacity: 1;
 }
 .chonLoc select {
   min-height: 48px;
@@ -886,7 +890,7 @@ a.oHang:hover {
   min-height: 44px;
   padding: 0 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--bo-sm);
   background: var(--bg-alt);
   color: var(--text);
   font: inherit;
@@ -1173,6 +1177,11 @@ a.oHang:hover {
 
 /* ---------- máy tính bảng, điện thoại ---------- */
 @media (max-width: 999px) {
+  .ketLienHe a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .moCoAnh,
   .moVuong,
   .khoiHai,

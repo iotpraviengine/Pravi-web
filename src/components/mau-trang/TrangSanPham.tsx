@@ -196,7 +196,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   // Tóm tắt khi chưa có mô tả đã duyệt: chỉ ghép từ dữ kiện chắc chắn (loại thiết bị, hãng, nhóm ứng dụng), không số liệu.
   const loai = viTri.length ? tenTrongCau(viTri[viTri.length - 1].ten) : "";
   const tomTat = loai
-    ? `${sp.ten} là ${loai}${coHang ? ` của hãng ${hang!.ten}` : ""}.${ungDung.length ? ` Dùng cho ${ungDung.slice(0, 4).join(", ")}.` : ""}`
+    ? `${sp.ten} là ${loai}${coHang ? ` của hãng ${tenHang}` : ""}.${ungDung.length ? ` Dùng cho ${ungDung.slice(0, 4).join(", ")}.` : ""}`
     : "";
   // Ô "thông số chính" (critique 26/11, P1): chọn theo nhóm sản phẩm — mỗi loại thiết bị có bộ thông số quyết định mua riêng;
   // không khớp nhóm nào thì dùng danh sách chung. Bỏ dòng trùng nhãn, bỏ dấu ":" cuối nhãn, giá trị dài để ở bảng.
@@ -304,14 +304,14 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   // Gợi ý ô tìm theo loại thiết bị (nhóm khớp đầu tiên thắng, cùng chuỗi loại với bảng 4 ô ở trên).
   const goiYTim =
     ([
-      [/chuyển đổi quang|fiber converter|\bcvt/, "Tìm thông số: cổng quang, khoảng cách, bước sóng…"],
-      [/card nhận|receiving/, "Tìm thông số: tải tối đa, HUB75, độ sâu màu…"],
-      [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, "Tìm thông số: HDMI, Output, layer…"],
-      [/nguồn led|bộ nguồn|power supply|g-energy/, "Tìm thông số: điện áp, công suất, dòng ra…"],
-      [/cabin|tủ led|module|màn hình led|màn led/, "Tìm thông số: pitch, độ sáng, tần số quét…"],
-      [/khói|haze|tuyết|bong bóng|lửa|pháo|hiệu ứng/, "Tìm thông số: công suất, dung tích, DMX…"],
-      [/đèn|light|laser|par|moving/, "Tìm thông số: công suất, góc chiếu, DMX…"],
-    ] as [RegExp, string][]).find(([r]) => r.test(chuoiLoai))?.[1] ?? "Tìm thông số: công suất, kích thước…";
+      [/chuyển đổi quang|fiber converter|\bcvt/, "Tìm thông số: cổng quang…"],
+      [/card nhận|receiving/, "Tìm thông số: tải tối đa, HUB75…"],
+      [/xử lý|splicer|processor|bộ điều khiển màn|video wall/, "Tìm thông số: HDMI, Output…"],
+      [/nguồn led|bộ nguồn|power supply|g-energy/, "Tìm thông số: điện áp, công suất…"],
+      [/cabin|tủ led|module|màn hình led|màn led/, "Tìm thông số: pitch, độ sáng…"],
+      [/khói|haze|tuyết|bong bóng|lửa|pháo|hiệu ứng/, "Tìm thông số: công suất, DMX…"],
+      [/đèn|light|laser|par|moving/, "Tìm thông số: góc chiếu, DMX…"],
+    ] as [RegExp, string][]).find(([r]) => r.test(chuoiLoai))?.[1] ?? "Tìm thông số: công suất…";
   // Thư viện ảnh (tối đa 12 ảnh): srcset WordPress cho ảnh chính, cỡ nhỏ nhất làm thumbnail.
   // Thứ tự ảnh đúng như trường "anh" trong CMS (người dùng 28/11: ảnh tổng hợp có tên model + thông số đứng đầu, quản trị viên
   // kéo thả đổi thứ tự). Không tự xếp lại theo màu ảnh lúc hiển thị (bỏ quy tắc "banner cam xuống cuối" 26/11).
@@ -386,7 +386,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
     }),
     ...tlHang.map((t) => {
       const d = duoiTep(t.urlHang!);
-      return { id: String(t.id), ten: t.ten, phu: [`Trên web ${coHang ? hang!.ten : "hãng"}`, t.tenBan].filter(Boolean).join(" · "), href: t.urlHang!, nhan: d ? `Mở ${d}` : "Mở trang", taiVe: false, nhanTep: d || "WEB" };
+      return { id: String(t.id), ten: t.ten, phu: [`Trên web ${coHang ? tenHang : "hãng"}`, t.tenBan].filter(Boolean).join(" · "), href: t.urlHang!, nhan: d ? `Mở ${d}` : "Mở trang", taiVe: false, nhanTep: d || "WEB" };
     }),
   ];
   // Ô giá trị: giá trị có nhiều ý tách bằng xuống dòng (dữ liệu nhập sẵn như vậy, ví dụ danh sách card) thì hiện thành danh sách
@@ -426,7 +426,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
   const dongPhuThe = await layDongPhu([...theDungKem, ...theLienQuan].map((x) => x.id));
   const theSp = (x: TheSp, i: number, vaiTro?: string) => {
     const h = x.thuongHieu && typeof x.thuongHieu === "object" ? (x.thuongHieu as { ten?: string; slug?: string }) : null;
-    const tenHang = h && h.slug !== "chua-ro-hang" && h.ten ? h.ten : null;
+    const tenHang = h && h.slug !== "chua-ro-hang" && h.ten ? tenHangHienThi(h.ten) : null;
     const phu = vaiTro ? (tenHang ? tenHang + " · " + vaiTro : vaiTro) : (dongPhuThe.get(String(x.id)) ?? undefined);
     return <TheSpG2 key={x.id} sp={x} chiSo={i} phu={phu} />;
   };
@@ -537,7 +537,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
             ) : null}
             {coPhanPhoi ? (
               <p className="nguon">
-                {`SKV Lighting là ${nhanPhanPhoi} ${hang!.ten}`}
+                {`SKV Lighting là ${nhanPhanPhoi} ${tenHang}`}
                 {coGiayPp && nhomHang ? (
                   <>
                     {" · "}
@@ -688,10 +688,7 @@ async function TrangSanPhamTho({ doc }: { doc: Record<string, unknown> }) {
       {video.length ? (
         <section className="khoi trang video-sp" id="video" aria-labelledby="vd">
           <div className="dau-muc" data-hien="">
-            <div>
-              <p className="nhan">Video</p>
-              <h2 id="vd">Video {sp.ten}</h2>
-            </div>
+            <h2 id="vd">Video {sp.ten}</h2>
             <a className="nut-vien" href={`https://www.youtube.com/watch?v=${video[0]}`} target="_blank" rel="noopener">
               Xem trên YouTube {mui}
             </a>

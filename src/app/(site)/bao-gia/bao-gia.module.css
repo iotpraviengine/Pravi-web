@@ -2,7 +2,17 @@
 .cot {
   max-width: 720px;
   margin-inline: auto;
-  padding-top: clamp(24px, 5vw, 64px);
+}
+@media (max-width: 900px) {
+  main:has(> .cot) {
+    padding-top: 16px;
+  }
+  .lienHe p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 .nhan {
   margin: 0;
@@ -70,6 +80,8 @@
   gap: 4px 12px;
   padding: 16px 20px;
   border: 1px solid var(--line);
+  border-radius: var(--bo-md);
+  background: var(--bg);
   color: var(--text);
   text-decoration: none;
   transition: border-color var(--dur-fast) var(--ease);

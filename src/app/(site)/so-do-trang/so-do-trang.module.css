@@ -1,6 +1,7 @@
 /* Sơ đồ trang — nâng cấp 23/11, đồng bộ trang danh mục và menu: nền sáng, tiêu đề phần lớn, danh mục con đậm vừa, liên kết
    chi tiết 14–15 px; nhiều nội dung xếp kiểu báo (CSS columns) để dùng hết chiều ngang; vạch phân cách mảnh giữa các phần. */
 .trang {
+  grid-template-columns: minmax(0, 1fr);
   padding-block: clamp(32px, 4vw, 56px) 0;
 }
 .dau {
@@ -28,33 +29,28 @@
   position: sticky;
   top: var(--dau-cao, 64px);
   z-index: 5;
-  margin: clamp(24px, 3vw, 40px) calc(-1 * var(--gutter, 16px)) 0;
-  padding: 10px var(--gutter, 16px);
+  margin-top: clamp(16px, 2vw, 24px);
+  padding: 8px;
+  border-radius: var(--bo-lg);
   background: var(--bg);
 }
 .mucLuc ul {
   display: flex;
+  justify-content: safe center;
   gap: 8px;
   margin: 0;
   padding: 0;
   overflow-x: auto;
   list-style: none;
-  scrollbar-width: none;
-}
-@media (min-width: 1024px) {
-  .mucLuc ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    overflow: visible;
-  }
+  scrollbar-width: thin;
 }
 .mucLuc a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--bo-xs);
   background: var(--bg-alt);
   color: var(--text);
   font-size: 0.9375rem;
@@ -196,10 +192,17 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
-@media (pointer: coarse) {
-  .ds a,
-  .dsNho a {
-    padding-block: 9px;
+.trang .mucLuc a:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .phan a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    vertical-align: middle;
   }
 }
 @media (max-width: 640px) {

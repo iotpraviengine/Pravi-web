@@ -44,6 +44,20 @@
 .than :global(.breadcrumb) {
   justify-content: center;
 }
+.than :global(main.container) {
+  --text-2: var(--mo);
+}
+@media (max-width: 900px) {
+  .than :global(.breadcrumb) {
+    align-items: center;
+  }
+  .than :global(.breadcrumb) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
 
 /* H2 trong bài không lớn hơn H1 bài: H2 theo cỡ H2 trang con (≤ 36 px), H3 ≤ 22 px. */
 .than :global(.prose) h2 {

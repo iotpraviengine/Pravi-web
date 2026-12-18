@@ -11,7 +11,7 @@
 }
 
 /* Bảng Sản phẩm: cả nhóm dưới chuột nổi nền, tên nhóm cam; ô logo nhích lên viền cam. */
-.bsp-nhom > li { margin: 0 -6px 6px; padding: 0 6px 8px; border-radius: 10px; transition: background-color .18s, box-shadow .18s; }
+.bsp-nhom > li { margin: 0 -6px 6px; padding: 0 6px 8px; border-radius: var(--bo-md); transition: background-color .18s, box-shadow .18s; }
 .bsp-nhom > li:is(:hover, :focus-within) { background: var(--tam); box-shadow: inset 3px 0 0 var(--cam); }
 .bsp-nhom > li:is(:hover, :focus-within) > .bsp-dau-nhom { color: var(--cam-dam); }
 .bsp-bang a:focus-visible { outline: 2px solid var(--cam); outline-offset: 1px; }
@@ -20,6 +20,8 @@
 .bsp-logo a:is(:hover, :focus-visible) { border-color: var(--cam); transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(20,20,19,.4); outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  :is(.the, .the-sp, .the-nhom, .the-gp, .the-da, .tin-noi, .tt-lon, .tt-nho):not(.khong-lk),
+  .bsp-logo a, .bsp-nhom > li { transition: none !important; }
   :is(.the, .the-sp, .the-nhom, .the-gp, .the-da, .tin-noi, .tt-lon, .tt-nho):not(.khong-lk):is(:hover, :focus-visible, :has(a:focus-visible)),
   .bsp-logo a:is(:hover, :focus-visible) { transform: none !important; }
 }

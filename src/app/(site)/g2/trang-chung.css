@@ -124,3 +124,11 @@ main .khoi.khoi-banner h1:not(.sr-only) { line-height: 1.18; letter-spacing: -0.
 /* Viền nằm trong vùng cuộn để không bị cắt khi chuyển bằng Tab. */
 :is(.loc, .gp-nhanh, .duong, .anh-nho) :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .tim-sp input::placeholder { color: var(--mo); opacity: 1; }
+
+/* Nới vùng chạm của liên kết trong dòng mà không đổi khoảng cách dòng văn bản. */
+@media (max-width: 900px) {
+  main[data-g2="ct-sp"] .gioi-thieu .prose :is(p, blockquote) a:not(:has(img)),
+  main[data-trang="bai"] :is(.bai-dau .dan, .bai-than p) a:not(:has(img)) {
+    padding-block: 12px;
+  }
+}

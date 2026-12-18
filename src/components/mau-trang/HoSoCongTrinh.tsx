@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Where } from "payload";
 
 import { JsonLd } from "@/components/JsonLd";
+import { tenHangHienThi } from "@/components/tenHangHienThi";
 import { duongDanChuan } from "@/lib/chuanHoaUrl";
 import { thamChieuToChuc } from "@/lib/duLieuCauTruc";
 import { dinhDangSo } from "@/lib/dinhDangSo";
@@ -289,10 +290,7 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
       {nhomSp.length ? (
         <section className="khoi trang khoi-thiet-bi" aria-labelledby="thiet-bi" data-trong="">
           <div className="dau-muc" data-hien="">
-            <div>
-              <p className="nhan">Thiết bị</p>
-              <h2 id="thiet-bi">{nhomSp.length === 1 ? nhomSp[0].ten : "Thiết bị trong công trình"}</h2>
-            </div>
+            <h2 id="thiet-bi">{nhomSp.length === 1 ? nhomSp[0].ten : "Thiết bị trong công trình"}</h2>
           </div>
           {nhomSp.map((n) => (
             <div key={n.ten}>
@@ -308,7 +306,7 @@ export async function HoSoCongTrinh({ ct, bai, url }: { ct: CongTrinhHoSo; bai: 
                         {a?.url ? <img src={a.url} alt={x.ten} loading="lazy" decoding="async" /> : null}
                       </div>
                       <div className="chu">
-                        {th && th.slug !== "chua-ro-hang" && th.ten ? <p className="phu">{th.ten}</p> : null}
+                        {th && th.slug !== "chua-ro-hang" && th.ten ? <p className="phu">{tenHangHienThi(th.ten)}</p> : null}
                         <h3>{x.ten}</h3>
                       </div>
                     </a>

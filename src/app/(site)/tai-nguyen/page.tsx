@@ -172,7 +172,7 @@ export default async function TaiNguyen() {
           <BoLoc
             dich="ds-tai-lieu"
             nhan="Tìm tài liệu"
-            goiY="Tên tài liệu hoặc sản phẩm (ví dụ: H2, VX1000)"
+            goiY="Tên tài liệu hoặc sản phẩm"
             donVi="tài liệu"
             chon={[
               {

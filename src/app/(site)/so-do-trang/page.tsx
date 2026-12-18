@@ -96,7 +96,7 @@ export default async function SoDoTrang() {
           {phan.map((p) => (
             <li key={p.id}>
               <a href={`#${p.id}`}>
-                {p.ten} <span>{dinhDangSo(p.so)}</span>
+                {p.ten} {p.so > 0 ? <span>{dinhDangSo(p.so)}</span> : null}
               </a>
             </li>
           ))}
@@ -223,7 +223,9 @@ export default async function SoDoTrang() {
           Dự án
         </h2>
         <p className={s.ghi}>
-          <a href="/cong-trinh/">Trang tổng hợp dự án, công trình</a>
+          <Link href="/cong-trinh/" prefetch={false}>
+            Trang tổng hợp dự án, công trình
+          </Link>
         </p>
         {cmDa.map((c) => (
           <div key={c.href} className={s.khoiBai}>
@@ -242,7 +244,10 @@ export default async function SoDoTrang() {
           Tin tức
         </h2>
         <p className={s.ghi}>
-          <a href="/tin-tuc/">Trang tin tức</a> · bài mới đăng trước
+          <Link href="/tin-tuc/" prefetch={false}>
+            Trang tin tức
+          </Link>{" "}
+          · bài mới đăng trước
         </p>
         {cmTin.map((c) => (
           <div key={c.href} className={s.khoiBai}>
