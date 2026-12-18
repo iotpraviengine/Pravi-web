@@ -234,6 +234,14 @@
       "ten": "Bài file cấu hình card Kystar → Card LED (bỏ Kystar, Mạnh duyệt 18/12)",
       "trangThai": "da-duyet",
       "duyetNgay": "2026-12-18"
+    },
+    {
+      "tu": "man-hinh-led-p3-trong-nha",
+      "den": "/man-hinh-led-trong-nha/",
+      "lyDo": "gop",
+      "ten": "Trang gom P3 trong nhà → Màn hình LED trong nhà (migration 20261218_150000_go_trang_gom_p3, Mạnh duyệt 18/12)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-12-18"
     }
   ],
   "keNhiem": [
@@ -270,14 +278,5 @@
       "duyetNgay": "2026-11-20"
     }
   ],
-  "doiThucThe": [
-    {
-      "khoa": "man-hinh-led-p3-trong-nha",
-      "thucTheCu": "san-pham:7111",
-      "thucTheMoi": "nhom-san-pham:payload-73",
-      "ten": "Bài SEO P3 trong nhà thành trang gom (migration 20261129_120000_trang_gom_p3), giữ URL, Mạnh duyệt 18/12",
-      "trangThai": "da-duyet",
-      "duyetNgay": "2026-12-18"
-    }
-  ]
+  "doiThucThe": []
 }
