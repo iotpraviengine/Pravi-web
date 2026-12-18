@@ -210,6 +210,30 @@
       "ten": "Bài Kystar KS9800 → Bộ xử lý hình ảnh NovaStar — đã áp trên web thật (Rank Math 424, bỏ Kystar)",
       "trangThai": "da-duyet",
       "duyetNgay": "2026-11-16"
+    },
+    {
+      "tu": "cart",
+      "den": "/san-pham/",
+      "lyDo": "gop",
+      "ten": "Trang giỏ hàng WooCommerce cũ → Sản phẩm (moi từ c0b1b49, Mạnh duyệt vào danh mục 18/12)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-12-18"
+    },
+    {
+      "tu": "checkout",
+      "den": "/san-pham/",
+      "lyDo": "gop",
+      "ten": "Trang thanh toán WooCommerce cũ → Sản phẩm (moi từ c0b1b49, Mạnh duyệt vào danh mục 18/12)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-12-18"
+    },
+    {
+      "tu": "file-cau-hinh-card-kystar-cho-man-hinh-led",
+      "den": "/card-led/",
+      "lyDo": "gop",
+      "ten": "Bài file cấu hình card Kystar → Card LED (bỏ Kystar, Mạnh duyệt 18/12)",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-12-18"
     }
   ],
   "keNhiem": [
@@ -244,6 +268,16 @@
       "ten": "Trang chủ WordPress → trang chủ bản 'từng cảnh' (spec FR-005, bản duyệt v17); ghi nhận khi quét T071 ngày 20/11",
       "trangThai": "da-duyet",
       "duyetNgay": "2026-11-20"
+    }
+  ],
+  "doiThucThe": [
+    {
+      "khoa": "man-hinh-led-p3-trong-nha",
+      "thucTheCu": "san-pham:7111",
+      "thucTheMoi": "nhom-san-pham:payload-73",
+      "ten": "Bài SEO P3 trong nhà thành trang gom (migration 20261129_120000_trang_gom_p3), giữ URL, Mạnh duyệt 18/12",
+      "trangThai": "da-duyet",
+      "duyetNgay": "2026-12-18"
     }
   ]
 }

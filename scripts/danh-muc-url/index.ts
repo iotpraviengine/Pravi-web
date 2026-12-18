@@ -222,6 +222,7 @@ type QuyetDinh = {
   keNhiem?: { khoa: string; thucTheCu: string; tuyen: string; trangThai: string }[];
   slugTrung: { khoa: string; giuUrl: string; doiSlug: { thucThe: string; slugMoi: string }; trangThai: string }[];
   chuyenHuong: { tu: string; den: string; lyDo: string; trangThai: string }[];
+  doiThucThe?: { khoa: string; thucTheCu: string; thucTheMoi: string; trangThai: string }[];
 };
 const qd = JSON.parse(readFileSync(path.join(GOC, "scripts", "danh-muc-url", "quyet-dinh.json"), "utf8")) as QuyetDinh;
 for (const s of qd.slugTrung) {
@@ -241,6 +242,13 @@ for (const k of qd.keNhiem ?? []) {
     d.ghiChu.push(`Tuyến cố định mới kế nhiệm ${k.thucTheCu} ở đúng URL này (đã duyệt)`);
     d.ghiChu.push("ke-nhiem-da-duyet");
   } else d.ghiChu.push(`Đề xuất: tuyến cố định mới kế nhiệm ${k.thucTheCu} (chờ duyệt)`);
+}
+// URL giữ nguyên nhưng đổi thực thể phục vụ (ví dụ sản phẩm cũ thành trang gom nhóm — vẫn 200, không 301).
+for (const x of qd.doiThucThe ?? []) {
+  const d = bang.get(x.khoa);
+  if (!d || x.trangThai !== "da-duyet") continue;
+  d.thucThe = x.thucTheMoi;
+  d.ghiChu.push(`Đổi thực thể đã duyệt: ${x.thucTheCu} → ${x.thucTheMoi} (giữ URL)`);
 }
 for (const c of qd.chuyenHuong) {
   const d = bang.get(c.tu);
