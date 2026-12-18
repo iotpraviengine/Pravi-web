@@ -88,6 +88,7 @@ import * as migration_20261209_100100_menu_giai_phap_khong_gian from './20261209
 import * as migration_20261218_150000_go_trang_gom_p3 from './20261218_150000_go_trang_gom_p3';
 import * as migration_20261218_170000_anh_cam_7_san_pham from './20261218_170000_anh_cam_7_san_pham';
 import * as migration_20261218_173000_anh_bia_du_an_16_9 from './20261218_173000_anh_bia_du_an_16_9';
+import * as migration_20261218_174500_anh_bia_tin_16_9 from './20261218_174500_anh_bia_tin_16_9';
 export const migrations = [
   {
     up: migration_20261119_034459_khoi_tao.up,
@@ -533,5 +534,10 @@ export const migrations = [
     up: migration_20261218_173000_anh_bia_du_an_16_9.up,
     down: migration_20261218_173000_anh_bia_du_an_16_9.down,
     name: '20261218_173000_anh_bia_du_an_16_9',
+  },
+  {
+    up: migration_20261218_174500_anh_bia_tin_16_9.up,
+    down: migration_20261218_174500_anh_bia_tin_16_9.down,
+    name: '20261218_174500_anh_bia_tin_16_9',
   },
 ];
